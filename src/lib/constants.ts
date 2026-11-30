@@ -124,6 +124,9 @@ export const WHATSAPP_VEHICLE_VERIFICATION_MESSAGE =
 export const WHATSAPP_INDENT_OTIF_MESSAGE =
   "Hi ZAFTYS - transporter indent / OTIF cascading desk.\n\nCompany:\nPlant / corridors:\nDaily truck band:\nIssue (dropouts / OTIF / risk-purchase / TMS cascade):\nCurrent process (WhatsApp / Excel / TMS):\n";
 
+export const WHATSAPP_FREIGHT_PROCUREMENT_MESSAGE =
+  "Hi ZAFTYS - freight procurement strategy / lane allocation.\n\nCompany:\nPrimary corridors:\nMonthly FTL volume:\nCurrent mix (spot / marketplace / managed / dedicated):\nGoal (TCOS review / managed transport / dedicated fleet / TMS):\n";
+
 /** Vertical quote prefills - keep in sync with industry desk language. */
 export const whatsappIndustryPrefill = {
   cement:

@@ -18,6 +18,7 @@ Images live in `public/images/blog/`.
 | 32-feet-container-truck-dimensions-payload-sxl-mxl-guide | `/images/blog/32-feet-container-truck-sxl-mxl-india.jpg` | Generated for ZAFTYS blog (long 32-ft enclosed multi-axle container at factory dock; replaced shorter city-box hero). Formula / process / waterfall boards via `scripts/render-32ft-container-cards.py` (logo stamped once). |
 | commercial-vehicle-verification-india-bogus-trucks-fraud-prevention | `/images/blog/commercial-vehicle-verification-india.jpg` | Generated for ZAFTYS blog (plant gate security verifying commercial truck plates/documents). Formula / process / waterfall boards via `scripts/render-vehicle-verification-cards.py` (logo stamped once). |
 | transporter-indent-management-otif-india-placement-sla-guide | `/images/blog/transporter-indent-management-otif-india.jpg` | Generated for ZAFTYS blog (plant dispatch desk overlooking yard trucks / indent OTIF control). Formula / process / waterfall boards via `scripts/render-indent-otif-cards.py` (logo stamped once). |
+| freight-procurement-strategy-india-marketplace-managed-transport-dedicated-fleet | `/images/blog/freight-procurement-strategy-india.jpg` | Unsplash (CHUTTERSNAP) - free [Unsplash License](https://unsplash.com/license). Photo: [photo-1494412519320-aa613dfb7738](https://unsplash.com/photos/9cCeS9Sg6nU) (aerial container freight terminal yard). TCOS, break-even, 100-load comparison, decision-tree, and 10-step workflow boards via `scripts/render-freight-procurement-cards.py` (logo stamped once). |
 
 ## Scripts
 

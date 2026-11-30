@@ -1,5 +1,6 @@
 /** Blog exhibits for Basics and Deep-researched templates. */
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
 import type { BlogExhibit } from "@/lib/blog-data";
 import { zaftysViz } from "@/lib/blog-exhibits-tms-eval";
 import { cn } from "@/lib/utils";
@@ -300,6 +301,109 @@ function CompareTable({
   );
 }
 
+function ZoomableExhibitImage({
+  src,
+  alt,
+  caption,
+  imgClassName,
+}: {
+  src: string;
+  alt: string;
+  caption?: string;
+  imgClassName: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => {
+          setZoomed(false);
+          setOpen(true);
+        }}
+        className="group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border border-navy/10 bg-[#F1F5F9] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7F8A]"
+        aria-label={`Expand image: ${caption ?? alt}`}
+      >
+        <img src={src} alt={alt} className={imgClassName} loading="lazy" decoding="async" />
+        <span className="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-navy/85 px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm backdrop-blur-sm md:opacity-0 md:transition-opacity md:group-hover:opacity-100">
+          <Maximize2 className="h-3 w-3" aria-hidden="true" />
+          Tap to zoom
+        </span>
+      </button>
+
+      {open ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={caption ?? alt}
+          className="fixed inset-0 z-50 flex flex-col bg-navy/95 p-3 backdrop-blur-sm sm:p-6"
+          onClick={() => setOpen(false)}
+        >
+          <div
+            className="mb-3 flex flex-wrap items-center justify-between gap-2 text-white"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <p className="max-w-2xl truncate text-xs font-semibold text-white/90 sm:text-sm">
+              {caption ?? alt}
+            </p>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setZoomed((z) => !z)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/20"
+              >
+                {zoomed ? <ZoomOut className="h-3.5 w-3.5" /> : <ZoomIn className="h-3.5 w-3.5" />}
+                {zoomed ? "Fit screen" : "Zoom 2x"}
+              </button>
+              <a
+                href={src}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/20"
+              >
+                Open full
+              </a>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center gap-1 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-navy hover:bg-white/90"
+                aria-label="Close image viewer"
+              >
+                <X className="h-3.5 w-3.5" />
+                Close
+              </button>
+            </div>
+          </div>
+          <div
+            className="flex-1 overflow-auto rounded-lg bg-white/5 p-2"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={src}
+              alt={alt}
+              className={cn(
+                "mx-auto rounded-md bg-white transition-all",
+                zoomed ? "h-auto w-[180%] max-w-none sm:w-[140%]" : "max-h-[82vh] w-auto max-w-full object-contain",
+              )}
+            />
+          </div>
+        </div>
+      ) : null}
+    </>
+  );
+}
+
 export function BlogExhibitBlock({ exhibit }: { exhibit: BlogExhibit }) {
   if (exhibit.kind === "donut") {
     return (
@@ -560,40 +664,42 @@ export function BlogExhibitBlock({ exhibit }: { exhibit: BlogExhibit }) {
   if (exhibit.kind === "image") {
     return (
       <FigureChrome caption={exhibit.caption} source={exhibit.source}>
-        <div className="overflow-hidden rounded-lg border border-navy/10 bg-[#F1F5F9]">
-          <img
-            src={exhibit.src}
-            alt={exhibit.alt}
-            className="mx-auto h-auto max-h-[min(70vh,36rem)] w-full object-contain"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
+        <ZoomableExhibitImage
+          src={exhibit.src}
+          alt={exhibit.alt}
+          caption={exhibit.caption}
+          imgClassName="mx-auto h-auto max-h-[min(70vh,36rem)] w-full object-contain"
+        />
       </FigureChrome>
     );
   }
 
   if (exhibit.kind === "imageGrid") {
     const cols = exhibit.columns ?? 2;
+    const mobileCols = exhibit.mobileColumns ?? 2;
+    const gridClass =
+      mobileCols === 1
+        ? cols === 3
+          ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+          : "grid-cols-1 sm:grid-cols-2"
+        : cols === 3
+          ? "grid-cols-2 md:grid-cols-3"
+          : "grid-cols-2";
+    const imgSizeClass =
+      mobileCols === 1
+        ? "mx-auto h-auto w-full object-contain sm:max-h-[min(56vh,28rem)]"
+        : "mx-auto h-auto max-h-[min(38vh,18rem)] w-full object-contain sm:max-h-[min(42vh,20rem)]";
     return (
       <FigureChrome caption={exhibit.caption} source={exhibit.source}>
-        <ul
-          className={cn(
-            "grid gap-3 sm:gap-4",
-            cols === 3 ? "grid-cols-2 md:grid-cols-3" : "grid-cols-2",
-          )}
-        >
+        <ul className={cn("grid gap-3 sm:gap-4", gridClass)}>
           {exhibit.items.map((item) => (
             <li key={item.src} className="min-w-0">
-              <div className="overflow-hidden rounded-lg border border-navy/10 bg-[#F1F5F9]">
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  className="mx-auto h-auto max-h-[min(38vh,18rem)] w-full object-contain sm:max-h-[min(42vh,20rem)]"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+              <ZoomableExhibitImage
+                src={item.src}
+                alt={item.alt}
+                caption={item.caption}
+                imgClassName={imgSizeClass}
+              />
               {item.caption ? (
                 <p className="mt-1.5 text-[11px] leading-snug text-navy/75 sm:text-xs">{item.caption}</p>
               ) : null}

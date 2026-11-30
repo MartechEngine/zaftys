@@ -93,7 +93,17 @@ import {
 } from "@/lib/blog-exhibits-indent-otif";
 import { indentOtifFaqs, indentOtifSections } from "@/lib/blog-post-indent-otif";
 import {
+  freightProcurementKpis,
+  freightProcurementReferences,
+  freightProcurementTakeaways,
+} from "@/lib/blog-exhibits-freight-procurement";
+import {
+  freightProcurementFaqs,
+  freightProcurementSections,
+} from "@/lib/blog-post-freight-procurement";
+import {
   WHATSAPP_32FT_CONTAINER_MESSAGE,
+  WHATSAPP_FREIGHT_PROCUREMENT_MESSAGE,
   WHATSAPP_FTL_VS_PTL_MESSAGE,
   WHATSAPP_GTA_GST_MESSAGE,
   WHATSAPP_INDENT_OTIF_MESSAGE,
@@ -213,8 +223,10 @@ export type BlogExhibit =
       kind: "imageGrid";
       caption: string;
       source?: string;
-      /** Desktop/tablet columns; mobile stays 2 for phone-screenshot galleries. Default 2. */
+      /** Desktop/tablet columns. Default 2. */
       columns?: 2 | 3;
+      /** Mobile (<640px) columns. Default 2 (phone-screenshot galleries); use 1 for infographic cards. */
+      mobileColumns?: 1 | 2;
       items: readonly {
         src: string;
         alt: string;
@@ -301,6 +313,91 @@ export const blogCategoryLabels: Record<BlogCategory, string> = {
 
 export const blogPosts: readonly BlogPost[] = [
   {
+    slug: "freight-procurement-strategy-india-marketplace-managed-transport-dedicated-fleet",
+    title:
+      "Freight Procurement Strategy in India: When to Use Truck Load Marketplaces, Managed Transport and Dedicated Fleets",
+    seoTitle: "Freight Procurement India: Marketplace vs Managed vs Fleet",
+    seoDescription:
+      "Compare truck load marketplaces, managed transport, and dedicated fleets in India using total sourcing cost, service risk, and lane-level procurement rules.",
+    category: "operations",
+    tags: [
+      "freight procurement strategy India",
+      "freight procurement for manufacturers",
+      "managed transportation services India",
+      "total cost of freight sourcing",
+      "freight tender strategy India",
+      "managed transport vs marketplace",
+      "lane level freight procurement",
+      "industrial transport services India",
+      "full truckload procurement India",
+      "freight carrier selection",
+      "TranZfort",
+      "ZAFTYS TMS",
+    ],
+    publishedAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+    author: "ZAFTYS Intelligence",
+    reviewNote:
+      "Topic note: FY2024 market-structure estimates come from the Zinka Logistics Solutions Nov 2024 RHP (citing Redseer). Worked 100-load TCOS figures are illustrative assumptions, not a ZAFTYS customer result or rate survey. Confirm live TranZfort terms at tranzfort.com/legal/ and primary statutes before operational reliance.",
+    template: "deep-research",
+    subtitle:
+      "Marketplace vs Managed vs Dedicated · Total Cost of Sourcing (TCOS) · 100-Load Worked Scenario · Dedicated Break-Even Formula · 5-Gate Lane Allocation · Pre-Dispatch Verification · 10-Step Workflow · 9 Lane KPIs · 30-Day Review & 20-Point Audit",
+    summary:
+      "A lane-level freight procurement framework for Indian manufacturers comparing open truck-load marketplaces, managed transportation, and dedicated fleets using total cost of sourcing, service risk, carrier checks, and a 30-day review playbook.",
+    readMinutes: 24,
+    heroImage: "/images/blog/freight-procurement-strategy-india.jpg",
+    heroAspectRatio: "16/9",
+    heroWidth: 1280,
+    heroHeight: 720,
+    heroAlt:
+      "Aerial view of an industrial container freight terminal and dispatch lanes illustrating structured freight procurement across marketplace, managed, and dedicated fleet channels",
+    kpis: freightProcurementKpis,
+    takeaways: freightProcurementTakeaways,
+    references: freightProcurementReferences,
+    midCtas: [
+      {
+        afterHeading: "Open truck-load marketplaces: where direct matching makes sense",
+        eyebrow: "Direct load discovery",
+        title: "Post standard spot loads or find return trucks on TranZfort",
+        body: "Core marketplace matching is free for truckers and transporters with zero in-app freight commission. Confirm live terms at tranzfort.com/legal/.",
+        cta: { label: "Explore TranZfort", to: "/network/tranzfort" },
+      },
+      {
+        afterHeading: "Compare total cost of sourcing, not only the freight quote",
+        eyebrow: "Test your top lane",
+        title: "Model Total Cost of Sourcing on one priority corridor",
+        body: "Share origin, destination, monthly loads, and vehicle type. We line up marketplace, managed, and dedicated assumptions side by side.",
+        cta: { label: "WhatsApp procurement desk", whatsapp: true },
+      },
+      {
+        afterHeading: "Digital workflow: from indent to proof of delivery",
+        eyebrow: "One shipment ledger",
+        title: "Bring indents, PODs, and freight audits into ZAFTYS TMS",
+        body: "Keep multi-plant dispatchers, carriers, and finance on one web-based workflow instead of scattered spreadsheets and chats.",
+        cta: { label: "Explore ZAFTYS TMS", to: "/zaftys-tms" },
+      },
+    ],
+    relatedSlugs: [
+      "online-truck-load-marketplaces-india-freight-apps-guide",
+      "spot-market-vs-dedicated-fleet-india",
+      "truck-freight-rates-india-cost-rate-benchmarking-guide",
+      "transporter-indent-management-otif-india-placement-sla-guide",
+      "industrial-tms-control-stack-india",
+      "commercial-vehicle-verification-india-bogus-trucks-fraud-prevention",
+      "gst-on-gta-rcm-forward-charge-consignment-note-rules-guide",
+      "5-hidden-cost-leaks-heavy-industrial-freight-tms-3pl-guide",
+    ],
+    faqs: freightProcurementFaqs,
+    sections: freightProcurementSections,
+    cta: { label: "Review contract logistics", to: "/logistics/contract-logistics" },
+    ctaBand: {
+      eyebrow: "Build around the lane, not the label",
+      title: "Match dedicated fleets, managed transport, and open marketplaces lane by lane.",
+      body: "Use dedicated capacity where volume holds, managed transport where coordination matters, and TranZfort for direct load discovery - backed by evidence from indent to freight-bill audit.",
+    },
+    whatsappMessage: WHATSAPP_FREIGHT_PROCUREMENT_MESSAGE,
+  },
+  {
     slug: "transporter-indent-management-otif-india-placement-sla-guide",
     title:
       "Transporter Indent Management and OTIF in India: How Industrial Plants Fix Placement Shortfalls, Cascading Rules, and Vendor SLAs",
@@ -372,6 +469,7 @@ export const blogPosts: readonly BlogPost[] = [
       },
     ],
     relatedSlugs: [
+      "freight-procurement-strategy-india-marketplace-managed-transport-dedicated-fleet",
       "spot-market-vs-dedicated-fleet-india",
       "plant-detention-tat-yard-gate-india",
       "truck-freight-rates-india-cost-rate-benchmarking-guide",
@@ -738,6 +836,7 @@ export const blogPosts: readonly BlogPost[] = [
       },
     ],
     relatedSlugs: [
+      "freight-procurement-strategy-india-marketplace-managed-transport-dedicated-fleet",
       "truck-freight-rates-india-cost-rate-benchmarking-guide",
       "spot-market-vs-dedicated-fleet-india",
       "transit-damage-shortage-cargo-insurance-india-carrier-liability-guide",
