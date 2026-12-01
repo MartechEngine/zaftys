@@ -163,11 +163,23 @@ const scorecardGroups: Record<string, { label: string; weight: string; color: st
   FleetBackhaul: { label: "Fleet and backhaul", weight: "20%", color: zaftysViz.primaryBright },
   YardPort: { label: "Yard and port gate", weight: "20%", color: zaftysViz.teal },
   FinanceSettle: { label: "Settlement and ERP", weight: "10%", color: zaftysViz.warm },
+  "Lane strategy": { label: "Lane strategy", weight: "25%", color: zaftysViz.navy },
+  "Commercial control": { label: "Commercial control", weight: "25%", color: zaftysViz.primary },
+  "Carrier & cargo": { label: "Carrier & cargo", weight: "25%", color: zaftysViz.teal },
+  "Digital & KPI": { label: "Digital & KPI", weight: "25%", color: zaftysViz.warm },
 };
 
-function ScorePips({ value, onChange }: { value: number; onChange: (n: number) => void }) {
+function ScorePips({
+  value,
+  onChange,
+  label,
+}: {
+  value: number;
+  onChange: (n: number) => void;
+  label?: string;
+}) {
   return (
-    <div className="flex shrink-0 gap-1" role="radiogroup" aria-label="Score 1 to 5">
+    <div className="flex shrink-0 gap-1" role="radiogroup" aria-label={label ?? "Score 1 to 5"}>
       {[1, 2, 3, 4, 5].map((n) => {
         const selected = value === n;
         return (
@@ -205,14 +217,31 @@ function ScorecardTable({
     else last.items.push({ num, ask });
   }
 
+  const totalItems = rows.length;
+  const maxScore = totalItems * 5;
+  const answeredCount = Object.values(scores).filter((v) => v > 0).length;
+  const totalScore = Object.values(scores).reduce((sum, v) => sum + v, 0);
+  const pct = maxScore > 0 ? Math.round((totalScore / maxScore) * 100) : 0;
+  const band =
+    answeredCount === 0
+      ? "Select scores below to calculate your internal diagnostic total."
+      : pct >= 80
+        ? "Strong discipline (80-100): Core controls hold. Focus on lane-level TCOS, utilisation, and monthly variance reviews."
+        : pct >= 50
+          ? "Partial control (50-79): Standardise KPI denominators, pre-dispatch verification, and timed non-placement escalation."
+          : "High exposure (0-49): Start with one shipment ledger, document validity checks before loading, and freight-bill reconciliation.";
+
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg bg-white px-4 py-3 text-xs text-navy/80">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-navy/10 bg-white px-4 py-3 text-xs leading-relaxed text-navy/80">
         <span>
-          Tap a score in the room. <span className="font-semibold text-navy">1</span> weak · <span className="font-semibold text-navy">5</span> proven live.
+          Tap a score: <span className="font-semibold text-navy">1</span> weak ·{" "}
+          <span className="font-semibold text-navy">5</span> proven live.{" "}
         </span>
-        <span className="hidden h-3 w-px bg-navy/15 sm:block" />
-        <span>Skip the line = <span className="font-semibold text-navy">0</span> (tap again to clear). Do not mark phase two.</span>
+        <span aria-hidden="true" className="hidden h-3 w-px bg-navy/15 sm:block" />
+        <span>
+          Skip the line = <span className="font-semibold text-navy">0</span> (tap again to clear).
+        </span>
       </div>
       {groups.map((group) => {
         const meta = scorecardGroups[group.key] ?? {
@@ -228,8 +257,12 @@ function ScorecardTable({
             >
               <p className="font-heading text-sm font-bold normal-case tracking-normal">{meta.label}</p>
               <p className="text-[11px] font-semibold tracking-wide text-white/80">
-                Weight {meta.weight}
-                <span className="mx-2 opacity-50">·</span>
+                {meta.weight ? (
+                  <>
+                    Weight {meta.weight}
+                    <span className="mx-2 opacity-50">·</span>
+                  </>
+                ) : null}
                 Lines {group.items[0]?.num}-{group.items[group.items.length - 1]?.num}
               </p>
             </div>
@@ -253,6 +286,7 @@ function ScorecardTable({
                   <div className="pl-10 sm:pl-0">
                     <ScorePips
                       value={scores[item.num] ?? 0}
+                      label={`Score for question ${item.num}`}
                       onChange={(n) => setScores((prev) => ({ ...prev, [item.num]: n }))}
                     />
                   </div>
@@ -262,6 +296,34 @@ function ScorecardTable({
           </div>
         );
       })}
+      <div
+        aria-live="polite"
+        className="flex flex-col gap-3 rounded-xl border border-navy/15 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+      >
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <p className="font-heading text-base font-bold text-navy">
+              Diagnostic score: {totalScore} / {maxScore}
+            </p>
+            <span className="text-xs font-medium text-navy/65">
+              ({answeredCount} of {totalItems} scored)
+            </span>
+          </div>
+          <p className="text-xs leading-relaxed text-navy/80">{band}</p>
+          <p className="text-[11px] leading-relaxed text-navy/60">
+            Educational self-assessment only - not a formal procurement audit or guaranteed financial outcome. High volume alone does not justify a dedicated fleet without testing predictability, utilisation, service scope, and fixed-cost exposure.
+          </p>
+        </div>
+        {answeredCount > 0 ? (
+          <button
+            type="button"
+            onClick={() => setScores({})}
+            className="shrink-0 self-start rounded-lg border border-navy/20 bg-white px-3 py-1.5 text-xs font-semibold text-navy hover:border-navy/40 hover:bg-[#F8FAFC] sm:self-center"
+          >
+            Reset scores
+          </button>
+        ) : null}
+      </div>
     </div>
   );
 }

@@ -139,13 +139,13 @@ def draw_three_model_cards() -> None:
         eyebrow="MODEL 03  |  CAPACITY COMMITMENT",
         title="Dedicated Fleet",
         hero_value="Rs 30,700",
-        hero_unit="per load  (Rs 30.70L / 100 loads*)",
+        hero_unit="per load at 100 loads* (Rs 30.70L)",
         rows=[
-            ("Fixed monthly cost", "Rs 30.70L"),
-            ("If volume drops to 75", "Rs 40,933 / load"),
-            ("Control effort", "Medium (contract)"),
+            ("Fixed + variable split*", "Rs 18.7L + 12k/load"),
+            ("At 75 loads (low util.)", "Rs 36,933 / load"),
+            ("At 125 loads (high util.)", "Rs 26,960 / load"),
         ],
-        verdict="Wins only when volume stays steady",
+        verdict="Wins only when utilisation stays steady",
         tone="amber",
     )
 
@@ -172,15 +172,15 @@ def draw_breakeven_card() -> None:
         outline=AMBER,
         width=3,
     )
-    num_f = get_font(44, "bold")
-    den_f = get_font(44, "bold")
-    num_txt = "Fixed Monthly Fleet Cost"
-    den_txt = "Alternative TCOS per Load"
+    num_f = get_font(42, "bold")
+    den_f = get_font(36, "bold")
+    num_txt = "Fixed Monthly Dedicated Cost"
+    den_txt = "(Spot Cost/Load  -  Dedicated Variable/Load)"
     nw, _ = text_size(draw, num_txt, num_f)
     dw, _ = text_size(draw, den_txt, den_f)
     draw.text(((1080 - nw) // 2, y + 48), num_txt, font=num_f, fill=WHITE)
-    draw.line((pad + 90, y + 136, 1080 - pad - 90, y + 136), fill=AMBER, width=6)
-    draw.text(((1080 - dw) // 2, y + 168), den_txt, font=den_f, fill=AMBER_BORDER)
+    draw.line((pad + 70, y + 136, 1080 - pad - 70, y + 136), fill=AMBER, width=6)
+    draw.text(((1080 - dw) // 2, y + 170), den_txt, font=den_f, fill=AMBER_BORDER)
     y += box_h + 36
 
     # Worked example strip
@@ -189,9 +189,9 @@ def draw_breakeven_card() -> None:
         radius=22,
         fill=WHITE,
     )
-    ex_txt = "Rs 30.70L  /  Rs 31,050  =  ~99 loads/mo"
-    ew, _ = text_size(draw, ex_txt, get_font(42, "bold"))
-    draw.text(((1080 - ew) // 2, y + 40), ex_txt, font=get_font(42, "bold"), fill=NAVY)
+    ex_txt = "Rs 18.70L / (31,050 - 12,000) = ~99 loads*"
+    ew, _ = text_size(draw, ex_txt, get_font(38, "bold"))
+    draw.text(((1080 - ew) // 2, y + 42), ex_txt, font=get_font(38, "bold"), fill=NAVY)
     y += 130 + 30
 
     # Two side-by-side outcome cards
