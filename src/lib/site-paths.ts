@@ -59,6 +59,7 @@ export const paths = {
     tripProfitCalculator: "/free-tools/trip-profit-calculator",
   },
   login: "/login",
+  loginActivate: "/login/activate",
 } as const;
 
 /** Legacy tool URLs under /resources/* — 301 to /free-tools/* */

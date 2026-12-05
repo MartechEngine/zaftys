@@ -243,3 +243,11 @@
   - `node scripts/generate-sitemap.mjs` — PASS (94 URLs)
   - `node scripts/predeploy-check.mjs` — PASS (0 issues)
   - `npx vite build` + `node scripts/prerender.mjs` (Playwright Chromium installed) — full 94-route static prerender verified.
+
+### 2026-12-05 (Live Deployment Check + `/login/activate` Workspace Activation Fix)
+- **Live check:** Verified `https://zaftys.com/` (`87f98b3`) is live, prerendered (all 94 routes), and returning `301` (`www` -> apex) and `200 OK` on all routes.
+- **Removed dead `app.zaftys.com` NXDOMAIN redirects:**
+  - Added `/login/activate` ([src/pages/LoginActivate.tsx](src/pages/LoginActivate.tsx)) matching the ZAFTYS TMS AuthShell aesthetic with live WhatsApp CTA (prefilled activation message), direct `mailto:info@zaftys.com` CTA, live `/contact?intent=demo` CTA, and direct phone CTA (`+91-927-092-3581`).
+  - Updated [src/pages/Login.tsx](src/pages/Login.tsx) so "Continue with Google", email/password submit, and "Forgot password?" route cleanly to `/login/activate?source=...&mode=...`.
+  - Updated [src/App.tsx](src/App.tsx), [src/lib/site-paths.ts](src/lib/site-paths.ts), [src/lib/page-seo.ts](src/lib/page-seo.ts), [src/lib/constants.ts](src/lib/constants.ts), [public/.htaccess](public/.htaccess), and [src/lib/blog-data.ts](src/lib/blog-data.ts) (replaced stale `app.zaftys.com` reference link with `/login`).
+- **Verification:** `npx tsc --noEmit`, `npx eslint`, `node scripts/predeploy-check.mjs`, and `npx vite build` — all passed.

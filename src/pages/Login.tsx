@@ -1,15 +1,12 @@
 import { FormEvent, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import SEO from "@/components/SEO";
-import { COMPANY_EMAIL, externalLinks, mailtoCompany } from "@/lib/constants";
+import { COMPANY_EMAIL, mailtoCompany } from "@/lib/constants";
 import { pageSeo } from "@/lib/page-seo";
 import { paths } from "@/lib/site-paths";
-
-const APP_LOGIN = `${externalLinks.app}/login`;
-const APP_FORGOT = `${externalLinks.app}/forgot-password`;
 
 type LoginMode = "admin" | "seat";
 
@@ -18,6 +15,7 @@ type LoginMode = "admin" | "seat";
  * of the ZAFTYS-TMS web app (Company admin + Team seat dual-mode sign-in).
  */
 const Login = () => {
+  const navigate = useNavigate();
   const [mode, setMode] = useState<LoginMode>("admin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -29,13 +27,19 @@ const Login = () => {
     setPassword("");
   }
 
-  function continueToApp() {
-    window.location.href = APP_LOGIN;
+  function buildActivateUrl(source: "google" | "email" | "forgot") {
+    const query = new URLSearchParams({ source, mode });
+    if (email.trim()) query.set("email", email.trim());
+    return `${paths.loginActivate}?${query.toString()}`;
+  }
+
+  function continueWithGoogle() {
+    navigate(buildActivateUrl("google"));
   }
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    window.location.href = APP_LOGIN;
+    navigate(buildActivateUrl("email"));
   }
 
   return (
@@ -95,7 +99,7 @@ const Login = () => {
                   <ShieldCheck size={13} /> Workspace Access
                 </p>
                 <p className="mt-1.5 text-sm font-semibold text-navy">
-                  Company admins and invited team seats sign in on app.zaftys.com.
+                  Company admins and invited team seats sign in with activated ZAFTYS credentials.
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   Access is provisioned for verified transport organisations (5 seats included from
@@ -180,9 +184,9 @@ const Login = () => {
                     <Button
                       type="button"
                       className="h-11 w-full rounded-xl bg-teal-600 font-semibold text-white hover:bg-teal-700"
-                      onClick={continueToApp}
+                      onClick={continueWithGoogle}
                     >
-                      Continue with Google on app.zaftys.com
+                      Continue with Google
                     </Button>
                     <div className="flex items-center gap-3 py-1">
                       <div className="h-px flex-1 bg-slate-200" />
@@ -221,12 +225,12 @@ const Login = () => {
                       <label htmlFor="password" className="text-xs font-semibold text-navy">
                         Password
                       </label>
-                      <a
-                        href={APP_FORGOT}
+                      <Link
+                        to={buildActivateUrl("forgot")}
                         className="text-xs font-semibold text-teal-700 hover:underline"
                       >
                         Forgot password?
-                      </a>
+                      </Link>
                     </div>
                     <div className="relative">
                       <Input

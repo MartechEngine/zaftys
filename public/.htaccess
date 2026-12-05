@@ -80,7 +80,8 @@ DirectorySlash Off
 
   # Known SPA routes only. Unknown paths fall through to a real 404.
   # Keep in sync with src/App.tsx. Legacy /services and /tranzfort-network 301 above.
-  RewriteRule ^(about|fleet|careers|partner|contact|privacy|terms|cookies|legal-notice|login|pricing|documents|nancy-ai)/?$ index.html [END]
+  RewriteRule ^(about|fleet|careers|partner|contact|privacy|terms|cookies|legal-notice|pricing|documents|nancy-ai)/?$ index.html [END]
+  RewriteRule ^login(?:/[A-Za-z0-9-]+)?/?$ index.html [END]
   RewriteRule ^use-cases(?:/[A-Za-z0-9-]+)?/?$ index.html [END]
   RewriteRule ^logistics(?:/[A-Za-z0-9-]+(?:/[A-Za-z0-9-]+)?)?/?$ index.html [END]
   RewriteRule ^network(?:/[A-Za-z0-9-]+)?/?$ index.html [END]

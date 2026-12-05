@@ -101,6 +101,9 @@ export const WHATSAPP_POST_LOAD_MESSAGE =
 export const WHATSAPP_TMS_DEMO_MESSAGE =
   "Hi ZAFTYS, I'd like a ZAFTYS TMS demo.\n\nCompany:\nRole:\nUse case (dispatch / ePOD / shipper portal):\n";
 
+export const WHATSAPP_TMS_ACTIVATE_MESSAGE =
+  "Hi ZAFTYS, please activate my ZAFTYS TMS workspace credentials.\n\nCompany:\nCity / Fleet size:\n";
+
 export const WHATSAPP_PARTNER_MESSAGE =
   "Hi ZAFTYS, I want to talk about becoming a partner (fleet / TranZfort or truck ownership).\n\nPath:\nCompany:\nFleet size or capital band:\nCorridors:\n";
 

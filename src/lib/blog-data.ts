@@ -1501,7 +1501,7 @@ export const blogPosts: readonly BlogPost[] = [
         ],
         bullets: [
           "[Empty return trips and visibility in India transport (TapTap)](https://taptap.in/blog/technology-eliminate-empty-return-trips-transport-services-india/)",
-          "[ZAFTYS TMS](/zaftys-tms) · [app.zaftys.com](https://app.zaftys.com) · [TranZfort](https://www.tranzfort.com)",
+          "[ZAFTYS TMS](/zaftys-tms) · [ZAFTYS TMS Login](/login) · [TranZfort](https://www.tranzfort.com)",
         ],
       },
     ],

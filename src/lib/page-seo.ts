@@ -82,6 +82,11 @@ export const pageSeo = {
     description:
       "Sign in to ZAFTYS TMS for dispatch, fleet, and customer visibility. Access is by invitation. No public signup.",
   },
+  loginActivate: {
+    title: "Activate Workspace Credentials | ZAFTYS TMS | ZAFTYS",
+    description:
+      "Contact the ZAFTYS Onboarding Desk on WhatsApp or info@zaftys.com to activate your ZAFTYS TMS company admin or team seat credentials.",
+  },
   privacy: {
     title: "Privacy Policy | ZAFTYS",
     description:

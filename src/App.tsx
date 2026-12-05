@@ -37,6 +37,7 @@ const Terms = lazy(() => import("./pages/Terms"));
 const Cookies = lazy(() => import("./pages/Cookies"));
 const LegalNotice = lazy(() => import("./pages/LegalNotice"));
 const Login = lazy(() => import("./pages/Login"));
+const LoginActivate = lazy(() => import("./pages/LoginActivate"));
 const Pricing = lazy(() => import("./pages/Pricing"));
 const Documents = lazy(() => import("./pages/Documents"));
 const NancyAI = lazy(() => import("./pages/NancyAI"));
@@ -137,7 +138,7 @@ const ScrollToTop = () => {
 
 const AppShell = () => {
   const { pathname } = useLocation();
-  const isAuthPage = pathname === paths.login;
+  const isAuthPage = pathname === paths.login || pathname === paths.loginActivate;
 
   return (
     <>
@@ -237,6 +238,7 @@ const AppShell = () => {
         <Route path="/cookies" element={<LazyPage><Cookies /></LazyPage>} />
         <Route path="/legal-notice" element={<LazyPage><LegalNotice /></LazyPage>} />
         <Route path={paths.login} element={<LazyPage><Login /></LazyPage>} />
+        <Route path={paths.loginActivate} element={<LazyPage><LoginActivate /></LazyPage>} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       {!isAuthPage && (
