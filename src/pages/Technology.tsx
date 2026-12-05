@@ -139,7 +139,7 @@ const Technology = () => (
             Dispatch, visibility, fleet, and APIs on one spine
           </h2>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-            Real screens from app.zaftys.com. Tracking, fleet, and APIs deepen the same platform.
+            Real screens from ZAFTYS TMS. Dispatch, Print Studio LR/Bilty, live GPS, fleet, and Nancy AI on one workspace from ₹2,999/mo (₹25,000/yr).
           </p>
         </div>
 
@@ -256,7 +256,7 @@ const Technology = () => (
             </div>
           </div>
           <IntelligenceProductShot
-            src="/images/tms/shipments.webp?v=2"
+            src="/images/tms/2026-shipments-lifecycle.webp"
             alt="ZAFTYS TMS Shipments screen with live load status"
             caption="Shipments · trip lifecycle in production"
             className="border-white/15"
@@ -269,13 +269,13 @@ const Technology = () => (
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 text-center">
           <p className="text-xs font-bold uppercase tracking-widest text-primary">
-            Product Walkthrough Media Slots (P0 Loops)
+            Product Walkthroughs
           </p>
           <h2 className="mt-2 font-heading text-2xl font-bold text-navy md:text-3xl">
             Dispatch, Print Studio & Nancy AI in Action
           </h2>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-muted-foreground">
-            Short silent WebM/MP4 loops (~180–400 KB) with static WebP posters. Paired TranZfort marketplace runs as a separate Android app today (separate login; self-serve overflow publish is on the roadmap).
+            Live walkthroughs from ZAFTYS TMS: dispatch board, Print Studio LR/Bilty, and Nancy AI copilot. Paired TranZfort marketplace runs as a separate Android app today (separate login; self-serve overflow publish is on the roadmap).
           </p>
         </div>
         <div className="grid gap-6 md:grid-cols-3">
@@ -283,19 +283,19 @@ const Technology = () => (
             src="/images/tms/2026-dispatch-board.webp"
             videoSrc="/media/tms-dispatch.webm"
             alt="ZAFTYS TMS dispatch board with pending own-fleet trips and Post to TranZfort actions"
-            caption="M-TMS-01 · Live dispatch board from app.zaftys.com"
+            caption="Live dispatch board · ZAFTYS TMS"
           />
           <IntelligenceProductShot
             src="/images/tms/2026-print-studio.webp"
             videoSrc="/media/tms-print-studio.webm"
             alt="ZAFTYS Print Studio with live LR preview and document templates"
-            caption="M-TMS-02 · Print Studio LR / Bilty from app.zaftys.com"
+            caption="Print Studio LR / Bilty · ZAFTYS TMS"
           />
           <IntelligenceProductShot
             src="/images/tms/2026-agent-chat-desktop.webp"
             videoSrc="/media/agent-chat-desktop.webm"
             alt="ZAFTYS TMS agentic chat listing exception shipments that need attention"
-            caption="M-TMS-03 · Nancy / Agentic Copilot from app.zaftys.com"
+            caption="Nancy AI Copilot · ZAFTYS TMS"
           />
         </div>
       </div>

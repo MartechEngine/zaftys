@@ -3,28 +3,28 @@ import { cn } from "@/lib/utils";
 const SCREENS = [
   {
     title: "Command Center",
-    src: "/images/tms/command-center.webp",
+    src: "/images/tms/2026-command-center.webp",
     alt: "ZAFTYS TMS Command Center with live KPIs and exception queue",
   },
   {
     title: "Dispatch",
-    src: "/images/tms/dispatch.webp",
+    src: "/images/tms/2026-dispatch-board.webp",
     alt: "ZAFTYS TMS Dispatch board with backlog and TranZfort post actions",
   },
   {
     title: "Shipments",
-    src: "/images/tms/shipments.webp?v=2",
+    src: "/images/tms/2026-shipments-lifecycle.webp",
     alt: "ZAFTYS TMS Shipments screen listing live loads and trip status",
   },
   {
     title: "Live Map",
-    src: "/images/tms/map.webp?v=2",
+    src: "/images/tms/2026-live-map.webp",
     alt: "ZAFTYS TMS Live Map with real-time GPS tracking",
   },
   {
-    title: "Network",
-    src: "/images/tms/network.webp",
-    alt: "ZAFTYS TMS network view for partner capacity and lane coverage",
+    title: "Fleet & Network",
+    src: "/images/tms/2026-fleet-hub.webp",
+    alt: "ZAFTYS TMS fleet and network view for vehicle readiness and capacity",
   },
 ] as const;
 

@@ -25,7 +25,7 @@ export const pageSeo = {
   technologyHub: {
     title: "ZAFTYS TMS | Transport Management System India | ZAFTYS",
     description:
-      "Live dispatch, GPS, ePOD, fleet records, shipper portal. Demo or login at app.zaftys.com.",
+      "Live dispatch, Print Studio LR/Bilty, GPS, ePOD, fleet records, and Nancy AI from ₹2,999/mo (₹25,000/yr) with 5 seats included.",
   },
   intelligenceHub: {
     title: "Logistics Intelligence | Analytics & Market Reports | ZAFTYS",
@@ -50,7 +50,7 @@ export const pageSeo = {
   technology: {
     title: "ZAFTYS TMS | Transport Management System India | ZAFTYS",
     description:
-      "Live dispatch, GPS, ePOD, fleet records, shipper portal. Demo or login at app.zaftys.com.",
+      "Live dispatch, Print Studio LR/Bilty, GPS, ePOD, fleet records, and Nancy AI from ₹2,999/mo (₹25,000/yr) with 5 seats included.",
   },
   industries: {
     title: "Industries We Serve | Cement, Steel, Mining & More | ZAFTYS",

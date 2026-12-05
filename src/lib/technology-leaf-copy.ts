@@ -90,12 +90,12 @@ export const fleetManagementLeafCopy: IntelligenceLeafCopy = {
     h2: "Dispatch and fleet on the same stack",
     lead: "The Amravati desk assigns from records that live next to the trip lifecycle at app.zaftys.com.",
     primary: {
-      src: "/images/tms/dispatch.webp",
+      src: "/images/tms/2026-dispatch-board.webp",
       alt: "ZAFTYS TMS Dispatch board with backlog and vehicle assignment",
       caption: "Dispatch · fleet and trip assignment",
     },
     secondary: {
-      src: "/images/tms/command-center.webp",
+      src: "/images/tms/2026-command-center.webp",
       alt: "ZAFTYS TMS Command Center with operational KPIs",
       caption: "Command Center · operations on the same spine",
     },
@@ -250,12 +250,12 @@ export const trackingLeafCopy: IntelligenceLeafCopy = {
     h2: "Live Map and Shipments",
     lead: "The same screens the Amravati desk uses on contracted moves at app.zaftys.com.",
     primary: {
-      src: "/images/tms/map.webp?v=2",
+      src: "/images/tms/2026-live-map.webp",
       alt: "ZAFTYS TMS Live Map with real-time GPS tracking",
       caption: "Live Map · GPS on contracted trips",
     },
     secondary: {
-      src: "/images/tms/shipments.webp?v=2",
+      src: "/images/tms/2026-shipments-lifecycle.webp",
       alt: "ZAFTYS TMS Shipments screen listing live loads and trip status",
       caption: "Shipments · status aligned to the trip lifecycle",
     },
@@ -410,12 +410,12 @@ export const logisticsApisLeafCopy: IntelligenceLeafCopy = {
     h2: "Operational data from the TMS spine",
     lead: "APIs only matter when Command Center, Shipments, and close-out already hold the trip.",
     primary: {
-      src: "/images/tms/network.webp",
+      src: "/images/tms/2026-fleet-hub.webp",
       alt: "ZAFTYS TMS network view for capacity and partner context",
       caption: "Network · capacity and partner context",
     },
     secondary: {
-      src: "/images/tms/shipments.webp?v=2",
+      src: "/images/tms/2026-shipments-lifecycle.webp",
       alt: "ZAFTYS TMS Shipments screen as source for trip data integrations",
       caption: "Shipments · trip records for downstream systems",
     },

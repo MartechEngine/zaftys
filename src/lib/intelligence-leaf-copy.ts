@@ -153,12 +153,12 @@ export const analyticsLeafCopy: IntelligenceLeafCopy = {
     h2: "Command Center and Shipments as the source",
     lead: "Intelligence reads the same trip lifecycle ZAFTYS dispatches and closes every day.",
     primary: {
-      src: "/images/tms/command-center.webp",
+      src: "/images/tms/2026-command-center.webp",
       alt: "ZAFTYS TMS Command Center with operational KPIs",
       caption: "Command Center · operational KPIs from live trips",
     },
     secondary: {
-      src: "/images/tms/shipments.webp",
+      src: "/images/tms/2026-shipments-lifecycle.webp",
       alt: "ZAFTYS TMS Shipments screen with live load status",
       caption: "Shipments · status aligned to the trip lifecycle",
     },

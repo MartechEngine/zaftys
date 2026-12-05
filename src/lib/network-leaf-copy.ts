@@ -92,7 +92,7 @@ export const transporterNetworkLeafCopy: IntelligenceLeafCopy = {
     h2: "Network capacity next to the operational spine",
     lead: "Partner context sits with the same platform language as dispatch and TranZfort.",
     primary: {
-      src: "/images/tms/network.webp",
+      src: "/images/tms/2026-fleet-hub.webp",
       alt: "ZAFTYS TMS network view for partner capacity",
       caption: "Network · partner and capacity context",
     },

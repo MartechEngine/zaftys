@@ -64,7 +64,7 @@ export const networkHubCopy = {
         "Distinct from owned fleet in reporting and desk language",
         "GST and documentation when ZAFTYS is on the contract",
       ],
-      image: "/images/tms/network.webp",
+      image: "/images/tms/2026-fleet-hub.webp",
       imageAlt: "ZAFTYS network view for partner capacity context",
       caption: "Network · partner capacity context",
       cta: { label: "Transporter network", path: paths.network.transporterNetwork },

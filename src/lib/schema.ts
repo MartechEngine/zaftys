@@ -165,29 +165,29 @@ export const softwareApplicationSchema = {
   screenshot: [
     {
       "@type": "ImageObject",
-      url: `${BASE}/images/tms/command-center.webp`,
+      url: `${BASE}/images/tms/2026-command-center.webp`,
       caption: "ZAFTYS TMS Command Center with live KPIs and exception queue",
     },
     {
       "@type": "ImageObject",
-      url: `${BASE}/images/tms/dispatch.webp`,
+      url: `${BASE}/images/tms/2026-dispatch-board.webp`,
       caption: "ZAFTYS TMS Dispatch board with backlog and TranZfort post actions",
     },
     {
       "@type": "ImageObject",
-      url: `${BASE}/images/tms/shipments.webp`,
+      url: `${BASE}/images/tms/2026-shipments-lifecycle.webp`,
       caption:
         "ZAFTYS TMS Shipments screen listing live loads, trip status, origin-destination lanes, and TranZfort marketplace updates",
     },
     {
       "@type": "ImageObject",
-      url: `${BASE}/images/tms/map.webp`,
+      url: `${BASE}/images/tms/2026-live-map.webp`,
       caption:
         "ZAFTYS TMS Live Map with real-time GPS tracking of own-fleet and network vehicles across Indian lanes",
     },
     {
       "@type": "ImageObject",
-      url: `${BASE}/images/tms/network.webp`,
+      url: `${BASE}/images/tms/2026-fleet-hub.webp`,
       caption: "ZAFTYS TMS network view for partner capacity and lane coverage",
     },
   ],

@@ -233,7 +233,7 @@ const IntelligenceHub = () => (
             </div>
           </div>
           <IntelligenceProductShot
-            src="/images/tms/map.webp?v=2"
+            src="/images/tms/2026-live-map.webp"
             alt="ZAFTYS TMS live map for active contracted moves"
             caption="Live map · contracted trips in ZAFTYS TMS"
             className="border-white/15"
