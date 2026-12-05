@@ -1,28 +1,164 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ToolPageLayout } from "@/components/resources/ToolPageLayout";
+import { ToolActionBar } from "@/components/resources/ToolActionBar";
+import { TruckMasterBrowser } from "@/components/resources/TruckMasterBrowser";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { calculateAxleGvw, morthAxleConfigs } from "@/lib/tools/calculators";
+import { Button } from "@/components/ui/button";
+import {
+  calculateAxleGvw,
+  morthAxleConfigs,
+  type AxleCategory,
+  type AxleConfigSpec,
+} from "@/lib/tools/calculators";
+import type { TruckMasterEntry } from "@/lib/tools/indian-trucks-master";
 import { paths } from "@/lib/site-paths";
 
+function AxleSchematicSvg({
+  config,
+  effectiveGvwMt,
+}: {
+  config: AxleConfigSpec;
+  effectiveGvwMt: number;
+}) {
+  const groups = config.axleGroups;
+  const width = 360;
+  const spacing = width / (groups.length + 1);
+
+  return (
+    <div className="rounded-lg border border-border bg-white p-3">
+      <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+        MoRTH Axle Group Reference ({config.shortLabel})
+      </p>
+      <svg
+        viewBox="0 0 360 92"
+        className="h-24 w-full"
+        role="img"
+        aria-label={`Axle schematic for ${config.label}`}
+      >
+        {/* Truck chassis deck */}
+        <rect x="20" y="18" width="320" height="24" rx="4" fill="#0f2544" opacity="0.9" />
+        <rect x="26" y="22" width="44" height="16" rx="2" fill="#e2e8f0" opacity="0.25" />
+        <text x="190" y="34" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="700">
+          {config.shortLabel} · Permitted {effectiveGvwMt.toFixed(1)} MT
+        </text>
+
+        {/* Axle groups & wheels */}
+        {groups.map((grp, idx) => {
+          const cx = spacing * (idx + 1);
+          return (
+            <g key={grp.label}>
+              <line x1={cx} y1="42" x2={cx} y2="54" stroke="#334155" strokeWidth="2.5" />
+              <circle cx={cx} cy="56" r="9" fill="#0f2544" />
+              <circle cx={cx} cy="56" r="4" fill="#cbd5e1" />
+              <text x={cx} y="76" textAnchor="middle" fill="#0f2544" fontSize="8.5" fontWeight="700">
+                {grp.label}
+              </text>
+              <text x={cx} y="88" textAnchor="middle" fill="#475569" fontSize="8">
+                Max {grp.capMt}T ({grp.wheels}W)
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
 export default function AxleLoadGvwCalculator() {
+  const [category, setCategory] = useState<"All" | AxleCategory>("All");
+  const [mode, setMode] = useState<"plan" | "weighbridge">("plan");
   const [configId, setConfigId] = useState("10w-3a");
   const [pneumatic, setPneumatic] = useState(false);
   const [tareMt, setTareMt] = useState(9.5);
-  const [cargoMt, setCargoMt] = useState(19.5);
+  const [cargoMt, setCargoMt] = useState(18.0);
+  const [grossSlipMt, setGrossSlipMt] = useState(27.5);
+  const [rcGvwOverride, setRcGvwOverride] = useState("");
+  const [selectedModelLabel, setSelectedModelLabel] = useState<string | null>(null);
 
-  const handleConfigChange = (id: string) => {
-    setConfigId(id);
-    const found = morthAxleConfigs.find((c) => c.id === id);
-    if (found) setTareMt(found.typicalTareMt);
+  const groupedConfigs = useMemo(() => {
+    const groups: { label: AxleCategory; items: AxleConfigSpec[] }[] = [
+      {
+        label: "LCV / ICV & Containers",
+        items: morthAxleConfigs.filter((c) => c.category === "LCV / ICV & Containers"),
+      },
+      {
+        label: "Rigid Truck",
+        items: morthAxleConfigs.filter((c) => c.category === "Rigid Truck"),
+      },
+      {
+        label: "Tractor-Trailer",
+        items: morthAxleConfigs.filter((c) => c.category === "Tractor-Trailer"),
+      },
+    ];
+    return category === "All" ? groups : groups.filter((g) => g.label === category);
+  }, [category]);
+
+  const applyConfigDefaults = (found: AxleConfigSpec) => {
+    setConfigId(found.id);
+    setTareMt(found.typicalTareMt);
+    const defaultCargo = Math.max(0.5, Number((found.gvwMt - found.typicalTareMt).toFixed(1)));
+    setCargoMt(defaultCargo);
+    setGrossSlipMt(Number((found.typicalTareMt + defaultCargo).toFixed(1)));
+    if (found.pneumaticBonusMt === 0) setPneumatic(false);
+    setSelectedModelLabel(null);
+    setRcGvwOverride("");
   };
 
-  const result = calculateAxleGvw({
-    configId,
-    pneumaticSuspension: pneumatic,
-    tareMt,
-    cargoMt,
-  });
+  const handleCategoryChange = (nextCat: "All" | AxleCategory) => {
+    setCategory(nextCat);
+    if (nextCat !== "All") {
+      const first = morthAxleConfigs.find((c) => c.category === nextCat);
+      if (first) applyConfigDefaults(first);
+    }
+  };
+
+  const handleConfigChange = (id: string) => {
+    const found = morthAxleConfigs.find((c) => c.id === id);
+    if (found) applyConfigDefaults(found);
+  };
+
+  const handleSelectMasterTruck = (entry: TruckMasterEntry) => {
+    const targetConfig = morthAxleConfigs.find((c) => c.id === entry.morthConfigId);
+    if (targetConfig) {
+      setCategory(targetConfig.category);
+      setConfigId(targetConfig.id);
+    }
+    const midTare = Number(((entry.tareMinMt + entry.tareMaxMt) / 2).toFixed(1));
+    setTareMt(midTare);
+    setRcGvwOverride(String(entry.publishedGvwMt));
+    setSelectedModelLabel(`${entry.manufacturer} ${entry.modelName}`);
+    const suggestedPayload = Math.max(1, Number((entry.publishedGvwMt - midTare).toFixed(1)));
+    setCargoMt(suggestedPayload);
+    setGrossSlipMt(Number((midTare + suggestedPayload).toFixed(1)));
+  };
+
+  const grossBelowTare = mode === "weighbridge" && grossSlipMt > 0 && grossSlipMt < tareMt;
+  const effectiveCargoMt = mode === "plan" ? cargoMt : Math.max(0, grossSlipMt - tareMt);
+
+  const result = useMemo(
+    () =>
+      calculateAxleGvw({
+        configId,
+        pneumaticSuspension: pneumatic,
+        tareMt,
+        cargoMt: effectiveCargoMt,
+        rcGvwOverrideMt: Number(rcGvwOverride) || undefined,
+      }),
+    [configId, pneumatic, tareMt, effectiveCargoMt, rcGvwOverride],
+  );
+
+  const resetAll = () => {
+    setCategory("All");
+    setMode("plan");
+    setConfigId("10w-3a");
+    setPneumatic(false);
+    setTareMt(9.5);
+    setCargoMt(18.0);
+    setGrossSlipMt(27.5);
+    setRcGvwOverride("");
+    setSelectedModelLabel(null);
+  };
 
   const badgeVariant =
     result.status === "Legal"
@@ -31,14 +167,28 @@ export default function AxleLoadGvwCalculator() {
         ? "secondary"
         : "destructive";
 
+  const summaryText = [
+    `MoRTH Axle Load & GVW Check (ZAFTYS)`,
+    `Vehicle: ${result.config.label} | Legal GVW: ${result.legalGvwMt.toFixed(1)} MT`,
+    `Tare: ${tareMt} MT | Cargo: ${effectiveCargoMt.toFixed(2)} MT | Gross: ${result.grossLoadedMt.toFixed(2)} MT`,
+    `Status: ${result.status}`,
+    result.excessMt > 0
+      ? `Excess: ${result.excessMt.toFixed(2)} MT | Sec 194(1A) Fine Exposure: ₹${result.sec194FineInr.toLocaleString("en-IN")} + offloading`
+      : `Legal Headroom Remaining: ${result.remainingHeadroomMt.toFixed(2)} MT`,
+    result.legalUpgrade ? `Suggested Legal Upgrade: ${result.legalUpgrade.label} (${result.legalUpgrade.gvwMt} MT GVW)` : "",
+    `Check free: https://zaftys.com${paths.tools.axleLoadCalculator}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
   return (
     <ToolPageLayout
       slug="axle-load-gvw-calculator"
       name="India Axle Load & GVW Calculator"
       seoTitle="India Truck Axle Load & GVW Calculator (MoRTH Rules 2026) | ZAFTYS"
-      seoDescription="Check legal MoRTH GVW limits, net payload after tare, 5% tolerance & Section 194 overload fine risk for 6W to 18W rigid trucks and multi-axle trailers."
+      seoDescription="Check legal MoRTH GVW limits, axle group caps, net payload after tare, 5% tolerance & Section 194 overload fine risk for 6W to 18W rigid trucks and trailers."
       h1="India Truck Axle Load & GVW Limit Calculator (MoRTH)"
-      subtitle="Verify legal MoRTH Gross Vehicle Weight (GVW) caps, net payable payload after tare weight, 5% tolerance risk, and Section 194 Motor Vehicles Act overload fine exposure for 6-wheeler to 18-wheeler rigid trucks and multi-axle trailers."
+      subtitle="Verify legal MoRTH S.O. 3467(E) GVW caps, per-axle limits, weighbridge slips, 5% tolerance risk, and itemized Section 194(1A) overload penalties for 6W–18W rigid trucks and multi-axle tractor-trailers."
       conversionText="Track RC fitness, national permits, weighbridge slips, and compliance expiry alerts automatically inside ZAFTYS TMS (₹2,999/mo)."
       conversionCtaLabel="Explore ZAFTYS TMS"
       conversionCtaTo={paths.technology.tms}
@@ -46,15 +196,15 @@ export default function AxleLoadGvwCalculator() {
         {
           heading: "How MoRTH Axle Load & GVW Caps Work in India",
           paragraphs: [
-            "Under MoRTH notification S.O. 3467(E), Indian commercial trucks are governed by both total Gross Vehicle Weight (GVW) and per-axle load limits. Common rigid-truck ceilings are 18.5 MT (6-wheeler), 28 MT (10-wheeler / 3-axle Taurus), 35 MT (12-wheeler), 42 MT (14-wheeler), 47.5 MT (16-wheeler), and 49 MT (18-wheeler / 6-axle rigid). Multi-axle tractor-trailers reach up to 55 MT GVW on 6-axle combinations.",
-            "Remember that Net Legal Payload is always Legal GVW minus actual Unladen (Tare) Weight—and the RC book GVW and individual axle-group caps supersede general tables. Even if total gross weight passes the weighbridge, uneven loading (such as a single heavy steel coil placed too far forward or aft) can still violate axle-wise norms.",
+            "Under MoRTH notification S.O. 3467(E) as amended by S.O. 3881(E), Indian commercial trucks are governed by both total Gross Vehicle Weight (GVW/GCW) and per-axle load limits (Single Front Steer 7.0 MT, Single Rear Drive 11.5 MT, Tandem Rear 21.0 MT, Tridem 27.0 MT). Rigid truck ceilings are 18.5 MT (6W), 28 MT (10W), 35 MT (12W), 42 MT (14W), 47.5 MT (16W), and 49 MT (18W rigid ceiling). Semi-articulated tractor-trailers reach 39.5 MT (4A), 45.5 MT (46T 5A), 49 MT (5A 6×4), and 55 MT GCW (6A 22-wheeler max).",
+            "Net Legal Payload is always Legal GVW minus actual road-ready Unladen (Tare) Weight, which includes both the OEM chassis and fabricated load body or trailer. For example, a 55 MT 6-axle tractor-trailer has a combined unladen weight of ~13–15 MT (tractor ~7 MT + 40ft flatbed ~7 MT), allowing 40–42 MT of legal cargo. Always verify against the vehicle's RC book GVW and individual axle caps.",
           ],
         },
         {
           heading: "Section 194(1A) Overload Penalty Formula (Worked Example)",
           paragraphs: [
-            "Under Section 194(1A) of the amended Motor Vehicles Act, driving an overloaded goods vehicle attracts a minimum statutory fine of ₹20,000 plus ₹2,000 for every excess tonne (or part thereof), along with mandatory offloading of excess cargo at the owner's cost.",
-            "Example: A 10-wheeler Taurus (28.0 MT GVW) with 9.5 MT tare weight has 18.5 MT net legal payload. Loading 21.0 MT of cargo brings gross weight to 30.5 MT (2.5 MT excess), exposing the transporter to ₹20,000 + (3 × ₹2,000) = ₹26,000 in statutory fines plus detention and offloading risk.",
+            "Under Section 194(1A) of the amended Motor Vehicles Act, driving an overloaded goods vehicle attracts a minimum statutory fine of ₹20,000 plus ₹2,000 for every excess tonne (or part thereof), along with mandatory offloading of excess cargo at the owner's cost. Refusal to stop for weighing attracts ₹40,000 under Section 194(1B).",
+            "Example: A 10-wheeler Taurus (28.0 MT GVW) with 9.5 MT tare weight has 18.5 MT net legal payload. Loading 21.0 MT of cargo brings gross weight to 30.5 MT (2.5 MT excess), exposing the transporter to ₹20,000 + (3 × ₹2,000) = ₹26,000 in statutory fines plus detention and offloading risk, whereas switching to a 12-wheeler (35 MT GVW) makes the 21.0 MT load 100% legal.",
           ],
         },
       ]}
@@ -65,14 +215,24 @@ export default function AxleLoadGvwCalculator() {
             "Under MoRTH S.O. 3467(E), the maximum GVW for a 6-axle (18-wheeler) rigid truck is 49 tonnes (and up to 55 tonnes for a 6-axle tractor-trailer combination), subject to the individual vehicle's RC book endorsement.",
         },
         {
-          question: "How much can a 10-wheeler, 12-wheeler, and 14-wheeler truck legally carry?",
+          question: "How much can a 10-wheeler, 12-wheeler, 14-wheeler, and 55T trailer legally carry?",
           answer:
-            "After subtracting typical tare weight, a 10-wheeler (28T GVW) carries ~18–19 MT, a 12-wheeler (35T GVW) carries ~23–24 MT, and a 14-wheeler (42T GVW) carries ~28–29 MT.",
+            "After subtracting road-ready tare weight (chassis + body/trailer), a 10-wheeler (28T) carries ~18–19 MT, a 12-wheeler (35T) carries ~23.5–25 MT, a 14-wheeler (42T) carries ~29–30.5 MT, a 16-wheeler (47.5T) carries ~33–35 MT, and a 55T 6-axle tractor-trailer (~13–15 MT combined tare) carries 40–42 MT.",
         },
         {
           question: "Does the 5% tolerance mean overloading by 5% is legal?",
           answer:
-            "No. The 5% weighbridge tolerance is strictly for weighing-scale calibration variance—not a license to load 5% extra cargo. Enforcement squads and plant gates can still reject or penalize vehicles exceeding RC GVW.",
+            "No. The 5% weighbridge tolerance is strictly for weighing-scale calibration variance, not a license to load 5% extra cargo. Enforcement squads and plant gates can still reject or penalize vehicles exceeding RC GVW.",
+        },
+        {
+          question: "What is the penalty for refusing a highway weighbridge check?",
+          answer:
+            "Under Section 194(1B) of the Motor Vehicles Act (2019 amendment), refusing to stop and submit a vehicle for weighing carries a flat statutory fine of ₹40,000.",
+        },
+        {
+          question: "How does pneumatic suspension affect MoRTH axle limits?",
+          answer:
+            "MoRTH S.O. 3467(E) grants an additional 1 MT allowance per eligible rear axle fitted with factory pneumatic suspension, provided the higher GVW is endorsed on the vehicle's Registration Certificate (RC).",
         },
       ]}
       relatedLinks={[
@@ -81,80 +241,286 @@ export default function AxleLoadGvwCalculator() {
         { label: "32ft Container Load & CFT Calculator", to: paths.tools.container32ftCalculator, kind: "Tool" },
       ]}
     >
-      <div className="grid gap-8 lg:grid-cols-2">
-        <div className="space-y-4">
-          <h2 className="font-heading text-lg font-bold text-navy">1. Vehicle & Load Inputs</h2>
-          <div className="space-y-3">
-            <div>
-              <label className="mb-1 block text-xs font-semibold text-navy">Axle / Wheeler Configuration</label>
-              <select
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                value={configId}
-                onChange={(e) => handleConfigChange(e.target.value)}
+      <div className="space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap gap-1.5">
+            <Button
+              type="button"
+              size="sm"
+              variant={category === "All" ? "default" : "outline"}
+              onClick={() => handleCategoryChange("All")}
+            >
+              All Vehicles ({morthAxleConfigs.length})
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant={category === "LCV / ICV & Containers" ? "default" : "outline"}
+              onClick={() => handleCategoryChange("LCV / ICV & Containers")}
+            >
+              LCV / ICV &amp; 32ft
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant={category === "Rigid Truck" ? "default" : "outline"}
+              onClick={() => handleCategoryChange("Rigid Truck")}
+            >
+              Rigid (6W-18W)
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant={category === "Tractor-Trailer" ? "default" : "outline"}
+              onClick={() => handleCategoryChange("Tractor-Trailer")}
+            >
+              Trailers (30.5T-55T)
+            </Button>
+          </div>
+          <ToolActionBar
+            toolSlug="axle-load-gvw-calculator"
+            summaryText={summaryText}
+            onReset={resetAll}
+          />
+        </div>
+
+        <div className="grid gap-8 lg:grid-cols-2">
+          <div className="space-y-4">
+            <h2 className="font-heading text-lg font-bold text-navy">1. Vehicle &amp; Load Inputs</h2>
+            <div className="space-y-3">
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-navy">
+                  Vehicle / Axle Configuration
+                </label>
+                <select
+                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  value={configId}
+                  onChange={(e) => handleConfigChange(e.target.value)}
+                >
+                  {groupedConfigs.map((group) => (
+                    <optgroup key={group.label} label={group.label}>
+                      {group.items.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.label} ({c.gvwMt} MT GVW)
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+              </div>
+
+              {/* Plan vs Weighbridge Reverse-Check Toggle */}
+              <div className="flex gap-2">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={mode === "plan" ? "default" : "outline"}
+                  className="flex-1 text-xs"
+                  onClick={() => setMode("plan")}
+                >
+                  Plan Load (Tare + Cargo)
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={mode === "weighbridge" ? "default" : "outline"}
+                  className="flex-1 text-xs"
+                  onClick={() => setMode("weighbridge")}
+                >
+                  Verify Weighbridge Gross Slip
+                </Button>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-navy">
+                    Unladen / Tare Weight (MT)
+                  </label>
+                  <Input
+                    type="number"
+                    step="0.5"
+                    min={1}
+                    value={tareMt || ""}
+                    onChange={(e) => setTareMt(Number(e.target.value))}
+                  />
+                  <p className="mt-1 text-[10px] text-muted-foreground">
+                    Typical band: {result.config.tareBandLabel}
+                  </p>
+                </div>
+                {mode === "plan" ? (
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-navy">
+                      Planned Cargo Weight (MT)
+                    </label>
+                    <Input
+                      type="number"
+                      step="0.5"
+                      min={0}
+                      value={cargoMt || ""}
+                      onChange={(e) => setCargoMt(Number(e.target.value))}
+                    />
+                  </div>
+                ) : (
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-navy">
+                      Weighbridge Gross Weight (MT)
+                    </label>
+                    <Input
+                      type="number"
+                      step="0.5"
+                      min={1}
+                      value={grossSlipMt || ""}
+                      onChange={(e) => setGrossSlipMt(Number(e.target.value))}
+                    />
+                    {grossBelowTare && (
+                      <p className="mt-1 text-[10px] font-semibold text-red-600">
+                        Gross weighbridge weight cannot be less than Tare ({tareMt} MT).
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-navy">
+                    Registered RC GVW / GCW Override (MT, Optional)
+                  </label>
+                  <Input
+                    type="number"
+                    step="0.5"
+                    min={1}
+                    placeholder={`Default MoRTH: ${result.morthCeilingMt.toFixed(1)} MT`}
+                    value={rcGvwOverride}
+                    onChange={(e) => setRcGvwOverride(e.target.value)}
+                  />
+                  <p className="mt-1 text-[10px] text-muted-foreground">
+                    Permitted Gross = MIN(RC GVW, MoRTH ceiling {result.morthCeilingMt.toFixed(1)} MT).
+                  </p>
+                  {result.rcCappedByMorth && (
+                    <p className="mt-0.5 text-[10px] font-semibold text-amber-700">
+                      RC entry capped at MoRTH statutory ceiling ({result.morthCeilingMt.toFixed(1)} MT).
+                    </p>
+                  )}
+                </div>
+                {selectedModelLabel && (
+                  <div className="flex items-center rounded-lg border border-primary/25 bg-primary/5 px-3 py-2 text-xs text-navy">
+                    <div>
+                      <span className="text-[10px] font-bold uppercase text-primary">
+                        Loaded Model Reference
+                      </span>
+                      <p className="font-semibold">{selectedModelLabel}</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <label
+                className={`flex items-center gap-2.5 rounded-lg border border-border bg-slate-50 p-3 text-xs font-medium text-navy ${
+                  result.config.pneumaticBonusMt === 0 ? "opacity-60" : ""
+                }`}
               >
-                {morthAxleConfigs.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.label} — {c.gvwMt} MT GVW
-                  </option>
-                ))}
-              </select>
+                <input
+                  type="checkbox"
+                  checked={pneumatic}
+                  disabled={result.config.pneumaticBonusMt === 0}
+                  onChange={(e) => setPneumatic(e.target.checked)}
+                  className="h-4 w-4 rounded border-navy/30"
+                />
+                {result.config.pneumaticBonusMt === 0
+                  ? "Pneumatic bonus N/A (already at MoRTH ceiling or LCV/ICV class)"
+                  : "Factory-fitted Pneumatic Suspension (+1 MT where RC-endorsed, subject to 49T/55T cap)"}
+              </label>
+
+              <AxleSchematicSvg config={result.config} effectiveGvwMt={result.legalGvwMt} />
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Unladen / Tare Weight (MT)</label>
-                <Input type="number" step="0.5" min={1} value={tareMt} onChange={(e) => setTareMt(Number(e.target.value))} />
+          </div>
+
+          <div className="space-y-4 rounded-xl border border-navy/15 bg-slate-50 p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-heading text-lg font-bold text-navy">2. Compliance Verdict</h2>
+              <Badge variant={badgeVariant}>{result.status}</Badge>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="rounded-lg bg-white p-3.5 shadow-sm">
+                <p className="text-[11px] font-medium text-muted-foreground">Legal MoRTH GVW Cap</p>
+                <p className="mt-1 font-heading text-xl font-bold text-navy">
+                  {result.legalGvwMt.toFixed(1)} MT
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  Net legal payload: {result.netLegalPayloadMt.toFixed(1)} MT
+                </p>
               </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Planned Cargo Weight (MT)</label>
-                <Input type="number" step="0.5" min={0} value={cargoMt} onChange={(e) => setCargoMt(Number(e.target.value))} />
+              <div className="rounded-lg bg-white p-3.5 shadow-sm">
+                <p className="text-[11px] font-medium text-muted-foreground">Gross Loaded Weight</p>
+                <p className="mt-1 font-heading text-xl font-bold text-navy">
+                  {result.grossLoadedMt.toFixed(1)} MT
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {result.excessMt > 0
+                    ? `Excess: +${result.excessMt.toFixed(2)} MT`
+                    : `Headroom: ${result.remainingHeadroomMt.toFixed(2)} MT left`}
+                </p>
               </div>
             </div>
-            <label className="flex items-center gap-2.5 rounded-lg border border-border bg-slate-50 p-3 text-xs font-medium text-navy">
-              <input
-                type="checkbox"
-                checked={pneumatic}
-                onChange={(e) => setPneumatic(e.target.checked)}
-                className="h-4 w-4 rounded border-navy/30"
-              />
-              Factory-fitted Pneumatic Suspension (+1 MT allowance where endorsed on RC)
-            </label>
+
+            <div className="rounded-lg bg-white p-4 shadow-sm text-xs space-y-2">
+              <div className="flex justify-between border-b pb-2">
+                <span className="text-muted-foreground">5% Weighbridge Calibration Cap</span>
+                <strong className="text-navy">{result.toleranceCapMt.toFixed(2)} MT</strong>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Sec 194(1A) Base Statutory Fine</span>
+                <strong className="text-navy">₹{result.baseFineInr.toLocaleString("en-IN")}</strong>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">
+                  Excess Tonnage Fine (₹2,000 × {Math.ceil(result.excessMt)} MT)
+                </span>
+                <strong className="text-navy">₹{result.excessFineInr.toLocaleString("en-IN")}</strong>
+              </div>
+              <div className="flex justify-between border-t pt-2 text-sm">
+                <span className="font-semibold text-navy">Total Indicative Fine Exposure</span>
+                <strong
+                  className={
+                    result.status === "Overloaded (Sec 194 Fine Exposure)"
+                      ? "text-red-600"
+                      : result.status.startsWith("Within")
+                        ? "text-amber-700"
+                        : "text-emerald-700"
+                  }
+                >
+                  {result.status === "Legal"
+                    ? "₹0 (Compliant)"
+                    : result.status.startsWith("Within")
+                      ? `₹0 (within 5% tol.) / ₹${result.sec194FineInr.toLocaleString("en-IN")} if strict`
+                      : `₹${result.sec194FineInr.toLocaleString("en-IN")} + offloading`}
+                </strong>
+              </div>
+            </div>
+
+            {result.legalUpgrade && (
+              <div className="rounded-lg border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-950">
+                <p className="font-bold uppercase tracking-wider text-amber-800">
+                  Recommended Legal Truck Upgrade
+                </p>
+                <p className="mt-1 leading-relaxed">
+                  Switch to a <strong>{result.legalUpgrade.label}</strong> ({result.legalUpgrade.gvwMt} MT
+                  GVW, ~{(result.legalUpgrade.gvwMt - result.legalUpgrade.typicalTareMt).toFixed(1)} MT net
+                  payload) to carry <strong>{effectiveCargoMt.toFixed(1)} MT</strong> legally with ₹0 overload
+                  fine risk.
+                </p>
+              </div>
+            )}
           </div>
         </div>
 
-        <div className="space-y-4 rounded-xl border border-navy/15 bg-slate-50 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-heading text-lg font-bold text-navy">2. Compliance Verdict</h2>
-            <Badge variant={badgeVariant}>{result.status}</Badge>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-lg bg-white p-3.5 shadow-sm">
-              <p className="text-[11px] font-medium text-muted-foreground">Legal MoRTH GVW Cap</p>
-              <p className="mt-1 font-heading text-xl font-bold text-navy">{result.legalGvwMt.toFixed(1)} MT</p>
-              <p className="text-xs text-muted-foreground">Net legal payload: {result.netLegalPayloadMt.toFixed(1)} MT</p>
-            </div>
-            <div className="rounded-lg bg-white p-3.5 shadow-sm">
-              <p className="text-[11px] font-medium text-muted-foreground">Gross Loaded Weight</p>
-              <p className="mt-1 font-heading text-xl font-bold text-navy">{result.grossLoadedMt.toFixed(1)} MT</p>
-              <p className="text-xs text-muted-foreground">
-                Excess: {result.excessMt > 0 ? `${result.excessMt.toFixed(2)} MT` : "0 MT (Safe)"}
-              </p>
-            </div>
-          </div>
-
-          <div className="rounded-lg bg-white p-4 shadow-sm text-sm">
-            <div className="flex justify-between border-b pb-2">
-              <span className="text-muted-foreground">5% Weighbridge Tolerance Cap</span>
-              <strong className="text-navy">{result.toleranceCapMt.toFixed(2)} MT</strong>
-            </div>
-            <div className="mt-2 flex justify-between">
-              <span className="text-muted-foreground">Indicative Sec 194(1A) Fine Exposure</span>
-              <strong className={result.sec194FineInr > 0 ? "text-red-600" : "text-emerald-700"}>
-                {result.sec194FineInr > 0 ? `₹${result.sec194FineInr.toLocaleString("en-IN")} + offloading` : "₹0 (Compliant)"}
-              </strong>
-            </div>
-          </div>
-        </div>
+        {/* Filterable Indian Truck, Tractor & Trailer GVW Master Directory */}
+        <TruckMasterBrowser
+          onSelectTruck={handleSelectMasterTruck}
+          actionLabel="Load in Calc"
+        />
       </div>
     </ToolPageLayout>
   );

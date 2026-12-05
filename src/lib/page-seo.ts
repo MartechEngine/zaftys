@@ -113,7 +113,12 @@ export const pageSeo = {
       "Practical India FTL guides: TMS beyond GPS, steel coil and cement windows, axle/GVW, spot vs dedicated, plant detention, ePOD/e-Way Bill, and container trucking.",
   },
   resources: {
-    title: "Free Logistics Tools, Calculators & Resources India | ZAFTYS",
+    title: "Resources | Free Tools, Blog & Market Reports | ZAFTYS",
+    description:
+      "ZAFTYS Resources hub: open free no-login logistics calculators, operations blogs, and institutional market reports for Indian freight teams.",
+  },
+  freeTools: {
+    title: "Free Logistics Tools & Calculators India | ZAFTYS",
     description:
       "Free no-login Indian logistics tools: Online LR/Bilty PDF Maker, 32ft SXL/MXL Load Calculator, Axle GVW Checker, Diesel Escalation & Freight Rate Calculators.",
   },

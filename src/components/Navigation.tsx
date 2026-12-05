@@ -13,6 +13,7 @@ function pathMatches(pathname: string, path: string): boolean {
   if (path === paths.reports && pathname.startsWith("/reports/")) return true;
   if (path === paths.industries && pathname.startsWith("/industries/")) return true;
   if (path === paths.resources && pathname.startsWith("/resources/")) return true;
+  if (path === paths.freeTools && pathname.startsWith("/free-tools")) return true;
   if (path === paths.logistics.hub && pathname.startsWith("/logistics/")) return true;
   if (path === paths.network.hub && pathname.startsWith("/network/")) return true;
   if (path === paths.intelligence.hub && pathname.startsWith("/intelligence/")) return true;
@@ -48,7 +49,8 @@ function dropdownIsActive(pathname: string, group: NavDropdown): boolean {
   if (group.id === "resources") {
     return (
       group.items.some((item) => pathMatches(pathname, item.path)) ||
-      pathname.startsWith("/resources/")
+      pathname.startsWith("/resources/") ||
+      pathname.startsWith("/free-tools")
     );
   }
 

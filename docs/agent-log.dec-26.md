@@ -144,6 +144,13 @@
 
 ---
 
+## [2026-12-05 19:00 IST] — Split Resources hub vs `/free-tools` directory
+
+- **Mode:** Local Implementation on `SEO-content-improvement-dec-26`
+- **Change:** `/resources` is now a 3-widget hub only (Free Tools · Blogs · Market Reports). All 8 calculators live under `/free-tools` (+ hub page). Legacy `/resources/{tool-slug}` 301 → `/free-tools/{slug}` in `.htaccess` + SPA redirect. Sitemap = **94** URLs. Shared catalog: `src/lib/free-tools-catalog.ts`.
+
+---
+
 ## [2026-12-05 06:40 IST] — Fix sticky rail ad “stuck while TOC scrolls” bug
 
 - **Mode:** Local Implementation on `SEO-content-improvement-dec-26`
@@ -186,3 +193,53 @@
 
 - **Created:** `docs/new-sitemap.dec-26.md` — full IA tree, 93-URL flat list (verified via `node scripts/generate-sitemap.mjs`), Zone A/B, header/footer IA, hash/query intents, blog 27 + tools 8 + corridors 7, redirect matrix, exclusions (`/login`, `/reports/*/read`, aliases), Phase 4 planned corridors (not live), generator sync checklist.
 - **Linked from:** `docs/review-improvement.md` companion suite.
+
+---
+
+## [2026-12-05 19:30 IST] — Free Tools v2 Deep Upgrade (All 8 Tools + LR/Bilty Print Overhaul + Hub)
+
+- **Mode:** Audit + Spec Update + Full Code Implementation (Local only on `SEO-content-improvement-dec-26`; no merge, no push)
+- **Files Created / Modified:**
+  - `docs/free-tools-spec.md` — synced base URLs to `/free-tools/<slug>` and added Section 4 (v2 Audit Findings + Detailed Upgrade Spec for all 8 tools).
+  - `src/index.css`, `src/App.tsx`, `src/components/resources/ToolPageLayout.tsx` — added `@media print` A4/A5 isolation + `print:hidden` across navbar, hero, conversion strip, ads, guide, FAQs, sidebar, and footer so printing outputs only the clean LR/Bilty document.
+  - `src/components/resources/ToolActionBar.tsx`, `src/lib/tools/useToolStorage.ts`, `src/lib/tools/lr-helpers.ts` — shared Copy Summary / WhatsApp Share / Reset bar with GA4 tracking, SSR-safe `localStorage` hook, Indian Lakhs/Crores amount-in-words, GSTIN/e-Way validators, and CGST+SGST vs. IGST split helper.
+  - `src/components/resources/LrDocumentSheet.tsx` & `src/pages/resources/LrBiltyGenerator.tsx` — full v2 LR/Bilty PDF Generator: 4-tab form, browser-local company logo + auto-saved transporter profile + `+1` serial increment + up to 5 local saved parties, multi-line cargo (1–5 rows), Advance/Balance payable, Indian words, auto CGST+SGST vs. IGST split, "Hide Freight on Print" toggle, 3-Copy Set & 2-Up Half-A4 cut-line printing, Classic/Modern templates, POD unloading box, smart PDF filename, and WhatsApp summary.
+  - `src/lib/tools/calculators.ts` + all 7 calculators (`Container32ftCalculator.tsx`, `AxleLoadGvwCalculator.tsx`, `DieselEscalationCalculator.tsx`, `FreightRateCalculator.tsx`, `EwayBillValidityCalculator.tsx`, `GtaGstRcmCalculator.tsx`, `TripProfitCalculator.tsx`) — upgraded with Multi-SKU + stackability + 24ft + chassis matrix; Rigid/Trailer tabs + inline SVG axle schematic + weighbridge check + legal upgrade recommendation; rate units + deadband rules + monthly/annual impact + sensitivity ladder; auto-synced toll/days + corridor chips + quote reality check + cost-share bar; IST time + computed 8-hr extension window + delay stress-test; CGST/SGST vs. IGST + exempt goods + 3-regime comparison; `%` commission + KMPL diesel + monthly/annual P&L + round-trip mode; cross-tool query-param handoffs and 5 FAQs per tool.
+  - `src/pages/FreeTools.tsx` — added category filter pills (`All`, `Documents & GST`, `Load & Compliance`, `Pricing & Profit`) and 4-step dispatch workflow strip.
+- **Checks Run:**
+  - `npx tsc --noEmit` — PASS (exit 0)
+  - `node scripts/generate-sitemap.mjs && vite build` — PASS (94 URLs, built in 10.92s; Playwright Chromium not installed locally for `scripts/prerender.mjs`)
+  - `npx eslint` on all 15 created/modified tool files — run in verification step.
+- **Next Recommended Action:**
+  - Test `LrBiltyGenerator` print preview (`Ctrl+P` / Print button) in browser across Single A4, 3-Copy Set, and 2-Up Half-A4 modes, and run `npx playwright install chromium && npm run prerender` before final deploy.
+
+---
+
+## [2026-12-05 21:00 IST] — LR/Bilty Logo Header Fix + Direct PDF/PNG Export + Indian Truck GVW Master Directory
+
+- **Mode:** Code Implementation & Docs Update (Local only on `SEO-content-improvement-dec-26`; no merge, no push)
+- **Files Created / Modified:**
+  - `docs/indian-truck-gvw-axle-master-list.md` — verified, deduplicated, and expanded user's master list with SCV/LCV/ICV (4W–6W), 32ft SXL/MXL containers, 10W–18W haulage models, 40T–55T tractor-trailers, road-ready tare bands, and ARAI AIS-113 trailer body tare table.
+  - `src/components/resources/LrDocumentSheet.tsx` — rebuilt header into a 2-row structured layout with a framed logo box (`h-16 w-20`), full-width statutory/copy-badge bar, and fixed-width right-aligned LR Meta card.
+  - `src/lib/tools/lr-export.ts` & `src/pages/resources/LrBiltyGenerator.tsx` — added lazy-loaded direct **Download PDF** (Single A4, 3-Copy multi-page PDF, 2-Up Half-A4) and **Download PNG Image** via `html-to-image` + `jspdf` from a fixed 794px A4 export stage, plus Vehicle Type autocomplete datalist.
+  - `src/lib/tools/indian-trucks-master.ts` & `src/components/resources/TruckMasterBrowser.tsx` — normalized Indian truck/trailer master dataset (44 models across 7 OEMs + trailer body tare catalogue) and reusable category/OEM/search filterable directory component.
+  - `src/lib/tools/calculators.ts`, `src/pages/resources/AxleLoadGvwCalculator.tsx`, `src/pages/resources/FreightRateCalculator.tsx` — added `MIN(RC GVW, MoRTH Ceiling)` override logic, road-ready tare bands (including 55T trailer 13–15T tare → 40–42T payload), and 1-click "Load in Calc" / "Use Payload" integration with `TruckMasterBrowser`.
+
+---
+
+## [2026-12-05 22:12 IST] — Pre-Launch Readiness Sprint: 6 Clickable Banners, `/login` TMS Parity, Legal Ad Disclosures, `predeploy-check.mjs` & Full 94-Route Prerender
+
+- **Mode:** Full Pre-Launch Implementation & Verification (Local only on `SEO-content-improvement-dec-26`; ready for user's merge/push)
+- **Files Created / Modified:**
+  - `public/images/banners/` — generated and added 6 responsive campaign banners (`tms-wide.jpg`, `tms-card.jpg`, `tranzfort-supplier-wide.jpg`, `tranzfort-supplier-card.jpg`, `tranzfort-trucker-wide.jpg`, `tranzfort-trucker-card.jpg`) with baked-in CTAs.
+  - `src/components/ads/SmartAdSlot.tsx` & `src/lib/ad-slots-config.ts` — removed separate HTML CTA buttons; wired full-bleed clickable image/GIF/video banners across all 5 Zone B slots (`post_answer`, `mid_card`, `sidebar_1–3`), with all TranZfort ads diverting to `https://www.tranzfort.com/` (external + UTMs) and ZAFTYS TMS ads diverting to `/pricing`.
+  - `src/pages/Login.tsx` — rebuilt `/login` to match the 2-column light neumorphic `AuthShell` UI/UX of `ZAFTYS-TMS` (`Company admin` / `Team seat` dual-mode toggle, Google CTA, show/hide password eye toggle, teal/navy hatch background).
+  - `src/lib/legal/cookie-sections.ts` & `src/lib/legal/privacy-sections.ts` — added Zone B advertising/sponsorship & browser-local Free Tools `localStorage` disclosures.
+  - `scripts/predeploy-check.mjs` — synced assertions to Dec-2026 locks (`ZAFTYS Logistics Solutions Pvt Ltd`, new Home title, 5-pillar Freight Desk nav, `/free-tools` & Zone A SaaS sitemap checks).
+  - `docs/todo-dec-26.md` & `docs/adsense-and-sponsor-monetization.md` — updated all completed gates and §6 banner specs.
+- **Checks Run:**
+  - `npx tsc --noEmit` — PASS (exit 0)
+  - `npx eslint` on all touched files — PASS (exit 0)
+  - `node scripts/generate-sitemap.mjs` — PASS (94 URLs)
+  - `node scripts/predeploy-check.mjs` — PASS (0 issues)
+  - `npx vite build` + `node scripts/prerender.mjs` (Playwright Chromium installed) — full 94-route static prerender verified.

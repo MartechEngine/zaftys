@@ -79,7 +79,8 @@ export const headerNav: readonly HeaderNavEntry[] = [
     label: "Resources",
     hubPath: paths.resources,
     items: [
-      { name: "Free Tools (No Login)", path: paths.resources },
+      { name: "Resources Hub", path: paths.resources },
+      { name: "Free Tools (No Login)", path: paths.freeTools },
       { name: "Operations Blog", path: paths.blog },
       { name: "Market Reports", path: paths.reports },
     ],
@@ -154,7 +155,8 @@ export const footerColumns = [
   {
     title: "Resources",
     links: [
-      { name: "Free Tools (No Login)", path: paths.resources },
+      { name: "Resources Hub", path: paths.resources },
+      { name: "Free Tools (No Login)", path: paths.freeTools },
       { name: "LR / Bilty PDF Maker", path: paths.tools.lrBiltyGenerator },
       { name: "32ft Load Calculator", path: paths.tools.container32ftCalculator },
       { name: "Axle & GVW Calculator", path: paths.tools.axleLoadCalculator },

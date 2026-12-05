@@ -3,7 +3,7 @@
 **Status:** Locked inventory for branch `SEO-content-improvement-dec-26`  
 **Canonical host:** `https://zaftys.com` (never `www`, never `http`)  
 **Generator:** `node scripts/generate-sitemap.mjs` → `public/sitemap.xml`  
-**Verified count (5 Dec 2026):** **93** `<url>` entries  
+**Verified count (5 Dec 2026 evening):** **94** `<url>` entries (`/free-tools` hub added; tools moved off `/resources/*`)  
 **Source locks:** `src/lib/site-paths.ts` · `src/App.tsx` · `public/.htaccess` · `src/lib/nav-config.ts` · `src/lib/page-seo.ts` · `scripts/prerender.mjs`  
 **Companions:** [`review-improvement.md`](./review-improvement.md) · [`page-copy-and-ia-blueprint.md`](./page-copy-and-ia-blueprint.md) · [`Geo-SEO.md`](./Geo-SEO.md) · [`todo-dec-26.md`](./todo-dec-26.md) · [`product-visuals-and-positioning-review-dec-26.md`](./product-visuals-and-positioning-review-dec-26.md)
 
@@ -103,15 +103,17 @@ https://zaftys.com/
 │       └── /intelligence/ai  →  301 /nancy-ai   (NOT in sitemap)
 │
 ├── RESOURCES (header: Resources ▾) · Zone B
-│   ├── /resources                       Free tools hub
-│   ├── /resources/lr-bilty-generator
-│   ├── /resources/32ft-container-load-calculator
-│   ├── /resources/axle-load-gvw-calculator
-│   ├── /resources/diesel-escalation-calculator
-│   ├── /resources/freight-rate-calculator
-│   ├── /resources/eway-bill-validity-calculator
-│   ├── /resources/gta-gst-rcm-calculator
-│   ├── /resources/trip-profit-calculator
+│   ├── /resources                       Hub only: Free Tools · Blogs · Market Reports widgets
+│   ├── /free-tools                      Free tools directory (all 8 tools)
+│   ├── /free-tools/lr-bilty-generator
+│   ├── /free-tools/32ft-container-load-calculator
+│   ├── /free-tools/axle-load-gvw-calculator
+│   ├── /free-tools/diesel-escalation-calculator
+│   ├── /free-tools/freight-rate-calculator
+│   ├── /free-tools/eway-bill-validity-calculator
+│   ├── /free-tools/gta-gst-rcm-calculator
+│   ├── /free-tools/trip-profit-calculator
+│   │   └── legacy /resources/{tool-slug} → 301 /free-tools/{slug}
 │   ├── /blog                            Hub
 │   │   └── /blog/{27-slugs}             see §5
 │   └── /reports                         Hub

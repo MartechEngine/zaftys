@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { adSlotsConfig, type AdSlotId } from "@/lib/ad-slots-config";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
@@ -26,7 +26,7 @@ const minHeightBySlot: Record<AdSlotId, string> = {
 /**
  * Zone B monetization & house-CTA slot with fixed CLS min-height reservation.
  * Mobile: always inline in-flow (never fixed/stuck at screen bottom).
- * STRICTLY for Zone B (/resources/*, /blog/*, /reports/*). Never render on Zone A.
+ * STRICTLY for Zone B (/free-tools/*, /resources, /blog/*, /reports/*). Never render on Zone A.
  */
 export function SmartAdSlot({ slotId, className, compact = false }: SmartAdSlotProps) {
   const config = adSlotsConfig[slotId];
@@ -43,6 +43,7 @@ export function SmartAdSlot({ slotId, className, compact = false }: SmartAdSlotP
     trackEvent("sponsor_slot_click", {
       slot_id: slotId,
       sponsor_id: creative.id,
+      target_url: creative.href,
     });
   };
 
@@ -72,60 +73,125 @@ export function SmartAdSlot({ slotId, className, compact = false }: SmartAdSlotP
     );
   }
 
-  return (
-    <aside
-      aria-label={label}
-      className={cn(
-        "relative rounded-xl border border-navy/15 bg-white shadow-sm transition-colors hover:border-navy/30",
-        sidebar ? "my-0 flex flex-col justify-between p-4" : "my-5 p-5 md:my-6 md:p-6",
-        minHeightBySlot[slotId],
-        className,
-      )}
-    >
-      <div
-        className={cn(
-          "flex flex-1 flex-col justify-between gap-3.5",
-          !sidebar && "sm:flex-row sm:items-center sm:gap-4",
-        )}
+  // Full-bleed clickable image / animated WebP / GIF / silent video banner (no extra text or CTA button)
+  if (creative.media) {
+    const { media } = creative;
+    const useCardOnly = isSidebarSlot(slotId) && !className?.includes("min-h-[215px]");
+    const mediaNode =
+      media.kind === "video" ? (
+        <video
+          src={useCardOnly ? media.cardSrc : media.wideSrc}
+          poster={useCardOnly ? media.posterCardSrc : media.posterWideSrc}
+          autoPlay
+          loop
+          muted
+          playsInline
+          aria-label={media.alt}
+          className="block h-full w-full object-cover"
+        />
+      ) : useCardOnly ? (
+        <img
+          src={media.cardSrc}
+          alt={media.alt}
+          width={600}
+          height={500}
+          loading="lazy"
+          decoding="async"
+          className="block h-full w-full object-cover"
+        />
+      ) : (
+        <picture className="block h-full w-full">
+          <source media="(min-width: 640px)" srcSet={media.wideSrc} />
+          <img
+            src={media.cardSrc}
+            alt={media.alt}
+            width={1456}
+            height={200}
+            loading="lazy"
+            decoding="async"
+            className="block h-full w-full object-cover"
+          />
+        </picture>
+      );
+
+    const frameClasses = cn(
+      "group relative block w-full overflow-hidden rounded-xl border border-navy/15 bg-navy shadow-sm transition-[box-shadow,border-color] hover:border-navy/40 hover:shadow-md",
+      sidebar ? "my-0" : "my-5 md:my-6",
+      useCardOnly ? "aspect-[4/3]" : "aspect-[4/3] sm:aspect-[1456/200]",
+      className,
+    );
+
+    const microBadge = (
+      <span className="pointer-events-none absolute right-2 top-2 z-10 rounded bg-navy/75 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-white/95 backdrop-blur-sm">
+        {config.mode === "sponsor" ? "Sponsored" : "Ad"}
+      </span>
+    );
+
+    return creative.external ? (
+      <a
+        href={creative.href}
+        target="_blank"
+        rel="sponsored noopener noreferrer"
+        aria-label={media.alt}
+        onClick={handleClick}
+        className={frameClasses}
       >
-        <div className="space-y-1.5">
-          <span className="inline-block rounded bg-surface px-2 py-0.5 text-[10px] font-heading font-bold uppercase tracking-wider text-navy/75 border border-border">
-            {label}
-          </span>
-          <h3 className="font-heading text-sm font-bold leading-snug text-navy md:text-base">
-            {creative.headline}
-          </h3>
-          <p className="text-xs leading-relaxed text-navy/75">{creative.body}</p>
-        </div>
-        <div className="shrink-0 pt-1 sm:pt-0">
-          {creative.external ? (
-            <a
-              href={creative.href}
-              target="_blank"
-              rel="sponsored noopener noreferrer"
-              onClick={handleClick}
-              className={cn(
-                "inline-flex items-center justify-center gap-1.5 rounded-lg bg-navy px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-light",
-                sidebar && "w-full",
-              )}
-            >
-              {creative.ctaLabel} <ArrowRight size={13} />
-            </a>
-          ) : (
-            <Link
-              to={creative.href}
-              onClick={handleClick}
-              className={cn(
-                "inline-flex items-center justify-center gap-1.5 rounded-lg bg-navy px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-light",
-                sidebar && "w-full",
-              )}
-            >
-              {creative.ctaLabel} <ArrowRight size={13} />
-            </Link>
-          )}
-        </div>
-      </div>
-    </aside>
+        {microBadge}
+        {mediaNode}
+      </a>
+    ) : (
+      <Link
+        to={creative.href}
+        aria-label={media.alt}
+        onClick={handleClick}
+        className={frameClasses}
+      >
+        {microBadge}
+        {mediaNode}
+      </Link>
+    );
+  }
+
+  // Fallback clickable card when image/video asset is not yet added (no separate CTA button)
+  const fallbackContent = (
+    <div className="space-y-1.5">
+      <span className="inline-block rounded border border-border bg-surface px-2 py-0.5 text-[10px] font-heading font-bold uppercase tracking-wider text-navy/75">
+        {label}
+      </span>
+      <h3 className="font-heading text-sm font-bold leading-snug text-navy md:text-base">
+        {creative.headline}
+      </h3>
+      <p className="text-xs leading-relaxed text-navy/75">{creative.body}</p>
+    </div>
+  );
+
+  const fallbackClasses = cn(
+    "relative block rounded-xl border border-navy/15 bg-white shadow-sm transition-[border-color,box-shadow] hover:border-navy/35 hover:shadow-md",
+    sidebar ? "my-0 flex flex-col justify-center p-4" : "my-5 p-5 md:my-6 md:p-6",
+    minHeightBySlot[slotId],
+    className,
+  );
+
+  return creative.external ? (
+    <a
+      href={creative.href}
+      target="_blank"
+      rel="sponsored noopener noreferrer"
+      aria-label={creative.headline}
+      onClick={handleClick}
+      className={fallbackClasses}
+    >
+      {fallbackContent}
+    </a>
+  ) : (
+    <Link
+      to={creative.href}
+      aria-label={creative.headline}
+      onClick={handleClick}
+      className={fallbackClasses}
+    >
+      {fallbackContent}
+    </Link>
   );
 }
 
@@ -206,12 +272,20 @@ const MOBILE_LOOP_SLIDES: readonly { key: string; slotId: AdSlotId }[] = [
 ];
 
 /**
- * Dedicated Mobile/Tablet (< xl) inline 3-ad horizontal carousel widget.
- * - Placed ONCE per page inside the blog/tool body (never fixed/stuck at screen bottom).
+ * Inline 3-ad horizontal carousel widget.
+ * - Placed ONCE per page (never fixed/stuck at screen bottom).
  * - Vertically scrollable with the page; internally horizontally scrollable in a seamless infinite loop.
  * - Auto-scrolls forward through all 3 slides continuously while visible, pausing on touch/interaction.
+ * - `visibility="mobile"` (default): hidden at xl+ so desktop article rails own the inventory.
+ * - `visibility="always"`: show on all breakpoints (Zone B listing hubs).
  */
-export function MobileHorizontalAdCarousel({ className }: { className?: string }) {
+export function MobileHorizontalAdCarousel({
+  className,
+  visibility = "mobile",
+}: {
+  className?: string;
+  visibility?: "mobile" | "always";
+}) {
   const count = MOBILE_CAROUSEL_SLOTS.length;
   const wrapperRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -367,7 +441,8 @@ export function MobileHorizontalAdCarousel({ className }: { className?: string }
       ref={wrapperRef}
       aria-label="Sponsored highlights carousel"
       className={cn(
-        "xl:hidden my-7 rounded-2xl border border-navy/15 bg-slate-50/90 p-3.5 shadow-sm",
+        "my-7 rounded-2xl border border-navy/15 bg-slate-50/90 p-3.5 shadow-sm",
+        visibility === "mobile" && "xl:hidden",
         className,
       )}
     >
@@ -433,7 +508,7 @@ export function MobileHorizontalAdCarousel({ className }: { className?: string }
       >
         {MOBILE_LOOP_SLIDES.map(({ key, slotId }) => (
           <div key={key} className="w-full shrink-0 snap-center">
-            <SmartAdSlot slotId={slotId} compact className="h-full min-h-[215px]" />
+            <SmartAdSlot slotId={slotId} compact className="h-full min-h-[215px] sm:min-h-0" />
           </div>
         ))}
       </div>

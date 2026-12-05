@@ -23,7 +23,7 @@ const documentsFaqs = [
   {
     question: "Can I generate an LR PDF right now without creating an account?",
     answer:
-      "Yes. Use our Free Online LR / Bilty PDF Maker under /resources/lr-bilty-generator with zero login. Everything runs locally in your browser.",
+      "Yes. Use our Free Online LR / Bilty PDF Maker under /free-tools/lr-bilty-generator with zero login. Everything runs locally in your browser.",
   },
 ] as const;
 
@@ -124,7 +124,7 @@ export default function Documents() {
               <thead>
                 <tr className="border-b border-border text-navy">
                   <th className="py-3 pr-4">Capability</th>
-                  <th className="py-3 pr-4">Free LR Maker (`/resources`)</th>
+                  <th className="py-3 pr-4">Free LR Maker (`/free-tools`)</th>
                   <th className="py-3">Print Studio (`ZAFTYS TMS ₹2,999/mo`)</th>
                 </tr>
               </thead>

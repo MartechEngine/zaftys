@@ -6,6 +6,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import SEO from "@/components/SEO";
 import { PageHero } from "@/components/PageHero";
 import { ReportCover } from "@/components/market-reports/ReportCover";
+import {
+  MobileHorizontalAdCarousel,
+  SidebarAdStack,
+  StickyAdFirstRail,
+} from "@/components/ads/SmartAdSlot";
 import heroResources from "@/assets/hero-resources.webp";
 import { pageHeroAlts } from "@/lib/page-heroes";
 import { pageSeo } from "@/lib/page-seo";
@@ -50,61 +55,77 @@ const MarketReports = () => {
 
       <section className="section-padding bg-surface">
         <div className="container mx-auto container-padding">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+          <div className="grid gap-12 xl:grid-cols-[minmax(0,1fr)_17rem]">
             <div>
-              <h2 className="text-3xl font-heading font-bold text-navy mb-2">All reports</h2>
-              <p className="text-muted-foreground">{reports.length} published in logistics &amp; supply chain</p>
-            </div>
-            <Link to="/resources" className="text-primary font-semibold hover:underline text-sm">
-              Back to Resources
-            </Link>
-          </div>
+              <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <h2 className="mb-2 font-heading text-3xl font-bold text-navy">All reports</h2>
+                  <p className="text-muted-foreground">
+                    {reports.length} published in logistics &amp; supply chain
+                  </p>
+                </div>
+                <Link to="/resources" className="text-sm font-semibold text-primary hover:underline">
+                  Back to Resources
+                </Link>
+              </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
-            {reports.map((report) => (
-              <Card
-                key={report.slug}
-                className="border border-border transition-all bg-white overflow-hidden flex flex-col w-full"
-              >
-                {report.coverImage ? (
-                  <Link
-                    to={`/reports/${report.slug}`}
-                    className="block shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              <MobileHorizontalAdCarousel className="mb-8 mt-0" />
+
+              <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {reports.map((report) => (
+                  <Card
+                    key={report.slug}
+                    className="flex w-full flex-col overflow-hidden border border-border bg-white transition-all"
                   >
-                    <ReportCover src={report.coverImage} alt="" decorative />
-                  </Link>
-                ) : null}
-                <CardContent className="p-6 flex flex-col flex-1 min-h-0">
-                  <div className="flex flex-wrap items-center gap-2 mb-3 text-xs text-muted-foreground">
-                    <Badge variant="secondary" className="text-[10px] uppercase tracking-wide">
-                      {REPORT_SEGMENT_LABEL}
-                    </Badge>
-                    <time dateTime={report.publishedAt}>{formatReportDate(report.publishedAt)}</time>
-                    <span aria-hidden="true">·</span>
-                    <span>{report.pageCount} pages</span>
-                  </div>
-                  <h3 className="font-heading font-bold text-navy mb-3 leading-snug text-lg">
-                    <Link
-                      to={`/reports/${report.slug}`}
-                      className="hover:text-primary transition-colors"
-                    >
-                      {report.title}
-                    </Link>
-                  </h3>
-                  {report.kpis && report.kpis.length > 0 ? (
-                    <p className="text-xs text-navy/80 font-medium mb-3 leading-snug">
-                      {report.kpis.map((k) => `${k.label}: ${k.value}`).join("  ·  ")}
-                    </p>
-                  ) : null}
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6 flex-1">{report.summary}</p>
-                  <Link to={`/reports/${report.slug}`} className="mt-auto">
-                    <Button variant="accent" className="w-full">
-                      View report <ArrowRight className="ml-2" size={16} />
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
-            ))}
+                    {report.coverImage ? (
+                      <Link
+                        to={`/reports/${report.slug}`}
+                        className="block shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <ReportCover src={report.coverImage} alt="" decorative />
+                      </Link>
+                    ) : null}
+                    <CardContent className="flex min-h-0 flex-1 flex-col p-6">
+                      <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                        <Badge variant="secondary" className="text-[10px] uppercase tracking-wide">
+                          {REPORT_SEGMENT_LABEL}
+                        </Badge>
+                        <time dateTime={report.publishedAt}>{formatReportDate(report.publishedAt)}</time>
+                        <span aria-hidden="true">·</span>
+                        <span>{report.pageCount} pages</span>
+                      </div>
+                      <h3 className="mb-3 font-heading text-lg font-bold leading-snug text-navy">
+                        <Link
+                          to={`/reports/${report.slug}`}
+                          className="transition-colors hover:text-primary"
+                        >
+                          {report.title}
+                        </Link>
+                      </h3>
+                      {report.kpis && report.kpis.length > 0 ? (
+                        <p className="mb-3 text-xs font-medium leading-snug text-navy/80">
+                          {report.kpis.map((k) => `${k.label}: ${k.value}`).join("  ·  ")}
+                        </p>
+                      ) : null}
+                      <p className="mb-6 flex-1 text-sm leading-relaxed text-muted-foreground">
+                        {report.summary}
+                      </p>
+                      <Link to={`/reports/${report.slug}`} className="mt-auto">
+                        <Button variant="accent" className="w-full">
+                          View report <ArrowRight className="ml-2" size={16} />
+                        </Button>
+                      </Link>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+
+            <aside className="hidden xl:block">
+              <StickyAdFirstRail>
+                <SidebarAdStack />
+              </StickyAdFirstRail>
+            </aside>
           </div>
         </div>
       </section>

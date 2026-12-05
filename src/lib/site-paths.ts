@@ -44,19 +44,31 @@ export const paths = {
   careers: "/careers",
   reports: "/reports",
   blog: "/blog",
+  /** Hub: Free Tools · Blog · Market Reports widgets only */
   resources: "/resources",
+  /** Free no-login tools directory + individual calculators */
+  freeTools: "/free-tools",
   tools: {
-    lrBiltyGenerator: "/resources/lr-bilty-generator",
-    container32ftCalculator: "/resources/32ft-container-load-calculator",
-    axleLoadCalculator: "/resources/axle-load-gvw-calculator",
-    dieselEscalationCalculator: "/resources/diesel-escalation-calculator",
-    freightRateCalculator: "/resources/freight-rate-calculator",
-    ewayBillValidityCalculator: "/resources/eway-bill-validity-calculator",
-    gtaGstRcmCalculator: "/resources/gta-gst-rcm-calculator",
-    tripProfitCalculator: "/resources/trip-profit-calculator",
+    lrBiltyGenerator: "/free-tools/lr-bilty-generator",
+    container32ftCalculator: "/free-tools/32ft-container-load-calculator",
+    axleLoadCalculator: "/free-tools/axle-load-gvw-calculator",
+    dieselEscalationCalculator: "/free-tools/diesel-escalation-calculator",
+    freightRateCalculator: "/free-tools/freight-rate-calculator",
+    ewayBillValidityCalculator: "/free-tools/eway-bill-validity-calculator",
+    gtaGstRcmCalculator: "/free-tools/gta-gst-rcm-calculator",
+    tripProfitCalculator: "/free-tools/trip-profit-calculator",
   },
   login: "/login",
 } as const;
+
+/** Legacy tool URLs under /resources/* — 301 to /free-tools/* */
+export function legacyResourceToolPath(slug: string): string {
+  return `/resources/${slug}`;
+}
+
+export function freeToolPath(slug: string): string {
+  return `${paths.freeTools}/${slug}`;
+}
 
 export function useCasePath(slug: string): string {
   return `${paths.useCases}/${slug}`;

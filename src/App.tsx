@@ -11,7 +11,8 @@ import { WhatsAppFab } from "./components/WhatsAppButton";
 import { initAnalytics, trackPageview } from "./lib/analytics";
 import { captureUtmFromLocation } from "./lib/utm";
 import { logVisit } from "./lib/visit-log";
-import { paths, legacyNetworkPath, reportPath, reportReadPath } from "./lib/site-paths";
+import { paths, legacyNetworkPath, reportPath, reportReadPath, freeToolPath } from "./lib/site-paths";
+import { isFreeToolSlug } from "./lib/free-tools-catalog";
 import Home from "./pages/Home";
 
 const About = lazy(() => import("./pages/About"));
@@ -27,6 +28,7 @@ const Contact = lazy(() => import("./pages/Contact"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const Resources = lazy(() => import("./pages/Resources"));
+const FreeTools = lazy(() => import("./pages/FreeTools"));
 const MarketReports = lazy(() => import("./pages/MarketReports"));
 const MarketReport = lazy(() => import("./pages/MarketReport"));
 const ReportPdfReader = lazy(() => import("./pages/ReportPdfReader"));
@@ -98,6 +100,10 @@ function ResourcesSlugRedirect() {
   if (slug === "reports") {
     return <Navigate to={paths.reports} replace />;
   }
+  // Legacy tool URLs under /resources/* → /free-tools/*
+  if (isFreeToolSlug(slug)) {
+    return <Navigate to={freeToolPath(slug!)} replace />;
+  }
   return <Navigate to={slug ? `/blog/${slug}` : paths.blog} replace />;
 }
 
@@ -136,7 +142,11 @@ const AppShell = () => {
   return (
     <>
       <ScrollToTop />
-      {!isAuthPage && <Navigation />}
+      {!isAuthPage && (
+        <div className="print:hidden">
+          <Navigation />
+        </div>
+      )}
       <Routes>
         <Route path="/" element={<Home />} />
 
@@ -197,7 +207,8 @@ const AppShell = () => {
         <Route path={paths.blog} element={<LazyPage><Blog /></LazyPage>} />
         <Route path="/blog/:slug" element={<LazyPage><BlogPost /></LazyPage>} />
         <Route path={paths.resources} element={<LazyPage><Resources /></LazyPage>} />
-        {/* Zone B Free No-Login Tools (must precede /resources/:slug redirect) */}
+        <Route path={paths.freeTools} element={<LazyPage><FreeTools /></LazyPage>} />
+        {/* Zone B Free No-Login Tools under /free-tools/* */}
         <Route path={paths.tools.lrBiltyGenerator} element={<LazyPage><LrBiltyGenerator /></LazyPage>} />
         <Route path={paths.tools.container32ftCalculator} element={<LazyPage><Container32ftCalculator /></LazyPage>} />
         <Route path={paths.tools.axleLoadCalculator} element={<LazyPage><AxleLoadGvwCalculator /></LazyPage>} />
@@ -229,10 +240,10 @@ const AppShell = () => {
         <Route path="*" element={<NotFound />} />
       </Routes>
       {!isAuthPage && (
-        <>
+        <div className="print:hidden">
           <Footer />
           <WhatsAppFab />
-        </>
+        </div>
       )}
     </>
   );

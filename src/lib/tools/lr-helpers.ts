@@ -1,0 +1,161 @@
+/**
+ * Pure client-side helpers for the Free Online LR / Bilty PDF Generator.
+ * Indian numbering system words, GSTIN & e-Way Bill validators, and GST tax split logic.
+ */
+
+const ONES = [
+  "",
+  "One",
+  "Two",
+  "Three",
+  "Four",
+  "Five",
+  "Six",
+  "Seven",
+  "Eight",
+  "Nine",
+  "Ten",
+  "Eleven",
+  "Twelve",
+  "Thirteen",
+  "Fourteen",
+  "Fifteen",
+  "Sixteen",
+  "Seventeen",
+  "Eighteen",
+  "Nineteen",
+];
+
+const TENS = [
+  "",
+  "",
+  "Twenty",
+  "Thirty",
+  "Forty",
+  "Fifty",
+  "Sixty",
+  "Seventy",
+  "Eighty",
+  "Ninety",
+];
+
+function twoDigits(n: number): string {
+  if (n < 20) return ONES[n];
+  const t = Math.floor(n / 10);
+  const o = n % 10;
+  return o ? `${TENS[t]} ${ONES[o]}` : TENS[t];
+}
+
+function threeDigits(n: number): string {
+  const h = Math.floor(n / 100);
+  const rem = n % 100;
+  if (h && rem) return `${ONES[h]} Hundred ${twoDigits(rem)}`;
+  if (h) return `${ONES[h]} Hundred`;
+  return twoDigits(rem);
+}
+
+/** Converts a rupee amount into Indian numbering system words (Lakhs / Crores). */
+export function numberToIndianWords(amount: number): string {
+  const rounded = Math.round(Math.max(0, Number.isFinite(amount) ? amount : 0));
+  if (rounded === 0) return "Rupees Zero Only";
+
+  const crore = Math.floor(rounded / 10000000);
+  const lakh = Math.floor((rounded % 10000000) / 100000);
+  const thousand = Math.floor((rounded % 100000) / 1000);
+  const rest = rounded % 1000;
+
+  const parts: string[] = [];
+  if (crore) parts.push(`${threeDigits(crore)} Crore`);
+  if (lakh) parts.push(`${twoDigits(lakh)} Lakh`);
+  if (thousand) parts.push(`${twoDigits(thousand)} Thousand`);
+  if (rest) parts.push(threeDigits(rest));
+
+  return `Rupees ${parts.join(" ")} Only`;
+}
+
+const GSTIN_REGEX = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/;
+
+export function isValidGstin(gstin: string): boolean {
+  const clean = gstin.trim().toUpperCase();
+  if (!clean) return true; // Optional field
+  return GSTIN_REGEX.test(clean);
+}
+
+export function extractGstinStateCode(gstin: string): string | null {
+  const clean = gstin.trim().toUpperCase();
+  if (/^[0-9]{2}/.test(clean)) return clean.slice(0, 2);
+  return null;
+}
+
+export function isValidEwayBill(ewb: string): boolean {
+  const clean = ewb.trim();
+  if (!clean) return true; // Optional field
+  return /^[0-9]{12}$/.test(clean);
+}
+
+/** Increments the trailing numeric portion of an LR number (e.g., LR-2026-0104 -> LR-2026-0105). */
+export function incrementLrNumber(lrNo: string): string {
+  const trimmed = lrNo.trim();
+  const match = trimmed.match(/^(.*?)(\d+)$/);
+  if (!match) return `${trimmed || "LR-2026-"}-001`;
+  const prefix = match[1];
+  const digits = match[2];
+  const next = String(Number(digits) + 1).padStart(digits.length, "0");
+  return `${prefix}${next}`;
+}
+
+export type LrGstMode = "rcm_5" | "fcm_5" | "fcm_18" | "exempt";
+
+export function getLrGstMeta(params: {
+  mode: LrGstMode;
+  subtotal: number;
+  supplyType: "intra" | "inter";
+  gstPayableBy: "Consignor" | "Consignee" | "GTA";
+}) {
+  const subtotal = Math.max(0, params.subtotal);
+  if (params.mode === "exempt") {
+    return {
+      ratePct: 0,
+      gstAmount: 0,
+      cgst: 0,
+      sgst: 0,
+      igst: 0,
+      grandTotal: subtotal,
+      declaration:
+        "Exempt / Unregistered GTA service under HSN/SAC 996511 (Notification No. 12/2017-CT(R) or non-specified recipient).",
+    };
+  }
+
+  if (params.mode === "rcm_5") {
+    const rcmTax = subtotal * 0.05;
+    return {
+      ratePct: 5,
+      gstAmount: 0, // Not added on LR face under RCM
+      rcmIndicativeTax: rcmTax,
+      cgst: 0,
+      sgst: 0,
+      igst: 0,
+      grandTotal: subtotal,
+      declaration: `GST @ 5% (₹${Math.round(rcmTax).toLocaleString("en-IN")}) is payable by ${params.gstPayableBy} under Reverse Charge Mechanism (RCM) pursuant to Notification No. 13/2017-CT(R). SAC: 996511. No ITC availed by GTA.`,
+    };
+  }
+
+  const ratePct = params.mode === "fcm_18" ? 18 : 5;
+  const gstAmount = (subtotal * ratePct) / 100;
+  const cgst = params.supplyType === "intra" ? gstAmount / 2 : 0;
+  const sgst = params.supplyType === "intra" ? gstAmount / 2 : 0;
+  const igst = params.supplyType === "inter" ? gstAmount : 0;
+
+  return {
+    ratePct,
+    gstAmount,
+    cgst,
+    sgst,
+    igst,
+    grandTotal: subtotal + gstAmount,
+    declaration:
+      params.mode === "fcm_18"
+        ? "GTA has opted to pay GST @ 18% under Forward Charge Mechanism (Annexure V filed) with full Input Tax Credit. SAC: 996511."
+        : "GTA has opted to pay GST @ 5% under Forward Charge Mechanism (Annexure V filed) without availing Input Tax Credit. SAC: 996511.",
+  };
+}

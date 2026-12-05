@@ -41,7 +41,7 @@ type ToolPageLayoutProps = {
 };
 
 /**
- * Shared Zone B layout for all /resources/* no-login tools.
+ * Shared Zone B layout for all /free-tools/* no-login tools.
  * Protects above-the-fold purity, CLS=0 ad reservations, 400-600 word AdSense guide, and FAQ schema.
  */
 export function ToolPageLayout({
@@ -59,10 +59,10 @@ export function ToolPageLayout({
   relatedLinks,
   children,
 }: ToolPageLayoutProps) {
-  const canonical = `/resources/${slug}`;
+  const canonical = `${paths.freeTools}/${slug}`;
 
   return (
-    <div className="min-h-screen bg-slate-50 pt-24">
+    <div className="min-h-screen bg-slate-50 pt-24 print:min-h-0 print:bg-white print:pt-0">
       <SEO
         title={seoTitle}
         description={seoDescription}
@@ -72,13 +72,14 @@ export function ToolPageLayout({
           faqSchema(faqs),
           breadcrumbSchema([
             { name: "Home", path: "/" },
-            { name: "Free Tools", path: paths.resources },
+            { name: "Resources", path: paths.resources },
+            { name: "Free Tools", path: paths.freeTools },
             { name, path: canonical },
           ]),
         ]}
       />
 
-      <section className="border-b border-border bg-white pb-10 pt-6 md:pt-8">
+      <section className="border-b border-border bg-white pb-10 pt-6 md:pt-8 print:hidden">
         <div className="container mx-auto container-padding max-w-7xl">
           <nav aria-label="Breadcrumb" className="mb-4 text-xs text-muted-foreground">
             <ol className="flex flex-wrap items-center gap-2">
@@ -87,7 +88,11 @@ export function ToolPageLayout({
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link to={paths.resources} className="hover:text-primary">Resources & Tools</Link>
+                <Link to={paths.resources} className="hover:text-primary">Resources</Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link to={paths.freeTools} className="hover:text-primary">Free Tools</Link>
               </li>
               <li aria-hidden="true">/</li>
               <li className="font-medium text-navy">{name}</li>
@@ -112,17 +117,17 @@ export function ToolPageLayout({
         </div>
       </section>
 
-      <section className="py-8 md:py-12">
-        <div className="container mx-auto container-padding max-w-7xl">
-          <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_18rem]">
+      <section className="py-8 md:py-12 print:py-0">
+        <div className="container mx-auto container-padding max-w-7xl print:max-w-none print:px-0">
+          <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_18rem] print:block">
             <div className="min-w-0">
-              {/* Primary Interactive Tool Widget — Above the Fold, Zero Ads */}
-              <div className="rounded-2xl border border-border bg-white p-5 shadow-sm md:p-7">
+              {/* Primary Interactive Tool Widget - Above the Fold, Zero Ads */}
+              <div className="rounded-2xl border border-border bg-white p-5 shadow-sm md:p-7 print:rounded-none print:border-0 print:p-0 print:shadow-none">
                 {children}
               </div>
 
               {/* Contextual Conversion Strip Directly Below Tool Output */}
-              <div className="mt-6 flex flex-col justify-between gap-4 rounded-xl bg-[image:var(--gradient-navy-orange)] p-5 text-white shadow-md md:flex-row md:items-center md:p-6">
+              <div className="mt-6 flex flex-col justify-between gap-4 rounded-xl bg-[image:var(--gradient-navy-orange)] p-5 text-white shadow-md md:flex-row md:items-center md:p-6 print:hidden">
                 <div className="flex items-start gap-3">
                   <Sparkles className="mt-0.5 shrink-0 text-cyan" size={20} />
                   <p className="text-sm leading-relaxed text-white/90">{conversionText}</p>
@@ -144,12 +149,12 @@ export function ToolPageLayout({
               </div>
 
               {/* Zone B Slot 1 (Desktop only): After-value leaderboard */}
-              <div className="hidden xl:flex xl:justify-center">
+              <div className="hidden xl:flex xl:justify-center print:hidden">
                 <SmartAdSlot slotId="post_answer" />
               </div>
 
               {/* Formula, Statutory Basis & Worked Indian Example (400-600 words) */}
-              <article className="mt-8 rounded-2xl border border-border bg-white p-6 shadow-sm md:p-8">
+              <article className="mt-8 rounded-2xl border border-border bg-white p-6 shadow-sm md:p-8 print:hidden">
                 <div className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
                   <Calculator size={15} /> Formula, Rules & Worked Indian Example
                 </div>
@@ -168,13 +173,15 @@ export function ToolPageLayout({
               </article>
 
               {/* Zone B Slot 2: Desktop mid-card; Mobile single 3-slide horizontal auto-scrolling widget */}
-              <div className="hidden xl:flex xl:justify-center">
+              <div className="hidden xl:flex xl:justify-center print:hidden">
                 <SmartAdSlot slotId="mid_card" />
               </div>
-              <MobileHorizontalAdCarousel />
+              <div className="print:hidden">
+                <MobileHorizontalAdCarousel />
+              </div>
 
               {/* FAQ Section */}
-              <section className="mt-8 rounded-2xl border border-border bg-white p-6 shadow-sm md:p-8">
+              <section className="mt-8 rounded-2xl border border-border bg-white p-6 shadow-sm md:p-8 print:hidden">
                 <h2 className="mb-5 font-heading text-xl font-bold text-navy">
                   Frequently Asked Questions
                 </h2>
@@ -189,7 +196,7 @@ export function ToolPageLayout({
               </section>
 
               {/* Related Tools & Guides */}
-              <section className="mt-8">
+              <section className="mt-8 print:hidden">
                 <h2 className="mb-4 font-heading text-lg font-bold text-navy">
                   Related Tools & Operational Guides
                 </h2>
@@ -209,13 +216,13 @@ export function ToolPageLayout({
                 </div>
               </section>
 
-              <p className="mt-8 text-xs leading-relaxed text-muted-foreground">
+              <p className="mt-8 text-xs leading-relaxed text-muted-foreground print:hidden">
                 <strong>Scope Note:</strong> All calculations and operational templates run locally in your browser without login. Indicative outputs should be verified against your vehicle RC, GSTIN records, and applicable MoRTH/CGST notifications.
               </p>
             </div>
 
             {/* Desktop sticky sidebar (full-height grid track so .sticky-rail stays pinned for entire page) */}
-            <aside className="hidden xl:block">
+            <aside className="hidden xl:block print:hidden">
               <StickyAdFirstRail>
                 <SidebarAdStack />
                 <div className="rounded-md border border-border bg-white px-3 py-2.5">

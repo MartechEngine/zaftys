@@ -49,7 +49,7 @@
   - [x] `fastag-mlff-gnss-tolling-india-freight` (title, meta, tolling status table)
 - [x] **Remaining Overlong Meta Cleanup:** Trim >60c `seoTitle` and >155c `seoDescription` on `transit-damage`, `chemical-hazchem`, `ftl-vs-ptl`, `online-truck-load-marketplaces`, `rail-rakes`, `freight-procurement`, `container-trucking`.
 - [ ] **Visual & Diagram WebP Assets (`public/images/blog/`):** Create/compress and wire the 5 priority visuals (`steel-coil-flatbed-cradle-loading.webp`, `32ft-sxl-vs-mxl-dimensions-diagram.webp`, `indian-truck-axle-load-chart.webp`, `diesel-escalation-formula-card.webp`, `gta-gst-rcm-vs-fcm-flowchart.webp`) with exact keyword `alt` tags.
-- [ ] **Phase 1 Verification Gate:** `npx tsc --noEmit` + `npm run build` (sitemap + Playwright prerender) + spot-check prerendered HTML.
+- [x] **Phase 1 Verification Gate:** `npx tsc --noEmit` + `npm run build` (sitemap + Playwright prerender) + spot-check prerendered HTML.
 
 ---
 
@@ -90,8 +90,14 @@
 - [x] **Full 27-Blog Interlink Sweep (`BlogHubInterlinkBand.tsx`):**
   - [x] Wired deterministic 5-Hub (`/zaftys-tms`, `/documents`, `/network/tranzfort`, `/nancy-ai`, `/pricing`), 8 Free Tools (`/resources/*`), and 7 live `/logistics/corridors/*` links across all 27 live blogs via `BlogPostLayout.tsx` & `DeepResearchBlogLayout.tsx`.
 - [x] **Professional Ad Frame Replan (`SmartAdSlot`):** Fixed inventory frames (728×90 / 320×100, 336×280, 300×250), true mid-article insert via `midArticleInsertAfterIndex`, denser-safe rail order (TOC → ad → compact CTA), AdSense unit kinds (horizontal / in-article / rectangle), impression tracking, CSS in `index.css`. Spec synced in `adsense-and-sponsor-monetization.md` §2.
-- [ ] **AdSense Readiness:** Update `/privacy` & `/cookies` for ad disclosure; prepare `public/ads.txt`; configure competitor domain blocklist in AdSense dashboard.
-- [ ] **Phase 3 Verification Gate:** Calculator math & PDF QA, `npx tsc --noEmit`, `npm run build`, Lighthouse CLS = `0` check on Zone B pages.
+- [x] **Responsive House-Ad Image Banners (`SmartAdSlot` — TranZfort & ZAFTYS TMS):**
+  - [x] Generated and added 6 responsive banners in `public/images/banners/` (`tms-wide.jpg`, `tms-card.jpg`, `tranzfort-supplier-wide.jpg`, `tranzfort-supplier-card.jpg`, `tranzfort-trucker-wide.jpg`, `tranzfort-trucker-card.jpg`) with baked-in CTAs and clickable campaign divert URLs (TranZfort ads → `https://www.tranzfort.com/` with UTMs; TMS ads → `/pricing` with UTMs).
+  - [x] Upgraded `SmartAdSlot.tsx` + `ad-slots-config.ts` to render full-bleed clickable image/GIF/video banners (`<picture>` responsive swap, zero separate HTML CTA buttons, CLS = `0`) across all Zone B slots (`post_answer`, `mid_card`, `sidebar_1–3`).
+- [x] **`/login` Page UI/UX Parity with ZAFTYS-TMS App:**
+  - [x] Audited `C:\Users\Public\project\ZAFTYS-TMS\src\components\app\auth-shell.tsx` & `login-form.tsx` and rebuilt `src/pages/Login.tsx` with the exact 2-column light neumorphic AuthShell layout, radial teal/navy hatch background, Company admin / Team seat dual-mode toggle, Google CTA, and password visibility toggle.
+- [x] **AdSense Privacy/Cookies Disclosure:** Updated `src/lib/legal/cookie-sections.ts` and `src/lib/legal/privacy-sections.ts` with Zone B advertising/sponsorship & browser-local Free Tools `localStorage` disclosures (`public/ads.txt` to be added once AdSense publisher ID is issued).
+- [x] **Pre-Deploy Gate Cleanup:** Updated `scripts/predeploy-check.mjs` for Dec-2026 legal entity (`ZAFTYS Logistics Solutions Pvt Ltd`), Home title, 5-pillar Freight Desk nav, and `/free-tools` + Zone A SaaS sitemap checks (`Predeploy check passed`, 0 issues); installed Playwright Chromium and ran full 94-route prerender.
+- [x] **Phase 3 Verification Gate:** Free Tools v2 math/state audit (10 bugs fixed), `npx tsc --noEmit`, `npx eslint`, `node scripts/predeploy-check.mjs`, and full `npm run build` + 94-route prerender PASS.
 
 ---
 

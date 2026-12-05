@@ -300,11 +300,21 @@ export const blogPageSchema = {
 export const resourcesHubSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  name: "ZAFTYS Resources & Free Logistics Tools",
+  name: "ZAFTYS Resources",
   description:
-    "Free no-login Indian logistics calculators, LR/Bilty maker, operational blog guides, and freight reports from ZAFTYS.",
+    "Hub for free logistics calculators, operational blog guides, and freight market reports from ZAFTYS.",
   publisher: organizationRef,
   url: `${BASE}/resources`,
+};
+
+export const freeToolsHubSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "ZAFTYS Free Logistics Tools",
+  description:
+    "Free no-login Indian logistics calculators and LR/Bilty maker from ZAFTYS. Runs locally in the browser.",
+  publisher: organizationRef,
+  url: `${BASE}/free-tools`,
 };
 
 export function webToolApplicationSchema(tool: {
@@ -317,7 +327,7 @@ export function webToolApplicationSchema(tool: {
     "@type": "WebApplication",
     name: tool.name,
     description: tool.description,
-    url: `${BASE}/resources/${tool.slug}`,
+    url: `${BASE}/free-tools/${tool.slug}`,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     browserRequirements: "Requires JavaScript. Runs locally in browser without login.",

@@ -1,5 +1,5 @@
 /**
- * Zone B Smart Ad Slot Configuration (STRICTLY Zone B: /resources/*, /blog/*, /reports/*).
+ * Zone B Smart Ad Slot Configuration (STRICTLY Zone B: /free-tools/*, /resources, /blog/*, /reports/*).
  * Zone A commercial pages MUST NEVER import or render SmartAdSlot or SidebarAdStack.
  * See docs/adsense-and-sponsor-monetization.md.
  */
@@ -14,14 +14,34 @@ export type AdSlotId =
 
 export type AdSlotMode = "house" | "sponsor" | "adsense";
 
+export type AdMediaAsset = {
+  /** Use "image" for static WebP/PNG/JPG, animated WebP, or GIF; "video" for silent WebM/MP4 loops. */
+  kind: "image" | "video";
+  /** Wide banner: 1456×260 px (2× of 728×130) for desktop post_answer, mid_card & wide carousel. */
+  wideSrc: string;
+  /** Card banner: 600×500 px (2× of 300×250) for desktop sidebar rail & mobile carousel (<640px). */
+  cardSrc: string;
+  /** Optional static fallback poster for video loops. */
+  posterWideSrc?: string;
+  posterCardSrc?: string;
+  alt: string;
+};
+
 export type SponsorCreative = {
   id: string;
   badge: string;
+  /** Fallback text fields used only when `media` is not yet configured. */
   headline: string;
   body: string;
   ctaLabel: string;
+  /** Customizable campaign divert URL (internal route or external URL with UTMs). */
   href: string;
   external?: boolean;
+  /**
+   * Optional full-bleed clickable visual banner (image / animated WebP / GIF / silent video).
+   * When set, SmartAdSlot renders ONLY the clickable media asset (no text card or CTA button).
+   */
+  media?: AdMediaAsset;
 };
 
 export type AdSlotConfig = {
@@ -39,12 +59,18 @@ const sidebarCard1: AdSlotConfig = {
   adsenseClient: ADSENSE_CLIENT,
   adsenseSlot: import.meta.env.VITE_ADSENSE_SLOT_SIDEBAR_1?.trim() || "",
   house: {
-    id: "sidebar-tms-pricing",
-    badge: "Ad Slot 1 · Sponsored / House",
-    headline: "Run dispatch, bilty & billing from ₹2,999/mo",
-    body: "5 seats, Print Studio, Nancy AI (local + 1,000 credits + BYOK) & desktop local print.",
-    ctaLabel: "See TMS Pricing",
-    href: "/pricing",
+    id: "house-tms-webapp",
+    badge: "ZAFTYS TMS",
+    headline: "Run dispatch, Print Studio LR/Bilty & GST billing from ₹2,999/mo",
+    body: "5 seats, automated LR series, ePOD & Nancy AI - Cloud + Desktop.",
+    ctaLabel: "Explore ZAFTYS TMS",
+    href: "/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms",
+    media: {
+      kind: "image",
+      wideSrc: "/images/banners/tms-wide.png",
+      cardSrc: "/images/banners/tms-card.jpg",
+      alt: "ZAFTYS TMS - Dispatch, Bilty & GST Billing from ₹2,999/mo (5 Seats)",
+    },
   },
 };
 
@@ -53,12 +79,19 @@ const sidebarCard2: AdSlotConfig = {
   adsenseClient: ADSENSE_CLIENT,
   adsenseSlot: import.meta.env.VITE_ADSENSE_SLOT_SIDEBAR_2?.trim() || "",
   house: {
-    id: "sidebar-b2b-sponsor-tyres-gps",
-    badge: "Ad Slot 2 · B2B Partner",
-    headline: "Fleet Partner Slot (Tyres · AIS-140 GPS · Finance)",
-    body: "Reach Indian fleet owners, plant dispatchers & industrial shippers reading Zone B tools.",
-    ctaLabel: "Sponsor This Slot",
-    href: "/contact?intent=support",
+    id: "house-tranzfort-supplier",
+    badge: "TranZfort · Suppliers",
+    headline: "Post Industrial Loads Free & Book Verified Trucks (₹0 Commission)",
+    body: "Direct transporter bids, in-app chat with embedded load cards & fast dispatch.",
+    ctaLabel: "Post Load Free",
+    href: "https://www.tranzfort.com/?role=supplier&utm_source=zaftys_banner&utm_campaign=tranzfort_supplier",
+    external: true,
+    media: {
+      kind: "image",
+      wideSrc: "/images/banners/tranzfort-supplier-wide.png",
+      cardSrc: "/images/banners/tranzfort-supplier-card.jpg",
+      alt: "TranZfort for Shippers & Suppliers - Post FTL Loads Free at ₹0 Commission",
+    },
   },
 };
 
@@ -67,18 +100,25 @@ const sidebarCard3: AdSlotConfig = {
   adsenseClient: ADSENSE_CLIENT,
   adsenseSlot: import.meta.env.VITE_ADSENSE_SLOT_SIDEBAR_3?.trim() || "",
   house: {
-    id: "sidebar-tranzfort-free",
-    badge: "Ad Slot 3 · Sponsored / House",
-    headline: "Find direct return loads at ₹0 on TranZfort",
-    body: "Post loads, chat with embedded load cards & approve bookings on Android—zero commission.",
-    ctaLabel: "Explore TranZfort",
-    href: "/network/tranzfort",
+    id: "house-tranzfort-trucker",
+    badge: "TranZfort · Truckers",
+    headline: "Find Direct Return Loads at ₹0 Commission on TranZfort",
+    body: "Stop paying 5-10% broker cuts. Chat directly with shippers & book return trips.",
+    ctaLabel: "Find Return Loads",
+    href: "https://www.tranzfort.com/?role=trucker&utm_source=zaftys_banner&utm_campaign=tranzfort_trucker",
+    external: true,
+    media: {
+      kind: "image",
+      wideSrc: "/images/banners/tranzfort-trucker-wide.png",
+      cardSrc: "/images/banners/tranzfort-trucker-card.jpg",
+      alt: "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at ₹0 Broker Cut",
+    },
   },
 };
 
 /**
  * Default mode is "house" until AdSense publisher ID (VITE_ADSENSE_CLIENT) or
- * a paid Direct B2B Sponsor is configured — guaranteeing zero blank boxes and zero CLS.
+ * a paid Direct B2B Sponsor is configured, guaranteeing zero blank boxes and zero CLS.
  */
 export const adSlotsConfig: Record<AdSlotId, AdSlotConfig> = {
   post_answer: {
@@ -86,12 +126,18 @@ export const adSlotsConfig: Record<AdSlotId, AdSlotConfig> = {
     adsenseClient: ADSENSE_CLIENT,
     adsenseSlot: import.meta.env.VITE_ADSENSE_SLOT_POST_ANSWER?.trim() || "",
     house: {
-      id: "house-print-studio",
-      badge: "ZAFTYS Tool",
-      headline: "Create GST-ready 3-copy LR / Bilty PDFs free — no login required",
-      body: "Generate Consignor, Consignee & Driver copies with HSN 996511 / RCM toggle, or automate branded Print Studio inside ZAFTYS TMS (₹2,999/mo).",
-      ctaLabel: "Open Free LR Maker",
-      href: "/resources/lr-bilty-generator",
+      id: "house-tms-post-answer",
+      badge: "ZAFTYS TMS",
+      headline: "ZAFTYS TMS - Dispatch, Bilty & GST Billing from ₹2,999/mo",
+      body: "Print Studio + Nancy AI + 5 Seats on Cloud & Desktop.",
+      ctaLabel: "See TMS Pricing",
+      href: "/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms",
+      media: {
+        kind: "image",
+        wideSrc: "/images/banners/tms-wide.png",
+        cardSrc: "/images/banners/tms-card.jpg",
+        alt: "ZAFTYS TMS - Dispatch, Bilty & GST Billing from ₹2,999/mo",
+      },
     },
   },
   mid_card: {
@@ -99,12 +145,19 @@ export const adSlotsConfig: Record<AdSlotId, AdSlotConfig> = {
     adsenseClient: ADSENSE_CLIENT,
     adsenseSlot: import.meta.env.VITE_ADSENSE_SLOT_MID_CARD?.trim() || "",
     house: {
-      id: "house-tranzfort-zero",
-      badge: "Sponsored Partner / Network",
-      headline: "Find return loads or fill overflow trucks on TranZfort (₹0 Forever)",
-      body: "Direct supplier and trucker matching with in-app chat load cards across Indian industrial corridors.",
-      ctaLabel: "Explore TranZfort Free",
-      href: "/network/tranzfort",
+      id: "house-tranzfort-mid-card",
+      badge: "TranZfort · ₹0 Commission",
+      headline: "Find direct return loads or post loads free on TranZfort",
+      body: "Direct supplier and trucker matching on Android across Indian corridors.",
+      ctaLabel: "Explore TranZfort",
+      href: "https://www.tranzfort.com/?utm_source=zaftys_mid_card&utm_campaign=tranzfort_network",
+      external: true,
+      media: {
+        kind: "image",
+        wideSrc: "/images/banners/tranzfort-trucker-wide.png",
+        cardSrc: "/images/banners/tranzfort-trucker-card.jpg",
+        alt: "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at ₹0 Broker Cut",
+      },
     },
   },
   sidebar: sidebarCard1,

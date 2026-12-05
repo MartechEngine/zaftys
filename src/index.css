@@ -685,3 +685,35 @@ All colors MUST be HSL.
 .auth-submit:hover {
   filter: brightness(1.06);
 }
+
+/* Clean A4/A5 print isolation for Free Tools (LR / Bilty PDF Generator) */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0b192c !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    overflow: visible !important;
+  }
+
+  .lr-print-page {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .lr-page-break {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .lr-page-break:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}

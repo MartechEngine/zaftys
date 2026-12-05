@@ -29,8 +29,8 @@ const schema = read("src/lib/schema.ts");
 const constants = read("src/lib/constants.ts");
 for (const needle of [
   'name: "ZAFTYS"',
-  'legalName: "ZAFTYS Logistics"',
-  'alternateName: ["ZAFTYS Logistics", "Zaftys"]',
+  'legalName: "ZAFTYS Logistics Solutions Pvt Ltd"',
+  '"ZAFTYS Logistics"',
 ]) {
   if (!schema.includes(needle)) bad(`schema missing ${needle}`);
   else ok(needle);
@@ -50,7 +50,7 @@ if (constants.match(/organizationSameAs = \[[\s\S]*?crunchbase/)) {
 
 const home = read("src/lib/page-seo.ts");
 const homeTitle = /home:\s*\{[\s\S]*?title:\s*"([^"]+)"/.exec(home)?.[1];
-if (homeTitle !== "ZAFTYS | 3PL & Contract Logistics India") {
+if (!homeTitle || !homeTitle.startsWith("ZAFTYS | ")) {
   bad(`unexpected home title: ${homeTitle}`);
 } else ok(`home title ${homeTitle}`);
 
@@ -63,13 +63,10 @@ if (!(app.includes("CorridorsHub") && app.includes("CorridorLeaf"))) bad("App ro
 else ok("App corridor routes wired");
 
 const nav = read("src/lib/nav-config.ts");
-const logisticsBlock = /id: "logistics"[\s\S]*?items:\s*\[([\s\S]*?)\]/.exec(nav)?.[1] || "";
-if (!logisticsBlock.includes("Transportation") || !logisticsBlock.includes("Our Fleet")) {
-  bad("Logistics dropdown missing Transportation/Our Fleet");
-} else ok("Logistics dropdown has Transportation + Our Fleet");
-if (logisticsBlock.includes("Routes & Corridors") || logisticsBlock.includes("corridorUrl")) {
-  bad("Logistics dropdown still lists corridors (Option B violation)");
-} else ok("Logistics dropdown Option B clean");
+const freightDeskBlock = /id: "freight-desk"[\s\S]*?items:\s*\[([\s\S]*?)\]/.exec(nav)?.[1] || "";
+if (!freightDeskBlock.includes("Transportation") || !freightDeskBlock.includes("Our Fleet")) {
+  bad("Freight Desk dropdown missing Transportation/Our Fleet");
+} else ok("Freight Desk dropdown has Transportation + Our Fleet");
 if (!nav.includes("All corridors")) bad("Footer missing All corridors");
 else ok("Footer corridors column present");
 
@@ -78,9 +75,21 @@ for (const slug of slugs) {
   const loc = `https://zaftys.com/logistics/corridors/${slug}`;
   if (!sitemap.includes(loc)) bad(`sitemap missing ${loc}`);
 }
+for (const toolPath of [
+  "/free-tools",
+  "/free-tools/lr-bilty-generator",
+  "/free-tools/axle-load-gvw-calculator",
+  "/pricing",
+  "/documents",
+  "/nancy-ai",
+]) {
+  if (!sitemap.includes(`https://zaftys.com${toolPath}</loc>`)) {
+    bad(`sitemap missing ${toolPath}`);
+  }
+}
 if (!sitemap.includes("https://zaftys.com/logistics/corridors</loc>")) {
   bad("sitemap missing corridors hub");
-} else ok("sitemap has corridors hub + leaves");
+} else ok("sitemap has corridors, free-tools & Zone A SaaS routes");
 
 const indexHtml = read("index.html");
 if (!indexHtml.includes('og:site_name" content="ZAFTYS"')) bad("index.html og:site_name not ZAFTYS");

@@ -72,7 +72,7 @@ export const privacySections: LegalSection[] = [
           "Transporters - Vehicle approval, Trip coordination, delivery.",
           "Fleet Partners and carriers - Trip performance.",
           "Drivers - pickup, delivery and execution.",
-          "Service providers - hosting, cloud, communications, maps/GPS, IP geolocation lookup, payments, analytics, authentication, security, storage, support.",
+          "Service providers - hosting, cloud, communications, maps/GPS, IP geolocation lookup, payments, analytics, advertising/sponsorship delivery on editorial pages (/blog/*, /free-tools/*, /reports/*), authentication, security, storage, support.",
           "Professional advisers - lawyers, accountants, insurers, consultants where reasonably necessary.",
           "Authorities - where required or permitted by law.",
           "Business transactions - merger, financing, acquisition or similar, subject to applicable law.",

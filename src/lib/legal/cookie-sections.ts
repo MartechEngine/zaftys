@@ -44,11 +44,19 @@ export const cookieSections: LegalSection[] = [
       },
       {
         type: "h3",
-        text: "Marketing or advertising",
+        text: "Marketing, sponsored banners and advertising (Zone B editorial & free tools)",
       },
       {
         type: "p",
-        text: "May be used in the future. Where consent is required, ZAFTYS will seek appropriate consent before activating them.",
+        text: "Editorial blog articles (/blog/*), market reports (/reports/*), and free logistics calculators (/free-tools/*) may display ZAFTYS house banners (ZAFTYS TMS, TranZfort), direct B2B sponsor banners, or third-party advertising networks such as Google AdSense. Third-party ad vendors including Google may use cookies to serve ads based on prior visits; users can opt out of personalised advertising via Google Ads Settings (https://adssettings.google.com/) or browser cookie controls. Core commercial product, pricing, login, and legal pages remain free of third-party ad networks.",
+      },
+      {
+        type: "h3",
+        text: "Browser-local storage on Free Tools (/free-tools/*)",
+      },
+      {
+        type: "p",
+        text: "Free no-login tools such as the LR / Bilty PDF Maker may store your company profile, logo, or recent party entries locally in your browser's localStorage strictly for your convenience. Nothing entered in free tools is uploaded to ZAFTYS servers, and you can clear saved entries anytime using the tool's Reset button.",
       },
     ],
   },
