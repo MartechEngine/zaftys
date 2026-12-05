@@ -285,7 +285,7 @@ const Blog = () => {
             {", "}
             <Link to="/industries" className="text-primary hover:underline">industries</Link>
             {", or "}
-            <Link to="/contact" className="text-primary hover:underline">contact ZAFTYS Logistics</Link>.
+            <Link to="/contact" className="text-primary hover:underline">contact ZAFTYS</Link>.
           </p>
         </div>
       </section>

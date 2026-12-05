@@ -7,6 +7,14 @@ import { CTAGroup } from "@/components/CTAGroup";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import ResponsiveImage from "@/components/ResponsiveImage";
 import { BlogExhibitBlock, DeepResearchExhibitProvider } from "@/components/blog/BlogExhibits";
+import { QuickAnswerCard } from "@/components/blog/QuickAnswerCard";
+import { BlogHubInterlinkBand } from "@/components/blog/BlogHubInterlinkBand";
+import {
+  MobileHorizontalAdCarousel,
+  SidebarAdStack,
+  SmartAdSlot,
+  StickyAdFirstRail,
+} from "@/components/ads/SmartAdSlot";
 import {
   type BlogCta,
   type BlogMidCta,
@@ -18,6 +26,7 @@ import {
   relatedPosts,
   sectionAnchor,
 } from "@/lib/blog-data";
+import { midArticleInsertAfterIndex } from "@/lib/ad-slots-config";
 import { cn } from "@/lib/utils";
 
 type DeepResearchBlogLayoutProps = {
@@ -211,6 +220,7 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
   const { previous, next } = adjacentPosts(post);
   const toc = buildToc(post);
   const chapterCount = post.sections.length;
+  const midAfterIndex = midArticleInsertAfterIndex(post.sections.length);
   const activeId = useActiveHash(toc.map((item) => item.id));
 
   return (
@@ -321,13 +331,15 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
           <div className="container mx-auto container-padding max-w-7xl">
             <div className="grid min-w-0 gap-10 xl:grid-cols-[16rem_minmax(0,1fr)]">
               <aside className="hidden xl:block">
-                <div className="sticky top-28 space-y-5">
+                <StickyAdFirstRail>
+                  <SidebarAdStack />
+
                   <nav
                     aria-label="Chapters"
                     className="rounded-xl border border-navy/10 bg-white/90 p-4 shadow-sm backdrop-blur"
                   >
                     <p className="text-[10px] font-heading font-bold tracking-widest text-[#0B7F8A]">Dossier chapters</p>
-                    <ol className="mt-3 max-h-[46vh] space-y-1 overflow-y-auto pr-1">
+                    <ol className="mt-3 space-y-1">
                       {toc.map((item) => (
                         <li key={item.id} className={item.depth === 2 ? "pl-3" : ""}>
                           <a
@@ -373,23 +385,20 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                   ) : null}
 
                   {"to" in post.cta ? (
-                    <div className="rounded-xl bg-navy p-4 text-white">
-                      <p className="text-[10px] font-heading font-bold tracking-widest text-cyan">
-                        {post.ctaBand?.eyebrow ?? "Next step"}
-                      </p>
-                      <p className="mt-2 text-sm leading-snug text-white/85">{post.cta.label}</p>
-                      <Link
-                        to={post.cta.to}
-                        className="mt-3 inline-flex items-center text-sm font-semibold text-white hover:underline"
-                      >
-                        Continue <ArrowRight className="ml-1" size={14} />
+                    <p className="px-1 text-xs leading-relaxed text-navy/70">
+                      <span className="font-semibold text-navy">
+                        {post.ctaBand?.eyebrow ?? "Next step"}:{" "}
+                      </span>
+                      <Link to={post.cta.to} className="font-semibold text-[#0B7F8A] hover:underline">
+                        {post.cta.label} <ArrowRight className="inline" size={12} />
                       </Link>
-                    </div>
+                    </p>
                   ) : null}
-                </div>
+                </StickyAdFirstRail>
               </aside>
 
               <div className="min-w-0">
+                {post.quickAnswer ? <QuickAnswerCard data={post.quickAnswer} /> : null}
                 {post.takeaways && post.takeaways.length > 0 ? (
                   <aside className="mb-10 overflow-hidden rounded-xl border border-navy/10 bg-white shadow-sm">
                     <div className="border-b border-navy/10 bg-navy px-5 py-3">
@@ -411,9 +420,13 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                   </aside>
                 ) : null}
 
+                <div className="hidden w-full xl:block">
+                  <SmartAdSlot slotId="post_answer" />
+                </div>
+
                 <nav
                   aria-label="On this page"
-                  className="mb-10 rounded-xl border border-navy/10 bg-white p-4 xl:hidden"
+                  className="mb-6 rounded-xl border border-navy/10 bg-white p-4 xl:hidden"
                 >
                   <p className="text-[10px] font-heading font-bold tracking-widest text-[#0B7F8A]">Chapters</p>
                   <ol className="mt-3 columns-1 gap-x-6 sm:columns-2">
@@ -428,21 +441,30 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                   </ol>
                 </nav>
 
+                {/* Mobile-only single 3-slide horizontal auto-scrolling ad widget right below Chapters (once per page) */}
+                <MobileHorizontalAdCarousel className="mb-8 mt-0" />
+
                 <div className="space-y-8">
                   {post.sections.map((section, sectionIndex) => (
-                    <section
-                      key={section.heading}
-                      id={sectionAnchor(section.heading)}
-                      className="deep-chapter-spine scroll-mt-28 min-w-0 rounded-r-xl rounded-l-sm border border-navy/10 border-l-0 bg-white px-5 py-8 shadow-sm md:px-8 md:py-10"
-                    >
-                      <p className="text-[10px] font-heading font-bold tracking-widest text-[#0B7F8A]">
-                        Chapter {String(sectionIndex + 1).padStart(2, "0")}
-                      </p>
-                      <h2 className="mb-5 font-heading text-2xl font-bold normal-case tracking-normal text-navy md:text-[1.75rem]">
-                        {section.heading}
-                      </h2>
-                      <SectionBody section={section} post={post} />
-                    </section>
+                    <div key={section.heading}>
+                      <section
+                        id={sectionAnchor(section.heading)}
+                        className="deep-chapter-spine scroll-mt-28 min-w-0 rounded-r-xl rounded-l-sm border border-navy/10 border-l-0 bg-white px-5 py-8 shadow-sm md:px-8 md:py-10"
+                      >
+                        <p className="text-[10px] font-heading font-bold tracking-widest text-[#0B7F8A]">
+                          Chapter {String(sectionIndex + 1).padStart(2, "0")}
+                        </p>
+                        <h2 className="mb-5 font-heading text-2xl font-bold normal-case tracking-normal text-navy md:text-[1.75rem]">
+                          {section.heading}
+                        </h2>
+                        <SectionBody section={section} post={post} />
+                      </section>
+                      {midAfterIndex === sectionIndex ? (
+                        <div className="hidden w-full py-1 xl:block">
+                          <SmartAdSlot slotId="mid_card" />
+                        </div>
+                      ) : null}
+                    </div>
                   ))}
                 </div>
 
@@ -467,6 +489,8 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                     ))}
                   </div>
                 </div>
+
+                <BlogHubInterlinkBand slug={post.slug} />
 
                 {post.references && post.references.length > 0 ? (
                   <div

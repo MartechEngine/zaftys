@@ -1,0 +1,17 @@
+file 'C:/Users/Public/project/zaftys/public/media/_frames/ops/frame-01.png'
+duration 1.25
+file 'C:/Users/Public/project/zaftys/public/media/_frames/ops/frame-02.png'
+duration 1.25
+file 'C:/Users/Public/project/zaftys/public/media/_frames/ops/frame-03.png'
+duration 1.25
+file 'C:/Users/Public/project/zaftys/public/media/_frames/ops/frame-04.png'
+duration 1.25
+file 'C:/Users/Public/project/zaftys/public/media/_frames/ops/frame-05.png'
+duration 1.25
+file 'C:/Users/Public/project/zaftys/public/media/_frames/ops/frame-06.png'
+duration 1.25
+file 'C:/Users/Public/project/zaftys/public/media/_frames/ops/frame-07.png'
+duration 1.25
+file 'C:/Users/Public/project/zaftys/public/media/_frames/ops/frame-08.png'
+duration 1.25
+file 'C:/Users/Public/project/zaftys/public/media/_frames/ops/frame-08.png'

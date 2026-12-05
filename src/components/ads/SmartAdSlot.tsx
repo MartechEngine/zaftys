@@ -1,0 +1,442 @@
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { adSlotsConfig, type AdSlotId } from "@/lib/ad-slots-config";
+import { trackEvent } from "@/lib/analytics";
+import { cn } from "@/lib/utils";
+
+type SmartAdSlotProps = {
+  slotId: AdSlotId;
+  className?: string;
+  compact?: boolean;
+};
+
+const isSidebarSlot = (slotId: AdSlotId) =>
+  slotId === "sidebar" || slotId === "sidebar_1" || slotId === "sidebar_2" || slotId === "sidebar_3";
+
+const minHeightBySlot: Record<AdSlotId, string> = {
+  post_answer: "min-h-[125px] md:min-h-[130px]",
+  mid_card: "min-h-[152px] md:min-h-[172px]",
+  sidebar: "min-h-[180px]",
+  sidebar_1: "min-h-[180px]",
+  sidebar_2: "min-h-[180px]",
+  sidebar_3: "min-h-[180px]",
+};
+
+/**
+ * Zone B monetization & house-CTA slot with fixed CLS min-height reservation.
+ * Mobile: always inline in-flow (never fixed/stuck at screen bottom).
+ * STRICTLY for Zone B (/resources/*, /blog/*, /reports/*). Never render on Zone A.
+ */
+export function SmartAdSlot({ slotId, className, compact = false }: SmartAdSlotProps) {
+  const config = adSlotsConfig[slotId];
+  const creative = config.mode === "sponsor" && config.sponsor ? config.sponsor : config.house;
+  const sidebar = isSidebarSlot(slotId) || compact;
+  const label =
+    config.mode === "adsense"
+      ? "Advertisement"
+      : config.mode === "sponsor"
+        ? "Sponsored Partner"
+        : creative.badge;
+
+  const handleClick = () => {
+    trackEvent("sponsor_slot_click", {
+      slot_id: slotId,
+      sponsor_id: creative.id,
+    });
+  };
+
+  if (config.mode === "adsense" && config.adsenseClient && config.adsenseSlot) {
+    return (
+      <aside
+        aria-label="Advertisement"
+        className={cn(
+          "relative rounded-xl border border-border/80 bg-surface p-3 text-center",
+          sidebar ? "my-0" : "my-5 md:my-6",
+          minHeightBySlot[slotId],
+          className,
+        )}
+      >
+        <p className="mb-1 text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
+          {label}
+        </p>
+        <ins
+          className="adsbygoogle block"
+          style={{ display: "block" }}
+          data-ad-client={config.adsenseClient}
+          data-ad-slot={config.adsenseSlot}
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        />
+      </aside>
+    );
+  }
+
+  return (
+    <aside
+      aria-label={label}
+      className={cn(
+        "relative rounded-xl border border-navy/15 bg-white shadow-sm transition-colors hover:border-navy/30",
+        sidebar ? "my-0 flex flex-col justify-between p-4" : "my-5 p-5 md:my-6 md:p-6",
+        minHeightBySlot[slotId],
+        className,
+      )}
+    >
+      <div
+        className={cn(
+          "flex flex-1 flex-col justify-between gap-3.5",
+          !sidebar && "sm:flex-row sm:items-center sm:gap-4",
+        )}
+      >
+        <div className="space-y-1.5">
+          <span className="inline-block rounded bg-surface px-2 py-0.5 text-[10px] font-heading font-bold uppercase tracking-wider text-navy/75 border border-border">
+            {label}
+          </span>
+          <h3 className="font-heading text-sm font-bold leading-snug text-navy md:text-base">
+            {creative.headline}
+          </h3>
+          <p className="text-xs leading-relaxed text-navy/75">{creative.body}</p>
+        </div>
+        <div className="shrink-0 pt-1 sm:pt-0">
+          {creative.external ? (
+            <a
+              href={creative.href}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              onClick={handleClick}
+              className={cn(
+                "inline-flex items-center justify-center gap-1.5 rounded-lg bg-navy px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-light",
+                sidebar && "w-full",
+              )}
+            >
+              {creative.ctaLabel} <ArrowRight size={13} />
+            </a>
+          ) : (
+            <Link
+              to={creative.href}
+              onClick={handleClick}
+              className={cn(
+                "inline-flex items-center justify-center gap-1.5 rounded-lg bg-navy px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-light",
+                sidebar && "w-full",
+              )}
+            >
+              {creative.ctaLabel} <ArrowRight size={13} />
+            </Link>
+          )}
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+/**
+ * 3-card vertical sidebar ad stack (Desktop xl+ only).
+ * Compactly sized so all 3 cards fit cleanly on screen at the top of `.sticky-rail`.
+ */
+export function SidebarAdStack({ className }: { className?: string }) {
+  return (
+    <div
+      aria-label="Sponsored sidebar placements"
+      className={cn("hidden xl:block space-y-3", className)}
+    >
+      <SmartAdSlot slotId="sidebar_1" compact />
+      <SmartAdSlot slotId="sidebar_2" compact />
+      <SmartAdSlot slotId="sidebar_3" compact />
+    </div>
+  );
+}
+
+/**
+ * Sticky scrollable Zone B sidebar (.sticky-rail): stays pinned on screen for the
+ * entire blog body scroll while allowing internal scroll through Ads -> TOC -> Cited.
+ * Auto-scrolls smoothly back to top (all 3 ad cards) when the reader scrolls the blog body.
+ */
+export function StickyAdFirstRail({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const railRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let lastWindowY = window.scrollY;
+    let timer: number | undefined;
+
+    const handleWindowScroll = () => {
+      const currentY = window.scrollY;
+      const delta = Math.abs(currentY - lastWindowY);
+      if (delta < 60) return;
+      lastWindowY = currentY;
+
+      const rail = railRef.current;
+      if (!rail || rail.scrollTop <= 12) return;
+
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const prefersReduced =
+          window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        rail.scrollTo({
+          top: 0,
+          behavior: prefersReduced ? "auto" : "smooth",
+        });
+      }, 220);
+    };
+
+    window.addEventListener("scroll", handleWindowScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleWindowScroll);
+      window.clearTimeout(timer);
+    };
+  }, []);
+
+  return (
+    <div ref={railRef} className={cn("sticky-rail pb-8", className)}>
+      {children}
+    </div>
+  );
+}
+
+const MOBILE_CAROUSEL_SLOTS: readonly AdSlotId[] = ["sidebar_1", "sidebar_2", "sidebar_3"];
+const MOBILE_LOOP_SLIDES: readonly { key: string; slotId: AdSlotId }[] = [
+  { key: "clone-last", slotId: MOBILE_CAROUSEL_SLOTS[MOBILE_CAROUSEL_SLOTS.length - 1] },
+  ...MOBILE_CAROUSEL_SLOTS.map((slotId, index) => ({ key: `slide-${index}`, slotId })),
+  { key: "clone-first", slotId: MOBILE_CAROUSEL_SLOTS[0] },
+];
+
+/**
+ * Dedicated Mobile/Tablet (< xl) inline 3-ad horizontal carousel widget.
+ * - Placed ONCE per page inside the blog/tool body (never fixed/stuck at screen bottom).
+ * - Vertically scrollable with the page; internally horizontally scrollable in a seamless infinite loop.
+ * - Auto-scrolls forward through all 3 slides continuously while visible, pausing on touch/interaction.
+ */
+export function MobileHorizontalAdCarousel({ className }: { className?: string }) {
+  const count = MOBILE_CAROUSEL_SLOTS.length;
+  const wrapperRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const trackIndexRef = useRef(1);
+  const settleTimerRef = useRef<number | undefined>(undefined);
+  const resumeTimerRef = useRef<number | undefined>(undefined);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const getChildLeft = useCallback((trackIdx: number) => {
+    const track = trackRef.current;
+    const child = track?.children[trackIdx] as HTMLElement | undefined;
+    if (!track || !child) return 0;
+    return child.offsetLeft - track.offsetLeft;
+  }, []);
+
+  const jumpSilentlyToTrackIndex = useCallback(
+    (trackIdx: number) => {
+      const track = trackRef.current;
+      if (!track) return;
+      track.scrollLeft = getChildLeft(trackIdx);
+      trackIndexRef.current = trackIdx;
+    },
+    [getChildLeft],
+  );
+
+  const scrollToTrackIndex = useCallback(
+    (trackIdx: number) => {
+      const track = trackRef.current;
+      if (!track) return;
+      const clampedTrack = Math.max(0, Math.min(count + 1, trackIdx));
+      const prefersReduced =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      trackIndexRef.current = clampedTrack;
+      const logical = ((clampedTrack - 1) % count + count) % count;
+      setActiveIndex(logical);
+      track.scrollTo({
+        left: getChildLeft(clampedTrack),
+        behavior: prefersReduced ? "auto" : "smooth",
+      });
+    },
+    [count, getChildLeft],
+  );
+
+  const stepBy = useCallback(
+    (delta: 1 | -1) => {
+      // Ensure we start from a real slide index before stepping
+      let current = trackIndexRef.current;
+      if (current === 0) {
+        jumpSilentlyToTrackIndex(count);
+        current = count;
+      } else if (current === count + 1) {
+        jumpSilentlyToTrackIndex(1);
+        current = 1;
+      }
+      scrollToTrackIndex(current + delta);
+    },
+    [count, jumpSilentlyToTrackIndex, scrollToTrackIndex],
+  );
+
+  const pauseTemporarily = useCallback(() => {
+    setIsPaused(true);
+    window.clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = window.setTimeout(() => {
+      setIsPaused(false);
+    }, 6500);
+  }, []);
+
+  // Position track on real slide 1 on mount and resize
+  useEffect(() => {
+    const align = () => {
+      const target = Math.max(1, Math.min(count, trackIndexRef.current));
+      jumpSilentlyToTrackIndex(target);
+    };
+    align();
+    window.addEventListener("resize", align);
+    return () => window.removeEventListener("resize", align);
+  }, [count, jumpSilentlyToTrackIndex]);
+
+  useEffect(() => {
+    const node = wrapperRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setIsVisible(Boolean(entries[0]?.isIntersecting));
+      },
+      { threshold: 0.3 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!isVisible || isPaused || prefersReduced) return;
+
+    const interval = window.setInterval(() => {
+      stepBy(1);
+    }, 4000);
+
+    return () => window.clearInterval(interval);
+  }, [isVisible, isPaused, stepBy]);
+
+  useEffect(() => {
+    return () => {
+      window.clearTimeout(resumeTimerRef.current);
+      window.clearTimeout(settleTimerRef.current);
+    };
+  }, []);
+
+  const handleTrackScroll = () => {
+    const track = trackRef.current;
+    if (!track || track.clientWidth === 0) return;
+
+    // Find closest slide by offsetLeft
+    let nearest = 1;
+    let minDist = Number.POSITIVE_INFINITY;
+    for (let i = 0; i < track.children.length; i += 1) {
+      const child = track.children[i] as HTMLElement;
+      const dist = Math.abs(child.offsetLeft - track.offsetLeft - track.scrollLeft);
+      if (dist < minDist) {
+        minDist = dist;
+        nearest = i;
+      }
+    }
+
+    const logical = ((nearest - 1) % count + count) % count;
+    if (logical !== activeIndex) {
+      setActiveIndex(logical);
+    }
+
+    window.clearTimeout(settleTimerRef.current);
+    settleTimerRef.current = window.setTimeout(() => {
+      if (nearest === 0) {
+        jumpSilentlyToTrackIndex(count);
+      } else if (nearest === count + 1) {
+        jumpSilentlyToTrackIndex(1);
+      } else {
+        trackIndexRef.current = nearest;
+      }
+    }, 150);
+  };
+
+  return (
+    <section
+      ref={wrapperRef}
+      aria-label="Sponsored highlights carousel"
+      className={cn(
+        "xl:hidden my-7 rounded-2xl border border-navy/15 bg-slate-50/90 p-3.5 shadow-sm",
+        className,
+      )}
+    >
+      <div className="mb-3 flex items-center justify-between px-1">
+        <div className="flex items-center gap-2">
+          <span className="text-[10px] font-heading font-bold uppercase tracking-widest text-navy/60">
+            Sponsored · {activeIndex + 1}/{count}
+          </span>
+          <div className="flex items-center gap-1.5" role="tablist" aria-label="Choose sponsored slide">
+            {MOBILE_CAROUSEL_SLOTS.map((slotId, index) => (
+              <button
+                key={slotId}
+                type="button"
+                role="tab"
+                aria-selected={activeIndex === index}
+                aria-label={`Show ad ${index + 1} of ${count}`}
+                onClick={() => {
+                  pauseTemporarily();
+                  scrollToTrackIndex(index + 1);
+                }}
+                className={cn(
+                  "h-1.5 rounded-full transition-all",
+                  activeIndex === index ? "w-5 bg-accent" : "w-1.5 bg-navy/25 hover:bg-navy/45",
+                )}
+              />
+            ))}
+          </div>
+        </div>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            aria-label="Previous ad"
+            onClick={() => {
+              pauseTemporarily();
+              stepBy(-1);
+            }}
+            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-navy/15 bg-white text-navy/75 transition-colors hover:border-navy/35 hover:text-navy"
+          >
+            <ChevronLeft size={14} />
+          </button>
+          <button
+            type="button"
+            aria-label="Next ad"
+            onClick={() => {
+              pauseTemporarily();
+              stepBy(1);
+            }}
+            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-navy/15 bg-white text-navy/75 transition-colors hover:border-navy/35 hover:text-navy"
+          >
+            <ChevronRight size={14} />
+          </button>
+        </div>
+      </div>
+
+      <div
+        ref={trackRef}
+        onScroll={handleTrackScroll}
+        onTouchStart={pauseTemporarily}
+        onPointerDown={pauseTemporarily}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-0.5"
+      >
+        {MOBILE_LOOP_SLIDES.map(({ key, slotId }) => (
+          <div key={key} className="w-full shrink-0 snap-center">
+            <SmartAdSlot slotId={slotId} compact className="h-full min-h-[215px]" />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

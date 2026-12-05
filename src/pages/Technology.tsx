@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
@@ -9,6 +9,8 @@ import {
   IntelligenceProductShot,
   IntelligenceStatusLabel,
 } from "@/components/intelligence/IntelligenceVisuals";
+import { AgenticSurfacesBand } from "@/components/AgenticSurfacesBand";
+import { AgentChatMediaPair } from "@/components/AgentChatMediaPair";
 import { paths } from "@/lib/site-paths";
 import { pageSeo } from "@/lib/page-seo";
 import { pageHeroCopy } from "@/lib/page-hero-copy";
@@ -262,6 +264,50 @@ const Technology = () => (
         </div>
       </div>
     </section>
+
+    <section className="border-t border-border bg-white px-5 py-12 md:px-8 md:py-16">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-8 text-center">
+          <p className="text-xs font-bold uppercase tracking-widest text-primary">
+            Product Walkthrough Media Slots (P0 Loops)
+          </p>
+          <h2 className="mt-2 font-heading text-2xl font-bold text-navy md:text-3xl">
+            Dispatch, Print Studio & Nancy AI in Action
+          </h2>
+          <p className="mx-auto mt-2 max-w-2xl text-sm text-muted-foreground">
+            Short silent WebM/MP4 loops (~180–400 KB) with static WebP posters. Paired TranZfort marketplace runs as a separate Android app today (separate login; self-serve overflow publish is on the roadmap).
+          </p>
+        </div>
+        <div className="grid gap-6 md:grid-cols-3">
+          <IntelligenceProductShot
+            src="/images/tms/2026-dispatch-board.webp"
+            videoSrc="/media/tms-dispatch.webm"
+            alt="ZAFTYS TMS dispatch board with pending own-fleet trips and Post to TranZfort actions"
+            caption="M-TMS-01 · Live dispatch board from app.zaftys.com"
+          />
+          <IntelligenceProductShot
+            src="/images/tms/2026-print-studio.webp"
+            videoSrc="/media/tms-print-studio.webm"
+            alt="ZAFTYS Print Studio with live LR preview and document templates"
+            caption="M-TMS-02 · Print Studio LR / Bilty from app.zaftys.com"
+          />
+          <IntelligenceProductShot
+            src="/images/tms/2026-agent-chat-desktop.webp"
+            videoSrc="/media/agent-chat-desktop.webm"
+            alt="ZAFTYS TMS agentic chat listing exception shipments that need attention"
+            caption="M-TMS-03 · Nancy / Agentic Copilot from app.zaftys.com"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section className="border-t border-border bg-white px-5 py-12 md:px-8 md:py-16">
+      <div className="mx-auto max-w-6xl">
+        <AgentChatMediaPair />
+      </div>
+    </section>
+
+    <AgenticSurfacesBand />
 
     <section className="border-t border-border bg-white px-5 py-12 md:px-8 md:py-14">
       <div className="mx-auto max-w-3xl">

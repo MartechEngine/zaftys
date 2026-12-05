@@ -10,7 +10,8 @@ DirectorySlash Off
   RewriteEngine On
   RewriteBase /
 
-  # Apex host. Canonicals and sitemap use zaftys.com.
+  # Apex host + HTTPS enforcement. Canonicals and sitemap use https://zaftys.com.
+  RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP_HOST} ^www\.zaftys\.com$ [NC]
   RewriteRule ^ https://zaftys.com%{REQUEST_URI} [R=301,L]
 
@@ -41,6 +42,7 @@ DirectorySlash Off
   RewriteRule ^platform/?$ /zaftys-tms [R=301,L,QSA]
   RewriteRule ^services/?$ /logistics [R=301,L,QSA]
   RewriteRule ^tranzfort-network/?$ /network/tranzfort [R=301,L,QSA]
+  RewriteRule ^intelligence/ai/?$ /nancy-ai [R=301,L,QSA]
 
   # Industry slug aliases
   RewriteRule ^industries/mining/?$ /industries/coal-mining [R=301,L,QSA]
@@ -75,8 +77,9 @@ DirectorySlash Off
 
   # Known SPA routes only. Unknown paths fall through to a real 404.
   # Keep in sync with src/App.tsx. Legacy /services and /tranzfort-network 301 above.
-  RewriteRule ^(about|fleet|careers|partner|contact|privacy|terms|cookies|legal-notice|login)/?$ index.html [END]
-  RewriteRule ^logistics(?:/[A-Za-z0-9-]+)?/?$ index.html [END]
+  RewriteRule ^(about|fleet|careers|partner|contact|privacy|terms|cookies|legal-notice|login|pricing|documents|nancy-ai)/?$ index.html [END]
+  RewriteRule ^use-cases(?:/[A-Za-z0-9-]+)?/?$ index.html [END]
+  RewriteRule ^logistics(?:/[A-Za-z0-9-]+(?:/[A-Za-z0-9-]+)?)?/?$ index.html [END]
   RewriteRule ^network(?:/[A-Za-z0-9-]+)?/?$ index.html [END]
   RewriteRule ^intelligence(?:/[A-Za-z0-9-]+)?/?$ index.html [END]
   RewriteRule ^zaftys-tms(?:/[A-Za-z0-9-]+)?/?$ index.html [END]

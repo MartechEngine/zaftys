@@ -35,6 +35,18 @@ const Terms = lazy(() => import("./pages/Terms"));
 const Cookies = lazy(() => import("./pages/Cookies"));
 const LegalNotice = lazy(() => import("./pages/LegalNotice"));
 const Login = lazy(() => import("./pages/Login"));
+const Pricing = lazy(() => import("./pages/Pricing"));
+const Documents = lazy(() => import("./pages/Documents"));
+const NancyAI = lazy(() => import("./pages/NancyAI"));
+const UseCases = lazy(() => import("./pages/UseCases"));
+const LrBiltyGenerator = lazy(() => import("./pages/resources/LrBiltyGenerator"));
+const Container32ftCalculator = lazy(() => import("./pages/resources/Container32ftCalculator"));
+const AxleLoadGvwCalculator = lazy(() => import("./pages/resources/AxleLoadGvwCalculator"));
+const DieselEscalationCalculator = lazy(() => import("./pages/resources/DieselEscalationCalculator"));
+const FreightRateCalculator = lazy(() => import("./pages/resources/FreightRateCalculator"));
+const EwayBillValidityCalculator = lazy(() => import("./pages/resources/EwayBillValidityCalculator"));
+const GtaGstRcmCalculator = lazy(() => import("./pages/resources/GtaGstRcmCalculator"));
+const TripProfitCalculator = lazy(() => import("./pages/resources/TripProfitCalculator"));
 
 const LogisticsHub = lazy(() => import("./pages/logistics/LogisticsHub"));
 const ThreePlTransportation = lazy(() =>
@@ -148,13 +160,18 @@ const AppShell = () => {
         <Route path={paths.technology.fleetManagement} element={<LazyPage><FleetManagement /></LazyPage>} />
         <Route path={paths.technology.tracking} element={<LazyPage><TrackingVisibility /></LazyPage>} />
         <Route path={paths.technology.apis} element={<LazyPage><LogisticsApis /></LazyPage>} />
+        <Route path={paths.documents} element={<LazyPage><Documents /></LazyPage>} />
+        <Route path={paths.nancyAi} element={<LazyPage><NancyAI /></LazyPage>} />
+        <Route path={paths.pricing} element={<LazyPage><Pricing /></LazyPage>} />
+        <Route path={paths.useCases} element={<LazyPage><UseCases /></LazyPage>} />
+        <Route path={`${paths.useCases}/:slug`} element={<LazyPage><UseCases /></LazyPage>} />
 
         {/* Intelligence */}
         <Route path={paths.intelligence.hub} element={<LazyPage><IntelligenceHub /></LazyPage>} />
         <Route path={paths.intelligence.analytics} element={<LazyPage><ZaftysAnalytics /></LazyPage>} />
         <Route path={paths.intelligence.freightRates} element={<LazyPage><FreightRateIntelligence /></LazyPage>} />
         <Route path={paths.intelligence.marketIntelligence} element={<LazyPage><MarketIntelligence /></LazyPage>} />
-        <Route path={paths.intelligence.ai} element={<LazyPage><SupplyChainAi /></LazyPage>} />
+        <Route path="/intelligence/ai" element={<Navigate to={paths.nancyAi} replace />} />
 
         {/* Legacy redirects */}
         <Route path="/services" element={<Navigate to={paths.logistics.hub} replace />} />
@@ -180,6 +197,15 @@ const AppShell = () => {
         <Route path={paths.blog} element={<LazyPage><Blog /></LazyPage>} />
         <Route path="/blog/:slug" element={<LazyPage><BlogPost /></LazyPage>} />
         <Route path={paths.resources} element={<LazyPage><Resources /></LazyPage>} />
+        {/* Zone B Free No-Login Tools (must precede /resources/:slug redirect) */}
+        <Route path={paths.tools.lrBiltyGenerator} element={<LazyPage><LrBiltyGenerator /></LazyPage>} />
+        <Route path={paths.tools.container32ftCalculator} element={<LazyPage><Container32ftCalculator /></LazyPage>} />
+        <Route path={paths.tools.axleLoadCalculator} element={<LazyPage><AxleLoadGvwCalculator /></LazyPage>} />
+        <Route path={paths.tools.dieselEscalationCalculator} element={<LazyPage><DieselEscalationCalculator /></LazyPage>} />
+        <Route path={paths.tools.freightRateCalculator} element={<LazyPage><FreightRateCalculator /></LazyPage>} />
+        <Route path={paths.tools.ewayBillValidityCalculator} element={<LazyPage><EwayBillValidityCalculator /></LazyPage>} />
+        <Route path={paths.tools.gtaGstRcmCalculator} element={<LazyPage><GtaGstRcmCalculator /></LazyPage>} />
+        <Route path={paths.tools.tripProfitCalculator} element={<LazyPage><TripProfitCalculator /></LazyPage>} />
         <Route path={paths.reports} element={<LazyPage><MarketReports /></LazyPage>} />
         <Route
           path="/reports/global-logistics-market-2026-2033/read"

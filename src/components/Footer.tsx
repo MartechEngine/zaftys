@@ -91,7 +91,7 @@ const Footer = () => {
           <div>
             <img
               src={logoFooter}
-              alt="ZAFTYS Logistics"
+              alt="ZAFTYS"
               width={280}
               height={86}
               className="mb-6 h-14 w-auto"
@@ -248,7 +248,7 @@ const Footer = () => {
         <div className="container mx-auto container-padding py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-sm text-gray-500">
-              © {new Date().getFullYear()} {brandEntity.brandName}. Operated as {legalEntity.name}.{" "}
+              © {new Date().getFullYear()} {brandEntity.brandName}. Operated by {legalEntity.name}.{" "}
               {legalEntity.credentialsLong}. All rights reserved.
             </p>
             <div className="flex flex-wrap gap-6 text-sm text-gray-500">

@@ -1,17 +1,28 @@
 import { cn } from "@/lib/utils";
 
-/** Browser chrome around real TMS / report screenshots. */
+/**
+ * Browser chrome around real TMS / report screenshots or silent compressed WebM/MP4 loops.
+ * Always falls back to the static WebP poster for LCP and prefers-reduced-motion.
+ */
 export function IntelligenceProductShot({
   src,
+  videoSrc,
+  videoMp4Src,
   alt,
   caption,
   className,
 }: {
   src: string;
+  /** Optional silent WebM loop (~180-400 KB) */
+  videoSrc?: string;
+  /** Optional silent MP4 (H.264) fallback loop */
+  videoMp4Src?: string;
   alt: string;
   caption?: string;
   className?: string;
 }) {
+  const hasVideo = Boolean(videoSrc || videoMp4Src);
+
   return (
     <figure className={cn("marketing-widget overflow-hidden bg-[#0c1220] shadow-lg", className)}>
       <div className="flex items-center gap-1.5 border-b border-white/10 bg-[#121a2b] px-3 py-2">
@@ -22,15 +33,43 @@ export function IntelligenceProductShot({
           app.zaftys.com
         </span>
       </div>
-      <img
-        src={src}
-        alt={alt}
-        width={1280}
-        height={853}
-        className="block aspect-[3/2] w-full object-cover object-top"
-        loading="lazy"
-        decoding="async"
-      />
+      {hasVideo ? (
+        <>
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster={src}
+            aria-label={alt}
+            width={1280}
+            height={853}
+            className="block aspect-[3/2] w-full object-cover object-top motion-reduce:hidden"
+          >
+            {videoSrc ? <source src={videoSrc} type="video/webm" /> : null}
+            {videoMp4Src ? <source src={videoMp4Src} type="video/mp4" /> : null}
+          </video>
+          <img
+            src={src}
+            alt={alt}
+            width={1280}
+            height={853}
+            className="hidden aspect-[3/2] w-full object-cover object-top motion-reduce:block"
+            loading="lazy"
+            decoding="async"
+          />
+        </>
+      ) : (
+        <img
+          src={src}
+          alt={alt}
+          width={1280}
+          height={853}
+          className="block aspect-[3/2] w-full object-cover object-top"
+          loading="lazy"
+          decoding="async"
+        />
+      )}
       {caption ? (
         <figcaption className="border-t border-white/10 bg-[#121a2b] px-3 py-2 text-[11px] text-white/55">
           {caption}

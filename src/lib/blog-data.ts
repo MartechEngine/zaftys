@@ -1,5 +1,6 @@
 /** ZAFTYS Blog  -  typed content for Basics and Deep-researched templates. */
 
+import type { BlogQuickAnswer } from "@/components/blog/QuickAnswerCard";
 import { tmsEvalExhibits, tmsEvalTakeaways } from "@/lib/blog-exhibits-tms-eval";
 import { axleGvwExhibits, axleGvwTakeaways } from "@/lib/blog-exhibits-axle-gvw";
 import { spotDedicatedExhibits, spotDedicatedTakeaways } from "@/lib/blog-exhibits-spot-dedicated";
@@ -282,6 +283,8 @@ export type BlogPost = {
   heroAlt?: string;
   /** Four-line box under the hero. */
   takeaways?: readonly string[];
+  /** 60-Second Quick Answer + Action Bar rendered above the fold for high-CTR SERP snippets. */
+  quickAnswer?: BlogQuickAnswer;
   /** Basics: insert the post CTA band after this H2 (exact heading match). */
   midCtaAfterHeading?: string;
   /** Deep-researched: one or more mid-article CTA bands (data-driven copy). */
@@ -316,9 +319,9 @@ export const blogPosts: readonly BlogPost[] = [
     slug: "freight-procurement-strategy-india-marketplace-managed-transport-dedicated-fleet",
     title:
       "Freight Procurement Strategy in India: When to Use Truck Load Marketplaces, Managed Transport and Dedicated Fleets",
-    seoTitle: "Freight Procurement India: Marketplace vs Managed vs Fleet",
+    seoTitle: "Freight Procurement India: Marketplace vs Fleet | ZAFTYS",
     seoDescription:
-      "Compare truck load marketplaces, managed transport, and dedicated fleets in India using total sourcing cost, service risk, and lane-level procurement rules.",
+      "Compare truck load marketplaces, managed transport, and dedicated fleets in India using total sourcing cost, service risk, and lane procurement rules.",
     category: "operations",
     tags: [
       "freight procurement strategy India",
@@ -584,9 +587,21 @@ export const blogPosts: readonly BlogPost[] = [
     slug: "32-feet-container-truck-dimensions-payload-sxl-mxl-guide",
     title:
       "32-Foot Container Trucks in India: SXL vs. MXL Dimensions, Payload Capacity, Volumetric Weight, and Sizing Guide",
-    seoTitle: "32 Feet Container Truck Capacity | SXL vs MXL | ZAFTYS",
+    seoTitle: "32 Ft Container Dimensions & Capacity (SXL/MXL) | ZAFTYS",
     seoDescription:
-      "32-ft SXL vs MXL container trucks in India: payload after tare, CFT and High Cube maths, CMVR height framing, and density-based chassis selection.",
+      "32ft container truck size (32x8x8 ft): SXL carries 7-9T, MXL 14-18T (~2,048 CFT / 58 CBM). Compare High Cube height, tare weight & free CFT calculator.",
+    quickAnswer: {
+      eyebrow: "60-Second Spec Answer",
+      headline: "32 Feet Container Truck Dimensions & Payload (India)",
+      rows: [
+        { label: "32ft SXL (Single Axle)", value: "32 × 8 × 8 ft (~2,048 CFT / 58 CBM) · Typical payload 7–9 MT" },
+        { label: "32ft MXL (Multi-Axle)", value: "32 × 8 × 8 ft (~2,048 CFT / 58 CBM) · Typical payload 14–18 MT" },
+        { label: "32ft High Cube (HQ)", value: "32 × 8 × 9.5–10 ft (~2,432+ CFT) · Check CMVR 4.52 m height cap" },
+        { label: "Selection Rule", value: "Use SXL for light/volumetric cargo (<9T); MXL for dense pallets (10–18T)" },
+      ],
+      toolCta: { label: "Open 32ft CFT / CBM Load Calculator", to: "/resources/32ft-container-load-calculator" },
+      secondaryCta: { label: "Find 32ft Trucks Free on TranZfort", to: "/network/tranzfort" },
+    },
     category: "operations",
     tags: [
       "32 feet container truck capacity in tons",
@@ -676,9 +691,21 @@ export const blogPosts: readonly BlogPost[] = [
     slug: "gst-on-gta-rcm-forward-charge-consignment-note-rules-guide",
     title:
       "GST on Goods Transport Agencies (GTA) in India: 5% RCM vs. 18% Forward Charge, Consignment Notes, and Freight Invoicing Rules",
-    seoTitle: "GST on GTA 2026 | 5% RCM vs 18% Forward | ZAFTYS",
+    seoTitle: "GTA GST 2026: 5% RCM vs 18% Forward Charge | ZAFTYS",
     seoDescription:
-      "GTA GST in India: 5% RCM vs 18% forward charge with ITC from 22 Sep 2025, consignment notes, Annexure V elections, and freight tax ledger controls.",
+      "Complete GTA GST guide for India: 5% RCM vs 18% FCM with ITC, HSN 996511, mandatory consignment note (LR/Bilty) fields & Annexure V rules.",
+    quickAnswer: {
+      eyebrow: "60-Second GST Decision",
+      headline: "GTA GST Options in India (HSN 996511)",
+      rows: [
+        { label: "5% RCM (No ITC to GTA)", value: "Recipient (factory/company/registered shipper) pays 5% GST directly" },
+        { label: "5% Forward Charge", value: "GTA pays 5% GST; no ITC available to GTA" },
+        { label: "18% Forward Charge", value: "GTA pays 18% GST and claims full ITC; shipper claims 18% ITC" },
+        { label: "Mandatory Document", value: "Consignment Note / LR / Bilty under CGST Rule 54" },
+      ],
+      toolCta: { label: "Open Free LR / Bilty PDF Maker", to: "/resources/lr-bilty-generator" },
+      secondaryCta: { label: "Explore Branded Print Studio", to: "/documents" },
+    },
     category: "operations",
     tags: [
       "GST on GTA rules 2026",
@@ -770,7 +797,7 @@ export const blogPosts: readonly BlogPost[] = [
       "Online Truck Load Marketplaces in India: How Digital Freight Platforms Work, Broker Commission vs. Free Matching, and Load Booking SOPs",
     seoTitle: "Truck Load Booking App India | Free Matching | ZAFTYS",
     seoDescription:
-      "How Indian truck load marketplaces work: brokerage stacks, free TranZfort matching for truckers/transporters, Vahan vetting, trip milestones, and TMS overflow.",
+      "How Indian truck load marketplaces work: brokerage stacks, free TranZfort matching, Vahan vetting, trip milestones, and paired TMS operations.",
     category: "technology",
     tags: [
       "truck load booking app India",
@@ -863,7 +890,7 @@ export const blogPosts: readonly BlogPost[] = [
     title: "FTL vs PTL in India: Break-Even Weight, Cost & Damage",
     seoTitle: "FTL vs PTL Freight India | Cost Break-Even Guide | ZAFTYS",
     seoDescription:
-      "PTL often wins under ~3 t; above ~3.5-6 t landed FTL usually wins. Break-even math, 10 lbs/CFT volumetric trap, capacity bands, and when to book a dedicated truck in India.",
+      "PTL often wins under 3T; above 3.5-6T landed FTL wins. Break-even math, 10 lbs/CFT volumetric trap, capacity bands, and when to book dedicated trucks.",
     category: "operations",
     tags: [
       "FTL Transport Services India",
@@ -945,9 +972,9 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "transit-damage-shortage-cargo-insurance-india-carrier-liability-guide",
     title: "Transit Damage & Shortage Claims in India: Carrier Liability, Clean LR, and Cargo Insurance",
-    seoTitle: "Transit Damage & Shortage Claims India | Carrier Liability | ZAFTYS",
+    seoTitle: "Transit Damage & Shortage Claims India: Rule 12 | ZAFTYS",
     seoDescription:
-      "Transit damage claims India, weighbridge shortage tolerance, Carriage by Road Act 2007 Rule 12 liability, clean vs qualified lorry receipt, and marine cargo ITC-A claim process for industrial freight.",
+      "Transit damage claims India, weighbridge shortage tolerance, Carriage by Road Act Rule 12 liability, clean vs qualified LR & marine cargo insurance.",
     category: "operations",
     tags: [
       "Transit Damage Claims",
@@ -1031,7 +1058,7 @@ export const blogPosts: readonly BlogPost[] = [
     title: "Rail Freight vs Road Freight in India: Dedicated Freight Corridors and Break-even Distance",
     seoTitle: "Rail Freight vs Road Freight in India | DFC | ZAFTYS",
     seoDescription:
-      "Rail freight vs road freight in India: break-even distance, dedicated freight corridor feeders, full truckload ends, and dated railway demurrage and wharfage.",
+      "Rail freight vs road freight in India: break-even distance, DFC feeders, full truckload ends, and railway demurrage & wharfage rules.",
     category: "operations",
     tags: [
       "Rail freight vs road freight",
@@ -1090,9 +1117,25 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "odc-cargo-india-morth-hydraulic-trailer-route-survey-permits",
     title: "Over Dimensional Cargo Guidelines India: MoRTH Rules, Hydraulic Trailers, and Permits",
-    seoTitle: "Over Dimensional Cargo Guidelines India | MoRTH ODC | ZAFTYS",
+    seoTitle: "MoRTH ODC Guidelines India: Permits & Hydraulic | ZAFTYS",
     seoDescription:
-      "Over dimensional cargo transportation in India: Rule 93, the MoRTH hydraulic-trailer permission, overweight cargo, the route survey, and a project-move quotation.",
+      "MoRTH ODC circular (HT-1 to HT-13, 18T/axle row), ₹1,200-₹4,800/50 km fee bands, Rule 93 limits, 20 km/day e-Way Bill & route survey checklist.",
+    quickAnswer: {
+      eyebrow: "60-Second ODC Screening",
+      headline: "MoRTH Over-Dimensional Cargo (ODC) Rules & Permits",
+      rows: [
+        { label: "HT-1 to HT-13 Axle Cap", value: "Max 18 MT per axle row (gross stated without puller)" },
+        { label: "NH Permission Fee Bands", value: "₹1,200 to ₹4,800 per 50 km by HT class (MoRTH 27 Oct 2025 circular)" },
+        { label: "e-Way Bill Validity (ODC)", value: "20 km per day (CGST Rule 138(10)), vs 200 km/day for normal cargo" },
+        { label: "Need ODC Partner Supply?", value: "ZAFTYS coordinates verified hydraulic trailer partners via TranZfort & route survey desk" },
+      ],
+      toolCta: { label: "Check Axle & GVW Limits Free", to: "/resources/axle-load-gvw-calculator" },
+      secondaryCta: {
+        label: "Request ODC Route Survey & Partner Quote",
+        whatsappMessage:
+          "Hi ZAFTYS, I need an ODC route survey & hydraulic trailer partner quote.\n\nOrigin:\nDestination:\nCargo Dimensions (L x W x H):\nWeight (MT):\n",
+      },
+    },
     category: "operations",
     tags: [
       "Over dimensional cargo guidelines",
@@ -1151,9 +1194,9 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "chemical-hazchem-transportation-india-peso-trem-tanker-safety",
     title: "Chemical Transportation Rules in India: PESO, TREM Cards, and Tanker Safety",
-    seoTitle: "Chemical Transportation Rules in India | PESO and TREM | ZAFTYS",
+    seoTitle: "Chemical Tanker Rules India: PESO & TREM Card | ZAFTYS",
     seoDescription:
-      "Chemical transportation rules in India: the emergency panel, the TREM card, PESO petroleum tanker rules, and a plant gate that separates statute from practice.",
+      "Chemical transportation rules in India: CMVR Rule 134 emergency panel, TREM card, PESO petroleum tanker rules & plant gate safety SOPs.",
     category: "operations",
     tags: [
       "Chemical transportation rules",
@@ -1212,9 +1255,20 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "truck-freight-rates-india-cost-rate-benchmarking-guide",
     title: "How to Calculate Truck Freight Rates in India: A Complete Cost and Rate Benchmarking Guide",
-    seoTitle: "Truck Freight Rates in India per km | ZAFTYS",
+    seoTitle: "Truck Freight Rates per km India (2026 Guide) | ZAFTYS",
     seoDescription:
-      "Compare full truckload freight quotations in India. Truck transport charges per kilometre and freight cost per tonne, from diesel, toll, and fixed cost.",
+      "Calculate Indian FTL truck freight rates per km & per ton (PTKM) from diesel, FASTag toll, EMI & empty return. Benchmark 14ft to 40ft quotes.",
+    quickAnswer: {
+      eyebrow: "60-Second Cost Benchmark",
+      headline: "How Truck Freight Rates per km Are Built in India",
+      rows: [
+        { label: "Core Cost Stack", value: "Diesel (40–50%) + FASTag Toll + Driver Batta + EMI/Fixed + Empty Return" },
+        { label: "PTKM Formula", value: "Rate per Trip ÷ (Payable Tonnes × One-Way km) = ₹ / Ton / km" },
+        { label: "Quote Trap", value: "Compare landed ₹/MT including detention, unloading & return risk—not base ₹/km alone" },
+      ],
+      toolCta: { label: "Open Freight Rate & PTKM Calculator", to: "/resources/freight-rate-calculator" },
+      secondaryCta: { label: "See ZAFTYS TMS Pricing (₹2,999/mo)", to: "/pricing" },
+    },
     category: "operations",
     tags: [
       "Freight rate per km",
@@ -1456,9 +1510,20 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "steel-coil-transport-basics",
     title: "Steel Coil Transport Basics: Axle Discipline and Weighbridge Reality",
-    seoTitle: "Steel Coil Transport India | Axle Weighbridge",
+    seoTitle: "Steel Coil Flatbed Transport India: Axle & Safety | ZAFTYS",
     seoDescription:
-      "Steel coil and plate transport in India: bed type, securement, axle limits, mill windows, and weighbridge discipline for heavy FTL lanes.",
+      "Flatbed & side-wall trailer transport for HR/CR steel coils in India: cradle/saddle securing, eye-to-sky vs horizontal, axle limits & mill gate SOPs.",
+    quickAnswer: {
+      eyebrow: "60-Second Coil Dispatch",
+      headline: "Steel Coil Flatbed & Side-Wall Transport Checklist",
+      rows: [
+        { label: "Preferred Chassis", value: "40ft Flatbed / Side-Wall Semi-Trailer (45.5T–55T GVW class)" },
+        { label: "Securing Standard", value: "Timber/steel cradle saddles, rubber friction mats, rated chains & binders" },
+        { label: "Key Risk", value: "Point-load axle overload even when total GVW passes weighbridge" },
+      ],
+      toolCta: { label: "Open Axle Load & GVW Calculator", to: "/resources/axle-load-gvw-calculator" },
+      secondaryCta: { label: "Steel & Metals Freight Desk", to: "/industries/steel-metals" },
+    },
     category: "industries",
     publishedAt: "2026-08-05",
     updatedAt: "2026-08-22",
@@ -2356,9 +2421,20 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "india-axle-load-gvw-limits-heavy-freight",
     title: "Understanding India's Axle Load Norms and GVW Limits: How Heavy Freight Shippers Avoid Penalties and Plant Delays",
-    seoTitle: "India Axle Load Norms and GVW Limits",
+    seoTitle: "India Axle Load Limits & GVW Chart (MoRTH 2026) | ZAFTYS",
     seoDescription:
-      "India axle load norms and GVW limits for heavy freight: MoRTH bands, Section 194 overloading fines, plant weighbridge control, and a compliance checklist.",
+      "MoRTH axle load & GVW chart (18.5T 6W to 55T 6-axle trailer), net payload after tare, 5% tolerance & Section 194 overload fines (₹20,000 + ₹2,000/T).",
+    quickAnswer: {
+      eyebrow: "60-Second MoRTH Chart",
+      headline: "India Truck Legal GVW & Section 194 Overload Rules",
+      rows: [
+        { label: "Rigid Trucks (6W–18W)", value: "6W: 18.5T · 10W: 28T · 12W: 35T · 14W: 42T · 16W: 47.5T · 18W: 49T" },
+        { label: "Tractor-Trailers", value: "4-Axle: 39.5–40T · 5-Axle: 45.5–49T · 6-Axle Combination: 55T" },
+        { label: "Section 194 Fine", value: "₹20,000 minimum + ₹2,000 per excess tonne (+ offloading liability)" },
+      ],
+      toolCta: { label: "Open Axle Load & GVW Calculator", to: "/resources/axle-load-gvw-calculator" },
+      secondaryCta: { label: "Track Compliance in ZAFTYS TMS", to: "/zaftys-tms" },
+    },
     category: "operations",
     publishedAt: "2026-08-10",
     updatedAt: "2026-08-22",
@@ -3262,7 +3338,7 @@ export const blogPosts: readonly BlogPost[] = [
     title: "Container Trucking in India: Ports, Chassis, and Backhaul",
     seoTitle: "Container Trucking India | JNPT Mundra Backhaul",
     seoDescription:
-      "Container trucking India: JNPT and Mundra hinterlands, chassis and GVW, trailer surge, return loads, brokers vs marketplaces. Clear TEU, USD, and INR units.",
+      "Container trucking India: JNPT and Mundra hinterlands, chassis and GVW limits, trailer surge, return loads, and brokers vs marketplaces.",
     category: "operations",
     publishedAt: "2026-08-17",
     updatedAt: "2026-08-22",
@@ -3911,9 +3987,20 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "5-hidden-cost-leaks-heavy-industrial-freight-tms-3pl-guide",
     title: "5 Hidden Cost Leaks in Heavy Industrial Freight (And How Modern 3PL & TMS Tech Fixes Them)",
-    seoTitle: "5 Hidden Cost Leaks in Industrial Freight & TMS Fixes | ZAFTYS",
+    seoTitle: "Cut Industrial Freight Cost Leaks: Detention & POD | ZAFTYS",
     seoDescription:
-      "Discover the 5 hidden cost leaks in Indian heavy industrial freight - from gate detention to weighbridge variance - and learn how 3PL contract fleets & TMS tech eliminate them.",
+      "Fix the 5 biggest freight cost leaks in India: plant detention, weighbridge variance, paper POD delays, spot surge & billing errors with TMS controls.",
+    quickAnswer: {
+      eyebrow: "60-Second Cost Audit",
+      headline: "Where Industrial Freight Costs Usually Leak in India",
+      rows: [
+        { label: "1. Yard & Gate Detention", value: "Unscheduled truck arrivals & slow weighbridge queues inflate TAT" },
+        { label: "2. Paper POD & Billing Lag", value: "45–60 day working-capital lockup from lost physical biltys/LRs" },
+        { label: "3. Spot Surge & Variance", value: "Unbenchmarked spot quotes & manual freight-bill overcharges" },
+      ],
+      toolCta: { label: "See ZAFTYS TMS Pricing (₹2,999/mo)", to: "/pricing" },
+      secondaryCta: { label: "Explore ZAFTYS TMS", to: "/zaftys-tms" },
+    },
     category: "technology",
     publishedAt: "2026-08-31",
     updatedAt: "2026-08-31",
@@ -4287,9 +4374,20 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "diesel-surcharge-freight-contract-india",
     title: "How to write a diesel surcharge clause for Indian freight contracts",
-    seoTitle: "Diesel Surcharge Clause for Indian Freight Contracts | ZAFTYS",
+    seoTitle: "Diesel Escalation & Negative Adjustment Formula | ZAFTYS",
     seoDescription:
-      "Write an auditable diesel surcharge clause for Indian freight contracts with IOCL pricing, three formulas, review dates, worked examples and exclusions.",
+      "Exact diesel escalation & freight negative adjustment formulas for Indian transport contracts (weightage & KMPL methods) with IOCL trigger & calculator.",
+    quickAnswer: {
+      eyebrow: "60-Second Formula",
+      headline: "Diesel Escalation & Freight Negative Adjustment Formula",
+      rows: [
+        { label: "Weightage Formula", value: "Revised Rate = Base Rate × [1 + ((Current Diesel − Base Diesel) ÷ Base Diesel) × Fuel %]" },
+        { label: "KMPL Formula", value: "Trip Delta = (Distance ÷ Agreed KMPL) × (Current Diesel − Base Diesel)" },
+        { label: "Negative Adjustment", value: "When current IOCL diesel drops below base diesel, the same formula reduces freight rate" },
+      ],
+      toolCta: { label: "Open Diesel Escalation Calculator", to: "/resources/diesel-escalation-calculator" },
+      secondaryCta: { label: "Automate Rate Cards in ZAFTYS TMS", to: "/zaftys-tms" },
+    },
     category: "operations",
     tags: [
       "Contract Logistics",
@@ -4549,9 +4647,20 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "fastag-mlff-gnss-tolling-india-freight",
     title: "FASTag, barrier-free tolling, and GNSS: what Indian freight should plan for",
-    seoTitle: "FASTag, MLFF and GNSS Tolling for Indian Freight | ZAFTYS",
+    seoTitle: "FASTag, MLFF Barrier-Free & GNSS Tolling India | ZAFTYS",
     seoDescription:
-      "October 2026 guide to Indian highway tolling: FASTag is live, barrier-free MLFF is at named plazas, and GNSS is not the national billing system.",
+      "2026 India highway tolling status for fleets: FASTag rules, barrier-free MLFF plazas, GNSS rollout reality & how to track toll deductions in TMS.",
+    quickAnswer: {
+      eyebrow: "60-Second Tolling Status",
+      headline: "FASTag vs. MLFF vs. GNSS in India (2026)",
+      rows: [
+        { label: "FASTag", value: "Live national highway toll billing system across NHAI plazas" },
+        { label: "MLFF (Barrier-Free)", value: "Live pilot/rollout at named plazas using ANPR + RFID gantries" },
+        { label: "GNSS Satellite Tolling", value: "Written in 2024 rules, no national commercial rollout date yet" },
+      ],
+      toolCta: { label: "Estimate Trip Cost + Toll Free", to: "/resources/freight-rate-calculator" },
+      secondaryCta: { label: "See FASTag TMS Add-On (₹499/mo)", to: "/pricing" },
+    },
     category: "operations",
     tags: ["FASTag", "MLFF", "Barrier-Free Tolling", "GNSS Tolling", "Toll Reconciliation", "Freight Audit", "Industrial FTL", "India"],
     publishedAt: "2026-10-08",

@@ -22,27 +22,13 @@ export type NavFlatLink = {
 export type HeaderNavEntry = NavDropdown | NavFlatLink;
 
 /**
- * Primary header navigation.
- * Order: Logistics → Platform → Network (flat) → Intelligence → Industries → Company → Resources
- * No "Overview" rows in any dropdown.
+ * Primary header navigation (Dec 2026 5-Pillar Lock — docs/page-copy-and-ia-blueprint.md).
+ * Order: Platform ▾ · TranZfort ▾ · Freight Desk ▾ · Pricing · Resources ▾
+ * Right-side actions (in Navigation.tsx): Login + Book Demo.
  *
- * Logistics (locked): Transportation + Our Fleet only in header (Option B).
- * Routes & Corridors live under /logistics/corridors - footer + hub/body links only.
- * Service SKUs are rich leaves under /logistics/* - also linked from hub + footer.
- * Network: flat hub at `/network`. TranZfort + capacity leaves are hub / footer deep links.
- * Platform: TMS modules + TranZfort (also reachable via Network hub).
+ * All HARD-LOCKED /logistics/* leaves and /logistics/corridors/* remain in footerColumns.
  */
 export const headerNav: readonly HeaderNavEntry[] = [
-  {
-    type: "dropdown",
-    id: "logistics",
-    label: "Logistics",
-    hubPath: paths.logistics.hub,
-    items: [
-      { name: "Transportation", path: paths.logistics.hub },
-      { name: "Our Fleet", path: paths.fleet },
-    ],
-  },
   {
     type: "dropdown",
     id: "platform",
@@ -50,40 +36,42 @@ export const headerNav: readonly HeaderNavEntry[] = [
     hubPath: paths.technology.tms,
     items: [
       { name: "ZAFTYS TMS", path: paths.technology.tms },
-      { name: "TranZfort", path: paths.network.tranzfort },
-      { name: "Tracking & Visibility", path: paths.technology.tracking },
+      { name: "Documents & Print Studio", path: paths.documents },
+      { name: "Nancy AI (Agentic)", path: paths.nancyAi },
+      { name: "Desktop & Mobile Apps", path: `${paths.technology.tms}#downloads` },
+      { name: "Use Cases", path: paths.useCases },
       { name: "Fleet Management", path: paths.technology.fleetManagement },
+      { name: "Tracking & Visibility", path: paths.technology.tracking },
     ],
-  },
-  {
-    type: "link",
-    id: "network",
-    label: "Network",
-    path: paths.network.hub,
-  },
-  {
-    type: "link",
-    id: "intelligence",
-    label: "Intelligence",
-    path: paths.intelligence.hub,
-  },
-  {
-    type: "link",
-    id: "industries",
-    label: "Industries",
-    path: paths.industries,
   },
   {
     type: "dropdown",
-    id: "company",
-    label: "Company",
-    hubPath: paths.about,
+    id: "tranzfort",
+    label: "TranZfort",
+    hubPath: paths.network.tranzfort,
     items: [
-      { name: "About", path: paths.about },
-      { name: "Contact", path: paths.contact },
-      { name: "Careers", path: paths.careers },
+      { name: "TranZfort Network (₹0)", path: paths.network.tranzfort },
+      { name: "Network Hub", path: paths.network.hub },
       { name: "Become a Partner", path: paths.partner },
     ],
+  },
+  {
+    type: "dropdown",
+    id: "freight-desk",
+    label: "Freight Desk",
+    hubPath: paths.logistics.hub,
+    items: [
+      { name: "Transportation Services", path: paths.logistics.hub },
+      { name: "Our Fleet", path: paths.fleet },
+      { name: "Industries", path: paths.industries },
+      { name: "Routes & Corridors", path: paths.logistics.corridors },
+    ],
+  },
+  {
+    type: "link",
+    id: "pricing",
+    label: "Pricing",
+    path: paths.pricing,
   },
   {
     type: "dropdown",
@@ -91,7 +79,8 @@ export const headerNav: readonly HeaderNavEntry[] = [
     label: "Resources",
     hubPath: paths.resources,
     items: [
-      { name: "Blog", path: paths.blog },
+      { name: "Free Tools (No Login)", path: paths.resources },
+      { name: "Operations Blog", path: paths.blog },
       { name: "Market Reports", path: paths.reports },
     ],
   },
@@ -124,6 +113,10 @@ export const footerColumns = [
     title: "Platform",
     links: [
       { name: "ZAFTYS TMS", path: paths.technology.tms },
+      { name: "Documents & Print Studio", path: paths.documents },
+      { name: "Nancy AI", path: paths.nancyAi },
+      { name: "Pricing", path: paths.pricing },
+      { name: "Use Cases", path: paths.useCases },
       { name: "Tracking & Visibility", path: paths.technology.tracking },
       { name: "Fleet Management", path: paths.technology.fleetManagement },
       { name: "Logistics APIs", path: paths.technology.apis },
@@ -161,6 +154,10 @@ export const footerColumns = [
   {
     title: "Resources",
     links: [
+      { name: "Free Tools (No Login)", path: paths.resources },
+      { name: "LR / Bilty PDF Maker", path: paths.tools.lrBiltyGenerator },
+      { name: "32ft Load Calculator", path: paths.tools.container32ftCalculator },
+      { name: "Axle & GVW Calculator", path: paths.tools.axleLoadCalculator },
       { name: "Blog", path: paths.blog },
       { name: "Market Reports", path: paths.reports },
     ],

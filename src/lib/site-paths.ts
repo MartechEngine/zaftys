@@ -24,12 +24,17 @@ export const paths = {
     tracking: "/zaftys-tms/tracking",
     apis: "/zaftys-tms/apis",
   },
+  documents: "/documents",
+  nancyAi: "/nancy-ai",
+  pricing: "/pricing",
+  useCases: "/use-cases",
   intelligence: {
     hub: "/intelligence",
     analytics: "/intelligence/analytics",
     freightRates: "/intelligence/freight-rates",
     marketIntelligence: "/intelligence/market-intelligence",
-    ai: "/intelligence/ai",
+    /** @deprecated Redirects 301 to /nancy-ai */
+    ai: "/nancy-ai",
   },
   fleet: "/fleet",
   industries: "/industries",
@@ -40,8 +45,22 @@ export const paths = {
   reports: "/reports",
   blog: "/blog",
   resources: "/resources",
+  tools: {
+    lrBiltyGenerator: "/resources/lr-bilty-generator",
+    container32ftCalculator: "/resources/32ft-container-load-calculator",
+    axleLoadCalculator: "/resources/axle-load-gvw-calculator",
+    dieselEscalationCalculator: "/resources/diesel-escalation-calculator",
+    freightRateCalculator: "/resources/freight-rate-calculator",
+    ewayBillValidityCalculator: "/resources/eway-bill-validity-calculator",
+    gtaGstRcmCalculator: "/resources/gta-gst-rcm-calculator",
+    tripProfitCalculator: "/resources/trip-profit-calculator",
+  },
   login: "/login",
 } as const;
+
+export function useCasePath(slug: string): string {
+  return `${paths.useCases}/${slug}`;
+}
 
 /** @deprecated Use paths.network.tranzfort */
 export const legacyNetworkPath = "/tranzfort-network";

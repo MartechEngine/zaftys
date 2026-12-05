@@ -32,15 +32,18 @@ const buttonVariants = cva(
           "border border-transparent bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "border border-transparent bg-transparent text-navy hover:bg-navy/5 hover:text-navy",
         link: "border border-transparent bg-transparent text-primary underline-offset-4 hover:underline",
-        /** PRIMARY CTA - orange fill (light or navy surfaces) */
+        /** PRIMARY CTA — Signature ZAFTYS Orange */
         accent:
           "border border-transparent bg-accent text-accent-foreground shadow-md shadow-accent/25 hover:bg-accent-light hover:text-accent-foreground hover:shadow-lg hover:shadow-accent/30",
-        /** Solid white on navy - tertiary / rare (e.g. Get Directions) */
+        /** Signature Navy-to-Orange gradient CTA */
+        "navy-orange":
+          "border border-white/15 bg-[image:var(--gradient-navy-orange)] text-white shadow-md hover:opacity-95 hover:shadow-lg",
+        /** Solid white/platinum on navy — executive high-contrast CTA */
         "on-dark":
-          "border border-transparent bg-white text-navy shadow-sm hover:bg-gray-100 hover:text-navy hover:shadow-md",
-        /** Secondary CTA on navy/dark - transparent fill, white stroke */
+          "border border-silver/40 bg-white text-navy shadow-sm hover:bg-slate-100 hover:text-navy hover:shadow-md",
+        /** Secondary CTA on navy/dark — metallic silver stroke */
         "on-dark-outline":
-          "border-2 border-white/75 bg-transparent text-white shadow-none hover:border-white hover:bg-white/10 hover:text-white",
+          "border border-silver/60 bg-white/5 text-white shadow-none hover:border-white hover:bg-white/15 hover:text-white",
         /** WhatsApp - always green solid */
         whatsapp:
           "border border-whatsapp-border bg-whatsapp text-white shadow-md hover:bg-whatsapp-hover hover:shadow-lg",

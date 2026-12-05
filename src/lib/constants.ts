@@ -12,17 +12,18 @@ export const CONTACT_FORM_EMAIL = "contact@zaftys.com";
 export const SUBSCRIBERS_EMAIL = "subscribers@zaftys.com";
 
 /**
- * Operating / Shop Act name (current). Public brand is brandEntity.brandName = ZAFTYS.
- * Pvt Ltd application in progress - flip legalEntity.name only after MCA registration
- * (see docs/Geo-SEO.md Phase 6). Do not publish Pvt Ltd early.
+ * Registered corporate legal entity (MCA incorporated).
+ * Public brand & trademark target is strictly bare `ZAFTYS` (`brandEntity.brandName`).
+ * See docs/brand-entity-and-legal-name-plan.md.
  */
 export const legalEntity = {
-  name: "ZAFTYS Logistics",
+  name: "ZAFTYS Logistics Solutions Pvt Ltd",
+  statutoryName: "ZAFTYS LOGISTICS SOLUTIONS PVT LTD",
   credentialsShort: "GST compliant",
   credentialsLong: "GST compliant operations",
-  billingNote: "Formal billing through ZAFTYS Logistics",
+  billingNote: "Formal billing through ZAFTYS Logistics Solutions Pvt Ltd",
   transactionsNote:
-    "Trips contracted through ZAFTYS are billed with GST-compliant invoicing.",
+    "Trips and software subscriptions contracted through ZAFTYS are billed by ZAFTYS Logistics Solutions Pvt Ltd with GST-compliant invoicing.",
 } as const;
 
 const MAPS_QUERY = "Old Town, Badnera, Amravati, 444701, Maharashtra, India";

@@ -1,0 +1,17 @@
+file 'C:/Users/Public/project/zaftys/public/media/_frames/uc-sme/frame-01.png'
+duration 1.25
+file 'C:/Users/Public/project/zaftys/public/media/_frames/uc-sme/frame-02.png'
+duration 1.25
+file 'C:/Users/Public/project/zaftys/public/media/_frames/uc-sme/frame-03.png'
+duration 1.25
+file 'C:/Users/Public/project/zaftys/public/media/_frames/uc-sme/frame-04.png'
+duration 1.25
+file 'C:/Users/Public/project/zaftys/public/media/_frames/uc-sme/frame-05.png'
+duration 1.25
+file 'C:/Users/Public/project/zaftys/public/media/_frames/uc-sme/frame-06.png'
+duration 1.25
+file 'C:/Users/Public/project/zaftys/public/media/_frames/uc-sme/frame-07.png'
+duration 1.25
+file 'C:/Users/Public/project/zaftys/public/media/_frames/uc-sme/frame-08.png'
+duration 1.25
+file 'C:/Users/Public/project/zaftys/public/media/_frames/uc-sme/frame-08.png'

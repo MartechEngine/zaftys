@@ -1,0 +1,117 @@
+import { Link } from "react-router-dom";
+import { ArrowRight, Check, Cloud, Monitor, Smartphone, Sparkles } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { paths } from "@/lib/site-paths";
+import { externalLinks } from "@/lib/constants";
+
+const surfaceCards = [
+  {
+    icon: Cloud,
+    badge: "Web Workspace",
+    title: "Online Cloud SaaS",
+    subtitle: "app.zaftys.com · Zero install",
+    points: [
+      "Multi-branch dispatch board & role-based permissions",
+      "Public shipment tracking links for industrial shippers",
+      "Centralized party ledgers, GST & TDS 194C billing",
+    ],
+    ctaLabel: "Open Portal Login",
+    ctaHref: paths.login,
+    external: false,
+  },
+  {
+    icon: Monitor,
+    badge: "Windows & Mac",
+    title: "Downloadable Desktop App",
+    subtitle: "Offline-resilient · Local Print & AI",
+    points: [
+      "Direct A4, thermal & dot-matrix 3-copy LR / Bilty printing",
+      "Keeps working during Transport Nagar Wi-Fi drops & syncs cleanly",
+      "Built-in Local Small-LLM Nancy AI runs on office hardware at ₹0 burn",
+    ],
+    ctaLabel: "Request Desktop Installer",
+    ctaHref: `${paths.contact}?intent=demo&surface=desktop`,
+    external: false,
+  },
+  {
+    icon: Smartphone,
+    badge: "Separate Play App · ₹0",
+    title: "TranZfort Android Marketplace",
+    subtitle: "Paired Marketplace · Separate Login Today",
+    points: [
+      "Post loads, find trucks & approve bookings at ₹0 forever",
+      "In-app chat with embedded load card + trip photo proofs (LR/POD)",
+      "Hindi/English UI + voice read-aloud (TTS). TMS is a separate product—not inside the Play app",
+    ],
+    ctaLabel: "Get TranZfort on Google Play",
+    ctaHref: externalLinks.tranzfortPlayStore,
+    external: true,
+  },
+] as const;
+
+export function AgenticSurfacesBand() {
+  return (
+    <section id="downloads" className="section-padding border-y border-border bg-surface">
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-10 text-center">
+          <Badge variant="outline" className="mb-3 border-navy/25 bg-white text-navy">
+            <Sparkles size={12} className="mr-1.5" /> Agentic Transport OS · Included in ₹2,999/mo Plan
+          </Badge>
+          <h2 className="font-heading text-2xl font-bold tracking-tight text-navy md:text-3xl">
+            One Agentic TMS. Cloud SaaS, Desktop App & Mobile.
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
+            Most transport software forces every branch onto a browser. ZAFTYS runs natively on Cloud, downloadable Desktop (for local printers & ₹0 local AI), and Mobile—synced in real time.
+          </p>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-3">
+          {surfaceCards.map((card) => (
+            <Card
+              key={card.title}
+              className="flex flex-col border border-border bg-white shadow-sm transition-all hover:border-navy/30 hover:shadow-md"
+            >
+              <CardHeader className="pb-3">
+                <div className="mb-3 flex items-center justify-between">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface text-navy">
+                    <card.icon size={20} />
+                  </div>
+                  <Badge variant="secondary" className="text-[11px]">
+                    {card.badge}
+                  </Badge>
+                </div>
+                <CardTitle className="font-heading text-lg text-navy">{card.title}</CardTitle>
+                <p className="text-xs font-medium text-muted-foreground">{card.subtitle}</p>
+              </CardHeader>
+              <CardContent className="flex flex-1 flex-col justify-between space-y-5">
+                <ul className="space-y-2.5 text-sm text-navy/85">
+                  {card.points.map((pt) => (
+                    <li key={pt} className="flex items-start gap-2">
+                      <Check size={15} className="mt-0.5 shrink-0 text-navy" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+                {card.external ? (
+                  <a href={card.ctaHref} target="_blank" rel="noopener noreferrer">
+                    <Button variant="outline-brand" size="sm" className="w-full font-semibold">
+                      {card.ctaLabel} <ArrowRight size={14} className="ml-1.5" />
+                    </Button>
+                  </a>
+                ) : (
+                  <Link to={card.ctaHref}>
+                    <Button variant="outline-brand" size="sm" className="w-full font-semibold">
+                      {card.ctaLabel} <ArrowRight size={14} className="ml-1.5" />
+                    </Button>
+                  </Link>
+                )}
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

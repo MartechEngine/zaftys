@@ -24,10 +24,14 @@ import { pageHeroCopy } from "@/lib/page-hero-copy";
 import { organizationSchema, localBusinessSchema, breadcrumbSchema } from "@/lib/schema";
 import { paths } from "@/lib/site-paths";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 const Contact = () => {
   const { toast } = useToast();
+  const [searchParams] = useSearchParams();
+  const initialIntent = searchParams.get("intent") || "";
+  const initialPlan = searchParams.get("plan") || "";
+  const initialSurface = searchParams.get("surface") || "";
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Controlled form state, including honeypot field "website"
@@ -35,10 +39,15 @@ const Contact = () => {
     name: "",
     phone: "",
     email: "",
-    interest: "",
+    interest: initialIntent === "demo" ? "demo" : initialIntent === "quote" ? "quote" : "",
     city: "",
     pin: "",
-    message: "",
+    role: "",
+    fleetBand: "",
+    currentTools: "",
+    priorityPain: initialSurface === "desktop" ? "Desktop App & Local Print" : "",
+    demoMode: "15-Min Zoom / Google Meet",
+    message: initialPlan ? `Interested in ZAFTYS TMS (${initialPlan} plan). ` : "",
     website: "",
   });
 
@@ -56,20 +65,47 @@ const Contact = () => {
     setIsSubmitting(true);
 
     try {
+      const qualLines =
+        formData.interest === "demo"
+          ? [
+              formData.role ? `Role: ${formData.role}` : "",
+              formData.fleetBand ? `Fleet / Monthly Trips: ${formData.fleetBand}` : "",
+              formData.currentTools ? `Current Tools: ${formData.currentTools}` : "",
+              formData.priorityPain ? `Priority Pain: ${formData.priorityPain}` : "",
+              formData.demoMode ? `Preferred Demo Mode: ${formData.demoMode}` : "",
+            ]
+              .filter(Boolean)
+              .join("\n")
+          : "";
+
+      const payload = {
+        name: formData.name,
+        phone: formData.phone,
+        email: formData.email,
+        interest: formData.interest,
+        city: formData.city,
+        pin: formData.pin,
+        website: formData.website,
+        message: qualLines ? `${qualLines}\n\n${formData.message}` : formData.message,
+      };
+
       const response = await fetch("/api/contact.php", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(payload),
       });
 
       const result = await response.json();
 
       if (result.success) {
         trackEvent("form_contact_success", { intent: formData.interest || "general" });
+        if (formData.interest === "demo") {
+          trackEvent("form_demo_submit", { fleet_size: formData.fleetBand || "unspecified" });
+        }
         toast({
-          title: "Message Sent!",
+          title: formData.interest === "demo" ? "Demo Request Received!" : "Message Sent!",
           description: "We've received your inquiry and will get back to you shortly.",
         });
         setFormData({
@@ -79,6 +115,11 @@ const Contact = () => {
           interest: "",
           city: "",
           pin: "",
+          role: "",
+          fleetBand: "",
+          currentTools: "",
+          priorityPain: "",
+          demoMode: "15-Min Zoom / Google Meet",
           message: "",
           website: "",
         });
@@ -202,7 +243,7 @@ const Contact = () => {
             <Card className="overflow-hidden border border-border bg-white">
               <div className="relative h-96 w-full bg-surface">
                 <iframe
-                  title="ZAFTYS Logistics Amravati office location"
+                  title="ZAFTYS Amravati office location"
                   src={companyAddress.mapsEmbedUrl}
                   className="absolute inset-0 h-full w-full border-0"
                   loading="lazy"
@@ -332,7 +373,7 @@ const Contact = () => {
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="quote">Freight quote (any truck class)</SelectItem>
-                        <SelectItem value="demo">ZAFTYS TMS demo</SelectItem>
+                        <SelectItem value="demo">ZAFTYS TMS demo (₹2,999/mo)</SelectItem>
                         <SelectItem value="network-partner">Network partner / fleet registration</SelectItem>
                         <SelectItem value="tranzfort-post">TranZfort (post loads)</SelectItem>
                         <SelectItem value="tranzfort-find">TranZfort (find loads)</SelectItem>
@@ -341,6 +382,76 @@ const Contact = () => {
                       </SelectContent>
                     </Select>
                   </div>
+
+                  {formData.interest === "demo" ? (
+                    <div className="space-y-4 rounded-xl border border-navy/15 bg-surface p-4">
+                      <p className="text-xs font-bold uppercase tracking-wider text-navy">
+                        Demo Qualification (Helps Us Tailor Your 15-Min Walkthrough)
+                      </p>
+                      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                        <div className="space-y-1.5">
+                          <Label htmlFor="role" className="text-xs">Your Role</Label>
+                          <select
+                            id="role"
+                            className="flex h-11 w-full rounded-md border border-input bg-white px-3 py-2 text-sm"
+                            value={formData.role}
+                            onChange={(e) => setFormData((p) => ({ ...p, role: e.target.value }))}
+                          >
+                            <option value="">Select role</option>
+                            <option>Owner / Managing Director</option>
+                            <option>Dispatch / Ops Manager</option>
+                            <option>Accounts / Billing Head</option>
+                            <option>Shipper / Plant Logistics</option>
+                          </select>
+                        </div>
+                        <div className="space-y-1.5">
+                          <Label htmlFor="fleetBand" className="text-xs">Fleet / Monthly Volume</Label>
+                          <select
+                            id="fleetBand"
+                            className="flex h-11 w-full rounded-md border border-input bg-white px-3 py-2 text-sm"
+                            value={formData.fleetBand}
+                            onChange={(e) => setFormData((p) => ({ ...p, fleetBand: e.target.value }))}
+                          >
+                            <option value="">Select size</option>
+                            <option>1–10 Trucks</option>
+                            <option>10–50 Trucks</option>
+                            <option>50+ Trucks</option>
+                            <option>Broker / 3PL / Multi-Branch</option>
+                          </select>
+                        </div>
+                        <div className="space-y-1.5">
+                          <Label htmlFor="currentTools" className="text-xs">Current Tools</Label>
+                          <select
+                            id="currentTools"
+                            className="flex h-11 w-full rounded-md border border-input bg-white px-3 py-2 text-sm"
+                            value={formData.currentTools}
+                            onChange={(e) => setFormData((p) => ({ ...p, currentTools: e.target.value }))}
+                          >
+                            <option value="">Select current setup</option>
+                            <option>WhatsApp + Excel</option>
+                            <option>Tally + Paper Bilty</option>
+                            <option>Existing TMS Software</option>
+                          </select>
+                        </div>
+                        <div className="space-y-1.5">
+                          <Label htmlFor="priorityPain" className="text-xs">Priority Focus</Label>
+                          <select
+                            id="priorityPain"
+                            className="flex h-11 w-full rounded-md border border-input bg-white px-3 py-2 text-sm"
+                            value={formData.priorityPain}
+                            onChange={(e) => setFormData((p) => ({ ...p, priorityPain: e.target.value }))}
+                          >
+                            <option value="">Select priority</option>
+                            <option>Bilty / LR Print Studio & Billing</option>
+                            <option>Dispatch Board & Shipper Tracking</option>
+                            <option>Desktop App & Local Print</option>
+                            <option>Nancy AI (OCR + Approvals)</option>
+                            <option>Fleet Maintenance & Compliance</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  ) : null}
 
                   <div className="space-y-2">
                     <Label htmlFor="message">Message</Label>

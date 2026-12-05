@@ -17,76 +17,77 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 215 25% 15%;
 
-    /* ZAFTYS Industrial Blue - Deep Navy Anchor */
-    --primary: 220 60% 15%;
+    /* ZAFTYS Brand System — Deep Navy Blue + Metallic Silver (Cool Grey) */
+    --primary: 218 62% 14%;
     --primary-foreground: 0 0% 100%;
-    
-    /* Lighter blue for hover states */
-    --primary-light: 220 50% 25%;
-    
-    /* Secondary - Muted Blue/Steel for depth */
-    --secondary: 215 25% 40%;
-    --secondary-foreground: 0 0% 100%;
-    
-    /* Deep navy alias */
-    --navy: 220 60% 15%;
-    
-    /* Bright cyan accent - Usage reduced */
-    --cyan: 190 95% 40%;
-    --cyan-light: 190 80% 85%;
-    
-    /* Metallic silver */
-    --silver: 220 10% 70%;
-    --silver-dark: 220 10% 50%;
 
-    /* Vibrant orange for primary CTAs */
+    /* Royal Steel Navy for hover states & links */
+    --primary-light: 216 54% 25%;
+
+    /* Secondary — Brushed Steel Grey */
+    --secondary: 215 18% 42%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Deep navy anchor */
+    --navy: 218 62% 14%;
+
+    /* Cool Silver-Slate highlight (replaces neon cyan on dark surfaces) */
+    --cyan: 214 28% 78%;
+    --cyan-light: 214 26% 90%;
+
+    /* Signature Metallic Silver */
+    --silver: 215 16% 74%;
+    --silver-dark: 215 16% 46%;
+
+    /* Primary CTA — Signature ZAFTYS Orange */
     --accent: 25 100% 55%;
     --accent-foreground: 0 0% 100%;
-    --accent-light: 25 100% 65%;
+    --accent-light: 25 100% 63%;
 
-    /* WhatsApp CTA fills */
-    --whatsapp: 142 70% 49%;
-    --whatsapp-hover: 142 70% 42%;
-    --whatsapp-border: 142 70% 40%;
-    
-    /* Energetic yellow accent */
-    --yellow: 45 100% 55%;
-    --yellow-light: 45 100% 70%;
-    
-    /* Vibrant green for success */
-    --success: 145 80% 40%;
-    --success-light: 145 80% 60%;
+    /* WhatsApp CTA fills (semantic only) */
+    --whatsapp: 142 70% 45%;
+    --whatsapp-hover: 142 70% 38%;
+    --whatsapp-border: 142 70% 36%;
 
-    --muted: 216 26% 96%;
-    --muted-foreground: 215 15% 40%;
+    /* Muted warm amber (semantic warnings only) */
+    --yellow: 38 92% 50%;
+    --yellow-light: 38 92% 65%;
 
-    /* Cool gray used by dense hubs (was hardcoded #f3f5f8) */
-    --surface: 216 26% 96%;
-    --surface-foreground: 215 25% 15%;
+    /* Semantic green for compliance/success only */
+    --success: 152 69% 36%;
+    --success-light: 152 60% 52%;
 
-    --destructive: 0 84% 60%;
+    --muted: 216 24% 96%;
+    --muted-foreground: 215 16% 42%;
+
+    /* Cool Platinum Silver surface for alternating bands */
+    --surface: 216 24% 96%;
+    --surface-foreground: 218 35% 15%;
+
+    --destructive: 0 78% 52%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 20% 90%;
-    --input: 214 20% 90%;
-    --ring: 220 60% 15%;
+    --border: 215 20% 88%;
+    --input: 215 20% 86%;
+    --ring: 214 64% 34%;
 
-    --radius: 0.5rem;
-    
-    /* Gradients - More professional and subtle */
-    --gradient-primary: linear-gradient(135deg, hsl(220, 60%, 15%) 0%, hsl(215, 25%, 40%) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(220, 60%, 15%) 0%, hsl(220, 50%, 25%) 100%);
-    --gradient-overlay: linear-gradient(180deg, hsla(220, 60%, 15%, 0.8) 0%, hsla(220, 60%, 15%, 0.6) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(25, 100%, 55%) 0%, hsl(45, 100%, 55%) 100%);
-    --gradient-success: linear-gradient(135deg, hsl(145, 80%, 40%) 0%, hsl(145, 80%, 50%) 100%);
-    --gradient-card: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-    
-    /* Shadows - Cleaner, less glow */
-    --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
-    --shadow-large: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-    --shadow-glow: 0 0 15px hsla(190, 95%, 40%, 0.2);
-    --shadow-accent: 0 4px 14px 0 rgba(255, 100, 0, 0.3);
+    --radius: 0.625rem;
+
+    /* Silver, Navy & Orange Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(218, 62%, 14%) 0%, hsl(215, 44%, 26%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(218, 66%, 11%) 0%, hsl(216, 54%, 20%) 100%);
+    --gradient-overlay: linear-gradient(180deg, hsla(218, 62%, 14%, 0.86) 0%, hsla(218, 62%, 14%, 0.68) 100%);
+    --gradient-navy-orange: linear-gradient(135deg, hsl(218, 62%, 14%) 0%, hsl(216, 52%, 22%) 50%, hsl(25, 100%, 52%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(218, 62%, 14%) 0%, hsl(25, 100%, 55%) 100%);
+    --gradient-success: linear-gradient(135deg, hsl(152, 69%, 36%) 0%, hsl(152, 60%, 44%) 100%);
+    --gradient-card: linear-gradient(180deg, #ffffff 0%, #f4f6f9 100%);
+
+    /* Crisp executive shadows */
+    --shadow-soft: 0 2px 6px -1px rgba(13, 30, 58, 0.06);
+    --shadow-medium: 0 10px 20px -4px rgba(13, 30, 58, 0.09);
+    --shadow-large: 0 20px 30px -6px rgba(13, 30, 58, 0.14);
+    --shadow-glow: 0 0 18px hsla(215, 30%, 75%, 0.22);
+    --shadow-accent: 0 6px 18px -2px rgba(255, 115, 25, 0.3);
     
     /* Transitions */
     --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -262,6 +263,105 @@ All colors MUST be HSL.
     @apply border border-border bg-white shadow-md;
   }
 
+  /*
+   * Zone B professional ad frames (SmartAdSlot) — fixed geometry for CLS=0.
+   * Sizes follow common AdSense inventory: 320×100 / 728×90, 336×280, 300×250.
+   */
+  .ad-slot {
+    @apply w-full;
+  }
+
+  .ad-frame-surface {
+    @apply mx-auto overflow-hidden rounded-md border border-border/80 bg-white;
+  }
+
+  .ad-frame-label {
+    @apply border-b border-border/60 bg-[#fafafa] py-1 text-center text-[9px] font-medium uppercase tracking-[0.18em] text-muted-foreground;
+  }
+
+  .ad-frame-canvas {
+    @apply flex items-center justify-center;
+  }
+
+  /* After-value leaderboard: mobile 320×100, desktop up to 728×90 */
+  .ad-frame--leaderboard {
+    width: 100%;
+    max-width: 728px;
+  }
+
+  .ad-frame--leaderboard .ad-frame-canvas {
+    width: 100%;
+    height: 100px;
+  }
+
+  @media (min-width: 640px) {
+    .ad-frame--leaderboard .ad-frame-canvas {
+      height: 90px;
+    }
+  }
+
+  /* True in-article / multipurpose rectangle */
+  .ad-frame--in-article {
+    width: 100%;
+    max-width: 336px;
+  }
+
+  .ad-frame--in-article .ad-frame-canvas {
+    width: 100%;
+    min-height: 280px;
+    height: 280px;
+  }
+
+  @media (min-width: 640px) {
+    .ad-frame--in-article {
+      max-width: 336px;
+    }
+  }
+
+  /* Desktop sticky rail — standard medium rectangle */
+  .ad-frame--rail {
+    width: 300px;
+    max-width: 100%;
+  }
+
+  .ad-frame--rail .ad-frame-canvas {
+    width: 300px;
+    max-width: 100%;
+    height: 250px;
+  }
+
+  /*
+   * Sticky Zone B / blog rail:
+   * ONE scrollport for TOC + ad + CTA. Never nest overflow-y on TOC alone —
+   * that traps the ad below the fold while only the TOC list scrolls.
+   */
+  .sticky-rail {
+    position: sticky;
+    top: 7rem; /* clears fixed nav (~top-28) */
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-height: calc(100dvh - 7.5rem);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 0.25rem;
+    scrollbar-gutter: stable;
+  }
+
+  .sticky-rail > * {
+    flex-shrink: 0;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   /* Deep-researched Blog Template  -  research dossier surface */
   .deep-research-blog {
     --deep-canvas: #e8eef4;
@@ -271,7 +371,8 @@ All colors MUST be HSL.
     --deep-cyan-soft: hsl(190 80% 92%);
     --deep-masthead: linear-gradient(135deg, hsl(220, 60%, 12%) 0%, hsl(220, 50%, 22%) 55%, hsl(215, 35%, 28%) 100%);
     background-color: var(--deep-canvas);
-    overflow-x: clip;
+    /* Do NOT set overflow-x:clip here — it pairs to a scrollport and breaks position:sticky rails. */
+    overflow: visible;
   }
 
   .deep-research-blog .deep-masthead {

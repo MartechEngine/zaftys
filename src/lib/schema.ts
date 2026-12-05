@@ -33,8 +33,14 @@ export const organizationSchema = {
   "@type": "Organization",
   "@id": ORG_ID,
   name: "ZAFTYS",
-  legalName: "ZAFTYS Logistics",
-  alternateName: ["ZAFTYS Logistics", "Zaftys"],
+  legalName: "ZAFTYS Logistics Solutions Pvt Ltd",
+  alternateName: [
+    "ZAFTYS Logistics Solutions Pvt Ltd",
+    "ZAFTYS Logistics",
+    "Zaftys",
+    "ZAFTYS TMS",
+    "TranZfort",
+  ],
   url: BASE,
   logo: `${BASE}/logo-header.png`,
   description: gbpBusinessDescription,
@@ -62,7 +68,7 @@ export const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "ZAFTYS",
-  alternateName: ["ZAFTYS Logistics", "Zaftys"],
+  alternateName: ["ZAFTYS Logistics Solutions Pvt Ltd", "ZAFTYS Logistics", "Zaftys"],
   url: BASE,
   publisher: organizationRef,
   inLanguage: "en-IN",
@@ -73,8 +79,14 @@ export const localBusinessSchema = {
   "@type": "LocalBusiness",
   "@id": LOCAL_ID,
   name: "ZAFTYS",
-  legalName: "ZAFTYS Logistics",
-  alternateName: ["ZAFTYS Logistics", "Zaftys"],
+  legalName: "ZAFTYS Logistics Solutions Pvt Ltd",
+  alternateName: [
+    "ZAFTYS Logistics Solutions Pvt Ltd",
+    "ZAFTYS Logistics",
+    "Zaftys",
+    "ZAFTYS TMS",
+    "TranZfort",
+  ],
   image: `${BASE}/logo-header.png`,
   url: BASE,
   telephone: COMPANY_PHONE_DISPLAY,
@@ -106,7 +118,7 @@ export const logisticsServiceSchema = {
   "@context": "https://schema.org",
   "@type": "LogisticsService",
   name: "ZAFTYS",
-  alternateName: ["ZAFTYS Logistics", "Zaftys"],
+  alternateName: ["ZAFTYS Logistics Solutions Pvt Ltd", "ZAFTYS Logistics", "Zaftys"],
   url: BASE,
   image: `${BASE}/og-image.png`,
   description: gbpBusinessDescription,
@@ -288,11 +300,71 @@ export const blogPageSchema = {
 export const resourcesHubSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  name: "ZAFTYS Logistics Resources",
+  name: "ZAFTYS Resources & Free Logistics Tools",
   description:
-    "Blog guides and logistics & supply chain market reports from ZAFTYS Logistics.",
+    "Free no-login Indian logistics calculators, LR/Bilty maker, operational blog guides, and freight reports from ZAFTYS.",
   publisher: organizationRef,
   url: `${BASE}/resources`,
+};
+
+export function webToolApplicationSchema(tool: {
+  slug: string;
+  name: string;
+  description: string;
+}): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: tool.name,
+    description: tool.description,
+    url: `${BASE}/resources/${tool.slug}`,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    browserRequirements: "Requires JavaScript. Runs locally in browser without login.",
+    provider: organizationRef,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "INR",
+      availability: "https://schema.org/InStock",
+    },
+  };
+}
+
+export const pricingSoftwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "ZAFTYS TMS",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web, Android, iOS",
+  url: `${BASE}/pricing`,
+  provider: organizationRef,
+  offers: [
+    {
+      "@type": "Offer",
+      name: "TranZfort Supplier & Trucker Network",
+      price: "0",
+      priceCurrency: "INR",
+      description: "Always free load posting and truck discovery with zero commission.",
+      availability: "https://schema.org/InStock",
+    },
+    {
+      "@type": "Offer",
+      name: "ZAFTYS TMS Monthly",
+      price: "2999",
+      priceCurrency: "INR",
+      description: "5 operational seats, dispatch board, Print Studio, fleet & billing, plus Nancy AI baseline & 1,000 monthly credits.",
+      availability: "https://schema.org/InStock",
+    },
+    {
+      "@type": "Offer",
+      name: "ZAFTYS TMS Annual",
+      price: "25000",
+      priceCurrency: "INR",
+      description: "Annual plan (~₹2,083/month, ~30% savings) with single-invoice procurement.",
+      availability: "https://schema.org/InStock",
+    },
+  ],
 };
 
 export const reportsCollectionSchema = {
@@ -451,3 +523,5 @@ export function faqPageSchema(
     })),
   };
 }
+
+export const faqSchema = faqPageSchema;

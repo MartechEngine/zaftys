@@ -7,6 +7,14 @@ import { CTAGroup } from "@/components/CTAGroup";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import ResponsiveImage from "@/components/ResponsiveImage";
 import { BlogExhibitBlock } from "@/components/blog/BlogExhibits";
+import { QuickAnswerCard } from "@/components/blog/QuickAnswerCard";
+import { BlogHubInterlinkBand } from "@/components/blog/BlogHubInterlinkBand";
+import {
+  MobileHorizontalAdCarousel,
+  SidebarAdStack,
+  SmartAdSlot,
+  StickyAdFirstRail,
+} from "@/components/ads/SmartAdSlot";
 import {
   type BlogPost,
   adjacentPosts,
@@ -15,6 +23,7 @@ import {
   relatedPosts,
   sectionAnchor,
 } from "@/lib/blog-data";
+import { midArticleInsertAfterIndex } from "@/lib/ad-slots-config";
 import { splitMarkdownLinks } from "@/lib/markdown-links";
 
 /** Renders one post with the Basics Blog Template (wide shell, TOC rail, takeaways, exhibits, mid-CTA). */
@@ -102,6 +111,7 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
     })),
     { id: "faqs", label: "Frequently asked questions" },
   ];
+  const midAfterIndex = midArticleInsertAfterIndex(post.sections.length);
 
   return (
     <>
@@ -163,6 +173,8 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                 />
               ) : null}
 
+              {post.quickAnswer ? <QuickAnswerCard data={post.quickAnswer} /> : null}
+
               {post.takeaways && post.takeaways.length > 0 ? (
                 <aside className="mb-10 rounded-xl border border-navy/10 bg-[#F8FAFC] p-6">
                   <p className="text-[10px] font-heading font-bold tracking-widest text-[#1E4D8C]">Key takeaways</p>
@@ -177,8 +189,12 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                 </aside>
               ) : null}
 
+              <div className="hidden xl:flex xl:justify-center">
+                <SmartAdSlot slotId="post_answer" />
+              </div>
+
               {toc.length > 3 ? (
-                <nav aria-label="On this page" className="mb-10 rounded-xl border border-border p-4 xl:hidden">
+                <nav aria-label="On this page" className="mb-6 rounded-xl border border-border p-4 xl:hidden">
                   <p className="text-[10px] font-heading font-bold tracking-widest text-navy/50">On this page</p>
                   <ol className="mt-3 columns-1 gap-x-6 sm:columns-2">
                     {toc.map((item, index) => (
@@ -192,51 +208,64 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                 </nav>
               ) : null}
 
+              {/* Mobile-only single 3-slide horizontal auto-scrolling ad widget right below Chapters/TOC (once per page) */}
+              <MobileHorizontalAdCarousel className="mb-8 mt-0" />
+
               <div className="space-y-12">
                 {post.sections.map((section, sectionIndex) => (
-                  <section key={section.heading} id={sectionAnchor(section.heading)} className="scroll-mt-28">
-                    <p className="text-[10px] font-heading font-bold tracking-widest text-[#1E4D8C]">
-                      {String(sectionIndex + 1).padStart(2, "0")}
-                    </p>
-                    <h2 className="mb-4 font-heading text-2xl font-bold normal-case tracking-normal text-navy">
-                      {section.heading}
-                    </h2>
-                    <div className="max-w-3xl">
-                      {section.paragraphs.map((paragraph) => (
-                        <p key={paragraph.slice(0, 48)} className="mb-4 leading-relaxed text-navy/90">
-                          <RichText text={paragraph} />
-                        </p>
+                  <div key={section.heading}>
+                    <section id={sectionAnchor(section.heading)} className="scroll-mt-28">
+                      <p className="text-[10px] font-heading font-bold tracking-widest text-[#1E4D8C]">
+                        {String(sectionIndex + 1).padStart(2, "0")}
+                      </p>
+                      <h2 className="mb-4 font-heading text-2xl font-bold normal-case tracking-normal text-navy">
+                        {section.heading}
+                      </h2>
+                      <div className="max-w-3xl">
+                        {section.paragraphs.map((paragraph) => (
+                          <p key={paragraph.slice(0, 48)} className="mb-4 leading-relaxed text-navy/90">
+                            <RichText text={paragraph} />
+                          </p>
+                        ))}
+                        {section.bullets ? (
+                          <ul className="mb-4 list-disc space-y-2 pl-5 text-navy/90">
+                            {section.bullets.map((bullet) => (
+                              <li key={bullet} className="leading-relaxed">
+                                <RichText text={bullet} />
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </div>
+                      {section.exhibits?.map((exhibit, exhibitIndex) => (
+                        <BlogExhibitBlock key={`${section.heading}-${exhibit.kind}-${exhibitIndex}`} exhibit={exhibit} />
                       ))}
-                      {section.bullets ? (
-                        <ul className="mb-4 list-disc space-y-2 pl-5 text-navy/90">
-                          {section.bullets.map((bullet) => (
-                            <li key={bullet} className="leading-relaxed">
-                              <RichText text={bullet} />
-                            </li>
-                          ))}
-                        </ul>
+                      {post.midCtas
+                        ?.filter((band) => band.afterHeading === section.heading)
+                        .map((band) => (
+                          <MidArticleCta
+                            key={`${band.afterHeading}-${band.title}`}
+                            post={post}
+                            band={band}
+                          />
+                        ))}
+                      {!post.midCtas?.length &&
+                      post.midCtaAfterHeading &&
+                      section.heading === post.midCtaAfterHeading ? (
+                        <MidArticleCta post={post} />
                       ) : null}
-                    </div>
-                    {section.exhibits?.map((exhibit, exhibitIndex) => (
-                      <BlogExhibitBlock key={`${section.heading}-${exhibit.kind}-${exhibitIndex}`} exhibit={exhibit} />
-                    ))}
-                    {post.midCtas
-                      ?.filter((band) => band.afterHeading === section.heading)
-                      .map((band) => (
-                        <MidArticleCta
-                          key={`${band.afterHeading}-${band.title}`}
-                          post={post}
-                          band={band}
-                        />
-                      ))}
-                    {!post.midCtas?.length &&
-                    post.midCtaAfterHeading &&
-                    section.heading === post.midCtaAfterHeading ? (
-                      <MidArticleCta post={post} />
+                    </section>
+                    {/* Desktop mid-article unit */}
+                    {midAfterIndex === sectionIndex ? (
+                      <div className="hidden w-full xl:block">
+                        <SmartAdSlot slotId="mid_card" />
+                      </div>
                     ) : null}
-                  </section>
+                  </div>
                 ))}
               </div>
+
+              <BlogHubInterlinkBand slug={post.slug} />
 
               <div id="faqs" className="mt-16 scroll-mt-28 border-t border-border pt-10">
                 <h2 className="mb-6 font-heading text-xl font-bold normal-case tracking-normal text-navy">
@@ -326,10 +355,11 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
             </div>
 
             <aside className="hidden xl:block">
-              <div className="sticky top-28 space-y-6">
+              <StickyAdFirstRail>
+                <SidebarAdStack />
                 <nav aria-label="On this page" className="rounded-xl border border-border bg-[#F8FAFC] p-4">
                   <p className="text-[10px] font-heading font-bold tracking-widest text-navy/50">On this page</p>
-                  <ol className="mt-3 max-h-[55vh] space-y-1.5 overflow-y-auto pr-1">
+                  <ol className="mt-3 space-y-1.5">
                     {toc.map((item, index) => (
                       <li key={item.id}>
                         <a
@@ -346,15 +376,14 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                   </ol>
                 </nav>
                 {"to" in post.cta ? (
-                  <div className="rounded-xl border border-navy/10 bg-navy p-4 text-white">
-                    <p className="text-[10px] font-heading font-bold tracking-widest text-white/55">Next step</p>
-                    <p className="mt-2 text-sm leading-snug text-white/85">{post.cta.label}</p>
-                    <Link to={post.cta.to} className="mt-3 inline-flex items-center text-sm font-semibold text-white hover:underline">
-                      Continue <ArrowRight className="ml-1" size={14} />
+                  <p className="px-1 text-xs leading-relaxed text-navy/70">
+                    <span className="font-semibold text-navy">Next step: </span>
+                    <Link to={post.cta.to} className="font-semibold text-primary hover:underline">
+                      {post.cta.label} <ArrowRight className="inline" size={12} />
                     </Link>
-                  </div>
+                  </p>
                 ) : null}
-              </div>
+              </StickyAdFirstRail>
             </aside>
           </div>
         </div>

@@ -366,7 +366,7 @@ const NetworkPage = () => {
             {", "}
             <Link to="/zaftys-tms" className="underline hover:text-white">ZAFTYS TMS</Link>
             {", and "}
-            <Link to="/contact" className="underline hover:text-white">contact ZAFTYS Logistics</Link>.
+            <Link to="/contact" className="underline hover:text-white">contact ZAFTYS</Link>.
           </p>
         </div>
       </section>

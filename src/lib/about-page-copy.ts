@@ -9,16 +9,16 @@ export const aboutPageCopy = {
     lead:
       "Family corridor experience, formal operations since 2024. Own trucks when we have the right vehicle, ZAFTYS TMS on every trip we run, and TranZfort when you need more capacity - always labeled, never blended.",
   },
-  /** Knowledge Graph / entity facts - keep NAP + Shop Act language honest. */
+  /** Knowledge Graph / entity facts - keep NAP + Pvt Ltd incorporation language accurate. */
   entity: {
     eyebrow: "Brand entity",
     h2: "Who ZAFTYS is",
-    brand: "ZAFTYS is the public brand for our industrial freight desk.",
+    brand: "ZAFTYS is the public brand for our Transport OS, TranZfort network, and industrial freight desk.",
     legal:
-      "Operated as ZAFTYS Logistics under Shop and Establishment registration (GST-compliant operations). Private Limited registration is in progress and will be reflected here when live.",
+      "Operated by ZAFTYS Logistics Solutions Pvt Ltd (GST-compliant operations).",
     hq: "Headquartered in Old Town, Badnera, Amravati, Maharashtra 444701.",
     scope:
-      "Asset-backed 3PL, owned fleet, contract logistics, and a digital dispatch network powered by TranZfort across Western, Central, Eastern, and Southern India corridors.",
+      "Operator-built Transport OS (ZAFTYS TMS, Documents & Print Studio, Nancy AI), TranZfort network, and asset-backed 3PL & contract logistics across Western, Central, Eastern, and Southern India corridors.",
   },
   story: {
     eyebrow: "Who we are",
@@ -44,7 +44,7 @@ export const aboutPageCopy = {
     eyebrow: "Our journey",
     h2: "Three generations on the corridor - formal desk, modern stack",
     lead:
-      "Trucking experience came first. ZAFTYS Logistics was established under Shop and Establishment in 2024; owned heavy assets, TranZfort, and TMS scaled from there.",
+      "Trucking experience came first. Formal operations launched in 2024 and scaled into ZAFTYS Logistics Solutions Pvt Ltd alongside owned heavy assets, TranZfort, and ZAFTYS TMS.",
   },
   milestones: [
     {
@@ -54,8 +54,8 @@ export const aboutPageCopy = {
     },
     {
       year: "2024",
-      title: "ZAFTYS Logistics established",
-      desc: "Shop and Establishment registration as ZAFTYS Logistics. TranZfort product work begins. Public brand: ZAFTYS.",
+      title: "Formal operations launched",
+      desc: "Formalized operations in Amravati and began building TranZfort and ZAFTYS TMS around live dispatch workflows.",
     },
     {
       year: "2025",
@@ -64,8 +64,8 @@ export const aboutPageCopy = {
     },
     {
       year: "2026",
-      title: "TMS & marketplace live",
-      desc: "TranZfort live with verified truckers. ZAFTYS TMS on contracted trips. Shared desk for enterprise programs.",
+      title: "Private Limited, TMS & TranZfort live",
+      desc: "Incorporated as ZAFTYS Logistics Solutions Pvt Ltd. ZAFTYS TMS, Print Studio, Nancy AI, and TranZfort live across India.",
     },
   ],
   operate: {

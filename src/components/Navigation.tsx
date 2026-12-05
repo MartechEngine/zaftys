@@ -22,26 +22,27 @@ function pathMatches(pathname: string, path: string): boolean {
 function dropdownIsActive(pathname: string, group: NavDropdown): boolean {
   if (pathMatches(pathname, group.hubPath)) return true;
 
-  if (group.id === "logistics") {
-    return pathname.startsWith("/logistics") || pathname === paths.fleet;
+  if (group.id === "freight-desk") {
+    return (
+      pathname.startsWith("/logistics") ||
+      pathname === paths.fleet ||
+      pathname.startsWith("/industries")
+    );
+  }
+
+  if (group.id === "tranzfort") {
+    return pathname.startsWith("/network") || pathname === paths.partner;
   }
 
   if (group.id === "platform") {
     return (
       pathname === paths.technology.tms ||
       pathname.startsWith(`${paths.technology.tms}/`) ||
-      pathname.startsWith("/technology") ||
-      pathname === paths.network.tranzfort ||
-      pathname.startsWith(`${paths.network.tranzfort}/`)
+      pathname === paths.documents ||
+      pathname === paths.nancyAi ||
+      pathname.startsWith(paths.useCases) ||
+      pathname.startsWith("/technology")
     );
-  }
-
-  if (group.id === "intelligence") {
-    return pathname.startsWith("/intelligence");
-  }
-
-  if (group.id === "company") {
-    return group.items.some((item) => pathMatches(pathname, item.path));
   }
 
   if (group.id === "resources") {
@@ -181,11 +182,17 @@ const Navigation = () => {
             })}
           </div>
 
-          <div className="hidden xl:flex items-center space-x-2 shrink-0">
-            <Link to={paths.login}>
-              <Button variant="accent" size="sm" className="gap-1.5 font-semibold uppercase tracking-wide text-xs">
-                <UserCircle size={18} />
-                Login
+          <div className="hidden xl:flex items-center space-x-3 shrink-0">
+            <Link
+              to={paths.login}
+              className="inline-flex items-center gap-1.5 px-2 py-2 text-xs font-bold uppercase tracking-wide text-navy transition-colors hover:text-accent"
+            >
+              <UserCircle size={17} />
+              Login
+            </Link>
+            <Link to={`${paths.contact}?intent=demo`}>
+              <Button variant="accent" size="sm" className="font-semibold uppercase tracking-wide text-xs px-4">
+                Book Demo
               </Button>
             </Link>
           </div>
@@ -272,9 +279,14 @@ const Navigation = () => {
                   </div>
                 );
               })}
-              <div className="pt-4 px-4 border-t border-gray-100 mt-2">
+              <div className="pt-4 px-4 border-t border-gray-100 mt-2 space-y-2">
+                <Link to={`${paths.contact}?intent=demo`} className="block">
+                  <Button variant="accent" className="w-full justify-center font-semibold uppercase tracking-wide">
+                    Book Demo
+                  </Button>
+                </Link>
                 <Link to={paths.login} className="block">
-                  <Button variant="accent" className="w-full justify-center gap-2 font-semibold uppercase tracking-wide">
+                  <Button variant="outline" className="w-full justify-center gap-2 font-semibold uppercase tracking-wide">
                     <UserCircle size={18} />
                     Login
                   </Button>

@@ -17,7 +17,18 @@ export type AnalyticsEvent =
   | "report_view"
   | "report_pdf_open"
   | "report_lead_submit"
-  | "report_download";
+  | "report_download"
+  | "pricing_plan_view"
+  | "pricing_annual_toggle"
+  | "pricing_faq_expand"
+  | "ai_page_cta_click"
+  | "form_demo_submit"
+  | "tranzfort_download_click"
+  | "tool_calculate_click"
+  | "tool_pdf_download"
+  | "tool_result_cta_click"
+  | "sponsor_slot_impression"
+  | "sponsor_slot_click";
 
 declare global {
   interface Window {
@@ -176,9 +187,11 @@ export function trackPageview(path: string, title?: string): void {
 
 export function trackEvent(event: AnalyticsEvent, props?: Record<string, string>): void {
   const params: Record<string, string> = {};
-  if (props?.placement) params.placement = props.placement;
-  if (props?.page) params.page = props.page;
-  if (props?.intent) params.intent = props.intent;
+  if (props) {
+    for (const [key, value] of Object.entries(props)) {
+      if (value) params[key] = value;
+    }
+  }
 
   const ga = gaMeasurementId();
   if (ga) {
