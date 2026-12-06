@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { AlertTriangle, CheckCircle2, TrendingUp } from "lucide-react";
 import { ToolPageLayout } from "@/components/resources/ToolPageLayout";
 import { ToolActionBar } from "@/components/resources/ToolActionBar";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { calculateTripProfit } from "@/lib/tools/calculators";
 import { paths } from "@/lib/site-paths";
 
@@ -111,12 +110,20 @@ export default function TripProfitCalculator() {
 
   const revBase = Math.max(1, result.totalRevenue);
   const costBars = [
-    { label: "Diesel", val: effectiveDiesel, color: "bg-navy" },
-    { label: "EMI / Fixed", val: emiFixed, color: "bg-slate-500" },
-    { label: "Toll + Crew + Misc", val: toll + batta + loadingMisc, color: "bg-sky-500" },
-    { label: "Broker Comm.", val: result.totalCommission, color: "bg-amber-500" },
-    { label: "Detention", val: detentionCost, color: "bg-red-500" },
+    { label: "Diesel", val: effectiveDiesel, color: "bg-slate-200", dot: "bg-slate-200" },
+    { label: "EMI / Fixed", val: emiFixed, color: "bg-slate-400", dot: "bg-slate-400" },
+    { label: "Toll + Crew + Misc", val: toll + batta + loadingMisc, color: "bg-sky-400/70", dot: "bg-sky-400/70" },
+    { label: "Broker Comm.", val: result.totalCommission, color: "bg-amber-400/70", dot: "bg-amber-400/70" },
+    { label: "Detention", val: detentionCost, color: "bg-rose-400/75", dot: "bg-rose-400/75" },
   ];
+
+  const healthTone =
+    result.healthVerdict === "Healthy Margin"
+      ? { color: "text-emerald-300", icon: CheckCircle2 }
+      : result.healthVerdict === "Thin Margin"
+        ? { color: "text-amber-300", icon: TrendingUp }
+        : { color: "text-rose-300", icon: AlertTriangle };
+  const HealthIcon = healthTone.icon;
 
   const summaryText = [
     `Truck Trip Profit & Monthly P&L (ZAFTYS)`,
@@ -192,13 +199,11 @@ export default function TripProfitCalculator() {
         { label: "Truck Freight Rate & PTKM Calculator", to: paths.tools.freightRateCalculator, kind: "Tool" },
       ]}
     >
-      <div className="space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex gap-2">
-            <Button
+      <div className="space-y-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="hw-well inline-flex flex-wrap gap-1.5 rounded-2xl p-1.5">
+            <button
               type="button"
-              size="sm"
-              variant={!includeReturn ? "default" : "outline"}
               onClick={() => {
                 if (includeReturn) {
                   setIncludeReturn(false);
@@ -208,13 +213,16 @@ export default function TripProfitCalculator() {
                   setEmiFixed((e) => Math.round(e / 2));
                 }
               }}
+              className={`min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                !includeReturn
+                  ? "hw-key-tone-emerald text-white"
+                  : "text-slate-300 hover:text-white"
+              }`}
             >
               One-Way Trip
-            </Button>
-            <Button
+            </button>
+            <button
               type="button"
-              size="sm"
-              variant={includeReturn ? "default" : "outline"}
               onClick={() => {
                 if (!includeReturn) {
                   setIncludeReturn(true);
@@ -224,9 +232,14 @@ export default function TripProfitCalculator() {
                   setEmiFixed((e) => e * 2);
                 }
               }}
+              className={`min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                includeReturn
+                  ? "hw-key-tone-emerald text-white"
+                  : "text-slate-300 hover:text-white"
+              }`}
             >
               Round-Trip (Headhaul + Return)
-            </Button>
+            </button>
           </div>
           <ToolActionBar
             toolSlug="trip-profit-calculator"
@@ -235,28 +248,28 @@ export default function TripProfitCalculator() {
           />
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-2">
+        <div className="grid items-start gap-8 lg:grid-cols-2">
           <div className="space-y-4">
-            <h2 className="font-heading text-lg font-bold text-navy">1. Trip Revenue &amp; Expenses</h2>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <h2 className="font-heading text-lg font-bold text-slate-100">1. Trip Revenue &amp; Expenses</h2>
+            <div className="hw-module grid gap-3.5 rounded-2xl p-4 sm:grid-cols-2 sm:p-5">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Headhaul Revenue (₹)
                 </label>
                 <Input
                   type="number"
-                  className="h-10"
+                  className="h-10 tabular-nums"
                   value={revenue || ""}
                   onChange={(e) => setRevenue(Number(e.target.value))}
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Headhaul Distance (km)
                 </label>
                 <Input
                   type="number"
-                  className="h-10"
+                  className="h-10 tabular-nums"
                   value={distanceKm || ""}
                   onChange={(e) => setDistanceKm(Number(e.target.value))}
                 />
@@ -265,23 +278,23 @@ export default function TripProfitCalculator() {
               {includeReturn && (
                 <>
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-emerald-800">
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                       Return Load Revenue (₹)
                     </label>
                     <Input
                       type="number"
-                      className="h-10 border-emerald-300"
+                      className="h-10 tabular-nums"
                       value={returnRevenue || ""}
                       onChange={(e) => setReturnRevenue(Number(e.target.value))}
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-emerald-800">
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                       Return Distance (km)
                     </label>
                     <Input
                       type="number"
-                      className="h-10 border-emerald-300"
+                      className="h-10 tabular-nums"
                       value={returnDistanceKm || ""}
                       onChange={(e) => setReturnDistanceKm(Number(e.target.value))}
                     />
@@ -290,15 +303,17 @@ export default function TripProfitCalculator() {
               )}
 
               {/* Diesel Direct vs KMPL toggle */}
-              <div className="sm:col-span-2 rounded-lg border border-border bg-slate-50 p-3 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-navy">Diesel Spend Input</span>
-                  <div className="flex gap-1">
+              <div className="hw-well sm:col-span-2 rounded-2xl p-3.5 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-slate-100">Diesel Spend Input</span>
+                  <div className="hw-module inline-flex gap-1 rounded-xl p-1">
                     <button
                       type="button"
                       onClick={() => setDieselMode("direct")}
-                      className={`rounded px-2 py-0.5 text-[11px] font-semibold ${
-                        dieselMode === "direct" ? "bg-navy text-white" : "bg-white text-navy"
+                      className={`min-h-[30px] rounded-lg px-2.5 py-0.5 text-[11px] font-bold transition-all ${
+                        dieselMode === "direct"
+                          ? "hw-key-tone-emerald text-white"
+                          : "text-slate-300 hover:text-white"
                       }`}
                     >
                       Direct ₹
@@ -306,8 +321,10 @@ export default function TripProfitCalculator() {
                     <button
                       type="button"
                       onClick={() => setDieselMode("kmpl")}
-                      className={`rounded px-2 py-0.5 text-[11px] font-semibold ${
-                        dieselMode === "kmpl" ? "bg-navy text-white" : "bg-white text-navy"
+                      className={`min-h-[30px] rounded-lg px-2.5 py-0.5 text-[11px] font-bold transition-all ${
+                        dieselMode === "kmpl"
+                          ? "hw-key-tone-emerald text-white"
+                          : "text-slate-300 hover:text-white"
                       }`}
                     >
                       Calc from KMPL
@@ -317,32 +334,28 @@ export default function TripProfitCalculator() {
                 {dieselMode === "direct" ? (
                   <Input
                     type="number"
-                    className="bg-white"
+                    className="tabular-nums"
                     value={diesel || ""}
                     onChange={(e) => setDiesel(Number(e.target.value))}
                   />
                 ) : (
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-2 gap-2.5">
                     <div>
-                      <label className="text-[10px] font-semibold text-muted-foreground">
-                        Diesel ₹/L
-                      </label>
+                      <label className="text-[11px] font-semibold text-slate-300">Diesel ₹/L</label>
                       <Input
                         type="number"
                         step="0.1"
-                        className="h-9 bg-white text-xs"
+                        className="mt-1 h-9 text-xs tabular-nums"
                         value={dieselPrice || ""}
                         onChange={(e) => setDieselPrice(Number(e.target.value))}
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] font-semibold text-muted-foreground">
-                        Mileage (km/L)
-                      </label>
+                      <label className="text-[11px] font-semibold text-slate-300">Mileage (km/L)</label>
                       <Input
                         type="number"
                         step="0.1"
-                        className="h-9 bg-white text-xs"
+                        className="mt-1 h-9 text-xs tabular-nums"
                         value={kmpl || ""}
                         onChange={(e) => setKmpl(Number(e.target.value))}
                       />
@@ -352,163 +365,247 @@ export default function TripProfitCalculator() {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">FASTag Toll (₹)</label>
-                <Input type="number" value={toll} onChange={(e) => setToll(Number(e.target.value))} />
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">FASTag Toll (₹)</label>
+                <Input
+                  type="number"
+                  className="tabular-nums"
+                  value={toll}
+                  onChange={(e) => setToll(Number(e.target.value))}
+                />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Driver Batta &amp; Food (₹)
                 </label>
-                <Input type="number" value={batta} onChange={(e) => setBatta(Number(e.target.value))} />
+                <Input
+                  type="number"
+                  className="tabular-nums"
+                  value={batta}
+                  onChange={(e) => setBatta(Number(e.target.value))}
+                />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Loading / RTO / Misc (₹)
                 </label>
                 <Input
                   type="number"
+                  className="tabular-nums"
                   value={loadingMisc}
                   onChange={(e) => setLoadingMisc(Number(e.target.value))}
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Broker Commission ({commMode === "inr" ? "₹" : "%"})
                 </label>
-                <div className="flex gap-1.5">
+                <div className="flex items-center gap-2">
                   <Input
                     type="number"
+                    className="min-w-0 flex-1 tabular-nums"
                     value={commissionVal}
                     onChange={(e) => setCommissionVal(Number(e.target.value))}
                   />
-                  <select
-                    className="h-10 rounded-md border border-input bg-background px-2 text-xs"
-                    value={commMode}
-                    onChange={(e) => {
-                      const next = e.target.value as "inr" | "pct";
-                      setCommMode(next);
-                      setCommissionVal(next === "pct" ? 6 : 3500);
-                    }}
-                  >
-                    <option value="inr">₹</option>
-                    <option value="pct">%</option>
-                  </select>
+                  <div className="hw-well inline-flex shrink-0 gap-1 rounded-xl p-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCommMode("inr");
+                        setCommissionVal(3500);
+                      }}
+                      className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all ${
+                        commMode === "inr" ? "hw-key-tone-emerald text-white" : "text-slate-300 hover:text-white"
+                      }`}
+                    >
+                      ₹
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCommMode("pct");
+                        setCommissionVal(6);
+                      }}
+                      className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all ${
+                        commMode === "pct" ? "hw-key-tone-emerald text-white" : "text-slate-300 hover:text-white"
+                      }`}
+                    >
+                      %
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              {includeReturn && (
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-navy">
-                    Return Broker Comm. (₹)
-                  </label>
-                  <Input
-                    type="number"
-                    value={returnCommission}
-                    onChange={(e) => setReturnCommission(Number(e.target.value))}
-                  />
+              {includeReturn ? (
+                <>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                      Return Broker Comm. (₹)
+                    </label>
+                    <Input
+                      type="number"
+                      className="tabular-nums"
+                      value={returnCommission}
+                      onChange={(e) => setReturnCommission(Number(e.target.value))}
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                      Detention / Delay Cost (₹)
+                    </label>
+                    <Input
+                      type="number"
+                      className="tabular-nums"
+                      value={detentionCost}
+                      onChange={(e) => setDetentionCost(Number(e.target.value))}
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                      Prorated EMI + Ins + Maint (₹)
+                    </label>
+                    <Input
+                      type="number"
+                      className="tabular-nums"
+                      value={emiFixed}
+                      onChange={(e) => setEmiFixed(Number(e.target.value))}
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                      Trips / Month (Monthly P&amp;L)
+                    </label>
+                    <Input
+                      type="number"
+                      min={1}
+                      max={30}
+                      className="tabular-nums"
+                      value={tripsPerMonth || ""}
+                      onChange={(e) => setTripsPerMonth(Number(e.target.value))}
+                    />
+                  </div>
+                </>
+              ) : (
+                <div className="sm:col-span-2 grid gap-3.5 sm:grid-cols-3">
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                      Detention / Delay (₹)
+                    </label>
+                    <Input
+                      type="number"
+                      className="tabular-nums"
+                      value={detentionCost}
+                      onChange={(e) => setDetentionCost(Number(e.target.value))}
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                      Prorated EMI + Fixed (₹)
+                    </label>
+                    <Input
+                      type="number"
+                      className="tabular-nums"
+                      value={emiFixed}
+                      onChange={(e) => setEmiFixed(Number(e.target.value))}
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                      Trips / Month (P&amp;L)
+                    </label>
+                    <Input
+                      type="number"
+                      min={1}
+                      max={30}
+                      className="tabular-nums"
+                      value={tripsPerMonth || ""}
+                      onChange={(e) => setTripsPerMonth(Number(e.target.value))}
+                    />
+                  </div>
                 </div>
               )}
-
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">
-                  Detention / Delay Cost (₹)
-                </label>
-                <Input
-                  type="number"
-                  value={detentionCost}
-                  onChange={(e) => setDetentionCost(Number(e.target.value))}
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">
-                  Prorated EMI + Ins + Maint (₹)
-                </label>
-                <Input
-                  type="number"
-                  value={emiFixed}
-                  onChange={(e) => setEmiFixed(Number(e.target.value))}
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">
-                  Trips / Month (Monthly P&amp;L)
-                </label>
-                <Input
-                  type="number"
-                  min={1}
-                  max={30}
-                  value={tripsPerMonth || ""}
-                  onChange={(e) => setTripsPerMonth(Number(e.target.value))}
-                />
-              </div>
             </div>
           </div>
 
-          <div className="space-y-4 rounded-xl border border-navy/15 bg-surface p-5">
+          <div className="hw-well space-y-4 rounded-2xl p-4 sm:p-5 lg:sticky lg:top-24">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-heading text-lg font-bold text-navy">2. Net Profit &amp; Monthly P&amp;L</h2>
-              <Badge
-                variant={
-                  result.healthVerdict === "Healthy Margin"
-                    ? "default"
-                    : result.healthVerdict === "Thin Margin"
-                      ? "secondary"
-                      : "destructive"
-                }
-              >
+              <h2 className="font-heading text-lg font-bold text-slate-100">2. Net Profit &amp; Monthly P&amp;L</h2>
+              <span className={`inline-flex items-center gap-1.5 text-xs font-bold ${healthTone.color}`}>
+                <HealthIcon size={14} />
                 {result.healthVerdict}
-              </Badge>
+              </span>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-lg bg-navy p-4 text-white">
-                <p className="text-[11px] font-medium uppercase text-silver">Net Trip Profit</p>
-                <p className="mt-1 font-heading text-2xl font-bold">
+              <div className="hw-lcd-panel rounded-2xl p-4 text-white">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-sky-200/90">
+                  Net Trip Profit
+                </p>
+                <p className="mt-1 font-heading text-2xl font-bold tabular-nums">
                   ₹{Math.round(result.netProfit).toLocaleString("en-IN")}
                 </p>
-                <p className="text-xs text-silver">Margin: {result.marginPct.toFixed(1)}%</p>
+                <p className="mt-0.5 text-xs text-slate-300 tabular-nums">
+                  Margin: {result.marginPct.toFixed(1)}%
+                </p>
               </div>
-              <div className="rounded-lg bg-white p-4 shadow-sm">
-                <p className="text-[11px] font-medium text-muted-foreground">Breakeven vs Earned</p>
-                <p className="mt-1 font-heading text-xl font-bold text-navy">
+              <div
+                className={`${
+                  result.revenuePerKm >= result.breakevenPerKm ? "hw-meter-sky" : "hw-meter-rose"
+                } rounded-2xl p-4`}
+              >
+                <p
+                  className={`text-[11px] font-bold uppercase tracking-wider ${
+                    result.revenuePerKm >= result.breakevenPerKm ? "text-slate-300" : "text-rose-300"
+                  }`}
+                >
+                  Breakeven vs Earned
+                </p>
+                <p className="mt-1 font-heading text-xl font-bold text-white tabular-nums">
                   ₹{result.breakevenPerKm.toFixed(1)} / km
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p className="mt-0.5 text-xs text-slate-300 tabular-nums">
                   Earned: ₹{result.revenuePerKm.toFixed(1)}/km
                 </p>
               </div>
             </div>
 
             {/* Monthly & Annual P&L */}
-            <div className="grid grid-cols-2 gap-3 rounded-lg border border-border bg-white p-3.5 text-xs">
-              <div>
-                <p className="text-[10px] font-bold uppercase text-muted-foreground">
-                  Monthly Net Profit ({tripsPerMonth} trips)
+            <div className="grid grid-cols-2 gap-3 text-xs">
+              <div
+                className={`${
+                  result.monthlyNetProfit >= 0 ? "hw-meter-emerald" : "hw-meter-rose"
+                } rounded-2xl p-4`}
+              >
+                <p
+                  className={`text-[10px] font-bold uppercase tracking-wider ${
+                    result.monthlyNetProfit >= 0 ? "text-emerald-300" : "text-rose-300"
+                  }`}
+                >
+                  Monthly Profit ({tripsPerMonth} trips)
                 </p>
                 <p
-                  className={`mt-0.5 font-heading text-lg font-bold ${
-                    result.monthlyNetProfit >= 0 ? "text-emerald-700" : "text-red-600"
+                  className={`mt-1 font-heading text-lg font-bold tabular-nums ${
+                    result.monthlyNetProfit >= 0 ? "text-emerald-200" : "text-rose-200"
                   }`}
                 >
                   ₹{Math.round(result.monthlyNetProfit).toLocaleString("en-IN")}/mo
                 </p>
               </div>
-              <div>
-                <p className="text-[10px] font-bold uppercase text-muted-foreground">
-                  Annual Broker Cut Leakage
+              <div className="hw-meter-amber rounded-2xl p-4">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                  Annual Broker Leakage
                 </p>
-                <p className="mt-0.5 font-heading text-lg font-bold text-amber-700">
+                <p className="mt-1 font-heading text-lg font-bold text-amber-200 tabular-nums">
                   ₹{Math.round(result.annualCommissionLeakage).toLocaleString("en-IN")}/yr
                 </p>
               </div>
             </div>
 
             {/* Expense Share Breakdown */}
-            <div className="rounded-lg bg-white p-4 shadow-sm space-y-2 text-xs">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-navy">
+            <div className="hw-module rounded-2xl p-4 space-y-2.5 text-xs">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
                 Expense Share of Revenue
               </p>
-              <div className="flex h-3 w-full overflow-hidden rounded-full bg-slate-200">
+              <div className="hw-well flex h-3.5 w-full overflow-hidden rounded-full p-0.5">
                 {costBars.map((b) => (
                   <div
                     key={b.label}
@@ -518,11 +615,14 @@ export default function TripProfitCalculator() {
                   />
                 ))}
               </div>
-              <div className="grid grid-cols-2 gap-x-4 gap-y-1 pt-1">
+              <div className="grid grid-cols-1 gap-x-4 gap-y-2 pt-1 tabular-nums sm:grid-cols-2">
                 {costBars.map((b) => (
-                  <div key={b.label} className="flex justify-between">
-                    <span className="text-muted-foreground">{b.label}</span>
-                    <strong className="text-navy">
+                  <div key={b.label} className="flex justify-between gap-2">
+                    <span className="flex items-center gap-1.5 text-slate-200">
+                      <span className={`h-2 w-2 shrink-0 rounded-full ${b.dot}`} />
+                      {b.label}
+                    </span>
+                    <strong className="text-white">
                       {((b.val / revBase) * 100).toFixed(0)}%
                     </strong>
                   </div>
@@ -531,12 +631,12 @@ export default function TripProfitCalculator() {
             </div>
 
             {result.totalCommission > 0 && (
-              <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-950">
-                <strong>Broker Commission Impact:</strong> Paying ₹
+              <div className="hw-meter-amber rounded-2xl p-4 text-xs leading-relaxed text-amber-100 tabular-nums">
+                <strong className="text-white">Broker Commission Impact:</strong> Paying ₹
                 {Math.round(result.totalCommission).toLocaleString("en-IN")} in broker commission consumed{" "}
-                <strong>{result.commissionShareOfProfit.toFixed(1)}%</strong> of your potential trip profit (₹
+                <strong className="text-white">{result.commissionShareOfProfit.toFixed(1)}%</strong> of your potential trip profit (₹
                 {Math.round(result.profitWithoutCommission).toLocaleString("en-IN")} without commission), or{" "}
-                <strong>₹{Math.round(result.annualCommissionLeakage).toLocaleString("en-IN")}/year</strong>{" "}
+                <strong className="text-white">₹{Math.round(result.annualCommissionLeakage).toLocaleString("en-IN")}/year</strong>{" "}
                 per truck at {tripsPerMonth} trips/month.
               </div>
             )}

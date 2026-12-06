@@ -1,12 +1,17 @@
-import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
+import { type ChangeEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   AlertCircle,
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
   BookmarkPlus,
   Building2,
+  CheckCircle2,
   Download,
   FileText,
   ImageDown,
+  ImagePlus,
   IndianRupee,
   Loader2,
   Plus,
@@ -24,9 +29,7 @@ import {
   type LrCargoRow,
   type LrFormData,
 } from "@/components/resources/LrDocumentSheet";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { trackEvent } from "@/lib/analytics";
 import { paths } from "@/lib/site-paths";
 import { useToolStorage } from "@/lib/tools/useToolStorage";
@@ -59,6 +62,8 @@ const defaultForm: LrFormData = {
   transporterEmail: "dispatch@shreeganeshroadlines.in",
   transporterGstin: "27AAAAA0000A1Z5",
   transporterPan: "AAAAA0000A",
+  transporterTagline: "All India FTL, ODC & Container Fleet",
+  jurisdictionCity: "Nagpur",
   logoDataUrl: "",
   lrNumber: "LR-2026-0104",
   lrDate: new Date().toISOString().slice(0, 10),
@@ -116,6 +121,12 @@ const defaultForm: LrFormData = {
 
 type FormTab = "transporter" | "parties" | "cargo" | "freight";
 
+const THREE_COPY_BADGES = [
+  "Original - Consignor Copy",
+  "Duplicate - Consignee Copy",
+  "Triplicate - Driver / POD Copy",
+] as const;
+
 export default function LrBiltyGenerator() {
   const [searchParams] = useSearchParams();
   const [form, setForm, clearForm] = useToolStorage<LrFormData>(
@@ -127,11 +138,12 @@ export default function LrBiltyGenerator() {
     [],
   );
   const [activeTab, setActiveTab] = useState<FormTab>("transporter");
+  const [previewCopyIndex, setPreviewCopyIndex] = useState<0 | 1 | 2>(0);
   const [exportingMode, setExportingMode] = useState<"pdf" | "png" | null>(null);
   const [exportError, setExportError] = useState<string | null>(null);
+  const [exportSuccess, setExportSuccess] = useState<string | null>(null);
   const exportStageRef = useRef<HTMLDivElement | null>(null);
 
-  // Support deep-link pre-fill from GTA GST Checker or e-Way Bill Calculator
   useEffect(() => {
     const qGst = searchParams.get("gstMode") as LrGstMode | null;
     const qFreight = searchParams.get("freight");
@@ -145,7 +157,6 @@ export default function LrBiltyGenerator() {
     }));
   }, [searchParams, setForm]);
 
-  // Auto-detect Intra-State vs Inter-State whenever GSTINs change
   const transporterState = extractGstinStateCode(form.transporterGstin);
   const billingGstin =
     form.billingParty === "Consignor" ? form.consignorGstin : form.consigneeGstin;
@@ -160,6 +171,28 @@ export default function LrBiltyGenerator() {
 
   const update = <K extends keyof LrFormData>(key: K, value: LrFormData[K]) => {
     setForm((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const handleLogoUpload = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 320;
+        const scale = Math.min(1, maxW / img.width);
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        update("logoDataUrl", canvas.toDataURL("image/png", 0.9));
+      };
+      if (typeof reader.result === "string") img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
   };
 
   const updateCargoRow = (id: string, key: keyof LrCargoRow, value: string) => {
@@ -193,28 +226,6 @@ export default function LrBiltyGenerator() {
       ...prev,
       cargoItems: prev.cargoItems.filter((r) => r.id !== id),
     }));
-  };
-
-  const handleLogoUpload = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        const maxW = 220;
-        const scale = Math.min(1, maxW / img.width);
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return;
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        update("logoDataUrl", canvas.toDataURL("image/png", 0.85));
-      };
-      if (typeof reader.result === "string") img.src = reader.result;
-    };
-    reader.readAsDataURL(file);
   };
 
   const saveCurrentParty = (role: "consignor" | "consignee") => {
@@ -274,8 +285,14 @@ export default function LrBiltyGenerator() {
     }, 500);
   };
 
+  const filenameBase = useMemo(
+    () => sanitizeLrFilename(form.lrNumber, form.fromCity, form.toCity),
+    [form.lrNumber, form.fromCity, form.toCity],
+  );
+
   const handleDirectExport = async (format: "pdf" | "png") => {
     setExportError(null);
+    setExportSuccess(null);
     setExportingMode(format);
     trackEvent("tool_pdf_download", {
       tool_slug: "lr-bilty-generator",
@@ -284,7 +301,6 @@ export default function LrBiltyGenerator() {
       template: form.template,
     });
 
-    // Wait a frame so the fixed-A4 off-screen export stage mounts cleanly
     await new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve, 60)));
 
     try {
@@ -293,11 +309,12 @@ export default function LrBiltyGenerator() {
       const pages = Array.from(stage.querySelectorAll<HTMLElement>("[data-lr-export-page]"));
       if (pages.length === 0) throw new Error("No LR sheet found to export.");
 
-      const filenameBase = sanitizeLrFilename(form.lrNumber, form.fromCity, form.toCity);
       if (format === "png") {
         await downloadLrAsPng(pages[0], filenameBase);
+        setExportSuccess(`Saved ${filenameBase}.png to your device.`);
       } else {
         await downloadLrAsPdf(pages, filenameBase);
+        setExportSuccess(`Saved ${filenameBase}.pdf (${pages.length} A4 page${pages.length > 1 ? "s" : ""}) to your device.`);
       }
     } catch {
       setExportError(
@@ -308,7 +325,7 @@ export default function LrBiltyGenerator() {
     }
   };
 
-  const summaryText = useMemo(() => {
+  const liveMetrics = useMemo(() => {
     const subtotal =
       (Number(form.basicFreight) || 0) +
       (Number(form.loadingCharges) || 0) +
@@ -322,6 +339,11 @@ export default function LrBiltyGenerator() {
       gstPayableBy: form.gstMode === "rcm_5" ? form.billingParty : "GTA",
     });
     const totalWt = form.cargoItems.reduce((s, r) => s + (Number(r.chargedWeight) || 0), 0);
+    const balance = Math.max(0, gst.grandTotal - (Number(form.advancePaid) || 0));
+    return { subtotal, gst, totalWt, balance };
+  }, [form]);
+
+  const summaryText = useMemo(() => {
     return [
       `LR / Bilty Dispatch Summary (${form.transporterName})`,
       `LR No: ${form.lrNumber} | Date: ${form.lrDate}`,
@@ -330,27 +352,61 @@ export default function LrBiltyGenerator() {
       form.driverName ? `Driver: ${form.driverName} (${form.driverPhone || "-"})` : "",
       `Consignor: ${form.consignorName}`,
       `Consignee: ${form.consigneeName}`,
-      `Charged Weight: ${totalWt} ${form.weightUnit} | e-Way Bill: ${form.ewayBillNo || "-"}`,
+      `Charged Weight: ${liveMetrics.totalWt} ${form.weightUnit} | e-Way Bill: ${form.ewayBillNo || "-"}`,
       form.hideFreightOnPrint
         ? `Freight: ${form.freightBasis}`
-        : `Total (${form.freightBasis}): ₹${Math.round(gst.grandTotal).toLocaleString("en-IN")} | Advance: ₹${(Number(form.advancePaid) || 0).toLocaleString("en-IN")}`,
+        : `Total (${form.freightBasis}): ₹${Math.round(liveMetrics.gst.grandTotal).toLocaleString("en-IN")} | Advance: ₹${(Number(form.advancePaid) || 0).toLocaleString("en-IN")}`,
       `Generated free via ZAFTYS: https://zaftys.com${paths.tools.lrBiltyGenerator}`,
     ]
       .filter(Boolean)
       .join("\n");
-  }, [form]);
+  }, [form, liveMetrics]);
 
   const invalidTransporterGstin = !isValidGstin(form.transporterGstin);
   const invalidConsignorGstin = !isValidGstin(form.consignorGstin);
   const invalidConsigneeGstin = !isValidGstin(form.consigneeGstin);
   const invalidEwb = !isValidEwayBill(form.ewayBillNo);
 
-  const tabs: { id: FormTab; label: string; icon: typeof Building2 }[] = [
-    { id: "transporter", label: "1. Transporter", icon: Building2 },
-    { id: "parties", label: "2. Parties", icon: FileText },
-    { id: "cargo", label: "3. Truck & Cargo", icon: Truck },
-    { id: "freight", label: "4. Freight & GST", icon: IndianRupee },
+  const tabs: { id: FormTab; label: string; shortLabel: string; icon: typeof Building2; warn?: boolean }[] = [
+    {
+      id: "transporter",
+      label: "1. Transporter & Settings",
+      shortLabel: "1. GTA & Print",
+      icon: Building2,
+      warn: invalidTransporterGstin,
+    },
+    {
+      id: "parties",
+      label: "2. Parties & Route",
+      shortLabel: "2. Parties",
+      icon: FileText,
+      warn: invalidConsignorGstin || invalidConsigneeGstin,
+    },
+    {
+      id: "cargo",
+      label: "3. Truck & Cargo",
+      shortLabel: "3. Cargo",
+      icon: Truck,
+      warn: invalidEwb,
+    },
+    {
+      id: "freight",
+      label: "4. Freight & GST",
+      shortLabel: "4. Freight",
+      icon: IndianRupee,
+    },
   ];
+
+  const activeTabIndex = tabs.findIndex((t) => t.id === activeTab);
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const canFillPanFromGstin =
+    form.transporterGstin.trim().length >= 12 &&
+    /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]/.test(form.transporterGstin.trim().toUpperCase());
 
   return (
     <ToolPageLayout
@@ -359,7 +415,7 @@ export default function LrBiltyGenerator() {
       seoTitle="Free Online LR / Bilty Maker PDF India (No Login) | ZAFTYS"
       seoDescription="Create and print GST-ready Lorry Receipt (LR / Bilty / GR) PDFs online for free without login. 3-copy sets, 2-up A5, company logo, POD box & RCM/FCM toggle."
       h1="Free Online LR / Bilty PDF Generator (India)"
-      subtitle="Create and print GST Rule 54(3) compliant Lorry Receipts (LR / Bilty / GR) with your company logo, multi-item cargo, Indian amount in words, CGST/SGST vs. IGST split, 3-copy or 2-up A5 printing, and POD box, 100% browser-local with zero login."
+      subtitle="Create and print GST Rule 54(3) compliant Lorry Receipts (LR / Bilty / GR) with your custom company logo, multi-item cargo, Indian amount in words, CGST/SGST vs. IGST split, 3-copy or 2-up A5 printing, and POD box, 100% browser-local with zero login."
       conversionText="Want multi-branch auto LR series, unlimited cloud party ledger, ePOD mobile capture & 1-click GST freight billing? Run Print Studio inside ZAFTYS TMS (₹2,999/mo)."
       conversionCtaLabel="Explore Print Studio"
       conversionCtaTo={paths.documents}
@@ -383,12 +439,12 @@ export default function LrBiltyGenerator() {
         {
           question: "Is my company logo, party list, or GSTIN uploaded to ZAFTYS servers?",
           answer:
-            "No. This free LR / Bilty generator runs 100% locally in your browser. Your company profile, logo, and up to 5 recent parties are stored only in your own browser's localStorage so you don't have to re-type them next time, and you can clear them in one click.",
+            "No. This free LR / Bilty generator runs 100% locally in your browser. Your company profile, custom logo, and up to 5 recent parties are stored only in your own browser's localStorage so you don't have to re-type them next time, and you can clear them in one click.",
         },
         {
           question: "How do I print a 3-Copy Bilty Set or 2 Copies on One A4 Page?",
           answer:
-            "In Tab 1 (Transporter), choose '3-Copy Set (3 A4 Pages)' to print Consignor, Consignee, and Driver/POD copies in one click, or choose '2-Up Half-A4' to print two compact copies on a single A4 page with a cut line to save paper.",
+            "In Tab 1 (Transporter & Logo), choose '3-Copy Set (3 A4 Pages)' to print Consignor, Consignee, and Driver/POD copies in one click, or choose '2-Up Half-A4' to print two compact copies on a single A4 page with a cut line to save paper.",
         },
         {
           question: "Can I hide freight rates on the Driver or Consignee copy?",
@@ -412,16 +468,30 @@ export default function LrBiltyGenerator() {
         { label: "e-Way Bill Validity Calculator (Normal & ODC)", to: paths.tools.ewayBillValidityCalculator, kind: "Tool" },
       ]}
     >
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] print:block">
-        {/* Left: Interactive 4-Tab Form (Hidden on Print) */}
-        <div className="space-y-4 print:hidden">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 className="font-heading text-lg font-bold text-navy">1. Configure LR / Bilty</h2>
-              <p className="text-[11px] text-muted-foreground">
-                Auto-saved locally in your browser · Zero server upload
-              </p>
-            </div>
+      {/* Top Workspace Header + Quick Actions + Live KPI Strip */}
+      <div className="mb-6 space-y-4 print:hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-heading text-lg font-bold text-slate-100">LR / Bilty Workspace</h2>
+            <p className="text-xs text-slate-300">
+              1. Enter Details · 2. Live A4 Preview · 3. Download PDF / PNG · Browser-Local Auto-Save
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => scrollToSection("lr-print-sheet")}
+              className="hw-key inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-100"
+            >
+              <ArrowDown size={13} className="text-slate-300" /> Live Preview
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection("lr-export-ctas")}
+              className="hw-key inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-100"
+            >
+              <Download size={13} className="text-slate-300" /> Download PDF / PNG
+            </button>
             <ToolActionBar
               toolSlug="lr-bilty-generator"
               summaryText={summaryText}
@@ -431,226 +501,400 @@ export default function LrBiltyGenerator() {
               whatsappLabel="WhatsApp"
             />
           </div>
+        </div>
 
-          {/* 4-Tab Navigation */}
-          <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1 sm:grid-cols-4">
-            {tabs.map((tab) => {
-              const Icon = tab.icon;
-              const active = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-colors ${
-                    active
-                      ? "bg-navy text-white shadow-sm"
-                      : "text-navy/75 hover:bg-white/80 hover:text-navy"
-                  }`}
-                >
-                  <Icon size={13} />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="hw-meter-orange rounded-2xl px-3.5 py-2.5">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-300">LR Number</p>
+            <p className="mt-0.5 truncate font-mono text-sm font-bold text-white tabular-nums">
+              {form.lrNumber || "—"}
+            </p>
           </div>
+          <div className="hw-meter-sky rounded-2xl px-3.5 py-2.5">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-300">Charged Weight</p>
+            <p className="mt-0.5 font-heading text-sm font-bold text-white tabular-nums">
+              {liveMetrics.totalWt.toFixed(1)} {form.weightUnit}
+            </p>
+          </div>
+          <div className="hw-meter-indigo rounded-2xl px-3.5 py-2.5">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-300">Gross Invoice Total</p>
+            <p className="mt-0.5 font-heading text-sm font-bold text-white tabular-nums">
+              {form.hideFreightOnPrint
+                ? "As Agreed"
+                : `₹${Math.round(liveMetrics.gst.grandTotal).toLocaleString("en-IN")}`}
+            </p>
+          </div>
+          <div className="hw-meter-emerald rounded-2xl px-3.5 py-2.5">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-300">Balance Due</p>
+            <p className="mt-0.5 font-heading text-sm font-bold text-white tabular-nums">
+              {form.hideFreightOnPrint
+                ? form.freightBasis
+                : `₹${Math.round(liveMetrics.balance).toLocaleString("en-IN")}`}
+            </p>
+          </div>
+        </div>
+      </div>
 
-          {/* TAB 1: TRANSPORTER & PRINT OPTIONS */}
-          {activeTab === "transporter" && (
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="sm:col-span-2">
-                <label className="mb-1 block text-xs font-semibold text-navy">
-                  Transport Company / GTA Name
-                </label>
-                <Input
-                  value={form.transporterName}
-                  onChange={(e) => update("transporterName", e.target.value)}
-                />
-              </div>
-              <div>
-                <label className="mb-1 flex items-center justify-between text-xs font-semibold text-navy">
-                  <span>Transporter GSTIN</span>
-                  {invalidTransporterGstin && (
-                    <span className="flex items-center gap-0.5 text-[10px] text-red-600">
-                      <AlertCircle size={11} /> 15-char format
-                    </span>
-                  )}
-                </label>
-                <Input
-                  value={form.transporterGstin}
-                  maxLength={15}
-                  onChange={(e) => update("transporterGstin", e.target.value.toUpperCase())}
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">PAN (Optional)</label>
-                <Input
-                  value={form.transporterPan}
-                  maxLength={10}
-                  onChange={(e) => update("transporterPan", e.target.value.toUpperCase())}
-                />
-              </div>
-              <div className="sm:col-span-2">
-                <label className="mb-1 block text-xs font-semibold text-navy">Branch / Office Address</label>
-                <Input
-                  value={form.transporterAddress}
-                  onChange={(e) => update("transporterAddress", e.target.value)}
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Phone / Mobile</label>
-                <Input
-                  value={form.transporterPhone}
-                  onChange={(e) => update("transporterPhone", e.target.value)}
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Email (Optional)</label>
-                <Input
-                  value={form.transporterEmail}
-                  onChange={(e) => update("transporterEmail", e.target.value)}
-                />
-              </div>
+      {/* SECTION 1 (TOP): HORIZONTAL DETAILS EDITOR BOX */}
+      <section
+        id="lr-details-editor"
+        aria-label="LR and Bilty Details Editor"
+        className="space-y-5 print:hidden"
+      >
+        {/* Horizontal 4-Step Segmented Navigation */}
+        <div className="hw-well grid grid-cols-2 gap-1.5 rounded-2xl p-1.5 md:grid-cols-4">
+          {tabs.map((tab) => {
+            const Icon = tab.icon;
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`relative flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 ${
+                  active
+                    ? "hw-key-tone-orange text-white"
+                    : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                }`}
+              >
+                <Icon size={14} className={active ? "text-white" : "text-slate-300"} />
+                <span className="truncate">{tab.label}</span>
+                {tab.warn && (
+                  <span
+                    title="Check GSTIN or e-Way Bill format"
+                    className={`text-[11px] font-bold ${active ? "text-amber-100" : "text-rose-400"}`}
+                  >
+                    !
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
 
-              {/* Company Logo Upload (Browser-Local) */}
-              <div className="sm:col-span-2 rounded-lg border border-dashed border-navy/25 bg-slate-50 p-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
+        {/* TAB 1: HORIZONTAL 2-PANEL TRANSPORTER DETAILS & PRINT/LOGO SETTINGS */}
+        {activeTab === "transporter" && (
+          <div className="grid items-stretch gap-5 lg:grid-cols-12">
+            {/* Panel A: Transporter Identity & Statutory Details */}
+            <div className="hw-module flex flex-col justify-between rounded-2xl p-4 sm:p-5 lg:col-span-7">
+              <div className="space-y-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/80 pb-2.5">
                   <div>
-                    <p className="text-xs font-semibold text-navy">Company Logo (Browser-Local Only)</p>
-                    <p className="text-[10px] text-muted-foreground">
-                      PNG/JPG resized locally - stays on your device.
+                    <h3 className="text-sm font-bold text-slate-100">Transporter &amp; Statutory Details</h3>
+                    <p className="text-[11px] text-slate-300">
+                      Printed on the consignment note header &amp; tax declaration
                     </p>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-input bg-white px-2.5 py-1.5 text-xs font-semibold text-navy hover:bg-slate-100">
-                      <Upload size={13} /> {form.logoDataUrl ? "Change Logo" : "Upload Logo"}
-                      <input
-                        type="file"
-                        accept="image/png,image/jpeg,image/webp"
-                        className="hidden"
-                        onChange={handleLogoUpload}
-                      />
+                  {transporterState && (
+                    <span className="font-mono text-[11px] font-bold text-slate-300 tabular-nums">
+                      State Code: {transporterState}
+                    </span>
+                  )}
+                </div>
+
+                <div className="grid gap-3.5 sm:grid-cols-2">
+                  <div className="sm:col-span-2">
+                    <label className="mb-1 block text-xs font-semibold text-slate-200">
+                      Transport Company / GTA Name
                     </label>
-                    {form.logoDataUrl && (
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        className="h-8 px-2 text-xs text-red-600"
-                        onClick={() => update("logoDataUrl", "")}
+                    <Input
+                      value={form.transporterName}
+                      onChange={(e) => update("transporterName", e.target.value)}
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1 flex items-center justify-between text-xs font-semibold text-slate-200">
+                      <span>Transporter GSTIN</span>
+                      {invalidTransporterGstin && (
+                        <span className="flex items-center gap-0.5 text-[10px] text-rose-300">
+                          <AlertCircle size={11} /> 15-char format
+                        </span>
+                      )}
+                    </label>
+                    <Input
+                      value={form.transporterGstin}
+                      maxLength={15}
+                      className="font-mono uppercase"
+                      onChange={(e) => update("transporterGstin", e.target.value.toUpperCase())}
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-200">
+                      PAN (Optional)
+                    </label>
+                    <div className="flex items-center gap-2">
+                      <Input
+                        value={form.transporterPan}
+                        maxLength={10}
+                        className="font-mono uppercase"
+                        onChange={(e) => update("transporterPan", e.target.value.toUpperCase())}
+                      />
+                      {canFillPanFromGstin && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            update(
+                              "transporterPan",
+                              form.transporterGstin.trim().toUpperCase().slice(2, 12),
+                            )
+                          }
+                          className="hw-key shrink-0 whitespace-nowrap rounded-xl px-2.5 py-2 text-[11px] font-bold text-slate-100 hover:text-white"
+                        >
+                          From GSTIN
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <label className="mb-1 block text-xs font-semibold text-slate-200">
+                      Branch / Office Address
+                    </label>
+                    <Input
+                      value={form.transporterAddress}
+                      onChange={(e) => update("transporterAddress", e.target.value)}
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-200">Phone / Mobile</label>
+                    <Input
+                      value={form.transporterPhone}
+                      onChange={(e) => update("transporterPhone", e.target.value)}
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-200">Email (Optional)</label>
+                    <Input
+                      value={form.transporterEmail}
+                      onChange={(e) => update("transporterEmail", e.target.value)}
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-200">
+                      Fleet Tagline (Optional)
+                    </label>
+                    <Input
+                      placeholder="All India FTL & Container Fleet"
+                      value={form.transporterTagline ?? ""}
+                      onChange={(e) => update("transporterTagline", e.target.value)}
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-200">
+                      Jurisdiction City
+                    </label>
+                    <Input
+                      placeholder="e.g. Nagpur"
+                      value={form.jurisdictionCity ?? ""}
+                      onChange={(e) => update("jurisdictionCity", e.target.value)}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Panel B: Document Settings & Local Logo Upload */}
+            <div className="hw-module flex flex-col justify-between gap-4 rounded-2xl p-4 sm:p-5 lg:col-span-5">
+              <div className="space-y-3.5">
+                <div className="border-b border-slate-700/80 pb-2.5">
+                  <h3 className="text-sm font-bold text-slate-100">Document Settings &amp; Logo</h3>
+                  <p className="text-[11px] text-slate-300">
+                    Serial numbering, print layout &amp; browser-local logo upload
+                  </p>
+                </div>
+
+                {/* Horizontal row for LR Number + Next Serial button */}
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-slate-200">
+                    LR / Bilty Number
+                  </label>
+                  <div className="flex items-center gap-2">
+                    <Input
+                      className="font-mono font-semibold"
+                      value={form.lrNumber}
+                      onChange={(e) => update("lrNumber", e.target.value)}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => update("lrNumber", incrementLrNumber(form.lrNumber))}
+                      className="hw-key-tone-orange shrink-0 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-bold text-white"
+                    >
+                      +1 Next
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-200">LR Date</label>
+                    <Input
+                      type="date"
+                      value={form.lrDate}
+                      onChange={(e) => update("lrDate", e.target.value)}
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-200">Print Mode</label>
+                    <select
+                      className="flex h-10 w-full rounded-xl px-3 py-2 text-xs font-medium"
+                      value={form.printLayout}
+                      onChange={(e) =>
+                        update("printLayout", e.target.value as LrFormData["printLayout"])
+                      }
+                    >
+                      <option value="single">Single Copy (Full A4)</option>
+                      <option value="three-copy">3-Copy Set (3 A4 Pages)</option>
+                      <option value="two-up">2-Up Half-A4 (2 Copies)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-200">Visual Template</label>
+                    <select
+                      className="flex h-10 w-full rounded-xl px-3 py-2 text-xs font-medium"
+                      value={form.template}
+                      onChange={(e) => update("template", e.target.value as LrFormData["template"])}
+                    >
+                      <option value="classic">Classic Indian Bilty (Ink-Saver)</option>
+                      <option value="modern">Modern Corporate Navy</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-200">Copy Label</label>
+                    {form.printLayout === "single" ? (
+                      <select
+                        className="flex h-10 w-full rounded-xl px-3 py-2 text-xs font-medium"
+                        value={form.copyLabel}
+                        onChange={(e) => update("copyLabel", e.target.value)}
                       >
-                        <X size={13} />
-                      </Button>
+                        <option>Original - Consignor Copy</option>
+                        <option>Duplicate - Consignee Copy</option>
+                        <option>Triplicate - Driver / POD Copy</option>
+                        <option>Quadruplicate - Office Copy</option>
+                      </select>
+                    ) : (
+                      <div className="hw-well flex h-10 items-center rounded-xl px-3 text-[11px] font-medium text-slate-200">
+                        {form.printLayout === "three-copy"
+                          ? "Auto: 3 full A4 copies"
+                          : "Auto: 2 half-A4 copies"}
+                      </div>
                     )}
                   </div>
                 </div>
-              </div>
 
-              <div>
-                <label className="mb-1 flex items-center justify-between text-xs font-semibold text-navy">
-                  <span>LR / Bilty Number</span>
-                  <button
-                    type="button"
-                    onClick={() => update("lrNumber", incrementLrNumber(form.lrNumber))}
-                    className="text-[10px] font-bold text-primary hover:underline"
-                  >
-                    +1 Next Serial
-                  </button>
-                </label>
-                <Input value={form.lrNumber} onChange={(e) => update("lrNumber", e.target.value)} />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">LR Date</label>
-                <Input type="date" value={form.lrDate} onChange={(e) => update("lrDate", e.target.value)} />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Print Mode</label>
-                <select
-                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                  value={form.printLayout}
-                  onChange={(e) =>
-                    update("printLayout", e.target.value as LrFormData["printLayout"])
-                  }
-                >
-                  <option value="single">Single Copy (Full A4)</option>
-                  <option value="three-copy">3-Copy Set (3 A4 Pages)</option>
-                  <option value="two-up">2-Up Half-A4 (2 Copies / Sheet)</option>
-                </select>
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Visual Template</label>
-                <select
-                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                  value={form.template}
-                  onChange={(e) => update("template", e.target.value as LrFormData["template"])}
-                >
-                  <option value="classic">Classic Indian Bilty (Ink-Saver)</option>
-                  <option value="modern">Modern Corporate Navy</option>
-                </select>
-              </div>
-              {form.printLayout === "single" && (
-                <div className="sm:col-span-2">
-                  <label className="mb-1 block text-xs font-semibold text-navy">Copy Label</label>
-                  <select
-                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                    value={form.copyLabel}
-                    onChange={(e) => update("copyLabel", e.target.value)}
-                  >
-                    <option>Original - Consignor Copy</option>
-                    <option>Duplicate - Consignee Copy</option>
-                    <option>Triplicate - Driver / POD Copy</option>
-                    <option>Quadruplicate - Office Copy</option>
-                  </select>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* TAB 2: PARTIES & ROUTE */}
-          {activeTab === "parties" && (
-            <div className="space-y-4">
-              {savedParties.length > 0 && (
-                <div className="rounded-lg border border-border bg-slate-50 p-2.5">
-                  <p className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                    Saved Local Parties (Click to Fill)
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {savedParties.map((p) => (
-                      <div key={p.name} className="inline-flex items-center gap-1 rounded bg-white px-2 py-1 text-[11px] border border-border">
-                        <span className="font-medium text-navy">{p.name}</span>
-                        <button
-                          type="button"
-                          onClick={() => applySavedParty("consignor", p)}
-                          className="rounded bg-slate-100 px-1 text-[10px] font-bold text-primary hover:bg-primary hover:text-white"
-                        >
-                          From
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => applySavedParty("consignee", p)}
-                          className="rounded bg-slate-100 px-1 text-[10px] font-bold text-emerald-700 hover:bg-emerald-600 hover:text-white"
-                        >
-                          To
-                        </button>
+                {/* Simple Browser-Local Company Logo Upload Row */}
+                <div className="hw-well rounded-xl p-3">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <div className="hw-paper-stage flex h-16 w-24 shrink-0 items-center justify-center rounded-lg border border-slate-500 bg-white p-1.5">
+                      {form.logoDataUrl ? (
+                        <img
+                          src={form.logoDataUrl}
+                          alt="Company logo preview"
+                          className="max-h-full max-w-full object-contain"
+                        />
+                      ) : (
+                        <ImagePlus size={20} className="text-slate-400" />
+                      )}
+                    </div>
+                    <div className="min-w-0 flex-1 space-y-2">
+                      <div>
+                        <p className="text-xs font-bold text-slate-100">
+                          Company Logo (Browser-Local Only)
+                        </p>
+                        <p className="text-[11px] text-slate-300">
+                          PNG/JPG resized locally — stays on your device.
+                        </p>
                       </div>
-                    ))}
+                      <div className="flex flex-wrap items-center gap-2">
+                        <label className="hw-key inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-xl px-3 py-1 text-xs font-bold text-slate-100">
+                          <Upload size={13} className="text-slate-300" />
+                          {form.logoDataUrl ? "Replace Logo" : "Upload Logo"}
+                          <input
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp"
+                            className="hidden"
+                            onChange={handleLogoUpload}
+                          />
+                        </label>
+                        {form.logoDataUrl && (
+                          <button
+                            type="button"
+                            onClick={() => update("logoDataUrl", "")}
+                            className="hw-key inline-flex min-h-[34px] items-center gap-1 rounded-xl px-2.5 py-1 text-xs font-semibold text-rose-300"
+                          >
+                            <X size={13} /> Clear
+                          </button>
+                        )}
+                      </div>
+                    </div>
                   </div>
                 </div>
-              )}
+              </div>
+            </div>
+          </div>
+        )}
 
-              <div className="grid gap-3 sm:grid-cols-2">
+        {/* TAB 2: ROW 1 FULL-WIDTH ROUTE BAR + ROW 2 CONSIGNOR & CONSIGNEE SIDE BY SIDE */}
+        {activeTab === "parties" && (
+          <div className="space-y-4">
+            {savedParties.length > 0 && (
+              <div className="hw-well rounded-2xl p-3.5">
+                <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                  Saved Local Parties (Click to Fill)
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {savedParties.map((p) => (
+                    <div
+                      key={p.name}
+                      className="hw-module inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1 text-[11px]"
+                    >
+                      <span className="font-semibold text-slate-100">{p.name}</span>
+                      <button
+                        type="button"
+                        onClick={() => applySavedParty("consignor", p)}
+                        className="rounded-md bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-slate-100 hover:bg-white/20"
+                      >
+                        From
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => applySavedParty("consignee", p)}
+                        className="rounded-md bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-slate-100 hover:bg-white/20"
+                      >
+                        To
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Row 1: Full-Width Route & Delivery Strip */}
+            <div className="hw-module rounded-2xl p-4 sm:p-5">
+              <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-100">
+                Route &amp; Delivery Terms
+              </p>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-navy">From City (Origin)</label>
+                  <label className="mb-1 block text-xs font-semibold text-slate-200">From City (Origin)</label>
                   <Input value={form.fromCity} onChange={(e) => update("fromCity", e.target.value)} />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-navy">To City (Destination)</label>
+                  <label className="mb-1 block text-xs font-semibold text-slate-200">To City (Destination)</label>
                   <Input value={form.toCity} onChange={(e) => update("toCity", e.target.value)} />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-navy">Delivery Type</label>
+                  <label className="mb-1 block text-xs font-semibold text-slate-200">Delivery Type</label>
                   <select
-                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                    className="flex h-10 w-full rounded-xl px-3 py-2 text-sm"
                     value={form.deliveryType}
                     onChange={(e) =>
                       update("deliveryType", e.target.value as LrFormData["deliveryType"])
@@ -661,9 +905,9 @@ export default function LrBiltyGenerator() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-navy">Billing / RCM Party</label>
+                  <label className="mb-1 block text-xs font-semibold text-slate-200">Billing / RCM Party</label>
                   <select
-                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                    className="flex h-10 w-full rounded-xl px-3 py-2 text-sm"
                     value={form.billingParty}
                     onChange={(e) =>
                       update("billingParty", e.target.value as LrFormData["billingParty"])
@@ -674,109 +918,144 @@ export default function LrBiltyGenerator() {
                   </select>
                 </div>
               </div>
+            </div>
 
+            {/* Row 2: Wide 2-Column Consignor & Consignee */}
+            <div className="grid items-stretch gap-4 lg:grid-cols-2">
               {/* Consignor */}
-              <div className="rounded-lg border border-border p-3 space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase text-navy">Consignor (Sender)</span>
+              <div className="hw-module space-y-3 rounded-2xl p-4 sm:p-5">
+                <div className="flex items-center justify-between border-b border-slate-700/80 pb-2.5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-100">
+                    Consignor (Sender)
+                  </span>
                   <button
                     type="button"
                     onClick={() => saveCurrentParty("consignor")}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:underline"
+                    className="hw-key inline-flex min-h-[32px] items-center gap-1 whitespace-nowrap rounded-xl px-2.5 py-1 text-[11px] font-semibold text-slate-100 hover:text-white"
                   >
-                    <BookmarkPlus size={12} /> Save Locally
+                    <BookmarkPlus size={12} className="text-slate-300" /> Save Locally
                   </button>
                 </div>
-                <div className="grid gap-2.5 sm:grid-cols-2">
-                  <Input
-                    placeholder="Consignor Name"
-                    value={form.consignorName}
-                    onChange={(e) => update("consignorName", e.target.value)}
-                  />
+                <div className="grid gap-3 sm:grid-cols-2">
                   <div>
+                    <label className="mb-1 block text-[11px] font-semibold text-slate-200">Name</label>
                     <Input
-                      placeholder="Consignor GSTIN (15 chars)"
+                      placeholder="Consignor Name"
+                      value={form.consignorName}
+                      onChange={(e) => update("consignorName", e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-[11px] font-semibold text-slate-200">GSTIN (15 chars)</label>
+                    <Input
+                      placeholder="Consignor GSTIN"
                       maxLength={15}
+                      className="font-mono uppercase"
                       value={form.consignorGstin}
                       onChange={(e) => update("consignorGstin", e.target.value.toUpperCase())}
                     />
                     {invalidConsignorGstin && (
-                      <p className="mt-0.5 text-[10px] text-red-600">Check 15-char GSTIN format</p>
+                      <p className="mt-0.5 text-[10px] text-rose-300">Check 15-char GSTIN format</p>
                     )}
                   </div>
-                  <Input
-                    placeholder="Consignor Address"
-                    value={form.consignorAddress}
-                    onChange={(e) => update("consignorAddress", e.target.value)}
-                  />
-                  <Input
-                    placeholder="Consignor Phone"
-                    value={form.consignorPhone}
-                    onChange={(e) => update("consignorPhone", e.target.value)}
-                  />
+                  <div>
+                    <label className="mb-1 block text-[11px] font-semibold text-slate-200">Address</label>
+                    <Input
+                      placeholder="Consignor Address"
+                      value={form.consignorAddress}
+                      onChange={(e) => update("consignorAddress", e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-[11px] font-semibold text-slate-200">Phone</label>
+                    <Input
+                      placeholder="Consignor Phone"
+                      value={form.consignorPhone}
+                      onChange={(e) => update("consignorPhone", e.target.value)}
+                    />
+                  </div>
                 </div>
               </div>
 
               {/* Consignee */}
-              <div className="rounded-lg border border-border p-3 space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase text-navy">Consignee (Receiver)</span>
+              <div className="hw-module space-y-3 rounded-2xl p-4 sm:p-5">
+                <div className="flex items-center justify-between border-b border-slate-700/80 pb-2.5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-100">
+                    Consignee (Receiver)
+                  </span>
                   <button
                     type="button"
                     onClick={() => saveCurrentParty("consignee")}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:underline"
+                    className="hw-key inline-flex min-h-[32px] items-center gap-1 whitespace-nowrap rounded-xl px-2.5 py-1 text-[11px] font-semibold text-slate-100 hover:text-white"
                   >
-                    <BookmarkPlus size={12} /> Save Locally
+                    <BookmarkPlus size={12} className="text-slate-300" /> Save Locally
                   </button>
                 </div>
-                <div className="grid gap-2.5 sm:grid-cols-2">
-                  <Input
-                    placeholder="Consignee Name"
-                    value={form.consigneeName}
-                    onChange={(e) => update("consigneeName", e.target.value)}
-                  />
+                <div className="grid gap-3 sm:grid-cols-2">
                   <div>
+                    <label className="mb-1 block text-[11px] font-semibold text-slate-200">Name</label>
                     <Input
-                      placeholder="Consignee GSTIN (15 chars)"
+                      placeholder="Consignee Name"
+                      value={form.consigneeName}
+                      onChange={(e) => update("consigneeName", e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-[11px] font-semibold text-slate-200">GSTIN (15 chars)</label>
+                    <Input
+                      placeholder="Consignee GSTIN"
                       maxLength={15}
+                      className="font-mono uppercase"
                       value={form.consigneeGstin}
                       onChange={(e) => update("consigneeGstin", e.target.value.toUpperCase())}
                     />
                     {invalidConsigneeGstin && (
-                      <p className="mt-0.5 text-[10px] text-red-600">Check 15-char GSTIN format</p>
+                      <p className="mt-0.5 text-[10px] text-rose-300">Check 15-char GSTIN format</p>
                     )}
                   </div>
-                  <Input
-                    placeholder="Consignee Address"
-                    value={form.consigneeAddress}
-                    onChange={(e) => update("consigneeAddress", e.target.value)}
-                  />
-                  <Input
-                    placeholder="Consignee Phone"
-                    value={form.consigneePhone}
-                    onChange={(e) => update("consigneePhone", e.target.value)}
-                  />
+                  <div>
+                    <label className="mb-1 block text-[11px] font-semibold text-slate-200">Address</label>
+                    <Input
+                      placeholder="Consignee Address"
+                      value={form.consigneeAddress}
+                      onChange={(e) => update("consigneeAddress", e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-[11px] font-semibold text-slate-200">Phone</label>
+                    <Input
+                      placeholder="Consignee Phone"
+                      value={form.consigneePhone}
+                      onChange={(e) => update("consigneePhone", e.target.value)}
+                    />
+                  </div>
                 </div>
               </div>
             </div>
-          )}
+          </div>
+        )}
 
-          {/* TAB 3: VEHICLE, DRIVER & MULTI-LINE CARGO */}
-          {activeTab === "cargo" && (
-            <div className="space-y-4">
-              <div className="grid gap-3 sm:grid-cols-2">
+        {/* TAB 3: ROW 1 VEHICLE & INVOICE (2-COL) + ROW 2 FULL-WIDTH CARGO LINES */}
+        {activeTab === "cargo" && (
+          <div className="space-y-4">
+            <div className="grid items-stretch gap-4 lg:grid-cols-2">
+              <div className="hw-module grid content-start gap-3 rounded-2xl p-4 sm:grid-cols-2 sm:p-5">
+                <p className="border-b border-slate-700/80 pb-2 text-xs font-bold uppercase tracking-wider text-slate-100 sm:col-span-2">
+                  Vehicle &amp; Driver
+                </p>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-navy">Truck Reg. Number</label>
+                  <label className="mb-1 block text-xs font-semibold text-slate-200">Truck Reg. Number</label>
                   <Input
+                    className="font-mono uppercase"
                     value={form.truckNumber}
                     onChange={(e) => update("truckNumber", e.target.value.toUpperCase())}
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-navy">Vehicle Type</label>
+                  <label className="mb-1 block text-xs font-semibold text-slate-200">Vehicle Type</label>
                   <Input
                     list="lr-vehicle-types"
-                    placeholder="Select or type e.g. 32ft MXL, 55T Trailer"
+                    placeholder="Select or type e.g. 32ft MXL"
                     value={form.vehicleType}
                     onChange={(e) => update("vehicleType", e.target.value)}
                   />
@@ -787,126 +1066,25 @@ export default function LrBiltyGenerator() {
                   </datalist>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-navy">Driver Name</label>
+                  <label className="mb-1 block text-xs font-semibold text-slate-200">Driver Name</label>
                   <Input value={form.driverName} onChange={(e) => update("driverName", e.target.value)} />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-navy">Driver Mobile</label>
+                  <label className="mb-1 block text-xs font-semibold text-slate-200">Driver Mobile</label>
                   <Input value={form.driverPhone} onChange={(e) => update("driverPhone", e.target.value)} />
                 </div>
               </div>
 
-              {/* Multi-Line Cargo Rows */}
-              <div className="rounded-lg border border-border p-3 space-y-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-bold uppercase text-navy">
-                    Cargo Items ({form.cargoItems.length}/5)
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <select
-                      className="h-7 rounded border border-input bg-background px-2 text-xs"
-                      value={form.weightUnit}
-                      onChange={(e) => update("weightUnit", e.target.value as "MT" | "kg")}
-                    >
-                      <option value="MT">Weight in MT</option>
-                      <option value="kg">Weight in kg</option>
-                    </select>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      className="h-7 text-xs"
-                      disabled={form.cargoItems.length >= 5}
-                      onClick={addCargoRow}
-                    >
-                      <Plus size={12} className="mr-1" /> Add Item
-                    </Button>
-                  </div>
-                </div>
-
-                {form.cargoItems.map((row, idx) => (
-                  <div
-                    key={row.id}
-                    className="grid gap-2 rounded-md border border-border/70 bg-slate-50 p-2.5 sm:grid-cols-12"
-                  >
-                    <div className="sm:col-span-2">
-                      <label className="text-[10px] font-semibold text-muted-foreground">Pkgs</label>
-                      <Input
-                        className="h-8 text-xs"
-                        value={row.packages}
-                        onChange={(e) => updateCargoRow(row.id, "packages", e.target.value)}
-                      />
-                    </div>
-                    <div className="sm:col-span-3">
-                      <label className="text-[10px] font-semibold text-muted-foreground">Packing</label>
-                      <select
-                        className="flex h-8 w-full rounded-md border border-input bg-background px-2 text-xs"
-                        value={row.packingType}
-                        onChange={(e) => updateCargoRow(row.id, "packingType", e.target.value)}
-                      >
-                        <option>Coils</option>
-                        <option>Cartons</option>
-                        <option>Bags</option>
-                        <option>Pallets</option>
-                        <option>Drums</option>
-                        <option>Bundles</option>
-                        <option>Loose</option>
-                      </select>
-                    </div>
-                    <div className="sm:col-span-7 flex items-end gap-1.5">
-                      <div className="flex-1">
-                        <label className="text-[10px] font-semibold text-muted-foreground">
-                          Item #{idx + 1} Description &amp; Marks
-                        </label>
-                        <Input
-                          className="h-8 text-xs"
-                          value={row.description}
-                          onChange={(e) => updateCargoRow(row.id, "description", e.target.value)}
-                        />
-                      </div>
-                      {form.cargoItems.length > 1 && (
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          className="h-8 px-2 text-red-600"
-                          onClick={() => removeCargoRow(row.id)}
-                        >
-                          <Trash2 size={13} />
-                        </Button>
-                      )}
-                    </div>
-                    <div className="sm:col-span-6">
-                      <label className="text-[10px] font-semibold text-muted-foreground">
-                        Actual Weight ({form.weightUnit})
-                      </label>
-                      <Input
-                        className="h-8 text-xs"
-                        value={row.actualWeight}
-                        onChange={(e) => updateCargoRow(row.id, "actualWeight", e.target.value)}
-                      />
-                    </div>
-                    <div className="sm:col-span-6">
-                      <label className="text-[10px] font-semibold text-muted-foreground">
-                        Charged Weight ({form.weightUnit})
-                      </label>
-                      <Input
-                        className="h-8 text-xs"
-                        value={row.chargedWeight}
-                        onChange={(e) => updateCargoRow(row.id, "chargedWeight", e.target.value)}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="hw-module grid content-start gap-3 rounded-2xl p-4 sm:grid-cols-2 sm:p-5">
+                <p className="border-b border-slate-700/80 pb-2 text-xs font-bold uppercase tracking-wider text-slate-100 sm:col-span-2">
+                  Invoice &amp; e-Way Bill Refs
+                </p>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-navy">Party Invoice No.</label>
+                  <label className="mb-1 block text-xs font-semibold text-slate-200">Party Invoice No.</label>
                   <Input value={form.invoiceNo} onChange={(e) => update("invoiceNo", e.target.value)} />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-navy">Invoice Date</label>
+                  <label className="mb-1 block text-xs font-semibold text-slate-200">Invoice Date</label>
                   <Input
                     type="date"
                     value={form.invoiceDate}
@@ -914,7 +1092,7 @@ export default function LrBiltyGenerator() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-navy">Declared Goods Value (₹)</label>
+                  <label className="mb-1 block text-xs font-semibold text-slate-200">Declared Value (₹)</label>
                   <Input
                     type="number"
                     min={0}
@@ -923,20 +1101,21 @@ export default function LrBiltyGenerator() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 flex items-center justify-between text-xs font-semibold text-navy">
+                  <label className="mb-1 flex items-center justify-between text-xs font-semibold text-slate-200">
                     <span>e-Way Bill No.</span>
                     {invalidEwb && (
-                      <span className="text-[10px] text-red-600">12 digits required</span>
+                      <span className="text-[10px] text-rose-300">12 digits</span>
                     )}
                   </label>
                   <Input
                     maxLength={12}
+                    className="font-mono"
                     value={form.ewayBillNo}
                     onChange={(e) => update("ewayBillNo", e.target.value.replace(/\D/g, ""))}
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="mb-1 block text-xs font-semibold text-navy">
+                  <label className="mb-1 block text-xs font-semibold text-slate-200">
                     e-Way Bill Expiry Date (Optional)
                   </label>
                   <Input
@@ -947,15 +1126,122 @@ export default function LrBiltyGenerator() {
                 </div>
               </div>
             </div>
-          )}
 
-          {/* TAB 4: FREIGHT, GST & INSURANCE */}
-          {activeTab === "freight" && (
-            <div className="grid gap-3 sm:grid-cols-2">
+            {/* Full-Width Multi-Line Cargo Rows */}
+            <div className="hw-module space-y-3 rounded-2xl p-4 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-100 tabular-nums">
+                  Cargo Items ({form.cargoItems.length}/5)
+                </span>
+                <div className="flex items-center gap-2">
+                  <select
+                    className="h-9 rounded-xl px-2.5 text-xs font-semibold"
+                    value={form.weightUnit}
+                    onChange={(e) => update("weightUnit", e.target.value as "MT" | "kg")}
+                  >
+                    <option value="MT">Weight in MT</option>
+                    <option value="kg">Weight in kg</option>
+                  </select>
+                  <button
+                    type="button"
+                    disabled={form.cargoItems.length >= 5}
+                    onClick={addCargoRow}
+                    className="hw-key-tone-orange inline-flex min-h-[36px] items-center whitespace-nowrap rounded-xl px-3.5 py-1 text-xs font-bold text-white disabled:opacity-50"
+                  >
+                    <Plus size={13} className="mr-1" /> Add Item
+                  </button>
+                </div>
+              </div>
+
+              {form.cargoItems.map((row, idx) => (
+                <div
+                  key={row.id}
+                  className="hw-well grid gap-2.5 rounded-xl p-3 sm:grid-cols-12"
+                >
+                  <div className="sm:col-span-1">
+                    <label className="text-[11px] font-semibold text-slate-200">Pkgs</label>
+                    <Input
+                      className="mt-0.5 h-9 text-xs"
+                      value={row.packages}
+                      onChange={(e) => updateCargoRow(row.id, "packages", e.target.value)}
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="text-[11px] font-semibold text-slate-200">Packing</label>
+                    <select
+                      className="mt-0.5 flex h-9 w-full rounded-lg px-2 text-xs"
+                      value={row.packingType}
+                      onChange={(e) => updateCargoRow(row.id, "packingType", e.target.value)}
+                    >
+                      <option>Coils</option>
+                      <option>Cartons</option>
+                      <option>Bags</option>
+                      <option>Pallets</option>
+                      <option>Drums</option>
+                      <option>Bundles</option>
+                      <option>Loose</option>
+                    </select>
+                  </div>
+                  <div className="sm:col-span-5">
+                    <label className="text-[11px] font-semibold text-slate-200">
+                      Item #{idx + 1} Description &amp; Marks
+                    </label>
+                    <Input
+                      className="mt-0.5 h-9 text-xs"
+                      value={row.description}
+                      onChange={(e) => updateCargoRow(row.id, "description", e.target.value)}
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="text-[11px] font-semibold text-slate-200">
+                      Actual ({form.weightUnit})
+                    </label>
+                    <Input
+                      className="mt-0.5 h-9 text-xs"
+                      value={row.actualWeight}
+                      onChange={(e) => updateCargoRow(row.id, "actualWeight", e.target.value)}
+                    />
+                  </div>
+                  <div className="flex items-end gap-1.5 sm:col-span-2">
+                    <div className="flex-1">
+                      <label className="text-[11px] font-semibold text-slate-200">
+                        Charged ({form.weightUnit})
+                      </label>
+                      <Input
+                        className="mt-0.5 h-9 text-xs"
+                        value={row.chargedWeight}
+                        onChange={(e) => updateCargoRow(row.id, "chargedWeight", e.target.value)}
+                      />
+                    </div>
+                    {form.cargoItems.length > 1 && (
+                      <button
+                        type="button"
+                        aria-label={`Remove item ${idx + 1}`}
+                        className="hw-key flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-rose-300"
+                        onClick={() => removeCargoRow(row.id)}
+                      >
+                        <Trash2 size={13} />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 4: SPACIOUS 2-PANEL FREIGHT, GST & INSURANCE */}
+        {activeTab === "freight" && (
+          <div className="grid items-stretch gap-5 lg:grid-cols-12">
+            {/* Panel 1: Freight & Charges */}
+            <div className="hw-module grid content-start gap-3 rounded-2xl p-4 sm:grid-cols-2 sm:p-5 lg:col-span-5">
+              <p className="border-b border-slate-700/80 pb-2 text-xs font-bold uppercase tracking-wider text-slate-100 sm:col-span-2">
+                Freight &amp; Charges
+              </p>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Freight Basis</label>
+                <label className="mb-1 block text-xs font-semibold text-slate-200">Freight Basis</label>
                 <select
-                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  className="flex h-10 w-full rounded-xl px-3 py-2 text-sm"
                   value={form.freightBasis}
                   onChange={(e) =>
                     update("freightBasis", e.target.value as LrFormData["freightBasis"])
@@ -967,7 +1253,7 @@ export default function LrBiltyGenerator() {
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Basic Freight (₹)</label>
+                <label className="mb-1 block text-xs font-semibold text-slate-200">Basic Freight (₹)</label>
                 <Input
                   type="number"
                   min={0}
@@ -976,7 +1262,7 @@ export default function LrBiltyGenerator() {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Loading / Hamali (₹)</label>
+                <label className="mb-1 block text-xs font-semibold text-slate-200">Loading / Hamali (₹)</label>
                 <Input
                   type="number"
                   min={0}
@@ -985,7 +1271,7 @@ export default function LrBiltyGenerator() {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Unloading Charges (₹)</label>
+                <label className="mb-1 block text-xs font-semibold text-slate-200">Unloading (₹)</label>
                 <Input
                   type="number"
                   min={0}
@@ -994,7 +1280,7 @@ export default function LrBiltyGenerator() {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Bilty / Stat. Charges (₹)</label>
+                <label className="mb-1 block text-xs font-semibold text-slate-200">Bilty Charges (₹)</label>
                 <Input
                   type="number"
                   min={0}
@@ -1003,7 +1289,7 @@ export default function LrBiltyGenerator() {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Other / Detention (₹)</label>
+                <label className="mb-1 block text-xs font-semibold text-slate-200">Other / Detention (₹)</label>
                 <Input
                   type="number"
                   min={0}
@@ -1011,8 +1297,8 @@ export default function LrBiltyGenerator() {
                   onChange={(e) => update("otherCharges", e.target.value)}
                 />
               </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Advance Paid (₹)</label>
+              <div className="sm:col-span-2">
+                <label className="mb-1 block text-xs font-semibold text-slate-200">Advance Paid to Driver (₹)</label>
                 <Input
                   type="number"
                   min={0}
@@ -1020,219 +1306,394 @@ export default function LrBiltyGenerator() {
                   onChange={(e) => update("advancePaid", e.target.value)}
                 />
               </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Risk / Liability</label>
-                <select
-                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                  value={form.riskMode}
-                  onChange={(e) => update("riskMode", e.target.value as LrFormData["riskMode"])}
-                >
-                  <option>At Owner's Risk</option>
-                  <option>At Carrier's Risk</option>
-                </select>
-              </div>
-              <div className="sm:col-span-2">
-                <label className="mb-1 block text-xs font-semibold text-navy">GST Mode (SAC 996511)</label>
-                <select
-                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                  value={form.gstMode}
-                  onChange={(e) => update("gstMode", e.target.value as LrGstMode)}
-                >
-                  <option value="rcm_5">5% RCM - Consignor / Consignee Pays GST (No ITC to GTA)</option>
-                  <option value="fcm_5">5% Forward Charge - GTA Pays GST (No ITC)</option>
-                  <option value="fcm_18">18% Forward Charge - GTA Pays GST (Full ITC)</option>
-                  <option value="exempt">Exempt / Unregistered GTA</option>
-                </select>
-              </div>
+            </div>
 
-              {(form.gstMode === "fcm_5" || form.gstMode === "fcm_18") && (
-                <div className="sm:col-span-2">
-                  <label className="mb-1 block text-xs font-semibold text-navy">
-                    Tax Split (Auto-detected from GSTIN State Code)
-                  </label>
-                  <div className="flex gap-2">
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant={form.supplyType === "intra" ? "default" : "outline"}
-                      onClick={() => update("supplyType", "intra")}
+            {/* Panel 2: GST Regime, Live Balance OLED & Risk/Insurance */}
+            <div className="hw-module flex flex-col justify-between gap-4 rounded-2xl p-4 sm:p-5 lg:col-span-7">
+              <div className="space-y-3.5">
+                <p className="border-b border-slate-700/80 pb-2 text-xs font-bold uppercase tracking-wider text-slate-100">
+                  GST Regime (SAC 996511), Risk &amp; Insurance
+                </p>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-200">Tax Mode</label>
+                    <select
+                      className="flex h-10 w-full rounded-xl px-3 py-2 text-xs font-medium"
+                      value={form.gstMode}
+                      onChange={(e) => update("gstMode", e.target.value as LrGstMode)}
                     >
-                      Intra-State (CGST + SGST)
-                    </Button>
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant={form.supplyType === "inter" ? "default" : "outline"}
-                      onClick={() => update("supplyType", "inter")}
+                      <option value="rcm_5">5% RCM - Party Pays GST</option>
+                      <option value="fcm_5">5% Forward Charge (No ITC)</option>
+                      <option value="fcm_18">18% Forward Charge (Full ITC)</option>
+                      <option value="exempt">Exempt / Unregistered GTA</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-200">Risk / Liability</label>
+                    <select
+                      className="flex h-10 w-full rounded-xl px-3 py-2 text-xs font-medium"
+                      value={form.riskMode}
+                      onChange={(e) => update("riskMode", e.target.value as LrFormData["riskMode"])}
                     >
-                      Inter-State (IGST)
-                    </Button>
+                      <option>At Owner's Risk</option>
+                      <option>At Carrier's Risk</option>
+                    </select>
                   </div>
                 </div>
-              )}
 
-              <label className="sm:col-span-2 flex items-center gap-2.5 rounded-lg border border-border bg-slate-50 p-2.5 text-xs font-medium text-navy">
-                <input
-                  type="checkbox"
-                  checked={form.hideFreightOnPrint}
-                  onChange={(e) => update("hideFreightOnPrint", e.target.checked)}
-                  className="h-4 w-4"
-                />
-                Hide Freight Rupee Amounts on Print (shows &ldquo;Freight As Agreed&rdquo;)
-              </label>
-
-              <label className="sm:col-span-2 flex items-center gap-2.5 rounded-lg border border-border bg-slate-50 p-2.5 text-xs font-medium text-navy">
-                <input
-                  type="checkbox"
-                  checked={form.insured}
-                  onChange={(e) => update("insured", e.target.checked)}
-                  className="h-4 w-4"
-                />
-                Cargo Covered by Transit Insurance
-              </label>
-
-              {form.insured && (
-                <>
+                {(form.gstMode === "fcm_5" || form.gstMode === "fcm_18") && (
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-navy">Insurer Name</label>
+                    <label className="mb-1 block text-xs font-semibold text-slate-200">
+                      Tax Split (Auto from GSTIN State Code)
+                    </label>
+                    <div className="hw-well grid grid-cols-2 gap-1.5 rounded-xl p-1">
+                      <button
+                        type="button"
+                        onClick={() => update("supplyType", "intra")}
+                        className={`min-h-[38px] rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all ${
+                          form.supplyType === "intra" ? "hw-key-navy text-white" : "text-slate-300 hover:text-white"
+                        }`}
+                      >
+                        CGST + SGST
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => update("supplyType", "inter")}
+                        className={`min-h-[38px] rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all ${
+                          form.supplyType === "inter" ? "hw-key-navy text-white" : "text-slate-300 hover:text-white"
+                        }`}
+                      >
+                        IGST
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label className="hw-well flex min-h-[42px] cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-200">
+                    <input
+                      type="checkbox"
+                      checked={form.hideFreightOnPrint}
+                      onChange={(e) => update("hideFreightOnPrint", e.target.checked)}
+                      className="h-4 w-4 accent-slate-400"
+                    />
+                    Hide Freight ₹ on Print
+                  </label>
+
+                  <label className="hw-well flex min-h-[42px] cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-200">
+                    <input
+                      type="checkbox"
+                      checked={form.insured}
+                      onChange={(e) => update("insured", e.target.checked)}
+                      className="h-4 w-4 accent-slate-400"
+                    />
+                    Transit Insurance Covered
+                  </label>
+                </div>
+
+                {form.insured && (
+                  <div className="grid gap-2.5 sm:grid-cols-2">
                     <Input
+                      placeholder="Insurer Name"
                       value={form.insurerName}
                       onChange={(e) => update("insurerName", e.target.value)}
                     />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-navy">Policy Number</label>
                     <Input
+                      placeholder="Policy Number"
                       value={form.policyNo}
                       onChange={(e) => update("policyNo", e.target.value)}
                     />
                   </div>
-                </>
-              )}
+                )}
 
-              <div className="sm:col-span-2">
-                <label className="mb-1 block text-xs font-semibold text-navy">
-                  Special Remarks (Optional)
-                </label>
-                <Input
-                  placeholder="e.g. Deliver only against original consignee stamp"
-                  value={form.remarks}
-                  onChange={(e) => update("remarks", e.target.value)}
-                />
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-slate-200">
+                    Special Remarks (Optional)
+                  </label>
+                  <Input
+                    placeholder="e.g. Deliver only against original consignee stamp"
+                    value={form.remarks}
+                    onChange={(e) => update("remarks", e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="hw-lcd-panel grid grid-cols-3 gap-3 rounded-xl p-3.5 text-xs tabular-nums text-white">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-300">Subtotal</p>
+                  <p className="mt-0.5 font-mono text-sm font-bold text-white">
+                    ₹{liveMetrics.subtotal.toLocaleString("en-IN")}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                    Tax ({liveMetrics.gst.ratePct}%)
+                  </p>
+                  <p className="mt-0.5 font-mono text-sm font-bold text-white">
+                    ₹{Math.round(liveMetrics.gst.gstAmount).toLocaleString("en-IN")}
+                  </p>
+                </div>
+                <div className="text-right">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-300">Balance</p>
+                  <p className="mt-0.5 font-mono text-sm font-bold text-white">
+                    ₹{Math.round(liveMetrics.balance).toLocaleString("en-IN")}
+                  </p>
+                </div>
               </div>
             </div>
-          )}
-
-          {/* Primary Export & Print Actions: Direct PDF, Direct PNG, and Print */}
-          <div className="space-y-2 pt-2">
-            <div className="grid gap-2 sm:grid-cols-2">
-              <Button
-                type="button"
-                variant="accent"
-                size="lg"
-                className="w-full font-semibold"
-                disabled={exportingMode !== null}
-                onClick={() => handleDirectExport("pdf")}
-              >
-                {exportingMode === "pdf" ? (
-                  <Loader2 size={16} className="mr-2 animate-spin" />
-                ) : (
-                  <Download size={16} className="mr-2" />
-                )}
-                {exportingMode === "pdf"
-                  ? "Generating PDF..."
-                  : form.printLayout === "three-copy"
-                    ? "Download 3-Copy PDF"
-                    : form.printLayout === "two-up"
-                      ? "Download 2-Up PDF"
-                      : "Download PDF"}
-              </Button>
-              <Button
-                type="button"
-                variant="default"
-                size="lg"
-                className="w-full font-semibold"
-                disabled={exportingMode !== null}
-                onClick={() => handleDirectExport("png")}
-              >
-                {exportingMode === "png" ? (
-                  <Loader2 size={16} className="mr-2 animate-spin" />
-                ) : (
-                  <ImageDown size={16} className="mr-2" />
-                )}
-                {exportingMode === "png" ? "Saving PNG..." : "Download PNG Image"}
-              </Button>
-            </div>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="w-full font-semibold text-navy"
-              onClick={handlePrint}
-            >
-              <Printer size={15} className="mr-2" />
-              Print Directly (Laser / Thermal / Save as PDF)
-            </Button>
-            {exportError && (
-              <p className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
-                {exportError}
-              </p>
-            )}
           </div>
-        </div>
+        )}
 
-        {/* Right: Live Printable Preview (Only this prints cleanly!) */}
-        <div id="lr-print-sheet" className="space-y-4 print:space-y-0">
-          <div className="flex items-center justify-between print:hidden">
-            <h2 className="font-heading text-sm font-bold uppercase tracking-wider text-navy">
-              Live A4 Print Preview
+        {/* Horizontal Wizard Prev / Next Step Bar */}
+        <div className="hw-well flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-2.5">
+          <button
+            type="button"
+            disabled={activeTabIndex <= 0}
+            onClick={() => setActiveTab(tabs[activeTabIndex - 1].id)}
+            className="hw-key inline-flex min-h-[40px] items-center whitespace-nowrap rounded-xl px-4 py-1.5 text-xs font-semibold text-slate-100 disabled:opacity-40"
+          >
+            <ArrowLeft size={13} className="mr-1.5" /> Previous
+          </button>
+
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-xs font-bold text-slate-300 tabular-nums">
+              Step {activeTabIndex + 1} of {tabs.length}
+            </span>
+          </div>
+
+          {activeTabIndex < tabs.length - 1 ? (
+            <button
+              type="button"
+              onClick={() => setActiveTab(tabs[activeTabIndex + 1].id)}
+              className="hw-key-tone-orange inline-flex min-h-[40px] items-center whitespace-nowrap rounded-xl px-4 py-1.5 text-xs font-bold text-white"
+            >
+              Next: {tabs[activeTabIndex + 1].shortLabel} <ArrowRight size={13} className="ml-1.5" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => scrollToSection("lr-print-sheet")}
+              className="hw-key-tone-orange inline-flex min-h-[40px] items-center whitespace-nowrap rounded-xl px-4 py-1.5 text-xs font-bold text-white"
+            >
+              Preview &amp; Download <ArrowDown size={13} className="ml-1.5" />
+            </button>
+          )}
+        </div>
+      </section>
+
+      {/* SECTION 2 (BELOW DETAILS): LIVE PRINTABLE A4 PREVIEW */}
+      <div id="lr-print-sheet" className="mt-8 space-y-3 print:mt-0 print:space-y-0">
+        <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <h2 className="font-heading text-sm font-bold uppercase tracking-wider text-slate-100">
+              Live A4 Document Preview
             </h2>
-            <Badge variant="outline" className="text-[11px]">
+            <span aria-hidden="true" className="text-slate-300">·</span>
+            <span className="font-semibold text-slate-200">
               {form.printLayout === "three-copy"
                 ? "3-Page Set (Consignor + Consignee + Driver/POD)"
                 : form.printLayout === "two-up"
                   ? "2-Up Half-A4 Sheet"
                   : form.copyLabel}
-            </Badge>
+            </span>
           </div>
 
-          {form.printLayout === "single" && (
-            <LrDocumentSheet form={form} copyBadge={form.copyLabel} />
-          )}
-
-          {form.printLayout === "two-up" && (
-            <div className="space-y-3">
-              <LrDocumentSheet form={form} copyBadge="Original - Consignor Copy" compact />
-              <div className="flex items-center gap-2 py-0.5 text-[10px] text-muted-foreground">
-                <Scissors size={12} />
-                <div className="flex-1 border-t border-dashed border-navy/40" />
-                <span>Cut Along Dotted Line</span>
-                <div className="flex-1 border-t border-dashed border-navy/40" />
-              </div>
-              <LrDocumentSheet form={form} copyBadge="Triplicate - Driver / POD Copy" compact />
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Quick Template Toggle right above the document image */}
+            <div className="hw-well grid grid-cols-2 gap-1 rounded-xl p-1">
+              <button
+                type="button"
+                onClick={() => update("template", "classic")}
+                className={`min-h-[32px] whitespace-nowrap rounded-lg px-2.5 text-[11px] font-bold transition-all ${
+                  form.template === "classic"
+                    ? "hw-key-tone-orange text-white"
+                    : "text-slate-300 hover:text-white"
+                }`}
+              >
+                Classic Ink-Saver
+              </button>
+              <button
+                type="button"
+                onClick={() => update("template", "modern")}
+                className={`min-h-[32px] whitespace-nowrap rounded-lg px-2.5 text-[11px] font-bold transition-all ${
+                  form.template === "modern"
+                    ? "hw-key-navy text-white"
+                    : "text-slate-300 hover:text-white"
+                }`}
+              >
+                Modern Navy
+              </button>
             </div>
-          )}
 
-          {form.printLayout === "three-copy" && (
-            <div className="space-y-4 print:space-y-0">
-              <div className="lr-page-break">
-                <LrDocumentSheet form={form} copyBadge="Original - Consignor Copy" />
+            {form.printLayout === "three-copy" && (
+              <div className="hw-well grid grid-cols-3 gap-1 rounded-xl p-1">
+                {THREE_COPY_BADGES.map((badge, i) => (
+                  <button
+                    key={badge}
+                    type="button"
+                    onClick={() => setPreviewCopyIndex(i as 0 | 1 | 2)}
+                    className={`min-h-[32px] whitespace-nowrap rounded-lg px-2 text-[11px] font-bold transition-all ${
+                      previewCopyIndex === i
+                        ? "hw-key text-white"
+                        : "text-slate-300 hover:text-white"
+                    }`}
+                  >
+                    Copy {i + 1}
+                  </button>
+                ))}
               </div>
-              <div className="lr-page-break hidden print:block">
-                <LrDocumentSheet form={form} copyBadge="Duplicate - Consignee Copy" />
+            )}
+          </div>
+        </div>
+
+        <div className="hw-well rounded-2xl p-2.5 sm:p-4 lg:p-6 print:rounded-none print:border-0 print:bg-white print:p-0">
+          <div className="mx-auto max-w-[840px] print:max-w-none">
+            {form.printLayout === "single" && (
+              <LrDocumentSheet form={form} copyBadge={form.copyLabel} />
+            )}
+
+            {form.printLayout === "two-up" && (
+              <div className="space-y-3">
+                <LrDocumentSheet form={form} copyBadge="Original - Consignor Copy" compact />
+                <div className="flex items-center gap-2 py-0.5 text-[10px] text-slate-300 print:text-slate-600">
+                  <Scissors size={12} />
+                  <div className="flex-1 border-t border-dashed border-slate-500/70" />
+                  <span>Cut Along Dotted Line</span>
+                  <div className="flex-1 border-t border-dashed border-slate-500/70" />
+                </div>
+                <LrDocumentSheet form={form} copyBadge="Triplicate - Driver / POD Copy" compact />
               </div>
-              <div className="lr-page-break hidden print:block">
-                <LrDocumentSheet form={form} copyBadge="Triplicate - Driver / POD Copy" />
+            )}
+
+            {form.printLayout === "three-copy" && (
+              <div className="space-y-4 print:space-y-0">
+                <div className={`lr-page-break ${previewCopyIndex === 0 ? "block" : "hidden print:block"}`}>
+                  <LrDocumentSheet form={form} copyBadge={THREE_COPY_BADGES[0]} />
+                </div>
+                <div className={`lr-page-break ${previewCopyIndex === 1 ? "block" : "hidden print:block"}`}>
+                  <LrDocumentSheet form={form} copyBadge={THREE_COPY_BADGES[1]} />
+                </div>
+                <div className={`lr-page-break ${previewCopyIndex === 2 ? "block" : "hidden print:block"}`}>
+                  <LrDocumentSheet form={form} copyBadge={THREE_COPY_BADGES[2]} />
+                </div>
+                <p className="hw-module rounded-xl p-3 text-xs text-slate-300 print:hidden">
+                  <strong className="text-white">3-Copy Set Active:</strong> Use the Copy 1 / Copy 2 / Copy 3 buttons above to inspect each sheet. Exporting PDF or Printing outputs all 3 full-page A4 copies (including the POD box).
+                </p>
               </div>
-              <p className="rounded-lg border border-primary/20 bg-primary/5 p-3 text-xs text-navy/85 print:hidden">
-                <strong>3-Copy Set Ready:</strong> Clicking Download 3-Copy PDF or Print will output all 3
-                full-page A4 copies (Consignor, Consignee, and Driver/POD copy with unloading acknowledgement
-                box).
-              </p>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
+
+      {/* SECTION 3 (BELOW DETAILS BOX): EXPORT & DOWNLOAD CTAs (PDF, PNG & PRINT) */}
+      <section
+        id="lr-export-ctas"
+        aria-label="Download LR PDF or PNG"
+        className="mt-6 print:hidden"
+      >
+        <div className="hw-module rounded-2xl p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
+            <div>
+              <h3 className="font-heading text-base font-bold text-slate-100">
+                Download &amp; Print Ready LR / Bilty
+              </h3>
+              <p className="mt-0.5 text-xs text-slate-300 tabular-nums">
+                {form.lrNumber || "LR"}
+                <span aria-hidden="true"> · </span>
+                {form.fromCity || "Origin"} → {form.toCity || "Destination"}
+                <span aria-hidden="true"> · </span>
+                {form.printLayout === "three-copy"
+                  ? "3-Copy Set (3 A4 Pages)"
+                  : form.printLayout === "two-up"
+                    ? "2-Up Half-A4"
+                    : form.copyLabel}
+              </p>
+            </div>
+            <p className="font-mono text-[11px] font-semibold text-slate-300">
+              {filenameBase}.pdf / .png
+            </p>
+          </div>
+
+          <div className="grid gap-3 md:grid-cols-[1.35fr_1.1fr_0.9fr]">
+            <button
+              type="button"
+              disabled={exportingMode !== null}
+              onClick={() => handleDirectExport("pdf")}
+              className="hw-key-tone-orange flex min-h-[56px] w-full items-center justify-center gap-3 whitespace-nowrap rounded-xl px-5 py-3 text-left text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+            >
+              {exportingMode === "pdf" ? (
+                <Loader2 size={18} className="shrink-0 animate-spin" />
+              ) : (
+                <Download size={18} className="shrink-0" />
+              )}
+              <span className="flex flex-col">
+                <span className="text-sm font-bold leading-tight">
+                  {exportingMode === "pdf"
+                    ? "Generating PDF..."
+                    : form.printLayout === "three-copy"
+                      ? "Download 3-Copy PDF"
+                      : form.printLayout === "two-up"
+                        ? "Download 2-Up PDF"
+                        : "Download PDF"}
+                </span>
+                <span className="text-[11px] font-medium text-slate-200">
+                  A4 Print-Ready Consignment Note
+                </span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              disabled={exportingMode !== null}
+              onClick={() => handleDirectExport("png")}
+              className="hw-key-navy flex min-h-[56px] w-full items-center justify-center gap-3 whitespace-nowrap rounded-xl px-5 py-3 text-left text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+            >
+              {exportingMode === "png" ? (
+                <Loader2 size={18} className="shrink-0 animate-spin" />
+              ) : (
+                <ImageDown size={18} className="shrink-0" />
+              )}
+              <span className="flex flex-col">
+                <span className="text-sm font-bold leading-tight">
+                  {exportingMode === "png" ? "Saving PNG..." : "Download PNG Image"}
+                </span>
+                <span className="text-[11px] font-medium text-slate-200">
+                  2.5x HD WhatsApp &amp; Email Ready
+                </span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handlePrint}
+              className="hw-key flex min-h-[56px] w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-xl px-4 py-3 text-left text-slate-100 transition-transform hover:-translate-y-0.5"
+            >
+              <Printer size={18} className="shrink-0 text-slate-300" />
+              <span className="flex flex-col">
+                <span className="text-sm font-bold leading-tight">Print Directly</span>
+                <span className="text-[11px] font-medium text-slate-300">
+                  Laser / Thermal / PDF
+                </span>
+              </span>
+            </button>
+          </div>
+
+          {exportSuccess && (
+            <p className="hw-meter-emerald mt-3 flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-emerald-200">
+              <CheckCircle2 size={15} className="shrink-0 text-emerald-300" />
+              {exportSuccess}
+            </p>
+          )}
+          {exportError && (
+            <p className="hw-meter-rose mt-3 flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs text-rose-200">
+              <AlertCircle size={15} className="shrink-0 text-rose-300" />
+              {exportError}
+            </p>
+          )}
+        </div>
+      </section>
 
       {/* Fixed A4-width (794px) off-screen export stage - mounted only while generating PDF/PNG */}
       {exportingMode !== null && (
@@ -1263,13 +1724,13 @@ export default function LrBiltyGenerator() {
           {form.printLayout === "three-copy" && (
             <>
               <div data-lr-export-page className="bg-white">
-                <LrDocumentSheet form={form} copyBadge="Original - Consignor Copy" />
+                <LrDocumentSheet form={form} copyBadge={THREE_COPY_BADGES[0]} />
               </div>
               <div data-lr-export-page className="bg-white">
-                <LrDocumentSheet form={form} copyBadge="Duplicate - Consignee Copy" />
+                <LrDocumentSheet form={form} copyBadge={THREE_COPY_BADGES[1]} />
               </div>
               <div data-lr-export-page className="bg-white">
-                <LrDocumentSheet form={form} copyBadge="Triplicate - Driver / POD Copy" />
+                <LrDocumentSheet form={form} copyBadge={THREE_COPY_BADGES[2]} />
               </div>
             </>
           )}

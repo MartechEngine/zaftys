@@ -110,7 +110,7 @@ export function LrDocumentSheet({ form, copyBadge, compact = false }: LrDocument
 
   return (
     <div
-      className={`lr-print-page bg-white text-navy ${
+      className={`lr-print-page preserve-light bg-white text-navy ${
         isClassic
           ? "border-2 border-navy/85 rounded-none"
           : "border border-navy/25 rounded-lg overflow-hidden"

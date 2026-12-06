@@ -1,10 +1,9 @@
 import { useMemo, useState } from "react";
+import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import { ToolPageLayout } from "@/components/resources/ToolPageLayout";
 import { ToolActionBar } from "@/components/resources/ToolActionBar";
 import { TruckMasterBrowser } from "@/components/resources/TruckMasterBrowser";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   calculateAxleGvw,
   morthAxleConfigs,
@@ -26,8 +25,8 @@ function AxleSchematicSvg({
   const spacing = width / (groups.length + 1);
 
   return (
-    <div className="rounded-lg border border-border bg-white p-3">
-      <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+    <div className="hw-well rounded-2xl p-3.5">
+      <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-300">
         MoRTH Axle Group Reference ({config.shortLabel})
       </p>
       <svg
@@ -36,25 +35,23 @@ function AxleSchematicSvg({
         role="img"
         aria-label={`Axle schematic for ${config.label}`}
       >
-        {/* Truck chassis deck */}
-        <rect x="20" y="18" width="320" height="24" rx="4" fill="#0f2544" opacity="0.9" />
-        <rect x="26" y="22" width="44" height="16" rx="2" fill="#e2e8f0" opacity="0.25" />
-        <text x="190" y="34" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="700">
+        <rect x="20" y="18" width="320" height="24" rx="5" fill="#1e3a5f" stroke="#475569" strokeWidth="1" />
+        <rect x="26" y="22" width="44" height="16" rx="3" fill="#94a3b8" opacity="0.28" />
+        <text x="190" y="34" textAnchor="middle" fill="#f8fafc" fontSize="10" fontWeight="700">
           {config.shortLabel} · Permitted {effectiveGvwMt.toFixed(1)} MT
         </text>
 
-        {/* Axle groups & wheels */}
         {groups.map((grp, idx) => {
           const cx = spacing * (idx + 1);
           return (
             <g key={grp.label}>
-              <line x1={cx} y1="42" x2={cx} y2="54" stroke="#334155" strokeWidth="2.5" />
-              <circle cx={cx} cy="56" r="9" fill="#0f2544" />
-              <circle cx={cx} cy="56" r="4" fill="#cbd5e1" />
-              <text x={cx} y="76" textAnchor="middle" fill="#0f2544" fontSize="8.5" fontWeight="700">
+              <line x1={cx} y1="42" x2={cx} y2="54" stroke="#64748b" strokeWidth="2.5" />
+              <circle cx={cx} cy="56" r="9" fill="#334155" stroke="#94a3b8" strokeWidth="1.5" />
+              <circle cx={cx} cy="56" r="3.8" fill="#94a3b8" />
+              <text x={cx} y="76" textAnchor="middle" fill="#e2e8f0" fontSize="8.5" fontWeight="700">
                 {grp.label}
               </text>
-              <text x={cx} y="88" textAnchor="middle" fill="#475569" fontSize="8">
+              <text x={cx} y="88" textAnchor="middle" fill="#cbd5e1" fontSize="8">
                 Max {grp.capMt}T ({grp.wheels}W)
               </text>
             </g>
@@ -160,12 +157,9 @@ export default function AxleLoadGvwCalculator() {
     setSelectedModelLabel(null);
   };
 
-  const badgeVariant =
-    result.status === "Legal"
-      ? "default"
-      : result.status.startsWith("Within")
-        ? "secondary"
-        : "destructive";
+  const utilizationPct = Math.min(125, (result.grossLoadedMt / Math.max(1, result.legalGvwMt)) * 100);
+  const isOverloaded = result.status === "Overloaded (Sec 194 Fine Exposure)";
+  const isTolerance = result.status.startsWith("Within");
 
   const summaryText = [
     `MoRTH Axle Load & GVW Check (ZAFTYS)`,
@@ -180,6 +174,13 @@ export default function AxleLoadGvwCalculator() {
   ]
     .filter(Boolean)
     .join("\n");
+
+  const categoryButtons: { id: "All" | AxleCategory; label: string }[] = [
+    { id: "All", label: `All Vehicles (${morthAxleConfigs.length})` },
+    { id: "LCV / ICV & Containers", label: "LCV / ICV & 32ft" },
+    { id: "Rigid Truck", label: "Rigid (6W-18W)" },
+    { id: "Tractor-Trailer", label: "Trailers (30.5T-55T)" },
+  ];
 
   return (
     <ToolPageLayout
@@ -241,41 +242,23 @@ export default function AxleLoadGvwCalculator() {
         { label: "32ft Container Load & CFT Calculator", to: paths.tools.container32ftCalculator, kind: "Tool" },
       ]}
     >
-      <div className="space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-1.5">
-            <Button
-              type="button"
-              size="sm"
-              variant={category === "All" ? "default" : "outline"}
-              onClick={() => handleCategoryChange("All")}
-            >
-              All Vehicles ({morthAxleConfigs.length})
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              variant={category === "LCV / ICV & Containers" ? "default" : "outline"}
-              onClick={() => handleCategoryChange("LCV / ICV & Containers")}
-            >
-              LCV / ICV &amp; 32ft
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              variant={category === "Rigid Truck" ? "default" : "outline"}
-              onClick={() => handleCategoryChange("Rigid Truck")}
-            >
-              Rigid (6W-18W)
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              variant={category === "Tractor-Trailer" ? "default" : "outline"}
-              onClick={() => handleCategoryChange("Tractor-Trailer")}
-            >
-              Trailers (30.5T-55T)
-            </Button>
+      <div className="space-y-6">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="hw-well flex flex-wrap gap-1.5 rounded-2xl p-1.5">
+            {categoryButtons.map((btn) => (
+              <button
+                key={btn.id}
+                type="button"
+                onClick={() => handleCategoryChange(btn.id)}
+                className={`min-h-[36px] rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
+                  category === btn.id
+                    ? "hw-key-tone-amber text-white"
+                    : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                }`}
+              >
+                {btn.label}
+              </button>
+            ))}
           </div>
           <ToolActionBar
             toolSlug="axle-load-gvw-calculator"
@@ -284,16 +267,16 @@ export default function AxleLoadGvwCalculator() {
           />
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-2">
+        <div className="grid items-start gap-8 lg:grid-cols-2">
           <div className="space-y-4">
-            <h2 className="font-heading text-lg font-bold text-navy">1. Vehicle &amp; Load Inputs</h2>
-            <div className="space-y-3">
+            <h2 className="font-heading text-lg font-bold text-slate-100">1. Vehicle &amp; Load Inputs</h2>
+            <div className="hw-module space-y-4 rounded-2xl p-4 sm:p-5">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Vehicle / Axle Configuration
                 </label>
                 <select
-                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  className="flex h-10 w-full rounded-xl px-3 py-2 text-sm"
                   value={configId}
                   onChange={(e) => handleConfigChange(e.target.value)}
                 >
@@ -310,70 +293,75 @@ export default function AxleLoadGvwCalculator() {
               </div>
 
               {/* Plan vs Weighbridge Reverse-Check Toggle */}
-              <div className="flex gap-2">
-                <Button
+              <div className="hw-well grid grid-cols-2 gap-1.5 rounded-2xl p-1.5">
+                <button
                   type="button"
-                  size="sm"
-                  variant={mode === "plan" ? "default" : "outline"}
-                  className="flex-1 text-xs"
                   onClick={() => setMode("plan")}
+                  className={`min-h-[38px] rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
+                    mode === "plan" ? "hw-key-tone-amber text-white" : "text-slate-300 hover:text-white"
+                  }`}
                 >
                   Plan Load (Tare + Cargo)
-                </Button>
-                <Button
+                </button>
+                <button
                   type="button"
-                  size="sm"
-                  variant={mode === "weighbridge" ? "default" : "outline"}
-                  className="flex-1 text-xs"
                   onClick={() => setMode("weighbridge")}
+                  className={`min-h-[38px] rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
+                    mode === "weighbridge"
+                      ? "hw-key-tone-amber text-white"
+                      : "text-slate-300 hover:text-white"
+                  }`}
                 >
-                  Verify Weighbridge Gross Slip
-                </Button>
+                  Verify Weighbridge Slip
+                </button>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-3.5 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-navy">
+                  <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                     Unladen / Tare Weight (MT)
                   </label>
                   <Input
                     type="number"
                     step="0.5"
                     min={1}
+                    className="tabular-nums"
                     value={tareMt || ""}
                     onChange={(e) => setTareMt(Number(e.target.value))}
                   />
-                  <p className="mt-1 text-[10px] text-muted-foreground">
+                  <p className="mt-1 text-[11px] text-slate-300 tabular-nums">
                     Typical band: {result.config.tareBandLabel}
                   </p>
                 </div>
                 {mode === "plan" ? (
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-navy">
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                       Planned Cargo Weight (MT)
                     </label>
                     <Input
                       type="number"
                       step="0.5"
                       min={0}
+                      className="tabular-nums"
                       value={cargoMt || ""}
                       onChange={(e) => setCargoMt(Number(e.target.value))}
                     />
                   </div>
                 ) : (
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-navy">
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                       Weighbridge Gross Weight (MT)
                     </label>
                     <Input
                       type="number"
                       step="0.5"
                       min={1}
+                      className="tabular-nums"
                       value={grossSlipMt || ""}
                       onChange={(e) => setGrossSlipMt(Number(e.target.value))}
                     />
                     {grossBelowTare && (
-                      <p className="mt-1 text-[10px] font-semibold text-red-600">
+                      <p className="mt-1 text-[11px] font-semibold text-rose-300">
                         Gross weighbridge weight cannot be less than Tare ({tareMt} MT).
                       </p>
                     )}
@@ -381,42 +369,43 @@ export default function AxleLoadGvwCalculator() {
                 )}
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className={`grid gap-3.5 ${selectedModelLabel ? "sm:grid-cols-2" : ""}`}>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-navy">
-                    Registered RC GVW / GCW Override (MT, Optional)
+                  <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                    Registered RC GVW Override (MT)
                   </label>
                   <Input
                     type="number"
                     step="0.5"
                     min={1}
-                    placeholder={`Default MoRTH: ${result.morthCeilingMt.toFixed(1)} MT`}
+                    className="tabular-nums"
+                    placeholder={`Default: ${result.morthCeilingMt.toFixed(1)} MT`}
                     value={rcGvwOverride}
                     onChange={(e) => setRcGvwOverride(e.target.value)}
                   />
-                  <p className="mt-1 text-[10px] text-muted-foreground">
-                    Permitted Gross = MIN(RC GVW, MoRTH ceiling {result.morthCeilingMt.toFixed(1)} MT).
+                  <p className="mt-1 text-[11px] text-slate-300 tabular-nums">
+                    Cap = MIN(RC GVW, MoRTH {result.morthCeilingMt.toFixed(1)} MT)
                   </p>
                   {result.rcCappedByMorth && (
-                    <p className="mt-0.5 text-[10px] font-semibold text-amber-700">
-                      RC entry capped at MoRTH statutory ceiling ({result.morthCeilingMt.toFixed(1)} MT).
+                    <p className="mt-0.5 text-[11px] font-semibold text-amber-300">
+                      RC entry capped at MoRTH ceiling ({result.morthCeilingMt.toFixed(1)} MT).
                     </p>
                   )}
                 </div>
                 {selectedModelLabel && (
-                  <div className="flex items-center rounded-lg border border-primary/25 bg-primary/5 px-3 py-2 text-xs text-navy">
+                  <div className="hw-meter-sky flex items-center rounded-xl px-3.5 py-2.5 text-xs text-slate-100">
                     <div>
-                      <span className="text-[10px] font-bold uppercase text-primary">
+                      <span className="text-[10px] font-bold uppercase text-slate-300">
                         Loaded Model Reference
                       </span>
-                      <p className="font-semibold">{selectedModelLabel}</p>
+                      <p className="font-semibold text-white">{selectedModelLabel}</p>
                     </div>
                   </div>
                 )}
               </div>
 
               <label
-                className={`flex items-center gap-2.5 rounded-lg border border-border bg-slate-50 p-3 text-xs font-medium text-navy ${
+                className={`hw-well flex min-h-[42px] cursor-pointer items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-200 ${
                   result.config.pneumaticBonusMt === 0 ? "opacity-60" : ""
                 }`}
               >
@@ -425,39 +414,56 @@ export default function AxleLoadGvwCalculator() {
                   checked={pneumatic}
                   disabled={result.config.pneumaticBonusMt === 0}
                   onChange={(e) => setPneumatic(e.target.checked)}
-                  className="h-4 w-4 rounded border-navy/30"
+                  className="h-4 w-4 accent-slate-400"
                 />
                 {result.config.pneumaticBonusMt === 0
                   ? "Pneumatic bonus N/A (already at MoRTH ceiling or LCV/ICV class)"
-                  : "Factory-fitted Pneumatic Suspension (+1 MT where RC-endorsed, subject to 49T/55T cap)"}
+                  : "Factory Pneumatic Suspension (+1 MT where RC-endorsed, up to 49T/55T)"}
               </label>
 
               <AxleSchematicSvg config={result.config} effectiveGvwMt={result.legalGvwMt} />
             </div>
           </div>
 
-          <div className="space-y-4 rounded-xl border border-navy/15 bg-slate-50 p-5">
+          <div className="hw-well space-y-4 rounded-2xl p-4 sm:p-5 lg:sticky lg:top-24">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-heading text-lg font-bold text-navy">2. Compliance Verdict</h2>
-              <Badge variant={badgeVariant}>{result.status}</Badge>
+              <h2 className="font-heading text-lg font-bold text-slate-100">2. Compliance Verdict</h2>
+              <span
+                className={`inline-flex items-center gap-1.5 text-xs font-bold ${
+                  isOverloaded
+                    ? "text-rose-300"
+                    : isTolerance
+                      ? "text-amber-300"
+                      : "text-emerald-300"
+                }`}
+              >
+                {isOverloaded || isTolerance ? (
+                  <AlertTriangle size={14} />
+                ) : (
+                  <CheckCircle2 size={14} />
+                )}
+                {result.status}
+              </span>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-lg bg-white p-3.5 shadow-sm">
-                <p className="text-[11px] font-medium text-muted-foreground">Legal MoRTH GVW Cap</p>
-                <p className="mt-1 font-heading text-xl font-bold text-navy">
+              <div className="hw-meter-sky rounded-2xl p-4">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-300">Legal MoRTH GVW Cap</p>
+                <p className="mt-1 font-heading text-xl font-bold text-white tabular-nums">
                   {result.legalGvwMt.toFixed(1)} MT
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p className="mt-0.5 text-xs text-slate-300 tabular-nums">
                   Net legal payload: {result.netLegalPayloadMt.toFixed(1)} MT
                 </p>
               </div>
-              <div className="rounded-lg bg-white p-3.5 shadow-sm">
-                <p className="text-[11px] font-medium text-muted-foreground">Gross Loaded Weight</p>
-                <p className="mt-1 font-heading text-xl font-bold text-navy">
+              <div className={`${isOverloaded ? "hw-meter-rose" : isTolerance ? "hw-meter-amber" : "hw-meter-emerald"} rounded-2xl p-4`}>
+                <p className={`text-[11px] font-bold uppercase tracking-wider ${isOverloaded ? "text-rose-300" : isTolerance ? "text-amber-300" : "text-emerald-300"}`}>
+                  Gross Loaded Weight
+                </p>
+                <p className="mt-1 font-heading text-xl font-bold text-white tabular-nums">
                   {result.grossLoadedMt.toFixed(1)} MT
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p className="mt-0.5 text-xs text-slate-300 tabular-nums">
                   {result.excessMt > 0
                     ? `Excess: +${result.excessMt.toFixed(2)} MT`
                     : `Headroom: ${result.remainingHeadroomMt.toFixed(2)} MT left`}
@@ -465,50 +471,72 @@ export default function AxleLoadGvwCalculator() {
               </div>
             </div>
 
-            <div className="rounded-lg bg-white p-4 shadow-sm text-xs space-y-2">
-              <div className="flex justify-between border-b pb-2">
-                <span className="text-muted-foreground">5% Weighbridge Calibration Cap</span>
-                <strong className="text-navy">{result.toleranceCapMt.toFixed(2)} MT</strong>
+            {/* Visual GVW Utilization Bar */}
+            <div className="hw-module rounded-2xl p-4 text-xs space-y-2">
+              <div className="flex justify-between font-semibold text-slate-200 tabular-nums">
+                <span>GVW Utilization vs Legal Cap</span>
+                <span className={isOverloaded ? "text-rose-300" : isTolerance ? "text-amber-300" : "text-emerald-300"}>
+                  {((result.grossLoadedMt / Math.max(1, result.legalGvwMt)) * 100).toFixed(1)}%
+                </span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Sec 194(1A) Base Statutory Fine</span>
-                <strong className="text-navy">₹{result.baseFineInr.toLocaleString("en-IN")}</strong>
+              <div className="hw-well h-3.5 w-full overflow-hidden rounded-full p-0.5">
+                <div
+                  className={`h-full rounded-full transition-all ${
+                    isOverloaded
+                      ? "bg-rose-400/80"
+                      : isTolerance
+                        ? "bg-amber-400/75"
+                        : "bg-emerald-400/70"
+                  }`}
+                  style={{ width: `${Math.min(100, utilizationPct)}%` }}
+                />
               </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">
+            </div>
+
+            <div className="hw-module rounded-2xl p-4 text-xs space-y-2.5 tabular-nums">
+              <div className="flex justify-between gap-2 border-b border-slate-700 pb-2">
+                <span className="text-slate-200">5% Weighbridge Calibration Cap</span>
+                <strong className="text-white">{result.toleranceCapMt.toFixed(2)} MT</strong>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-200">Sec 194(1A) Base Statutory Fine</span>
+                <strong className="text-white">₹{result.baseFineInr.toLocaleString("en-IN")}</strong>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-200">
                   Excess Tonnage Fine (₹2,000 × {Math.ceil(result.excessMt)} MT)
                 </span>
-                <strong className="text-navy">₹{result.excessFineInr.toLocaleString("en-IN")}</strong>
+                <strong className="text-white">₹{result.excessFineInr.toLocaleString("en-IN")}</strong>
               </div>
-              <div className="flex justify-between border-t pt-2 text-sm">
-                <span className="font-semibold text-navy">Total Indicative Fine Exposure</span>
+              <div className="hw-well flex flex-wrap items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-sm">
+                <span className="font-semibold text-slate-100">Total Indicative Fine Exposure</span>
                 <strong
                   className={
-                    result.status === "Overloaded (Sec 194 Fine Exposure)"
-                      ? "text-red-600"
-                      : result.status.startsWith("Within")
-                        ? "text-amber-700"
-                        : "text-emerald-700"
+                    isOverloaded
+                      ? "text-rose-300"
+                      : isTolerance
+                        ? "text-amber-300"
+                        : "text-emerald-300"
                   }
                 >
                   {result.status === "Legal"
                     ? "₹0 (Compliant)"
-                    : result.status.startsWith("Within")
-                      ? `₹0 (within 5% tol.) / ₹${result.sec194FineInr.toLocaleString("en-IN")} if strict`
+                    : isTolerance
+                      ? `₹0 (within 5% tol.) / ₹${result.sec194FineInr.toLocaleString("en-IN")} strict`
                       : `₹${result.sec194FineInr.toLocaleString("en-IN")} + offloading`}
                 </strong>
               </div>
             </div>
 
             {result.legalUpgrade && (
-              <div className="rounded-lg border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-950">
-                <p className="font-bold uppercase tracking-wider text-amber-800">
+              <div className="hw-meter-amber rounded-2xl p-4 text-xs text-amber-100">
+                <p className="font-bold uppercase tracking-wider text-amber-300">
                   Recommended Legal Truck Upgrade
                 </p>
                 <p className="mt-1 leading-relaxed">
-                  Switch to a <strong>{result.legalUpgrade.label}</strong> ({result.legalUpgrade.gvwMt} MT
+                  Switch to a <strong className="text-white">{result.legalUpgrade.label}</strong> ({result.legalUpgrade.gvwMt} MT
                   GVW, ~{(result.legalUpgrade.gvwMt - result.legalUpgrade.typicalTareMt).toFixed(1)} MT net
-                  payload) to carry <strong>{effectiveCargoMt.toFixed(1)} MT</strong> legally with ₹0 overload
+                  payload) to carry <strong className="text-white">{effectiveCargoMt.toFixed(1)} MT</strong> legally with ₹0 overload
                   fine risk.
                 </p>
               </div>

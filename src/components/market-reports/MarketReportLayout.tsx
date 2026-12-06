@@ -8,6 +8,12 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { ReportCover } from "@/components/market-reports/ReportCover";
 import { ReportDownloadGate } from "@/components/market-reports/ReportDownloadGate";
 import {
+  MobileHorizontalAdCarousel,
+  SidebarAdStack,
+  SmartAdSlot,
+  StickyAdFirstRail,
+} from "@/components/ads/SmartAdSlot";
+import {
   type MarketReport,
   type ReportTocItem,
   REPORT_SEGMENT_LABEL,
@@ -123,7 +129,7 @@ export function MarketReportLayout({ report }: MarketReportLayoutProps) {
           }}
           aria-hidden
         />
-        <div className="container mx-auto container-padding relative py-10 md:py-14">
+        <div className="container mx-auto container-padding relative pt-24 pb-12 md:pt-28 md:pb-16">
           <nav aria-label="Breadcrumb" className="mb-6 text-sm text-white/60">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
@@ -197,7 +203,7 @@ export function MarketReportLayout({ report }: MarketReportLayoutProps) {
             </div>
 
             <aside className="lg:col-span-5 lg:sticky lg:top-24 space-y-4 w-full max-w-xl mx-auto lg:max-w-none">
-              <div className="border border-white/15 bg-white text-foreground shadow-xl overflow-hidden">
+              <div className="rounded-2xl border border-white/15 bg-white text-foreground shadow-2xl overflow-hidden">
                 {report.coverImage ? (
                   <ReportCover
                     src={report.coverImage}
@@ -277,8 +283,20 @@ export function MarketReportLayout({ report }: MarketReportLayoutProps) {
         </div>
       </section>
 
+      {/* Below-hero horizontal ad band (desktop wide banner + mobile/tablet carousel) */}
+      <div className="border-b border-border/60 bg-surface/60 py-4 md:py-5">
+        <div className="container mx-auto container-padding">
+          <div className="mx-auto hidden max-w-5xl lg:block">
+            <SmartAdSlot slotId="post_answer" className="my-0" />
+          </div>
+          <MobileHorizontalAdCarousel className="my-0" />
+        </div>
+      </div>
+
       <article className="section-padding bg-white">
-        <div className="container mx-auto container-padding max-w-4xl">
+        <div className="container mx-auto container-padding max-w-7xl">
+          <div className="grid gap-12 xl:grid-cols-[minmax(0,1fr)_17rem]">
+            <div className="min-w-0">
           {(report.executiveSummary?.length ||
             report.keyFindings?.length ||
             report.methodologyNarrative?.length ||
@@ -349,16 +367,16 @@ export function MarketReportLayout({ report }: MarketReportLayoutProps) {
 
               {report.faq && report.faq.length > 0 ? (
                 <section aria-labelledby="report-faq">
-                  <h2 id="report-faq" className="text-2xl font-heading font-bold text-navy mb-4">
+                  <h2 id="report-faq" className="text-2xl font-heading font-bold text-navy mb-5">
                     Frequently asked questions
                   </h2>
-                  <dl className="space-y-6">
+                  <dl className="divide-y divide-border rounded-xl border border-border bg-surface/40 px-5 sm:px-6">
                     {report.faq.map((item) => (
-                      <div key={item.question}>
+                      <div key={item.question} className="py-5">
                         <dt className="font-heading font-bold text-navy text-base mb-2">
                           {item.question}
                         </dt>
-                        <dd className="text-muted-foreground leading-relaxed text-base">
+                        <dd className="text-muted-foreground leading-relaxed text-sm sm:text-base">
                           {item.answer}
                         </dd>
                       </div>
@@ -368,6 +386,11 @@ export function MarketReportLayout({ report }: MarketReportLayoutProps) {
               ) : null}
             </div>
           ) : null}
+
+          {/* In-flow mid-report horizontal ad */}
+          <div className="my-10 hidden lg:block">
+            <SmartAdSlot slotId="mid_card" className="my-0" />
+          </div>
 
           <Tabs defaultValue="overview" className="w-full">
             <TabsList className="w-full h-auto flex flex-wrap justify-start gap-1 bg-muted/60 p-1 mb-8">
@@ -402,7 +425,7 @@ export function MarketReportLayout({ report }: MarketReportLayoutProps) {
                 <h2 className="text-2xl font-heading font-bold text-navy mb-4">Market snapshot</h2>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                   {report.snapshot.map((item) => (
-                    <div key={item.label} className="border border-border bg-surface p-4">
+                    <div key={item.label} className="rounded-xl border border-border bg-surface p-4">
                       <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-1">{item.label}</p>
                       <p className="font-heading font-bold text-navy text-lg leading-snug">{item.value}</p>
                       {item.note ? <p className="text-xs text-muted-foreground mt-1">{item.note}</p> : null}
@@ -511,6 +534,14 @@ export function MarketReportLayout({ report }: MarketReportLayoutProps) {
           <div className="mt-12 pt-8 border-t border-border">
             <DownloadButtons report={report} />
           </div>
+            </div>
+
+            <aside className="hidden xl:block">
+              <StickyAdFirstRail>
+                <SidebarAdStack />
+              </StickyAdFirstRail>
+            </aside>
+          </div>
         </div>
       </article>
 
@@ -528,41 +559,59 @@ export function MarketReportLayout({ report }: MarketReportLayoutProps) {
 
       {(related.length > 0 || relatedBlog.length > 0) && (
         <section className="section-padding bg-surface">
-          <div className="container mx-auto container-padding max-w-4xl">
+          <div className="container mx-auto container-padding max-w-6xl">
             {related.length > 0 ? (
               <div className="mb-10">
-                <h2 className="text-2xl font-heading font-bold text-navy mb-6">Related reports</h2>
-                <ul className="space-y-3">
+                <h2 className="text-2xl font-heading font-bold text-navy mb-5">Related reports</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {related.map((item) => (
-                    <li key={item.slug}>
-                      <Link
-                        to={`/reports/${item.slug}`}
-                        className="text-primary font-semibold hover:underline inline-flex items-center gap-2"
-                      >
-                        {item.title} <ArrowRight size={14} />
-                      </Link>
-                    </li>
+                    <Link
+                      key={item.slug}
+                      to={`/reports/${item.slug}`}
+                      className="group flex flex-col justify-between rounded-xl border border-border bg-white p-5 shadow-sm transition-all hover:border-primary/40 hover:shadow-md"
+                    >
+                      <div>
+                        <p className="text-[10px] font-heading font-bold uppercase tracking-widest text-primary">
+                          {item.pageCount} Pages · Market Report
+                        </p>
+                        <p className="mt-1.5 font-heading text-base font-bold text-navy group-hover:text-primary transition-colors">
+                          {item.title}
+                        </p>
+                      </div>
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
+                        View report <ArrowRight size={13} />
+                      </span>
+                    </Link>
                   ))}
-                </ul>
+                </div>
               </div>
             ) : null}
             {relatedBlog.length > 0 ? (
               <div>
-                <h2 className="text-2xl font-heading font-bold text-navy mb-6">Related blog posts</h2>
-                <ul className="space-y-3">
+                <h2 className="text-2xl font-heading font-bold text-navy mb-5">Related blog posts</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {relatedBlog.map((post) =>
                     post ? (
-                      <li key={post.slug}>
-                        <Link
-                          to={`/blog/${post.slug}`}
-                          className="text-primary font-semibold hover:underline inline-flex items-center gap-2"
-                        >
-                          {post.title} <ArrowRight size={14} />
-                        </Link>
-                      </li>
+                      <Link
+                        key={post.slug}
+                        to={`/blog/${post.slug}`}
+                        className="group flex flex-col justify-between rounded-xl border border-border bg-white p-5 shadow-sm transition-all hover:border-primary/40 hover:shadow-md"
+                      >
+                        <div>
+                          <p className="text-[10px] font-heading font-bold uppercase tracking-widest text-muted-foreground">
+                            {post.readMinutes} min read · ZAFTYS Blog
+                          </p>
+                          <p className="mt-1.5 font-heading text-base font-bold text-navy group-hover:text-primary transition-colors">
+                            {post.title}
+                          </p>
+                        </div>
+                        <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
+                          Read article <ArrowRight size={13} />
+                        </span>
+                      </Link>
                     ) : null,
                   )}
-                </ul>
+                </div>
               </div>
             ) : null}
           </div>

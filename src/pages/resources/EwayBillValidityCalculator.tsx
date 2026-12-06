@@ -1,12 +1,13 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { AlertTriangle, ArrowRight } from "lucide-react";
+import { AlertTriangle, ArrowRight, CheckCircle2, Clock } from "lucide-react";
 import { ToolPageLayout } from "@/components/resources/ToolPageLayout";
 import { ToolActionBar } from "@/components/resources/ToolActionBar";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { calculateEwayBillValidity } from "@/lib/tools/calculators";
 import { paths } from "@/lib/site-paths";
+
+const distancePresets = [150, 350, 650, 1200, 1800] as const;
 
 export default function EwayBillValidityCalculator() {
   const [distanceKm, setDistanceKm] = useState(650);
@@ -26,6 +27,20 @@ export default function EwayBillValidityCalculator() {
       }),
     [distanceKm, cargoType, generatedDate, generatedTime, expectedHours],
   );
+
+  const setNowIst = () => {
+    const now = new Date();
+    const istOffsetMs = 330 * 60 * 1000;
+    const utcMs = now.getTime() + now.getTimezoneOffset() * 60 * 1000;
+    const ist = new Date(utcMs + istOffsetMs);
+    const yyyy = ist.getFullYear();
+    const mm = String(ist.getMonth() + 1).padStart(2, "0");
+    const dd = String(ist.getDate()).padStart(2, "0");
+    const hh = String(ist.getHours()).padStart(2, "0");
+    const min = String(ist.getMinutes()).padStart(2, "0");
+    setGeneratedDate(`${yyyy}-${mm}-${dd}`);
+    setGeneratedTime(`${hh}:${min}`);
+  };
 
   const resetAll = () => {
     setDistanceKm(650);
@@ -48,6 +63,19 @@ export default function EwayBillValidityCalculator() {
   const lrHandoffUrl = `${paths.tools.lrBiltyGenerator}?ewayExpiry=${encodeURIComponent(
     result.expiryIsoDate,
   )}`;
+
+  const transitPct = Math.min(
+    120,
+    (Math.max(0, expectedHours) / Math.max(1, result.totalHoursAvailable)) * 100,
+  );
+
+  const statusTone =
+    result.liveStatus === "Expired"
+      ? { color: "text-rose-300", icon: AlertTriangle }
+      : result.liveStatus === "Extension Window Open"
+        ? { color: "text-amber-300", icon: Clock }
+        : { color: "text-emerald-300", icon: CheckCircle2 };
+  const StatusIcon = statusTone.icon;
 
   return (
     <ToolPageLayout
@@ -109,8 +137,27 @@ export default function EwayBillValidityCalculator() {
         { label: "Free Online LR / Bilty PDF Maker", to: paths.tools.lrBiltyGenerator, kind: "Tool" },
       ]}
     >
-      <div className="space-y-5">
-        <div className="flex justify-end">
+      <div className="space-y-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="hw-well flex flex-wrap items-center gap-1.5 rounded-2xl p-1.5">
+            <span className="px-2 text-[11px] font-bold uppercase tracking-wider text-slate-300">
+              Distance:
+            </span>
+            {distancePresets.map((km) => (
+              <button
+                key={km}
+                type="button"
+                onClick={() => setDistanceKm(km)}
+                className={`min-h-[34px] rounded-xl px-2.5 py-1 text-[11px] font-semibold transition-all tabular-nums ${
+                  distanceKm === km
+                    ? "hw-key-tone-teal text-white"
+                    : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                }`}
+              >
+                {km.toLocaleString("en-IN")} km
+              </button>
+            ))}
+          </div>
           <ToolActionBar
             toolSlug="eway-bill-validity-calculator"
             summaryText={summaryText}
@@ -119,40 +166,56 @@ export default function EwayBillValidityCalculator() {
           />
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-2">
+        <div className="grid items-start gap-8 lg:grid-cols-2">
           <div className="space-y-4">
-            <h2 className="font-heading text-lg font-bold text-navy">1. Shipment Distance &amp; Clock</h2>
-            <div className="space-y-3">
+            <h2 className="font-heading text-lg font-bold text-slate-100">1. Shipment Distance &amp; Clock</h2>
+            <div className="hw-module space-y-4 rounded-2xl p-4 sm:p-5">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Cargo Category (CGST Rule 138(10))
                 </label>
-                <select
-                  className="flex h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                  value={cargoType}
-                  onChange={(e) => setCargoType(e.target.value as "normal" | "odc")}
-                >
-                  <option value="normal">Normal Road Cargo (200 km / day)</option>
-                  <option value="odc">
-                    Over-Dimensional Cargo (ODC) / Multimodal Ship Leg (20 km / day)
-                  </option>
-                </select>
+                <div className="hw-well grid grid-cols-1 gap-1.5 rounded-2xl p-1.5 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    onClick={() => setCargoType("normal")}
+                    className={`min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
+                      cargoType === "normal"
+                        ? "hw-key-tone-teal text-white"
+                        : "text-slate-300 hover:text-white"
+                    }`}
+                  >
+                    Normal Cargo (200 km/day)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCargoType("odc")}
+                    className={`min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
+                      cargoType === "odc"
+                        ? "hw-key-tone-teal text-white"
+                        : "text-slate-300 hover:text-white"
+                    }`}
+                  >
+                    ODC / Ship Leg (20 km/day)
+                  </button>
+                </div>
               </div>
+
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Approximate Pin-to-Pin Distance (km)
                 </label>
                 <Input
                   type="number"
                   min={1}
-                  className="h-11"
+                  className="h-11 tabular-nums"
                   value={distanceKm || ""}
                   onChange={(e) => setDistanceKm(Number(e.target.value))}
                 />
               </div>
-              <div className="grid gap-3 sm:grid-cols-2">
+
+              <div className="grid gap-3.5 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-navy">Generation Date</label>
+                  <label className="mb-1.5 block text-xs font-semibold text-slate-200">Generation Date</label>
                   <Input
                     type="date"
                     className="h-11"
@@ -161,25 +224,35 @@ export default function EwayBillValidityCalculator() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-navy">
+                  <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                     Generation Time (IST)
                   </label>
-                  <Input
-                    type="time"
-                    className="h-11"
-                    value={generatedTime}
-                    onChange={(e) => setGeneratedTime(e.target.value)}
-                  />
+                  <div className="flex items-center gap-2">
+                    <Input
+                      type="time"
+                      className="h-11"
+                      value={generatedTime}
+                      onChange={(e) => setGeneratedTime(e.target.value)}
+                    />
+                    <button
+                      type="button"
+                      onClick={setNowIst}
+                      className="hw-key shrink-0 whitespace-nowrap rounded-xl px-3 py-2.5 text-xs font-bold text-slate-100 hover:text-white"
+                    >
+                      Now
+                    </button>
+                  </div>
                 </div>
               </div>
+
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Expected Transit + Plant Detention Hours (Stress-Test)
                 </label>
                 <Input
                   type="number"
                   min={0}
-                  className="h-11"
+                  className="h-11 tabular-nums"
                   value={expectedHours || ""}
                   onChange={(e) => setExpectedHours(Number(e.target.value))}
                 />
@@ -187,73 +260,95 @@ export default function EwayBillValidityCalculator() {
             </div>
           </div>
 
-          <div className="space-y-4 rounded-xl border border-navy/15 bg-surface p-5">
+          <div className="hw-well space-y-4 rounded-2xl p-4 sm:p-5 lg:sticky lg:top-24">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-heading text-lg font-bold text-navy">2. Legal Validity Output</h2>
-              <div className="flex items-center gap-2">
-                <Badge variant="outline">{result.kmPerDay} km / day</Badge>
-                <Badge
-                  variant={
-                    result.liveStatus === "Expired"
-                      ? "destructive"
-                      : result.liveStatus === "Extension Window Open"
-                        ? "secondary"
-                        : "default"
-                  }
-                >
-                  {result.liveStatus}
-                </Badge>
-              </div>
+              <h2 className="font-heading text-lg font-bold text-slate-100">2. Legal Validity Output</h2>
+              <span className={`inline-flex items-center gap-1.5 text-xs font-bold ${statusTone.color}`}>
+                <StatusIcon size={14} />
+                {result.kmPerDay} km/day · {result.liveStatus}
+              </span>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-lg bg-white p-4 shadow-sm">
-                <p className="text-[11px] font-medium text-muted-foreground">Total Validity</p>
-                <p className="mt-1 font-heading text-2xl font-bold text-navy">
+              <div className="hw-meter-teal rounded-2xl p-4">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                  Total Validity
+                </p>
+                <p className="mt-1 font-heading text-2xl font-bold text-white tabular-nums">
                   {result.validityDays} Days
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p className="mt-0.5 text-xs text-slate-300 tabular-nums">
                   ~{result.totalHoursAvailable} hrs from generation
                 </p>
               </div>
-              <div className="rounded-lg bg-white p-4 shadow-sm">
-                <p className="text-[11px] font-medium text-muted-foreground">Expires At (IST)</p>
-                <p className="mt-1 font-heading text-base font-bold text-navy">
+              <div className="hw-meter-indigo rounded-2xl p-4">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                  Expires At (IST)
+                </p>
+                <p className="mt-1 font-heading text-base font-bold text-white tabular-nums">
                   {result.expiryFormatted}
                 </p>
               </div>
             </div>
 
-            <div className="rounded-lg border border-border bg-white p-3.5 text-xs space-y-1.5">
-              <p className="font-bold uppercase tracking-wider text-navy">
+            {/* Visual Validity Timeline vs Expected Transit */}
+            <div className="hw-module rounded-2xl p-4 text-xs space-y-2.5">
+              <div className="flex justify-between font-semibold text-slate-200 tabular-nums">
+                <span>Transit Stress Test vs Legal Clock</span>
+                <span className={result.delayRisk ? "text-rose-300" : "text-emerald-300"}>
+                  {expectedHours}h / {result.totalHoursAvailable}h
+                </span>
+              </div>
+              <div className="hw-well h-3.5 w-full overflow-hidden rounded-full p-0.5">
+                <div
+                  className={`h-full rounded-full transition-all ${
+                    result.delayRisk
+                      ? "bg-rose-400/80"
+                      : "bg-slate-300/85"
+                  }`}
+                  style={{ width: `${Math.min(100, transitPct)}%` }}
+                />
+              </div>
+              <div className="flex justify-between text-[11px] text-slate-300 tabular-nums">
+                <span>Generated ({generatedTime} IST)</span>
+                <span>−8h Ext. Opens</span>
+                <span>11:59 PM Expiry</span>
+              </div>
+            </div>
+
+            <div className="hw-module rounded-2xl p-4 text-xs space-y-2.5 tabular-nums">
+              <p className="font-bold uppercase tracking-wider text-slate-300">
                 Exact 8-Hour Part-B Extension Window
               </p>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Extension Opens (−8 hrs)</span>
-                <strong className="text-navy">{result.extensionStartFormatted}</strong>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Final Cutoff (+8 hrs)</span>
-                <strong className="text-red-700">{result.extensionEndFormatted}</strong>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div className="hw-well rounded-xl px-3 py-2">
+                  <span className="block text-[11px] text-slate-300">Extension Opens (−8 hrs)</span>
+                  <strong className="mt-0.5 block text-slate-100">{result.extensionStartFormatted}</strong>
+                </div>
+                <div className="hw-well rounded-xl px-3 py-2">
+                  <span className="block text-[11px] text-slate-300">Final Cutoff (+8 hrs)</span>
+                  <strong className="mt-0.5 block text-slate-100">{result.extensionEndFormatted}</strong>
+                </div>
               </div>
             </div>
 
             {result.delayRisk && (
-              <div className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950">
-                <AlertTriangle size={15} className="mt-0.5 shrink-0 text-amber-700" />
-                <p>
-                  <strong>Expiry Risk Detected:</strong> Your expected {expectedHours}h transit/detention
+              <div className="hw-meter-amber flex items-start gap-2.5 rounded-2xl p-4 text-xs text-amber-100">
+                <AlertTriangle size={16} className="mt-0.5 shrink-0 text-amber-300" />
+                <p className="leading-relaxed">
+                  <strong className="text-white">Expiry Risk Detected:</strong> Your expected {expectedHours}h transit/detention
                   exceeds the {result.totalHoursAvailable}h e-Way Bill window. Plan a Part-B validity
-                  extension before <strong>{result.extensionEndFormatted}</strong>.
+                  extension before <strong className="text-white">{result.extensionEndFormatted}</strong>.
                 </p>
               </div>
             )}
 
             <Link
               to={lrHandoffUrl}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+              className="hw-key flex min-h-[42px] items-center justify-between rounded-xl px-4 py-2 text-xs font-bold text-slate-100 hover:text-white"
             >
-              Pre-fill this Expiry Date in LR / Bilty Generator <ArrowRight size={13} />
+              <span>Pre-fill this Expiry Date in LR / Bilty Generator</span>
+              <ArrowRight size={14} />
             </Link>
           </div>
         </div>

@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Calculator, Sparkles } from "lucide-react";
+import { ArrowRight, Calculator, ChevronRight, Sparkles } from "lucide-react";
 import SEO from "@/components/SEO";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   MobileHorizontalAdCarousel,
@@ -12,6 +11,8 @@ import {
 } from "@/components/ads/SmartAdSlot";
 import { breadcrumbSchema, faqSchema, webToolApplicationSchema } from "@/lib/schema";
 import { trackEvent } from "@/lib/analytics";
+import { freeToolsCatalog } from "@/lib/free-tools-catalog";
+import { defaultToolTheme, toolThemeBySlug } from "@/lib/tools/tool-themes";
 import { paths } from "@/lib/site-paths";
 
 export type ToolGuideSection = {
@@ -40,9 +41,38 @@ type ToolPageLayoutProps = {
   children: ReactNode;
 };
 
+const shortSwitcherLabelBySlug: Record<string, string> = {
+  "lr-bilty-generator": "LR / Bilty PDF",
+  "32ft-container-load-calculator": "32ft Load",
+  "axle-load-gvw-calculator": "Axle & GVW",
+  "diesel-escalation-calculator": "Diesel Clause",
+  "freight-rate-calculator": "Freight & PTKM",
+  "eway-bill-validity-calculator": "e-Way Validity",
+  "gta-gst-rcm-calculator": "GTA GST RCM",
+  "trip-profit-calculator": "Trip Profit",
+};
+
+const kindColorClass: Record<"Tool" | "Guide" | "Platform", { bar: string; label: string }> = {
+  Tool: { bar: "from-sky-500 to-indigo-600", label: "text-sky-700" },
+  Guide: { bar: "from-emerald-500 to-teal-600", label: "text-emerald-700" },
+  Platform: { bar: "from-orange-500 to-amber-500", label: "text-orange-600" },
+};
+
+function ChassisScrew({ className = "" }: { className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`pointer-events-none absolute flex h-3 w-3 items-center justify-center rounded-full border border-[#0a0d13] bg-gradient-to-b from-[#475368] to-[#1d2330] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_1px_2px_rgba(0,0,0,0.75)] print:hidden ${className}`}
+    >
+      <span className="h-[1.5px] w-2 rotate-[-35deg] bg-[#0a0d13]" />
+    </span>
+  );
+}
+
 /**
- * Shared Zone B layout for all /free-tools/* no-login tools.
- * Protects above-the-fold purity, CLS=0 ad reservations, 400-600 word AdSense guide, and FAQ schema.
+ * Shared Zone B layout for all /free-tools/* individual utilities:
+ * Clean light Silver & Navy editorial webpage surrounding a dark matte skeuomorphic hardware tool chassis.
+ * Protects above-the-fold purity, CLS=0 ad reservations, 400-600 word AdSense guide, FAQ schema, and clean A4 printing.
  */
 export function ToolPageLayout({
   slug,
@@ -60,9 +90,12 @@ export function ToolPageLayout({
   children,
 }: ToolPageLayoutProps) {
   const canonical = `${paths.freeTools}/${slug}`;
+  const currentTool = freeToolsCatalog.find((t) => t.slug === slug);
+  const currentTheme = toolThemeBySlug[slug] ?? defaultToolTheme;
+  const CurrentIcon = currentTool?.icon ?? Calculator;
 
   return (
-    <div className="min-h-screen bg-slate-50 pt-24 print:min-h-0 print:bg-white print:pt-0">
+    <div className="min-h-screen bg-surface pt-20 md:pt-24 print:min-h-0 print:bg-white print:pt-0">
       <SEO
         title={seoTitle}
         description={seoDescription}
@@ -79,58 +112,118 @@ export function ToolPageLayout({
         ]}
       />
 
-      <section className="border-b border-border bg-white pb-10 pt-6 md:pt-8 print:hidden">
+      {/* Light Silver & Navy Editorial Header + Quick 8-Tool Switcher */}
+      <section className="border-b border-border bg-white pb-6 pt-5 shadow-sm md:pb-8 md:pt-7 print:hidden">
         <div className="container mx-auto container-padding max-w-7xl">
-          <nav aria-label="Breadcrumb" className="mb-4 text-xs text-muted-foreground">
-            <ol className="flex flex-wrap items-center gap-2">
+          <nav aria-label="Breadcrumb" className="mb-4 text-xs text-slate-500">
+            <ol className="flex flex-wrap items-center gap-1.5">
               <li>
-                <Link to="/" className="hover:text-primary">Home</Link>
+                <Link to="/" className="font-medium text-navy/80 hover:text-navy hover:underline">
+                  Home
+                </Link>
               </li>
-              <li aria-hidden="true">/</li>
+              <li aria-hidden="true">
+                <ChevronRight size={12} className="text-slate-400" />
+              </li>
               <li>
-                <Link to={paths.resources} className="hover:text-primary">Resources</Link>
+                <Link to={paths.resources} className="font-medium text-navy/80 hover:text-navy hover:underline">
+                  Resources
+                </Link>
               </li>
-              <li aria-hidden="true">/</li>
+              <li aria-hidden="true">
+                <ChevronRight size={12} className="text-slate-400" />
+              </li>
               <li>
-                <Link to={paths.freeTools} className="hover:text-primary">Free Tools</Link>
+                <Link to={paths.freeTools} className="font-medium text-navy/80 hover:text-navy hover:underline">
+                  Free Tools
+                </Link>
               </li>
-              <li aria-hidden="true">/</li>
-              <li className="font-medium text-navy">{name}</li>
+              <li aria-hidden="true">
+                <ChevronRight size={12} className="text-slate-400" />
+              </li>
+              <li className={`font-bold ${currentTheme.lightBadgeTextClass}`}>{name}</li>
             </ol>
           </nav>
 
-          <div className="mb-3 flex flex-wrap items-center gap-2">
-            <Badge className="bg-emerald-600 text-white hover:bg-emerald-600">
-              Free Tool · No Login Required
-            </Badge>
-            <Badge variant="outline" className="text-navy">
-              Runs Locally in Browser
-            </Badge>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+            <div
+              className={`${currentTheme.lightIconBgClass} flex h-14 w-14 shrink-0 items-center justify-center rounded-xl`}
+            >
+              <CurrentIcon size={25} />
+            </div>
+            <div className="min-w-0">
+              <p className={`mb-1.5 text-xs font-bold uppercase tracking-wider ${currentTheme.lightBadgeTextClass}`}>
+                {currentTheme.category} · No Login Required · Browser-Local
+              </p>
+
+              <h1 className="max-w-4xl font-heading text-2xl font-bold leading-tight text-navy md:text-4xl [text-wrap:balance]">
+                {h1}
+              </h1>
+              <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-slate-600 md:text-base">
+                {subtitle}
+              </p>
+            </div>
           </div>
 
-          <h1 className="max-w-4xl font-heading text-2xl font-bold leading-tight text-navy md:text-4xl">
-            {h1}
-          </h1>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-navy/75 md:text-base">
-            {subtitle}
-          </p>
+          {/* Light Silver & Navy 8-Tool Horizontal Switcher */}
+          <div className="mt-6">
+            <div
+              aria-label="Switch between free logistics tools"
+              className="flex items-center gap-1.5 overflow-x-auto no-scrollbar rounded-xl border border-border bg-surface p-1.5"
+            >
+              {freeToolsCatalog.map((tool) => {
+                const isActive = tool.slug === slug;
+                const Icon = tool.icon;
+                const toolTheme = toolThemeBySlug[tool.slug] ?? defaultToolTheme;
+                return (
+                  <Link
+                    key={tool.slug}
+                    to={tool.to}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                      isActive
+                        ? toolTheme.lightActiveBtnClass
+                        : "border-transparent bg-white text-slate-700 hover:border-border hover:text-navy"
+                    }`}
+                  >
+                    <Icon size={13} className={isActive ? "text-white" : toolTheme.lightBadgeTextClass} />
+                    <span>{shortSwitcherLabelBySlug[tool.slug] ?? tool.title}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="py-8 md:py-12 print:py-0">
+      <section className="py-7 md:py-10 print:py-0">
         <div className="container mx-auto container-padding max-w-7xl print:max-w-none print:px-0">
-          <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_18rem] print:block">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_17.5rem] xl:grid-cols-[minmax(0,1fr)_18.5rem] print:block">
             <div className="min-w-0">
-              {/* Primary Interactive Tool Widget - Above the Fold, Zero Ads */}
-              <div className="rounded-2xl border border-border bg-white p-5 shadow-sm md:p-7 print:rounded-none print:border-0 print:p-0 print:shadow-none">
+              {/* Dark Matte Tactile Skeuomorphic Hardware Unit (Strictly Scoped to the Tool Itself) */}
+              <div className="hw-workbench-canvas hw-tool-housing relative overflow-hidden rounded-2xl px-5 pb-6 pt-7 sm:px-7 sm:pb-7 sm:pt-8 lg:px-8 lg:pb-8 lg:pt-9 print:overflow-visible print:rounded-none print:border-0 print:bg-white print:p-0 print:shadow-none">
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-slate-700/70 via-slate-400/60 to-slate-700/70 print:hidden"
+                />
+                <ChassisScrew className="left-2.5 top-3" />
+                <ChassisScrew className="right-2.5 top-3" />
+                <ChassisScrew className="bottom-2.5 left-2.5" />
+                <ChassisScrew className="bottom-2.5 right-2.5" />
+                <div
+                  aria-hidden="true"
+                  className="hw-speaker-grille pointer-events-none absolute right-8 top-3 hidden h-3 w-20 rounded border border-[#252e3e] sm:block print:hidden"
+                />
                 {children}
               </div>
 
-              {/* Contextual Conversion Strip Directly Below Tool Output */}
-              <div className="mt-6 flex flex-col justify-between gap-4 rounded-xl bg-[image:var(--gradient-navy-orange)] p-5 text-white shadow-md md:flex-row md:items-center md:p-6 print:hidden">
+              {/* Clean Zaftys Navy Conversion Deck (Light Page Chrome) */}
+              <div className="mt-7 flex flex-col justify-between gap-4 rounded-2xl border border-[#1d345c] bg-gradient-to-r from-[#0d1e3a] to-[#1a335e] p-5 text-white shadow-md md:flex-row md:items-center md:p-6 print:hidden">
                 <div className="flex items-start gap-3">
-                  <Sparkles className="mt-0.5 shrink-0 text-cyan" size={20} />
-                  <p className="text-sm leading-relaxed text-white/90">{conversionText}</p>
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/20 text-accent-light">
+                    <Sparkles size={18} />
+                  </div>
+                  <p className="text-sm leading-relaxed text-slate-100">{conversionText}</p>
                 </div>
                 <Link
                   to={conversionCtaTo}
@@ -142,27 +235,27 @@ export function ToolPageLayout({
                   }
                   className="shrink-0"
                 >
-                  <Button variant="accent" size="sm" className="font-semibold">
+                  <Button variant="accent" className="w-full sm:w-auto">
                     {conversionCtaLabel} <ArrowRight size={15} className="ml-1.5" />
                   </Button>
                 </Link>
               </div>
 
-              {/* Zone B Slot 1 (Desktop only): After-value leaderboard */}
-              <div className="hidden xl:flex xl:justify-center print:hidden">
+              {/* Zone B Slot 1 (Laptop & Desktop lg+): After-value leaderboard */}
+              <div className="hidden lg:flex lg:justify-center print:hidden">
                 <SmartAdSlot slotId="post_answer" />
               </div>
 
-              {/* Formula, Statutory Basis & Worked Indian Example (400-600 words) */}
-              <article className="mt-8 rounded-2xl border border-border bg-white p-6 shadow-sm md:p-8 print:hidden">
-                <div className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
-                  <Calculator size={15} /> Formula, Rules & Worked Indian Example
+              {/* Formula, Statutory Basis & Worked Indian Example (Light Editorial Card) */}
+              <article className="mt-8 rounded-2xl border border-border bg-white p-5 shadow-sm sm:p-6 md:p-8 print:hidden">
+                <div className={`mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider ${currentTheme.lightBadgeTextClass}`}>
+                  <Calculator size={15} /> Formula, Rules &amp; Worked Indian Example
                 </div>
                 <div className="space-y-6">
                   {guideSections.map((sec) => (
                     <section key={sec.heading}>
                       <h2 className="font-heading text-xl font-bold text-navy">{sec.heading}</h2>
-                      <div className="mt-2.5 space-y-3 text-sm leading-relaxed text-navy/85">
+                      <div className="mt-2.5 space-y-3 text-sm leading-relaxed text-slate-600">
                         {sec.paragraphs.map((p) => (
                           <p key={p.slice(0, 40)}>{p}</p>
                         ))}
@@ -172,69 +265,85 @@ export function ToolPageLayout({
                 </div>
               </article>
 
-              {/* Zone B Slot 2: Desktop mid-card; Mobile single 3-slide horizontal auto-scrolling widget */}
-              <div className="hidden xl:flex xl:justify-center print:hidden">
+              {/* Zone B Slot 2: Laptop/Desktop mid-card; Mobile horizontal widget */}
+              <div className="hidden lg:flex lg:justify-center print:hidden">
                 <SmartAdSlot slotId="mid_card" />
               </div>
               <div className="print:hidden">
                 <MobileHorizontalAdCarousel />
               </div>
 
-              {/* FAQ Section */}
-              <section className="mt-8 rounded-2xl border border-border bg-white p-6 shadow-sm md:p-8 print:hidden">
+              {/* FAQ Section (Light Editorial Card) */}
+              <section className="mt-8 rounded-2xl border border-border bg-white p-5 shadow-sm sm:p-6 md:p-8 print:hidden">
                 <h2 className="mb-5 font-heading text-xl font-bold text-navy">
                   Frequently Asked Questions
                 </h2>
                 <div className="space-y-4">
                   {faqs.map((faq) => (
-                    <div key={faq.question} className="rounded-xl border border-border/80 bg-slate-50 p-4">
+                    <div key={faq.question} className="rounded-xl border border-border bg-surface/60 p-4 sm:p-5">
                       <h3 className="font-heading text-sm font-bold text-navy">{faq.question}</h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-navy/80">{faq.answer}</p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{faq.answer}</p>
                     </div>
                   ))}
                 </div>
               </section>
 
-              {/* Related Tools & Guides */}
+              {/* Related Tools & Guides (Light Silver & Navy Cards) */}
               <section className="mt-8 print:hidden">
                 <h2 className="mb-4 font-heading text-lg font-bold text-navy">
-                  Related Tools & Operational Guides
+                  Related Tools &amp; Operational Guides
                 </h2>
-                <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
-                  {relatedLinks.map((item) => (
-                    <Link
-                      key={item.to}
-                      to={item.to}
-                      className="rounded-xl border border-border bg-white p-4 transition-colors hover:border-primary/40"
-                    >
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-primary">
-                        {item.kind}
-                      </span>
-                      <p className="mt-1 text-sm font-semibold text-navy">{item.label}</p>
-                    </Link>
-                  ))}
+                <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+                  {relatedLinks.map((item) => {
+                    const tone = kindColorClass[item.kind];
+                    return (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-white p-4 pt-5 shadow-sm transition-all hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${tone.bar}`}
+                        />
+                        <div>
+                          <span className={`text-[11px] font-bold uppercase tracking-wider ${tone.label}`}>
+                            {item.kind}
+                          </span>
+                          <p className="mt-1 text-sm font-semibold text-navy group-hover:text-primary">
+                            {item.label}
+                          </p>
+                        </div>
+                        <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-slate-500 group-hover:text-accent">
+                          Open <ArrowRight size={13} />
+                        </span>
+                      </Link>
+                    );
+                  })}
                 </div>
               </section>
 
-              <p className="mt-8 text-xs leading-relaxed text-muted-foreground print:hidden">
-                <strong>Scope Note:</strong> All calculations and operational templates run locally in your browser without login. Indicative outputs should be verified against your vehicle RC, GSTIN records, and applicable MoRTH/CGST notifications.
+              <p className="mt-8 text-xs leading-relaxed text-slate-500 print:hidden">
+                <strong className="text-navy">Scope Note:</strong> All calculations and operational templates run locally in your
+                browser without login. Indicative outputs should be verified against your vehicle RC, GSTIN
+                records, and applicable MoRTH/CGST notifications.
               </p>
             </div>
 
-            {/* Desktop sticky sidebar (full-height grid track so .sticky-rail stays pinned for entire page) */}
-            <aside className="hidden xl:block print:hidden">
+            {/* Laptop & Desktop sticky sidebar (full-height grid track so .sticky-rail stays pinned) */}
+            <aside className="hidden lg:block print:hidden">
               <StickyAdFirstRail>
                 <SidebarAdStack />
-                <div className="rounded-md border border-border bg-white px-3 py-2.5">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                <div className="rounded-xl border border-border bg-white px-4 py-4 shadow-sm">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500">
                     Automate in TMS
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-navy/75">
-                    Print Studio, fleet & billing from ₹2,999/mo (5 seats).
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                    Print Studio, fleet &amp; billing from ₹2,999/mo (5 seats).
                   </p>
                   <Link
                     to={paths.pricing}
-                    className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+                    className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-accent hover:underline"
                   >
                     View Pricing <ArrowRight size={12} />
                   </Link>

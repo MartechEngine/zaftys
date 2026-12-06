@@ -4,8 +4,6 @@ import { ArrowRight, Plus, Trash2 } from "lucide-react";
 import { ToolPageLayout } from "@/components/resources/ToolPageLayout";
 import { ToolActionBar } from "@/components/resources/ToolActionBar";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   calculateMultiSkuLoad,
   indianContainerTrucks,
@@ -98,6 +96,7 @@ export default function Container32ftCalculator() {
   const [items, setItems] = useState<CargoSkuItem[]>(defaultItems);
   const [efficiency, setEfficiency] = useState(85);
   const [targetTruckId, setTargetTruckId] = useState("32ft-sxl");
+  const [activePresetIdx, setActivePresetIdx] = useState<number | null>(0);
 
   const result = useMemo(
     () =>
@@ -114,11 +113,13 @@ export default function Container32ftCalculator() {
     key: K,
     value: CargoSkuItem[K],
   ) => {
+    setActivePresetIdx(null);
     setItems((prev) => prev.map((it) => (it.id === id ? { ...it, [key]: value } : it)));
   };
 
   const addItem = () => {
     if (items.length >= 6) return;
+    setActivePresetIdx(null);
     setItems((prev) => [
       ...prev,
       {
@@ -138,12 +139,14 @@ export default function Container32ftCalculator() {
 
   const removeItem = (id: string) => {
     if (items.length <= 1) return;
+    setActivePresetIdx(null);
     setItems((prev) => prev.filter((it) => it.id !== id));
   };
 
   const applyPreset = (presetIndex: number) => {
     const p = cargoPresets[presetIndex];
     if (!p) return;
+    setActivePresetIdx(presetIndex);
     setItems([{ id: `sku-${Date.now()}`, ...p.item }]);
   };
 
@@ -151,6 +154,7 @@ export default function Container32ftCalculator() {
     setItems(defaultItems);
     setEfficiency(85);
     setTargetTruckId("32ft-sxl");
+    setActivePresetIdx(0);
   };
 
   const summaryText = [
@@ -228,17 +232,21 @@ export default function Container32ftCalculator() {
     >
       <div className="space-y-6">
         {/* Quick Presets + Action Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground mr-1">
-              Quick Presets:
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="hw-well flex flex-wrap items-center gap-1.5 rounded-2xl p-1.5">
+            <span className="px-2 text-[11px] font-bold uppercase tracking-wider text-slate-300">
+              Presets:
             </span>
             {cargoPresets.map((p, idx) => (
               <button
                 key={p.label}
                 type="button"
                 onClick={() => applyPreset(idx)}
-                className="rounded-full border border-border bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-navy transition-colors hover:border-primary hover:bg-primary/5"
+                className={`min-h-[34px] rounded-xl px-2.5 py-1 text-[11px] font-semibold transition-all ${
+                  activePresetIdx === idx
+                    ? "hw-key-tone-sky text-white"
+                    : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                }`}
               >
                 {p.label}
               </button>
@@ -251,41 +259,39 @@ export default function Container32ftCalculator() {
           />
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-2">
+        <div className="grid items-start gap-8 lg:grid-cols-2">
           {/* Left: Multi-SKU Inputs */}
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="font-heading text-lg font-bold text-navy">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-heading text-lg font-bold text-slate-100 tabular-nums">
                 1. Cargo SKUs ({items.length}/6)
               </h2>
-              <Button
+              <button
                 type="button"
-                variant="outline"
-                size="sm"
-                className="h-8 text-xs"
                 disabled={items.length >= 6}
                 onClick={addItem}
+                className="hw-key-tone-sky inline-flex min-h-[36px] items-center rounded-xl px-3.5 py-1.5 text-xs font-bold text-white disabled:opacity-50"
               >
-                <Plus size={13} className="mr-1" /> Add Cargo SKU
-              </Button>
+                <Plus size={13} className="mr-1.5" /> Add Cargo SKU
+              </button>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-3.5">
               {items.map((item, index) => (
                 <div
                   key={item.id}
-                  className="rounded-xl border border-border bg-slate-50/70 p-3.5 space-y-3"
+                  className="hw-module rounded-2xl p-4 space-y-3"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <Input
-                      className="h-8 max-w-[210px] bg-white text-xs font-semibold"
+                      className="h-9 max-w-[230px] text-xs font-semibold"
                       value={item.name}
                       onChange={(e) => updateItem(item.id, "name", e.target.value)}
                       aria-label={`SKU ${index + 1} Name`}
                     />
                     <div className="flex items-center gap-2">
                       <select
-                        className="h-8 rounded-md border border-input bg-white px-2 text-xs"
+                        className="h-9 rounded-lg px-2.5 text-xs font-semibold"
                         value={item.unit}
                         onChange={(e) => updateItem(item.id, "unit", e.target.value as UnitLength)}
                       >
@@ -295,100 +301,99 @@ export default function Container32ftCalculator() {
                         <option value="ft">ft</option>
                       </select>
                       {items.length > 1 && (
-                        <Button
+                        <button
                           type="button"
-                          variant="ghost"
-                          size="sm"
-                          className="h-8 px-2 text-red-600"
+                          aria-label={`Remove SKU ${index + 1}`}
+                          className="hw-key flex h-9 w-9 items-center justify-center rounded-xl text-rose-400"
                           onClick={() => removeItem(item.id)}
                         >
                           <Trash2 size={13} />
-                        </Button>
+                        </button>
                       )}
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                     <div>
-                      <label className="text-[10px] font-semibold text-muted-foreground">
+                      <label className="text-[11px] font-semibold text-slate-200">
                         Length ({item.unit})
                       </label>
                       <Input
                         type="number"
                         min={0}
-                        className="h-9 bg-white text-xs"
+                        className="mt-1 h-9 text-xs tabular-nums"
                         value={item.length || ""}
                         onChange={(e) => updateItem(item.id, "length", Number(e.target.value))}
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] font-semibold text-muted-foreground">
+                      <label className="text-[11px] font-semibold text-slate-200">
                         Width ({item.unit})
                       </label>
                       <Input
                         type="number"
                         min={0}
-                        className="h-9 bg-white text-xs"
+                        className="mt-1 h-9 text-xs tabular-nums"
                         value={item.width || ""}
                         onChange={(e) => updateItem(item.id, "width", Number(e.target.value))}
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] font-semibold text-muted-foreground">
+                      <label className="text-[11px] font-semibold text-slate-200">
                         Height ({item.unit})
                       </label>
                       <Input
                         type="number"
                         min={0}
-                        className="h-9 bg-white text-xs"
+                        className="mt-1 h-9 text-xs tabular-nums"
                         value={item.height || ""}
                         onChange={(e) => updateItem(item.id, "height", Number(e.target.value))}
                       />
                     </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                     <div>
-                      <label className="text-[10px] font-semibold text-muted-foreground">Quantity</label>
-                      <Input
-                        type="number"
-                        min={1}
-                        className="h-9 bg-white text-xs"
-                        value={item.qty || ""}
-                        onChange={(e) => updateItem(item.id, "qty", Number(e.target.value))}
-                      />
-                    </div>
-                    <div>
-                      <label className="text-[10px] font-semibold text-muted-foreground">Wt/Unit (kg)</label>
+                      <label className="text-[11px] font-semibold text-slate-200">Wt/Unit (kg)</label>
                       <Input
                         type="number"
                         min={0}
-                        className="h-9 bg-white text-xs"
+                        className="mt-1 h-9 text-xs tabular-nums"
                         value={item.weightKgPerUnit || ""}
                         onChange={(e) =>
                           updateItem(item.id, "weightKgPerUnit", Number(e.target.value))
                         }
                       />
                     </div>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-2.5">
                     <div>
-                      <label className="text-[10px] font-semibold text-muted-foreground">Stackable?</label>
+                      <label className="text-[11px] font-semibold text-slate-200">Quantity</label>
+                      <Input
+                        type="number"
+                        min={1}
+                        className="mt-1 h-9 text-xs tabular-nums"
+                        value={item.qty || ""}
+                        onChange={(e) => updateItem(item.id, "qty", Number(e.target.value))}
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[11px] font-semibold text-slate-200">Stackable?</label>
                       <select
-                        className="flex h-9 w-full rounded-md border border-input bg-white px-2 text-xs"
+                        className="mt-1 flex h-9 w-full rounded-xl px-2 text-xs font-medium"
                         value={item.stackable ? "yes" : "no"}
                         onChange={(e) => updateItem(item.id, "stackable", e.target.value === "yes")}
                       >
                         <option value="yes">Yes</option>
-                        <option value="no">No (Floor only)</option>
+                        <option value="no">No (Floor)</option>
                       </select>
                     </div>
                     <div>
-                      <label className="text-[10px] font-semibold text-muted-foreground">Max Layers</label>
+                      <label className="text-[11px] font-semibold text-slate-200">Max Layers</label>
                       <Input
                         type="number"
                         min={1}
                         max={12}
                         disabled={!item.stackable}
-                        className="h-9 bg-white text-xs disabled:opacity-50"
+                        className="mt-1 h-9 text-xs tabular-nums disabled:opacity-50"
                         value={item.stackable ? item.maxLayers : 1}
                         onChange={(e) =>
                           updateItem(item.id, "maxLayers", Math.max(1, Number(e.target.value)))
@@ -400,11 +405,11 @@ export default function Container32ftCalculator() {
               ))}
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="hw-module grid gap-3.5 rounded-2xl p-4 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Target Truck Class</label>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Target Truck Class</label>
                 <select
-                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  className="flex h-10 w-full rounded-xl px-3 py-2 text-sm"
                   value={targetTruckId}
                   onChange={(e) => setTargetTruckId(e.target.value)}
                 >
@@ -416,13 +421,14 @@ export default function Container32ftCalculator() {
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Packing Efficiency (%)
                 </label>
                 <Input
                   type="number"
                   min={50}
                   max={100}
+                  className="tabular-nums"
                   value={efficiency}
                   onChange={(e) => setEfficiency(Number(e.target.value))}
                 />
@@ -430,160 +436,193 @@ export default function Container32ftCalculator() {
             </div>
           </div>
 
-          {/* Right: Live Output */}
-          <div className="space-y-4 rounded-xl border border-navy/15 bg-slate-50 p-5">
+          {/* Right: Sticky Live Output */}
+          <div className="hw-well space-y-4 rounded-2xl p-4 sm:p-5 lg:sticky lg:top-24">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-heading text-lg font-bold text-navy">2. Live Capacity Output</h2>
-              <Badge variant={result.limitType.startsWith("Weigh") ? "destructive" : "default"}>
+              <h2 className="font-heading text-lg font-bold text-slate-100">2. Live Capacity Output</h2>
+              <span
+                className={`text-xs font-bold uppercase tracking-wider ${
+                  result.limitType.startsWith("Weigh") ? "text-rose-300" : "text-slate-200"
+                }`}
+              >
                 {result.limitType}
-              </Badge>
+              </span>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-lg bg-white p-3.5 shadow-sm">
-                <p className="text-[11px] font-medium text-muted-foreground">Total Volume</p>
-                <p className="mt-1 font-heading text-xl font-bold text-navy">
+              <div className="hw-meter-sky rounded-2xl p-4">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-300">Total Volume</p>
+                <p className="mt-1 font-heading text-xl font-bold text-white tabular-nums">
                   {result.totalCft.toFixed(0)} CFT
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p className="mt-0.5 text-xs text-slate-300 tabular-nums">
                   {result.totalCbm.toFixed(1)} CBM · {result.totalUnits} units
                 </p>
               </div>
-              <div className="rounded-lg bg-white p-3.5 shadow-sm">
-                <p className="text-[11px] font-medium text-muted-foreground">Total Cargo Weight</p>
-                <p className="mt-1 font-heading text-xl font-bold text-navy">
+              <div className="hw-meter-indigo rounded-2xl p-4">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-300">Total Cargo Weight</p>
+                <p className="mt-1 font-heading text-xl font-bold text-white tabular-nums">
                   {result.totalWeightMt.toFixed(2)} MT
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p className="mt-0.5 text-xs text-slate-300 tabular-nums">
                   {result.totalWeightKg.toLocaleString("en-IN")} kg · {result.densityKgPerCft.toFixed(1)} kg/CFT
                 </p>
               </div>
             </div>
 
-            <div className="space-y-3 rounded-lg bg-white p-4 shadow-sm text-xs">
+            <div className="hw-module space-y-3.5 rounded-2xl p-4 text-xs">
               <div>
-                <div className="mb-1 flex justify-between font-semibold text-navy">
+                <div className="mb-1.5 flex justify-between gap-2 font-semibold text-slate-200 tabular-nums">
                   <span>Volume Fill ({result.targetRow.truck.label})</span>
-                  <span>
-                    {result.targetRow.volumeFillPct.toFixed(1)}% of {result.usableCft.toFixed(0)} usable CFT
+                  <span className={result.targetRow.volumeFillPct > 100 ? "text-rose-300" : "text-slate-200"}>
+                    {result.targetRow.volumeFillPct.toFixed(1)}% of {result.usableCft.toFixed(0)} CFT
                   </span>
                 </div>
-                <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
+                <div className="hw-well h-3.5 w-full overflow-hidden rounded-full p-0.5">
                   <div
-                    className={`h-full ${result.targetRow.volumeFillPct > 100 ? "bg-red-500" : "bg-primary"}`}
+                    className={`h-full rounded-full transition-all ${
+                      result.targetRow.volumeFillPct > 100
+                        ? "bg-rose-400/80"
+                        : "bg-sky-400/70"
+                    }`}
                     style={{ width: `${Math.min(100, result.targetRow.volumeFillPct)}%` }}
                   />
                 </div>
               </div>
 
               <div>
-                <div className="mb-1 flex justify-between font-semibold text-navy">
+                <div className="mb-1.5 flex justify-between gap-2 font-semibold text-slate-200 tabular-nums">
                   <span>Deck Floor Fill (Stack-Aware)</span>
-                  <span>
+                  <span className={result.targetRow.floorFillPct > 100 ? "text-rose-300" : "text-slate-200"}>
                     {result.targetRow.floorFillPct.toFixed(1)}% ({result.totalFloorRequiredSqFt.toFixed(0)} /{" "}
                     {result.usableFloorSqFt.toFixed(0)} sq ft)
                   </span>
                 </div>
-                <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
+                <div className="hw-well h-3.5 w-full overflow-hidden rounded-full p-0.5">
                   <div
-                    className={`h-full ${result.targetRow.floorFillPct > 100 ? "bg-red-500" : "bg-amber-500"}`}
+                    className={`h-full rounded-full transition-all ${
+                      result.targetRow.floorFillPct > 100
+                        ? "bg-rose-400/80"
+                        : "bg-slate-400"
+                    }`}
                     style={{ width: `${Math.min(100, result.targetRow.floorFillPct)}%` }}
                   />
                 </div>
               </div>
 
               <div>
-                <div className="mb-1 flex justify-between font-semibold text-navy">
+                <div className="mb-1.5 flex justify-between gap-2 font-semibold text-slate-200 tabular-nums">
                   <span>Weight Fill ({result.targetRow.truck.typicalPayloadMt} MT typical)</span>
-                  <span>{result.targetRow.weightFillPct.toFixed(1)}%</span>
+                  <span className={result.targetRow.weightFillPct > 100 ? "text-rose-300" : "text-slate-200"}>
+                    {result.targetRow.weightFillPct.toFixed(1)}%
+                  </span>
                 </div>
-                <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
+                <div className="hw-well h-3.5 w-full overflow-hidden rounded-full p-0.5">
                   <div
-                    className={`h-full ${result.targetRow.weightFillPct > 100 ? "bg-red-500" : "bg-emerald-600"}`}
+                    className={`h-full rounded-full transition-all ${
+                      result.targetRow.weightFillPct > 100
+                        ? "bg-rose-400/80"
+                        : "bg-slate-200/85"
+                    }`}
                     style={{ width: `${Math.min(100, result.targetRow.weightFillPct)}%` }}
                   />
                 </div>
               </div>
 
               {result.targetRow.heightExceeds && (
-                <p className="rounded bg-red-50 px-2.5 py-1.5 font-semibold text-red-700">
+                <p className="rounded-xl border border-rose-500/40 bg-rose-950/60 px-3 py-2 font-semibold text-rose-200">
                   Height Warning: Tallest unit ({result.maxUnitHeightFt.toFixed(1)} ft) exceeds{" "}
                   {result.targetRow.truck.label} internal height ({result.targetRow.truck.heightFt} ft).
                 </p>
               )}
             </div>
 
-            <div className="rounded-lg border border-primary/25 bg-primary/5 p-3.5 text-sm space-y-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-primary">
-                Recommended Best-Fit Chassis
-              </p>
-              <p className="font-heading text-base font-bold text-navy">
-                {result.recommendedRow.trucksNeeded > 1
-                  ? `${result.recommendedRow.trucksNeeded} × `
-                  : ""}
-                {result.recommendedRow.truck.label} ({result.recommendedRow.truck.dimsFt} · ~
-                {result.recommendedRow.truck.typicalPayloadMt} MT)
-              </p>
+            <div className="hw-lcd-panel flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4 text-sm text-white">
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-sky-200/90">
+                  Recommended Best-Fit Chassis
+                </p>
+                <p className="mt-0.5 font-heading text-base font-bold tabular-nums">
+                  {result.recommendedRow.trucksNeeded > 1
+                    ? `${result.recommendedRow.trucksNeeded} × `
+                    : ""}
+                  {result.recommendedRow.truck.label} ({result.recommendedRow.truck.dimsFt} · ~
+                  {result.recommendedRow.truck.typicalPayloadMt} MT)
+                </p>
+              </div>
               <Link
                 to={freightHandoffUrl}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+                className="hw-key inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold text-slate-100 hover:text-white"
               >
-                Benchmark Freight Rate for this Truck <ArrowRight size={13} />
+                Benchmark Rate <ArrowRight size={13} />
               </Link>
             </div>
           </div>
         </div>
 
-        {/* All-Chassis Comparison Table */}
-        <div className="rounded-xl border border-border bg-white p-4">
-          <h3 className="mb-3 font-heading text-sm font-bold uppercase tracking-wider text-navy">
-            All Indian Container Chassis Comparison (14ft to 32ft HQ)
-          </h3>
-          <div className="overflow-x-auto">
+        {/* All-Chassis Interactive Comparison Table */}
+        <div className="hw-module rounded-2xl p-4 sm:p-5">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-slate-100">
+              All Indian Container Chassis Comparison (14ft to 32ft HQ)
+            </h3>
+            <span className="text-[11px] font-medium text-slate-300">
+              Click any truck row to inspect fill metrics
+            </span>
+          </div>
+
+          <div className="hw-well overflow-x-auto rounded-2xl p-2">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-border text-[11px] uppercase text-muted-foreground">
-                  <th className="py-2 pr-3">Truck Class</th>
-                  <th className="py-2 pr-3">Internal Size</th>
-                  <th className="py-2 pr-3 text-right">Space Fill</th>
-                  <th className="py-2 pr-3 text-right">Weight Fill</th>
-                  <th className="py-2 pr-3 text-right">Trucks</th>
-                  <th className="py-2 text-right">Status</th>
+                <tr className="border-b border-slate-700 text-[11px] uppercase text-slate-300">
+                  <th className="px-3 py-2.5">Truck Class</th>
+                  <th className="px-3 py-2.5">Internal Size</th>
+                  <th className="px-3 py-2.5 text-right">Space Fill</th>
+                  <th className="px-3 py-2.5 text-right">Weight Fill</th>
+                  <th className="px-3 py-2.5 text-right">Trucks</th>
+                  <th className="px-3 py-2.5 text-right">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border/60">
-                {result.comparisons.map((row) => (
-                  <tr
-                    key={row.truck.id}
-                    className={
-                      row.verdict === "Best Fit"
-                        ? "bg-emerald-50/70 font-semibold"
-                        : row.truck.id === targetTruckId
-                          ? "bg-slate-50"
-                          : ""
-                    }
-                  >
-                    <td className="py-2 pr-3 text-navy">{row.truck.label}</td>
-                    <td className="py-2 pr-3 text-muted-foreground">{row.truck.dimsFt}</td>
-                    <td className="py-2 pr-3 text-right">{row.effectiveSpacePct.toFixed(0)}%</td>
-                    <td className="py-2 pr-3 text-right">{row.weightFillPct.toFixed(0)}%</td>
-                    <td className="py-2 pr-3 text-right">{row.trucksNeeded}</td>
-                    <td className="py-2 text-right">
-                      <Badge
-                        variant={
-                          row.verdict === "Best Fit"
-                            ? "default"
-                            : row.verdict === "Fits" || row.verdict === "Tight Fit"
-                              ? "secondary"
-                              : "destructive"
-                        }
-                        className="text-[10px]"
-                      >
-                        {row.verdict}
-                      </Badge>
-                    </td>
-                  </tr>
-                ))}
+              <tbody className="divide-y divide-slate-800/90">
+                {result.comparisons.map((row) => {
+                  const isTarget = row.truck.id === targetTruckId;
+                  return (
+                    <tr
+                      key={row.truck.id}
+                      onClick={() => setTargetTruckId(row.truck.id)}
+                      className={`cursor-pointer transition-colors ${
+                        isTarget
+                          ? "bg-white/[0.08] font-semibold"
+                          : row.verdict === "Best Fit"
+                            ? "bg-white/[0.05] font-semibold hover:bg-white/[0.08]"
+                            : "hover:bg-white/[0.04]"
+                      }`}
+                    >
+                      <td className="px-3 py-2.5 text-slate-100">{row.truck.label}</td>
+                      <td className="px-3 py-2.5 text-slate-300 tabular-nums">{row.truck.dimsFt}</td>
+                      <td className="px-3 py-2.5 text-right text-slate-200 tabular-nums">
+                        {row.effectiveSpacePct.toFixed(0)}%
+                      </td>
+                      <td className="px-3 py-2.5 text-right text-slate-200 tabular-nums">
+                        {row.weightFillPct.toFixed(0)}%
+                      </td>
+                      <td className="px-3 py-2.5 text-right text-slate-200 tabular-nums">{row.trucksNeeded}</td>
+                      <td className="px-3 py-2.5 text-right">
+                        <span
+                          className={`text-[11px] font-bold ${
+                            row.verdict === "Best Fit"
+                              ? "text-emerald-300"
+                              : row.verdict === "Fits" || row.verdict === "Tight Fit"
+                                ? "text-slate-200"
+                                : "text-rose-300"
+                          }`}
+                        >
+                          {row.verdict}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

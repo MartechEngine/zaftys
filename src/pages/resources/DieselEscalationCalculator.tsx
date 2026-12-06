@@ -2,9 +2,7 @@ import { useMemo, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { ToolPageLayout } from "@/components/resources/ToolPageLayout";
 import { ToolActionBar } from "@/components/resources/ToolActionBar";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { calculateDieselEscalation } from "@/lib/tools/calculators";
 import { paths } from "@/lib/site-paths";
 
@@ -18,6 +16,8 @@ const ioclCities = [
   "Chennai (IOCL Retail)",
   "Kolkata (IOCL Retail)",
 ];
+
+const quickPumpDeltas = [-5, -2, 2, 5] as const;
 
 export default function DieselEscalationCalculator() {
   const [method, setMethod] = useState<"weightage" | "kmpl">("weightage");
@@ -172,24 +172,26 @@ export default function DieselEscalationCalculator() {
       ]}
     >
       <div className="space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-2">
-            <Button
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="hw-well inline-flex flex-wrap gap-1.5 rounded-2xl p-1.5">
+            <button
               type="button"
-              size="sm"
-              variant={method === "weightage" ? "default" : "outline"}
               onClick={() => setMethod("weightage")}
+              className={`min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                method === "weightage" ? "hw-key-tone-rose text-white" : "text-slate-300 hover:text-white"
+              }`}
             >
               Fuel Weightage % Method
-            </Button>
-            <Button
+            </button>
+            <button
               type="button"
-              size="sm"
-              variant={method === "kmpl" ? "default" : "outline"}
               onClick={() => setMethod("kmpl")}
+              className={`min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                method === "kmpl" ? "hw-key-tone-rose text-white" : "text-slate-300 hover:text-white"
+              }`}
             >
               KMPL Mileage Method
-            </Button>
+            </button>
           </div>
           <ToolActionBar
             toolSlug="diesel-escalation-calculator"
@@ -198,22 +200,23 @@ export default function DieselEscalationCalculator() {
           />
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-2">
+        <div className="grid items-start gap-8 lg:grid-cols-2">
           <div className="space-y-4">
-            <h2 className="font-heading text-lg font-bold text-navy">1. Contract Parameters</h2>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <h2 className="font-heading text-lg font-bold text-slate-100">1. Contract Parameters</h2>
+            <div className="hw-module grid gap-3.5 rounded-2xl p-4 sm:grid-cols-2 sm:p-5">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Base Freight Rate (₹)</label>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Base Freight Rate (₹)</label>
                 <Input
                   type="number"
+                  className="tabular-nums"
                   value={baseRate || ""}
                   onChange={(e) => setBaseRate(Number(e.target.value))}
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Rate Basis</label>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Rate Basis</label>
                 <select
-                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  className="flex h-10 w-full rounded-xl px-3 py-2 text-sm"
                   value={rateUnit}
                   onChange={(e) => setRateUnit(e.target.value as "trip" | "km" | "mt")}
                 >
@@ -223,35 +226,63 @@ export default function DieselEscalationCalculator() {
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Base Diesel Price (₹/L)</label>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Base Diesel Price (₹/L)</label>
                 <Input
                   type="number"
                   step="0.1"
+                  className="tabular-nums"
                   value={baseDiesel || ""}
                   onChange={(e) => setBaseDiesel(Number(e.target.value))}
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Current Diesel Price (₹/L)
                 </label>
                 <Input
                   type="number"
                   step="0.1"
+                  className="tabular-nums"
                   value={currentDiesel || ""}
                   onChange={(e) => setCurrentDiesel(Number(e.target.value))}
                 />
               </div>
 
+              {/* Quick Pump Swing Buttons */}
+              <div className="hw-well sm:col-span-2 flex flex-wrap items-center justify-between gap-2 rounded-xl px-3 py-2">
+                <span className="text-[11px] font-bold text-slate-200">
+                  Quick Pump Test vs ₹{baseDiesel.toFixed(1)}/L:
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {quickPumpDeltas.map((d) => {
+                    const nextPrice = Math.max(40, Number((baseDiesel + d).toFixed(2)));
+                    const isPositive = d > 0;
+                    return (
+                      <button
+                        key={d}
+                        type="button"
+                        onClick={() => setCurrentDiesel(nextPrice)}
+                        className={`hw-key min-h-[32px] rounded-xl px-2.5 py-1 text-[11px] font-bold tabular-nums ${
+                          isPositive ? "text-rose-300" : "text-emerald-300"
+                        }`}
+                      >
+                        {isPositive ? `+₹${d}` : `-₹${Math.abs(d)}`} (₹{nextPrice.toFixed(1)})
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               {method === "weightage" ? (
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-navy">
+                  <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                     Fuel Weightage in Freight (%)
                   </label>
                   <Input
                     type="number"
                     min={10}
                     max={70}
+                    className="tabular-nums"
                     value={fuelWeightage || ""}
                     onChange={(e) => setFuelWeightage(Number(e.target.value))}
                   />
@@ -259,22 +290,24 @@ export default function DieselEscalationCalculator() {
               ) : (
                 <>
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-navy">
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                       Billable Distance (km)
                     </label>
                     <Input
                       type="number"
+                      className="tabular-nums"
                       value={distanceKm || ""}
                       onChange={(e) => setDistanceKm(Number(e.target.value))}
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-navy">
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                       Agreed Mileage (km/L)
                     </label>
                     <Input
                       type="number"
                       step="0.1"
+                      className="tabular-nums"
                       value={kmpl || ""}
                       onChange={(e) => setKmpl(Number(e.target.value))}
                     />
@@ -283,42 +316,56 @@ export default function DieselEscalationCalculator() {
               )}
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Trips / Month (Impact)</label>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Trips / Month (Impact)</label>
                 <Input
                   type="number"
                   min={1}
+                  className="tabular-nums"
                   value={tripsPerMonth || ""}
                   onChange={(e) => setTripsPerMonth(Number(e.target.value))}
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Deadband Trigger ({deadbandMode === "inr" ? "±₹/L" : "±%"})
                 </label>
-                <div className="flex gap-1.5">
+                <div className="flex items-center gap-2">
                   <Input
                     type="number"
                     step="0.5"
                     min={0}
+                    className="min-w-0 flex-1 tabular-nums"
                     value={deadbandValue}
                     onChange={(e) => setDeadbandValue(Number(e.target.value))}
                   />
-                  <select
-                    className="h-10 rounded-md border border-input bg-background px-2 text-xs"
-                    value={deadbandMode}
-                    onChange={(e) => setDeadbandMode(e.target.value as "inr" | "pct")}
-                  >
-                    <option value="inr">₹/L</option>
-                    <option value="pct">%</option>
-                  </select>
+                  <div className="hw-well inline-flex shrink-0 gap-1 rounded-xl p-1">
+                    <button
+                      type="button"
+                      onClick={() => setDeadbandMode("inr")}
+                      className={`rounded-lg px-2 py-1 text-[11px] font-bold transition-all ${
+                        deadbandMode === "inr" ? "hw-key-tone-rose text-white" : "text-slate-300 hover:text-white"
+                      }`}
+                    >
+                      ₹/L
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDeadbandMode("pct")}
+                      className={`rounded-lg px-2 py-1 text-[11px] font-bold transition-all ${
+                        deadbandMode === "pct" ? "hw-key-tone-rose text-white" : "text-slate-300 hover:text-white"
+                      }`}
+                    >
+                      %
+                    </button>
+                  </div>
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Deadband Application</label>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Deadband Application</label>
                 <select
-                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-xs"
+                  className="flex h-10 w-full rounded-xl px-3 py-2 text-xs"
                   value={deadbandRule}
                   onChange={(e) => setDeadbandRule(e.target.value as "full" | "excess")}
                 >
@@ -328,9 +375,9 @@ export default function DieselEscalationCalculator() {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">IOCL Benchmark City</label>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">IOCL Benchmark City</label>
                 <select
-                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-xs"
+                  className="flex h-10 w-full rounded-xl px-3 py-2 text-xs"
                   value={ioclCity}
                   onChange={(e) => setIoclCity(e.target.value)}
                 >
@@ -342,9 +389,9 @@ export default function DieselEscalationCalculator() {
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Contract Review Cycle</label>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Contract Review Cycle</label>
                 <select
-                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-xs"
+                  className="flex h-10 w-full rounded-xl px-3 py-2 text-xs"
                   value={reviewCycle}
                   onChange={(e) => setReviewCycle(e.target.value)}
                 >
@@ -356,35 +403,53 @@ export default function DieselEscalationCalculator() {
             </div>
           </div>
 
-          <div className="space-y-4 rounded-xl border border-navy/15 bg-slate-50 p-5">
+          <div className="hw-well space-y-4 rounded-2xl p-4 sm:p-5 lg:sticky lg:top-24">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-heading text-lg font-bold text-navy">2. Revised Freight Rate</h2>
-              <Badge variant={result.deltaInr < 0 ? "secondary" : "default"}>
+              <h2 className="font-heading text-lg font-bold text-slate-100">2. Revised Freight Rate</h2>
+              <span
+                className={`text-xs font-bold uppercase tracking-wider ${
+                  result.deltaInr < 0
+                    ? "text-emerald-300"
+                    : result.deltaInr > 0
+                      ? "text-rose-300"
+                      : "text-slate-200"
+                }`}
+              >
                 {result.adjustmentType}
-              </Badge>
+              </span>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-lg bg-white p-3.5 shadow-sm">
-                <p className="text-[11px] font-medium text-muted-foreground">Revised Rate ({unitLabel})</p>
-                <p className="mt-1 font-heading text-2xl font-bold text-navy">
+              <div className="hw-meter-indigo rounded-2xl p-4">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                  Revised Rate ({unitLabel})
+                </p>
+                <p className="mt-1 font-heading text-2xl font-bold text-white tabular-nums">
                   ₹{Math.round(result.revisedRate).toLocaleString("en-IN")}
                 </p>
               </div>
-              <div className="rounded-lg bg-white p-3.5 shadow-sm">
-                <p className="text-[11px] font-medium text-muted-foreground">Net Adjustment</p>
+              <div
+                className={`${
+                  result.deltaInr > 0
+                    ? "hw-meter-rose"
+                    : result.deltaInr < 0
+                      ? "hw-meter-emerald"
+                      : "hw-module"
+                } rounded-2xl p-4`}
+              >
+                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-300">Net Adjustment</p>
                 <p
-                  className={`mt-1 font-heading text-2xl font-bold ${
+                  className={`mt-1 font-heading text-2xl font-bold tabular-nums ${
                     result.deltaInr > 0
-                      ? "text-amber-700"
+                      ? "text-rose-300"
                       : result.deltaInr < 0
-                        ? "text-emerald-700"
-                        : "text-navy"
+                        ? "text-emerald-300"
+                        : "text-white"
                   }`}
                 >
                   {result.deltaInr >= 0 ? "+" : ""}₹{Math.round(result.deltaInr).toLocaleString("en-IN")}
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p className="mt-0.5 text-xs text-slate-300 tabular-nums">
                   {result.deltaPct >= 0 ? "+" : ""}
                   {result.deltaPct.toFixed(2)}% (Diesel {result.dieselDelta >= 0 ? "+" : ""}₹
                   {result.dieselDelta.toFixed(2)}/L)
@@ -392,81 +457,99 @@ export default function DieselEscalationCalculator() {
               </div>
             </div>
 
-            {/* Monthly / Annual Volume Impact */}
-            <div className="grid grid-cols-2 gap-3 rounded-lg bg-navy p-3.5 text-white text-xs">
+            <div className="hw-lcd-panel grid grid-cols-2 gap-3 rounded-2xl p-4 text-white text-xs">
               <div>
-                <p className="text-[10px] uppercase tracking-wider text-cyan">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-sky-200/90">
                   Monthly Impact ({tripsPerMonth} trips)
                 </p>
-                <p className="mt-0.5 font-heading text-base font-bold">
+                <p className="mt-1 font-heading text-base font-bold tabular-nums">
                   {result.monthlyDeltaInr >= 0 ? "+" : ""}₹
                   {Math.round(result.monthlyDeltaInr).toLocaleString("en-IN")}
                 </p>
               </div>
               <div>
-                <p className="text-[10px] uppercase tracking-wider text-cyan">Annualized Impact</p>
-                <p className="mt-0.5 font-heading text-base font-bold">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                  Annualized Impact
+                </p>
+                <p className="mt-1 font-heading text-base font-bold tabular-nums">
                   {result.annualDeltaInr >= 0 ? "+" : ""}₹
                   {Math.round(result.annualDeltaInr).toLocaleString("en-IN")}
                 </p>
               </div>
             </div>
 
-            <div className="rounded-lg border border-border bg-white p-4">
-              <div className="mb-2 flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-navy">
+            <div className="hw-module rounded-2xl p-4">
+              <div className="mb-2.5 flex items-center justify-between gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
                   Copyable Contract Clause
                 </span>
-                <Button variant="outline" size="sm" onClick={handleCopyClause}>
+                <button
+                  type="button"
+                  onClick={handleCopyClause}
+                  className="hw-key inline-flex min-h-[34px] items-center rounded-xl px-3 py-1 text-xs font-semibold text-slate-100"
+                >
                   {copied ? (
-                    <Check size={14} className="mr-1 text-emerald-600" />
+                    <Check size={14} className="mr-1.5 text-emerald-300" />
                   ) : (
-                    <Copy size={14} className="mr-1" />
+                    <Copy size={14} className="mr-1.5 text-slate-300" />
                   )}
                   {copied ? "Copied" : "Copy Clause"}
-                </Button>
+                </button>
               </div>
-              <p className="text-xs leading-relaxed text-navy/80">{result.clauseText}</p>
+              <p className="text-xs leading-relaxed text-slate-200">{result.clauseText}</p>
             </div>
           </div>
         </div>
 
         {/* Sensitivity Ladder Table */}
-        <div className="rounded-xl border border-border bg-white p-4">
-          <h3 className="mb-3 font-heading text-sm font-bold uppercase tracking-wider text-navy">
-            Diesel Sensitivity Rate-Card Ladder (−₹6/L to +₹6/L)
-          </h3>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+        <div className="hw-module rounded-2xl p-4 sm:p-5">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-slate-100">
+              Diesel Sensitivity Rate-Card Ladder (−₹6/L to +₹6/L)
+            </h3>
+            <span className="text-[11px] text-slate-300">
+              Click any pump price row to apply it above
+            </span>
+          </div>
+          <div className="hw-well overflow-x-auto rounded-2xl p-2">
+            <table className="w-full text-left text-xs tabular-nums">
               <thead>
-                <tr className="border-b border-border text-[11px] uppercase text-muted-foreground">
-                  <th className="py-2 pr-3">Diesel Move</th>
-                  <th className="py-2 pr-3">Pump Price (₹/L)</th>
-                  <th className="py-2 pr-3 text-right">Adjustment ({unitLabel})</th>
-                  <th className="py-2 text-right">Revised Freight ({unitLabel})</th>
+                <tr className="border-b border-slate-700 text-[11px] uppercase text-slate-300">
+                  <th className="px-3 py-2.5">Diesel Move</th>
+                  <th className="px-3 py-2.5">Pump Price (₹/L)</th>
+                  <th className="px-3 py-2.5 text-right">Adjustment ({unitLabel})</th>
+                  <th className="px-3 py-2.5 text-right">Revised Freight ({unitLabel})</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border/60">
+              <tbody className="divide-y divide-slate-800/90">
                 {result.sensitivitySteps.map((row) => (
-                  <tr key={row.step} className={row.step === 0 ? "bg-slate-50 font-semibold" : ""}>
-                    <td className="py-1.5 pr-3">
+                  <tr
+                    key={row.step}
+                    onClick={() => setCurrentDiesel(Number(row.dieselPrice.toFixed(2)))}
+                    className={`cursor-pointer transition-colors ${
+                      row.step === 0
+                        ? "bg-white/[0.08] font-semibold"
+                        : "hover:bg-white/[0.04]"
+                    }`}
+                  >
+                    <td className="px-3 py-2 text-slate-200">
                       {row.step === 0
                         ? "Base Price"
                         : `${row.step > 0 ? "+" : ""}₹${row.step}/L`}
                     </td>
-                    <td className="py-1.5 pr-3">₹{row.dieselPrice.toFixed(2)}</td>
+                    <td className="px-3 py-2 text-slate-200">₹{row.dieselPrice.toFixed(2)}</td>
                     <td
-                      className={`py-1.5 pr-3 text-right font-medium ${
+                      className={`px-3 py-2 text-right font-medium ${
                         row.deltaInr > 0
-                          ? "text-amber-700"
+                          ? "text-amber-300"
                           : row.deltaInr < 0
-                            ? "text-emerald-700"
-                            : "text-muted-foreground"
+                            ? "text-emerald-300"
+                            : "text-slate-200"
                       }`}
                     >
                       {row.deltaInr >= 0 ? "+" : ""}₹{Math.round(row.deltaInr).toLocaleString("en-IN")}
                     </td>
-                    <td className="py-1.5 text-right font-bold text-navy">
+                    <td className="px-3 py-2 text-right font-bold text-white">
                       ₹{Math.round(row.revisedRate).toLocaleString("en-IN")}
                     </td>
                   </tr>

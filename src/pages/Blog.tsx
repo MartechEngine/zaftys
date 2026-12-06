@@ -12,6 +12,7 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import {
   MobileHorizontalAdCarousel,
   SidebarAdStack,
+  SmartAdSlot,
   StickyAdFirstRail,
 } from "@/components/ads/SmartAdSlot";
 import ResponsiveImage from "@/components/ResponsiveImage";
@@ -120,6 +121,15 @@ const Blog = () => {
         </CTAGroup>
       </PageHero>
 
+      <div className="border-b border-border/60 bg-surface/60 py-4 md:py-5">
+        <div className="container mx-auto container-padding">
+          <div className="mx-auto hidden max-w-5xl lg:block">
+            <SmartAdSlot slotId="post_answer" className="my-0" />
+          </div>
+          <MobileHorizontalAdCarousel className="my-0" />
+        </div>
+      </div>
+
       <section id="posts" className="section-padding bg-white scroll-mt-28">
         <div className="container mx-auto container-padding">
           <div className="grid gap-12 xl:grid-cols-[minmax(0,1fr)_17rem]">
@@ -146,31 +156,32 @@ const Blog = () => {
                 ))}
               </div>
 
-              <MobileHorizontalAdCarousel className="mb-8 mt-0" />
-
               {featured ? (
                 <Link
                   to={`/blog/${featured.slug}`}
                   className={cn(
-                    "mb-12 block group border overflow-hidden transition-colors",
+                    "mb-12 block group rounded-xl border overflow-hidden shadow-sm transition-all hover:shadow-md",
                     isDeepResearch(featured)
                       ? "border-cyan/40 hover:border-cyan/70 bg-[#F4F9FB]"
-                      : "border-border hover:border-primary/40",
+                      : "border-border hover:border-primary/40 bg-white",
                   )}
                 >
-                  <div className="grid grid-cols-1 lg:grid-cols-2 lg:items-center">
-                    {featured.heroImage ? (
-                      <ResponsiveImage
-                        src={featured.heroImage}
-                        alt={`${featured.title} | ZAFTYS Blog`}
-                        aspectRatio="16/10"
-                        objectFit="cover"
-                        className="min-h-[220px] lg:min-h-0"
-                      />
-                    ) : (
-                      <div className="bg-muted min-h-[220px]" />
-                    )}
-                    <div className="flex flex-col justify-center p-8 lg:p-10">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 items-stretch">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface lg:aspect-auto lg:h-full lg:min-h-[360px]">
+                      {featured.heroImage ? (
+                        <ResponsiveImage
+                          src={featured.heroImage}
+                          alt={`${featured.title} | ZAFTYS Blog`}
+                          fill
+                          priority
+                          objectFit="cover"
+                          imgClassName="transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                      ) : (
+                        <div className="h-full w-full bg-muted" />
+                      )}
+                    </div>
+                    <div className="flex flex-col justify-center p-7 sm:p-8 lg:p-10">
                       <div className="mb-3 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
                         {isDeepResearch(featured) ? (
                           <Badge className="bg-navy text-cyan uppercase tracking-wide text-[10px] hover:bg-navy">
@@ -210,7 +221,7 @@ const Blog = () => {
                   <Card
                     key={post.slug}
                     className={cn(
-                      "h-full bg-white shadow-sm transition-shadow hover:shadow-md",
+                      "h-full overflow-hidden bg-white shadow-sm transition-shadow hover:shadow-md",
                       isDeepResearch(post) ? "border border-cyan/35" : "border-none",
                     )}
                   >

@@ -1,12 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowRight, ChevronDown, ChevronUp, Truck } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Info,
+  Truck,
+} from "lucide-react";
 import { ToolPageLayout } from "@/components/resources/ToolPageLayout";
 import { ToolActionBar } from "@/components/resources/ToolActionBar";
 import { TruckMasterBrowser } from "@/components/resources/TruckMasterBrowser";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   calculateFreightRate,
   freightRatePresets,
@@ -150,6 +156,13 @@ export default function FreightRateCalculator() {
     `Benchmark free: https://zaftys.com${paths.tools.freightRateCalculator}`,
   ].join("\n");
 
+  const verdictStyle =
+    result.quoteComparison?.verdict === "Below Cost"
+      ? { tile: "hw-meter-rose", text: "text-rose-300", icon: AlertTriangle }
+      : result.quoteComparison?.verdict === "Fair Market Band"
+        ? { tile: "hw-meter-emerald", text: "text-emerald-300", icon: CheckCircle2 }
+        : { tile: "hw-meter-amber", text: "text-amber-300", icon: Info };
+
   return (
     <ToolPageLayout
       slug="freight-rate-calculator"
@@ -210,22 +223,29 @@ export default function FreightRateCalculator() {
         { label: "Truck Trip Profit & Margin Calculator", to: paths.tools.tripProfitCalculator, kind: "Tool" },
       ]}
     >
-      <div className="space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground mr-1">
+      <div className="space-y-6">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="hw-well flex flex-wrap items-center gap-1.5 rounded-2xl p-1.5">
+            <span className="px-2 text-[11px] font-bold uppercase tracking-wider text-slate-300">
               Corridors:
             </span>
-            {popularIndianCorridors.map((c) => (
-              <button
-                key={c.label}
-                type="button"
-                onClick={() => handleDistanceChange(c.km)}
-                className="rounded-full border border-border bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-navy hover:border-primary hover:bg-primary/5"
-              >
-                {c.label} ({c.km} km)
-              </button>
-            ))}
+            {popularIndianCorridors.map((c) => {
+              const active = distanceKm === c.km;
+              return (
+                <button
+                  key={c.label}
+                  type="button"
+                  onClick={() => handleDistanceChange(c.km)}
+                  className={`min-h-[34px] rounded-xl px-2.5 py-1 text-[11px] font-semibold transition-all tabular-nums ${
+                    active
+                      ? "hw-key-tone-indigo text-white"
+                      : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                  }`}
+                >
+                  {c.label} ({c.km} km)
+                </button>
+              );
+            })}
           </div>
           <ToolActionBar
             toolSlug="freight-rate-calculator"
@@ -234,14 +254,14 @@ export default function FreightRateCalculator() {
           />
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-2">
+        <div className="grid items-start gap-7 lg:grid-cols-[1.06fr_0.94fr]">
           <div className="space-y-4">
-            <h2 className="font-heading text-lg font-bold text-navy">1. Trip &amp; Vehicle Cost Inputs</h2>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <h2 className="font-heading text-lg font-bold text-slate-100">1. Trip &amp; Vehicle Cost Inputs</h2>
+            <div className="hw-module grid gap-3.5 rounded-2xl p-4 sm:grid-cols-2 sm:p-5">
               <div className="sm:col-span-2">
-                <label className="mb-1 block text-xs font-semibold text-navy">Truck Class Preset</label>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Truck Class Preset</label>
                 <select
-                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  className="flex h-10 w-full rounded-xl px-3 py-2 text-sm"
                   value={presetId}
                   onChange={(e) => applyPreset(e.target.value)}
                 >
@@ -253,44 +273,59 @@ export default function FreightRateCalculator() {
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">One-Way Distance (km)</label>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">One-Way Distance (km)</label>
                 <Input
                   type="number"
                   min={1}
+                  className="tabular-nums"
                   value={distanceKm || ""}
                   onChange={(e) => handleDistanceChange(Number(e.target.value))}
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Payable Payload (MT)</label>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Payable Payload (MT)</label>
                 <Input
                   type="number"
                   step="0.5"
+                  className="tabular-nums"
                   value={payloadMt || ""}
                   onChange={(e) => setPayloadMt(Number(e.target.value))}
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Diesel Price (₹/L)</label>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Diesel Price (₹/L)</label>
                 <Input
                   type="number"
                   step="0.1"
+                  className="tabular-nums"
                   value={dieselPrice || ""}
                   onChange={(e) => setDieselPrice(Number(e.target.value))}
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Truck Mileage (km/L)</label>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Truck Mileage (km/L)</label>
                 <Input
                   type="number"
                   step="0.1"
+                  className="tabular-nums"
                   value={kmpl || ""}
                   onChange={(e) => setKmpl(Number(e.target.value))}
                 />
               </div>
               <div>
-                <label className="mb-1 flex items-center justify-between text-xs font-semibold text-navy">
-                  <span>FASTag Toll (₹)</span>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                  FASTag Toll (₹)
+                </label>
+                <div className="flex items-center gap-2">
+                  <Input
+                    type="number"
+                    className="min-w-0 flex-1 tabular-nums"
+                    value={tollInr}
+                    onChange={(e) => {
+                      setTollAuto(false);
+                      setTollInr(Number(e.target.value));
+                    }}
+                  />
                   {!tollAuto && (
                     <button
                       type="button"
@@ -298,32 +333,37 @@ export default function FreightRateCalculator() {
                         setTollAuto(true);
                         setTollInr(Math.round(distanceKm * currentPreset.tollPerKm));
                       }}
-                      className="text-[10px] text-primary hover:underline"
+                      className="hw-key hw-key-tone-indigo shrink-0 rounded-xl px-2.5 py-2 text-[11px] font-bold text-white"
                     >
                       Auto-sync
                     </button>
                   )}
-                </label>
-                <Input
-                  type="number"
-                  value={tollInr}
-                  onChange={(e) => {
-                    setTollAuto(false);
-                    setTollInr(Number(e.target.value));
-                  }}
-                />
+                </div>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Driver Batta &amp; Misc (₹)</label>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Driver Batta &amp; Misc (₹)</label>
                 <Input
                   type="number"
+                  className="tabular-nums"
                   value={driverAndMisc}
                   onChange={(e) => setDriverAndMisc(Number(e.target.value))}
                 />
               </div>
               <div>
-                <label className="mb-1 flex items-center justify-between text-xs font-semibold text-navy">
-                  <span>Trip Cycle Days (incl. TAT)</span>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                  Trip Cycle Days (incl. TAT)
+                </label>
+                <div className="flex items-center gap-2">
+                  <Input
+                    type="number"
+                    min={1}
+                    className="min-w-0 flex-1 tabular-nums"
+                    value={tripDays || ""}
+                    onChange={(e) => {
+                      setDaysAuto(false);
+                      setTripDays(Number(e.target.value));
+                    }}
+                  />
                   {!daysAuto && (
                     <button
                       type="button"
@@ -331,58 +371,53 @@ export default function FreightRateCalculator() {
                         setDaysAuto(true);
                         setTripDays(Math.max(1, Math.ceil(distanceKm / 350) + 1));
                       }}
-                      className="text-[10px] text-primary hover:underline"
+                      className="hw-key hw-key-tone-indigo shrink-0 rounded-xl px-2.5 py-2 text-[11px] font-bold text-white"
                     >
                       Auto-sync
                     </button>
                   )}
-                </label>
-                <Input
-                  type="number"
-                  min={1}
-                  value={tripDays || ""}
-                  onChange={(e) => {
-                    setDaysAuto(false);
-                    setTripDays(Number(e.target.value));
-                  }}
-                />
+                </div>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Standing Fixed Cost / Day (₹)
                 </label>
                 <Input
                   type="number"
+                  className="tabular-nums"
                   value={fixedPerDay}
                   onChange={(e) => setFixedPerDay(Number(e.target.value))}
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Empty Return Risk (%)</label>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Empty Return Risk (%)</label>
                 <Input
                   type="number"
                   min={0}
                   max={100}
+                  className="tabular-nums"
                   value={emptyReturnPct}
                   onChange={(e) => setEmptyReturnPct(Number(e.target.value))}
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-navy">Target Margin (%)</label>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Target Margin (%)</label>
                 <Input
                   type="number"
                   min={0}
                   max={40}
+                  className="tabular-nums"
                   value={marginPct}
                   onChange={(e) => setMarginPct(Number(e.target.value))}
                 />
               </div>
               <div className="sm:col-span-2">
-                <label className="mb-1 block text-xs font-semibold text-navy">
+                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Compare Incoming Quote (₹, Optional Reality Check)
                 </label>
                 <Input
                   type="number"
+                  className="tabular-nums"
                   placeholder="e.g. 54000 - check if quote is fair or below cost"
                   value={compareQuote}
                   onChange={(e) => setCompareQuote(e.target.value)}
@@ -391,122 +426,127 @@ export default function FreightRateCalculator() {
             </div>
           </div>
 
-          <div className="space-y-4 rounded-xl border border-navy/15 bg-slate-50 p-5">
-            <h2 className="font-heading text-lg font-bold text-navy">2. Indicative Rate Benchmark</h2>
+          <div className="hw-well space-y-4 rounded-2xl p-4 sm:p-5 lg:sticky lg:top-24">
+            <h2 className="font-heading text-lg font-bold text-slate-100">2. Indicative Rate Benchmark</h2>
 
-            <div className="rounded-lg bg-navy p-4 text-white">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-cyan">
+            <div className="hw-lcd-panel rounded-2xl p-4 text-white">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-sky-200/90">
                 Indicative Trip Rate Band
               </p>
-              <p className="mt-1 font-heading text-2xl font-bold">
+              <p className="mt-1 font-heading text-2xl font-bold tabular-nums">
                 ₹{Math.round(result.lowQuote).toLocaleString("en-IN")} – ₹
                 {Math.round(result.highQuote).toLocaleString("en-IN")}
               </p>
-              <p className="mt-1 text-xs text-white/75">
+              <p className="mt-1 text-xs text-slate-300 tabular-nums">
                 Midpoint cost-build: ₹{Math.round(result.midQuote).toLocaleString("en-IN")}
               </p>
             </div>
 
-            {result.quoteComparison && (
-              <div className="rounded-lg border border-border bg-white p-3.5 text-xs">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold uppercase text-navy">Quote Reality Check</span>
-                  <Badge
-                    variant={
-                      result.quoteComparison.verdict === "Below Cost"
-                        ? "destructive"
-                        : result.quoteComparison.verdict === "Fair Market Band"
-                          ? "default"
-                          : "secondary"
-                    }
-                  >
-                    {result.quoteComparison.verdict}
-                  </Badge>
+            {result.quoteComparison && (() => {
+              const VerdictIcon = verdictStyle.icon;
+              return (
+                <div className={`${verdictStyle.tile} rounded-2xl p-4 text-xs`}>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold uppercase tracking-wider text-slate-100">
+                      Quote Reality Check
+                    </span>
+                    <span className={`inline-flex items-center gap-1 font-bold ${verdictStyle.text}`}>
+                      <VerdictIcon size={14} />
+                      {result.quoteComparison.verdict}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 leading-relaxed text-slate-200 tabular-nums">
+                    Quote ₹{Number(compareQuote).toLocaleString("en-IN")} is{" "}
+                    <strong className="text-white">
+                      {result.quoteComparison.diffInr >= 0 ? "+" : ""}₹
+                      {Math.round(result.quoteComparison.diffInr).toLocaleString("en-IN")} (
+                      {result.quoteComparison.diffPct >= 0 ? "+" : ""}
+                      {result.quoteComparison.diffPct.toFixed(1)}%)
+                    </strong>{" "}
+                    vs. midpoint (implied operator margin:{" "}
+                    <strong className="text-white">{result.quoteComparison.impliedMarginPct.toFixed(1)}%</strong>).
+                  </p>
                 </div>
-                <p className="mt-1.5 text-navy/85">
-                  Quote ₹{Number(compareQuote).toLocaleString("en-IN")} is{" "}
-                  <strong>
-                    {result.quoteComparison.diffInr >= 0 ? "+" : ""}₹
-                    {Math.round(result.quoteComparison.diffInr).toLocaleString("en-IN")} (
-                    {result.quoteComparison.diffPct >= 0 ? "+" : ""}
-                    {result.quoteComparison.diffPct.toFixed(1)}%)
-                  </strong>{" "}
-                  vs. midpoint (implied operator margin:{" "}
-                  <strong>{result.quoteComparison.impliedMarginPct.toFixed(1)}%</strong>).
-                </p>
-              </div>
-            )}
+              );
+            })()}
 
             <div className="grid grid-cols-3 gap-2.5 text-center">
-              <div className="rounded-lg bg-white p-3 shadow-sm">
-                <p className="text-[10px] font-medium uppercase text-muted-foreground">₹ / km</p>
-                <p className="mt-1 font-heading text-lg font-bold text-navy">
+              <div className="hw-meter-indigo rounded-2xl p-3">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-300">₹ / km</p>
+                <p className="mt-1 font-heading text-lg font-bold text-white tabular-nums">
                   ₹{result.ratePerKm.toFixed(1)}
                 </p>
               </div>
-              <div className="rounded-lg bg-white p-3 shadow-sm">
-                <p className="text-[10px] font-medium uppercase text-muted-foreground">₹ / MT</p>
-                <p className="mt-1 font-heading text-lg font-bold text-navy">
+              <div className="hw-meter-sky rounded-2xl p-3">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-300">₹ / MT</p>
+                <p className="mt-1 font-heading text-lg font-bold text-white tabular-nums">
                   ₹{Math.round(result.ratePerMt).toLocaleString("en-IN")}
                 </p>
               </div>
-              <div className="rounded-lg bg-white p-3 shadow-sm">
-                <p className="text-[10px] font-medium uppercase text-muted-foreground">PTKM</p>
-                <p className="mt-1 font-heading text-lg font-bold text-navy">₹{result.ptkm.toFixed(2)}</p>
+              <div className="hw-meter-emerald rounded-2xl p-3">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-300">PTKM</p>
+                <p className="mt-1 font-heading text-lg font-bold text-white tabular-nums">
+                  ₹{result.ptkm.toFixed(2)}
+                </p>
               </div>
             </div>
 
             {/* Visual Stacked Cost-Share Bar */}
-            <div className="rounded-lg bg-white p-4 shadow-sm space-y-2.5">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-navy">
+            <div className="hw-module space-y-3 rounded-2xl p-4">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
                 Cost Stack Share (%)
               </p>
-              <div className="flex h-3 w-full overflow-hidden rounded-full bg-slate-200">
-                <div className="bg-navy" style={{ width: `${shares.diesel}%` }} title="Diesel" />
-                <div className="bg-sky-500" style={{ width: `${shares.tollCrew}%` }} title="Toll & Crew" />
+              <div className="hw-well flex h-3.5 w-full overflow-hidden rounded-full p-0.5">
+                <div className="bg-slate-200 rounded-l-full" style={{ width: `${shares.diesel}%` }} title="Diesel" />
+                <div className="bg-sky-400/70" style={{ width: `${shares.tollCrew}%` }} title="Toll & Crew" />
                 <div className="bg-slate-500" style={{ width: `${shares.fixed}%` }} title="Fixed EMI" />
-                <div className="bg-amber-500" style={{ width: `${shares.empty}%` }} title="Empty Return" />
-                <div className="bg-emerald-600" style={{ width: `${shares.margin}%` }} title="Margin" />
+                <div className="bg-slate-600" style={{ width: `${shares.empty}%` }} title="Empty Return" />
+                <div className="bg-emerald-400/70 rounded-r-full" style={{ width: `${shares.margin}%` }} title="Margin" />
               </div>
 
-              <div className="space-y-1.5 text-xs">
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">
-                    ● Diesel Fuel ({shares.diesel.toFixed(0)}%)
+              <div className="grid grid-cols-1 gap-x-5 gap-y-2 text-xs tabular-nums sm:grid-cols-2">
+                <div className="flex justify-between gap-2">
+                  <span className="flex items-center gap-1.5 text-slate-200">
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-slate-200" />
+                    Diesel Fuel ({shares.diesel.toFixed(0)}%)
                   </span>
-                  <strong className="text-navy">
+                  <strong className="text-white">
                     ₹{Math.round(result.dieselCost).toLocaleString("en-IN")}
                   </strong>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">
-                    ● FASTag Toll + Driver/Misc ({shares.tollCrew.toFixed(0)}%)
+                <div className="flex justify-between gap-2">
+                  <span className="flex items-center gap-1.5 text-slate-200">
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-sky-400/70" />
+                    Toll + Crew ({shares.tollCrew.toFixed(0)}%)
                   </span>
-                  <strong className="text-navy">
+                  <strong className="text-white">
                     ₹{Math.round(result.tollAndCrew).toLocaleString("en-IN")}
                   </strong>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">
-                    ● Standing Fixed Cost ({tripDays}d · {shares.fixed.toFixed(0)}%)
+                <div className="flex justify-between gap-2">
+                  <span className="flex items-center gap-1.5 text-slate-200">
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-slate-500" />
+                    Fixed ({tripDays}d · {shares.fixed.toFixed(0)}%)
                   </span>
-                  <strong className="text-navy">
+                  <strong className="text-white">
                     ₹{Math.round(result.fixedCost).toLocaleString("en-IN")}
                   </strong>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">
-                    ● Empty Return Buffer ({emptyReturnPct}% · {shares.empty.toFixed(0)}%)
+                <div className="flex justify-between gap-2">
+                  <span className="flex items-center gap-1.5 text-slate-200">
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-slate-600" />
+                    Empty Buffer ({shares.empty.toFixed(0)}%)
                   </span>
-                  <strong className="text-navy">
+                  <strong className="text-white">
                     ₹{Math.round(result.emptyReturnBuffer).toLocaleString("en-IN")}
                   </strong>
                 </div>
-                <div className="flex justify-between border-t pt-1.5">
-                  <span className="text-muted-foreground">
-                    ● Operator Margin ({marginPct}% · {shares.margin.toFixed(0)}%)
+                <div className="flex justify-between gap-2 border-t border-slate-700 pt-2 sm:col-span-2">
+                  <span className="flex items-center gap-1.5 font-semibold text-slate-100">
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400/70" />
+                    Operator Margin ({marginPct}% · {shares.margin.toFixed(0)}%)
                   </span>
-                  <strong className="text-emerald-700">
+                  <strong className="text-emerald-300">
                     ₹{Math.round(result.marginInr).toLocaleString("en-IN")}
                   </strong>
                 </div>
@@ -515,34 +555,33 @@ export default function FreightRateCalculator() {
 
             <Link
               to={profitHandoffUrl}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+              className="hw-key flex min-h-[42px] items-center justify-between rounded-xl px-4 py-2 text-xs font-bold text-slate-100 hover:text-white"
             >
-              Analyze Net Fleet Profit &amp; Broker Cut on this Trip <ArrowRight size={13} />
+              <span>Analyze Net Fleet Profit &amp; Broker Cut on this Trip</span>
+              <ArrowRight size={14} />
             </Link>
           </div>
         </div>
 
         {/* Collapsible Indian Truck GVW & Payload Model Picker */}
         <div className="pt-1">
-          <Button
+          <button
             type="button"
-            variant="outline"
-            size="sm"
-            className="text-xs font-semibold text-navy"
+            className="hw-key inline-flex min-h-[40px] items-center rounded-xl px-4 py-2 text-xs font-bold text-slate-100"
             onClick={() => setShowTruckDirectory((prev) => !prev)}
           >
-            <Truck size={14} className="mr-1.5 text-primary" />
+            <Truck size={14} className="mr-2 text-slate-300" />
             {showTruckDirectory
               ? "Hide Indian Truck GVW & Model Directory"
               : "Browse Indian Truck Models & GVW to Auto-Fill Payload"}
             {showTruckDirectory ? (
-              <ChevronUp size={14} className="ml-1.5" />
+              <ChevronUp size={14} className="ml-2" />
             ) : (
-              <ChevronDown size={14} className="ml-1.5" />
+              <ChevronDown size={14} className="ml-2" />
             )}
-          </Button>
+          </button>
           {showTruckDirectory && (
-            <div className="mt-3">
+            <div className="mt-4">
               <TruckMasterBrowser
                 title="Select an Indian Truck Model to Auto-Fill Class & Payload"
                 onSelectTruck={handleSelectMasterTruck}

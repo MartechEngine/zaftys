@@ -686,6 +686,356 @@ All colors MUST be HSL.
   filter: brightness(1.06);
 }
 
+/* ── Dark Matte Extra-3D Neumorphic Hardware System (Strictly inside .hw-tool-housing) ── */
+.hw-workbench-canvas {
+  color-scheme: dark;
+  color: #f1f5f9;
+  background-color: #141923;
+}
+
+.hw-speaker-grille {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #05070b 0px,
+    #05070b 3px,
+    rgba(255, 255, 255, 0.11) 3px,
+    rgba(255, 255, 255, 0.11) 4px,
+    transparent 4px,
+    transparent 7px
+  );
+}
+
+.hw-chassis {
+  background: linear-gradient(150deg, #212838 0%, #161c27 55%, #11161f 100%);
+  border: 1px solid #354157;
+  border-top-color: #465570;
+  border-bottom: 5px solid #080b11;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.14),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.55),
+    -4px -4px 10px rgba(255, 255, 255, 0.035),
+    8px 14px 26px rgba(0, 0, 0, 0.78);
+}
+
+/* Outer dark 3D neumorphic hardware console sitting on light Silver & Navy page */
+.hw-tool-housing {
+  background-color: #151b26;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0),
+    linear-gradient(155deg, #222a3a 0%, #171d29 45%, #10141d 100%);
+  background-size: 14px 14px, 100% 100%;
+  border: 1px solid #354259;
+  border-top-color: #485876;
+  border-bottom: 8px solid #070a10;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.17),
+    inset -2px -2px 6px rgba(0, 0, 0, 0.58),
+    0 26px 52px -12px rgba(13, 30, 58, 0.48),
+    0 10px 22px -6px rgba(13, 30, 58, 0.28);
+}
+
+.hw-card {
+  background: linear-gradient(145deg, #242c3d 0%, #171d29 100%);
+  border: 1px solid #354258;
+  border-top-color: #455570;
+  border-bottom: 4px solid #090c12;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.12),
+    -3px -3px 8px rgba(255, 255, 255, 0.04),
+    6px 10px 20px rgba(0, 0, 0, 0.72);
+  transition:
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 150ms ease;
+}
+
+.hw-card:hover {
+  transform: translateY(-2px);
+  border-color: #536585;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.18),
+    -4px -4px 10px rgba(255, 255, 255, 0.055),
+    8px 14px 26px rgba(0, 0, 0, 0.8);
+}
+
+.hw-card:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.65),
+    0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.hw-module {
+  background: linear-gradient(145deg, #222a3a 0%, #171d29 62%, #131823 100%);
+  border: 1px solid #334056;
+  border-top-color: #42516c;
+  border-bottom: 4px solid #090c12;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.13),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.45),
+    -3px -3px 8px rgba(255, 255, 255, 0.045),
+    6px 10px 20px rgba(0, 0, 0, 0.72);
+}
+
+/* Sleek Monochrome Dark Matte Hardware Readout Plates (Subtle Semantic Hairlines Only) */
+.hw-meter-orange,
+.hw-meter-sky,
+.hw-meter-indigo,
+.hw-meter-teal,
+.hw-meter-violet {
+  background: linear-gradient(145deg, #212836 0%, #141923 100%);
+  border: 1px solid #333e52;
+  border-top-color: #46546e;
+  border-bottom: 4px solid #080b10;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.12),
+    -2px -2px 6px rgba(255, 255, 255, 0.03),
+    5px 8px 16px rgba(0, 0, 0, 0.72);
+}
+
+.hw-meter-amber {
+  background: linear-gradient(145deg, #222732 0%, #151820 100%);
+  border: 1px solid #44474e;
+  border-top: 2px solid rgba(251, 191, 36, 0.55);
+  border-bottom: 4px solid #080a0e;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.10),
+    -2px -2px 6px rgba(255, 255, 255, 0.03),
+    5px 8px 16px rgba(0, 0, 0, 0.72);
+}
+
+.hw-meter-rose {
+  background: linear-gradient(145deg, #24222c 0%, #16151d 100%);
+  border: 1px solid #4c3b46;
+  border-top: 2px solid rgba(251, 113, 133, 0.55);
+  border-bottom: 4px solid #08090d;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.10),
+    -2px -2px 6px rgba(255, 255, 255, 0.03),
+    5px 8px 16px rgba(0, 0, 0, 0.72);
+}
+
+.hw-meter-emerald {
+  background: linear-gradient(145deg, #1d272a 0%, #13191d 100%);
+  border: 1px solid #344a48;
+  border-top: 2px solid rgba(52, 211, 153, 0.52);
+  border-bottom: 4px solid #080b0d;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.10),
+    -2px -2px 6px rgba(255, 255, 255, 0.03),
+    5px 8px 16px rgba(0, 0, 0, 0.72);
+}
+
+/* Deep Recessed Dark Neumorphic Keywells & Switch Cavities */
+.hw-well {
+  background: linear-gradient(145deg, #090c12 0%, #101622 100%);
+  border: 1px solid #293448;
+  box-shadow:
+    inset 4px 5px 12px rgba(0, 0, 0, 0.92),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.045),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Machined Anodized Icon Sockets */
+.hw-icon-bezel-orange,
+.hw-icon-bezel-sky,
+.hw-icon-bezel-amber,
+.hw-icon-bezel-rose,
+.hw-icon-bezel-indigo,
+.hw-icon-bezel-teal,
+.hw-icon-bezel-violet,
+.hw-icon-bezel-emerald {
+  background: linear-gradient(180deg, #47556d 0%, #242d3d 100%);
+  border: 1px solid #647491;
+  border-bottom: 4px solid #0d121c;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.35), 0 6px 14px rgba(0, 0, 0, 0.65);
+}
+
+/* Extra-3D Tactile Sculpted Hardware Keycaps (Deep 5px Skirt & Dual Shadow) */
+.hw-key {
+  background: linear-gradient(160deg, #323b4d 0%, #202735 100%);
+  color: #f8fafc;
+  border: 1px solid #45526b;
+  border-top-color: #596987;
+  border-bottom: 5px solid #090c12;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.22),
+    -2px -2px 5px rgba(255, 255, 255, 0.04),
+    0 7px 14px rgba(0, 0, 0, 0.72);
+  transition:
+    transform 110ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 110ms ease,
+    filter 110ms ease;
+}
+
+.hw-key:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: linear-gradient(160deg, #3b465c 0%, #262e3f 100%);
+  border-color: #5c6d8c;
+}
+
+.hw-key:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6), 0 2px 4px rgba(0, 0, 0, 0.55);
+}
+
+.hw-key-navy {
+  background: linear-gradient(160deg, #3b557d 0%, #203252 100%);
+  color: #ffffff;
+  border: 1px solid #5574a3;
+  border-top-color: #7798c9;
+  border-bottom: 5px solid #091221;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+    0 7px 14px rgba(0, 0, 0, 0.72);
+  transition: transform 110ms ease, filter 110ms ease;
+}
+
+.hw-key-navy:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.hw-key-navy:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+.hw-key-accent {
+  background: linear-gradient(160deg, #5277ab 0%, #2f4d7a 100%);
+  color: #ffffff;
+  border: 1px solid #7297cc;
+  border-top-color: #9bbbe8;
+  border-bottom: 5px solid #0f1d33;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.35),
+    0 7px 16px rgba(0, 0, 0, 0.72);
+  transition: transform 110ms ease, filter 110ms ease;
+}
+
+.hw-key-accent:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+}
+
+.hw-key-accent:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+/* Unified Understated Satin Steel-Cobalt Active Keycaps */
+.hw-key-tone-orange,
+.hw-key-tone-sky,
+.hw-key-tone-amber,
+.hw-key-tone-rose,
+.hw-key-tone-indigo,
+.hw-key-tone-teal,
+.hw-key-tone-violet,
+.hw-key-tone-emerald {
+  background: linear-gradient(160deg, #4e6994 0%, #2d4266 100%);
+  color: #ffffff;
+  border: 1px solid #6e8ab8;
+  border-top-color: #93b0de;
+  border-bottom: 5px solid #0d1524;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.32), 0 7px 14px rgba(0, 0, 0, 0.72);
+  transition: transform 110ms ease, filter 110ms ease;
+}
+
+.hw-key-tone-orange:hover:not(:disabled),
+.hw-key-tone-sky:hover:not(:disabled),
+.hw-key-tone-amber:hover:not(:disabled),
+.hw-key-tone-rose:hover:not(:disabled),
+.hw-key-tone-indigo:hover:not(:disabled),
+.hw-key-tone-teal:hover:not(:disabled),
+.hw-key-tone-violet:hover:not(:disabled),
+.hw-key-tone-emerald:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.hw-key-tone-orange:active:not(:disabled),
+.hw-key-tone-sky:active:not(:disabled),
+.hw-key-tone-amber:active:not(:disabled),
+.hw-key-tone-rose:active:not(:disabled),
+.hw-key-tone-indigo:active:not(:disabled),
+.hw-key-tone-teal:active:not(:disabled),
+.hw-key-tone-violet:active:not(:disabled),
+.hw-key-tone-emerald:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+/* Backlit Pitch-Black OLED Display Glass */
+.hw-lcd-panel {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 38%),
+    linear-gradient(180deg, #05080d 0%, #0a111c 65%, #05070c 100%);
+  border: 2px solid #2d3c54;
+  box-shadow:
+    inset 0 5px 18px rgba(0, 0, 0, 0.94),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 2px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Sunken Dark Calibrated Instrument Inputs with High-Contrast Text */
+.hw-input,
+.hw-workbench-canvas input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]),
+.hw-workbench-canvas select,
+.hw-workbench-canvas textarea {
+  background-color: #0a0f18 !important;
+  border: 1px solid #3a475f !important;
+  box-shadow:
+    inset 3px 3px 8px rgba(0, 0, 0, 0.85),
+    inset -1px -1px 3px rgba(255, 255, 255, 0.04),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #f8fafc !important;
+  transition: box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.hw-workbench-canvas input::placeholder,
+.hw-workbench-canvas textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+.hw-workbench-canvas input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]):focus,
+.hw-workbench-canvas select:focus,
+.hw-workbench-canvas textarea:focus {
+  outline: none;
+  border-color: #60a5fa !important;
+  box-shadow:
+    inset 3px 3px 8px rgba(0, 0, 0, 0.85),
+    0 0 0 3px rgba(96, 165, 250, 0.28);
+}
+
+/* Physical Paper / Logo Preview Safety Inside Dark Hardware Workbench */
+#lr-print-sheet .lr-print-page,
+.hw-paper-stage {
+  color-scheme: light;
+}
+
+@media print {
+  html,
+  body,
+  .hw-workbench-canvas {
+    color-scheme: light !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0b192c !important;
+  }
+
+  .hw-chassis,
+  .hw-card,
+  .hw-module,
+  .hw-well,
+  .hw-lcd-panel {
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+  }
+}
+
 /* Clean A4/A5 print isolation for Free Tools (LR / Bilty PDF Generator) */
 @media print {
   @page {

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Check, Copy, MessageCircle, RotateCcw } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
 
 type ToolActionBarProps = {
@@ -14,7 +13,7 @@ type ToolActionBarProps = {
 };
 
 /**
- * Shared utility action bar for all /free-tools/* calculators.
+ * Shared neumorphic utility action bar for all /free-tools/* calculators.
  * Provides 1-click Copy Summary, WhatsApp Share, and Reset with GA4 tracking.
  */
 export function ToolActionBar({
@@ -52,25 +51,35 @@ export function ToolActionBar({
 
   return (
     <div className={`flex flex-wrap items-center gap-2 print:hidden ${className}`}>
-      <Button type="button" variant="outline" size="sm" onClick={handleCopy} className="h-8 text-xs">
-        {copied ? <Check size={13} className="mr-1.5 text-emerald-600" /> : <Copy size={13} className="mr-1.5" />}
-        {copied ? "Copied" : copyLabel}
-      </Button>
-      <Button
+      <button
         type="button"
-        variant="outline"
-        size="sm"
-        onClick={handleWhatsApp}
-        className="h-8 border-emerald-600/30 text-xs text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800"
+        onClick={handleCopy}
+        className="hw-key inline-flex min-h-[38px] items-center whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-semibold text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
       >
-        <MessageCircle size={13} className="mr-1.5" />
+        {copied ? (
+          <Check size={13} className="mr-1.5 text-emerald-300" />
+        ) : (
+          <Copy size={13} className="mr-1.5 text-slate-300" />
+        )}
+        {copied ? "Copied" : copyLabel}
+      </button>
+      <button
+        type="button"
+        onClick={handleWhatsApp}
+        className="hw-key inline-flex min-h-[38px] items-center whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-semibold text-slate-100 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+      >
+        <MessageCircle size={13} className="mr-1.5 text-slate-300" />
         {whatsappLabel}
-      </Button>
+      </button>
       {onReset && (
-        <Button type="button" variant="ghost" size="sm" onClick={handleReset} className="h-8 text-xs text-muted-foreground">
-          <RotateCcw size={13} className="mr-1.5" />
+        <button
+          type="button"
+          onClick={handleReset}
+          className="hw-key inline-flex min-h-[38px] items-center whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-medium text-slate-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+        >
+          <RotateCcw size={13} className="mr-1.5 text-slate-300" />
           {resetLabel}
-        </Button>
+        </button>
       )}
     </div>
   );

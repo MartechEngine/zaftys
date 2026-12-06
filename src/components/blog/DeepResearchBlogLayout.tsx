@@ -1,7 +1,7 @@
 /** Deep-researched Blog Template  -  research dossier surface (distinct from Basics). */
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CTAGroup } from "@/components/CTAGroup";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
@@ -220,6 +220,7 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
   const { previous, next } = adjacentPosts(post);
   const toc = buildToc(post);
   const chapterCount = post.sections.length;
+  const firstChapterId = post.sections[0] ? sectionAnchor(post.sections[0].heading) : undefined;
   const midAfterIndex = midArticleInsertAfterIndex(post.sections.length);
   const activeId = useActiveHash(toc.map((item) => item.id));
 
@@ -227,8 +228,8 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
     <DeepResearchExhibitProvider>
       <div className="deep-research-blog min-w-0">
         <header className="deep-masthead text-white">
-          <div className="container mx-auto container-padding max-w-7xl pb-16 pt-28 md:pb-20 md:pt-32">
-            <nav aria-label="Breadcrumb" className="mb-8 text-sm text-white/65">
+          <div className="container mx-auto container-padding max-w-7xl pb-16 pt-24 md:pb-20 md:pt-28">
+            <nav aria-label="Breadcrumb" className="mb-5 text-xs sm:text-sm text-white/65">
               <ol className="flex flex-wrap items-center gap-2">
                 <li>
                   <Link to="/" className="transition-colors hover:text-white">
@@ -246,61 +247,91 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
               </ol>
             </nav>
 
-            <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-              <div>
-                <div className="mb-5 flex flex-wrap items-center gap-3 text-sm text-white/70">
-                  <span className="rounded border border-cyan/50 bg-white/5 px-2.5 py-1 text-[10px] font-heading font-bold uppercase tracking-widest text-cyan">
-                    Deep research
-                  </span>
-                  <span className="rounded border border-white/20 px-2.5 py-1 text-[10px] font-heading font-bold uppercase tracking-widest text-white/80">
-                    {blogCategoryLabels[post.category]}
-                  </span>
-                  <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>
-                  {post.updatedAt && post.updatedAt !== post.publishedAt ? (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <time dateTime={post.updatedAt}>Updated {formatPostDate(post.updatedAt)}</time>
-                    </>
-                  ) : null}
-                  <span aria-hidden="true">·</span>
-                  <span>{post.readMinutes} min</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{chapterCount} chapters</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{post.author}</span>
-                </div>
-                <h1 className="max-w-3xl break-words text-3xl font-heading font-bold leading-tight normal-case tracking-normal text-white md:text-4xl lg:text-[2.75rem]">
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5 border-y border-white/10 py-3 text-xs sm:text-sm text-white/75">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="rounded border border-cyan/50 bg-cyan/10 px-2.5 py-0.5 text-[10px] font-heading font-bold uppercase tracking-widest text-cyan">
+                  Deep research
+                </span>
+                <span className="rounded border border-white/20 bg-white/5 px-2.5 py-0.5 text-[10px] font-heading font-bold uppercase tracking-widest text-white/85">
+                  {blogCategoryLabels[post.category]}
+                </span>
+                <time dateTime={post.publishedAt} className="text-white/75">
+                  {formatPostDate(post.publishedAt)}
+                </time>
+                {post.updatedAt && post.updatedAt !== post.publishedAt ? (
+                  <>
+                    <span aria-hidden="true" className="text-white/40">·</span>
+                    <time dateTime={post.updatedAt} className="text-white/75">
+                      Updated {formatPostDate(post.updatedAt)}
+                    </time>
+                  </>
+                ) : null}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 text-white/70">
+                <span>{post.readMinutes} min read</span>
+                <span aria-hidden="true" className="text-white/40">·</span>
+                <span>{chapterCount} chapters</span>
+                <span aria-hidden="true" className="text-white/40">·</span>
+                <span className="font-medium text-white/90">{post.author}</span>
+              </div>
+            </div>
+
+            <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:gap-12">
+              <div className="min-w-0">
+                <h1 className="max-w-3xl break-words text-3xl font-heading font-bold leading-[1.12] normal-case tracking-normal text-white md:text-4xl lg:text-[2.65rem]">
                   {post.title}
                 </h1>
-                {post.subtitle ? (
-                  <p className="mt-4 max-w-2xl text-sm font-medium leading-relaxed text-cyan">{post.subtitle}</p>
-                ) : null}
-                {post.tags && post.tags.length > 0 ? (
-                  <ul aria-label="Article topics" className="mt-4 flex flex-wrap gap-2">
-                    {post.tags.map((tag) => (
-                      <li
-                        key={tag}
-                        className="rounded-full border border-white/20 bg-white/5 px-3 py-1 text-[11px] font-semibold text-white/80"
-                      >
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 md:text-lg">{post.summary}</p>
+                <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 md:text-[1.0625rem]">
+                  {post.summary}
+                </p>
+
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  {firstChapterId ? (
+                    <a
+                      href={`#${firstChapterId}`}
+                      className="inline-flex items-center gap-2 rounded-lg bg-cyan px-4 py-2.5 text-xs font-heading font-bold uppercase tracking-wider text-navy transition-colors hover:bg-cyan/90"
+                    >
+                      Start reading <ArrowDown size={14} />
+                    </a>
+                  ) : null}
+                  <a
+                    href="#faqs"
+                    className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-xs font-heading font-semibold uppercase tracking-wider text-white/85 transition-colors hover:border-cyan/50 hover:text-cyan"
+                  >
+                    Jump to FAQs
+                  </a>
+                </div>
               </div>
 
               {post.heroImage ? (
-                <div className="relative overflow-hidden rounded-xl border border-white/15 shadow-2xl shadow-black/30">
-                  <ResponsiveImage
-                    src={post.heroImage}
-                    alt={post.heroAlt ?? `${post.title} | ZAFTYS Blog`}
-                    aspectRatio={post.heroAspectRatio ?? "4/3"}
-                    objectFit="cover"
-                    priority
-                    className="rounded-none"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1C36]/50 to-transparent" />
+                <div className="overflow-hidden rounded-2xl border border-white/15 bg-white/[0.04] shadow-2xl shadow-black/35">
+                  <div className="relative">
+                    <ResponsiveImage
+                      src={post.heroImage}
+                      alt={post.heroAlt ?? `${post.title} | ZAFTYS Blog`}
+                      aspectRatio={post.heroAspectRatio ?? "16/10"}
+                      objectFit="cover"
+                      priority
+                      className="rounded-none"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071427]/65 via-transparent to-transparent" />
+                  </div>
+                  {post.subtitle ? (
+                    <div className="border-t border-white/10 bg-[#071427]/90 px-5 py-4">
+                      <p className="text-[10px] font-heading font-bold uppercase tracking-widest text-cyan">
+                        Inside this research · {chapterCount} chapters
+                      </p>
+                      <p className="mt-1.5 text-xs leading-relaxed text-white/80">{post.subtitle}</p>
+                    </div>
+                  ) : null}
+                </div>
+              ) : post.subtitle ? (
+                <div className="rounded-2xl border border-white/15 bg-[#071427]/80 p-6">
+                  <p className="text-[10px] font-heading font-bold uppercase tracking-widest text-cyan">
+                    Inside this research · {chapterCount} chapters
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-white/85">{post.subtitle}</p>
                 </div>
               ) : null}
             </div>
@@ -538,6 +569,23 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                   </p>
                   {post.reviewNote ? (
                     <p className="mt-3 max-w-3xl text-sm leading-relaxed text-navy/70">{post.reviewNote}</p>
+                  ) : null}
+                  {post.tags && post.tags.length > 0 ? (
+                    <div className="mt-5 border-t border-navy/10 pt-4">
+                      <p className="mb-2.5 text-[10px] font-heading font-bold uppercase tracking-widest text-navy/50">
+                        Topics covered
+                      </p>
+                      <ul aria-label="Article topics" className="flex flex-wrap gap-1.5">
+                        {post.tags.map((tag) => (
+                          <li
+                            key={tag}
+                            className="rounded-full border border-navy/15 bg-surface px-2.5 py-1 text-[11px] font-medium text-navy/75"
+                          >
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   ) : null}
                 </aside>
 

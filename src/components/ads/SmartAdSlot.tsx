@@ -24,14 +24,107 @@ const minHeightBySlot: Record<AdSlotId, string> = {
 };
 
 /**
+ * Staggered start offset, subtle playback-rate drift, and start delay per slot so
+ * multiple looping video ads on the same page never transition frames in lockstep.
+ */
+const videoPhaseBySlot: Record<
+  AdSlotId,
+  { startFraction: number; playbackRate: number; startDelayMs: number }
+> = {
+  post_answer: { startFraction: 0.0, playbackRate: 1.0, startDelayMs: 0 },
+  sidebar: { startFraction: 0.27, playbackRate: 0.93, startDelayMs: 450 },
+  sidebar_1: { startFraction: 0.27, playbackRate: 0.93, startDelayMs: 450 },
+  sidebar_2: { startFraction: 0.61, playbackRate: 1.07, startDelayMs: 950 },
+  sidebar_3: { startFraction: 0.43, playbackRate: 0.96, startDelayMs: 1400 },
+  mid_card: { startFraction: 0.78, playbackRate: 1.04, startDelayMs: 700 },
+};
+
+/**
  * Zone B monetization & house-CTA slot with fixed CLS min-height reservation.
  * Mobile: always inline in-flow (never fixed/stuck at screen bottom).
  * STRICTLY for Zone B (/free-tools/*, /resources, /blog/*, /reports/*). Never render on Zone A.
  */
 export function SmartAdSlot({ slotId, className, compact = false }: SmartAdSlotProps) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [isSmUp, setIsSmUp] = useState(() =>
+    typeof window !== "undefined" ? window.matchMedia("(min-width: 640px)").matches : true,
+  );
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : false,
+  );
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const smMq = window.matchMedia("(min-width: 640px)");
+    const rmMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onSmChange = () => setIsSmUp(smMq.matches);
+    const onRmChange = () => setPrefersReducedMotion(rmMq.matches);
+    smMq.addEventListener("change", onSmChange);
+    rmMq.addEventListener("change", onRmChange);
+    return () => {
+      smMq.removeEventListener("change", onSmChange);
+      rmMq.removeEventListener("change", onRmChange);
+    };
+  }, []);
+
   const config = adSlotsConfig[slotId];
   const creative = config.mode === "sponsor" && config.sponsor ? config.sponsor : config.house;
   const sidebar = isSidebarSlot(slotId) || compact;
+  const useCardOnly = isSidebarSlot(slotId) && !className?.includes("min-h-[215px]");
+  const useCardAspectVideo = useCardOnly || !isSmUp;
+  const activeVideoSrc =
+    creative.media?.kind === "video"
+      ? useCardAspectVideo
+        ? creative.media.cardSrc
+        : creative.media.wideSrc
+      : undefined;
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !activeVideoSrc) return;
+
+    const phase = videoPhaseBySlot[slotId];
+    let delayTimer: number | undefined;
+    let initialized = false;
+
+    const applyPhaseAndPlay = () => {
+      if (initialized) return;
+      initialized = true;
+      video.playbackRate = phase.playbackRate;
+      if (Number.isFinite(video.duration) && video.duration > 0 && phase.startFraction > 0) {
+        try {
+          video.currentTime = video.duration * phase.startFraction;
+        } catch {
+          // Ignore seek errors on unbuffered streams
+        }
+      }
+      if (prefersReducedMotion) {
+        video.pause();
+        return;
+      }
+      if (phase.startDelayMs > 0) {
+        video.pause();
+        delayTimer = window.setTimeout(() => {
+          video.play().catch(() => {});
+        }, phase.startDelayMs);
+      } else {
+        video.play().catch(() => {});
+      }
+    };
+
+    if (video.readyState >= 1) {
+      applyPhaseAndPlay();
+    } else {
+      video.addEventListener("loadedmetadata", applyPhaseAndPlay, { once: true });
+    }
+
+    return () => {
+      video.removeEventListener("loadedmetadata", applyPhaseAndPlay);
+      if (delayTimer !== undefined) window.clearTimeout(delayTimer);
+    };
+  }, [activeVideoSrc, slotId, prefersReducedMotion]);
   const label =
     config.mode === "adsense"
       ? "Advertisement"
@@ -76,16 +169,21 @@ export function SmartAdSlot({ slotId, className, compact = false }: SmartAdSlotP
   // Full-bleed clickable image / animated WebP / GIF / silent video banner (no extra text or CTA button)
   if (creative.media) {
     const { media } = creative;
-    const useCardOnly = isSidebarSlot(slotId) && !className?.includes("min-h-[215px]");
+    const activePosterSrc = useCardAspectVideo ? media.posterCardSrc : media.posterWideSrc;
+
     const mediaNode =
       media.kind === "video" ? (
         <video
-          src={useCardOnly ? media.cardSrc : media.wideSrc}
-          poster={useCardOnly ? media.posterCardSrc : media.posterWideSrc}
-          autoPlay
+          ref={videoRef}
+          key={activeVideoSrc}
+          src={activeVideoSrc}
+          poster={activePosterSrc}
+          width={useCardAspectVideo ? 720 : 1456}
+          height={useCardAspectVideo ? 540 : 200}
           loop
           muted
           playsInline
+          preload="metadata"
           aria-label={media.alt}
           className="block h-full w-full object-cover"
         />
@@ -93,11 +191,11 @@ export function SmartAdSlot({ slotId, className, compact = false }: SmartAdSlotP
         <img
           src={media.cardSrc}
           alt={media.alt}
-          width={600}
-          height={500}
+          width={1200}
+          height={900}
           loading="lazy"
           decoding="async"
-          className="block h-full w-full object-cover"
+          className="ad-media-animate block h-full w-full object-cover"
         />
       ) : (
         <picture className="block h-full w-full">
@@ -109,7 +207,7 @@ export function SmartAdSlot({ slotId, className, compact = false }: SmartAdSlotP
             height={200}
             loading="lazy"
             decoding="async"
-            className="block h-full w-full object-cover"
+            className="ad-media-animate block h-full w-full object-cover"
           />
         </picture>
       );
@@ -127,6 +225,14 @@ export function SmartAdSlot({ slotId, className, compact = false }: SmartAdSlotP
       </span>
     );
 
+    const sheenOverlay =
+      media.kind === "image" ? (
+        <span
+          aria-hidden="true"
+          className="ad-sheen-sweep pointer-events-none absolute inset-y-0 left-0 z-[5] w-1/3"
+        />
+      ) : null;
+
     return creative.external ? (
       <a
         href={creative.href}
@@ -137,6 +243,7 @@ export function SmartAdSlot({ slotId, className, compact = false }: SmartAdSlotP
         className={frameClasses}
       >
         {microBadge}
+        {sheenOverlay}
         {mediaNode}
       </a>
     ) : (
@@ -147,6 +254,7 @@ export function SmartAdSlot({ slotId, className, compact = false }: SmartAdSlotP
         className={frameClasses}
       >
         {microBadge}
+        {sheenOverlay}
         {mediaNode}
       </Link>
     );
@@ -203,7 +311,7 @@ export function SidebarAdStack({ className }: { className?: string }) {
   return (
     <div
       aria-label="Sponsored sidebar placements"
-      className={cn("hidden xl:block space-y-3", className)}
+      className={cn("hidden lg:block space-y-3", className)}
     >
       <SmartAdSlot slotId="sidebar_1" compact />
       <SmartAdSlot slotId="sidebar_2" compact />
@@ -442,7 +550,7 @@ export function MobileHorizontalAdCarousel({
       aria-label="Sponsored highlights carousel"
       className={cn(
         "my-7 rounded-2xl border border-navy/15 bg-slate-50/90 p-3.5 shadow-sm",
-        visibility === "mobile" && "xl:hidden",
+        visibility === "mobile" && "lg:hidden",
         className,
       )}
     >
