@@ -1,125 +1,61 @@
 ﻿import { Link, useParams } from "react-router-dom";
-import { ArrowRight, Building2, Check, FileText, GitBranch, Truck } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Building2,
+  Calculator,
+  Check,
+  Factory,
+  FileText,
+  GitBranch,
+  MapPin,
+  Route,
+  Sparkles,
+  Truck,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import SEO from "@/components/SEO";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { IntelligenceProductShot } from "@/components/intelligence/IntelligenceVisuals";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { TranZfortAppCta } from "@/components/TranZfortAppCta";
 import { pageSeo } from "@/lib/page-seo";
 import { paths, useCasePath } from "@/lib/site-paths";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import {
+  stackComparisonRows,
+  useCaseList,
+  type UseCaseDef,
+} from "@/lib/use-cases-data";
 
-type UseCaseDef = {
-  slug: string;
-  title: string;
-  seoTitle: string;
-  seoDescription: string;
-  eyebrow: string;
-  summary: string;
-  hubs: string;
-  pains: readonly string[];
-  solutions: readonly string[];
-  primaryCta: { label: string; to: string };
+export { useCaseList };
+
+const iconByKey: Record<UseCaseDef["iconKey"], LucideIcon> = {
+  truck: Truck,
+  branch: GitBranch,
+  broker: Building2,
+  bilty: FileText,
+  factory: Factory,
+  route: Route,
 };
 
-export const useCaseList: readonly UseCaseDef[] = [
-  {
-    slug: "sme-transporters",
-    title: "10–50 Truck SME Transporters",
-    seoTitle: "TMS for 10-50 Truck Transporters India | ZAFTYS",
-    seoDescription:
-      "Replace WhatsApp and Excel with ZAFTYS TMS at ₹2,999/mo: dispatch board, LR/Bilty Print Studio, fleet maintenance, and billing for growing Indian fleets.",
-    eyebrow: "Moving Off WhatsApp & Excel",
-    summary:
-      "Built for fleet owners and transport offices across hubs like Nagpur, Amravati, Raipur, Pune, and Indore who outgrew spreadsheets but refuse ₹25,000+/mo enterprise ERP bloat.",
-    hubs: "Nagpur · Amravati · Raipur · Indore · Pune",
-    pains: [
-      "Trip status and truck availability trapped in personal WhatsApp chats",
-      "Missed RC, fitness, insurance, and permit renewals causing highway fines",
-      "45-day billing delays waiting for paper biltys and PODs to return to the office",
-    ],
-    solutions: [
-      "Single dispatch board with 5 included operational seats at ₹2,999/mo",
-      "Branded LR/Bilty Print Studio + public shipment tracking links for shippers",
-      "Fleet compliance alerts, maintenance work orders, and NAN-C POD OCR",
-    ],
-    primaryCta: { label: "See ₹2,999/mo Pricing", to: paths.pricing },
-  },
-  {
-    slug: "multi-branch-dispatch",
-    title: "Multi-Branch Transport Offices",
-    seoTitle: "Multi-Branch Transport Dispatch Software India | ZAFTYS",
-    seoDescription:
-      "Coordinate branch-wise LR number series, role-based dispatch boards, and centralized party billing across Pune, Bhiwandi, Ahmedabad, and Surat hubs.",
-    eyebrow: "Branch Control & Role Permissions",
-    summary:
-      "Keep head-office billing, branch dispatchers, and yard supervisors aligned across major transport nagars (Bhiwandi, Pune Chakan, Ahmedabad, Surat, Chennai, Bengaluru) on one shared workspace.",
-    hubs: "Bhiwandi · Pune Chakan · Ahmedabad · Surat · Bengaluru",
-    pains: [
-      "Duplicate LR numbers and inconsistent freight rate cards across branches",
-      "No real-time view of branch-level margin, detention, or pending PODs",
-      "Per-truck enterprise licensing that punishes multi-branch growth",
-    ],
-    solutions: [
-      "Role-based access with branch-scoped LR series and centralized audit trail",
-      "Add extra seats at ₹399/seat/mo and fleet blocks at ₹799/mo (+25 trucks)",
-      "Unified party ledger, GST 5% RCM / 18% FCM billing, and Tally export workflow",
-    ],
-    primaryCta: { label: "Book Multi-Branch Demo", to: `${paths.contact}?intent=demo` },
-  },
-  {
-    slug: "brokerage-overflow-network",
-    title: "Freight Brokers & Market-Truck Execution",
-    seoTitle: "Brokerage & Overflow Truck Dispatch Software India | ZAFTYS",
-    seoDescription:
-      "Pair ZAFTYS TMS with always-free TranZfort (₹0) to source verified market trucks, manage overflow indents, and keep zero-commission margin.",
-    eyebrow: "TMS + TranZfort Overflow",
-    summary:
-      "Run contracted shipper indents inside ZAFTYS TMS and route peak overflow or return-load matching straight to TranZfort (₹0 forever) without losing trip control.",
-    hubs: "Pan-India Industrial & Port Corridors",
-    pains: [
-      "Unverified trucks from random WhatsApp groups risking fake-truck fraud",
-      "High broker cuts eating into tight FTL corridor margins",
-      "Zero visibility once an overflow load is handed to an outside truck",
-    ],
-    solutions: [
-      "Free load posting & truck discovery on TranZfort (₹0 forever)",
-      "VAHAN RC verification add-on (₹299 tier) & FASTag sync (₹499/mo tier)",
-      "Public tracking links and clean ePOD close-out on every overflow trip",
-    ],
-    primaryCta: { label: "Explore TranZfort Free (₹0)", to: paths.network.tranzfort },
-  },
-  {
-    slug: "bilty-billing-operations",
-    title: "Bilty-Heavy & Billing-Intensive Operations",
-    seoTitle: "Bilty & Freight Billing Automation Software India | ZAFTYS",
-    seoDescription:
-      "Automate 3-copy LR/Bilty printing, ePOD capture, GST 5% RCM vs 18% FCM rules, and TDS 194C freight billing in ZAFTYS Print Studio.",
-    eyebrow: "Print Studio + ePOD + GST",
-    summary:
-      "Designed for high-volume dispatch desks where every lost LR or GST mismatch delays payment by weeks.",
-    hubs: "Bhiwandi · Surat · Ahmedabad · Ludhiana · Jaipur",
-    pains: [
-      "Handwritten biltys with arithmetic errors and missing GST Rule 54 declarations",
-      "Manual re-entry of LR data into invoices and accounting ledgers",
-      "Unreconciled diesel escalations and short-delivery deductions",
-    ],
-    solutions: [
-      "Branded 3-copy LR/Bilty Print Studio linked directly to trip & party records",
-      "NAN-C OCR to extract bilty and POD details with human approval",
-      "Free no-login LR PDF maker available anytime for instant testing",
-    ],
-    primaryCta: { label: "Try Free LR / Bilty Maker", to: paths.tools.lrBiltyGenerator },
-  },
+const hubFreeTools = [
+  { label: "Free Online LR / Bilty PDF Maker", to: paths.tools.lrBiltyGenerator, tag: "Documents" },
+  { label: "Freight Rate & PTKM Calculator", to: paths.tools.freightRateCalculator, tag: "Pricing" },
+  { label: "India Axle Load & GVW Checker", to: paths.tools.axleLoadCalculator, tag: "Compliance" },
+  { label: "GTA GST 5% RCM vs 18% FCM", to: paths.tools.gtaGstRcmCalculator, tag: "GST" },
 ] as const;
-
-const icons = [Truck, GitBranch, Building2, FileText];
 
 export default function UseCases() {
   const { slug } = useParams<{ slug?: string }>();
   const active = slug ? useCaseList.find((u) => u.slug === slug) : undefined;
 
   if (active) {
+    const ActiveIcon = iconByKey[active.iconKey];
+    const otherCases = useCaseList.filter((u) => u.slug !== active.slug).slice(0, 3);
+
     return (
       <div className="min-h-screen bg-white pt-24">
         <SEO
@@ -127,6 +63,7 @@ export default function UseCases() {
           description={active.seoDescription}
           canonical={useCasePath(active.slug)}
           schema={[
+            faqSchema(active.faqs),
             breadcrumbSchema([
               { name: "Home", path: "/" },
               { name: "Use Cases", path: paths.useCases },
@@ -135,83 +72,286 @@ export default function UseCases() {
           ]}
         />
 
+        {/* Hero */}
         <section className="bg-navy py-16 text-white md:py-24">
           <div className="container mx-auto container-padding max-w-5xl">
-            <Badge variant="outline" className="mb-4 border-cyan/40 text-cyan">
-              {active.eyebrow}
-            </Badge>
-            <h1 className="font-heading text-3xl font-bold leading-tight md:text-5xl">{active.title}</h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-gray-300 md:text-lg">
+            <Link
+              to={paths.useCases}
+              className="mb-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-silver hover:text-white"
+            >
+              <ArrowLeft size={14} /> All 6 Use Cases
+            </Link>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Badge variant="outline" className="border-cyan/40 text-cyan">
+                {active.eyebrow}
+              </Badge>
+              <Badge className="bg-accent/20 text-accent hover:bg-accent/20">
+                {active.priceAnchor}
+              </Badge>
+            </div>
+
+            <div className="mt-4 flex items-start gap-4">
+              <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-accent sm:flex">
+                <ActiveIcon size={24} />
+              </div>
+              <h1 className="font-heading text-3xl font-bold leading-tight md:text-5xl">
+                {active.title}
+              </h1>
+            </div>
+
+            <p className="mt-5 max-w-3xl text-base leading-relaxed text-gray-300 md:text-lg">
               {active.summary}
             </p>
-            <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-cyan">
-              Key Transport Hubs Served: {active.hubs}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
+
+            <div className="mt-5 flex flex-wrap items-center gap-2 text-xs text-silver">
+              <MapPin size={14} className="text-accent" />
+              <span className="font-semibold uppercase tracking-wider">Key Hubs:</span>
+              <span>{active.hubs}</span>
+            </div>
+
+            <div className="mt-5 flex flex-wrap gap-2">
+              {active.stackPills.map((pill) => (
+                <span
+                  key={pill}
+                  className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-semibold text-white/90"
+                >
+                  {pill}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-3">
               <Link to={active.primaryCta.to}>
                 <Button variant="accent" size="lg" className="font-semibold">
                   {active.primaryCta.label} <ArrowRight size={16} className="ml-2" />
                 </Button>
               </Link>
-              <Link to={`${paths.contact}?intent=demo`}>
+              <Link to={active.secondaryCta.to}>
                 <Button variant="on-dark-outline" size="lg" className="font-semibold">
-                  Book 15-Min Live Demo
+                  {active.secondaryCta.label}
                 </Button>
               </Link>
+              <WhatsAppButton label="WhatsApp Desk" placement={`use-case-${active.slug}`} />
             </div>
           </div>
         </section>
 
-        <section className="section-padding bg-slate-50">
-          <div className="container mx-auto container-padding max-w-5xl grid gap-8 md:grid-cols-2">
-            <Card className="border border-border bg-white">
-              <CardHeader>
-                <CardTitle className="text-xl text-navy">Operational Bottlenecks Today</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-3 text-sm text-navy/85">
-                  {active.pains.map((p) => (
-                    <li key={p} className="flex items-start gap-2.5">
-                      <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-500" />
-                      <span>{p}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
+        {/* 4-Stage Day-in-the-Life: Before vs With ZAFTYS */}
+        <section className="section-padding border-b border-border bg-white">
+          <div className="container mx-auto container-padding max-w-6xl">
+            <div className="mb-10 max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-widest text-primary">
+                Day-in-the-Life Workflow
+              </p>
+              <h2 className="mt-2 font-heading text-2xl font-bold text-navy md:text-3xl">
+                How daily operations change with ZAFTYS
+              </h2>
+              <p className="mt-2 text-sm text-muted-foreground">{active.transformation}</p>
+            </div>
 
-            <Card className="border-2 border-primary/25 bg-white">
-              <CardHeader>
-                <CardTitle className="text-xl text-navy">How ZAFTYS Solves It</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-3 text-sm text-navy/85">
-                  {active.solutions.map((s) => (
-                    <li key={s} className="flex items-start gap-2.5">
-                      <Check size={16} className="mt-0.5 shrink-0 text-emerald-600" />
-                      <span>{s}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+              {active.workflow.map((step) => (
+                <Card key={step.stage} className="flex flex-col border border-border bg-slate-50/70">
+                  <CardHeader className="pb-3">
+                    <CardTitle className="font-heading text-sm font-bold uppercase tracking-wide text-navy">
+                      {step.stage}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex flex-1 flex-col gap-3 text-xs leading-relaxed">
+                    <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-3 text-amber-950">
+                      <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-amber-800">
+                        Old Way
+                      </p>
+                      <p>{step.before}</p>
+                    </div>
+                    <div className="flex-1 rounded-lg border border-emerald-200 bg-emerald-50/70 p-3 text-emerald-950">
+                      <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                        With ZAFTYS
+                      </p>
+                      <p>{step.after}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
+        </section>
 
-          <div className="container mx-auto container-padding mt-10 max-w-4xl">
-            <IntelligenceProductShot
-              src={
-                active.slug === "bilty-billing-operations"
-                  ? "/images/tms/2026-billing-gst.webp"
-                  : active.slug === "brokerage-overflow-network"
-                    ? "/images/tms/2026-fleet-hub.webp"
-                    : active.slug === "multi-branch-dispatch"
-                      ? "/images/tms/2026-shipments-lifecycle.webp"
-                      : "/images/tms/2026-dispatch-board.webp"
-              }
-              videoSrc={`/media/use-case-${active.slug}.webm`}
-              alt={`${active.title} product walkthrough from ZAFTYS TMS`}
-              caption={`${active.title} · silent product loop`}
-            />
+        {/* Bottlenecks vs Solutions + Cost Breakdown + Product Walkthrough */}
+        <section className="section-padding bg-slate-50">
+          <div className="container mx-auto container-padding max-w-5xl">
+            <div className="grid gap-8 md:grid-cols-2">
+              <Card className="border border-border bg-white">
+                <CardHeader>
+                  <CardTitle className="text-xl text-navy">Operational Bottlenecks Today</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3 text-sm text-navy/85">
+                    {active.pains.map((p) => (
+                      <li key={p} className="flex items-start gap-2.5">
+                        <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-500" />
+                        <span>{p}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+
+              <Card className="border-2 border-primary/25 bg-white">
+                <CardHeader>
+                  <CardTitle className="text-xl text-navy">How ZAFTYS Solves It</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3 text-sm text-navy/85">
+                    {active.solutions.map((s) => (
+                      <li key={s} className="flex items-start gap-2.5">
+                        <Check size={16} className="mt-0.5 shrink-0 text-emerald-600" />
+                        <span>{s}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Transparent Cost & ROI Box */}
+            <div className="mt-8 rounded-2xl border border-navy/15 bg-white p-6 shadow-sm">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary">
+                <Sparkles size={14} className="text-accent" /> Transparent Economics
+              </div>
+              <div className="mt-4 grid gap-4 md:grid-cols-2">
+                <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+                    ZAFTYS Stack Cost
+                  </p>
+                  <p className="mt-1.5 text-sm font-semibold text-navy">{active.costBreakdown.zaftysLine}</p>
+                </div>
+                <div className="rounded-xl border border-border bg-slate-50 p-4">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                    Legacy ERP / Broker Leakage
+                  </p>
+                  <p className="mt-1.5 text-sm text-navy/80">{active.costBreakdown.legacyLine}</p>
+                </div>
+              </div>
+              <p className="mt-4 text-sm font-semibold text-navy">{active.costBreakdown.highlight}</p>
+            </div>
+
+            {/* Product Walkthrough */}
+            <div className="mx-auto mt-10 max-w-4xl">
+              <IntelligenceProductShot
+                src={active.media.src}
+                videoSrc={active.media.videoSrc}
+                alt={`${active.title} product walkthrough from ZAFTYS`}
+                caption={active.media.caption}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Try Free Tools for This Workflow */}
+        <section className="section-padding border-t border-border bg-white">
+          <div className="container mx-auto container-padding max-w-5xl">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-primary">
+                  Try Before You Buy · Zero Login
+                </p>
+                <h2 className="mt-1 font-heading text-2xl font-bold text-navy">
+                  Free tools built for this workflow
+                </h2>
+              </div>
+              <Link to={paths.freeTools} className="text-sm font-semibold text-primary hover:underline">
+                Open all 8 free tools →
+              </Link>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-3">
+              {active.freeTools.map((tool) => (
+                <Link
+                  key={tool.to}
+                  to={tool.to}
+                  className="group flex flex-col justify-between rounded-xl border border-border bg-slate-50 p-5 transition-all hover:border-primary/40 hover:bg-white hover:shadow-sm"
+                >
+                  <div>
+                    <Calculator size={18} className="mb-2.5 text-accent" />
+                    <h3 className="font-heading text-sm font-bold text-navy group-hover:text-primary">
+                      {tool.label}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                      {tool.blurb}
+                    </p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center text-xs font-semibold text-primary">
+                    Launch Free Tool <ArrowRight size={13} className="ml-1" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* FAQs + Other Use Cases */}
+        <section className="section-padding border-t border-border bg-slate-50">
+          <div className="container mx-auto container-padding max-w-5xl space-y-12">
+            <div className="mx-auto max-w-3xl">
+              <h2 className="mb-6 font-heading text-2xl font-bold text-navy">
+                Frequently Asked Questions
+              </h2>
+              <div className="space-y-4">
+                {active.faqs.map((faq) => (
+                  <div key={faq.question} className="rounded-xl border border-border bg-white p-5">
+                    <h3 className="font-heading text-sm font-bold text-navy">{faq.question}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-navy/80">{faq.answer}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h2 className="mb-5 font-heading text-xl font-bold text-navy">
+                Explore Other Transport Use Cases
+              </h2>
+              <div className="grid gap-4 md:grid-cols-3">
+                {otherCases.map((other) => (
+                  <Link
+                    key={other.slug}
+                    to={useCasePath(other.slug)}
+                    className="group rounded-xl border border-border bg-white p-5 transition-all hover:border-primary/40 hover:shadow-sm"
+                  >
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-accent">
+                      {other.priceAnchor}
+                    </p>
+                    <h3 className="mt-1 font-heading text-base font-bold text-navy group-hover:text-primary">
+                      {other.title}
+                    </h3>
+                    <span className="mt-3 inline-flex items-center text-xs font-semibold text-primary">
+                      View Playbook <ArrowRight size={13} className="ml-1" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Final CTA */}
+        <section className="bg-navy py-14 text-white md:py-16">
+          <div className="container mx-auto container-padding max-w-4xl text-center">
+            <h2 className="font-heading text-2xl font-bold md:text-3xl">
+              Ready to upgrade this workflow?
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-sm text-gray-300 md:text-base">
+              Book a 15-minute walkthrough with our Amravati operations desk, or start testing our free browser tools immediately.
+            </p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
+              <Link to={active.primaryCta.to}>
+                <Button variant="accent" size="lg" className="font-semibold">
+                  {active.primaryCta.label} <ArrowRight size={16} className="ml-2" />
+                </Button>
+              </Link>
+              <WhatsAppButton label="Chat on WhatsApp" placement={`use-case-footer-${active.slug}`} />
+            </div>
           </div>
         </section>
       </div>
@@ -232,44 +372,235 @@ export default function UseCases() {
         ]}
       />
 
+      {/* Hub Hero with Dual CTAs & 6 Role Quick-Jump Pills */}
       <section className="bg-navy py-16 text-white md:py-24">
         <div className="container mx-auto container-padding max-w-5xl text-center">
           <Badge variant="outline" className="mb-4 border-cyan/40 text-cyan">
-            ZAFTYS Transport OS Use Cases
+            ZAFTYS Transport OS · 6 Operational Playbooks
           </Badge>
           <h1 className="font-heading text-3xl font-bold leading-tight md:text-5xl">
-            Built for how Indian transport offices actually run.
+            Built for how Indian transport offices, fleets, and plants actually run.
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-gray-300 md:text-lg">
-            Whether you run 15 own trucks, a multi-branch transport booking office, or brokered overflow lanes, start at ₹2,999/mo with free TranZfort capacity.
+          <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-gray-300 md:text-lg">
+            Whether you run 15 own trucks, a multi-branch transport nagar office, brokered overflow lanes, or an industrial plant — combine ₹2,999/mo Agentic TMS, offline NAN-C, 0%-commission TranZfort, and asset-backed 3PL.
           </p>
+
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link to={`${paths.contact}?intent=demo`}>
+              <Button variant="accent" size="lg" className="font-semibold">
+                Book 15-Min Live Demo <ArrowRight size={16} className="ml-2" />
+              </Button>
+            </Link>
+            <Link to={paths.pricing}>
+              <Button variant="on-dark-outline" size="lg" className="font-semibold">
+                See ₹2,999/mo Pricing
+              </Button>
+            </Link>
+            <Link to={paths.freeTools}>
+              <Button variant="on-dark-outline" size="lg" className="font-semibold">
+                Try 8 Free Tools
+              </Button>
+            </Link>
+          </div>
+
+          <div className="mt-8 flex flex-wrap justify-center gap-2">
+            {useCaseList.map((u) => (
+              <Link
+                key={u.slug}
+                to={useCasePath(u.slug)}
+                className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-gray-200 transition-colors hover:border-accent hover:text-white"
+              >
+                {u.shortTitle}
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
+      {/* Rich 6-Card Persona Grid */}
       <section className="section-padding bg-slate-50">
         <div className="container mx-auto container-padding max-w-6xl">
-          <div className="grid gap-6 md:grid-cols-2">
-            {useCaseList.map((item, idx) => {
-              const Icon = icons[idx % icons.length];
+          <div className="mb-10 max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-widest text-primary">
+              Choose Your Operational Role
+            </p>
+            <h2 className="mt-2 font-heading text-2xl font-bold text-navy md:text-3xl">
+              6 workflows powered by one Transport OS
+            </h2>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {useCaseList.map((item) => {
+              const Icon = iconByKey[item.iconKey];
               return (
-                <Card key={item.slug} className="border border-border bg-white shadow-sm transition-shadow hover:shadow-md">
-                  <CardHeader>
-                    <Icon className="mb-2 text-primary" size={24} />
-                    <Badge variant="secondary" className="mb-2 w-fit">{item.eyebrow}</Badge>
-                    <CardTitle className="font-heading text-xl text-navy">{item.title}</CardTitle>
+                <Card
+                  key={item.slug}
+                  className="flex h-full flex-col border border-border bg-white shadow-sm transition-all hover:border-primary/35 hover:shadow-md"
+                >
+                  <CardHeader className="pb-3">
+                    <div className="mb-3 flex items-center justify-between gap-2">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-slate-50 text-primary">
+                        <Icon size={20} />
+                      </div>
+                      <span className="rounded-full bg-accent/10 px-2.5 py-1 text-[11px] font-bold text-accent">
+                        {item.priceAnchor}
+                      </span>
+                    </div>
+                    <Badge variant="secondary" className="mb-2 w-fit text-[11px]">
+                      {item.eyebrow}
+                    </Badge>
+                    <CardTitle className="font-heading text-lg leading-snug text-navy">
+                      {item.title}
+                    </CardTitle>
                   </CardHeader>
-                  <CardContent className="space-y-4">
+                  <CardContent className="flex flex-1 flex-col space-y-4">
                     <p className="text-sm leading-relaxed text-muted-foreground">{item.summary}</p>
-                    <Link
-                      to={useCasePath(item.slug)}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-                    >
-                      Explore workflow <ArrowRight size={15} />
-                    </Link>
+
+                    <div className="rounded-lg border border-border/80 bg-slate-50 p-3 text-xs leading-relaxed text-navy/90">
+                      <span className="font-bold text-emerald-700">Impact: </span>
+                      {item.transformation}
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {item.stackPills.map((pill) => (
+                        <span
+                          key={pill}
+                          className="rounded border border-border bg-white px-2 py-0.5 text-[11px] font-medium text-navy/80"
+                        >
+                          {pill}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4">
+                      <Link
+                        to={useCasePath(item.slug)}
+                        className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline"
+                      >
+                        Read Full Playbook <ArrowRight size={15} />
+                      </Link>
+                      <Link
+                        to={item.primaryCta.to}
+                        className="text-xs font-semibold text-accent hover:underline"
+                      >
+                        {item.primaryCta.label} →
+                      </Link>
+                    </div>
                   </CardContent>
                 </Card>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Which Stack Fits Your Operation Comparison Matrix */}
+      <section className="section-padding border-t border-border bg-white">
+        <div className="container mx-auto container-padding max-w-6xl">
+          <div className="mb-8 text-center">
+            <p className="text-xs font-bold uppercase tracking-widest text-primary">
+              Stack Selector
+            </p>
+            <h2 className="mt-2 font-heading text-2xl font-bold text-navy md:text-3xl">
+              Which ZAFTYS setup fits your operation?
+            </h2>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-border bg-white shadow-sm">
+            <table className="w-full min-w-[700px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-border bg-slate-50 text-xs uppercase tracking-wider text-navy">
+                  <th className="px-5 py-3.5">Operation Profile</th>
+                  <th className="px-5 py-3.5">Recommended Stack</th>
+                  <th className="px-5 py-3.5">Transparent Pricing</th>
+                  <th className="px-5 py-3.5">Key Capabilities</th>
+                  <th className="px-5 py-3.5 text-right">Next Step</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border/70">
+                {stackComparisonRows.map((row) => (
+                  <tr key={row.profile} className="hover:bg-slate-50/70">
+                    <td className="px-5 py-4 font-semibold text-navy">{row.profile}</td>
+                    <td className="px-5 py-4 font-medium text-primary">{row.recommended}</td>
+                    <td className="px-5 py-4 font-bold text-navy">{row.price}</td>
+                    <td className="px-5 py-4 text-xs leading-relaxed text-muted-foreground">
+                      {row.highlights}
+                    </td>
+                    <td className="px-5 py-4 text-right">
+                      <Link to={row.ctaTo}>
+                        <Button variant="outline-brand" size="sm">
+                          {row.ctaLabel}
+                        </Button>
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* Try Free Tools Strip */}
+      <section className="section-padding border-t border-border bg-slate-50">
+        <div className="container mx-auto container-padding max-w-6xl">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-primary">
+                Zero Login · Browser-Local
+              </p>
+              <h2 className="mt-1 font-heading text-2xl font-bold text-navy">
+                Test the workflow free before booking a demo
+              </h2>
+            </div>
+            <Link to={paths.freeTools} className="text-sm font-semibold text-primary hover:underline">
+              Explore all 8 free calculators →
+            </Link>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {hubFreeTools.map((tool) => (
+              <Link
+                key={tool.to}
+                to={tool.to}
+                className="group rounded-xl border border-border bg-white p-5 transition-all hover:border-primary/40 hover:shadow-sm"
+              >
+                <span className="text-[10px] font-bold uppercase tracking-wider text-accent">
+                  {tool.tag}
+                </span>
+                <p className="mt-1.5 font-heading text-sm font-bold text-navy group-hover:text-primary">
+                  {tool.label}
+                </p>
+                <span className="mt-3 inline-flex items-center text-xs font-semibold text-primary">
+                  Open Free Tool <ArrowRight size={13} className="ml-1" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Final Conversion Band */}
+      <section className="bg-navy py-16 text-white">
+        <div className="container mx-auto container-padding max-w-4xl text-center">
+          <h2 className="font-heading text-2xl font-bold md:text-3xl">
+            Not sure which setup fits your desk?
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-sm text-gray-300 md:text-base">
+            Tell our Amravati operations desk your truck count, branches, or corridors — we will map the exact ₹2,999/mo TMS, 0%-commission TranZfort, or 3PL setup in 15 minutes.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link to={`${paths.contact}?intent=demo`}>
+              <Button variant="accent" size="lg" className="font-semibold">
+                Book 15-Min Walkthrough <ArrowRight size={16} className="ml-2" />
+              </Button>
+            </Link>
+            <WhatsAppButton label="WhatsApp Our Desk" placement="use-cases-hub-footer" />
+            <TranZfortAppCta
+              label="Download TranZfort Free"
+              placement="use-cases-hub-footer"
+              variant="on-dark-outline"
+            />
           </div>
         </div>
       </section>

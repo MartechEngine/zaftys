@@ -10,12 +10,12 @@ export const pageSeo = {
   logistics: {
     title: "3PL, Contract Logistics & Heavy FTL India | ZAFTYS",
     description:
-      "Asset-backed 3PL, contract logistics, dedicated fleets & container road legs across India. Owned trucks first, labeled network overflow, one Amravati desk.",
+      "Asset-backed 3PL & contract FTL with own trucks across Maharashtra, Gujarat, Andhra Pradesh, Telangana, Karnataka, MP & Chhattisgarh + all-India port containers.",
   },
   corridors: {
-    title: "FTL Routes & Industrial Corridors India | ZAFTYS",
+    title: "Pan-India FTL Routes & Own-Truck Corridors | ZAFTYS",
     description:
-      "Active FTL corridors: Surat-Hazira to Nagpur/Chandrapur, Pune round-trips, Mumbai-Kolkata, Haldia, JNPT, Mundra & South India. Quote our desk or post free on TranZfort.",
+      "Own trucks across 7 core states: Mumbai/Pune-Nagpur, Hazira/Silvassa/Vapi-Nagpur, Raipur/Durg-Nagpur, Mumbai/Hazira-Delhi NCR, Kolkata/Haldia/UP/Bihar & Mundra/JNPT containers.",
   },
   networkHub: {
     title: "Transportation Network India | Own Fleet & Partners | ZAFTYS",

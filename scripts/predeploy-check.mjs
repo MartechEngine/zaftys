@@ -13,17 +13,29 @@ const bad = (msg) => {
 };
 
 const corridors = read("src/lib/corridors-data.ts");
-const slugs = [...corridors.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
+const corridorLeafBlock = (() => {
+  const start = corridors.indexOf("export const corridors:");
+  const end = corridors.indexOf("export const corridorBySlug");
+  return start >= 0 && end > start ? corridors.slice(start, end) : corridors;
+})();
+const slugs = [...new Set([...corridorLeafBlock.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]))];
 const related = [...corridors.matchAll(/relatedSlugs:\s*\[([^\]]+)\]/g)].flatMap((m) =>
   [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]),
 );
 const missingRelated = [...new Set(related.filter((r) => !slugs.includes(r)))];
-if (slugs.length !== 7) bad(`expected 7 corridor slugs, got ${slugs.length}`);
-else ok(`7 corridor slugs`);
+if (slugs.length !== 10) bad(`expected 10 corridor leaf slugs, got ${slugs.length}`);
+else ok(`10 corridor leaf slugs`);
 if (missingRelated.length) bad(`relatedSlugs missing: ${missingRelated.join(", ")}`);
 else ok("relatedSlugs resolve");
 if (/â€|â†|â€™/.test(corridors)) bad("mojibake still in corridors-data.ts");
 else ok("no mojibake in corridors-data.ts");
+
+const useCasesFile = path.join(root, "src/lib/use-cases-data.ts");
+const useCaseSlugs = fs.existsSync(useCasesFile)
+  ? [...new Set([...read("src/lib/use-cases-data.ts").matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]))]
+  : [];
+if (useCaseSlugs.length !== 6) bad(`expected 6 use-case slugs, got ${useCaseSlugs.length}`);
+else ok(`6 use-case slugs`);
 
 const schema = read("src/lib/schema.ts");
 const constants = read("src/lib/constants.ts");
@@ -79,6 +91,10 @@ for (const slug of slugs) {
   const loc = `https://zaftys.com/logistics/corridors/${slug}`;
   if (!sitemap.includes(loc)) bad(`sitemap missing ${loc}`);
 }
+for (const slug of useCaseSlugs) {
+  const loc = `https://zaftys.com/use-cases/${slug}`;
+  if (!sitemap.includes(loc)) bad(`sitemap missing ${loc}`);
+}
 for (const toolPath of [
   "/free-tools",
   "/free-tools/lr-bilty-generator",
@@ -86,6 +102,8 @@ for (const toolPath of [
   "/pricing",
   "/documents",
   "/nan-c",
+  "/use-cases",
+  "/zaftys-tms",
 ]) {
   if (!sitemap.includes(`https://zaftys.com${toolPath}</loc>`)) {
     bad(`sitemap missing ${toolPath}`);
@@ -93,7 +111,7 @@ for (const toolPath of [
 }
 if (!sitemap.includes("https://zaftys.com/logistics/corridors</loc>")) {
   bad("sitemap missing corridors hub");
-} else ok("sitemap has corridors, free-tools & Zone A SaaS routes");
+} else ok("sitemap has corridors, use-cases, free-tools & Zone A SaaS routes");
 
 const indexHtml = read("index.html");
 if (!indexHtml.includes('og:site_name" content="ZAFTYS"')) bad("index.html og:site_name not ZAFTYS");

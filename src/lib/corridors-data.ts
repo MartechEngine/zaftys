@@ -6,30 +6,175 @@
 
 import { corridorPath, paths } from "@/lib/site-paths";
 
-/** Cities / districts configured on GBP service areas (plus HQ). */
+/** Cities / hubs covered across our owned fleet and national corridors (plus HQ). */
 export const gbpServiceCities = [
   "Amravati",
+  "Mumbai",
+  "Pune",
+  "Nagpur",
+  "Chandrapur",
+  "Wardha",
+  "Nashik",
+  "Akola",
   "Surat",
   "Hazira",
-  "Chandrapur",
-  "Nagpur",
-  "Pune",
-  "Mumbai",
+  "Silvassa",
+  "Vapi",
+  "Mundra",
+  "JNPT / Nhava Sheva",
+  "Raipur",
+  "Durg",
+  "Delhi",
+  "Noida",
+  "Gurugram",
   "Kolkata",
   "Haldia",
-  "Raipur",
-  "Bengaluru",
-  "Chennai",
+  "Patna",
+  "Indore",
   "Hyderabad",
-  "Wardha",
+  "Bengaluru",
+  "Bellary (Ballari)",
+  "Chennai",
   "Mangaluru",
 ] as const;
 
-export const gbpServiceStates = [
+/** Core owned-fleet states (7) + national corridor states for JSON-LD areaServed. */
+export const ownedFleetStates = [
   "Maharashtra",
   "Gujarat",
-  "West Bengal",
+  "Andhra Pradesh",
+  "Telangana",
+  "Karnataka",
+  "Madhya Pradesh",
   "Chhattisgarh",
+] as const;
+
+export const gbpServiceStates = [
+  ...ownedFleetStates,
+  "West Bengal",
+  "Delhi",
+  "Uttar Pradesh",
+  "Bihar",
+] as const;
+
+/** Quick bi-directional own-truck routes matrix shown on /logistics/corridors. */
+export const ownTruckRoutesMatrix = [
+  {
+    route: "Mumbai / Pune ↔ Nagpur / Chandrapur",
+    direction: "Up & Down · Own Trucks",
+    stops: "Mumbai, Pune, Nashik, Chhatrapati Sambhajinagar, Akola, Amravati, Wardha, Nagpur, Chandrapur",
+    cargo: "Auto, engineering, steel, cement & industrial FTL",
+    slug: "pune-nagpur-chandrapur",
+  },
+  {
+    route: "Hazira / Surat / Silvassa / Vapi ↔ Nagpur / Wardha / Chandrapur",
+    direction: "Up & Down · Own Trucks",
+    stops: "Hazira, Surat, Silvassa, Vapi, Ankleshwar, Dhule, Jalgaon, Akola, Amravati, Wardha, Nagpur, Chandrapur",
+    cargo: "Steel coils, chemicals, polymers, machinery & multi-axle",
+    slug: "surat-hazira-nagpur-chandrapur",
+  },
+  {
+    route: "Raipur / Durg ↔ Nagpur / Chandrapur",
+    direction: "Up & Down · Own Trucks",
+    stops: "Raipur, Durg, Bhilai, Rajnandgaon, Gondia, Bhandara, Nagpur, Chandrapur",
+    cargo: "Steel coils, TMT, sponge iron, cement & coal bulk",
+    slug: "raipur-durg-nagpur-chandrapur",
+  },
+  {
+    route: "Bellary (Ballari) ↔ Mumbai",
+    direction: "Up & Down · Own Trucks",
+    stops: "Bellary, Koppal, Hubballi, Belagavi, Kolhapur, Satara, Pune, Navi Mumbai, Mumbai",
+    cargo: "Steel coils, HR/CR plates, billets, iron ore & heavy trailers",
+    slug: "bellary-mumbai",
+  },
+  {
+    route: "Mumbai / Hazira ↔ Delhi / Noida / Gurugram (NCR)",
+    direction: "Up & Down · Own Trucks",
+    stops: "Mumbai, Vapi, Surat, Hazira, Vadodara, Ahmedabad, Jaipur, Gurugram, Delhi, Noida",
+    cargo: "Industrial steel, auto parts, FMCG & 32ft SXL/MXL containers",
+    slug: "mumbai-hazira-delhi-ncr",
+  },
+  {
+    route: "Mumbai / Pune / Hazira ↔ Kolkata / Haldia / Bihar / UP / West Bengal",
+    direction: "Up & Down · Own Trucks",
+    stops: "Mumbai, Pune, Hazira, Nagpur, Raipur, Varanasi, Patna, Haldia, Kolkata",
+    cargo: "Long-haul heavy freight, chemicals, steel & project cargo",
+    slug: "mumbai-kolkata-raipur",
+  },
+  {
+    route: "Mundra Port ↔ All Over India",
+    direction: "Containers Up & Down · Pan-India",
+    stops: "Mundra Port / CFS to Maharashtra, Gujarat, MP, Chhattisgarh, NCR, South & East India",
+    cargo: "20ft / 40ft EXIM containers, import coils & export cargo",
+    slug: "mundra-port-exim",
+  },
+  {
+    route: "JNPT / Nhava Sheva ↔ All Over India",
+    direction: "Containers Up & Down · Pan-India",
+    stops: "JNPT / Nhava Sheva / Navi Mumbai CFS to pan-India factories, ICDs & warehouses",
+    cargo: "20ft / 40ft / 32ft EXIM containers & factory-to-port legs",
+    slug: "jnpt-nhava-sheva-container",
+  },
+] as const;
+
+/** High-value pan-India industrial corridors covered via 0%-commission TranZfort Network. */
+export const tranzfortNetworkRoutes = [
+  {
+    zone: "North ↔ South Express (NH-44)",
+    route: "Delhi NCR ↔ Bengaluru & Chennai",
+    hubs: "Delhi, Noida, Gurugram, Faridabad ↔ Hyderabad, Bengaluru, Hosur, Chennai",
+    cargo: "Auto components, electronics, e-commerce linehaul, pharma & FMCG",
+    trucks: "32ft MXL / SXL Containers · 24ft Closed Body",
+  },
+  {
+    zone: "West ↔ North Industrial (NH-48)",
+    route: "Ahmedabad / Vadodara / Rajkot ↔ Delhi NCR & Ludhiana",
+    hubs: "Ahmedabad, Sanand, Vadodara, Morbi, Rajkot ↔ Jaipur, Gurugram, Delhi, Ludhiana",
+    cargo: "Textiles, ceramic tiles, engineering goods, polymers & agro-machinery",
+    trucks: "10W–16W Open Body · 32ft Containers · Trailers",
+  },
+  {
+    zone: "North Pharma & Auto ↔ West",
+    route: "Baddi / Chandigarh / Ludhiana ↔ Mumbai, Pune & Ahmedabad",
+    hubs: "Baddi, Rudrapur, Chandigarh, Ludhiana, Panipat ↔ Bhiwandi, Mumbai, Pune, Ahmedabad",
+    cargo: "Pharmaceuticals, hosiery, auto parts, cycles & industrial tools",
+    trucks: "20ft–32ft Sealed Containers · 14ft–22ft LCV/ICV",
+  },
+  {
+    zone: "South Auto & Textile ↔ West",
+    route: "Chennai / Hosur / Coimbatore ↔ Pune, Mumbai & Surat",
+    hubs: "Chennai, Sriperumbudur, Hosur, Coimbatore, Tiruppur ↔ Pune Chakan, Mumbai, Surat",
+    cargo: "OEM auto assemblies, textiles, yarn, pumps & precision machinery",
+    trucks: "32ft MXL Containers · High-Cube · Flatbeds",
+  },
+  {
+    zone: "Deccan Pharma & Port Belt",
+    route: "Hyderabad & Visakhapatnam ↔ Bengaluru, Chennai & Mumbai",
+    hubs: "Hyderabad, Vizag Port, Vijayawada, Nellore ↔ Bengaluru, Chennai, Pune, Mumbai",
+    cargo: "Bulk APIs, pharma, port EXIM containers, steel & granite",
+    trucks: "32ft Containers · 40ft Flatbeds · Multi-Axle Open",
+  },
+  {
+    zone: "Central India Industrial Hub",
+    route: "Indore / Pithampur / Bhopal ↔ Mumbai, Pune & Delhi NCR",
+    hubs: "Indore, Pithampur, Dewas, Bhopal, Mandideep ↔ Mumbai, Pune, Ahmedabad, Delhi NCR",
+    cargo: "Auto OEM, pharma, food processing, soya/agri bulk & industrial equipment",
+    trucks: "32ft SXL/MXL · 10W–14W Open Body · LCV/ICV",
+  },
+  {
+    zone: "East Steel & Mineral Corridor",
+    route: "Jamshedpur / Rourkela / Bhubaneswar / Paradeep ↔ Kolkata, Delhi & Mumbai",
+    hubs: "Jamshedpur, Bokaro, Rourkela, Angul, Paradeep Port ↔ Kolkata, Kanpur, Delhi, Mumbai",
+    cargo: "Steel coils, TMT, aluminium ingots, ferro-alloys & heavy plant cargo",
+    trucks: "40ft High-Bed / Semi-Low-Bed Trailers · 14W–18W Multi-Axle",
+  },
+  {
+    zone: "Tiles, Marble & Building Materials",
+    route: "Morbi & Kishangarh / Jaipur ↔ Pan-India (South, East & West)",
+    hubs: "Morbi, Gandhidham, Kishangarh, Udaipur, Jaipur ↔ Mumbai, Bengaluru, Hyderabad, Kolkata",
+    cargo: "Ceramic tiles, sanitaryware, marble slabs, granite & cement inputs",
+    trucks: "12W–18W Open Body · 40ft Flatbed Trailers",
+  },
 ] as const;
 
 /** Live GBP business description - keep in sync with Maps profile. */
@@ -69,22 +214,27 @@ export type CorridorDef = {
 export const corridors: readonly CorridorDef[] = [
   {
     slug: "surat-hazira-nagpur-chandrapur",
-    shortName: "Surat-Nagpur / Chandrapur",
-    title: "Surat & Hazira to Nagpur & Chandrapur",
-    h1: "Surat and Hazira to Nagpur and Chandrapur freight corridor.",
-    badge: "Gujarat to Vidarbha",
+    shortName: "Hazira / Silvassa / Vapi ↔ Nagpur",
+    title: "Hazira, Surat, Silvassa & Vapi ↔ Nagpur, Wardha & Chandrapur",
+    h1: "Hazira, Silvassa and Vapi to Nagpur, Wardha and Chandrapur freight corridor.",
+    badge: "Gujarat to Vidarbha · Up & Down",
     lead:
-      "Heavy manufacturing, structural steel, coils, machinery, and port-to-inland transit connecting Gujarat's industrial belt to Central India. Regular FTL and multi-axle trailer capacity on lanes our trucks run.",
-    seoTitle: "Surat Hazira to Nagpur Chandrapur Freight | ZAFTYS",
+      "Owned-fleet up-and-down FTL connecting Hazira, Surat, Silvassa, and Vapi industrial belts with Nagpur, Wardha, and Chandrapur — covering all in-between cities (Dhule, Jalgaon, Akola, Amravati) for steel, coils, chemicals, and machinery.",
+    seoTitle: "Hazira Silvassa Vapi to Nagpur Wardha Chandrapur Freight | ZAFTYS",
     seoDescription:
-      "FTL from Surat and Hazira to Nagpur and Chandrapur. Steel, coils, machinery, multi-axle trailers. Owned fleet first, labeled TranZfort overflow. Quote the Amravati desk.",
+      "Own-truck up/down FTL from Hazira, Surat, Silvassa & Vapi to Nagpur, Wardha & Chandrapur (all in-between cities covered). Steel, coils, machinery, multi-axle trailers.",
     footerFeatured: true,
     capacityModel: "own-first",
     capacityNote:
-      "Owned fleet first on Surat/Hazira to Nagpur and Chandrapur. Labeled TranZfort network when volume or timing needs more trucks.",
-    origins: ["Surat", "Hazira"],
-    destinations: ["Nagpur", "Chandrapur"],
-    lanes: ["Surat to Nagpur", "Surat to Chandrapur", "Hazira to Nagpur", "Hazira to Chandrapur"],
+      "Owned fleet first up and down on Hazira/Surat/Silvassa/Vapi ↔ Nagpur/Wardha/Chandrapur and all in-between cities. Labeled 0%-commission TranZfort overflow when volume peaks.",
+    origins: ["Hazira", "Surat", "Silvassa", "Vapi"],
+    destinations: ["Nagpur", "Wardha", "Chandrapur", "Amravati", "Akola"],
+    lanes: [
+      "Hazira ↔ Nagpur & Wardha (up & down)",
+      "Silvassa / Vapi ↔ Nagpur & Chandrapur (up & down)",
+      "Surat ↔ Amravati, Akola & Wardha",
+      "All in-between cities along NH-53 & Gujarat–Vidarbha belt",
+    ],
     transit:
       "Typical road transit on these Gujarat-Vidarbha legs is about 1.5 to 3 days door-to-door once loaded, depending on plant windows, weighbridge queues, and monsoon. Confirm the current schedule with the desk for your indent.",
     dispatch:
@@ -112,12 +262,12 @@ export const corridors: readonly CorridorDef[] = [
   },
   {
     slug: "pune-nagpur-chandrapur",
-    shortName: "Pune Round-Trip",
-    title: "Pune to Nagpur & Chandrapur Round-Trip",
-    h1: "Pune to Nagpur and Chandrapur round-trip logistics.",
-    badge: "Two-way Vidarbha",
+    shortName: "Mumbai / Pune ↔ Nagpur",
+    title: "Mumbai & Pune ↔ Nagpur & Chandrapur (Up & Down)",
+    h1: "Mumbai and Pune to Nagpur and Chandrapur round-trip logistics.",
+    badge: "Own Fleet · Up & Down",
     lead:
-      "Dedicated up-and-down logistics connecting Pune MIDC industrial clusters (automotive, engineering, forging) with Vidarbha's manufacturing and mineral belts. Both directions on corridors our trucks cover.",
+      "Dedicated owned-fleet up-and-down logistics connecting Mumbai and Pune MIDC industrial clusters with Nagpur and Chandrapur — covering all in-between cities (Nashik, Chhatrapati Sambhajinagar, Akola, Amravati, Wardha).",
     seoTitle: "Pune to Nagpur Chandrapur Round-Trip FTL | ZAFTYS",
     seoDescription:
       "Two-way FTL between Pune and Nagpur or Chandrapur. Automotive and engineering outbounds, Vidarbha returns. Owned fleet lanes with TMS tracking. Request a quote.",
@@ -386,6 +536,146 @@ export const corridors: readonly CorridorDef[] = [
     ],
     relatedSlugs: ["pune-nagpur-chandrapur", "mundra-port-exim", "mumbai-kolkata-raipur"],
   },
+  {
+    slug: "mumbai-hazira-delhi-ncr",
+    shortName: "Mumbai / Hazira ↔ Delhi NCR",
+    title: "Mumbai & Hazira ↔ Delhi, Noida & Gurugram (NCR)",
+    h1: "Mumbai and Hazira to Delhi, Noida and Gurugram freight corridor.",
+    badge: "North–West Corridor · Up & Down",
+    lead:
+      "Owned-fleet and contract FTL up-and-down corridor connecting Mumbai and Hazira industrial & port belts with Delhi, Noida, and Gurugram (NCR) across NH-48 for steel, engineering, FMCG, and sealed container cargo.",
+    seoTitle: "Mumbai & Hazira to Delhi Noida Gurugram FTL Freight | ZAFTYS",
+    seoDescription:
+      "Own-truck up/down FTL from Mumbai & Hazira to Delhi, Noida & Gurugram (NCR). Multi-axle, 32ft SXL/MXL containers & industrial contract logistics with ZAFTYS TMS.",
+    footerFeatured: true,
+    capacityModel: "own-first",
+    capacityNote:
+      "Owned fleet first up and down on Mumbai/Hazira ↔ Delhi/Noida/Gurugram, backed by labeled TranZfort capacity for seasonal peaks.",
+    origins: ["Mumbai", "Hazira", "Surat", "Vapi"],
+    destinations: ["Delhi", "Noida", "Gurugram", "NCR"],
+    lanes: [
+      "Mumbai ↔ Delhi / Noida / Gurugram (up & down)",
+      "Hazira / Surat ↔ Delhi NCR (up & down)",
+      "In-between NH-48 hubs (Vadodara, Ahmedabad, Jaipur)",
+    ],
+    transit:
+      "Typical express FTL transit between Mumbai/Hazira and Delhi NCR is 2.5 to 4 days depending on loading windows, entry timings, and truck class.",
+    dispatch:
+      "Scheduled up-and-down industrial FTL and 32ft container runs. Indent via WhatsApp or ZAFTYS TMS with origin gate and delivery slot.",
+    cargo: [
+      "Industrial steel, coils, and machinery",
+      "Automotive components and engineering goods",
+      "Sealed 32ft container FMCG & palletized cargo",
+      "Chemicals and polymer bags",
+    ],
+    fleet: [
+      "32ft SXL / MXL closed containers",
+      "Multi-axle open body and flatbed trailers",
+      "Owned fleet first + labeled TranZfort overflow",
+    ],
+    tracking:
+      "Contracted Mumbai/Hazira ↔ Delhi NCR trips run on ZAFTYS TMS with live GPS tracking, public links, and digital ePOD.",
+    scope: [
+      "Two-way Western India to Delhi NCR industrial & distribution freight",
+      "GST-compliant contract billing via ZAFTYS Logistics Solutions Pvt Ltd",
+      "Own vs Network strictly labeled on every dispatch",
+    ],
+    relatedSlugs: ["surat-hazira-nagpur-chandrapur", "mundra-port-exim", "jnpt-nhava-sheva-container"],
+  },
+  {
+    slug: "raipur-durg-nagpur-chandrapur",
+    shortName: "Raipur / Durg ↔ Nagpur",
+    title: "Raipur & Durg ↔ Nagpur & Chandrapur (Up & Down)",
+    h1: "Raipur and Durg to Nagpur and Chandrapur industrial corridor.",
+    badge: "Chhattisgarh ↔ Vidarbha · Own Fleet",
+    lead:
+      "High-frequency owned-fleet up-and-down FTL linking Chhattisgarh's Raipur, Durg, and Bhilai steel/cement plants with Nagpur and Chandrapur — covering all in-between hubs (Rajnandgaon, Gondia, Bhandara).",
+    seoTitle: "Raipur & Durg to Nagpur Chandrapur FTL Freight | ZAFTYS",
+    seoDescription:
+      "Own-truck up/down FTL between Raipur/Durg/Bhilai and Nagpur/Chandrapur. Steel, cement, coal, sponge iron & heavy bulk with ZAFTYS TMS visibility.",
+    footerFeatured: true,
+    capacityModel: "own-first",
+    capacityNote:
+      "Owned fleet first up and down on Raipur/Durg ↔ Nagpur/Chandrapur across Chhattisgarh and Maharashtra, with labeled TranZfort surge capacity.",
+    origins: ["Raipur", "Durg", "Bhilai"],
+    destinations: ["Nagpur", "Chandrapur", "Wardha"],
+    lanes: [
+      "Raipur ↔ Nagpur & Chandrapur (up & down)",
+      "Durg / Bhilai ↔ Nagpur & Chandrapur (up & down)",
+      "All in-between cities (Rajnandgaon, Gondia, Bhandara)",
+    ],
+    transit:
+      "Fast 12 to 24-hour turnaround between Raipur/Durg and Nagpur/Chandrapur depending on plant gate and weighbridge queues.",
+    dispatch:
+      "Daily-style industrial FTL and heavy bulk movements on NH-53. Direct allotment from our Central India operations desk.",
+    cargo: [
+      "Steel coils, TMT bars, billets, and sponge iron",
+      "Cement, clinker, and fly ash",
+      "Coal, minerals, and industrial bulk",
+      "Plant machinery and fabricated structures",
+    ],
+    fleet: [
+      "10W–18W heavy open body trucks",
+      "Multi-axle flatbeds and trailers",
+      "Tippers and bulkers for mineral/cement lanes",
+      "Company trucks first; labeled network overflow when required",
+    ],
+    tracking:
+      "Live dispatch, weighbridge/gate milestones, and digital ePOD inside ZAFTYS TMS.",
+    scope: [
+      "Chhattisgarh steel & cement belt to Vidarbha industrial hubs",
+      "Short-haul high-frequency contract & dedicated fleet programs",
+      "Direct GST billing with zero silent broker substitution",
+    ],
+    relatedSlugs: ["pune-nagpur-chandrapur", "surat-hazira-nagpur-chandrapur", "mumbai-kolkata-raipur"],
+  },
+  {
+    slug: "bellary-mumbai",
+    shortName: "Bellary ↔ Mumbai",
+    title: "Bellary (Ballari) ↔ Mumbai & Pune (Up & Down)",
+    h1: "Bellary to Mumbai up-and-down heavy freight corridor.",
+    badge: "Karnataka ↔ Maharashtra · Own Fleet",
+    lead:
+      "Owned-fleet up-and-down heavy haulage connecting Bellary (Ballari) and Koppal steel & mineral belts with Mumbai, Navi Mumbai, and Pune — covering all in-between cities (Hubballi, Belagavi, Kolhapur, Satara).",
+    seoTitle: "Bellary to Mumbai Up & Down Steel & FTL Freight | ZAFTYS",
+    seoDescription:
+      "Own-truck up/down FTL between Bellary (Ballari) and Mumbai/Pune. Steel coils, HR/CR plates, billets & multi-axle trailers with ZAFTYS TMS live tracking.",
+    footerFeatured: true,
+    capacityModel: "own-first",
+    capacityNote:
+      "Owned fleet first up and down on Bellary (Ballari) ↔ Mumbai/Pune across Karnataka and Maharashtra, backed by labeled TranZfort surge capacity.",
+    origins: ["Bellary (Ballari)", "Koppal", "Toranagallu"],
+    destinations: ["Mumbai", "Navi Mumbai", "Pune", "Taloja", "Bhiwandi"],
+    lanes: [
+      "Bellary ↔ Mumbai / Navi Mumbai / Taloja (up & down)",
+      "Bellary / Koppal ↔ Pune & Chakan (up & down)",
+      "All in-between cities (Hubballi, Belagavi, Kolhapur, Satara)",
+    ],
+    transit:
+      "Typical road transit between Bellary and Mumbai is 1.5 to 2.5 days door-to-door depending on mill loading windows, axle weighment, and ghat traffic.",
+    dispatch:
+      "Regular steel coil, plate, and industrial FTL runs in both directions. Indent directly with our operations desk on WhatsApp or ZAFTYS TMS.",
+    cargo: [
+      "HR / CR steel coils and sheets",
+      "Steel plates, billets, slabs, and structural steel",
+      "Heavy machinery and industrial engineering goods",
+      "Return-leg industrial & commercial FTL from Mumbai/Pune",
+    ],
+    fleet: [
+      "40ft flatbed & multi-axle coil trailers",
+      "12W–18W heavy open body trucks",
+      "32ft MXL closed containers for return-leg industrial cargo",
+      "Owned fleet first; labeled TranZfort overflow when required",
+    ],
+    tracking:
+      "Contracted Bellary ↔ Mumbai trips run inside ZAFTYS TMS with live GPS tracking, public tracking links, and digital ePOD.",
+    scope: [
+      "Karnataka steel belt (Bellary/Koppal) to Mumbai/Taloja/Pune industrial hubs",
+      "Weighbridge and axle-compliant coil & heavy-haul discipline",
+      "GST-compliant invoicing via ZAFTYS Logistics Solutions Pvt Ltd",
+    ],
+    relatedSlugs: ["pune-nagpur-chandrapur", "jnpt-nhava-sheva-container", "south-india-hyderabad-bengaluru-chennai"],
+  },
 ] as const;
 
 export type CorridorSlug = (typeof corridors)[number]["slug"];
@@ -403,31 +693,31 @@ export function corridorUrl(slug: string): string {
 }
 
 export const corridorsHubCopy = {
-  badge: "Routes & Corridors",
-  h1: "Industrial FTL corridors we run across India.",
+  badge: "National Tech · Asset-Backed Corridors",
+  h1: "Pan-India Transport OS. Owned Fleet Across 7 Core States.",
   lead:
-    "Desk in Amravati. Clients across Surat, Hazira, Chandrapur, Nagpur, Pune, Mumbai, and more. Owned trucks on named Western and Central lanes. Labeled TranZfort network when the program needs wider India cover.",
-  imageAlt: "ZAFTYS heavy freight trucks on industrial corridors across India",
-  areasEyebrow: "GBP service areas",
-  areasH2: "Cities and states we serve",
+    "ZAFTYS TMS and the 0%-commission TranZfort app operate nationwide across India. For contract logistics and 3PL, we run our own trucks across Maharashtra, Gujarat, Andhra Pradesh, Telangana, Karnataka, Madhya Pradesh, and Chhattisgarh — plus all-India container routes from Mundra and JNPT.",
+  imageAlt: "ZAFTYS heavy freight trucks on national industrial corridors across India",
+  areasEyebrow: "National Footprint & Owned-Fleet States",
+  areasH2: "7 owned-fleet states, major hubs & pan-India reach",
   areasLead:
-    "Aligned with our Google Business Profile service areas. Headquarters remains Old Town, Badnera, Amravati. These cities are operational coverage, not separate fake branch offices.",
+    "Headquartered in Amravati, Maharashtra. Own trucks operate across 7 core industrial states and all in-between corridor cities, backed by 0%-commission TranZfort pan-India capacity.",
   honestyEyebrow: "Own vs Network",
   honestyH2: "How capacity is labeled on every corridor",
   honestyLead:
-    "Company trucks on the lanes we list as Own-first. Verified TranZfort partners for surge and pan-India routes. We never silently blend the two.",
+    "Company trucks on our 7-state owned-fleet network and named up/down routes. Verified TranZfort partners for surge and pan-India routes. Never silently blended.",
   honestyPoints: [
     {
-      title: "Owned fleet corridors",
-      body: "Kolkata-Mumbai, Haldia to Mumbai/Surat, Surat/Hazira to Nagpur & Chandrapur, Mumbai to Raipur/Nagpur/Chandrapur, and Chandrapur/Nagpur-Pune up and down.",
+      title: "Owned fleet (7 core states)",
+      body: "Own trucks across Maharashtra, Gujarat, Andhra Pradesh, Telangana, Karnataka, MP, and Chhattisgarh — covering Mumbai/Pune ↔ Nagpur/Chandrapur, Hazira/Silvassa/Vapi ↔ Nagpur/Wardha/Chandrapur, Raipur/Durg ↔ Nagpur/Chandrapur, Mumbai/Hazira ↔ Delhi NCR, and East–West to Kolkata/Haldia/Bihar/UP.",
     },
     {
-      title: "Port and South programs",
-      body: "JNPT, Mundra, and South corridors combine Own capacity where we run the feeder with labeled network trailers for wider cover.",
+      title: "All-India EXIM port containers",
+      body: "Mundra Port ↔ All Over India and JNPT / Nhava Sheva ↔ All Over India container movements (up & down) combining owned feeders with labeled partner trailers.",
     },
     {
-      title: "TranZfort pan-India",
-      body: "Network trucks can serve almost every Indian route when you need digital matching. Trips contracted through ZAFTYS stay on GST billing and desk ownership.",
+      title: "National Tech (TMS + TranZfort)",
+      body: "ZAFTYS TMS (₹2,999/mo + NAN-C) and 0%-commission TranZfort serve shippers, fleets, and transport nagars in every state across India.",
     },
   ],
   indexEyebrow: "Named lanes",

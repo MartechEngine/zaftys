@@ -91,6 +91,24 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://zaftys.com/logistics/corridors/mumbai-hazira-delhi-ncr</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://zaftys.com/logistics/corridors/raipur-durg-nagpur-chandrapur</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://zaftys.com/logistics/corridors/bellary-mumbai</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://zaftys.com/network</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -182,6 +200,18 @@
   </url>
   <url>
     <loc>https://zaftys.com/use-cases/bilty-billing-operations</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zaftys.com/use-cases/industrial-shippers</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zaftys.com/use-cases/return-load-truckers</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

@@ -13,7 +13,11 @@ import {
   corridorsHubCopy,
   gbpServiceCities,
   gbpServiceStates,
+  ownedFleetStates,
+  ownTruckRoutesMatrix,
+  tranzfortNetworkRoutes,
 } from "@/lib/corridors-data";
+import { TranZfortAppCta } from "@/components/TranZfortAppCta";
 import { pageSeo } from "@/lib/page-seo";
 import { paths } from "@/lib/site-paths";
 import {
@@ -66,6 +70,184 @@ const CorridorsHub = () => {
           </Link>
         </CTAGroup>
       </PageHero>
+
+      {/* National Tech vs 7-State Owned Fleet Positioning Strip */}
+      <section className="border-b border-border bg-navy py-8 text-white">
+        <div className="container mx-auto container-padding max-w-6xl">
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="rounded-xl border border-white/15 bg-white/5 p-5">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-accent">
+                Pan-India National Tech
+              </p>
+              <h2 className="mt-1 font-heading text-lg font-bold">
+                ZAFTYS TMS (₹2,999/mo) &amp; TranZfort (0% Commission) — All Over India
+              </h2>
+              <p className="mt-1.5 text-xs leading-relaxed text-gray-300">
+                Built for transport offices, fleets, brokers, and shippers across every state and transport nagar in India — with offline NAN-C and 20 free loads/day on TranZfort.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Link to={paths.technology.tms}>
+                  <Button variant="accent" size="sm">Explore ZAFTYS TMS</Button>
+                </Link>
+                <Link to={paths.network.tranzfort}>
+                  <Button variant="on-dark-outline" size="sm">Explore TranZfort (0%)</Button>
+                </Link>
+              </div>
+            </div>
+            <div className="rounded-xl border border-white/15 bg-white/5 p-5">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-cyan">
+                Asset-Backed 3PL &amp; Contract Logistics
+              </p>
+              <h2 className="mt-1 font-heading text-lg font-bold">
+                Own Trucks Across 7 Core States + All-India Port Containers
+              </h2>
+              <p className="mt-1.5 text-xs leading-relaxed text-gray-300">
+                Direct owned-fleet coverage across{" "}
+                <strong className="text-white">{ownedFleetStates.join(", ")}</strong> — plus up/down container movements from{" "}
+                <strong className="text-white">Mundra Port</strong> and{" "}
+                <strong className="text-white">JNPT</strong> to all over India.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Own-Truck Up/Down Routes Matrix */}
+      <section aria-labelledby="own-routes-heading" className="border-b border-border bg-surface">
+        <div className="container mx-auto container-padding py-14 md:py-16">
+          <div className="mx-auto mb-10 max-w-3xl text-center">
+            <p className="mb-2 text-xs font-bold uppercase tracking-widest text-primary">
+              Tier 1 · Where ZAFTYS Deploys Own Trucks
+            </p>
+            <h2 id="own-routes-heading" className="font-heading text-2xl font-bold text-navy md:text-3xl">
+              Owned-Fleet Up &amp; Down Corridors (All In-Between Cities Covered)
+            </h2>
+            <p className="mt-2.5 text-sm text-muted-foreground">
+              Direct company-operated trucks across Maharashtra, Gujarat, Andhra Pradesh, Telangana, Karnataka, MP, and Chhattisgarh — plus all-India EXIM containers from Mundra &amp; JNPT.
+            </p>
+          </div>
+
+          <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-2">
+            {ownTruckRoutesMatrix.map((item, idx) => (
+              <Link
+                key={item.route}
+                to={corridorUrl(item.slug)}
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-sm transition-all hover:border-primary/45 hover:shadow-md"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-navy via-primary to-accent"
+                />
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent">
+                      <Truck size={11} /> {item.direction}
+                    </span>
+                    <span className="font-mono text-xs font-bold text-muted-foreground">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 font-heading text-lg font-bold leading-snug text-navy group-hover:text-primary">
+                    {item.route}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                    <strong className="text-navy/85">In-between cities:</strong> {item.stops}
+                  </p>
+                  <p className="mt-1.5 text-xs font-medium text-navy/80">
+                    <strong>Primary Cargo:</strong> {item.cargo}
+                  </p>
+                </div>
+                <div className="mt-4 flex items-center justify-between border-t border-border/70 pt-3">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
+                    Owned Fleet First
+                  </span>
+                  <span className="inline-flex items-center text-xs font-bold text-primary group-hover:text-accent">
+                    Corridor Specs &amp; Quote <ArrowRight size={13} className="ml-1" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Tier 2: High-Value National Corridors Covered by 0%-Commission TranZfort Network */}
+      <section aria-labelledby="tranzfort-routes-heading" className="border-b border-border bg-white">
+        <div className="container mx-auto container-padding py-14 md:py-16">
+          <div className="mx-auto mb-10 max-w-3xl text-center">
+            <p className="mb-2 text-xs font-bold uppercase tracking-widest text-accent">
+              Tier 2 · Covered by TranZfort Network (0% Commission)
+            </p>
+            <h2 id="tranzfort-routes-heading" className="font-heading text-2xl font-bold text-navy md:text-3xl">
+              High-Value Pan-India Corridors on TranZfort
+            </h2>
+            <p className="mt-2.5 text-sm text-muted-foreground">
+              Need trucks outside our 7 owned-fleet states or surge capacity on national industrial highways? Post up to 20 loads/day for free (2–30 day validity) directly on the 0%-commission TranZfort marketplace.
+            </p>
+          </div>
+
+          <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-2">
+            {tranzfortNetworkRoutes.map((item) => (
+              <article
+                key={item.route}
+                className="flex flex-col justify-between rounded-xl border border-border bg-slate-50/80 p-5 transition-all hover:border-primary/35 hover:bg-white hover:shadow-sm"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="rounded bg-primary/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+                      {item.zone}
+                    </span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+                      TranZfort · 0% Commission
+                    </span>
+                  </div>
+                  <h3 className="mt-2 font-heading text-base font-bold text-navy">{item.route}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                    <strong className="text-navy/85">Hubs:</strong> {item.hubs}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                    <strong className="text-navy/85">Primary Cargo:</strong> {item.cargo}
+                  </p>
+                  <p className="mt-1 text-xs font-medium text-navy/80">
+                    <strong>Truck Classes:</strong> {item.trucks}
+                  </p>
+                </div>
+                <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-border/70 pt-3">
+                  <Link
+                    to={paths.network.tranzfort}
+                    className="inline-flex items-center text-xs font-bold text-primary hover:underline"
+                  >
+                    Post Free on TranZfort <ArrowRight size={13} className="ml-1" />
+                  </Link>
+                  <Link
+                    to={`${paths.contact}?intent=quote`}
+                    className="text-xs font-semibold text-muted-foreground hover:text-navy hover:underline"
+                  >
+                    Or quote managed 3PL →
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mx-auto mt-8 flex max-w-4xl flex-col items-center justify-between gap-4 rounded-2xl bg-navy p-6 text-white md:flex-row">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-accent">
+                0% Commission · 20 Free Loads/Day · 2–30 Day Validity
+              </p>
+              <h3 className="mt-1 font-heading text-lg font-bold">
+                Shipping on any Indian corridor today?
+              </h3>
+              <p className="mt-1 text-xs text-gray-300">
+                Stop losing 10–24% to hidden broker margins — post directly to verified truckers on TranZfort Android.
+              </p>
+            </div>
+            <div className="shrink-0">
+              <TranZfortAppCta label="Post a Free Load" placement="corridors-tranzfort-band" showArrow />
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section
         aria-labelledby="areas-heading"

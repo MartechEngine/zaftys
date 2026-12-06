@@ -74,7 +74,27 @@ function industrySlugsFromData() {
   return [...part.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
 }
 
+/** Leaf corridors only — from `export const corridors`, not hub matrix teasers. */
+function corridorSlugsFromData() {
+  const src = fs.readFileSync(path.join(root, "src", "lib", "corridors-data.ts"), "utf8");
+  const start = src.indexOf("export const corridors:");
+  const end = src.indexOf("export const corridorBySlug");
+  const part = start >= 0 && end > start ? src.slice(start, end) : src;
+  return [...new Set([...part.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]))];
+}
+
+function useCaseSlugsFromData() {
+  const file = path.join(root, "src", "lib", "use-cases-data.ts");
+  if (!fs.existsSync(file)) return [];
+  const src = fs.readFileSync(file, "utf8");
+  const start = src.indexOf("export const useCaseList");
+  const part = start >= 0 ? src.slice(start) : src;
+  return [...new Set([...part.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]))];
+}
+
 const industrySlugs = industrySlugsFromData();
+const corridorSlugs = corridorSlugsFromData();
+const useCaseSlugs = useCaseSlugsFromData();
 
 const staticUrls = [
   { path: "/", priority: "1.0", changefreq: "weekly", lastmod: today },
@@ -85,13 +105,12 @@ const staticUrls = [
   { path: "/logistics/industrial-freight", priority: "0.85", changefreq: "monthly", lastmod: today },
   { path: "/logistics/container-transportation", priority: "0.85", changefreq: "monthly", lastmod: today },
   { path: "/logistics/corridors", priority: "0.9", changefreq: "weekly", lastmod: today },
-  { path: "/logistics/corridors/surat-hazira-nagpur-chandrapur", priority: "0.85", changefreq: "monthly", lastmod: today },
-  { path: "/logistics/corridors/pune-nagpur-chandrapur", priority: "0.85", changefreq: "monthly", lastmod: today },
-  { path: "/logistics/corridors/mumbai-kolkata-raipur", priority: "0.85", changefreq: "monthly", lastmod: today },
-  { path: "/logistics/corridors/haldia-surat-mumbai", priority: "0.85", changefreq: "monthly", lastmod: today },
-  { path: "/logistics/corridors/jnpt-nhava-sheva-container", priority: "0.85", changefreq: "monthly", lastmod: today },
-  { path: "/logistics/corridors/mundra-port-exim", priority: "0.85", changefreq: "monthly", lastmod: today },
-  { path: "/logistics/corridors/south-india-hyderabad-bengaluru-chennai", priority: "0.85", changefreq: "monthly", lastmod: today },
+  ...corridorSlugs.map((slug) => ({
+    path: `/logistics/corridors/${slug}`,
+    priority: "0.85",
+    changefreq: "monthly",
+    lastmod: today,
+  })),
   { path: "/network", priority: "0.9", changefreq: "weekly", lastmod: today },
   { path: "/network/tranzfort", priority: "0.9", changefreq: "weekly", lastmod: today },
   { path: "/network/transporter-network", priority: "0.8", changefreq: "monthly", lastmod: today },
@@ -104,10 +123,12 @@ const staticUrls = [
   { path: "/nan-c", priority: "0.9", changefreq: "weekly", lastmod: today },
   { path: "/pricing", priority: "0.95", changefreq: "weekly", lastmod: today },
   { path: "/use-cases", priority: "0.85", changefreq: "monthly", lastmod: today },
-  { path: "/use-cases/sme-transporters", priority: "0.8", changefreq: "monthly", lastmod: today },
-  { path: "/use-cases/multi-branch-dispatch", priority: "0.8", changefreq: "monthly", lastmod: today },
-  { path: "/use-cases/brokerage-overflow-network", priority: "0.8", changefreq: "monthly", lastmod: today },
-  { path: "/use-cases/bilty-billing-operations", priority: "0.8", changefreq: "monthly", lastmod: today },
+  ...useCaseSlugs.map((slug) => ({
+    path: `/use-cases/${slug}`,
+    priority: "0.8",
+    changefreq: "monthly",
+    lastmod: today,
+  })),
   { path: "/intelligence", priority: "0.8", changefreq: "weekly", lastmod: today },
   { path: "/intelligence/analytics", priority: "0.75", changefreq: "monthly", lastmod: today },
   { path: "/intelligence/freight-rates", priority: "0.75", changefreq: "monthly", lastmod: today },
@@ -180,4 +201,6 @@ ${body}
 `;
 
 fs.writeFileSync(outPath, xml, "utf8");
-console.log(`Wrote ${all.length} URLs → ${outPath}`);
+console.log(
+  `Wrote ${all.length} URLs → ${outPath} (corridors=${corridorSlugs.length}, use-cases=${useCaseSlugs.length}, industries=${industrySlugs.length}, blogs=${blogUrls.length}, reports=${marketReportUrls.length})`,
+);
