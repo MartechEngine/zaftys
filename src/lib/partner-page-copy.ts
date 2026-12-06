@@ -12,7 +12,7 @@ export const fleetCard = {
   title: "Already own a truck or fleet?",
   lead: "Connect with ZAFTYS for freight on corridors you run. You keep operating your trucks.",
   bullets: [
-    "Freight on lanes you run. Search is free. Broker fee on booked loads.",
+    "Freight on lanes you run at 0% commission. Search and book free.",
     "Verification before a ZAFTYS-contracted trip. Network trucks stay labeled as partner capacity.",
     "GST billing and TMS on trips ZAFTYS contracts.",
   ],
@@ -79,11 +79,11 @@ export const partnerFaqs = {
     },
     {
       q: "What does it cost to find loads?",
-      a: "Listing and search are free. Truckers pay a broker fee on booked loads. Registration, documents, insurance, and a real operating pattern are checked before a ZAFTYS-contracted trip. Those trips can be billed through ZAFTYS and closed in ZAFTYS TMS.",
+      a: "TranZfort is strictly 0% commission — post up to 20 loads/day free with 2 to 30-day validity and zero hidden fees. Registration, documents, insurance, and a real operating pattern are checked before a ZAFTYS-contracted trip. Those trips can be billed through ZAFTYS and closed in ZAFTYS TMS.",
     },
     {
       q: "How do I get loads on TranZfort?",
-      a: "After verification, you find freight on corridors you already run. Network trucks stay labeled as partner capacity. Listing and search are free. A broker fee applies on booked loads.",
+      a: "After verification, you find freight on corridors you already run at 0% commission. Network trucks stay labeled as partner capacity with zero hidden fees.",
     },
   ],
   ownership: [
@@ -101,7 +101,7 @@ export const partnerFaqs = {
     },
     {
       q: "How is profit calculated, and how does ZAFTYS earn?",
-      a: "Freight collected, minus operating expenses, EMI, and agreed reserves. What remains is shared under the partnership agreement. Fuel, tolls, driver cost, and repairs are operating costs. On TranZfort, ZAFTYS charges a broker fee on booked loads. On an ownership partnership, ZAFTYS earns as the operating agreement specifies.",
+      a: "Freight collected, minus operating expenses, EMI, and agreed reserves. What remains is shared under the partnership agreement. Fuel, tolls, driver cost, and repairs are operating costs. TranZfort marketplace usage is 0% commission. On an ownership partnership, ZAFTYS earns as the operating agreement specifies.",
     },
     {
       q: "Can I add another truck later?",

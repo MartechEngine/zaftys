@@ -31,40 +31,29 @@ export type HeaderNavEntry = NavDropdown | NavFlatLink;
 export const headerNav: readonly HeaderNavEntry[] = [
   {
     type: "dropdown",
-    id: "platform",
-    label: "Platform",
+    id: "tech-stack",
+    label: "Tech Stack",
     hubPath: paths.technology.tms,
     items: [
-      { name: "ZAFTYS TMS", path: paths.technology.tms },
+      { name: "ZAFTYS TMS (₹2,999/mo)", path: paths.technology.tms },
+      { name: "TranZfort Marketplace (0%)", path: paths.network.tranzfort },
+      { name: "NAN-C (Offline AI)", path: paths.nanC },
+      { name: "Free Tools (No Login)", path: paths.freeTools },
       { name: "Documents & Print Studio", path: paths.documents },
-      { name: "Nancy AI (Agentic)", path: paths.nancyAi },
-      { name: "Desktop & Mobile Apps", path: `${paths.technology.tms}#downloads` },
       { name: "Use Cases", path: paths.useCases },
-      { name: "Fleet Management", path: paths.technology.fleetManagement },
-      { name: "Tracking & Visibility", path: paths.technology.tracking },
     ],
   },
   {
     type: "dropdown",
-    id: "tranzfort",
-    label: "TranZfort",
-    hubPath: paths.network.tranzfort,
-    items: [
-      { name: "TranZfort Network (₹0)", path: paths.network.tranzfort },
-      { name: "Network Hub", path: paths.network.hub },
-      { name: "Become a Partner", path: paths.partner },
-    ],
-  },
-  {
-    type: "dropdown",
-    id: "freight-desk",
-    label: "Freight Desk",
+    id: "freight-operations",
+    label: "Freight Operations",
     hubPath: paths.logistics.hub,
     items: [
-      { name: "Transportation Services", path: paths.logistics.hub },
-      { name: "Our Fleet", path: paths.fleet },
+      { name: "Corridors", path: paths.logistics.corridors },
+      { name: "Fleet", path: paths.fleet },
+      { name: "3PL Services", path: paths.logistics.hub },
       { name: "Industries", path: paths.industries },
-      { name: "Routes & Corridors", path: paths.logistics.corridors },
+      { name: "Become a Partner", path: paths.partner },
     ],
   },
   {
@@ -79,10 +68,9 @@ export const headerNav: readonly HeaderNavEntry[] = [
     label: "Resources",
     hubPath: paths.resources,
     items: [
-      { name: "Resources Hub", path: paths.resources },
-      { name: "Free Tools (No Login)", path: paths.freeTools },
       { name: "Operations Blog", path: paths.blog },
       { name: "Market Reports", path: paths.reports },
+      { name: "Resources Hub", path: paths.resources },
     ],
   },
 ] as const;
@@ -115,7 +103,7 @@ export const footerColumns = [
     links: [
       { name: "ZAFTYS TMS", path: paths.technology.tms },
       { name: "Documents & Print Studio", path: paths.documents },
-      { name: "Nancy AI", path: paths.nancyAi },
+      { name: "NAN-C", path: paths.nanC },
       { name: "Pricing", path: paths.pricing },
       { name: "Use Cases", path: paths.useCases },
       { name: "Tracking & Visibility", path: paths.technology.tracking },

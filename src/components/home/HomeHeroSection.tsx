@@ -1,9 +1,12 @@
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { CTAGroup } from "@/components/CTAGroup";
-import { HeroEmailButton } from "@/components/HeroEmailButton";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { TranZfortAppCta } from "@/components/TranZfortAppCta";
-import { homeCopy, homeQuoteEmail } from "@/lib/home-copy";
+import { homeCopy } from "@/lib/home-copy";
 import { homeTrustStrip } from "@/lib/constants";
+import { paths } from "@/lib/site-paths";
 
 export function HomeHeroSection() {
   const { hero } = homeCopy;
@@ -61,13 +64,18 @@ export function HomeHeroSection() {
             </p>
             <div className="animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
               <CTAGroup className="justify-start sm:justify-start">
-                <HeroEmailButton
-                  label={homeQuoteEmail.label}
-                  subject={homeQuoteEmail.subject}
-                  body={homeQuoteEmail.body}
+                <Link to={paths.technology.tms}>
+                  <Button size="lg" variant="accent" className="font-semibold">
+                    Book a TMS Demo <ArrowRight className="ml-2" size={18} />
+                  </Button>
+                </Link>
+                <TranZfortAppCta
+                  label="Post a Free Load"
+                  placement="home-hero"
+                  variant="on-dark-outline"
+                  showArrow
                 />
-                <WhatsAppButton label="Chat on WhatsApp" />
-                <TranZfortAppCta placement="home-hero" variant="on-dark-outline" />
+                <WhatsAppButton label="Request Freight Quote" />
               </CTAGroup>
             </div>
           </div>

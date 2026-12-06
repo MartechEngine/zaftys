@@ -41,7 +41,7 @@ export const useCaseList: readonly UseCaseDef[] = [
     solutions: [
       "Single dispatch board with 5 included operational seats at ₹2,999/mo",
       "Branded LR/Bilty Print Studio + public shipment tracking links for shippers",
-      "Fleet compliance alerts, maintenance work orders, and Nancy AI POD OCR",
+      "Fleet compliance alerts, maintenance work orders, and NAN-C POD OCR",
     ],
     primaryCta: { label: "See ₹2,999/mo Pricing", to: paths.pricing },
   },
@@ -106,7 +106,7 @@ export const useCaseList: readonly UseCaseDef[] = [
     ],
     solutions: [
       "Branded 3-copy LR/Bilty Print Studio linked directly to trip & party records",
-      "Nancy AI OCR to extract bilty and POD details with human approval",
+      "NAN-C OCR to extract bilty and POD details with human approval",
       "Free no-login LR PDF maker available anytime for instant testing",
     ],
     primaryCta: { label: "Try Free LR / Bilty Maker", to: paths.tools.lrBiltyGenerator },

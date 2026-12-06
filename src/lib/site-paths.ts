@@ -25,7 +25,9 @@ export const paths = {
     apis: "/zaftys-tms/apis",
   },
   documents: "/documents",
-  nancyAi: "/nancy-ai",
+  nanC: "/nan-c",
+  /** @deprecated Alias for paths.nanC */
+  nancyAi: "/nan-c",
   pricing: "/pricing",
   useCases: "/use-cases",
   intelligence: {
@@ -33,8 +35,8 @@ export const paths = {
     analytics: "/intelligence/analytics",
     freightRates: "/intelligence/freight-rates",
     marketIntelligence: "/intelligence/market-intelligence",
-    /** @deprecated Redirects 301 to /nancy-ai */
-    ai: "/nancy-ai",
+    /** @deprecated Redirects 301 to /nan-c */
+    ai: "/nan-c",
   },
   fleet: "/fleet",
   industries: "/industries",

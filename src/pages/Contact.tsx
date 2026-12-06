@@ -445,7 +445,7 @@ const Contact = () => {
                             <option>Bilty / LR Print Studio & Billing</option>
                             <option>Dispatch Board & Shipper Tracking</option>
                             <option>Desktop App & Local Print</option>
-                            <option>Nancy AI (OCR + Approvals)</option>
+                            <option>NAN-C (OCR + Approvals)</option>
                             <option>Fleet Maintenance & Compliance</option>
                           </select>
                         </div>

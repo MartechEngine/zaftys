@@ -13,26 +13,33 @@ type TranZfortAppCtaProps = {
   showArrow?: boolean;
 };
 
+function isMobileDevice(): boolean {
+  if (typeof navigator === "undefined") return false;
+  return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+}
+
 /**
- * TranZfort Android install CTA → Google Play.
- * Tracked as cta_tranzfort with intent=app_download.
+ * TranZfort Android install CTA → Google Play universal link.
+ * Opens Play Store directly in-place on mobile devices (universal deep link)
+ * and in a new tab on desktop. Tracked as cta_tranzfort with intent=app_download.
  */
 export function TranZfortAppCta({
-  label = "Download TranZfort",
+  label = "Download TranZfort Free",
   placement,
   size = "lg",
   variant = "accent",
   className,
   showArrow = false,
 }: TranZfortAppCtaProps) {
+  const mobile = isMobileDevice();
   return (
     <Button asChild size={size} variant={variant} className={cn(className)}>
       <a
         href={externalLinks.tranzfortPlayStore}
-        target="_blank"
-        rel="noopener noreferrer"
+        target={mobile ? "_self" : "_blank"}
+        rel={mobile ? undefined : "noopener noreferrer"}
         onClick={() =>
-          trackEvent("cta_tranzfort", { placement, intent: "app_download" })
+          trackEvent("cta_tranzfort", { placement, intent: "app_download", mobile })
         }
       >
         <span>{label}</span>

@@ -55,8 +55,8 @@ const Services = () => {
       icon: Network,
       title: "TranZfort marketplace cover",
       description:
-        "Post the load on TranZfort when you need a truck we do not have that day. Listing and search are free. We charge a broker fee to truckers on booked loads. Trips contracted through ZAFTYS stay on GST billing.",
-      features: ["Free to post and find", "AI-powered matching", "Broker fee on trucker bookings", "TMS visibility on ZAFTYS trips"],
+        "Post the load on TranZfort when you need a truck we do not have that day. Strictly 0% commission — post up to 20 loads/day free with 2 to 30-day validity. Trips contracted through ZAFTYS stay on GST billing.",
+      features: ["0% commission forever", "20 free loads/day (2–30 day validity)", "In-app chat + load cards", "Live One-Push from ZAFTYS TMS"],
       highlight: "Extra trucks on the same ZAFTYS contract",
     },
   ];
@@ -236,7 +236,7 @@ const Services = () => {
             <div>
               <h2 className="text-4xl font-heading font-bold mb-4">Need a truck we do not have today?</h2>
               <p className="text-gray-300 text-lg leading-relaxed mb-8">
-                Post on TranZfort. Listing and search are free. We charge a broker fee to truckers on booked loads. Matching is AI-powered.
+                Post on TranZfort at 0% commission — up to 20 free loads/day with 2 to 30-day validity and zero hidden margins.
               </p>
               <CTAGroup>
                 <TranZfortAppCta placement="services" />

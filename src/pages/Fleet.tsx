@@ -390,7 +390,7 @@ const Fleet = () => {
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button size="lg" variant="accent" asChild>
-                <Link to={paths.network.tranzfort}>About Tranzfort</Link>
+                <Link to={paths.network.tranzfort}>About TranZfort</Link>
               </Button>
               <Button size="lg" variant="outline-brand" asChild>
                 <Link to={paths.network.hub}>

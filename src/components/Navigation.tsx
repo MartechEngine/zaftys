@@ -23,25 +23,24 @@ function pathMatches(pathname: string, path: string): boolean {
 function dropdownIsActive(pathname: string, group: NavDropdown): boolean {
   if (pathMatches(pathname, group.hubPath)) return true;
 
-  if (group.id === "freight-desk") {
+  if (group.id === "freight-operations") {
     return (
       pathname.startsWith("/logistics") ||
       pathname === paths.fleet ||
-      pathname.startsWith("/industries")
+      pathname.startsWith("/industries") ||
+      pathname === paths.partner
     );
   }
 
-  if (group.id === "tranzfort") {
-    return pathname.startsWith("/network") || pathname === paths.partner;
-  }
-
-  if (group.id === "platform") {
+  if (group.id === "tech-stack") {
     return (
       pathname === paths.technology.tms ||
       pathname.startsWith(`${paths.technology.tms}/`) ||
+      pathname.startsWith("/network") ||
       pathname === paths.documents ||
-      pathname === paths.nancyAi ||
+      pathname === paths.nanC ||
       pathname.startsWith(paths.useCases) ||
+      pathname.startsWith("/free-tools") ||
       pathname.startsWith("/technology")
     );
   }
@@ -49,8 +48,7 @@ function dropdownIsActive(pathname: string, group: NavDropdown): boolean {
   if (group.id === "resources") {
     return (
       group.items.some((item) => pathMatches(pathname, item.path)) ||
-      pathname.startsWith("/resources/") ||
-      pathname.startsWith("/free-tools")
+      pathname.startsWith("/resources/")
     );
   }
 

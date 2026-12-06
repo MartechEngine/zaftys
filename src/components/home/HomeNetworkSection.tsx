@@ -41,7 +41,10 @@ export function HomeNetworkSection() {
                 {network.tranzfort.lead}
               </p>
               <CTAGroup className="mt-6 justify-start">
-                <TranZfortAppCta placement="home" />
+                <TranZfortAppCta label="Download TranZfort Free" placement="home" showArrow />
+                <Link to={paths.network.tranzfort}>
+                  <Button variant="on-dark-outline">Explore TranZfort (0%)</Button>
+                </Link>
                 <Button asChild variant="on-dark-outline">
                   <a
                     href={externalLinks.tranzfort}
@@ -49,12 +52,9 @@ export function HomeNetworkSection() {
                     rel="noopener noreferrer"
                     onClick={() => trackEvent("cta_tranzfort", { placement: "home", intent: "website" })}
                   >
-                    Open TranZfort
+                    Open Web App
                   </a>
                 </Button>
-                <Link to={paths.network.hub}>
-                  <Button variant="on-dark-outline">Explore Network</Button>
-                </Link>
               </CTAGroup>
             </div>
             <div className="w-full lg:w-1/2">

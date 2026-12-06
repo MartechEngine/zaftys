@@ -8,24 +8,29 @@ import { IntelligenceProductShot } from "@/components/intelligence/IntelligenceV
 import { AgentChatMediaPair } from "@/components/AgentChatMediaPair";
 import { pageSeo } from "@/lib/page-seo";
 import { paths } from "@/lib/site-paths";
-import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, nanCSoftwareSchema } from "@/lib/schema";
 import { trackEvent } from "@/lib/analytics";
 
-const nancyFaqs = [
+const nanCFaqs = [
   {
-    question: "Is Nancy AI live today inside ZAFTYS TMS?",
+    question: "Is NAN-C live today inside ZAFTYS TMS?",
     answer:
-      "Yes. Nancy AI chat surfaces, document extraction/OCR, human-in-the-loop approval constructs, audit logs, local small-LLM baseline, managed credit tiers (50/day & 1,000/month included), and BYOK support are shipped in ZAFTYS TMS. Deeper multi-step autonomous workflow orchestration is labeled Coming Soon.",
+      "Yes. NAN-C local small-LLM chat (running on 4–12GB RAM Android phones and office hardware with Low/Medium/High compute modes), document extraction/OCR, human-in-the-loop approvals, audit logs, 1,000 included monthly managed credits, and BYOK support are shipped inside ZAFTYS TMS.",
+  },
+  {
+    question: "Does NAN-C work offline in highway dead zones?",
+    answer:
+      "Yes. Indian highways have dead zones where cloud-only AI fails. NAN-C runs locally on 4GB to 12GB RAM phones and office hardware so fast lookups and operational Q&A keep running at ₹0 metered token burn.",
   },
   {
     question: "Does ZAFTYS TMS stop working if my managed AI credits run out?",
     answer:
-      "Never. Execution continuity is guaranteed—dispatch, Print Studio, fleet maintenance, tracking, and billing remain 100% operational. You can continue on local AI, connect your own API key (BYOK), or add an optional credit pack starting at ₹499.",
+      "Never. Execution continuity is guaranteed—dispatch, Print Studio, fleet maintenance, tracking, and billing remain 100% operational. You can continue on local NAN-C at ₹0 burn, connect your own API key (BYOK), or add an optional credit pack starting at ₹499.",
   },
   {
-    question: "Can Nancy AI edit my trips or invoices without permission?",
+    question: "Can NAN-C edit my trips or invoices without permission?",
     answer:
-      "No. Nancy can search records, extract bilty/POD fields, and draft summaries freely, but any state-changing mutation requires explicit human approval and writes an audit trail.",
+      "No. NAN-C can search records, extract bilty/POD fields, and draft summaries freely, but any state-changing mutation requires explicit human approval and writes an audit trail.",
   },
 ] as const;
 
@@ -33,14 +38,15 @@ export default function NancyAI() {
   return (
     <div className="min-h-screen bg-white pt-24">
       <SEO
-        title={pageSeo.nancyAi.title}
-        description={pageSeo.nancyAi.description}
-        canonical={paths.nancyAi}
+        title={pageSeo.nanC.title}
+        description={pageSeo.nanC.description}
+        canonical={paths.nanC}
         schema={[
-          faqSchema(nancyFaqs),
+          nanCSoftwareSchema,
+          faqSchema(nanCFaqs),
           breadcrumbSchema([
             { name: "Home", path: "/" },
-            { name: "Nancy AI", path: paths.nancyAi },
+            { name: "NAN-C", path: paths.nanC },
           ]),
         ]}
       />
@@ -50,21 +56,21 @@ export default function NancyAI() {
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>
               <Badge variant="outline" className="mb-4 border-silver/40 text-silver">
-                Nancy AI · Shipped inside ZAFTYS TMS
+                NAN-C · Local &amp; Offline-First Copilot · Shipped in ZAFTYS TMS
               </Badge>
               <h1 className="font-heading text-3xl font-bold leading-tight md:text-5xl">
-                Nancy AI: Practical transport intelligence without runaway AI bills.
+                NAN-C: The Logistics AI Copilot That Doesn't Need 5G.
               </h1>
               <p className="mt-5 text-base leading-relaxed text-slate-300 md:text-lg">
-                Start on built-in local AI for daily chat, use your 1,000 included monthly managed credits for heavy OCR & summaries, or plug in your own API key (BYOK)—with human approvals on every action.
+                Indian highways have dead zones. Cloud AI fails when the signal drops. NAN-C is a local small-LLM built to run directly on 4GB to 12GB RAM phones and office hardware with Low/Medium/High compute modes and ₹0 token burn—backed by 1,000 monthly managed credits for deep Bilty/POD OCR.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link
-                  to={`${paths.contact}?intent=demo&topic=nancy-ai`}
+                  to={`${paths.contact}?intent=demo&topic=nan-c`}
                   onClick={() => trackEvent("ai_page_cta_click", { intent: "demo" })}
                 >
                   <Button variant="on-dark" size="lg" className="font-semibold">
-                    See Nancy in Live Demo <ArrowRight size={16} className="ml-2" />
+                    See NAN-C in Action <ArrowRight size={16} className="ml-2" />
                   </Button>
                 </Link>
                 <Link
@@ -80,8 +86,8 @@ export default function NancyAI() {
             <IntelligenceProductShot
               src="/images/tms/2026-agent-chat-desktop.webp"
               videoSrc="/media/agent-chat-desktop.webm"
-              alt="ZAFTYS agentic chat on desktop answering what needs attention with exception shipments"
-              caption="Agentic chat · desktop · live capture from app.zaftys.com/agent"
+              alt="NAN-C agentic chat on desktop answering what needs attention with exception shipments"
+              caption="NAN-C agentic chat · desktop & mobile · live capture from app.zaftys.com/agent"
             />
           </div>
         </div>
@@ -90,8 +96,8 @@ export default function NancyAI() {
       <section className="section-padding bg-white">
         <div className="container mx-auto container-padding max-w-6xl">
           <AgentChatMediaPair
-            heading="Run the TMS from chat — desk widescreen and phone vertical"
-            subcopy="Same agentic workflow on both surfaces: ask in plain language, review exceptions, then confirm before anything writes. Local Ollama, managed AI, or BYOK."
+            heading="Run the TMS from chat — 4–12GB RAM phones and office desktops"
+            subcopy="Same offline-ready NAN-C workflow on both surfaces: ask in plain language, review exceptions, then confirm before anything writes. Local Low/Medium/High compute, managed OCR credits, or BYOK."
           />
         </div>
       </section>
@@ -100,10 +106,10 @@ export default function NancyAI() {
         <div className="container mx-auto container-padding max-w-6xl">
           <div className="mb-10 text-center">
             <h2 className="font-heading text-2xl font-bold text-navy md:text-3xl">
-              3-Mode AI Economics Built for Indian Transport Teams
+              Adjustable Compute Modes (Low / Medium / High) + 3-Mode AI Economics
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground">
-              Choose the right cost and privacy posture per task without per-seat AI surcharges.
+              Adjust NAN-C's compute mode based on your device RAM (4GB to 12GB). Get fast lookups and operational Q&amp;A with ₹0 token burn on local hardware, or use managed premium credits for deep Bilty/POD OCR.
             </p>
           </div>
 
@@ -111,11 +117,11 @@ export default function NancyAI() {
             <Card className="border border-border bg-white">
               <CardHeader>
                 <Cpu className="mb-2 text-primary" size={24} />
-                <Badge variant="secondary" className="mb-2 w-fit">₹0 Credit Burn</Badge>
-                <CardTitle className="text-lg text-navy">1. Local Small-LLM Baseline</CardTitle>
+                <Badge variant="secondary" className="mb-2 w-fit">₹0 Token Burn · 4–12GB RAM</Badge>
+                <CardTitle className="text-lg text-navy">1. Local Small-LLM (Low / Med / High)</CardTitle>
               </CardHeader>
               <CardContent className="text-sm leading-relaxed text-muted-foreground">
-                Included out of the box for everyday operational Q&A and fast lookups with zero metered token burn.
+                Runs directly on 4GB to 12GB RAM Android phones and office hardware with adjustable Low, Medium, and High compute modes for offline operational Q&amp;A and fast lookups with zero metered token burn.
               </CardContent>
             </Card>
 
@@ -185,9 +191,9 @@ export default function NancyAI() {
 
       <section className="section-padding bg-white">
         <div className="container mx-auto container-padding max-w-3xl">
-          <h2 className="mb-6 font-heading text-2xl font-bold text-navy">Nancy AI FAQ</h2>
+          <h2 className="mb-6 font-heading text-2xl font-bold text-navy">NAN-C FAQ</h2>
           <div className="space-y-4">
-            {nancyFaqs.map((faq) => (
+            {nanCFaqs.map((faq) => (
               <div key={faq.question} className="rounded-xl border border-border bg-slate-50 p-5">
                 <h3 className="font-heading text-sm font-bold text-navy">{faq.question}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-navy/80">{faq.answer}</p>

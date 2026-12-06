@@ -8,30 +8,30 @@ import { paths } from "@/lib/site-paths";
 
 export const technologyHubCopy = {
   hero: {
-    badge: "ZAFTYS TMS · live",
-    h1: "The TMS we dispatch on every day.",
-    lead: "Plan, dispatch, generate 3-copy LR/Bilty in Print Studio, track trips, and close GST billing in one system. Plans start at ₹2,999/month (₹25,000/year) with 5 seats and Nancy AI included.",
+    badge: "ZAFTYS TMS · Live · ₹2,999/mo (5 Seats + NAN-C)",
+    h1: "Enterprise Agentic TMS. ₹2,999/Month. Zero Per-Trip Commissions.",
+    lead: "Stop overpaying for cloud software. ZAFTYS TMS gives your dispatch desk full control: A4/Thermal LR and Bilty printing, GST billing, fleet registries, One-Push Overflow to the free TranZfort marketplace, and offline-ready NAN-C AI (₹25,000/yr).",
   },
   intro: {
     eyebrow: "What it is",
     h2: "Platform technology shaped by the Amravati desk",
-    lead: "Peers sell generic TMS suites. We ship the stack that already runs plant windows, weighbridge loops, Own vs Network labeling, and ePOD close-out on corridors ZAFTYS executes.",
+    lead: "Peers sell generic TMS suites. We ship the stack that already runs plant windows, weighbridge loops, Own vs Network labeling, One-Push TranZfort overflow, and ePOD close-out on corridors ZAFTYS executes.",
     pillars: [
       {
-        title: "One trip lifecycle",
-        body: "Order to billing on the same record. No second spreadsheet for status.",
-      },
-      {
         title: "₹2,999/mo · 5 seats included",
-        body: "Dispatch, Print Studio LR/Bilty, party ledger, GST billing, and Nancy AI copilot in one transparent plan (₹25,000/year).",
+        body: "Flat org pricing (₹25,000/year). Zero per-trip commissions. A4/Thermal Print Studio LR/Bilty, GST billing, and NAN-C included.",
       },
       {
-        title: "Own vs Network labeled",
-        body: "Company trucks and TranZfort overflow stay distinct in the system of record.",
+        title: "One-Push TranZfort Overflow",
+        body: "Don't do data entry twice. Push open TMS loads directly to the 0%-commission TranZfort marketplace with one click.",
+      },
+      {
+        title: "Offline-Ready NAN-C AI",
+        body: "Runs locally on 4–12GB RAM phones & office hardware with ₹0 token burn, plus 1,000 monthly managed OCR credits.",
       },
       {
         title: "Built for Indian gates",
-        body: "Plant windows, multi-axle, LCV drops, and document checks treated as first-class events.",
+        body: "Plant windows, multi-axle, LCV drops, Own vs Network labeling, and document checks treated as first-class events.",
       },
     ],
   },

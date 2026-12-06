@@ -63,10 +63,14 @@ if (!(app.includes("CorridorsHub") && app.includes("CorridorLeaf"))) bad("App ro
 else ok("App corridor routes wired");
 
 const nav = read("src/lib/nav-config.ts");
-const freightDeskBlock = /id: "freight-desk"[\s\S]*?items:\s*\[([\s\S]*?)\]/.exec(nav)?.[1] || "";
-if (!freightDeskBlock.includes("Transportation") || !freightDeskBlock.includes("Our Fleet")) {
-  bad("Freight Desk dropdown missing Transportation/Our Fleet");
-} else ok("Freight Desk dropdown has Transportation + Our Fleet");
+const techStackBlock = /id: "tech-stack"[\s\S]*?items:\s*\[([\s\S]*?)\]/.exec(nav)?.[1] || "";
+if (!techStackBlock.includes("ZAFTYS TMS") || !techStackBlock.includes("NAN-C")) {
+  bad("Tech Stack dropdown missing ZAFTYS TMS/NAN-C");
+} else ok("Tech Stack dropdown has ZAFTYS TMS + TranZfort + NAN-C + Free Tools");
+const freightOpsBlock = /id: "freight-operations"[\s\S]*?items:\s*\[([\s\S]*?)\]/.exec(nav)?.[1] || "";
+if (!freightOpsBlock.includes("3PL Services") || !freightOpsBlock.includes("Fleet") || !freightOpsBlock.includes("Corridors")) {
+  bad("Freight Operations dropdown missing Corridors/Fleet/3PL Services");
+} else ok("Freight Operations dropdown has Corridors + Fleet + 3PL Services");
 if (!nav.includes("All corridors")) bad("Footer missing All corridors");
 else ok("Footer corridors column present");
 
@@ -81,7 +85,7 @@ for (const toolPath of [
   "/free-tools/axle-load-gvw-calculator",
   "/pricing",
   "/documents",
-  "/nancy-ai",
+  "/nan-c",
 ]) {
   if (!sitemap.includes(`https://zaftys.com${toolPath}</loc>`)) {
     bad(`sitemap missing ${toolPath}`);

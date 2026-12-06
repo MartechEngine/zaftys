@@ -62,7 +62,7 @@ export const brandEntity = {
   gbpNameAlt: "ZAFTYS - Industrial Logistics & Fleet",
   /** Keep 1:1 with live Google Business Profile description. */
   gbpDescription:
-    "ZAFTYS is a technology-driven 3PL, transportation, and contract logistics provider offering heavy freight transportation across Maharashtra, Gujarat, West Bengal, and pan-India industrial corridors. Powered by our owned fleet and the extensive Tranzfort carrier network, we run regular full truckload (FTL) and contract logistics on key routes including Kolkata-Mumbai, Haldia-Surat/Mumbai, Hazira/Surat to Nagpur & Chandrapur, Pune-Nagpur-Chandrapur round trips, as well as South corridors to Hyderabad, Bengaluru, and Chennai. We specialize in heavy cargo, industrial dispatches, and multi-axle freight with transparent, digital dispatch tracking.",
+    "ZAFTYS is a technology-driven 3PL, transportation, and contract logistics provider offering heavy freight transportation across Maharashtra, Gujarat, West Bengal, and pan-India industrial corridors. Powered by our owned fleet and the extensive TranZfort carrier network, we run regular full truckload (FTL) and contract logistics on key routes including Kolkata-Mumbai, Haldia-Surat/Mumbai, Hazira/Surat to Nagpur & Chandrapur, Pune-Nagpur-Chandrapur round trips, as well as South corridors to Hyderabad, Bengaluru, and Chennai. We specialize in heavy cargo, industrial dispatches, and multi-axle freight with transparent, digital dispatch tracking.",
 } as const;
 
 /** Paste into email signatures, LinkedIn, and outbound WhatsApp (team → contacts). */
@@ -180,13 +180,13 @@ export const organizationSameAs = [
   externalLinks.tranzfort,
 ] as const;
 
-/** Marketplace claims locked with legal + product (Aug 2026). */
+/** Marketplace claims locked with founder (Dec 2026): strictly 0% commission. */
 export const tranzfortCopy = {
   matching: "AI-powered matching",
-  listingFree: "Listing and search are free.",
-  brokerFee: "We charge a broker fee to truckers on booked loads.",
+  listingFree: "0% commission. Post up to 20 loads/day free with 2 to 30-day validity.",
+  zeroCommission: "0% commission. Zero hidden fees. Zero forced memberships.",
   listingAndBroker:
-    "Listing and search are free. We charge a broker fee to truckers on booked loads.",
+    "0% commission. Post up to 20 loads a day for free with 2 to 30-day validity. No listing fees, no search fees, and no forced memberships.",
 } as const;
 
 export function whatsappUrl(message = WHATSAPP_DEFAULT_MESSAGE): string {
@@ -416,20 +416,20 @@ export const materialTypes = [
 ] as const;
 
 export const networkHighlights = [
-  { title: "Route intelligence", desc: "Smarter routing suggestions to cut empty miles on repeat corridors." },
-  { title: "Hindi & English voice", desc: "Speak naturally on the road. Built for Indian logistics." },
-  { title: "Works offline", desc: "Core features keep working on highways with limited signal." },
-  { title: "Verified truckers", desc: "KYC, RC, and vehicle docs before partners move your freight." },
-  { title: "Load matching", desc: "AI-powered matching of loads and trucks. Listing and search are free. Broker fee on trucker bookings." },
-  { title: "GST on ZAFTYS trips", desc: "Trips contracted through ZAFTYS stay on GST billing." },
+  { title: "20 free loads/day (2–30 day validity)", desc: "Post daily industrial or spot loads for free with 2 to 30-day validity—no listing fees or forced memberships." },
+  { title: "0% commission — zero hidden margins", desc: "Stop losing 10–24% to middlemen. Connect directly with verified shippers and truck owners." },
+  { title: "In-app chat + embedded load cards", desc: "Route, weight, and rate cards stay pinned inside chat—no messy WhatsApp screenshots." },
+  { title: "Hindi & English voice (TTS)", desc: "Built for mid-range Android phones with Hindi and English text-to-speech read-aloud on the highway." },
+  { title: "Verified truckers & LR/POD uploads", desc: "KYC, RC verification, one-click booking approvals, and LR/POD photo proofs inside the app." },
+  { title: "Live One-Push from ZAFTYS TMS", desc: "Push open loads straight from your ZAFTYS TMS dispatch board to TranZfort in one click." },
 ] as const;
 
-/** Qualitative trust strip - verified labels only */
+/** Qualitative & pricing trust strip - verified labels */
 export const homeTrustStrip = [
-  { label: "Own Fleet", sublabel: "Company-operated trucks" },
-  { label: "Network", sublabel: "Labeled partner capacity" },
-  { label: "Contract Logistics", sublabel: "Recurring freight" },
-  { label: "ZAFTYS TMS", sublabel: "Live dispatch system" },
-  { label: "Pan-India", sublabel: "Freight corridors" },
-  { label: "60+ Years", sublabel: "Trucking heritage" },
+  { label: "₹2,999/mo", sublabel: "Agentic TMS · 5 Seats" },
+  { label: "0% Commission", sublabel: "TranZfort · 20 Loads/Day" },
+  { label: "4–12GB RAM AI", sublabel: "Offline-Ready NAN-C" },
+  { label: "Own Fleet First", sublabel: "Labeled Network Overflow" },
+  { label: "Print Studio", sublabel: "A4 / Thermal LR & Bilty" },
+  { label: "60+ Years", sublabel: "Trucking Heritage" },
 ] as const;

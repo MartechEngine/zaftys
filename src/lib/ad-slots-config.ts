@@ -62,7 +62,7 @@ const sidebarCard1: AdSlotConfig = {
     id: "house-tms-webapp",
     badge: "ZAFTYS TMS",
     headline: "Run dispatch, Print Studio LR/Bilty & GST billing from ₹2,999/mo",
-    body: "5 seats, automated LR series, ePOD & Nancy AI - Cloud + Desktop.",
+    body: "5 seats, automated LR series, ePOD & NAN-C - Cloud + Desktop.",
     ctaLabel: "Explore ZAFTYS TMS",
     href: "/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms",
     media: {
@@ -129,7 +129,7 @@ export const adSlotsConfig: Record<AdSlotId, AdSlotConfig> = {
       id: "house-tms-post-answer",
       badge: "ZAFTYS TMS",
       headline: "ZAFTYS TMS - Dispatch, Bilty & GST Billing from ₹2,999/mo",
-      body: "Print Studio + Nancy AI + 5 Seats on Cloud & Desktop.",
+      body: "Print Studio + NAN-C + 5 Seats on Cloud & Desktop.",
       ctaLabel: "See TMS Pricing",
       href: "/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms",
       media: {

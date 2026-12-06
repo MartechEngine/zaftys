@@ -38,7 +38,7 @@ export const containerIndiaTakeaways = [
   "Ocean chokepoints change empty-box availability at inland container depots (ICDs), stretch exporter days sales outstanding (DSO), and spike ocean spot rates before the delay shows at a plant gate.",
   "At JNPT and Mundra, road trailer and driver availability is a first-class EXIM risk: yards can fill even when berths are fine. Separate ocean-box scarcity from inland-empty scarcity from trailer scarcity.",
   "Return loads decide trucker survival: an empty hinterland leg still burns diesel, driver, and capital with zero revenue. Brokers and small fleets clear most matches today; digital networks widen the search when body type and free time fit.",
-  "Hybrid capacity wins western peaks: base load on empaneled trailers, same-week overflow via TranZfort when vessel, rake, or CFS spikes hit. Listing and search are free; a broker fee applies on booked loads.",
+  "Hybrid capacity wins western peaks: base load on empaneled trailers, same-week overflow via TranZfort when vessel, rake, or CFS spikes hit. Listing and search are free; TranZfort stays 0% commission on booked loads (20 loads/day, 2–30 day validity).",
 ] as const;
 
 export const containerIndiaReferences = [
@@ -59,7 +59,7 @@ export const containerIndiaReferences = [
   "CRISIL Research: commercial vehicle and freight cost sensitivity to diesel (directional; INR road freight).",
   "Third-party market sizing (e.g. Mordor Intelligence, Market Research Future): US dollar (USD) market-size estimates only, not ZAFTYS audited total addressable market (TAM).",
   "ZAFTYS TMS operational analytics: aggregated trip, yard, weighbridge, and settlement metrics on industrial and EXIM corridors, 2024 to 2026. Directional and corridor-specific; not a national census.",
-  "TranZfort marketplace analytics: aggregated listing, match, and booked-load patterns on verified capacity, 2024 to 2026. Listing and search are free; a broker fee applies on booked loads. Directional only; not a published fill-rate guarantee.",
+  "TranZfort marketplace analytics: aggregated listing, match, and booked-load patterns on verified capacity, 2024 to 2026. Listing and search are free; TranZfort stays 0% commission on booked loads (20 loads/day, 2–30 day validity). Directional only; not a published fill-rate guarantee.",
   "ZAFTYS corridor operations logs: own-fleet and contracted hinterland container runs used for teaching corridor math and chassis practice, 2024 to 2026. Directional and corridor-specific.",
 ] as const;
 
@@ -753,7 +753,7 @@ export const containerIndiaExhibits: Record<string, readonly BlogExhibit[]> = {
       kind: "flow",
       caption: "Export-import trailer backhaul matching loop",
       source:
-        "TranZfort marketplace analytics pattern for paying cargo on the return trailer. Listing and search are free; a broker fee applies on booked loads. This is trailer-load matching, not ocean-box street-turn.",
+        "TranZfort marketplace analytics pattern for paying cargo on the return trailer. Listing and search are free; TranZfort stays 0% commission on booked loads (20 loads/day, 2–30 day validity). This is trailer-load matching, not ocean-box street-turn.",
       items: [
         {
           title: "Port terminal",

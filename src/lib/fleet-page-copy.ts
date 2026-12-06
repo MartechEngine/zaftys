@@ -68,7 +68,7 @@ export const fleetPageCopy = {
     eyebrow: "Network Fleet",
     h2: "All commercial types via verified partners",
     lead:
-      "When own capacity is short, Tranzfort supplies the body class you need - LCV through ODC. Network trucks are labeled on the trip, never sold as company fleet.",
+      "When own capacity is short, TranZfort supplies the body class you need - LCV through ODC. Network trucks are labeled on the trip, never sold as company fleet.",
     points: [
       { title: "Full type coverage", detail: "Every TranZfort catalog class available as overflow" },
       { title: "Labeled on the trip", detail: "Shipper sees network capacity, not fake owned count" },

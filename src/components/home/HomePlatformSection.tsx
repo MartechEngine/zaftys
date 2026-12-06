@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { CheckCircle2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { LazyTmsScreensCarousel } from "@/components/LazyTmsScreensCarousel";
 import { CTAGroup } from "@/components/CTAGroup";
@@ -40,12 +41,20 @@ export function HomePlatformSection() {
               <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
                 {platform.tms.lead}
               </p>
+              <ul className="mt-5 space-y-2.5">
+                {platform.tms.bullets.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm font-medium text-navy">
+                    <CheckCircle2 className="mt-0.5 shrink-0 text-accent" size={16} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
               <CTAGroup className="mt-6 justify-start">
                 <Link to={paths.technology.tms}>
-                  <Button variant="accent">See ZAFTYS TMS</Button>
+                  <Button variant="accent">Explore ZAFTYS TMS</Button>
                 </Link>
-                <Link to={paths.contact}>
-                  <Button variant="outline-brand">Book a Demo</Button>
+                <Link to={paths.pricing}>
+                  <Button variant="outline-brand">See ₹2,999/mo Pricing</Button>
                 </Link>
               </CTAGroup>
             </div>

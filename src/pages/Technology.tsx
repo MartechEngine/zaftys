@@ -13,7 +13,6 @@ import { AgenticSurfacesBand } from "@/components/AgenticSurfacesBand";
 import { AgentChatMediaPair } from "@/components/AgentChatMediaPair";
 import { paths } from "@/lib/site-paths";
 import { pageSeo } from "@/lib/page-seo";
-import { pageHeroCopy } from "@/lib/page-hero-copy";
 import { pageHeroAlts } from "@/lib/page-heroes";
 import {
   technologyDemoMail,
@@ -49,16 +48,21 @@ const Technology = () => (
     />
 
     <PageHero
-      badge={pageHeroCopy.technology.badge}
-      title={pageHeroCopy.technology.h1}
-      description={pageHeroCopy.technology.lead}
+      badge={c.hero.badge}
+      title={c.hero.h1}
+      description={c.hero.lead}
       imageSrc={heroTechnology}
       imageAlt={pageHeroAlts.technology}
     >
       <CTAGroup className="justify-start sm:justify-start">
-        <Link to={paths.login}>
-          <Button size="lg" variant="accent">
-            Login to portal <ArrowRight className="ml-2" size={18} />
+        <Link to={`${paths.contact}?intent=demo&plan=monthly`}>
+          <Button size="lg" variant="accent" className="font-semibold">
+            Start Your ₹2,999/mo Subscription <ArrowRight className="ml-2" size={18} />
+          </Button>
+        </Link>
+        <Link to={paths.pricing}>
+          <Button size="lg" variant="on-dark-outline">
+            See Transparent Pricing
           </Button>
         </Link>
         <HeroEmailButton
@@ -68,7 +72,34 @@ const Technology = () => (
           variant="on-dark-outline"
         />
       </CTAGroup>
+      <p className="mt-4 text-xs text-white/75">
+        Already have a workspace?{" "}
+        <Link to={paths.login} className="font-semibold text-white underline hover:text-accent">
+          Login at app.zaftys.com →
+        </Link>
+      </p>
     </PageHero>
+
+    <section className="border-t border-border bg-navy py-8 text-white">
+      <div className="mx-auto flex w-full max-w-[90rem] flex-col items-start justify-between gap-4 px-5 md:flex-row md:items-center md:px-10 lg:px-14">
+        <div className="max-w-3xl">
+          <p className="text-xs font-bold uppercase tracking-widest text-accent">
+            Live Integration · Zero Double Data Entry
+          </p>
+          <h2 className="mt-1 font-heading text-xl font-bold md:text-2xl">
+            One-Push Overflow: Push open TMS loads to the free TranZfort marketplace in one click.
+          </h2>
+          <p className="mt-1.5 text-sm text-gray-300">
+            Don't do data entry twice. When your own fleet is booked out, publish any open indent from ZAFTYS TMS straight to TranZfort (0% commission) while keeping LR, ePOD, and GST billing unified.
+          </p>
+        </div>
+        <Link to={paths.network.tranzfort} className="shrink-0">
+          <Button variant="on-dark-outline" size="lg">
+            Explore TranZfort (0%) <ArrowRight className="ml-2" size={16} />
+          </Button>
+        </Link>
+      </div>
+    </section>
 
     <section className="border-t border-border bg-white">
       <div className="mx-auto w-full max-w-[90rem] px-5 py-12 md:px-10 md:py-16 lg:px-14">
@@ -139,7 +170,7 @@ const Technology = () => (
             Dispatch, visibility, fleet, and APIs on one spine
           </h2>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-            Real screens from ZAFTYS TMS. Dispatch, Print Studio LR/Bilty, live GPS, fleet, and Nancy AI on one workspace from ₹2,999/mo (₹25,000/yr).
+            Real screens from ZAFTYS TMS. Dispatch, A4/Thermal Print Studio LR/Bilty, live GPS, One-Push TranZfort overflow, fleet, and NAN-C on one workspace from ₹2,999/mo (₹25,000/yr).
           </p>
         </div>
 
@@ -272,10 +303,10 @@ const Technology = () => (
             Product Walkthroughs
           </p>
           <h2 className="mt-2 font-heading text-2xl font-bold text-navy md:text-3xl">
-            Dispatch, Print Studio & Nancy AI in Action
+            Dispatch, Print Studio &amp; NAN-C in Action
           </h2>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-muted-foreground">
-            Live walkthroughs from ZAFTYS TMS: dispatch board, Print Studio LR/Bilty, and Nancy AI copilot. Paired TranZfort marketplace runs as a separate Android app today (separate login; self-serve overflow publish is on the roadmap).
+            Live walkthroughs from ZAFTYS TMS: dispatch board with live One-Push TranZfort overflow, A4/Thermal Print Studio LR/Bilty, and offline-ready NAN-C AI copilot.
           </p>
         </div>
         <div className="grid gap-6 md:grid-cols-3">
@@ -295,7 +326,7 @@ const Technology = () => (
             src="/images/tms/2026-agent-chat-desktop.webp"
             videoSrc="/media/agent-chat-desktop.webm"
             alt="ZAFTYS TMS agentic chat listing exception shipments that need attention"
-            caption="Nancy AI Copilot · ZAFTYS TMS"
+            caption="NAN-C Copilot · ZAFTYS TMS"
           />
         </div>
       </div>

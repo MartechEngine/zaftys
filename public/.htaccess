@@ -38,11 +38,13 @@ DirectorySlash Off
   RewriteRule ^reports$ index.html [END]
 
   # Product pages  -  menu-aligned slugs (server 301 for crawlers)
+  RewriteRule ^tms/?$ /zaftys-tms [R=301,L,QSA]
   RewriteRule ^technology/?$ /zaftys-tms [R=301,L,QSA]
   RewriteRule ^platform/?$ /zaftys-tms [R=301,L,QSA]
   RewriteRule ^services/?$ /logistics [R=301,L,QSA]
   RewriteRule ^tranzfort-network/?$ /network/tranzfort [R=301,L,QSA]
-  RewriteRule ^intelligence/ai/?$ /nancy-ai [R=301,L,QSA]
+  RewriteRule ^intelligence/ai/?$ /nan-c [R=301,L,QSA]
+  RewriteRule ^nancy-ai/?$ /nan-c [R=301,L,QSA]
 
   # Industry slug aliases
   RewriteRule ^industries/mining/?$ /industries/coal-mining [R=301,L,QSA]
@@ -80,7 +82,7 @@ DirectorySlash Off
 
   # Known SPA routes only. Unknown paths fall through to a real 404.
   # Keep in sync with src/App.tsx. Legacy /services and /tranzfort-network 301 above.
-  RewriteRule ^(about|fleet|careers|partner|contact|privacy|terms|cookies|legal-notice|pricing|documents|nancy-ai)/?$ index.html [END]
+  RewriteRule ^(about|fleet|careers|partner|contact|privacy|terms|cookies|legal-notice|pricing|documents|nan-c)/?$ index.html [END]
   RewriteRule ^login(?:/[A-Za-z0-9-]+)?/?$ index.html [END]
   RewriteRule ^use-cases(?:/[A-Za-z0-9-]+)?/?$ index.html [END]
   RewriteRule ^logistics(?:/[A-Za-z0-9-]+(?:/[A-Za-z0-9-]+)?)?/?$ index.html [END]

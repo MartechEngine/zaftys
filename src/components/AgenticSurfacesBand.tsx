@@ -29,7 +29,7 @@ const surfaceCards = [
     points: [
       "Direct A4, thermal & dot-matrix 3-copy LR / Bilty printing",
       "Keeps working during Transport Nagar Wi-Fi drops & syncs cleanly",
-      "Built-in Local Small-LLM Nancy AI runs on office hardware at ₹0 burn",
+      "Built-in Local Small-LLM NAN-C runs on 4–12GB RAM phones & office hardware at ₹0 burn",
     ],
     ctaLabel: "Request Desktop Installer",
     ctaHref: `${paths.contact}?intent=demo&surface=desktop`,
@@ -37,13 +37,13 @@ const surfaceCards = [
   },
   {
     icon: Smartphone,
-    badge: "Separate Play App · ₹0",
+    badge: "0% Commission · Android App",
     title: "TranZfort Android Marketplace",
-    subtitle: "Paired Marketplace · Separate Login Today",
+    subtitle: "Live One-Push Overflow from ZAFTYS TMS",
     points: [
-      "Post loads, find trucks & approve bookings at ₹0 forever",
-      "In-app chat with embedded load card + trip photo proofs (LR/POD)",
-      "Hindi/English UI + voice read-aloud (TTS). TMS is a separate product—not inside the Play app",
+      "0% commission: post up to 20 loads/day with 2–30 day validity at ₹0 forever",
+      "One-Push Overflow from ZAFTYS TMS + in-app chat with embedded load cards",
+      "Booking approvals, LR/POD photo proofs, and Hindi/English voice read-aloud (TTS)",
     ],
     ctaLabel: "Get TranZfort on Google Play",
     ctaHref: externalLinks.tranzfortPlayStore,

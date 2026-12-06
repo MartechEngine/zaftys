@@ -55,7 +55,7 @@ export const industries: readonly IndustryRecord[] = [
       "Own open-body and tipper capacity for bagged cement and aggregates; bulker / sealed classes via labeled network when the cargo demands it.",
       "Dispatch planned around plant and project windows - gate-in language, loading bay timing, and trip close-out on one desk.",
       "Contract or dedicated programs on repeat plant-to-dealer and plant-to-project corridors so Monday’s indent is not a spot scramble.",
-      "When a window needs more wheels than we own, Tranzfort overflow is labeled clearly - never sold as company fleet.",
+      "When a window needs more wheels than we own, TranZfort overflow is labeled clearly - never sold as company fleet.",
       "Contracted trips can report through ZAFTYS TMS so the plant is not chasing WhatsApp for POD.",
     ],
     corridors: [
@@ -95,7 +95,7 @@ export const industries: readonly IndustryRecord[] = [
       {
         question: "What if one plant window needs more trucks than you own?",
         answer:
-          "Verified Tranzfort partners fill the gap. Overflow is labeled on the trip - never presented as owned fleet - and contracted trips can still close through ZAFTYS.",
+          "Verified TranZfort partners fill the gap. Overflow is labeled on the trip - never presented as owned fleet - and contracted trips can still close through ZAFTYS.",
       },
     ],
     blogLinks: [
@@ -454,7 +454,7 @@ export const industries: readonly IndustryRecord[] = [
     ],
     howZaftysHelps: [
       "Dedicated and contract FTL on repeat supplier-to-plant and plant-to-DC corridors with shift-window language.",
-      "Own open and closed body where the SKU fits; labeled Tranzfort overflow for peak and model-change weeks.",
+      "Own open and closed body where the SKU fits; labeled TranZfort overflow for peak and model-change weeks.",
       "One Amravati desk across plants so indents are not a new broker hunt per site.",
       "TMS trip status, documentation, and ePOD so production and logistics share one record.",
       "Honest split: manufacturing pages sell production windows - heavy tipper / coil / bulker verticals stay on their own desks.",
@@ -491,7 +491,7 @@ export const industries: readonly IndustryRecord[] = [
       {
         question: "How do you handle production peaks?",
         answer:
-          "Core lanes stay on owned or dedicated trucks. Extra volume goes on Tranzfort and is labeled clearly. Listing and search are free; broker fee applies on trucker bookings.",
+          "Core lanes stay on owned or dedicated trucks. Extra volume goes on TranZfort (0% commission, 20 free loads/day) and is labeled clearly.",
       },
       {
         question: "What visibility do plant teams get?",
@@ -535,7 +535,7 @@ export const industries: readonly IndustryRecord[] = [
     howZaftysHelps: [
       "Regional FTL and commercial LCV on repeat factory-to-DC corridors with schedule-aligned dispatch.",
       "ePOD and trip records through ZAFTYS TMS for OTIF confirmation - not WhatsApp photo chains.",
-      "Core lanes on own or dedicated capacity; seasonal peaks on labeled Tranzfort overflow.",
+      "Core lanes on own or dedicated capacity; seasonal peaks on labeled TranZfort overflow.",
       "Honest scope: commercial distribution lanes - not two-wheeler last mile or household shifting.",
       "One desk for indent, allotment, and exception so trade teams are not chasing multiple transporters.",
     ],
@@ -571,7 +571,7 @@ export const industries: readonly IndustryRecord[] = [
       {
         question: "Can seasonal peaks be covered?",
         answer:
-          "Yes. Core lanes stay reserved. Extra festive or promo volume posts on Tranzfort and is labeled as network capacity. Matching is AI-powered; trips we contract stay on GST billing.",
+          "Yes. Core lanes stay reserved. Extra festive or promo volume posts on TranZfort and is labeled as network capacity. Matching is AI-powered; trips we contract stay on GST billing.",
       },
       {
         question: "Do you run DC-to-store or store multi-drop programs?",
@@ -594,13 +594,13 @@ export const industries: readonly IndustryRecord[] = [
     slug: "industrial-logistics",
     title: "Industrial Logistics",
     description:
-      "One account across plants for mixed industrial freight - contract lanes on our fleet, spot overflow on Tranzfort, shutdown and project windows, TMS on the trips we run.",
+      "One account across plants for mixed industrial freight - contract lanes on our fleet, spot overflow on TranZfort, shutdown and project windows, TMS on the trips we run.",
     features: ["Multi-plant account desk", "Contract + spot mix", "Shutdown & project windows"],
     highlight: "One desk · mixed plant freight",
     image: "/images/marketing/industry-industrial-logistics.webp",
     products: [
       { name: "Multi-plant contract lanes", note: "Standing FTL across industrial belts" },
-      { name: "Spot & surge overflow", note: "Labeled Tranzfort when plants need extra wheels" },
+      { name: "Spot & surge overflow", note: "Labeled TranZfort when plants need extra wheels" },
       { name: "Shutdown / turnaround cargo", note: "Windowed heavy and packaged moves" },
       { name: "Project & construction feeds", note: "Site deliveries with axle-aware routing" },
       { name: "Mixed body programs", note: "Tipper, open, flatbed, tanker, LCV under one desk" },
@@ -613,7 +613,7 @@ export const industries: readonly IndustryRecord[] = [
     ],
     howZaftysHelps: [
       "Enterprise-style account coordination: one commercial relationship, many plants, mixed body classes.",
-      "Contracted core lanes on company trucks; spot and extra capacity on Tranzfort - labeled, never blended into owned counts.",
+      "Contracted core lanes on company trucks; spot and extra capacity on TranZfort - labeled, never blended into owned counts.",
       "Shutdown, turnaround, and project windows planned with the desk before the outage week.",
       "TMS as the operational layer for dispatch, documentation, and client visibility across plants.",
       "Clear split from Manufacturing: this page is the multi-plant mixed-freight account; manufacturing is production-window SKU FTL.",
@@ -627,7 +627,7 @@ export const industries: readonly IndustryRecord[] = [
     equipment: [
       "Asset mix aligned during program design: LCV, tipper, open, flatbed, tanker",
       "Dedicated fleet where contracts warrant",
-      "Tranzfort for extra trucks on the day",
+      "TranZfort for extra trucks on the day",
       "TMS close-out on every contracted trip",
     ],
     whatsappPrefill:
@@ -645,7 +645,7 @@ export const industries: readonly IndustryRecord[] = [
       {
         question: "Can ZAFTYS manage contract and spot together?",
         answer:
-          "Yes. Contracted lanes on company trucks. Spot and extra capacity on Tranzfort. GST billing on trips we run. Overflow is always labeled.",
+          "Yes. Contracted lanes on company trucks. Spot and extra capacity on TranZfort. GST billing on trips we run. Overflow is always labeled.",
       },
       {
         question: "What visibility do multi-plant teams get?",

@@ -143,22 +143,38 @@ export const softwareApplicationSchema = {
   "@type": "SoftwareApplication",
   name: "ZAFTYS TMS",
   applicationCategory: "BusinessApplication",
-  operatingSystem: "Web, Android, iOS",
+  operatingSystem: "Web, Windows, macOS, Android",
   featureList: [
     "Dispatch and Command Center",
-    "Live GPS tracking",
-    "Digital ePOD",
-    "Fleet and driver records",
-    "Shipper portal visibility",
+    "A4 and Thermal 3-copy LR / Bilty Print Studio",
+    "One-Push Overflow to TranZfort Marketplace",
+    "Offline-ready NAN-C AI Copilot",
+    "Live GPS tracking and Digital ePOD",
+    "Fleet maintenance, GST billing, and driver records",
     "Own vs Network labeling",
   ],
-  offers: {
-    "@type": "Offer",
-    priceCurrency: "INR",
-    description: "Contact ZAFTYS for platform licensing and demos",
-  },
+  offers: [
+    {
+      "@type": "Offer",
+      name: "ZAFTYS TMS Monthly (5 Seats + NAN-C)",
+      price: "2999",
+      priceCurrency: "INR",
+      availability: "https://schema.org/InStock",
+      description:
+        "Flat monthly organization plan with 5 seats, Print Studio LR/Bilty, One-Push TranZfort overflow, fleet maintenance, GST billing, and NAN-C AI included. Zero per-trip commissions.",
+    },
+    {
+      "@type": "Offer",
+      name: "ZAFTYS TMS Annual (5 Seats + NAN-C)",
+      price: "25000",
+      priceCurrency: "INR",
+      availability: "https://schema.org/InStock",
+      description:
+        "Annual plan (~₹2,083/month, ~30% savings) with single GST invoice procurement and zero per-trip commissions.",
+    },
+  ],
   description:
-    "Transport and fleet management platform for dispatch, GPS tracking, ePOD, fleet records, and client visibility.",
+    "Enterprise Agentic Transport Management System for India at ₹2,999/month. Live dispatch, A4/Thermal LR & Bilty printing, One-Push TranZfort overflow, fleet maintenance, GST billing, and offline-ready NAN-C AI.",
   provider: organizationRef,
   url: `${BASE}/zaftys-tms`,
   installUrl: "https://app.zaftys.com",
@@ -199,23 +215,25 @@ export const tranzfortSoftwareApplicationSchema = {
   "@type": "SoftwareApplication",
   name: "TranZfort",
   applicationCategory: "BusinessApplication",
-  operatingSystem: "Android",
+  operatingSystem: "Android, Web",
   featureList: [
-    "Post loads for free",
-    "Find loads for free",
-    "AI-powered corridor and vehicle matching",
-    "Verified trucker onboarding",
-    "Hindi and English on the road",
+    "0% commission truck and load marketplace",
+    "Post up to 20 loads a day for free with 2 to 30-day validity",
+    "In-app chat with embedded load cards and booking approvals",
+    "LR and POD photo uploads with KYC verification",
+    "Hindi and English voice read-aloud (TTS) for mid-range Android phones",
+    "Live One-Push Overflow from ZAFTYS TMS",
   ],
   offers: {
     "@type": "Offer",
     price: "0",
     priceCurrency: "INR",
+    availability: "https://schema.org/InStock",
     description:
-      "Listing and search are free. Broker fee to truckers on booked loads.",
+      "0% commission forever. Post up to 20 loads a day for free with 2 to 30-day validity. No listing fees, no search fees, and no forced memberships.",
   },
   description:
-    "Freight marketplace for shippers and truckers in India. Post or find a load for free. AI matching on corridor, vehicle class, and timing.",
+    "Zero-commission truck and load marketplace for Bharat's shippers and truckers. Post up to 20 loads a day for free with 2-30 day validity, in-app chat load cards, booking approvals, and Hindi/English voice support.",
   provider: organizationRef,
   url: `${BASE}/network/tranzfort`,
   downloadUrl: externalLinks.tranzfortPlayStore,
@@ -223,10 +241,45 @@ export const tranzfortSoftwareApplicationSchema = {
   screenshot: [
     {
       "@type": "ImageObject",
-      url: `${BASE}/images/tranzfort/browse.jpg`,
-      caption: "TranZfort marketplace browse screen",
+      url: `${BASE}/images/blog/tranzfort-walkthrough/02-supplier-home-post-load.jpeg`,
+      caption: "TranZfort supplier home screen with free daily load posting quota",
+    },
+    {
+      "@type": "ImageObject",
+      url: `${BASE}/images/blog/tranzfort-walkthrough/06-in-app-chat.png`,
+      caption: "TranZfort in-app chat with embedded load card and route details",
     },
   ],
+};
+
+/** NAN-C local & offline-first logistics AI copilot schema. */
+export const nanCSoftwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "NAN-C",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Android, Windows, macOS, Web",
+  featureList: [
+    "Local small-LLM running on 4-12GB RAM Android phones and office hardware",
+    "Adjustable Low, Medium, and High compute modes with ₹0 local token burn",
+    "1,000 monthly managed credits included in ZAFTYS TMS for deep Bilty and POD OCR",
+    "Bring Your Own Key (BYOK) support",
+    "Human-in-the-loop mutation approvals with full audit trail",
+  ],
+  offers: {
+    "@type": "Offer",
+    name: "NAN-C Local Mode (Included in ZAFTYS TMS)",
+    price: "0",
+    priceCurrency: "INR",
+    availability: "https://schema.org/InStock",
+    description:
+      "NAN-C runs locally on 4-12GB RAM phones and office hardware with Low/Medium/High compute modes at ₹0 token burn inside ZAFTYS TMS (₹2,999/mo), plus 1,000 monthly managed OCR credits and optional packs from ₹499.",
+  },
+  description:
+    "Offline-first logistics AI copilot built for Indian highways. Runs locally on 4-12GB RAM phones and office hardware with adjustable Low/Medium/High compute modes, zero metered token burn, and managed Bilty/POD OCR inside ZAFTYS TMS.",
+  provider: organizationRef,
+  url: `${BASE}/nan-c`,
+  installUrl: "https://app.zaftys.com",
 };
 
 /** Per-leaf LogisticsService helper (kept for future product pages) */
@@ -355,7 +408,7 @@ export const pricingSoftwareSchema = {
       name: "TranZfort Supplier & Trucker Network",
       price: "0",
       priceCurrency: "INR",
-      description: "Always free load posting and truck discovery with zero commission.",
+      description: "0% commission forever. Post up to 20 loads/day with 2-30 day validity. Zero listing or search fees.",
       availability: "https://schema.org/InStock",
     },
     {
@@ -363,7 +416,7 @@ export const pricingSoftwareSchema = {
       name: "ZAFTYS TMS Monthly",
       price: "2999",
       priceCurrency: "INR",
-      description: "5 operational seats, dispatch board, Print Studio, fleet & billing, plus Nancy AI baseline & 1,000 monthly credits.",
+      description: "5 operational seats, dispatch board, A4/Thermal Print Studio, One-Push TranZfort overflow, fleet & billing, plus offline-ready NAN-C baseline & 1,000 monthly credits.",
       availability: "https://schema.org/InStock",
     },
     {

@@ -195,13 +195,46 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <div className="flex flex-wrap gap-3">
-              <Link to={paths.technology.tms}>
-                <Button variant="outline-brand">ZAFTYS TMS</Button>
-              </Link>
-              <Link to={paths.network.tranzfort}>
-                <Button variant="outline-brand">TranZfort</Button>
-              </Link>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="border border-border bg-white p-5">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-primary">
+                  Contracted Freight Desk
+                </p>
+                <h3 className="mt-1 font-heading text-base font-bold text-navy">
+                  Indent {corridor.shortName} with ZAFTYS
+                </h3>
+                <p className="mt-1.5 text-sm text-muted-foreground">
+                  Owned fleet first, labeled network overflow, GST billing, and live TMS tracking on every trip.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <Button asChild size="sm" variant="accent">
+                    <a href={waHref} target="_blank" rel="noopener noreferrer">
+                      WhatsApp This Lane
+                    </a>
+                  </Button>
+                  <Link to={paths.technology.tms}>
+                    <Button size="sm" variant="outline-brand">ZAFTYS TMS</Button>
+                  </Link>
+                </div>
+              </div>
+              <div className="border border-primary/25 bg-white p-5">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-accent">
+                  0% Commission Marketplace
+                </p>
+                <h3 className="mt-1 font-heading text-base font-bold text-navy">
+                  Need immediate capacity on {corridor.shortName}?
+                </h3>
+                <p className="mt-1.5 text-sm text-muted-foreground">
+                  Post up to 20 loads/day for free (2–30 day validity) on the TranZfort Marketplace and get zero-commission bids today.
+                </p>
+                <div className="mt-4">
+                  <Link to={paths.network.tranzfort}>
+                    <Button size="sm" variant="outline-brand">
+                      Post Free on TranZfort <ArrowRight className="ml-1.5" size={14} />
+                    </Button>
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </div>

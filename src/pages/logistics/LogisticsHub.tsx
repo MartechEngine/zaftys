@@ -18,7 +18,12 @@ import {
   logisticsServiceIndex,
 } from "@/lib/logistics-hub-copy";
 import { homeFeaturedIndustries } from "@/lib/constants";
-import { breadcrumbSchema, organizationSchema } from "@/lib/schema";
+import {
+  breadcrumbSchema,
+  localBusinessSchema,
+  logisticsServiceSchema,
+  organizationSchema,
+} from "@/lib/schema";
 import heroServices from "@/assets/hero-services.webp";
 import { cn } from "@/lib/utils";
 
@@ -59,6 +64,8 @@ const LogisticsHub = () => {
         canonical={paths.logistics.hub}
         schema={[
           organizationSchema,
+          localBusinessSchema,
+          logisticsServiceSchema,
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Logistics", path: paths.logistics.hub },

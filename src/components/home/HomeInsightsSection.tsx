@@ -1,4 +1,4 @@
-import { BarChart3, Brain } from "lucide-react";
+import { BarChart3, Brain, Calculator } from "lucide-react";
 import { Link } from "react-router-dom";
 import { LazyHomeReportsTeasers } from "@/components/LazyHomeReportsTeasers";
 import { LazyHomeBlogTeasers } from "@/components/LazyHomeBlogTeasers";
@@ -20,7 +20,18 @@ export function HomeInsightsSection() {
           <p className="mt-3 text-muted-foreground">{insights.lead}</p>
         </div>
 
-        <div className="mx-auto mb-12 grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="mx-auto mb-12 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3">
+          <Link to={paths.freeTools} className="group block">
+            <MarketingTile className="h-full transition-colors group-hover:border-primary/40">
+              <div className="flex gap-4">
+                <Calculator className="mt-0.5 shrink-0 text-accent" size={22} />
+                <div>
+                  <p className="font-heading font-bold text-navy">{insights.freeTools.title}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{insights.freeTools.description}</p>
+                </div>
+              </div>
+            </MarketingTile>
+          </Link>
           <Link to={paths.intelligence.hub} className="group block">
             <MarketingTile className="h-full transition-colors group-hover:border-primary/40">
               <div className="flex gap-4">

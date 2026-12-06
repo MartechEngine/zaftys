@@ -40,26 +40,26 @@ const highlightLinks: (string | null)[] = [
 ];
 
 const pulseItems = [
-  { label: "Free to post", sublabel: "No listing fee" },
-  { label: "Free to find", sublabel: "No search fee" },
-  { label: "AI-powered matching", sublabel: "Corridor and vehicle" },
-  { label: "Broker fee", sublabel: "On trucker bookings" },
+  { label: "0% Commission", sublabel: "Zero hidden margins" },
+  { label: "20 Loads / Day", sublabel: "Free daily quota" },
+  { label: "2–30 Day Validity", sublabel: "Flexible load window" },
+  { label: "Hindi & English TTS", sublabel: "Mid-range Android ready" },
 ];
 
 const flowSteps = [
-  { title: "Share the load or the empty truck", desc: "Post origin, destination, and vehicle class, or publish an available truck." },
-  { title: "Matching suggests a fit", desc: "AI-powered matching on corridor, body type, timing, and papers." },
-  { title: "You confirm", desc: "ZAFTYS coordinates trips that run through us. GST billing stays on our side." },
-  { title: "Status can follow in TMS", desc: "Contracted work can sit in ZAFTYS TMS so you are not chasing WhatsApp photos." },
+  { title: "Post up to 20 loads/day free (2–30 day validity)", desc: "Share origin, destination, and vehicle class—or push open loads straight from ZAFTYS TMS in one click." },
+  { title: "Chat with embedded load cards", desc: "Review route estimates, negotiate rates inside in-app chat, and inspect trucker KYC/RC docs with zero hidden brokerage cuts." },
+  { title: "Approve bookings directly", desc: "One-click booking approval with zero forced memberships and 0% commission." },
+  { title: "Track stages & upload LR/POD", desc: "Upload LR and POD photos inside the app, with GST billing when trips run through ZAFTYS." },
 ];
 
 const networkBenefits = [
-  { title: "Free to post and find", desc: "No listing fee. No search fee. We charge a broker fee to truckers on booked loads." },
-  { title: "AI-powered matching", desc: "Suggestions use corridor, vehicle class, timing, and papers. You still confirm the booking." },
-  { title: "Verified truckers", desc: "RC, insurance, and onboarding before a partner shows as available." },
-  { title: "GST when we contract", desc: "Trips that run through ZAFTYS stay on our GST billing. The app listing itself is free." },
-  { title: "TMS on ZAFTYS trips", desc: "Contracted work can sit in ZAFTYS TMS so status is not only a WhatsApp thread." },
-  { title: "Built for the highway", desc: "Hindi and English on the road. Core features keep working when the signal drops." },
+  { title: "20 free loads/day (2–30 day validity)", desc: "Post up to 20 loads every day with 2 to 30-day validity. No listing fees, no search fees, and no forced memberships." },
+  { title: "0% commission — keep 10–24% margin", desc: "Stop losing 10-24% on hidden brokerage margins. Connect directly with verified shippers and truck owners." },
+  { title: "In-app chat + load card preview", desc: "Route, weight, and rate details stay pinned inside chat—no scattered WhatsApp screenshots." },
+  { title: "Verified truckers & LR/POD uploads", desc: "RC, KYC document review, booking approvals, and LR/POD photo proofs inside the app." },
+  { title: "Live One-Push from ZAFTYS TMS", desc: "Don't do data entry twice. Push open TMS loads straight to the free TranZfort marketplace in one click." },
+  { title: "Built for mid-range Android + Hindi/English TTS", desc: "Lightweight highway UI with full Hindi and English text-to-speech support on everyday Android phones." },
 ];
 
 const audienceCards = [
@@ -144,7 +144,7 @@ const NetworkPage = () => {
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Network", path: paths.network.hub },
-            { name: "Tranzfort", path: paths.network.tranzfort },
+            { name: "TranZfort", path: paths.network.tranzfort },
           ]),
         ]}
       />
@@ -157,7 +157,7 @@ const NetworkPage = () => {
         imageAlt={pageHeroAlts.network}
       >
         <CTAGroup className="justify-start sm:justify-start">
-          <TranZfortAppCta placement="hero" showArrow />
+          <TranZfortAppCta label="Download TranZfort & Post for Free" placement="hero" showArrow />
           <WhatsAppButton
             label="Post a load"
             message={WHATSAPP_POST_LOAD_MESSAGE}
@@ -186,12 +186,14 @@ const NetworkPage = () => {
       <section id="explore-app" className="section-padding bg-white scroll-mt-28 pt-10 md:pt-12">
         <div className="container mx-auto container-padding">
           <div className="text-center max-w-2xl mx-auto mb-8">
-            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-3 text-navy">Inside the TranZfort app</h2>
+            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-3 text-navy">
+              Post 20 Loads a Day Free. 2 to 30-Day Validity.
+            </h2>
             <p className="text-muted-foreground">
-              Join, search, browse, and book. Download the live app when you are ready to post or find a load.
+              Built for mid-range Android phones. In-app chat, load card preview, booking approvals, and LR/POD uploads with full Hindi/English text-to-speech support.
             </p>
             <div className="mt-6 flex justify-center">
-              <TranZfortAppCta placement="explore-app" variant="outline-brand" />
+              <TranZfortAppCta label="Download TranZfort Free" placement="explore-app" variant="outline-brand" />
             </div>
           </div>
           <LazyTranZfortScreensCarousel surface="light" />
@@ -237,9 +239,11 @@ const NetworkPage = () => {
       <section className="section-padding bg-white">
         <div className="container mx-auto container-padding">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-3 text-navy">What you get in the marketplace</h2>
+            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-3 text-navy">
+              0% Commission. No Listing Fees. No Forced Memberships.
+            </h2>
             <p className="text-muted-foreground">
-              Listing and search are free. AI-powered matching. We charge a broker fee to truckers on booked loads. GST billing when the trip runs through ZAFTYS.
+              Stop losing 10-24% on hidden brokerage margins. Post up to 20 loads a day for free with 2 to 30-day validity—with zero listing fees and zero search fees.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
@@ -331,7 +335,7 @@ const NetworkPage = () => {
                 <CheckCircle2 className="text-accent shrink-0" size={20} /> TranZfort plus ZAFTYS
               </h3>
               <ul className="space-y-3 text-gray-200 text-sm">
-                <li className="flex gap-2"><span className="text-accent">·</span> Post or find with no listing or search fee. Broker fee to truckers on booked loads</li>
+                <li className="flex gap-2"><span className="text-accent">·</span> 0% commission — post up to 20 loads/day free with 2 to 30-day validity</li>
                 <li className="flex gap-2"><span className="text-accent">·</span> Own fleet if we have the truck</li>
                 <li className="flex gap-2"><span className="text-accent">·</span> TMS on the trip we run</li>
               </ul>

@@ -14,14 +14,14 @@ import { externalLinks } from "@/lib/constants";
 
 const pricingFaqs = [
   {
-    question: "What happens if my monthly Nancy AI credits finish?",
+    question: "What happens if my monthly NAN-C managed credits finish?",
     answer:
-      "Core ZAFTYS TMS workflows—dispatch board, Bilty/LR Print Studio, fleet records, maintenance, tracking links, and billing—remain 100% usable. You can continue using built-in local AI at ₹0, plug in your own API key (BYOK), or add an optional AI Credit Pack starting at ₹499.",
+      "Core ZAFTYS TMS workflows—dispatch board, A4/Thermal Bilty/LR Print Studio, fleet records, maintenance, tracking links, and billing—remain 100% usable. You can continue using built-in local NAN-C on 4–12GB RAM phones or office hardware at ₹0 token burn, plug in your own API key (BYOK), or add an optional AI Credit Pack starting at ₹499.",
   },
   {
     question: "Are there any per-trip commissions on ZAFTYS TMS or TranZfort?",
     answer:
-      "Zero per-trip commissions on ZAFTYS TMS. You pay a flat organization fee (₹2,999/month or ₹25,000/year). TranZfort supplier and trucker apps are always free (₹0) for load posting and truck discovery.",
+      "Zero per-trip commissions on ZAFTYS TMS. You pay a flat organization fee (₹2,999/month or ₹25,000/year). TranZfort is strictly 0% commission forever—post up to 20 loads a day for free with 2 to 30-day validity.",
   },
   {
     question: "How many users and branches are included in the ₹2,999/month plan?",
@@ -34,14 +34,14 @@ const pricingFaqs = [
       "Yes. The annual plan is billed at ₹25,000/year (~₹2,083/month, saving ~30%) with a single GST-compliant tax invoice issued by ZAFTYS Logistics Solutions Pvt Ltd.",
   },
   {
-    question: "Is ZAFTYS TMS inside the TranZfort Play Store app?",
+    question: "How does One-Push Overflow work between ZAFTYS TMS and TranZfort?",
     answer:
-      "No. TranZfort Android is our separate ₹0 freight marketplace app (post loads, find trucks, in-app chat with embedded load cards, booking approval, and Hindi/English voice read-aloud TTS). ZAFTYS TMS is a separate workspace for company seats, dispatch, Print Studio, billing, and Nancy AI.",
+      "One-Push Overflow is live today. Don't do data entry twice—push your open loads directly from ZAFTYS TMS to the 0%-commission TranZfort marketplace with one click while keeping your LR, ePOD, and GST billing unified.",
   },
   {
-    question: "Is there a single login across ZAFTYS TMS and TranZfort, or one-click overflow publish today?",
+    question: "Does NAN-C work offline on highway dead zones?",
     answer:
-      "Today both products use separate logins, and overflow loads are coordinated in TranZfort alongside TMS. Unified organization SSO and self-serve TMS-to-TranZfort overflow publish are on our roadmap—not claimed as live self-serve today.",
+      "Yes. NAN-C is a local small-LLM built to run directly on 4GB to 12GB RAM Android phones and office hardware with adjustable Low/Medium/High compute modes and ₹0 metered token burn.",
   },
 ] as const;
 
@@ -122,16 +122,16 @@ export default function Pricing() {
                   <span className="text-sm text-muted-foreground">/ Always Free</span>
                 </div>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Zero commission load posting and direct truck discovery across Indian corridors.
+                  0% commission. Stop losing 10-24% on hidden brokerage margins. Post 20 loads/day free with 2 to 30-day validity.
                 </p>
               </CardHeader>
               <CardContent className="space-y-6">
                 <ul className="space-y-3 text-sm text-navy/90">
                   {[
-                    "Free load posting for shippers, brokers & transporters",
-                    "Free return-load discovery for truck owners & fleet partners",
-                    "Supplier App & Trucker App access included",
-                    "Pairs cleanly with ZAFTYS TMS for overflow capacity",
+                    "0% commission forever — zero hidden fees & zero forced memberships",
+                    "Post up to 20 loads/day for free with 2 to 30-day validity",
+                    "In-app chat with embedded load cards, booking approvals & LR/POD uploads",
+                    "Live One-Push Overflow directly from ZAFTYS TMS",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <Check size={16} className="mt-0.5 shrink-0 text-emerald-600" />
@@ -184,10 +184,11 @@ export default function Pricing() {
                     "5 operational seats with role-based permissions",
                     "Cloud SaaS + Downloadable Desktop App + Mobile Companion included",
                     "Dispatch board, trip lifecycle & public shipment tracking links",
-                    "Documents & Print Studio (branded LR / Bilty / GR tied to trips)",
+                    "A4 & Thermal Print Studio (branded 3-copy LR / Bilty / GR tied to trips)",
+                    "Live One-Push Overflow directly to 0%-commission TranZfort marketplace",
                     "Fleet registry, compliance alerts, maintenance & work orders",
                     "Commercial billing, party ledgers, GST & TDS 194C workflows",
-                    "Nancy AI included: Local small-LLM baseline + 50/day & 1,000/mo managed credits + BYOK",
+                    "NAN-C AI included: 4–12GB RAM local small-LLM (₹0 burn) + 1,000/mo OCR credits + BYOK",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <Check size={16} className="mt-0.5 shrink-0 text-primary" />
@@ -221,7 +222,7 @@ export default function Pricing() {
               Modular Pay-As-You-Grow Add-Ons
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground md:text-base">
-              Add seats, fleet blocks, Nancy AI credit packs, or India compliance connectors only when your operation needs them.
+              Add seats, fleet blocks, NAN-C credit packs, or India compliance connectors only when your operation needs them.
             </p>
           </div>
 
@@ -250,7 +251,7 @@ export default function Pricing() {
             <Card id="ai-packs" className="border border-border">
               <CardHeader>
                 <Sparkles className="mb-2 text-primary" size={24} />
-                <CardTitle className="text-lg text-navy">Nancy AI Credit Packs</CardTitle>
+                <CardTitle className="text-lg text-navy">NAN-C Credit Packs</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3 text-sm">
                 <div className="flex justify-between border-b pb-2">
@@ -299,7 +300,7 @@ export default function Pricing() {
             <div>
               <h3 className="font-heading text-base font-bold text-navy">Pricing Fairness Guarantee</h3>
               <p className="mt-1 text-sm leading-relaxed text-navy/80">
-                Core TMS workflows (dispatch, LR/Bilty printing, fleet maintenance, and billing) remain 100% usable even when premium Nancy AI credits reach zero. Bring Your Own Key (BYOK) and built-in local AI keep your monthly software bill predictable.
+                Core TMS workflows (dispatch, LR/Bilty printing, fleet maintenance, and billing) remain 100% usable even when premium NAN-C credits reach zero. Bring Your Own Key (BYOK) and built-in local NAN-C keep your monthly software bill predictable.
               </p>
             </div>
           </div>

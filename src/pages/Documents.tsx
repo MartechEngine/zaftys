@@ -85,8 +85,8 @@ export default function Documents() {
             {[
               {
                 icon: Printer,
-                title: "3-Copy Print Ready",
-                body: "Generate Consignor, Consignee, Driver, and Office copies formatted cleanly for A4 laser or office printers.",
+                title: "A4, Thermal & 3-Copy Ready",
+                body: "Generate Consignor, Consignee, Driver, and Office copies formatted cleanly for A4 laser, 2-up A5, or thermal printers.",
               },
               {
                 icon: FileText,
@@ -134,7 +134,7 @@ export default function Documents() {
                   ["3-Copy Printable PDF", "Included", "Included + custom company logo & branding"],
                   ["Auto Branch LR Number Series", "Manual entry", "Automated sequential series"],
                   ["Party Ledger, ePOD & GST Billing", "—", "1-click LR-to-Invoice & party ledger"],
-                  ["Nancy AI Bilty/POD OCR", "—", "Included (1,000 monthly credits + BYOK)"],
+                  ["NAN-C Bilty/POD OCR", "—", "Included (1,000 monthly credits + BYOK)"],
                 ].map(([cap, freeVal, tmsVal]) => (
                   <tr key={cap}>
                     <td className="py-3 pr-4 font-medium text-navy">{cap}</td>

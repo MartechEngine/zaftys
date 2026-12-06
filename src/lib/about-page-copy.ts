@@ -18,7 +18,7 @@ export const aboutPageCopy = {
       "Operated by ZAFTYS Logistics Solutions Pvt Ltd (GST-compliant operations).",
     hq: "Headquartered in Old Town, Badnera, Amravati, Maharashtra 444701.",
     scope:
-      "Operator-built Transport OS (ZAFTYS TMS, Documents & Print Studio, Nancy AI), TranZfort network, and asset-backed 3PL & contract logistics across Western, Central, Eastern, and Southern India corridors.",
+      "Operator-built Transport OS (ZAFTYS TMS, Documents & Print Studio, NAN-C), TranZfort network, and asset-backed 3PL & contract logistics across Western, Central, Eastern, and Southern India corridors.",
   },
   story: {
     eyebrow: "Who we are",
@@ -65,7 +65,7 @@ export const aboutPageCopy = {
     {
       year: "2026",
       title: "Private Limited, TMS & TranZfort live",
-      desc: "Incorporated as ZAFTYS Logistics Solutions Pvt Ltd. ZAFTYS TMS, Print Studio, Nancy AI, and TranZfort live across India.",
+      desc: "Incorporated as ZAFTYS Logistics Solutions Pvt Ltd. ZAFTYS TMS, Print Studio, NAN-C, and TranZfort live across India.",
     },
   ],
   operate: {
@@ -88,7 +88,7 @@ export const aboutPageCopy = {
       },
       {
         title: "TranZfort marketplace",
-        desc: "Verified transporters and bulk loads. Listing and search free; broker fee only on booked loads. Overflow that stays labeled as network, not company fleet.",
+        desc: "Verified transporters and bulk loads at 0% commission (20 free loads/day, 2–30 day validity). Overflow that stays labeled as network, not company fleet.",
         path: "/network/tranzfort",
         linkLabel: "TranZfort",
       },

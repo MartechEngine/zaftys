@@ -25,6 +25,7 @@ import {
 } from "@/lib/blog-data";
 import { midArticleInsertAfterIndex } from "@/lib/ad-slots-config";
 import { splitMarkdownLinks } from "@/lib/markdown-links";
+import { paths } from "@/lib/site-paths";
 
 /** Renders one post with the Basics Blog Template (wide shell, TOC rail, takeaways, exhibits, mid-CTA). */
 type BlogPostLayoutProps = {
@@ -76,6 +77,45 @@ function RichText({ text }: { text: string }) {
   );
 }
 
+function defaultMidCtaForPost(post: BlogPost): {
+  eyebrow: string;
+  title: string;
+  body: string;
+  cta: BlogPost["cta"];
+} {
+  const s = post.slug.toLowerCase();
+  if (/(indent|verification|tms|dispatch|detention|tat|fleet)/.test(s)) {
+    return {
+      eyebrow: "ZAFTYS TMS · ₹2,999/mo",
+      title: "Managing manual indents on WhatsApp?",
+      body: "ZAFTYS TMS automates dispatch, A4/Thermal bilty printing, and live One-Push TranZfort overflow with built-in offline NAN-C AI for just ₹2,999/mo (5 seats, zero per-trip commissions).",
+      cta: { label: "Explore ZAFTYS TMS", to: paths.technology.tms },
+    };
+  }
+  if (/(gst|bilty|lr|epod|eway|billing)/.test(s)) {
+    return {
+      eyebrow: "Print Studio + Free LR Maker",
+      title: "Stop losing 30 days chasing paper biltys.",
+      body: "Generate branded 3-copy A4/Thermal LRs tied directly to trips, ePODs, and GST 5% RCM / 18% FCM billing in ZAFTYS Print Studio—or test our free no-login LR PDF maker right now.",
+      cta: { label: "Explore Documents & Print Studio", to: paths.documents },
+    };
+  }
+  if (/(marketplace|spot|load-board|return-load|freight-apps)/.test(s)) {
+    return {
+      eyebrow: "TranZfort · 0% Commission Marketplace",
+      title: "Stop losing 10-24% on hidden brokerage margins.",
+      body: "Post up to 20 loads a day for free (2 to 30-day validity) directly on the 0%-commission TranZfort marketplace—with in-app chat load cards and zero forced memberships.",
+      cta: { label: "Explore TranZfort Free", to: paths.network.tranzfort },
+    };
+  }
+  return {
+    eyebrow: "ZAFTYS Freight Desk · Own + Labeled Network",
+    title: "Need axle-compliant capacity on this lane?",
+    body: "Share origin, destination, cargo, and weekly volume. Our Amravati desk places owned fleet first and labeled verified partners for peak overflow—with GST billing and live TMS visibility.",
+    cta: post.cta,
+  };
+}
+
 function MidArticleCta({
   post,
   band,
@@ -83,12 +123,11 @@ function MidArticleCta({
   post: BlogPost;
   band?: { eyebrow: string; title: string; body: string; cta?: BlogPost["cta"] };
 }) {
-  const eyebrow = band?.eyebrow ?? "Need trucks, not another login";
-  const title = band?.title ?? "Request a freight quote for your corridor";
-  const body =
-    band?.body ??
-    "Share origin, destination, body type, and weekly volume. We place capacity as your transport partner: own fleet, empaneled trucks, and overflow when peaks hit.";
-  const cta = band?.cta ?? post.cta;
+  const fallback = defaultMidCtaForPost(post);
+  const eyebrow = band?.eyebrow ?? fallback.eyebrow;
+  const title = band?.title ?? fallback.title;
+  const body = band?.body ?? fallback.body;
+  const cta = band?.cta ?? fallback.cta;
   return (
     <div className="my-10 rounded-xl bg-navy px-6 py-8 text-white md:px-8">
       <p className="text-[10px] font-heading font-bold tracking-widest text-white/60">{eyebrow}</p>

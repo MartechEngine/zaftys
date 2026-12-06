@@ -170,6 +170,32 @@ const FreeTools = () => {
               </Card>
             ))}
           </div>
+
+          <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-xl border border-navy/15 bg-navy p-6 text-white md:flex-row md:items-center md:p-8">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-widest text-accent">
+                ZAFTYS TMS · ₹2,999/mo (5 Seats + NAN-C)
+              </p>
+              <h2 className="mt-1 font-heading text-xl font-bold md:text-2xl">
+                Running 10+ trips a week?
+              </h2>
+              <p className="mt-1.5 text-sm text-gray-300">
+                Automate A4/Thermal LR &amp; Bilty series, GST billing, live One-Push TranZfort overflow, and offline-ready NAN-C AI inside ZAFTYS TMS with zero per-trip commissions.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-3">
+              <Link to={paths.pricing}>
+                <Button variant="accent" size="lg">
+                  See Pricing <ArrowRight className="ml-2" size={16} />
+                </Button>
+              </Link>
+              <Link to={`${paths.contact}?intent=demo`}>
+                <Button variant="on-dark-outline" size="lg">
+                  Book Demo
+                </Button>
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </div>

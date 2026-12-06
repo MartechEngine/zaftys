@@ -9,7 +9,7 @@ import { paths } from "@/lib/site-paths";
 export const networkHubCopy = {
   hero: {
     badge: "Transportation Network",
-    h1: "ZAFTYS operates. Tranzfort connects.",
+    h1: "ZAFTYS operates. TranZfort connects.",
     lead: "Owned fleet when we have the truck. Verified partner capacity when the lane needs more. TranZfort extends the network digitally. Same desk. Labels stay honest.",
   },
   intro: {
@@ -27,7 +27,7 @@ export const networkHubCopy = {
       },
       {
         title: "TranZfort marketplace",
-        body: "Post or find a load for free. AI matching on corridor and vehicle. Broker fee to truckers on booked loads.",
+        body: "0% commission. Post up to 20 loads/day free with 2 to 30-day validity. In-app chat with load cards and zero hidden margins.",
       },
       {
         title: "TMS when we contract",
@@ -42,7 +42,7 @@ export const networkHubCopy = {
       status: "Live",
       lead: "Digital freight marketplace for shippers and truckers. Free to post and find. AI-powered matching on corridor, vehicle class, and timing. Built for Indian highway conditions.",
       points: [
-        "Free listing and search. Broker fee to truckers on booked loads",
+        "0% commission. Post 20 loads/day free (2–30 day validity). Zero hidden fees",
         "Verified onboarding for partners before they show as available",
         "Hindi and English on the road. Core features when signal drops",
         "Contracted ZAFTYS trips can continue into TMS visibility",

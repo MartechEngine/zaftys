@@ -101,7 +101,7 @@ const staticUrls = [
   { path: "/zaftys-tms/tracking", priority: "0.8", changefreq: "monthly", lastmod: today },
   { path: "/zaftys-tms/apis", priority: "0.8", changefreq: "monthly", lastmod: today },
   { path: "/documents", priority: "0.9", changefreq: "weekly", lastmod: today },
-  { path: "/nancy-ai", priority: "0.9", changefreq: "weekly", lastmod: today },
+  { path: "/nan-c", priority: "0.9", changefreq: "weekly", lastmod: today },
   { path: "/pricing", priority: "0.95", changefreq: "weekly", lastmod: today },
   { path: "/use-cases", priority: "0.85", changefreq: "monthly", lastmod: today },
   { path: "/use-cases/sme-transporters", priority: "0.8", changefreq: "monthly", lastmod: today },

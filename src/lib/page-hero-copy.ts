@@ -11,13 +11,13 @@ export const pageHeroCopy = {
   }, // Body sections: src/lib/logistics-hub-copy.ts
   networkHub: {
     badge: "Transportation Network",
-    h1: "ZAFTYS operates. Tranzfort connects.",
-    lead: "Owned fleet when we have the truck. Verified partner capacity when the lane needs more. Tranzfort extends the network digitally.",
+    h1: "ZAFTYS operates. TranZfort connects.",
+    lead: "Owned fleet when we have the truck. Verified partner capacity when the lane needs more. TranZfort extends the network digitally at 0% commission.",
   },
   technologyHub: {
-    badge: "ZAFTYS TMS · live",
-    h1: "The TMS we dispatch on every day.",
-    lead: "Plan, dispatch, track, and close out transportation in one system. Shippers use the portal for tracking and ePOD. Fleet operators use the same stack for vehicles, drivers, and trip close-out. Login at app.zaftys.com.",
+    badge: "ZAFTYS TMS · Live · ₹2,999/mo (5 Seats + NAN-C)",
+    h1: "Enterprise Agentic TMS. ₹2,999/Month. Zero Per-Trip Commissions.",
+    lead: "Stop overpaying for cloud software. ZAFTYS TMS gives your dispatch desk A4/Thermal LR & Bilty printing, GST billing, fleet registries, live One-Push Overflow to TranZfort, and offline-ready NAN-C AI (₹25,000/yr).",
   },
   intelligenceHub: {
     badge: "Logistics Intelligence",
@@ -36,14 +36,14 @@ export const pageHeroCopy = {
       "Hire a body class for the corridor. We tell you whether the truck is company-operated or verified network capacity - never silently mixed.",
   },
   network: {
-    badge: "Marketplace · live",
-    h1: "TranZfort. Post or find a load for free.",
-    lead: "Shippers post loads. Truckers book them. Matching is AI-powered on corridor, vehicle type, and timing. Listing and search are free. We charge a broker fee to truckers on booked loads. If the trip is contracted through ZAFTYS, billing stays GST-compliant on our side.",
+    badge: "TranZfort · 0% Commission Marketplace",
+    h1: "The Zero-Commission Marketplace for Bharat's Shippers & Truckers.",
+    lead: "Stop losing 10-24% on hidden brokerage margins. Post 20 loads a day for free directly to the TranZfort network with 2 to 30-day validity, zero hidden fees, and zero forced memberships.",
   },
   technology: {
-    badge: "ZAFTYS TMS · live",
-    h1: "The TMS we dispatch on every day.",
-    lead: "Plan, dispatch, track, and close out transportation in one system. Shippers use the portal for tracking and ePOD. Fleet operators use the same stack for vehicles, drivers, and trip close-out. Login at app.zaftys.com.",
+    badge: "ZAFTYS TMS · Live · ₹2,999/mo (5 Seats + NAN-C)",
+    h1: "Enterprise Agentic TMS. ₹2,999/Month. Zero Per-Trip Commissions.",
+    lead: "Stop overpaying for cloud software. ZAFTYS TMS gives your dispatch desk A4/Thermal LR & Bilty printing, GST billing, fleet registries, live One-Push Overflow to TranZfort, and offline-ready NAN-C AI (₹25,000/yr).",
   },
   industries: {
     badge: "Built for industrial freight",

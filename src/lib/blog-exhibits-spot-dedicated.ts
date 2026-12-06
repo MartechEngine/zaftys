@@ -117,7 +117,7 @@ export const spotDedicatedExhibits = {
       kind: "table" as const,
       variant: "compare" as const,
       caption: "Traditional spot broker vs verified digital marketplace",
-      source: "Process comparison for overflow capacity. TranZfort listing and search are free; a broker fee applies on booked loads.",
+      source: "Process comparison for overflow capacity. TranZfort listing and search are free; TranZfort stays 0% commission on booked loads.",
       headers: ["Step", "Traditional spot broker", "Verified digital marketplace"],
       rows: [
         ["Indent", "Phone calls and WhatsApp groups", "Broadcast to a verified network"],

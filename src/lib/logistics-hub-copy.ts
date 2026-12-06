@@ -39,7 +39,7 @@ export const logisticsHubCopy = {
     lead:
       "3PL for ZAFTYS means we execute the trip. Full truckload from origin to destination, vehicle class matched to cargo, GST-compliant billing on contracted moves, and a desk that stays on the lane until delivery documentation closes.",
     body:
-      "Unlike warehouse-led 3PLs that sell storage first and transport as an add-on, we sell movement. You get a named operator on FTL - owned wheels where we run the corridor, verified Tranzfort partners when volume spikes, and TMS status on contracted trips. The truck, the desk, and the paperwork stay connected until POD closes.",
+      "Unlike warehouse-led 3PLs that sell storage first and transport as an add-on, we sell movement. You get a named operator on FTL - owned wheels where we run the corridor, verified TranZfort partners when volume spikes, and TMS status on contracted trips. The truck, the desk, and the paperwork stay connected until POD closes.",
     problem:
       "Spot FTL in India often fails at the same points: wrong body type at the gate, no one accountable after the truck is “allotted,” and zero visibility once the vehicle leaves the plant.",
     whoFor: [
@@ -49,7 +49,7 @@ export const logisticsHubCopy = {
     ],
     points: [
       "Full truckload capacity matched to cargo: LCV through multi-axle, flatbed, tipper, trailer, and ODC where the lane requires it",
-      "Owned fleet first on corridors we run every week; verified Tranzfort partners when surge exceeds what we own that day - always labeled",
+      "Owned fleet first on corridors we run every week; verified TranZfort partners when surge exceeds what we own that day - always labeled",
       "Dispatch, trip status, and close-out on ZAFTYS TMS for contracted movements",
       "GST-compliant invoicing on trips contracted through ZAFTYS - not informal cash settlement",
       "One Amravati desk for indent, allotment follow-through, and delivery documentation",
@@ -124,7 +124,7 @@ export const logisticsHubCopy = {
     lead:
       "Dedicated fleet is how a ZAFTYS contract looks when vehicles and drivers are assigned to you. Body type follows the lane - LCV, heavy load, container, tanker, or bulker - with plant-window dispatch and TMS on every contracted trip.",
     body:
-      "Indian contract buyers often hear “dedicated” and get a rate sheet plus whoever is free that morning. We mean assigned assets: trucks and crews that learn your gate, bay, and loading rules. When surge exceeds the dedicated count, Tranzfort partners fill the gap - labeled clearly, not sold as your fleet.",
+      "Indian contract buyers often hear “dedicated” and get a rate sheet plus whoever is free that morning. We mean assigned assets: trucks and crews that learn your gate, bay, and loading rules. When surge exceeds the dedicated count, TranZfort partners fill the gap - labeled clearly, not sold as your fleet.",
     problem:
       "Recurring volume without assigned trucks means every peak week is a scramble, every new driver relearns your plant, and detention climbs because the bay schedule was never part of the deal.",
     whoFor: [
@@ -138,7 +138,7 @@ export const logisticsHubCopy = {
       "Performance measured on repeat windows and detention risk, not a one-off spot rate",
       "Plant and DC window awareness built into daily dispatch",
       "TMS visibility for shippers on every contracted dedicated trip",
-      "Labeled Tranzfort overflow when volume exceeds the dedicated count",
+      "Labeled TranZfort overflow when volume exceeds the dedicated count",
     ],
     outcomes: [
       "Capacity that shows up knowing your site - not discovering it at the gate",
@@ -224,7 +224,7 @@ export const logisticsHubCopy = {
       "Port to market / inland city trailer moves where the commercial lane demands it",
       "Container trailers and sealed configurations matched to the corridor",
       "Coordination language for gate-in, factory slot, and trip close-out - not only a rate quote",
-      "Owned capacity where we run the lane; Tranzfort partners when overflow is required - labeled clearly",
+      "Owned capacity where we run the lane; TranZfort partners when overflow is required - labeled clearly",
     ],
     outcomes: [
       "Clearer trip ownership from port gate to factory bay",

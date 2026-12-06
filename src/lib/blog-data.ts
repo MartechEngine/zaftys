@@ -2355,7 +2355,7 @@ export const blogPosts: readonly BlogPost[] = [
         paragraphs: [
           "Manufacturing supply chains almost never run on one sourcing model. You have dedicated fleet (company-owned or long-term leased) on high-volume fixed corridors. You have empaneled contract transporters on monthly lane quotas and agreed rates. You have spot market vehicles through brokers in seasonal spikes. The TMS has to allocate across all three. A product that only knows 'our trucks' will dump overflow back onto WhatsApp. For the procurement framing behind that mix, see [spot market vs dedicated contract fleets in India](/blog/spot-market-vs-dedicated-fleet-india).",
           "Automated indents should follow pre-configured contract percentages. Example: transporter A gets 50 percent of volume, B gets 30, C gets 20, without a dispatch clerk composing a group message. When contracted transporters decline, unallocated loads should go to a private network of verified brokers for competitive spot bids, not to an anonymous public board.",
-          "Backhaul is where empty kilometres become a rate problem. Connect natively with a freight marketplace such as [TranZfort](/network/tranzfort) so incoming delivery trucks can pick up a return leg. Reducing deadhead for the operator is how you earn a better round-trip rate. Listing and search on TranZfort are free. A broker fee applies on booked loads. The planning logic is the same as [how to cut empty return trips](/blog/reduce-empty-return-trips): corridors first, then the tool.",
+          "Backhaul is where empty kilometres become a rate problem. Connect natively with a freight marketplace such as [TranZfort](/network/tranzfort) so incoming delivery trucks can pick up a return leg. Reducing deadhead for the operator is how you earn a better round-trip rate. Listing and search on TranZfort are free. TranZfort stays 0% commission on booked loads (20 loads/day, 2–30 day validity). The planning logic is the same as [how to cut empty return trips](/blog/reduce-empty-return-trips): corridors first, then the tool.",
         ],
         exhibits: tmsEvalExhibits["Pillar 4: Hybrid fleet and backhaul"],
       },
@@ -2397,7 +2397,7 @@ export const blogPosts: readonly BlogPost[] = [
         heading: "How we would use this at ZAFTYS",
         paragraphs: [
           "Selecting a TMS is not about buying a logo. It is about operational discipline across a manufacturing network: highways, weighbridges, and industrial FTL. We dispatch on [ZAFTYS TMS](/zaftys-tms) and we still run trucks. The product has to survive plant windows, e-POD, and mixed fleet, not only a map pin. Login for operators is at [app.zaftys.com](https://app.zaftys.com).",
-          "[TranZfort](/network/tranzfort) is the overflow and backhaul rail when company trucks are not enough. Post or find a load. Matching is AI-powered. Listing and search are free. We charge a broker fee to truckers on booked loads. GST billing stays with ZAFTYS when the trip is contracted through us.",
+          "[TranZfort](/network/tranzfort) is the overflow and backhaul rail when company trucks are not enough. Post or find a load. Matching is AI-powered. Listing and search are free. TranZfort stays 0% commission for truckers on booked loads (20 loads/day, 2–30 day validity). GST billing stays with ZAFTYS when the trip is contracted through us.",
           "Bring this checklist to a demo. Ask us to walk gate, weigh, LR, and a spot truck, not a slide of a moving pin. When you need the ops depth after the scorecard - gate → weigh → documents → ePOD → pay - read the [industrial TMS control stack for India](/blog/industrial-tms-control-stack-india). If you want that conversation for a live plant, start from [ZAFTYS TMS](/zaftys-tms) or WhatsApp origin, destination, and vehicle class. Pair it with [planning commercial shipments](/blog/planning-industrial-shipments), [spot vs dedicated fleets](/blog/spot-market-vs-dedicated-fleet-india), and [manufacturing logistics](/industries/manufacturing) so the software is not asked to fix a load that was never specified.",
         ],
       },
@@ -2589,7 +2589,7 @@ export const blogPosts: readonly BlogPost[] = [
         heading: "How we would use this at ZAFTYS",
         paragraphs: [
           "We run heavy industrial freight and we dispatch on [ZAFTYS TMS](/zaftys-tms). Axle and GVW discipline has to survive the weighbridge and the bay, not only a slide. Login for operators is at [app.zaftys.com](https://app.zaftys.com).",
-          "For dedicated flatbed, multi-axle, and heavy-haul programs, start from [steel and metals logistics](/industries/steel-metals) or [services](/logistics). When company trucks are not enough, [TranZfort](/network/tranzfort) is the overflow rail. Listing and search are free. A broker fee applies on booked loads.",
+          "For dedicated flatbed, multi-axle, and heavy-haul programs, start from [steel and metals logistics](/industries/steel-metals) or [services](/logistics). When company trucks are not enough, [TranZfort](/network/tranzfort) is the overflow rail. Listing and search are free. TranZfort stays 0% commission on booked loads (20 loads/day, 2–30 day validity).",
           "Bring the checklist to a plant walk. After the weighbridge lock, the full plant stack is gate → weigh → documents → ePOD → pay - see the [industrial TMS control stack for India](/blog/industrial-tms-control-stack-india). Ask to see tare, gross, a refused overload, and an e-Way Bill tolerance check. Pair it with [steel coil transport basics](/blog/steel-coil-transport-basics), [cement plant loading windows](/blog/cement-plant-loading-windows), and [planning commercial shipments](/blog/planning-industrial-shipments) so the software is not asked to fix a load that was never specified.",
         ],
       },
@@ -2738,7 +2738,7 @@ export const blogPosts: readonly BlogPost[] = [
         paragraphs: [
           "Spot freight in India still runs heavily through local broker networks at hubs such as Sanjay Gandhi Transport Nagar in Delhi, Kalamboli in Navi Mumbai, or Dankuni in Kolkata. That network is real capacity. It is also opaque pricing, paper KYC, and tracking by phone call.",
           "The spot market can win in soft months when truck supply exceeds freight. It can also fail in peaks when the phone tree has no verified capacity left. The question is not whether spot exists. The question is whether overflow is verified, bid, and visible on the same trip record as your contract trucks.",
-          "A verified digital freight marketplace changes the process: broadcast, ranked or bid matching, KYC before the bay, and a clearer GST path when the trip is booked that way. Listing and search on [TranZfort](/network/tranzfort) are free. A broker fee applies on booked loads.",
+          "A verified digital freight marketplace changes the process: broadcast, ranked or bid matching, KYC before the bay, and a clearer GST path when the trip is booked that way. Listing and search on [TranZfort](/network/tranzfort) are free. TranZfort stays 0% commission on booked loads (20 loads/day, 2–30 day validity).",
           "Use verified spot for true surplus, trial lanes, soft-month rate capture, and return-leg cover. Do not use raw spot for every daily indent, hazmat without permits, or coil and ODC loads without securement standards. The gate still owns the final KYC refusal.",
         ],
         exhibits: spotDedicatedExhibits["Spot freight and the Indian spot market"],
@@ -2830,7 +2830,7 @@ export const blogPosts: readonly BlogPost[] = [
         heading: "How we would use this at ZAFTYS",
         paragraphs: [
           "We run industrial FTL and we dispatch on [ZAFTYS TMS](/zaftys-tms). Dedicated contract and spot freight have to share one indent and settlement trail, not three WhatsApp groups. Login for operators is at [app.zaftys.com](https://app.zaftys.com).",
-          "For dedicated trailers and heavy-haul programs, start from [services](/logistics) or [manufacturing logistics](/industries/manufacturing). When company trucks are not enough, [TranZfort](/network/tranzfort) is the overflow rail. Listing and search are free. A broker fee applies on booked loads.",
+          "For dedicated trailers and heavy-haul programs, start from [services](/logistics) or [manufacturing logistics](/industries/manufacturing). When company trucks are not enough, [TranZfort](/network/tranzfort) is the overflow rail. Listing and search are free. TranZfort stays 0% commission on booked loads (20 loads/day, 2–30 day validity).",
           "Bring the checklist to a sourcing workshop. Ask to see a contract quota, an overflow bid, a refused KYC fail, and an e-POD match. Pair it with [planning commercial shipments](/blog/planning-industrial-shipments), [empty return trips](/blog/reduce-empty-return-trips), and the [TMS evaluation guide](/blog/tms-evaluation-guide-indian-manufacturers) so software is not asked to fix a split that was never designed.",
         ],
       },
@@ -3062,7 +3062,7 @@ export const blogPosts: readonly BlogPost[] = [
         heading: "How we would use this at ZAFTYS",
         paragraphs: [
           "We run industrial FTL and we dispatch on [ZAFTYS TMS](/zaftys-tms). Yard and gate stages have to survive a busy morning, not only a slide. Login for operators is at [app.zaftys.com](https://app.zaftys.com).",
-          "For plant programs and dedicated capacity, start from [services](/logistics) or [manufacturing logistics](/industries/manufacturing). When company trucks are not enough, [TranZfort](/network/tranzfort) is the overflow rail. Listing and search are free. A broker fee applies on booked loads.",
+          "For plant programs and dedicated capacity, start from [services](/logistics) or [manufacturing logistics](/industries/manufacturing). When company trucks are not enough, [TranZfort](/network/tranzfort) is the overflow rail. Listing and search are free. TranZfort stays 0% commission on booked loads (20 loads/day, 2–30 day validity).",
           "Bring the checklist to a plant walk. Ask to see a refused early arrival, a typed-weight block, a bay mismatch catch, and a digital exit. Pair it with [cement plant loading windows](/blog/cement-plant-loading-windows), [industrial TMS control stack](/blog/industrial-tms-control-stack-india), [planning commercial shipments](/blog/planning-industrial-shipments), and the [TMS evaluation guide](/blog/tms-evaluation-guide-indian-manufacturers).",
         ],
       },
@@ -3313,7 +3313,7 @@ export const blogPosts: readonly BlogPost[] = [
         heading: "How we would use this at ZAFTYS",
         paragraphs: [
           "We run industrial FTL and we settle trips on [ZAFTYS TMS](/zaftys-tms). ePOD, e-Way Bill discipline, and invoice match have to survive a busy month-end, not only a slide. Login for operators is at [app.zaftys.com](https://app.zaftys.com).",
-          "For dedicated capacity and overflow, start from [services](/logistics) or [TranZfort](/network/tranzfort). Listing and search on TranZfort are free. A broker fee applies on booked loads. GST billing stays with ZAFTYS when the trip is contracted through us.",
+          "For dedicated capacity and overflow, start from [services](/logistics) or [TranZfort](/network/tranzfort). Listing and search on TranZfort are free. TranZfort stays 0% commission on booked loads (20 loads/day, 2–30 day validity). GST billing stays with ZAFTYS when the trip is contracted through us.",
           "Bring the checklist to a finance workshop. Ask to see a same-day ePOD, an e-Way Bill alert, a blocked dirty invoice, a coded exception, and an ERP-ready clean bill. Pair it with [plant detention and TAT](/blog/plant-detention-tat-yard-gate-india), [industrial TMS control stack](/blog/industrial-tms-control-stack-india), and the [TMS evaluation guide](/blog/tms-evaluation-guide-indian-manufacturers).",
         ],
       },
@@ -3373,7 +3373,7 @@ export const blogPosts: readonly BlogPost[] = [
         afterHeading: "Backhaul and deadheading",
         eyebrow: "Return loads on a wider network",
         title: "Match import delivery to a nearby export pickup",
-        body: "When you want marketplace overflow for return legs, listing and search on TranZfort are free. A broker fee applies on booked loads. Prefer a managed transport quote instead? Use contact.",
+        body: "When you want marketplace overflow for return legs, listing and search on TranZfort are free. TranZfort stays 0% commission on booked loads (20 loads/day, 2–30 day validity). Prefer a managed transport quote instead? Use contact.",
         cta: { label: "Explore TranZfort", to: "/network/tranzfort" },
       },
       {
@@ -3529,7 +3529,7 @@ export const blogPosts: readonly BlogPost[] = [
         heading: "Western gateway trailer surge at JNPT and Mundra",
         paragraphs: [
           "Public 2026 market patterns around India's western gateways made a blunt point: yards can stack while berths still look productive. Import evacuation and empty reposition need container trailers and drivers. When placement thins after vessel bunching, rake discharge, CFS backlog clearance, or empty high-cube reposition orders, detention clocks start even if the ocean box exists. A dedicated freight corridor changes the rail leg of that box. It does not remove this chassis move. The comparison is in [rail freight vs road freight](/blog/rail-rakes-vs-road-ftl-india-dedicated-freight-corridor).",
-          "Treat this as trailer scarcity, not a generic 'container shortage.' Hybrid programmes keep a stable base of empaneled trailers for repeating weekly EXIM work, then buy same-week overflow for surge days. [TranZfort](/network/tranzfort) listing and search are free; a broker fee applies on booked loads. Size the year-round fleet to the base, not to the worst week.",
+          "Treat this as trailer scarcity, not a generic 'container shortage.' Hybrid programmes keep a stable base of empaneled trailers for repeating weekly EXIM work, then buy same-week overflow for surge days. [TranZfort](/network/tranzfort) listing and search are free; TranZfort stays 0% commission on booked loads (20 loads/day, 2–30 day validity). Size the year-round fleet to the base, not to the worst week.",
           "The exhibits below show base versus surge, four common triggers, the evacuation cycle, a teaching split of planned versus overflow trips, and the productivity levers operators reach for when pools tighten. Figures are teaching aids. Confirm live terminal and CFS conditions before budgeting.",
         ],
         exhibits: containerIndiaExhibits["Western gateway trailer surge at JNPT and Mundra"],
@@ -3564,7 +3564,7 @@ export const blogPosts: readonly BlogPost[] = [
           {
             heading: "Shipper rate math and EXIM match loops",
             paragraphs: [
-              "Illustrative corridor math in Indian rupees: a single-leg rate near ₹2,400 per tonne of cargo with a matched backhaul versus about ₹3,900 per tonne when the trailer returns empty. These are INR road examples, not USD ocean rates and not prices per container. When both legs clear, shippers can unlock single-leg pricing; truckers protect trip contribution. Matching import delivery to a nearby export plant is how networks like [TranZfort](/network/tranzfort) earn their keep. Listing and search are free; a broker fee applies on booked loads.",
+              "Illustrative corridor math in Indian rupees: a single-leg rate near ₹2,400 per tonne of cargo with a matched backhaul versus about ₹3,900 per tonne when the trailer returns empty. These are INR road examples, not USD ocean rates and not prices per container. When both legs clear, shippers can unlock single-leg pricing; truckers protect trip contribution. Matching import delivery to a nearby export plant is how networks like [TranZfort](/network/tranzfort) earn their keep. Listing and search are free; TranZfort stays 0% commission on booked loads (20 loads/day, 2–30 day validity).",
               "Keep two EXIM empties separate. Trailer deadhead is a paying-cargo problem on the chassis. Empty ocean-box reposition is a shipping-line equipment problem: the importer returns a box to a nominated depot while an exporter elsewhere pays another truck to fetch an empty high cube. Street-turn or triangulation platforms exist in the market when lines approve reuse. That is adjacent industry practice, not the same product as a trailer load board.",
               "Match constraints still kill good intentions: wrong chassis, expired free time, export plant outside radius, or dirty papers. Sometimes a planned empty reposition is cleaner. For corridor KPIs and triangular routing detail, use the Basics guide on [empty return trips](/blog/reduce-empty-return-trips). Start on one corridor where both import and export volume exist within a practical empty reposition radius.",
             ],
@@ -3585,7 +3585,7 @@ export const blogPosts: readonly BlogPost[] = [
         paragraphs: [
           "Organised networks and shipper-direct plants share the same western roads. They do not share the same responsibility packet. A plant lane usually owns detention politics and empty-return negotiation. A network overflow booking owns placement hit-rate against a customer SLA. Write both into the rate card before the peak week.",
           "If the RFQ only says 'provide containers,' expect mismatched trailers and invoice disputes. Spec chassis mix, GVW class, document masters, FASTag, ePOD, free-time clocks, empty-return rules, and placement SLAs like an engineer. Then earn the right to scale: pilot one JNPT or Mundra corridor, measure for 30 to 90 days, convert the lane to a repeat rate card, and add the second gateway last.",
-          "On corridors we operate, the working pattern is hybrid: dedicated and empaneled trailers for base EXIM volume, marketplace overflow when vessel, rake, or CFS spikes hit. We prove corridor by corridor. We do not invent TEU share claims for any gateway. Listing and search on TranZfort stay free; a broker fee applies on booked loads.",
+          "On corridors we operate, the working pattern is hybrid: dedicated and empaneled trailers for base EXIM volume, marketplace overflow when vessel, rake, or CFS spikes hit. We prove corridor by corridor. We do not invent TEU share claims for any gateway. Listing and search on TranZfort stay free; TranZfort stays 0% commission on booked loads (20 loads/day, 2–30 day validity).",
         ],
         exhibits: containerIndiaExhibits["Buying container road capacity for organised networks"],
       },
@@ -3927,7 +3927,7 @@ export const blogPosts: readonly BlogPost[] = [
             heading: "Own fleet vs labeled overflow",
             paragraphs: [
               "ZAFTYS runs owned heavy vehicles, contract programmes, and labeled partner overflow. The five stages do not change. Settlement must still show which capacity moved the trip so finance never books overflow as company fleet.",
-              "Marketplace listing and search on [TranZfort](/network/tranzfort) stay free; a broker fee applies on booked loads. For one desk on the whole stack, start at [industrial freight](/logistics/industrial-freight) or [contact](/contact).",
+              "Marketplace listing and search on [TranZfort](/network/tranzfort) stay free; TranZfort stays 0% commission on booked loads (20 loads/day, 2–30 day validity). For one desk on the whole stack, start at [industrial freight](/logistics/industrial-freight) or [contact](/contact).",
             ],
           },
           {

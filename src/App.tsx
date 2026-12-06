@@ -172,7 +172,8 @@ const AppShell = () => {
         <Route path={paths.technology.tracking} element={<LazyPage><TrackingVisibility /></LazyPage>} />
         <Route path={paths.technology.apis} element={<LazyPage><LogisticsApis /></LazyPage>} />
         <Route path={paths.documents} element={<LazyPage><Documents /></LazyPage>} />
-        <Route path={paths.nancyAi} element={<LazyPage><NancyAI /></LazyPage>} />
+        <Route path={paths.nanC} element={<LazyPage><NancyAI /></LazyPage>} />
+        <Route path="/nancy-ai" element={<Navigate to={paths.nanC} replace />} />
         <Route path={paths.pricing} element={<LazyPage><Pricing /></LazyPage>} />
         <Route path={paths.useCases} element={<LazyPage><UseCases /></LazyPage>} />
         <Route path={`${paths.useCases}/:slug`} element={<LazyPage><UseCases /></LazyPage>} />
@@ -182,9 +183,10 @@ const AppShell = () => {
         <Route path={paths.intelligence.analytics} element={<LazyPage><ZaftysAnalytics /></LazyPage>} />
         <Route path={paths.intelligence.freightRates} element={<LazyPage><FreightRateIntelligence /></LazyPage>} />
         <Route path={paths.intelligence.marketIntelligence} element={<LazyPage><MarketIntelligence /></LazyPage>} />
-        <Route path="/intelligence/ai" element={<Navigate to={paths.nancyAi} replace />} />
+        <Route path="/intelligence/ai" element={<Navigate to={paths.nanC} replace />} />
 
         {/* Legacy redirects */}
+        <Route path="/tms" element={<Navigate to={paths.technology.tms} replace />} />
         <Route path="/services" element={<Navigate to={paths.logistics.hub} replace />} />
         <Route path={legacyNetworkPath} element={<Navigate to={paths.network.tranzfort} replace />} />
         <Route path="/platform" element={<Navigate to={paths.technology.tms} replace />} />

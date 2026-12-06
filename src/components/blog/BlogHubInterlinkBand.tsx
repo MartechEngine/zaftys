@@ -66,7 +66,7 @@ const INTERLINK_BY_SLUG: Record<string, InterlinkSet> = {
   "epod-fastag-eway-bill-billing-india": {
     hub: { label: "Documents & Print Studio", to: paths.documents },
     tool: { label: "e-Way Bill Validity Calculator", to: paths.tools.ewayBillValidityCalculator },
-    corridor: { label: "Nancy AI (POD & Bilty OCR)", to: paths.nancyAi },
+    corridor: { label: "NAN-C (POD & Bilty OCR)", to: paths.nanC },
   },
   "online-truck-load-marketplaces-india-freight-apps-guide": {
     hub: { label: "TranZfort Free Load Board (₹0)", to: paths.network.tranzfort },

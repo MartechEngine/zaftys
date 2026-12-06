@@ -1,13 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { CTAGroup } from "@/components/CTAGroup";
-import { HeroEmailButton } from "@/components/HeroEmailButton";
+import { TranZfortAppCta } from "@/components/TranZfortAppCta";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { MarketingFinalCta } from "@/components/marketing/MarketingChrome";
-import { homeCopy, homeQuoteEmail } from "@/lib/home-copy";
+import { homeCopy } from "@/lib/home-copy";
 import { paths } from "@/lib/site-paths";
 
-/** Navy final CTA: accent → WhatsApp → on-dark-outline @see cta-recipe */
+/** Navy final CTA: accent → TranZfort → WhatsApp → on-dark-outline */
 export function HomeFinalCtaSection() {
   const { finalCta } = homeCopy;
 
@@ -18,20 +18,20 @@ export function HomeFinalCtaSection() {
       </h2>
       <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-300">{finalCta.lead}</p>
       <CTAGroup className="mt-8">
-        <HeroEmailButton
-          label={homeQuoteEmail.label}
-          subject={homeQuoteEmail.subject}
-          body={homeQuoteEmail.bodyShort}
-        />
-        <WhatsAppButton label="Chat on WhatsApp" placement="footer-cta" intent="quote" />
-        <Link to={paths.network.hub}>
-          <Button size="lg" variant="on-dark-outline">
-            Explore Network
+        <Link to={`${paths.contact}?intent=demo`}>
+          <Button size="lg" variant="accent">
+            Book a TMS Demo
           </Button>
         </Link>
-        <Link to={paths.technology.tms}>
+        <TranZfortAppCta
+          label="Post a Free Load"
+          placement="home-final-cta"
+          variant="on-dark-outline"
+        />
+        <WhatsAppButton label="Request Freight Quote" placement="footer-cta" intent="quote" />
+        <Link to={paths.pricing}>
           <Button size="lg" variant="on-dark-outline">
-            Explore ZAFTYS TMS
+            See ₹2,999/mo Pricing
           </Button>
         </Link>
       </CTAGroup>
