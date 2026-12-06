@@ -159,6 +159,23 @@ const AppShell = () => {
         <Route path={paths.logistics.industrial} element={<LazyPage><IndustrialFreight /></LazyPage>} />
         <Route path={paths.logistics.container} element={<LazyPage><ContainerTransportation /></LazyPage>} />
         <Route path={paths.logistics.corridors} element={<LazyPage><CorridorsHub /></LazyPage>} />
+        <Route
+          path="/logistics/corridors/surat-nagpur-chandrapur"
+          element={<Navigate to="/logistics/corridors/surat-hazira-nagpur-chandrapur" replace />}
+        />
+        <Route
+          path="/logistics/corridors/pune-round-trip"
+          element={<Navigate to="/logistics/corridors/pune-nagpur-chandrapur" replace />}
+        />
+        <Route path="/corridors" element={<Navigate to={paths.logistics.corridors} replace />} />
+        <Route
+          path="/corridors/surat-nagpur-chandrapur"
+          element={<Navigate to="/logistics/corridors/surat-hazira-nagpur-chandrapur" replace />}
+        />
+        <Route
+          path="/corridors/pune-round-trip"
+          element={<Navigate to="/logistics/corridors/pune-nagpur-chandrapur" replace />}
+        />
         <Route path={`${paths.logistics.corridors}/:slug`} element={<LazyPage><CorridorLeaf /></LazyPage>} />
         {/* Network */}
         <Route path={paths.network.hub} element={<LazyPage><NetworkHub /></LazyPage>} />

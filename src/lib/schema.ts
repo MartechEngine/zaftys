@@ -159,6 +159,12 @@ export const softwareApplicationSchema = {
       name: "ZAFTYS TMS Monthly (5 Seats + NAN-C)",
       price: "2999",
       priceCurrency: "INR",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: "2999",
+        priceCurrency: "INR",
+        billingIncrement: "P1M",
+      },
       availability: "https://schema.org/InStock",
       description:
         "Flat monthly organization plan with 5 seats, Print Studio LR/Bilty, One-Push TranZfort overflow, fleet maintenance, GST billing, and NAN-C AI included. Zero per-trip commissions.",
@@ -168,6 +174,12 @@ export const softwareApplicationSchema = {
       name: "ZAFTYS TMS Annual (5 Seats + NAN-C)",
       price: "25000",
       priceCurrency: "INR",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: "25000",
+        priceCurrency: "INR",
+        billingIncrement: "P1Y",
+      },
       availability: "https://schema.org/InStock",
       description:
         "Annual plan (~₹2,083/month, ~30% savings) with single GST invoice procurement and zero per-trip commissions.",
@@ -443,6 +455,12 @@ export const pricingSoftwareSchema = {
       name: "ZAFTYS TMS Monthly",
       price: "2999",
       priceCurrency: "INR",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: "2999",
+        priceCurrency: "INR",
+        billingIncrement: "P1M",
+      },
       description: "5 operational seats, dispatch board, A4/Thermal Print Studio, One-Push TranZfort overflow, fleet & billing, plus offline-ready NAN-C baseline & 1,000 monthly credits.",
       availability: "https://schema.org/InStock",
     },
@@ -451,6 +469,12 @@ export const pricingSoftwareSchema = {
       name: "ZAFTYS TMS Annual",
       price: "25000",
       priceCurrency: "INR",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: "25000",
+        priceCurrency: "INR",
+        billingIncrement: "P1Y",
+      },
       description: "Annual plan (~₹2,083/month, ~30% savings) with single-invoice procurement.",
       availability: "https://schema.org/InStock",
     },

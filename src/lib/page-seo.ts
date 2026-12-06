@@ -23,7 +23,7 @@ export const pageSeo = {
       "Owned fleet first. Verified partner overflow. 0%-commission TranZfort for digital matching. Download the TranZfort app on Google Play. Labels stay honest across Indian corridors.",
   },
   technologyHub: {
-    title: "ZAFTYS TMS | Agentic Transport Software at ₹2,999/mo",
+    title: "ZAFTYS TMS | Agentic Transport Software at ₹2,999/mo | ZAFTYS",
     description:
       "Enterprise-grade transport OS without the enterprise price tag. Dispatch, A4/Thermal LR/Bilty printing, One-Push TranZfort overflow, fleet maintenance & NAN-C for ₹2,999/mo.",
   },
@@ -43,12 +43,12 @@ export const pageSeo = {
       "Company trucks we operate, plus labeled network classes via TranZfort. Side wall, 32ft container, 40ft flatbed, open body.",
   },
   network: {
-    title: "TranZfort App | Free Truck & Load Marketplace India",
+    title: "TranZfort App | Free Truck & Load Marketplace India | ZAFTYS",
     description:
       "0% commission. Post up to 20 loads a day for free with 2-30 day validity. Find trucks, approve bookings, and chat in Hindi/English on any Android phone.",
   },
   technology: {
-    title: "ZAFTYS TMS | Agentic Transport Software at ₹2,999/mo",
+    title: "ZAFTYS TMS | Agentic Transport Software at ₹2,999/mo | ZAFTYS",
     description:
       "Enterprise-grade transport OS without the enterprise price tag. Dispatch, A4/Thermal LR/Bilty printing, One-Push TranZfort overflow, fleet maintenance & NAN-C for ₹2,999/mo.",
   },
@@ -63,7 +63,7 @@ export const pageSeo = {
       "Become a ZAFTYS partner in India. Put trucks you already run on TranZfort, download the app to find loads, or enquire about an operating partnership around a truck you own.",
   },
   about: {
-    title: "About ZAFTYS | Transport OS & Industrial Freight Desk",
+    title: "About Us | Transport OS & Industrial Freight Desk | ZAFTYS",
     description:
       "ZAFTYS is headquartered in Badnera, Amravati and operated by ZAFTYS Logistics Solutions Pvt Ltd. Operator-built TMS, TranZfort network, and asset-backed 3PL across India.",
   },
@@ -133,7 +133,7 @@ export const pageSeo = {
       "ZAFTYS Analytics: global logistics market size and forecast 2027-2036, and digital freight matching platform revenue. Crawlable HTML briefs; PDF gated.",
   },
   pricing: {
-    title: "ZAFTYS Pricing | TMS ₹2,999/mo & TranZfort 0% Commission",
+    title: "Pricing | TMS ₹2,999/mo & TranZfort 0% Commission | ZAFTYS",
     description:
       "Transparent transport software pricing in India: ZAFTYS TMS at ₹2,999/mo or ₹25,000/yr (5 seats + NAN-C). TranZfort load marketplace is 0% commission & ₹0 forever.",
   },

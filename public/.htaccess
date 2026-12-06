@@ -51,6 +51,14 @@ DirectorySlash Off
   RewriteRule ^industries/retail/?$ /industries/fmcg [R=301,L,QSA]
   RewriteRule ^industries/retail-distribution/?$ /industries/fmcg [R=301,L,QSA]
 
+  # Legacy corridor slug aliases (preserve link equity)
+  RewriteRule ^logistics/corridors/surat-nagpur-chandrapur/?$ /logistics/corridors/surat-hazira-nagpur-chandrapur [R=301,L,QSA]
+  RewriteRule ^logistics/corridors/pune-round-trip/?$ /logistics/corridors/pune-nagpur-chandrapur [R=301,L,QSA]
+  RewriteRule ^corridors/surat-nagpur-chandrapur/?$ /logistics/corridors/surat-hazira-nagpur-chandrapur [R=301,L,QSA]
+  RewriteRule ^corridors/pune-round-trip/?$ /logistics/corridors/pune-nagpur-chandrapur [R=301,L,QSA]
+  RewriteRule ^corridors/([^/]+)/?$ /logistics/corridors/$1 [R=301,L,QSA]
+  RewriteRule ^corridors/?$ /logistics/corridors [R=301,L,QSA]
+
   # Reports catalog moved off /resources/reports
   RewriteRule ^resources/reports/global-logistics-market-2026-2033/read/?$ /reports/global-logistics-market-2027-2036/read [R=301,L,QSA]
   RewriteRule ^resources/reports/global-logistics-market-2026-2033/?$ /reports/global-logistics-market-2027-2036 [R=301,L,QSA]
