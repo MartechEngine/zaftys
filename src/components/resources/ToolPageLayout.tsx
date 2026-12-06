@@ -9,7 +9,7 @@ import {
   SmartAdSlot,
   StickyAdFirstRail,
 } from "@/components/ads/SmartAdSlot";
-import { breadcrumbSchema, faqSchema, webToolApplicationSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, webToolApplicationSchema, webToolHowToSchema } from "@/lib/schema";
 import { trackEvent } from "@/lib/analytics";
 import { freeToolsCatalog } from "@/lib/free-tools-catalog";
 import { defaultToolTheme, toolThemeBySlug } from "@/lib/tools/tool-themes";
@@ -94,6 +94,13 @@ export function ToolPageLayout({
   const currentTheme = toolThemeBySlug[slug] ?? defaultToolTheme;
   const CurrentIcon = currentTool?.icon ?? Calculator;
 
+  const howTo = webToolHowToSchema({
+    slug,
+    name,
+    description: seoDescription,
+    steps: guideSections,
+  });
+
   return (
     <div className="min-h-screen bg-surface pt-20 md:pt-24 print:min-h-0 print:bg-white print:pt-0">
       <SEO
@@ -102,6 +109,7 @@ export function ToolPageLayout({
         canonical={canonical}
         schema={[
           webToolApplicationSchema({ slug, name, description: seoDescription }),
+          ...(howTo ? [howTo] : []),
           faqSchema(faqs),
           breadcrumbSchema([
             { name: "Home", path: "/" },

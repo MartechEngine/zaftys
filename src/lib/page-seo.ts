@@ -147,11 +147,6 @@ export const pageSeo = {
     description:
       "Built for the highway. NAN-C runs locally on 4-12GB RAM phones and office hardware with Low/Medium/High compute modes and ₹0 token burn. Shipped inside ZAFTYS TMS.",
   },
-  nancyAi: {
-    title: "NAN-C | Local & Offline-First Logistics AI Copilot | ZAFTYS",
-    description:
-      "Built for the highway. NAN-C runs locally on 4-12GB RAM phones and office hardware with Low/Medium/High compute modes and ₹0 token burn. Shipped inside ZAFTYS TMS.",
-  },
   useCases: {
     title: "Transport Software Use Cases India | SME & Fleets | ZAFTYS",
     description:

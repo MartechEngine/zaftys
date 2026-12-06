@@ -37,9 +37,22 @@ type TmsScreensCarouselProps = {
   surface?: "navy" | "light" | "muted";
 };
 
-function BrowserFrame({ src, alt, title }: { src: string; alt: string; title: string }) {
+function BrowserFrame({
+  src,
+  alt,
+  title,
+  decorative = false,
+}: {
+  src: string;
+  alt: string;
+  title: string;
+  decorative?: boolean;
+}) {
   return (
-    <div className="relative w-[260px] shrink-0 sm:w-[280px]">
+    <div
+      className="relative w-[260px] shrink-0 sm:w-[280px]"
+      aria-hidden={decorative || undefined}
+    >
       <div
         className={cn(
           "overflow-hidden rounded-xl shadow-2xl ring-1 ring-white/10",
@@ -90,8 +103,9 @@ export function TmsScreensCarousel({ className, surface = "light" }: TmsScreensC
           <BrowserFrame
             key={`${item.title}-${index}`}
             src={item.src}
-            alt={item.alt}
+            alt={index >= SCREENS.length ? "" : item.alt}
             title={item.title}
+            decorative={index >= SCREENS.length}
           />
         ))}
       </div>

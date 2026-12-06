@@ -40,7 +40,7 @@ const Login = lazy(() => import("./pages/Login"));
 const LoginActivate = lazy(() => import("./pages/LoginActivate"));
 const Pricing = lazy(() => import("./pages/Pricing"));
 const Documents = lazy(() => import("./pages/Documents"));
-const NancyAI = lazy(() => import("./pages/NancyAI"));
+const NanC = lazy(() => import("./pages/NanC"));
 const UseCases = lazy(() => import("./pages/UseCases"));
 const LrBiltyGenerator = lazy(() => import("./pages/resources/LrBiltyGenerator"));
 const Container32ftCalculator = lazy(() => import("./pages/resources/Container32ftCalculator"));
@@ -172,7 +172,7 @@ const AppShell = () => {
         <Route path={paths.technology.tracking} element={<LazyPage><TrackingVisibility /></LazyPage>} />
         <Route path={paths.technology.apis} element={<LazyPage><LogisticsApis /></LazyPage>} />
         <Route path={paths.documents} element={<LazyPage><Documents /></LazyPage>} />
-        <Route path={paths.nanC} element={<LazyPage><NancyAI /></LazyPage>} />
+        <Route path={paths.nanC} element={<LazyPage><NanC /></LazyPage>} />
         <Route path="/nancy-ai" element={<Navigate to={paths.nanC} replace />} />
         <Route path={paths.pricing} element={<LazyPage><Pricing /></LazyPage>} />
         <Route path={paths.useCases} element={<LazyPage><UseCases /></LazyPage>} />

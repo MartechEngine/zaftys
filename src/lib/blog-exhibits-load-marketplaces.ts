@@ -83,7 +83,7 @@ export const loadMarketplaceExhibits: Record<string, readonly BlogExhibit[]> = {
         },
         {
           title: "Corrections",
-          body: "Report factual errors to contact@zaftys.com with the article URL.",
+          body: "Report factual errors to info@zaftys.com with the article URL.",
           tone: "warm",
         },
       ],

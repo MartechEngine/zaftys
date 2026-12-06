@@ -353,7 +353,7 @@ export const termsSections: LegalSection[] = [
     blocks: [
       {
         type: "p",
-        text: "ZAFTYS Logistics, Old Town, Badnera, Amravati, 444701, Maharashtra, India. Email: info@zaftys.com · legal@zaftys.com. For legal or privacy grievances, mark the subject \"Legal / Privacy Grievance\".",
+        text: "ZAFTYS Logistics Solutions Pvt Ltd, Old Town, Badnera, Amravati, 444701, Maharashtra, India. Email: info@zaftys.com · legal@zaftys.com. For legal or privacy grievances, mark the subject \"Legal / Privacy Grievance\".",
       },
     ],
   },

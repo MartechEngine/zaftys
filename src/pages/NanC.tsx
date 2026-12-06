@@ -13,9 +13,9 @@ import { trackEvent } from "@/lib/analytics";
 
 const nanCFaqs = [
   {
-    question: "Is NAN-C live today inside ZAFTYS TMS?",
+    question: "Is NAN-C free in TranZfort and ZAFTYS TMS?",
     answer:
-      "Yes. NAN-C local small-LLM chat (running on 4–12GB RAM Android phones and office hardware with Low/Medium/High compute modes), document extraction/OCR, human-in-the-loop approvals, audit logs, 1,000 included monthly managed credits, and BYOK support are shipped inside ZAFTYS TMS.",
+      "Yes. Local NAN-C AI runs free on-device inside both the TranZfort app (for suppliers and truckers) and ZAFTYS TMS on 4–12GB RAM Android phones and office hardware with Low/Medium/High compute modes and ₹0 token burn. ZAFTYS TMS organizations (₹2,999/mo or ₹25,000/yr for 5 seats) also include 1,000 monthly managed cloud AI credits, document OCR, human-in-the-loop approvals, and BYOK support.",
   },
   {
     question: "Does NAN-C work offline in highway dead zones?",
@@ -34,7 +34,7 @@ const nanCFaqs = [
   },
 ] as const;
 
-export default function NancyAI() {
+export default function NanC() {
   return (
     <div className="min-h-screen bg-white pt-24">
       <SEO

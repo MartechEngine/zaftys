@@ -77,6 +77,19 @@ export function HomeHeroSection() {
                 />
                 <WhatsAppButton label="Request Freight Quote" />
               </CTAGroup>
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-white/80">
+                <Link to={paths.freeTools} className="inline-flex items-center gap-1 hover:text-cyan transition-colors">
+                  8 Free Logistics Tools <ArrowRight size={13} />
+                </Link>
+                <span aria-hidden="true" className="text-white/30">·</span>
+                <Link to={paths.nanC} className="inline-flex items-center gap-1 hover:text-cyan transition-colors">
+                  NAN-C Offline AI (Free Local) <ArrowRight size={13} />
+                </Link>
+                <span aria-hidden="true" className="text-white/30">·</span>
+                <Link to={paths.pricing} className="inline-flex items-center gap-1 hover:text-cyan transition-colors">
+                  ₹2,999/mo or ₹25k/yr TMS Pricing <ArrowRight size={13} />
+                </Link>
+              </div>
             </div>
           </div>
         </div>

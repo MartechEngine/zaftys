@@ -8,7 +8,7 @@ export const COMPANY_PHONE_ALT_DISPLAY = "+91-989-092-3581";
 export const COMPANY_PHONE_ALT_TEL = "+919890923581";
 
 export const COMPANY_EMAIL = "info@zaftys.com";
-export const CONTACT_FORM_EMAIL = "contact@zaftys.com";
+export const CONTACT_FORM_EMAIL = "info@zaftys.com";
 export const SUBSCRIBERS_EMAIL = "subscribers@zaftys.com";
 
 /**

@@ -26,8 +26,6 @@ export const paths = {
   },
   documents: "/documents",
   nanC: "/nan-c",
-  /** @deprecated Alias for paths.nanC */
-  nancyAi: "/nan-c",
   pricing: "/pricing",
   useCases: "/use-cases",
   intelligence: {

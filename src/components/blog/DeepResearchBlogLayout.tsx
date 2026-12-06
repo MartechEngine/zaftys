@@ -562,8 +562,8 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                     Prepared by {post.author} for industrial logistics readers. Educational research and analysis
                     only - not legal, tax, engineering, or professional advice. Confirm primary sources and counsel
                     before operational use. Corrections:{" "}
-                    <a href="mailto:contact@zaftys.com" className="font-semibold text-[#0B7F8A] hover:underline">
-                      contact@zaftys.com
+                    <a href="mailto:info@zaftys.com" className="font-semibold text-[#0B7F8A] hover:underline">
+                      info@zaftys.com
                     </a>
                     .
                   </p>

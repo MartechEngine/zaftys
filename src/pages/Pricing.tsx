@@ -128,8 +128,9 @@ export default function Pricing() {
               <CardContent className="space-y-6">
                 <ul className="space-y-3 text-sm text-navy/90">
                   {[
-                    "0% commission forever — zero hidden fees & zero forced memberships",
+                    "0% commission forever — free for all suppliers & truckers, zero hidden fees",
                     "Post up to 20 loads/day for free with 2 to 30-day validity",
+                    "Free local NAN-C AI built into the TranZfort Android app (works offline)",
                     "In-app chat with embedded load cards, booking approvals & LR/POD uploads",
                     "Live One-Push Overflow directly from ZAFTYS TMS",
                   ].map((item) => (

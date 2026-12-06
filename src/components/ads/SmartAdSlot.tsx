@@ -9,6 +9,8 @@ type SmartAdSlotProps = {
   slotId: AdSlotId;
   className?: string;
   compact?: boolean;
+  /** True on cloned infinite-loop carousel slides so crawlers/screen readers skip duplicates. */
+  decorative?: boolean;
 };
 
 const isSidebarSlot = (slotId: AdSlotId) =>
@@ -44,7 +46,12 @@ const videoPhaseBySlot: Record<
  * Mobile: always inline in-flow (never fixed/stuck at screen bottom).
  * STRICTLY for Zone B (/free-tools/*, /resources, /blog/*, /reports/*). Never render on Zone A.
  */
-export function SmartAdSlot({ slotId, className, compact = false }: SmartAdSlotProps) {
+export function SmartAdSlot({
+  slotId,
+  className,
+  compact = false,
+  decorative = false,
+}: SmartAdSlotProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isSmUp, setIsSmUp] = useState(() =>
     typeof window !== "undefined" ? window.matchMedia("(min-width: 640px)").matches : true,
@@ -221,7 +228,7 @@ export function SmartAdSlot({ slotId, className, compact = false }: SmartAdSlotP
 
     const microBadge = (
       <span className="pointer-events-none absolute right-2 top-2 z-10 rounded bg-navy/75 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-white/95 backdrop-blur-sm">
-        {config.mode === "sponsor" ? "Sponsored" : "Ad"}
+        {config.mode === "sponsor" ? "Sponsored" : config.mode === "adsense" ? "Ad" : "ZAFTYS"}
       </span>
     );
 
@@ -237,8 +244,10 @@ export function SmartAdSlot({ slotId, className, compact = false }: SmartAdSlotP
       <a
         href={creative.href}
         target="_blank"
-        rel="sponsored noopener noreferrer"
-        aria-label={media.alt}
+        rel={config.mode === "house" ? "noopener noreferrer" : "sponsored noopener noreferrer"}
+        aria-label={decorative ? undefined : media.alt}
+        aria-hidden={decorative || undefined}
+        tabIndex={decorative ? -1 : undefined}
         onClick={handleClick}
         className={frameClasses}
       >
@@ -249,7 +258,9 @@ export function SmartAdSlot({ slotId, className, compact = false }: SmartAdSlotP
     ) : (
       <Link
         to={creative.href}
-        aria-label={media.alt}
+        aria-label={decorative ? undefined : media.alt}
+        aria-hidden={decorative || undefined}
+        tabIndex={decorative ? -1 : undefined}
         onClick={handleClick}
         className={frameClasses}
       >
@@ -544,10 +555,14 @@ export function MobileHorizontalAdCarousel({
     }, 150);
   };
 
+  const hasPaidSponsor = MOBILE_CAROUSEL_SLOTS.some(
+    (id) => adSlotsConfig[id].mode === "sponsor" || adSlotsConfig[id].mode === "adsense",
+  );
+
   return (
     <section
       ref={wrapperRef}
-      aria-label="Sponsored highlights carousel"
+      aria-label={hasPaidSponsor ? "Sponsored highlights carousel" : "ZAFTYS Ecosystem highlights"}
       className={cn(
         "my-7 rounded-2xl border border-navy/15 bg-slate-50/90 p-3.5 shadow-sm",
         visibility === "mobile" && "lg:hidden",
@@ -557,16 +572,16 @@ export function MobileHorizontalAdCarousel({
       <div className="mb-3 flex items-center justify-between px-1">
         <div className="flex items-center gap-2">
           <span className="text-[10px] font-heading font-bold uppercase tracking-widest text-navy/60">
-            Sponsored · {activeIndex + 1}/{count}
+            {hasPaidSponsor ? "Sponsored" : "ZAFTYS Ecosystem"} · {activeIndex + 1}/{count}
           </span>
-          <div className="flex items-center gap-1.5" role="tablist" aria-label="Choose sponsored slide">
+          <div className="flex items-center gap-1.5" role="tablist" aria-label="Choose highlight slide">
             {MOBILE_CAROUSEL_SLOTS.map((slotId, index) => (
               <button
                 key={slotId}
                 type="button"
                 role="tab"
                 aria-selected={activeIndex === index}
-                aria-label={`Show ad ${index + 1} of ${count}`}
+                aria-label={`Show highlight ${index + 1} of ${count}`}
                 onClick={() => {
                   pauseTemporarily();
                   scrollToTrackIndex(index + 1);
@@ -582,7 +597,7 @@ export function MobileHorizontalAdCarousel({
         <div className="flex items-center gap-1">
           <button
             type="button"
-            aria-label="Previous ad"
+            aria-label="Previous highlight"
             onClick={() => {
               pauseTemporarily();
               stepBy(-1);
@@ -593,7 +608,7 @@ export function MobileHorizontalAdCarousel({
           </button>
           <button
             type="button"
-            aria-label="Next ad"
+            aria-label="Next highlight"
             onClick={() => {
               pauseTemporarily();
               stepBy(1);
@@ -614,11 +629,23 @@ export function MobileHorizontalAdCarousel({
         onMouseLeave={() => setIsPaused(false)}
         className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-0.5"
       >
-        {MOBILE_LOOP_SLIDES.map(({ key, slotId }) => (
-          <div key={key} className="w-full shrink-0 snap-center">
-            <SmartAdSlot slotId={slotId} compact className="h-full min-h-[215px] sm:min-h-0" />
-          </div>
-        ))}
+        {MOBILE_LOOP_SLIDES.map(({ key, slotId }) => {
+          const isClone = key.startsWith("clone-");
+          return (
+            <div
+              key={key}
+              aria-hidden={isClone || undefined}
+              className="w-full shrink-0 snap-center"
+            >
+              <SmartAdSlot
+                slotId={slotId}
+                compact
+                decorative={isClone}
+                className="h-full min-h-[215px] sm:min-h-0"
+              />
+            </div>
+          );
+        })}
       </div>
     </section>
   );

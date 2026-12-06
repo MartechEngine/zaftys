@@ -52,14 +52,19 @@ function PhoneFrame({
   alt,
   title,
   surface,
+  decorative = false,
 }: {
   src: string;
   alt: string;
   title: string;
   surface: "navy" | "light";
+  decorative?: boolean;
 }) {
   return (
-    <div className="relative w-[200px] shrink-0 sm:w-[220px]">
+    <div
+      className="relative w-[200px] shrink-0 sm:w-[220px]"
+      aria-hidden={decorative || undefined}
+    >
       <div
         className={cn(
           "relative rounded-[2.25rem] p-[9px] shadow-2xl ring-1 ring-white/15",
@@ -122,9 +127,10 @@ export function TranZfortScreensCarousel({ className, surface = "navy" }: TranZf
           <PhoneFrame
             key={`${item.title}-${index}`}
             src={item.src}
-            alt={item.alt}
+            alt={index >= SCREENS.length ? "" : item.alt}
             title={item.title}
             surface={surface}
+            decorative={index >= SCREENS.length}
           />
         ))}
       </div>

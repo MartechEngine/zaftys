@@ -38,28 +38,33 @@ export default function HomeReportsTeasers({ embedded = false }: HomeReportsTeas
           )}
           aria-label="Latest research reports"
         >
-          {track.map((report, index) => (
-            <Link
-              key={`${report.slug}-${index}`}
-              to={`/reports/${report.slug}`}
-              className="group w-64 shrink-0 border border-border bg-white shadow-sm hover:shadow-md transition-shadow overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <div className="flex h-36 items-center justify-center bg-navy">
-                {report.coverImage ? (
-                  <img
-                    src={report.coverImage}
-                    alt=""
-                    className="h-full w-full object-contain"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : null}
-              </div>
-              <p className="px-3 py-2.5 text-sm font-heading font-semibold text-navy leading-snug line-clamp-2 group-hover:text-primary transition-colors">
-                {report.title}
-              </p>
-            </Link>
-          ))}
+          {track.map((report, index) => {
+            const isClone = index >= reports.length;
+            return (
+              <Link
+                key={`${report.slug}-${index}`}
+                to={`/reports/${report.slug}`}
+                aria-hidden={isClone || undefined}
+                tabIndex={isClone ? -1 : undefined}
+                className="group w-64 shrink-0 border border-border bg-white shadow-sm hover:shadow-md transition-shadow overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <div className="flex h-36 items-center justify-center bg-navy">
+                  {report.coverImage ? (
+                    <img
+                      src={report.coverImage}
+                      alt=""
+                      className="h-full w-full object-contain"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : null}
+                </div>
+                <p className="px-3 py-2.5 text-sm font-heading font-semibold text-navy leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+                  {report.title}
+                </p>
+              </Link>
+            );
+          })}
         </div>
       </div>
   );

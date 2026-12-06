@@ -394,6 +394,33 @@ export function webToolApplicationSchema(tool: {
   };
 }
 
+export function webToolHowToSchema(tool: {
+  slug: string;
+  name: string;
+  description: string;
+  steps: readonly { heading: string; paragraphs: readonly string[] }[];
+}): Record<string, unknown> | null {
+  if (tool.steps.length === 0) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: `How to use ${tool.name}`,
+    description: tool.description,
+    totalTime: "PT2M",
+    tool: {
+      "@type": "HowToTool",
+      name: tool.name,
+    },
+    step: tool.steps.map((section, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: section.heading,
+      text: section.paragraphs.join(" "),
+      url: `${BASE}/free-tools/${tool.slug}`,
+    })),
+  };
+}
+
 export const pricingSoftwareSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",

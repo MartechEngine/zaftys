@@ -156,7 +156,7 @@ export const privacySections: LegalSection[] = [
       },
       {
         type: "p",
-        text: "Privacy grievance / data requests: legal@zaftys.com or info@zaftys.com, subject \"Privacy Grievance / Data Request\". ZAFTYS Logistics, Old Town, Badnera, Amravati, 444701, Maharashtra, India.",
+        text: "Privacy grievance / data requests: legal@zaftys.com or info@zaftys.com, subject \"Privacy Grievance / Data Request\". ZAFTYS Logistics Solutions Pvt Ltd, Old Town, Badnera, Amravati, 444701, Maharashtra, India.",
       },
     ],
   },

@@ -103,7 +103,7 @@ export const indentOtifExhibits: Record<string, readonly BlogExhibit[]> = {
         },
         {
           title: "Corrections",
-          body: "Report a factual error to contact@zaftys.com with the article URL and the claim to check.",
+          body: "Report a factual error to info@zaftys.com with the article URL and the claim to check.",
           tone: "teal",
         },
       ],

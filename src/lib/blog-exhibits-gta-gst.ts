@@ -83,7 +83,7 @@ export const gtaGstExhibits: Record<string, readonly BlogExhibit[]> = {
         },
         {
           title: "Corrections",
-          body: "Report a factual or citation error to contact@zaftys.com with the article URL and the claim to check.",
+          body: "Report a factual or citation error to info@zaftys.com with the article URL and the claim to check.",
           tone: "teal",
         },
       ],
