@@ -48,7 +48,7 @@ const shortSwitcherLabelBySlug: Record<string, string> = {
   "diesel-escalation-calculator": "Diesel Clause",
   "freight-rate-calculator": "Freight & PTKM",
   "eway-bill-validity-calculator": "e-Way Validity",
-  "gta-gst-rcm-calculator": "GTA GST RCM",
+  "odc-permit-trailer-matcher": "ODC & Trailer",
   "trip-profit-calculator": "Trip Profit",
 };
 

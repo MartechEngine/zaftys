@@ -4,6 +4,7 @@ import { ToolPageLayout } from "@/components/resources/ToolPageLayout";
 import { ToolActionBar } from "@/components/resources/ToolActionBar";
 import { Input } from "@/components/ui/input";
 import { calculateDieselEscalation } from "@/lib/tools/calculators";
+import { downloadToolSummaryPdf } from "@/lib/tools/tool-pdf";
 import { paths } from "@/lib/site-paths";
 
 const ioclCities = [
@@ -32,6 +33,7 @@ export default function DieselEscalationCalculator() {
   const [deadbandMode, setDeadbandMode] = useState<"inr" | "pct">("inr");
   const [deadbandRule, setDeadbandRule] = useState<"full" | "excess">("full");
   const [tripsPerMonth, setTripsPerMonth] = useState(20);
+  const [payloadMt, setPayloadMt] = useState(16);
   const [ioclCity, setIoclCity] = useState(ioclCities[0]);
   const [reviewCycle, setReviewCycle] = useState("1st and 16th of every month");
   const [copied, setCopied] = useState(false);
@@ -51,6 +53,7 @@ export default function DieselEscalationCalculator() {
         deadbandMode,
         deadbandRule,
         tripsPerMonth,
+        payloadMt,
         ioclCity,
         reviewCycle,
       }),
@@ -67,6 +70,7 @@ export default function DieselEscalationCalculator() {
       deadbandMode,
       deadbandRule,
       tripsPerMonth,
+      payloadMt,
       ioclCity,
       reviewCycle,
     ],
@@ -196,6 +200,35 @@ export default function DieselEscalationCalculator() {
           <ToolActionBar
             toolSlug="diesel-escalation-calculator"
             summaryText={summaryText}
+            onDownloadPdf={() =>
+              downloadToolSummaryPdf({
+                filename: "ZAFTYS-Diesel-Escalation-Annexure.pdf",
+                title: "Diesel Escalation & Rate Ladder Annexure",
+                subtitle: `${method === "weightage" ? `${fuelWeightage}% Fuel Weightage` : `${kmpl} km/L Mileage`} · ${ioclCity}`,
+                badge: result.adjustmentType,
+                sections: [
+                  {
+                    heading: "Contract & Pump Inputs",
+                    rows: [
+                      ["Base Freight Rate", `₹${baseRate.toLocaleString("en-IN")} / ${rateUnit}`],
+                      ["Base -> Current Diesel", `₹${baseDiesel.toFixed(2)}/L -> ₹${currentDiesel.toFixed(2)}/L (${result.dieselDelta >= 0 ? "+" : ""}₹${result.dieselDelta.toFixed(2)}/L)`],
+                      ["Deadband & Rule", `${deadbandValue} ${deadbandMode === "inr" ? "₹/L" : "%"} (${deadbandRule === "excess" ? "Excess only" : "Full delta"})`],
+                      ["Revised Freight Rate", `₹${result.revisedRate.toLocaleString("en-IN", { maximumFractionDigits: 2 })} / ${rateUnit} (${result.deltaInr >= 0 ? "+" : ""}₹${Math.round(result.deltaInr).toLocaleString("en-IN")})`],
+                      ["Monthly / Annual Impact", `${result.monthlyDeltaInr >= 0 ? "+" : ""}₹${Math.round(result.monthlyDeltaInr).toLocaleString("en-IN")}/mo · ${result.annualDeltaInr >= 0 ? "+" : ""}₹${Math.round(result.annualDeltaInr).toLocaleString("en-IN")}/yr`],
+                    ],
+                  },
+                  {
+                    heading: "±₹6/L Sensitivity Rate Ladder",
+                    rows: result.sensitivitySteps.map((s) => [
+                      `${s.step >= 0 ? "+" : ""}${s.step} ₹/L (Pump ₹${s.dieselPrice.toFixed(2)}/L)`,
+                      `₹${s.revisedRate.toLocaleString("en-IN", { maximumFractionDigits: 2 })} / ${rateUnit} (${s.deltaInr >= 0 ? "+" : ""}₹${Math.round(s.deltaInr).toLocaleString("en-IN")})`,
+                    ]),
+                  },
+                ],
+                notes: [result.clauseText],
+              })
+            }
+            pdfLabel="Download Annexure PDF"
             onReset={resetAll}
           />
         </div>
@@ -325,6 +358,22 @@ export default function DieselEscalationCalculator() {
                   onChange={(e) => setTripsPerMonth(Number(e.target.value))}
                 />
               </div>
+
+              {rateUnit === "mt" && (
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                    Contract Payload (MT / Trip)
+                  </label>
+                  <Input
+                    type="number"
+                    min={1}
+                    step="0.5"
+                    className="tabular-nums"
+                    value={payloadMt || ""}
+                    onChange={(e) => setPayloadMt(Number(e.target.value))}
+                  />
+                </div>
+              )}
 
               <div>
                 <label className="mb-1.5 block text-xs font-semibold text-slate-200">

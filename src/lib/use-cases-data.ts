@@ -181,7 +181,7 @@ export const useCaseList: readonly UseCaseDef[] = [
       caption: "ZAFTYS TMS Shipments Lifecycle · multi-branch control & exception queues",
     },
     freeTools: [
-      { label: "GTA GST 5% RCM vs 18% FCM Checker", to: paths.tools.gtaGstRcmCalculator, blurb: "Verify inter-state IGST vs intra-state CGST/SGST rules." },
+      { label: "GTA GST 5% RCM vs 18% FCM Guide", to: "/blog/gst-on-gta-rcm-forward-charge-consignment-note-rules-guide", blurb: "Verify inter-state IGST vs intra-state CGST/SGST rules." },
       { label: "Diesel Escalation Clause Calculator", to: paths.tools.dieselEscalationCalculator, blurb: "Standardize fuel surcharge adjustments across branches." },
       { label: "Free Online LR / Bilty Maker", to: paths.tools.lrBiltyGenerator, blurb: "Preview 3-copy branch LR formatting instantly." },
     ],
@@ -336,7 +336,7 @@ export const useCaseList: readonly UseCaseDef[] = [
     },
     freeTools: [
       { label: "Free Online LR / Bilty PDF Maker", to: paths.tools.lrBiltyGenerator, blurb: "Generate branded 3-copy LR PDF & PNG with zero login." },
-      { label: "GTA GST 5% RCM vs 18% FCM Calculator", to: paths.tools.gtaGstRcmCalculator, blurb: "Compare tax outflow and ITC eligibility side by side." },
+      { label: "GTA GST 5% RCM vs 18% FCM Guide", to: "/blog/gst-on-gta-rcm-forward-charge-consignment-note-rules-guide", blurb: "Compare tax outflow and ITC eligibility side by side." },
       { label: "Diesel Escalation Calculator", to: paths.tools.dieselEscalationCalculator, blurb: "Compute exact contract fuel adjustment lines for invoices." },
     ],
     faqs: [

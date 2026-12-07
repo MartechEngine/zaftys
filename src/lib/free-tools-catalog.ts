@@ -4,7 +4,7 @@ import {
   Fuel,
   IndianRupee,
   Printer,
-  Receipt,
+  Ruler,
   Scale,
   Truck,
   type LucideIcon,
@@ -77,13 +77,13 @@ export const freeToolsCatalog: readonly FreeToolCard[] = [
     slug: "eway-bill-validity-calculator",
   },
   {
-    icon: Receipt,
-    title: "GTA GST RCM vs. Forward Charge",
-    badge: "HSN 996511",
+    icon: Ruler,
+    title: "MoRTH ODC Permit & Trailer Matcher",
+    badge: "CMVR & HT-1..13",
     description:
-      "Check 5% RCM vs. 5%/18% FCM applicability, ITC eligibility, and copy the exact LR/invoice GST declaration.",
-    to: paths.tools.gtaGstRcmCalculator,
-    slug: "gta-gst-rcm-calculator",
+      "Check ODC/OWC status under CMVR Rule 93 & GSR 435(E), match flatbed to HT-13 hydraulic axles, and estimate NH permit fees.",
+    to: paths.tools.odcPermitMatcher,
+    slug: "odc-permit-trailer-matcher",
   },
   {
     icon: IndianRupee,

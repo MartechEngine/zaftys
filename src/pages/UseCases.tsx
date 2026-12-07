@@ -45,7 +45,7 @@ const hubFreeTools = [
   { label: "Free Online LR / Bilty PDF Maker", to: paths.tools.lrBiltyGenerator, tag: "Documents" },
   { label: "Freight Rate & PTKM Calculator", to: paths.tools.freightRateCalculator, tag: "Pricing" },
   { label: "India Axle Load & GVW Checker", to: paths.tools.axleLoadCalculator, tag: "Compliance" },
-  { label: "GTA GST 5% RCM vs 18% FCM", to: paths.tools.gtaGstRcmCalculator, tag: "GST" },
+  { label: "MoRTH ODC & Trailer Matcher", to: paths.tools.odcPermitMatcher, tag: "ODC" },
 ] as const;
 
 export default function UseCases() {

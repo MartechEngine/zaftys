@@ -1,0 +1,65 @@
+/** Deep-research post sections & FAQs: TMS Pricing in India (2026): 3-Year TCO. */
+import { tmsTcoExhibits } from "@/lib/blog-exhibits-tms-tco";
+import type { BlogFaq, BlogSection } from "@/lib/blog-data";
+
+export const tmsTcoFaqs: readonly BlogFaq[] = [
+  {
+    question: "How much does transport management software (TMS) cost per vehicle in India in 2026?",
+    answer:
+      "Entry-level fleet apps run ₹150-₹300/vehicle/month (often with a 5-10 truck minimum), while full-suite per-vehicle SaaS runs ₹400-₹800/vehicle/month - costing a 40-truck fleet ₹1.9L-₹3.8L/year before hardware or API add-ons.",
+  },
+  {
+    question: "What is the 3-year TCO of a flat-fee TMS vs per-vehicle SaaS for 40 trucks?",
+    answer:
+      "At ₹400/truck/month, 40 trucks cost ₹5.76 lakh over 36 months (plus setup/API fees). Flat org pricing like ZAFTYS TMS (₹25,000/year for 5 seats, 0% per-trip fee) totals ₹75,000 over 3 years - saving ₹5 lakh+.",
+  },
+  {
+    question: "What hidden fees should I watch out for in Indian TMS quotes?",
+    answer:
+      "Watch for AIS-140 GPS hardware lock-in, attached/market truck surcharges, per-LR or per-trip fees, legacy data migration charges, NIC/VAHAN API markups, and WhatsApp/SMS credit packs.",
+  },
+  {
+    question: "Does ZAFTYS TMS charge per vehicle or per trip?",
+    answer:
+      "No. ZAFTYS TMS uses flat organization pricing (₹2,999/month or ₹25,000/year for 5 seats with 0% per-trip or per-LR fees), with optional modular compliance packs like VAHAN Pack (₹299) and FASTag Sync (₹499/mo).",
+  },
+];
+
+export const tmsTcoSections: readonly BlogSection[] = [
+  {
+    heading: "Why headline '₹199/truck' TMS quotes explode by Year 2",
+    paragraphs: [
+      "Most Indian fleet owners and transport agencies start their TMS search by comparing monthly per-truck rates. A ₹199 or ₹399 per-vehicle quote looks harmless when you have 8 trucks. Two years later - after adding 25 attached market trucks, 3 dispatchers, NIC e-Way Bill APIs, and WhatsApp alerts - the software bill quietly crosses ₹2-₹3 lakh a year.",
+      "While our [TMS Evaluation Guide for Manufacturers](/blog/tms-evaluation-guide-indian-manufacturers) covers enterprise feature checklists, this guide runs an honest **3-year Total Cost of Ownership (TCO)** comparison for 15-100 truck fleets, transport agencies, and 3PLs.",
+    ],
+  },
+  {
+    heading: "The four Indian TMS pricing models & hidden TCO traps",
+    paragraphs: [
+      "Indian logistics software vendors price across four distinct models: Per-Vehicle SaaS, Per-Trip/Per-LR commissions, Quote-only Enterprise / Custom SQL builds, and Flat Organization Subscriptions. Always check whether seasonal market trucks trigger extra vehicle fees.",
+    ],
+    exhibits: tmsTcoExhibits["The four Indian TMS pricing models & hidden TCO traps"],
+  },
+  {
+    heading: "3-year TCO math: 15 trucks vs 40 trucks vs 100 trucks",
+    paragraphs: [
+      "Over 36 months, per-vehicle and per-trip multipliers compound rapidly. For a 40-truck operation running 400 trips/month, flat org pricing ([/pricing](/pricing) - **₹25,000/yr or ₹2,999/mo**, 5 seats, desktop + web + mobile) saves **₹4L-₹10L+** over three years compared to per-vehicle or enterprise suites.",
+      "Even better, pairing [ZAFTYS TMS](/zaftys-tms) with [TranZfort](/network/tranzfort) (**₹0 / 0% commission**) ensures your load sourcing never carries hidden marketplace markups.",
+    ],
+    exhibits: tmsTcoExhibits["3-year TCO math: 15 trucks vs 40 trucks vs 100 trucks"],
+  },
+  {
+    heading: "ROI check: recovering ₹25,000/year in Week 1",
+    paragraphs: [
+      "Stopping a single unbilled detention, catching one missing diesel slip in your [dual-ledger trip accounting](/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan), or preventing one expired e-Way Bill pays for a full year of flat-fee TMS. Model your trip margins in our [Trip Profit Calculator](/free-tools/trip-profit-calculator) and [Diesel Escalation Calculator](/free-tools/diesel-escalation-calculator).",
+    ],
+    exhibits: tmsTcoExhibits["ROI check: recovering ₹25,000/year in Week 1"],
+  },
+  {
+    heading: "Seven-point TMS pricing audit checklist before signing any annual contract",
+    paragraphs: [
+      "Use the 7 questions below during vendor demos, and inspect ZAFTYS's transparent modular breakdown directly on [/pricing](/pricing).",
+    ],
+    exhibits: tmsTcoExhibits["Seven-point TMS pricing audit checklist before signing any annual contract"],
+  },
+];

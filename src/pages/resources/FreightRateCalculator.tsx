@@ -19,6 +19,7 @@ import {
   popularIndianCorridors,
 } from "@/lib/tools/calculators";
 import type { TruckMasterEntry } from "@/lib/tools/indian-trucks-master";
+import { downloadToolSummaryPdf } from "@/lib/tools/tool-pdf";
 import { paths } from "@/lib/site-paths";
 
 export default function FreightRateCalculator() {
@@ -39,10 +40,17 @@ export default function FreightRateCalculator() {
   const [compareQuote, setCompareQuote] = useState("");
   const [showTruckDirectory, setShowTruckDirectory] = useState(false);
 
-  // Accept deep-link handoff from 32ft Load Calculator (once on URL change, never on manual distance edits)
+  // Accept deep-link handoff from 32ft Load Calculator
   useEffect(() => {
     const qTruck = searchParams.get("truck");
     const qPayload = searchParams.get("payload");
+    const qDist = searchParams.get("distance");
+    const nextDist = qDist && Number(qDist) > 0 ? Number(qDist) : distanceKm;
+    if (qDist && Number(qDist) > 0) {
+      setDistanceKm(nextDist);
+      setTripDays(Math.max(1, Math.ceil(nextDist / 350) + 1));
+      setDaysAuto(true);
+    }
     if (qTruck) {
       const p = freightRatePresets.find((x) => x.id === qTruck);
       if (p) {
@@ -50,9 +58,11 @@ export default function FreightRateCalculator() {
         setKmpl(p.kmpl);
         setPayloadMt(qPayload && Number(qPayload) > 0 ? Number(qPayload) : p.payloadMt);
         setFixedPerDay(p.fixedPerDayInr);
-        setTollInr(Math.round(750 * p.tollPerKm));
+        setTollInr(Math.round(nextDist * p.tollPerKm));
+        setTollAuto(true);
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
 
   const currentPreset =
@@ -250,6 +260,40 @@ export default function FreightRateCalculator() {
           <ToolActionBar
             toolSlug="freight-rate-calculator"
             summaryText={summaryText}
+            onDownloadPdf={() =>
+              downloadToolSummaryPdf({
+                filename: `ZAFTYS-Freight-Quote-Benchmark-${currentPreset.id}.pdf`,
+                title: "FTL Freight Rate & PTKM Quote Benchmark",
+                subtitle: `${currentPreset.label} · ${distanceKm} km · ${payloadMt} MT`,
+                badge: `Mid Quote ₹${Math.round(result.midQuote).toLocaleString("en-IN")}`,
+                sections: [
+                  {
+                    heading: "Benchmark Rate & Unit Economics",
+                    rows: [
+                      ["Market Rate Band", `₹${Math.round(result.lowQuote).toLocaleString("en-IN")} – ₹${Math.round(result.highQuote).toLocaleString("en-IN")}`],
+                      ["Recommended Mid Quote", `₹${Math.round(result.midQuote).toLocaleString("en-IN")}`],
+                      ["Rate per km", `₹${result.ratePerKm.toFixed(2)} / km`],
+                      ["Rate per MT", `₹${Math.round(result.ratePerMt).toLocaleString("en-IN")} / MT`],
+                      ["PTKM (Per Tonne-Km)", `₹${result.ptkm.toFixed(2)} / tonne-km`],
+                    ],
+                  },
+                  {
+                    heading: "Cost Stack Breakdown",
+                    rows: [
+                      ["Diesel Cost", `₹${Math.round(result.dieselCost).toLocaleString("en-IN")} (${((result.dieselCost / Math.max(1, result.midQuote)) * 100).toFixed(0)}%)`],
+                      ["FASTag Toll & Crew", `₹${Math.round(result.tollAndCrew).toLocaleString("en-IN")} (${((result.tollAndCrew / Math.max(1, result.midQuote)) * 100).toFixed(0)}%)`],
+                      ["Standing EMI & Fixed", `₹${Math.round(result.fixedCost).toLocaleString("en-IN")} (${((result.fixedCost / Math.max(1, result.midQuote)) * 100).toFixed(0)}%)`],
+                      ["Empty Return Buffer", `₹${Math.round(result.emptyReturnBuffer).toLocaleString("en-IN")} (${((result.emptyReturnBuffer / Math.max(1, result.midQuote)) * 100).toFixed(0)}%)`],
+                      ["Operator Margin", `₹${Math.round(result.marginInr).toLocaleString("en-IN")} (${marginPct}%)`],
+                    ],
+                  },
+                ],
+                notes: [
+                  "Indicative freight benchmark excludes GST (5% RCM or 5%/18% FCM under SAC 996511) and detention/loading delays.",
+                ],
+              })
+            }
+            pdfLabel="Download Benchmark PDF"
             onReset={resetAll}
           />
         </div>

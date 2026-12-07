@@ -5,6 +5,7 @@ import { ToolPageLayout } from "@/components/resources/ToolPageLayout";
 import { ToolActionBar } from "@/components/resources/ToolActionBar";
 import { Input } from "@/components/ui/input";
 import { calculateTripProfit } from "@/lib/tools/calculators";
+import { downloadToolSummaryPdf } from "@/lib/tools/tool-pdf";
 import { paths } from "@/lib/site-paths";
 
 export default function TripProfitCalculator() {
@@ -35,19 +36,25 @@ export default function TripProfitCalculator() {
     const qDiesel = searchParams.get("diesel");
     const qToll = searchParams.get("toll");
     const qEmi = searchParams.get("emi");
-    if (qRev) setRevenue(Number(qRev) || 58000);
-    if (qDist) setDistanceKm(Number(qDist) || 750);
-    if (qDiesel) {
+    if (qRev !== null && !Number.isNaN(Number(qRev))) setRevenue(Math.max(0, Number(qRev)));
+    if (qDist !== null && !Number.isNaN(Number(qDist))) setDistanceKm(Math.max(1, Number(qDist)));
+    if (qDiesel !== null && !Number.isNaN(Number(qDiesel))) {
       setDieselMode("direct");
-      setDiesel(Number(qDiesel) || 21500);
+      setDiesel(Math.max(0, Number(qDiesel)));
     }
-    if (qToll) setToll(Number(qToll) || 3400);
-    if (qEmi) setEmiFixed(Number(qEmi) || 12500);
+    if (qToll !== null && !Number.isNaN(Number(qToll))) setToll(Math.max(0, Number(qToll)));
+    if (qEmi !== null && !Number.isNaN(Number(qEmi))) setEmiFixed(Math.max(0, Number(qEmi)));
   }, [searchParams]);
 
   const totalDistForFuel = distanceKm + (includeReturn ? returnDistanceKm : 0);
+  const returnScale = includeReturn && distanceKm > 0 ? 1 + returnDistanceKm / distanceKm : 1;
   const effectiveDiesel =
-    dieselMode === "kmpl" && kmpl > 0 ? (totalDistForFuel / kmpl) * dieselPrice : diesel;
+    dieselMode === "kmpl" && kmpl > 0
+      ? (totalDistForFuel / kmpl) * dieselPrice
+      : diesel * returnScale;
+  const effectiveToll = toll * returnScale;
+  const effectiveBatta = batta * returnScale;
+  const effectiveEmi = emiFixed * returnScale;
   const effectiveHeadhaulCommission =
     commMode === "pct" ? (revenue * Math.max(0, commissionVal)) / 100 : commissionVal;
 
@@ -57,12 +64,12 @@ export default function TripProfitCalculator() {
         revenueInr: revenue,
         distanceKm,
         dieselInr: effectiveDiesel,
-        tollInr: toll,
-        battaInr: batta,
+        tollInr: effectiveToll,
+        battaInr: effectiveBatta,
         loadingMiscInr: loadingMisc,
         commissionInr: effectiveHeadhaulCommission,
         detentionCostInr: detentionCost,
-        emiFixedInr: emiFixed,
+        emiFixedInr: effectiveEmi,
         tripsPerMonth,
         includeReturn,
         returnRevenueInr: returnRevenue,
@@ -73,12 +80,12 @@ export default function TripProfitCalculator() {
       revenue,
       distanceKm,
       effectiveDiesel,
-      toll,
-      batta,
+      effectiveToll,
+      effectiveBatta,
       loadingMisc,
       effectiveHeadhaulCommission,
       detentionCost,
-      emiFixed,
+      effectiveEmi,
       tripsPerMonth,
       includeReturn,
       returnRevenue,
@@ -204,15 +211,7 @@ export default function TripProfitCalculator() {
           <div className="hw-well inline-flex flex-wrap gap-1.5 rounded-2xl p-1.5">
             <button
               type="button"
-              onClick={() => {
-                if (includeReturn) {
-                  setIncludeReturn(false);
-                  if (dieselMode === "direct") setDiesel((d) => Math.round(d / 2));
-                  setToll((t) => Math.round(t / 2));
-                  setBatta((b) => Math.round(b / 2));
-                  setEmiFixed((e) => Math.round(e / 2));
-                }
-              }}
+              onClick={() => setIncludeReturn(false)}
               className={`min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${
                 !includeReturn
                   ? "hw-key-tone-emerald text-white"
@@ -223,15 +222,7 @@ export default function TripProfitCalculator() {
             </button>
             <button
               type="button"
-              onClick={() => {
-                if (!includeReturn) {
-                  setIncludeReturn(true);
-                  if (dieselMode === "direct") setDiesel((d) => d * 2);
-                  setToll((t) => t * 2);
-                  setBatta((b) => b * 2);
-                  setEmiFixed((e) => e * 2);
-                }
-              }}
+              onClick={() => setIncludeReturn(true)}
               className={`min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${
                 includeReturn
                   ? "hw-key-tone-emerald text-white"
@@ -244,6 +235,36 @@ export default function TripProfitCalculator() {
           <ToolActionBar
             toolSlug="trip-profit-calculator"
             summaryText={summaryText}
+            onDownloadPdf={() =>
+              downloadToolSummaryPdf({
+                filename: "ZAFTYS-Trip-Profit-PnL.pdf",
+                title: "Truck Trip Profit & Running Cost P&L",
+                subtitle: `${includeReturn ? "Round-Trip" : "One-Way"} · ${result.totalDistanceKm} km · ${tripsPerMonth} trips/month`,
+                badge: `${result.healthVerdict} (${result.marginPct.toFixed(1)}%)`,
+                sections: [
+                  {
+                    heading: "Trip Revenue & Expenses",
+                    rows: [
+                      ["Total Freight Revenue", `₹${Math.round(result.totalRevenue).toLocaleString("en-IN")}`],
+                      ["Total Trip Expenses", `₹${Math.round(result.totalExpense).toLocaleString("en-IN")}`],
+                      ["Net Trip Profit", `₹${Math.round(result.netProfit).toLocaleString("en-IN")} (${result.marginPct.toFixed(1)}%)`],
+                      ["Breakeven vs Earned ₹/km", `₹${result.breakevenPerKm.toFixed(2)}/km vs ₹${result.revenuePerKm.toFixed(2)}/km`],
+                    ],
+                  },
+                  {
+                    heading: "Monthly & Annual Projection",
+                    rows: [
+                      ["Monthly Net Profit", `₹${Math.round(result.monthlyNetProfit).toLocaleString("en-IN")} (${tripsPerMonth} trips/mo)`],
+                      ["Annual Broker Leakage", `₹${Math.round(result.annualCommissionLeakage).toLocaleString("en-IN")}/yr`],
+                    ],
+                  },
+                ],
+                notes: [
+                  "Eliminate broker commission leakage by finding direct verified loads at 0% commission on TranZfort.",
+                ],
+              })
+            }
+            pdfLabel="Download P&L PDF"
             onReset={resetAll}
           />
         </div>
@@ -410,8 +431,10 @@ export default function TripProfitCalculator() {
                     <button
                       type="button"
                       onClick={() => {
-                        setCommMode("inr");
-                        setCommissionVal(3500);
+                        if (commMode !== "inr") {
+                          setCommMode("inr");
+                          setCommissionVal(Math.round((revenue * Math.max(0, commissionVal)) / 100));
+                        }
                       }}
                       className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all ${
                         commMode === "inr" ? "hw-key-tone-emerald text-white" : "text-slate-300 hover:text-white"
@@ -422,8 +445,12 @@ export default function TripProfitCalculator() {
                     <button
                       type="button"
                       onClick={() => {
-                        setCommMode("pct");
-                        setCommissionVal(6);
+                        if (commMode !== "pct") {
+                          setCommMode("pct");
+                          setCommissionVal(
+                            revenue > 0 ? Number(((commissionVal / revenue) * 100).toFixed(1)) : 6,
+                          );
+                        }
                       }}
                       className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all ${
                         commMode === "pct" ? "hw-key-tone-emerald text-white" : "text-slate-300 hover:text-white"
@@ -606,14 +633,17 @@ export default function TripProfitCalculator() {
                 Expense Share of Revenue
               </p>
               <div className="hw-well flex h-3.5 w-full overflow-hidden rounded-full p-0.5">
-                {costBars.map((b) => (
-                  <div
-                    key={b.label}
-                    className={b.color}
-                    style={{ width: `${Math.min(100, (b.val / revBase) * 100)}%` }}
-                    title={`${b.label}: ₹${Math.round(b.val).toLocaleString("en-IN")}`}
-                  />
-                ))}
+                {costBars.map((b) => {
+                  const barDenom = Math.max(revBase, result.totalExpense);
+                  return (
+                    <div
+                      key={b.label}
+                      className={b.color}
+                      style={{ width: `${Math.min(100, (b.val / barDenom) * 100)}%` }}
+                      title={`${b.label}: ₹${Math.round(b.val).toLocaleString("en-IN")}`}
+                    />
+                  );
+                })}
               </div>
               <div className="grid grid-cols-1 gap-x-4 gap-y-2 pt-1 tabular-nums sm:grid-cols-2">
                 {costBars.map((b) => (

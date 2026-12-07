@@ -3,6 +3,8 @@
  * Zero server persistence; statutory references cited per docs/free-tools-spec.md.
  */
 
+import { formatIstDateTime, getIstDateIso, parseIstDateTime } from "./ist-date";
+
 export type UnitLength = "cm" | "mm" | "in" | "ft";
 
 export function toFeet(value: number, unit: UnitLength): number {
@@ -69,7 +71,7 @@ export type TruckComparisonRow = {
   effectiveSpacePct: number;
   heightExceeds: boolean;
   trucksNeeded: number;
-  verdict: "Best Fit" | "Fits" | "Tight Fit" | "Cube-Out" | "Weigh-Out" | "Multi-Truck";
+  verdict: "Best Fit" | "Fits" | "Tight Fit" | "Cube-Out" | "Weigh-Out" | "Height Exceeds" | "Multi-Truck";
 };
 
 export function calculateMultiSkuLoad(params: {
@@ -85,7 +87,7 @@ export function calculateMultiSkuLoad(params: {
   let maxUnitHeightFt = 0;
   let totalUnits = 0;
 
-  for (const item of params.items) {
+  const parsedItems = params.items.map((item) => {
     const lFt = toFeet(item.length, item.unit);
     const wFt = toFeet(item.width, item.unit);
     const hFt = toFeet(item.height, item.unit);
@@ -98,7 +100,8 @@ export function calculateMultiSkuLoad(params: {
     const layers = item.stackable ? Math.max(1, item.maxLayers) : 1;
     const floorUnits = Math.ceil(qty / layers);
     totalFloorRequiredSqFt += lFt * wFt * floorUnits;
-  }
+    return { lFt, wFt, hFt, qty, layers };
+  });
 
   const totalCbm = totalCft / 35.3147;
   const totalWeightMt = totalWeightKg / 1000;
@@ -108,7 +111,16 @@ export function calculateMultiSkuLoad(params: {
     const usableCft = t.grossCft * eff;
     const usableFloor = t.floorSqFt * eff;
     const volumeFillPct = usableCft > 0 ? (totalCft / usableCft) * 100 : 0;
-    const floorFillPct = usableFloor > 0 ? (totalFloorRequiredSqFt / usableFloor) * 100 : 0;
+
+    // Height-aware floor footprint: cap stack layers to what physically fits under t.heightFt
+    let truckFloorSqFt = 0;
+    for (const it of parsedItems) {
+      const maxFitLayers = it.hFt > 0 ? Math.max(1, Math.floor(t.heightFt / it.hFt)) : 1;
+      const effectiveLayers = Math.min(it.layers, maxFitLayers);
+      truckFloorSqFt += it.lFt * it.wFt * Math.ceil(it.qty / effectiveLayers);
+    }
+
+    const floorFillPct = usableFloor > 0 ? (truckFloorSqFt / usableFloor) * 100 : 0;
     const effectiveSpacePct = Math.max(volumeFillPct, floorFillPct);
     const weightFillPct = t.typicalPayloadMt > 0 ? (totalWeightMt / t.typicalPayloadMt) * 100 : 0;
     const heightExceeds = maxUnitHeightFt > t.heightFt;
@@ -116,7 +128,9 @@ export function calculateMultiSkuLoad(params: {
     const trucksNeeded = Math.max(1, Math.ceil(maxPct / 100));
 
     let verdict: TruckComparisonRow["verdict"] = "Fits";
-    if (heightExceeds || trucksNeeded > 1) {
+    if (heightExceeds) {
+      verdict = trucksNeeded > 1 ? "Multi-Truck" : "Height Exceeds";
+    } else if (trucksNeeded > 1) {
       if (effectiveSpacePct > 100 && weightFillPct <= 100) verdict = "Cube-Out";
       else if (weightFillPct > 100 && effectiveSpacePct <= 100) verdict = "Weigh-Out";
       else verdict = "Multi-Truck";
@@ -148,7 +162,11 @@ export function calculateMultiSkuLoad(params: {
     comparisons.find((c) => c.truck.id === params.targetTruckId) ?? comparisons[6];
   const recommendedRow =
     bestSingle ??
-    comparisons.reduce((best, cur) => (cur.trucksNeeded < best.trucksNeeded ? cur : best), comparisons[comparisons.length - 1]);
+    comparisons.reduce((best, cur) => {
+      if (cur.heightExceeds !== best.heightExceeds) return cur.heightExceeds ? best : cur;
+      if (cur.trucksNeeded !== best.trucksNeeded) return cur.trucksNeeded < best.trucksNeeded ? cur : best;
+      return cur.truck.typicalPayloadMt > best.truck.typicalPayloadMt ? cur : best;
+    }, comparisons[comparisons.length - 1]);
 
   let limitType: "Cube-Out (Volume/Floor Limited)" | "Weigh-Out (Weight Limited)" | "Balanced Fit" =
     "Balanced Fit";
@@ -401,7 +419,7 @@ export const morthAxleConfigs: readonly AxleConfigSpec[] = [
     pneumaticBonusMt: 0,
     axleGroups: [
       { label: "Twin Steer", wheels: 4, capMt: 15.0 },
-      { label: "2x Lift/Dead", wheels: 4, capMt: 13.0 },
+      { label: "Lift / Pusher", wheels: 6, capMt: 13.0 },
       { label: "Rear Tandem", wheels: 8, capMt: 21.0 },
     ],
   },
@@ -565,16 +583,16 @@ export function calculateAxleGvw(params: {
   const excessFineInr = excessMt > 0.001 ? Math.ceil(excessMt) * 2000 : 0;
   const sec194FineInr = baseFineInr + excessFineInr;
 
-  // Recommend smallest legal vehicle (sorted by GVW ascending, preferring same category or stepping Rigid -> Trailer)
+  // Recommend smallest legal vehicle (sorted by GVW ascending, respecting RC derates & user tare)
   const sortedCandidates = [...morthAxleConfigs]
-    .filter((c) => c.id !== config.id && c.gvwMt > config.gvwMt)
+    .filter((c) => c.gvwMt > legalGvwMt)
     .sort((a, b) => a.gvwMt - b.gvwMt);
 
   const sameCategoryCandidates = sortedCandidates.filter((c) => c.category === config.category);
   const legalUpgrade =
     excessMt > 0.001
-      ? sameCategoryCandidates.find((c) => c.gvwMt - c.typicalTareMt >= cargo) ??
-        sortedCandidates.find((c) => c.gvwMt - c.typicalTareMt >= cargo) ??
+      ? sameCategoryCandidates.find((c) => c.gvwMt - Math.max(tare, c.typicalTareMt) >= cargo) ??
+        sortedCandidates.find((c) => c.gvwMt - Math.max(tare, c.typicalTareMt) >= cargo) ??
         null
       : null;
 
@@ -613,6 +631,7 @@ export function calculateDieselEscalation(params: {
   deadbandMode?: "inr" | "pct";
   deadbandRule?: "full" | "excess";
   tripsPerMonth?: number;
+  payloadMt?: number;
   ioclCity?: string;
   reviewCycle?: string;
 }) {
@@ -620,6 +639,7 @@ export function calculateDieselEscalation(params: {
   const deadbandMode = params.deadbandMode ?? "inr";
   const deadbandRule = params.deadbandRule ?? "full";
   const tripsPerMonth = Math.max(1, params.tripsPerMonth ?? 1);
+  const payloadMt = Math.max(0.5, params.payloadMt ?? 16);
   const ioclCity = params.ioclCity?.trim() || "Origin City (IOCL Retail)";
   const reviewCycle = params.reviewCycle || "1st and 16th of every month";
 
@@ -646,17 +666,25 @@ export function calculateDieselEscalation(params: {
       deltaPct = ((effectiveDieselDelta / params.baseDiesel) * (params.fuelWeightagePct / 100)) * 100;
       deltaInr = params.baseRate * (deltaPct / 100);
     } else if (params.kmpl > 0) {
-      // In KMPL mode, per-km rate adjusts by (delta / kmpl); per-trip adjusts by (distance / kmpl) * delta
-      deltaInr =
-        rateUnit === "km"
-          ? effectiveDieselDelta / params.kmpl
-          : (params.distanceKm / params.kmpl) * effectiveDieselDelta;
+      if (rateUnit === "km") {
+        deltaInr = effectiveDieselDelta / params.kmpl;
+      } else if (rateUnit === "mt") {
+        deltaInr = ((params.distanceKm / params.kmpl) * effectiveDieselDelta) / payloadMt;
+      } else {
+        deltaInr = (params.distanceKm / params.kmpl) * effectiveDieselDelta;
+      }
       deltaPct = params.baseRate > 0 ? (deltaInr / params.baseRate) * 100 : 0;
     }
   }
 
   const revisedRate = params.baseRate + deltaInr;
-  const monthlyDeltaInr = deltaInr * tripsPerMonth;
+  const perTripDeltaInr =
+    rateUnit === "km"
+      ? deltaInr * params.distanceKm
+      : rateUnit === "mt"
+        ? deltaInr * payloadMt
+        : deltaInr;
+  const monthlyDeltaInr = perTripDeltaInr * tripsPerMonth;
   const annualDeltaInr = monthlyDeltaInr * 12;
 
   const adjustmentType:
@@ -675,10 +703,22 @@ export function calculateDieselEscalation(params: {
       ? `±${params.deadbandValue.toFixed(1)}%`
       : `±₹${params.deadbandValue.toFixed(2)}/L`;
 
+  const deltaTermText =
+    deadbandRule === "excess"
+      ? "((|Current Diesel − Base Diesel| − Deadband) × sign)"
+      : "(Current Diesel − Base Diesel)";
+
+  const kmplFormulaText =
+    rateUnit === "km"
+      ? `(${deltaTermText} ÷ ${params.kmpl})`
+      : rateUnit === "mt"
+        ? `(((${params.distanceKm} km ÷ ${params.kmpl}) × ${deltaTermText}) ÷ ${payloadMt} MT)`
+        : `((${params.distanceKm} km ÷ ${params.kmpl}) × ${deltaTermText})`;
+
   const clauseText =
     params.method === "weightage"
-      ? `Diesel Escalation & Negative Adjustment Clause: Base freight rate of ₹${params.baseRate.toLocaleString("en-IN")}${unitLabel} is benchmarked to IOCL retail diesel price in ${ioclCity} at ₹${params.baseDiesel.toFixed(2)}/L, reviewed on the ${reviewCycle}. Whenever the reviewed diesel price moves by ${deadbandLabel} or more, the freight rate shall revise upwards (escalation) or downwards (negative adjustment) using ${params.fuelWeightagePct}% fuel weightage (${deadbandRule === "excess" ? "on the movement exceeding deadband" : "on the full diesel delta"}): Revised Rate = Base Rate × [1 + ((Current Diesel − Base Diesel) / Base Diesel) × ${params.fuelWeightagePct}%].`
-      : `Diesel Escalation & Negative Adjustment Clause: Base freight rate of ₹${params.baseRate.toLocaleString("en-IN")}${unitLabel} for ${params.distanceKm} km is benchmarked to IOCL retail diesel in ${ioclCity} at ₹${params.baseDiesel.toFixed(2)}/L at an agreed mileage of ${params.kmpl} km/L, reviewed on the ${reviewCycle}. For any diesel movement of ${deadbandLabel} or more, freight adjusts upwards or downwards by (Distance ÷ ${params.kmpl}) × (Diesel Delta).`;
+      ? `Diesel Escalation & Negative Adjustment Clause: Base freight rate of ₹${params.baseRate.toLocaleString("en-IN")}${unitLabel} is benchmarked to IOCL retail diesel price in ${ioclCity} at ₹${params.baseDiesel.toFixed(2)}/L, reviewed on the ${reviewCycle}. Whenever the reviewed diesel price moves by ${deadbandLabel} or more, the freight rate shall revise upwards (escalation) or downwards (negative adjustment) using ${params.fuelWeightagePct}% fuel weightage (${deadbandRule === "excess" ? "on the movement exceeding deadband" : "on the full diesel delta"}): Revised Rate = Base Rate × [1 + (${deltaTermText} / Base Diesel) × ${params.fuelWeightagePct}%].`
+      : `Diesel Escalation & Negative Adjustment Clause: Base freight rate of ₹${params.baseRate.toLocaleString("en-IN")}${unitLabel}${rateUnit === "km" ? "" : ` for ${params.distanceKm} km`}${rateUnit === "mt" ? ` (${payloadMt} MT payload)` : ""} is benchmarked to IOCL retail diesel in ${ioclCity} at ₹${params.baseDiesel.toFixed(2)}/L at an agreed mileage of ${params.kmpl} km/L, reviewed on the ${reviewCycle}. For any diesel movement of ${deadbandLabel} or more (${deadbandRule === "excess" ? "excess above deadband" : "full delta once triggered"}), freight adjusts upwards or downwards by ${kmplFormulaText}.`;
 
   // Sensitivity ladder (-6, -4, -2, 0, +2, +4, +6 INR/L)
   const sensitivitySteps = [-6, -4, -2, 0, 2, 4, 6].map((step) => {
@@ -695,7 +735,11 @@ export function calculateDieselEscalation(params: {
         simDelta = params.baseRate * ((simEff / params.baseDiesel) * (params.fuelWeightagePct / 100));
       } else if (params.kmpl > 0) {
         simDelta =
-          rateUnit === "km" ? simEff / params.kmpl : (params.distanceKm / params.kmpl) * simEff;
+          rateUnit === "km"
+            ? simEff / params.kmpl
+            : rateUnit === "mt"
+              ? ((params.distanceKm / params.kmpl) * simEff) / payloadMt
+              : (params.distanceKm / params.kmpl) * simEff;
       }
     }
     return {
@@ -778,8 +822,9 @@ export function calculateFreightRate(params: {
   const directCost = dieselCost + tollAndCrew + fixedCost;
   const emptyReturnBuffer = directCost * (Math.max(0, params.emptyReturnPct) / 100);
   const totalBaseCost = directCost + emptyReturnBuffer;
-  const marginInr = totalBaseCost * (Math.max(0, params.marginPct) / 100);
-  const midQuote = totalBaseCost + marginInr;
+  const marginPctClamped = Math.min(80, Math.max(0, params.marginPct));
+  const midQuote = marginPctClamped > 0 ? totalBaseCost / (1 - marginPctClamped / 100) : totalBaseCost;
+  const marginInr = midQuote - totalBaseCost;
   const lowQuote = midQuote * 0.94;
   const highQuote = midQuote * 1.07;
   const ratePerKm = midQuote / distance;
@@ -838,19 +883,16 @@ export function calculateEwayBillValidity(params: {
   const kmPerDay = params.cargoType === "odc" ? 20 : 200;
   const validityDays = Math.max(1, Math.ceil(distance / kmPerDay));
 
-  const dateStr = params.generatedDateIso || new Date().toISOString().slice(0, 10);
+  const dateStr = params.generatedDateIso || getIstDateIso();
   const timeStr = params.generatedTime || "14:00";
-  const genDate = new Date(`${dateStr}T${timeStr}:00`);
+  const genDate = parseIstDateTime(dateStr, timeStr);
 
-  // CGST Rule 138(10): Day 1 begins at midnight following generation; expires at 23:59 of day N
-  const expiry = new Date(`${dateStr}T23:59:00`);
-  expiry.setDate(expiry.getDate() + validityDays);
+  // CGST Rule 138(10): Day 1 begins at midnight following generation; expires at 23:59 IST of day N
+  const expiryBase = parseIstDateTime(dateStr, "23:59");
+  const expiry = new Date(expiryBase.getTime() + validityDays * 24 * 60 * 60 * 1000);
 
   const extStart = new Date(expiry.getTime() - 8 * 60 * 60 * 1000);
   const extEnd = new Date(expiry.getTime() + 8 * 60 * 60 * 1000);
-
-  const fmt = (d: Date) =>
-    `${d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}, ${d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true }).toUpperCase()} IST`;
 
   const now = new Date();
   const msLeft = expiry.getTime() - now.getTime();
@@ -870,10 +912,12 @@ export function calculateEwayBillValidity(params: {
   return {
     kmPerDay,
     validityDays,
-    expiryIsoDate: expiry.toISOString().slice(0, 10),
-    expiryFormatted: fmt(expiry),
-    extensionStartFormatted: fmt(extStart),
-    extensionEndFormatted: fmt(extEnd),
+    expiryIsoDate: getIstDateIso(expiry),
+    expiryDateObj: expiry,
+    extStartDateObj: extStart,
+    expiryFormatted: formatIstDateTime(expiry),
+    extensionStartFormatted: formatIstDateTime(extStart),
+    extensionEndFormatted: formatIstDateTime(extEnd),
     totalHoursAvailable: Math.round(totalHoursAvailable),
     hoursRemaining: Math.round(msLeft / (1000 * 60 * 60)),
     liveStatus,
@@ -882,99 +926,239 @@ export function calculateEwayBillValidity(params: {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Tool 7: GTA GST RCM vs. Forward Charge Checker                             */
+/* Tool 7 (New): MoRTH ODC Permit & Trailer Matcher (CMVR 93 / GSR 435(E))    */
 /* -------------------------------------------------------------------------- */
 
-export function calculateGtaGstRcm(params: {
-  gtaOption: "rcm_5" | "fcm_5" | "fcm_18";
-  recipientRegistered: boolean;
-  freightAmount: number;
-  supplyType?: "intra" | "inter";
-  freightPayer?: "Consignor" | "Consignee";
-  exemptGoods?: boolean;
+export type OdcTrailerDeckId =
+  | "rigid"
+  | "flatbed"
+  | "semi_lowbed"
+  | "lowbed"
+  | "hydraulic_modular";
+
+export type OdcTrailerDeckSpec = {
+  id: OdcTrailerDeckId;
+  label: string;
+  deckHeightM: number;
+  maxStandardLengthM: number;
+  maxStandardWidthM: number;
+  maxStandardHeightM: number;
+  maxIndivisibleWidthM: number;
+  maxIndivisibleHeightM: number;
+  typicalTareMt: number;
+  maxLegalGcwMt: number;
+};
+
+export const odcTrailerDeckSpecs: readonly OdcTrailerDeckSpec[] = [
+  {
+    id: "rigid",
+    label: "Rigid Truck (N2/N3, Deck 1.25 m)",
+    deckHeightM: 1.25,
+    maxStandardLengthM: 12.0,
+    maxStandardWidthM: 2.6,
+    maxStandardHeightM: 4.0,
+    maxIndivisibleWidthM: 3.0,
+    maxIndivisibleHeightM: 4.75,
+    typicalTareMt: 14.5,
+    maxLegalGcwMt: 49.0,
+  },
+  {
+    id: "flatbed",
+    label: "40ft Flatbed / High-Bed (Deck 1.50 m)",
+    deckHeightM: 1.5,
+    maxStandardLengthM: 18.75,
+    maxStandardWidthM: 2.6,
+    maxStandardHeightM: 4.0,
+    maxIndivisibleWidthM: 3.0,
+    maxIndivisibleHeightM: 4.75,
+    typicalTareMt: 14.0,
+    maxLegalGcwMt: 55.0,
+  },
+  {
+    id: "semi_lowbed",
+    label: "Semi-Lowbed Trailer (Deck 0.95 m)",
+    deckHeightM: 0.95,
+    maxStandardLengthM: 18.75,
+    maxStandardWidthM: 2.6,
+    maxStandardHeightM: 4.0,
+    maxIndivisibleWidthM: 3.0,
+    maxIndivisibleHeightM: 4.75,
+    typicalTareMt: 15.0,
+    maxLegalGcwMt: 55.0,
+  },
+  {
+    id: "lowbed",
+    label: "Lowbed / Drop-Deck Trailer (Deck 0.55 m)",
+    deckHeightM: 0.55,
+    maxStandardLengthM: 18.75,
+    maxStandardWidthM: 2.6,
+    maxStandardHeightM: 4.0,
+    maxIndivisibleWidthM: 3.0,
+    maxIndivisibleHeightM: 4.75,
+    typicalTareMt: 16.5,
+    maxLegalGcwMt: 55.0,
+  },
+  {
+    id: "hydraulic_modular",
+    label: "Hydraulic Modular Trailer (Deck 1.15 m)",
+    deckHeightM: 1.15,
+    maxStandardLengthM: 29.0,
+    maxStandardWidthM: 3.0,
+    maxStandardHeightM: 4.75,
+    maxIndivisibleWidthM: 3.0,
+    maxIndivisibleHeightM: 4.75,
+    typicalTareMt: 12.0,
+    maxLegalGcwMt: 576.0,
+  },
+];
+
+export type MorthHtClassSpec = {
+  code: string;
+  axleRows: number;
+  rowLabel: string;
+  maxGvwWithoutPullerMt: number;
+  feePer50KmInr: number;
+  roReviewRequired: boolean;
+  configNote: string;
+};
+
+/**
+ * MoRTH 27 October 2025 ODC/OWC Circular (18 MT max per axle row, excluding ~25 MT 3-axle puller).
+ */
+export const morthHtClasses: readonly MorthHtClassSpec[] = [
+  { code: "HT-1", axleRows: 4, rowLabel: "4 axle rows", maxGvwWithoutPullerMt: 72, feePer50KmInr: 1200, roReviewRequired: false, configNote: "Single modular block (4 rows)" },
+  { code: "HT-2", axleRows: 6, rowLabel: "6 axle rows", maxGvwWithoutPullerMt: 108, feePer50KmInr: 1200, roReviewRequired: false, configNote: "Single modular block (6 rows)" },
+  { code: "HT-3", axleRows: 8, rowLabel: "8 axle rows", maxGvwWithoutPullerMt: 144, feePer50KmInr: 1200, roReviewRequired: false, configNote: "Single modular block (8 rows)" },
+  { code: "HT-4", axleRows: 10, rowLabel: "10 axle rows", maxGvwWithoutPullerMt: 180, feePer50KmInr: 2400, roReviewRequired: true, configNote: "Modular train (10 rows · 7-day RO bridge check)" },
+  { code: "HT-5", axleRows: 12, rowLabel: "12 axle rows", maxGvwWithoutPullerMt: 216, feePer50KmInr: 2400, roReviewRequired: true, configNote: "Modular train (12 rows · 7-day RO bridge check)" },
+  { code: "HT-6", axleRows: 14, rowLabel: "14 axle rows", maxGvwWithoutPullerMt: 252, feePer50KmInr: 2400, roReviewRequired: true, configNote: "Modular train (14 rows · 7-day RO bridge check)" },
+  { code: "HT-7", axleRows: 16, rowLabel: "16 axle rows", maxGvwWithoutPullerMt: 288, feePer50KmInr: 3600, roReviewRequired: true, configNote: "Modular train (16 rows · 7-day RO bridge check)" },
+  { code: "HT-8", axleRows: 18, rowLabel: "18 axle rows", maxGvwWithoutPullerMt: 324, feePer50KmInr: 3600, roReviewRequired: true, configNote: "Modular train (18 rows · 7-day RO bridge check)" },
+  { code: "HT-9", axleRows: 20, rowLabel: "20 axle rows", maxGvwWithoutPullerMt: 360, feePer50KmInr: 3600, roReviewRequired: true, configNote: "Modular train (20 rows · 7-day RO bridge check)" },
+  { code: "HT-10", axleRows: 16, rowLabel: "8+8 bolster", maxGvwWithoutPullerMt: 288, feePer50KmInr: 3600, roReviewRequired: true, configNote: "Paired 8+8 modules with turn-table bolster" },
+  { code: "HT-11", axleRows: 20, rowLabel: "10+10 bolster", maxGvwWithoutPullerMt: 360, feePer50KmInr: 3600, roReviewRequired: true, configNote: "Paired 10+10 modules with turn-table bolster" },
+  { code: "HT-12", axleRows: 28, rowLabel: "14+14 girder", maxGvwWithoutPullerMt: 504, feePer50KmInr: 4800, roReviewRequired: true, configNote: "14+14 girder bridge (refused on non-simply-supported spans)" },
+  { code: "HT-13", axleRows: 32, rowLabel: "16+16 girder", maxGvwWithoutPullerMt: 576, feePer50KmInr: 4800, roReviewRequired: true, configNote: "16+16 girder bridge (refused on non-simply-supported spans)" },
+];
+
+export function calculateOdcPermitAndTrailer(params: {
+  cargoLengthM: number;
+  cargoWidthM: number;
+  cargoHeightM: number;
+  cargoWeightMt: number;
+  indivisible: boolean;
+  deckId: OdcTrailerDeckId;
+  routeDistanceKm?: number;
 }) {
-  const amount = Math.max(0, params.freightAmount);
-  const supplyType = params.supplyType ?? "inter";
-  const freightPayer = params.freightPayer ?? "Consignee";
+  const lengthM = Math.max(0, params.cargoLengthM);
+  const widthM = Math.max(0, params.cargoWidthM);
+  const heightM = Math.max(0, params.cargoHeightM);
+  const weightMt = Math.max(0, params.cargoWeightMt);
+  const distanceKm = Math.max(1, params.routeDistanceKm ?? 500);
 
-  if (params.exemptGoods) {
-    return {
-      ratePct: 0,
-      gstAmount: 0,
-      cgst: 0,
-      sgst: 0,
-      igst: 0,
-      invoiceTotal: amount,
-      taxPayer: "Exempt (Specified Agricultural / Essential Goods)",
-      gtaItc: "Not Applicable",
-      shipperItc: "Not Applicable",
-      declaration:
-        "Transport of exempt goods (agricultural produce, food grains, milk, salt, pulses, organic manure, defence/relief goods) by GTA: Exempt @ 0% under Notification No. 12/2017-CT(R). SAC: 996511.",
-    };
+  const deck = odcTrailerDeckSpecs.find((d) => d.id === params.deckId) ?? odcTrailerDeckSpecs[1];
+  const travellingHeightM = heightM + deck.deckHeightM;
+
+  // Standard vs indivisible envelopes (CMVR Rule 93, GSR 414(E), GSR 435(E))
+  const allowedLengthM = deck.maxStandardLengthM;
+  const allowedWidthM = params.indivisible ? deck.maxIndivisibleWidthM : deck.maxStandardWidthM;
+  const allowedHeightM = params.indivisible ? deck.maxIndivisibleHeightM : deck.maxStandardHeightM;
+
+  const overLength = lengthM > allowedLengthM;
+  const overWidthStandard = widthM > deck.maxStandardWidthM;
+  const overWidth = widthM > allowedWidthM;
+  const overHeightStandard = travellingHeightM > deck.maxStandardHeightM;
+  const overHeight = travellingHeightM > allowedHeightM;
+  const overHeight475 = travellingHeightM > 4.75;
+
+  const isOdc = overLength || overWidth || overHeight || deck.id === "hydraulic_modular";
+  const usesIndivisibleExemption =
+    params.indivisible && !isOdc && (overWidthStandard || overHeightStandard);
+
+  // Check if cargo fits on ordinary S.O. 3467(E) trailer (max 55T GCW, ~40T payload)
+  const ordinaryGrossMt = weightMt + deck.typicalTareMt;
+  const isOwcOrdinary = ordinaryGrossMt > 55.0;
+
+  // Recommend best trailer type
+  let recommendedTrailer = "";
+  let recommendedHt: MorthHtClassSpec | null = null;
+  let estimatedTrailerGrossMt = ordinaryGrossMt;
+  let requiredAxleLines18T = 0;
+  let requiredAxleLines15T = 0;
+
+  if (!isOwcOrdinary && !overLength && !overWidth && !overHeight && deck.id !== "hydraulic_modular") {
+    if (heightM + 1.5 <= allowedHeightM && lengthM <= 12.2 && weightMt <= 34) {
+      recommendedTrailer =
+        weightMt <= 18.5
+          ? "3-Axle 10W / 2-Axle 40ft Flatbed (S.O. 3467(E))"
+          : "40ft Flatbed / High-Side (5–6 Axle Tractor-Trailer, 46T–55T)";
+    } else if (heightM + 0.95 <= allowedHeightM && weightMt <= 40) {
+      recommendedTrailer = "Semi-Lowbed 3-Axle Trailer (0.95 m deck, up to 55T GCW)";
+    } else if (heightM + 0.55 <= allowedHeightM && weightMt <= 38.5) {
+      recommendedTrailer = "Lowbed / Drop-Deck 3-Axle Trailer (0.55 m deck, up to 55T GCW)";
+    } else {
+      recommendedTrailer = "Modular Hydraulic Trailer (MoRTH ODC Permit Required)";
+    }
+  } else {
+    recommendedTrailer = "Modular Hydraulic Trailer + 3-Axle Ballast Puller";
   }
 
-  if (params.gtaOption === "rcm_5" && !params.recipientRegistered) {
-    return {
-      ratePct: 0,
-      gstAmount: 0,
-      cgst: 0,
-      sgst: 0,
-      igst: 0,
-      invoiceTotal: amount,
-      taxPayer: "Exempt (Unregistered Individual Recipient)",
-      gtaItc: "Not Applicable",
-      shipperItc: "Not Applicable",
-      declaration:
-        "Services provided by a Goods Transport Agency (SAC 996511) to an unregistered individual/non-specified recipient: Exempt under GST.",
-    };
+  // Match MoRTH HT-1 to HT-13 if ODC/OWC or hydraulic modular selected
+  const needsMorthPortal = isOdc || isOwcOrdinary || recommendedTrailer.includes("Modular");
+  if (needsMorthPortal) {
+    // Estimate modular tare: ~2.1 MT per axle row; solve iteratively for rows
+    const estRows = Math.max(4, Math.ceil(weightMt / 15.8));
+    const estTare = estRows * 2.1 + (estRows > 20 ? 18 : 0); // girder/bolster attachment weight
+    estimatedTrailerGrossMt = weightMt + estTare;
+    requiredAxleLines18T = Math.max(4, Math.ceil(estimatedTrailerGrossMt / 18));
+    requiredAxleLines15T = Math.max(4, Math.ceil(estimatedTrailerGrossMt / 15));
+
+    recommendedHt =
+      morthHtClasses.find(
+        (ht) =>
+          ht.axleRows >= requiredAxleLines18T && ht.maxGvwWithoutPullerMt >= estimatedTrailerGrossMt,
+      ) ?? morthHtClasses[morthHtClasses.length - 1];
   }
 
-  if (params.gtaOption === "rcm_5") {
-    const gstAmount = amount * 0.05;
-    return {
-      ratePct: 5,
-      gstAmount,
-      cgst: supplyType === "intra" ? gstAmount / 2 : 0,
-      sgst: supplyType === "intra" ? gstAmount / 2 : 0,
-      igst: supplyType === "inter" ? gstAmount : 0,
-      invoiceTotal: amount,
-      taxPayer: `${freightPayer} under 5% RCM`,
-      gtaItc: "No ITC to GTA",
-      shipperItc: "Eligible (subject to Sec 16/17 CGST)",
-      declaration: `GST @ 5% is payable by the ${freightPayer} (person liable to pay freight) under Reverse Charge Mechanism (RCM) pursuant to Notification No. 13/2017-CT(R). SAC: 996511. No ITC availed by GTA.`,
-    };
-  }
+  const slabs50Km = Math.ceil(distanceKm / 50);
+  const feePer50KmInr = recommendedHt ? recommendedHt.feePer50KmInr : 0;
+  const totalNhPermitFeeInr = slabs50Km * feePer50KmInr;
 
-  if (params.gtaOption === "fcm_5") {
-    const gstAmount = amount * 0.05;
-    return {
-      ratePct: 5,
-      gstAmount,
-      cgst: supplyType === "intra" ? gstAmount / 2 : 0,
-      sgst: supplyType === "intra" ? gstAmount / 2 : 0,
-      igst: supplyType === "inter" ? gstAmount : 0,
-      invoiceTotal: amount + gstAmount,
-      taxPayer: "GTA under 5% Forward Charge (No ITC)",
-      gtaItc: "No ITC to GTA",
-      shipperItc: "Eligible (if GST-registered business)",
-      declaration:
-        "GTA has opted to pay GST @ 5% under Forward Charge Mechanism (Annexure V filed) without availing Input Tax Credit. SAC: 996511.",
-    };
-  }
+  const odcStatus: "IN-GAUGE (No ODC Permit)" | "INDIVISIBLE EXEMPTION (Within 4.75m/3.0m)" | "ODC / OWC PERMIT REQUIRED" =
+    needsMorthPortal
+      ? "ODC / OWC PERMIT REQUIRED"
+      : usesIndivisibleExemption
+        ? "INDIVISIBLE EXEMPTION (Within 4.75m/3.0m)"
+        : "IN-GAUGE (No ODC Permit)";
 
-  const gstAmount = amount * 0.18;
+  const ewayDaysOdc = Math.max(1, Math.ceil(distanceKm / 20));
+  const ewayDaysNormal = Math.max(1, Math.ceil(distanceKm / 200));
+
   return {
-    ratePct: 18,
-    gstAmount,
-    cgst: supplyType === "intra" ? gstAmount / 2 : 0,
-    sgst: supplyType === "intra" ? gstAmount / 2 : 0,
-    igst: supplyType === "inter" ? gstAmount : 0,
-    invoiceTotal: amount + gstAmount,
-    taxPayer: "GTA under 18% Forward Charge (With ITC)",
-    gtaItc: "Full ITC Available to GTA",
-    shipperItc: "Full 18% ITC Eligible (if GST-registered)",
-    declaration:
-      "GTA has opted to pay GST @ 18% under Forward Charge Mechanism (Annexure V filed) with full Input Tax Credit. SAC: 996511.",
+    deck,
+    travellingHeightM,
+    allowedLengthM,
+    allowedWidthM,
+    allowedHeightM,
+    overLength,
+    overWidth,
+    overHeight,
+    overHeight475,
+    isOdc,
+    isOwcOrdinary,
+    needsMorthPortal,
+    usesIndivisibleExemption,
+    odcStatus,
+    recommendedTrailer,
+    recommendedHt,
+    estimatedTrailerGrossMt,
+    requiredAxleLines18T,
+    requiredAxleLines15T,
+    slabs50Km,
+    feePer50KmInr,
+    totalNhPermitFeeInr,
+    ewayDaysOdc,
+    ewayDaysNormal,
   };
 }
 

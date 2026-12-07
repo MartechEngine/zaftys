@@ -11,18 +11,23 @@ import {
   type AxleConfigSpec,
 } from "@/lib/tools/calculators";
 import type { TruckMasterEntry } from "@/lib/tools/indian-trucks-master";
+import { downloadToolSummaryPdf } from "@/lib/tools/tool-pdf";
 import { paths } from "@/lib/site-paths";
 
 function AxleSchematicSvg({
   config,
   effectiveGvwMt,
+  pneumatic,
 }: {
   config: AxleConfigSpec;
   effectiveGvwMt: number;
+  pneumatic: boolean;
 }) {
   const groups = config.axleGroups;
   const width = 360;
   const spacing = width / (groups.length + 1);
+  const baseSum = groups.reduce((s, g) => s + g.capMt, 0);
+  const scale = baseSum > 0 ? effectiveGvwMt / baseSum : 1;
 
   return (
     <div className="hw-well rounded-2xl p-3.5">
@@ -43,6 +48,10 @@ function AxleSchematicSvg({
 
         {groups.map((grp, idx) => {
           const cx = spacing * (idx + 1);
+          const adjCap =
+            pneumatic && idx === groups.length - 1 && config.pneumaticBonusMt > 0 && Math.abs(scale - 1) < 0.1
+              ? grp.capMt + config.pneumaticBonusMt
+              : Number((grp.capMt * scale).toFixed(1));
           return (
             <g key={grp.label}>
               <line x1={cx} y1="42" x2={cx} y2="54" stroke="#64748b" strokeWidth="2.5" />
@@ -52,7 +61,7 @@ function AxleSchematicSvg({
                 {grp.label}
               </text>
               <text x={cx} y="88" textAnchor="middle" fill="#cbd5e1" fontSize="8">
-                Max {grp.capMt}T ({grp.wheels}W)
+                Max {adjCap}T ({grp.wheels}W)
               </text>
             </g>
           );
@@ -130,7 +139,7 @@ export default function AxleLoadGvwCalculator() {
     setGrossSlipMt(Number((midTare + suggestedPayload).toFixed(1)));
   };
 
-  const grossBelowTare = mode === "weighbridge" && grossSlipMt > 0 && grossSlipMt < tareMt;
+  const grossBelowTare = mode === "weighbridge" && grossSlipMt < tareMt;
   const effectiveCargoMt = mode === "plan" ? cargoMt : Math.max(0, grossSlipMt - tareMt);
 
   const result = useMemo(
@@ -181,6 +190,50 @@ export default function AxleLoadGvwCalculator() {
     { id: "Rigid Truck", label: "Rigid (6W-18W)" },
     { id: "Tractor-Trailer", label: "Trailers (30.5T-55T)" },
   ];
+
+  const handleDownloadPdf = () =>
+    downloadToolSummaryPdf({
+      filename: `ZAFTYS-Axle-GVW-Report-${result.config.id}.pdf`,
+      title: "MoRTH Axle Load & RTO Fine Risk Report",
+      subtitle: "MoRTH S.O. 3467(E) & Motor Vehicles Act Section 194(1A)",
+      badge: result.status,
+      sections: [
+        {
+          heading: "Vehicle & Load Parameters",
+          rows: [
+            ["Vehicle Configuration", selectedModelLabel ? `${selectedModelLabel} (${result.config.label})` : result.config.label],
+            ["Permitted Legal GVW/GCW", `${result.legalGvwMt.toFixed(1)} MT (5% calibration cap: ${result.toleranceCapMt.toFixed(2)} MT)`],
+            ["Unladen / Tare Weight", `${tareMt.toFixed(1)} MT`],
+            ["Net Legal Payload", `${result.netLegalPayloadMt.toFixed(1)} MT`],
+            ["Actual Cargo / Gross Weight", `${effectiveCargoMt.toFixed(1)} MT cargo -> ${result.grossLoadedMt.toFixed(1)} MT gross`],
+          ],
+        },
+        {
+          heading: "Compliance & Section 194 Exposure",
+          rows: [
+            ["Compliance Status", result.status],
+            [
+              result.excessMt > 0.001 ? "Excess Over Legal GVW" : "Remaining Legal Headroom",
+              `${(result.excessMt > 0.001 ? result.excessMt : result.remainingHeadroomMt).toFixed(2)} MT`,
+            ],
+            [
+              "Estimated Sec 194(1A) Fine",
+              result.sec194FineInr > 0
+                ? `₹${result.sec194FineInr.toLocaleString("en-IN")} (₹20,000 base + ₹2,000 × ${Math.ceil(result.excessMt)} MT)`
+                : "₹0 (Compliant)",
+            ],
+            [
+              "Recommended Upgrade",
+              result.legalUpgrade ? `${result.legalUpgrade.label}` : "Current configuration is legal",
+            ],
+          ],
+        },
+      ],
+      notes: [
+        "Even when total GVW is legal, individual axle-group caps (7.5T steer, 11.5T single rear, 21T tandem, 27T tridem) must be respected—especially for dense steel coils.",
+        "Vehicle RC book endorsed GVW/GCW always overrides generic MoRTH statutory ceilings.",
+      ],
+    });
 
   return (
     <ToolPageLayout
@@ -239,6 +292,7 @@ export default function AxleLoadGvwCalculator() {
       relatedLinks={[
         { label: "India Axle Load Norms & GVW Deep Guide", to: "/blog/india-axle-load-gvw-limits-heavy-freight", kind: "Guide" },
         { label: "Steel Coil Flatbed Transport Guide", to: "/blog/steel-coil-transport-basics", kind: "Guide" },
+        { label: "MoRTH ODC Permit & Trailer Matcher", to: paths.tools.odcPermitMatcher, kind: "Tool" },
         { label: "32ft Container Load & CFT Calculator", to: paths.tools.container32ftCalculator, kind: "Tool" },
       ]}
     >
@@ -263,6 +317,8 @@ export default function AxleLoadGvwCalculator() {
           <ToolActionBar
             toolSlug="axle-load-gvw-calculator"
             summaryText={summaryText}
+            onDownloadPdf={handleDownloadPdf}
+            pdfLabel="Download RTO Report PDF"
             onReset={resetAll}
           />
         </div>
@@ -421,7 +477,7 @@ export default function AxleLoadGvwCalculator() {
                   : "Factory Pneumatic Suspension (+1 MT where RC-endorsed, up to 49T/55T)"}
               </label>
 
-              <AxleSchematicSvg config={result.config} effectiveGvwMt={result.legalGvwMt} />
+              <AxleSchematicSvg config={result.config} effectiveGvwMt={result.legalGvwMt} pneumatic={pneumatic} />
             </div>
           </div>
 

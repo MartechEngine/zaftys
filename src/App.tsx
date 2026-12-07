@@ -48,7 +48,7 @@ const AxleLoadGvwCalculator = lazy(() => import("./pages/resources/AxleLoadGvwCa
 const DieselEscalationCalculator = lazy(() => import("./pages/resources/DieselEscalationCalculator"));
 const FreightRateCalculator = lazy(() => import("./pages/resources/FreightRateCalculator"));
 const EwayBillValidityCalculator = lazy(() => import("./pages/resources/EwayBillValidityCalculator"));
-const GtaGstRcmCalculator = lazy(() => import("./pages/resources/GtaGstRcmCalculator"));
+const OdcPermitMatcher = lazy(() => import("./pages/resources/OdcPermitMatcher"));
 const TripProfitCalculator = lazy(() => import("./pages/resources/TripProfitCalculator"));
 
 const LogisticsHub = lazy(() => import("./pages/logistics/LogisticsHub"));
@@ -235,7 +235,15 @@ const AppShell = () => {
         <Route path={paths.tools.dieselEscalationCalculator} element={<LazyPage><DieselEscalationCalculator /></LazyPage>} />
         <Route path={paths.tools.freightRateCalculator} element={<LazyPage><FreightRateCalculator /></LazyPage>} />
         <Route path={paths.tools.ewayBillValidityCalculator} element={<LazyPage><EwayBillValidityCalculator /></LazyPage>} />
-        <Route path={paths.tools.gtaGstRcmCalculator} element={<LazyPage><GtaGstRcmCalculator /></LazyPage>} />
+        <Route path={paths.tools.odcPermitMatcher} element={<LazyPage><OdcPermitMatcher /></LazyPage>} />
+        <Route
+          path="/free-tools/gta-gst-rcm-calculator"
+          element={<Navigate to="/blog/gst-on-gta-rcm-forward-charge-consignment-note-rules-guide" replace />}
+        />
+        <Route
+          path="/resources/gta-gst-rcm-calculator"
+          element={<Navigate to="/blog/gst-on-gta-rcm-forward-charge-consignment-note-rules-guide" replace />}
+        />
         <Route path={paths.tools.tripProfitCalculator} element={<LazyPage><TripProfitCalculator /></LazyPage>} />
         <Route path={paths.reports} element={<LazyPage><MarketReports /></LazyPage>} />
         <Route

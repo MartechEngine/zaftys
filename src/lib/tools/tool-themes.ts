@@ -103,9 +103,9 @@ export const toolThemeBySlug: Record<string, ToolThemeConfig> = {
     hoverBtnClass: "group-hover:text-teal-700",
     softPanelClass: "hw-meter-teal",
   },
-  "gta-gst-rcm-calculator": {
+  "odc-permit-trailer-matcher": {
     tone: "violet",
-    category: "Documents & GST",
+    category: "Load & Compliance",
     lightIconBgClass: "bg-gradient-to-br from-violet-500 to-purple-600 text-white shadow-sm",
     lightBadgeTextClass: "text-violet-700",
     lightActiveBtnClass: "bg-violet-600 text-white border-violet-600 shadow-sm",

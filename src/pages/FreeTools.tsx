@@ -19,10 +19,10 @@ type ToolCategory = "All" | "Documents & GST" | "Load & Compliance" | "Pricing &
 
 const categoryBySlug: Record<string, Exclude<ToolCategory, "All">> = {
   "lr-bilty-generator": "Documents & GST",
-  "gta-gst-rcm-calculator": "Documents & GST",
   "eway-bill-validity-calculator": "Documents & GST",
   "32ft-container-load-calculator": "Load & Compliance",
   "axle-load-gvw-calculator": "Load & Compliance",
+  "odc-permit-trailer-matcher": "Load & Compliance",
   "freight-rate-calculator": "Pricing & Profit",
   "diesel-escalation-calculator": "Pricing & Profit",
   "trip-profit-calculator": "Pricing & Profit",
@@ -38,7 +38,7 @@ const categories: readonly ToolCategory[] = [
 const workflowSteps = [
   { step: "1", label: "Size Truck & Axle", to: paths.tools.container32ftCalculator },
   { step: "2", label: "Benchmark Freight", to: paths.tools.freightRateCalculator },
-  { step: "3", label: "Verify GST & e-Way", to: paths.tools.gtaGstRcmCalculator },
+  { step: "3", label: "Check e-Way & ODC", to: paths.tools.ewayBillValidityCalculator },
   { step: "4", label: "Print LR / Bilty", to: paths.tools.lrBiltyGenerator },
 ] as const;
 
@@ -69,7 +69,7 @@ const FreeTools = () => {
       <PageHero
         badge="Free Logistics Tools · No Login Required"
         title="Free Indian Logistics Calculators & LR / Bilty Maker"
-        description="Browser-local LR/Bilty PDF Maker (3-copy & 2-up A5), 32ft SXL/MXL load calculator, MoRTH axle checker, diesel escalation, freight rate, e-Way Bill, GTA GST, and trip profit tools, 100% free without logging in."
+        description="Browser-local LR/Bilty PDF Maker (3-copy & 2-up A5), 32ft SXL/MXL load calculator, MoRTH axle checker, ODC permit & trailer matcher, diesel escalation, freight rate, e-Way Bill, and trip profit tools, 100% free without logging in."
         imageSrc={heroResources}
         imageAlt={pageHeroAlts.resources}
       >

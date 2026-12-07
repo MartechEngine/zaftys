@@ -10,6 +10,7 @@ import {
   type CargoSkuItem,
   type UnitLength,
 } from "@/lib/tools/calculators";
+import { downloadToolSummaryPdf } from "@/lib/tools/tool-pdf";
 import { paths } from "@/lib/site-paths";
 
 const cargoPresets: {
@@ -170,6 +171,45 @@ export default function Container32ftCalculator() {
     result.recommendedRow.truck.freightPresetId,
   )}&payload=${encodeURIComponent(Math.max(1, Number(result.totalWeightMt.toFixed(1))))}`;
 
+  const handleDownloadPdf = () =>
+    downloadToolSummaryPdf({
+      filename: `ZAFTYS-Load-Plan-${result.recommendedRow.truck.id}.pdf`,
+      title: "32ft Container & Truck Load Plan",
+      subtitle: `${result.totalUnits} units · ${result.totalCft.toFixed(0)} CFT (${result.totalCbm.toFixed(1)} CBM) · ${result.totalWeightMt.toFixed(2)} MT`,
+      badge: result.limitType,
+      sections: [
+        {
+          heading: "Cargo Summary",
+          rows: [
+            ["Total Units", `${result.totalUnits} units across ${items.length} SKU(s)`],
+            ["Total Volume", `${result.totalCft.toFixed(0)} CFT (${result.totalCbm.toFixed(2)} CBM)`],
+            ["Total Weight", `${result.totalWeightMt.toFixed(2)} MT (${result.totalWeightKg.toLocaleString("en-IN")} kg)`],
+            ["Cargo Density", `${result.densityKgPerCft.toFixed(2)} kg / CFT`],
+            ["Floor Footprint Needed", `${result.totalFloorRequiredSqFt.toFixed(0)} sq ft`],
+            ["Packing Efficiency", `${Math.min(100, Math.max(50, efficiency))}%`],
+          ],
+        },
+        {
+          heading: "Target & Recommended Chassis",
+          rows: [
+            ["Target Truck", result.targetRow.truck.label],
+            [
+              "Target Utilization",
+              `Volume ${result.targetRow.volumeFillPct.toFixed(0)}% · Floor ${result.targetRow.floorFillPct.toFixed(0)}% · Weight ${result.targetRow.weightFillPct.toFixed(0)}% (${result.targetRow.verdict})`,
+            ],
+            [
+              "Recommended Truck",
+              `${result.recommendedRow.trucksNeeded > 1 ? `${result.recommendedRow.trucksNeeded} × ` : ""}${result.recommendedRow.truck.label}`,
+            ],
+          ],
+        },
+      ],
+      notes: [
+        "32ft container nominal external size is 32 × 8 × 8 ft (2,048 CFT); internal clear width is typically ~7.6 ft (~2.32 m) and door height ~7.5 ft. Check 2-wide 1200 mm pallet orientation before dispatch.",
+        "Always verify RC book GVW minus tare weight before loading dense 32ft MXL cargo.",
+      ],
+    });
+
   return (
     <ToolPageLayout
       slug="32ft-container-load-calculator"
@@ -255,6 +295,8 @@ export default function Container32ftCalculator() {
           <ToolActionBar
             toolSlug="32ft-container-load-calculator"
             summaryText={summaryText}
+            onDownloadPdf={handleDownloadPdf}
+            pdfLabel="Download Load Plan PDF"
             onReset={resetAll}
           />
         </div>
@@ -429,8 +471,9 @@ export default function Container32ftCalculator() {
                   min={50}
                   max={100}
                   className="tabular-nums"
-                  value={efficiency}
+                  value={efficiency || ""}
                   onChange={(e) => setEfficiency(Number(e.target.value))}
+                  onBlur={() => setEfficiency((v) => Math.min(100, Math.max(50, v || 85)))}
                 />
               </div>
             </div>

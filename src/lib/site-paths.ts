@@ -55,7 +55,7 @@ export const paths = {
     dieselEscalationCalculator: "/free-tools/diesel-escalation-calculator",
     freightRateCalculator: "/free-tools/freight-rate-calculator",
     ewayBillValidityCalculator: "/free-tools/eway-bill-validity-calculator",
-    gtaGstRcmCalculator: "/free-tools/gta-gst-rcm-calculator",
+    odcPermitMatcher: "/free-tools/odc-permit-trailer-matcher",
     tripProfitCalculator: "/free-tools/trip-profit-calculator",
   },
   login: "/login",

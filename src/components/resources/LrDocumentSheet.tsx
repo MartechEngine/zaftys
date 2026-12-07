@@ -17,6 +17,8 @@ export type LrFormData = {
   transporterEmail: string;
   transporterGstin: string;
   transporterPan: string;
+  transporterTagline?: string;
+  jurisdictionCity?: string;
   logoDataUrl: string;
   // Document meta
   lrNumber: string;
@@ -170,6 +172,15 @@ export function LrDocumentSheet({ form, copyBadge, compact = false }: LrDocument
               >
                 {form.transporterName || "TRANSPORT COMPANY NAME"}
               </h3>
+              {form.transporterTagline && (
+                <p
+                  className={`text-[9.5px] font-semibold tracking-wide break-words ${
+                    isClassic ? "text-primary" : "text-cyan"
+                  }`}
+                >
+                  {form.transporterTagline}
+                </p>
+              )}
               {form.transporterAddress && (
                 <p
                   className={`text-[10px] leading-snug break-words ${
@@ -428,52 +439,64 @@ export function LrDocumentSheet({ form, copyBadge, compact = false }: LrDocument
                       ₹{subtotal.toLocaleString("en-IN")}
                     </td>
                   </tr>
-                  {gst.cgst > 0 && (
-                    <>
-                      <tr>
-                        <td className="border border-navy/25 p-1">CGST ({gst.ratePct / 2}%)</td>
-                        <td className="border border-navy/25 p-1 text-right">
-                          {Math.round(gst.cgst).toLocaleString("en-IN")}
-                        </td>
-                      </tr>
-                      <tr>
-                        <td className="border border-navy/25 p-1">SGST ({gst.ratePct / 2}%)</td>
-                        <td className="border border-navy/25 p-1 text-right">
-                          {Math.round(gst.sgst).toLocaleString("en-IN")}
-                        </td>
-                      </tr>
-                    </>
-                  )}
-                  {gst.igst > 0 && (
-                    <tr>
-                      <td className="border border-navy/25 p-1">IGST ({gst.ratePct}%)</td>
-                      <td className="border border-navy/25 p-1 text-right">
-                        {Math.round(gst.igst).toLocaleString("en-IN")}
-                      </td>
-                    </tr>
-                  )}
-                  <tr className="bg-navy/5 font-bold">
-                    <td className="border border-navy/25 p-1">Grand Total</td>
-                    <td className="border border-navy/25 p-1 text-right">
-                      ₹{Math.round(gst.grandTotal).toLocaleString("en-IN")}
-                    </td>
-                  </tr>
-                  {advance > 0 && (
-                    <>
-                      <tr>
-                        <td className="border border-navy/25 p-1">Less: Advance Paid</td>
-                        <td className="border border-navy/25 p-1 text-right text-emerald-700">
-                          −₹{advance.toLocaleString("en-IN")}
-                        </td>
-                      </tr>
-                      <tr className="bg-amber-50 font-bold">
-                        <td className="border border-navy/25 p-1">Balance Payable</td>
-                        <td className="border border-navy/25 p-1 text-right">
-                          ₹{Math.round(balancePayable).toLocaleString("en-IN")}
-                        </td>
-                      </tr>
-                    </>
-                  )}
+                  {(() => {
+                    const cgstAmt = Math.round(gst.cgst);
+                    const sgstAmt = Math.round(gst.sgst);
+                    const igstAmt = Math.round(gst.igst);
+                    const isFcm = form.gstMode === "fcm_5" || form.gstMode === "fcm_18";
+                    const displayGrandTotal = Math.round(subtotal) + (isFcm ? cgstAmt + sgstAmt + igstAmt : 0);
+                    const displayBalance = Math.max(0, displayGrandTotal - advance);
+                    return (
+                      <>
+                        {cgstAmt > 0 && (
+                          <>
+                            <tr>
+                              <td className="border border-navy/25 p-1">CGST ({gst.ratePct / 2}%)</td>
+                              <td className="border border-navy/25 p-1 text-right">
+                                {cgstAmt.toLocaleString("en-IN")}
+                              </td>
+                            </tr>
+                            <tr>
+                              <td className="border border-navy/25 p-1">SGST ({gst.ratePct / 2}%)</td>
+                              <td className="border border-navy/25 p-1 text-right">
+                                {sgstAmt.toLocaleString("en-IN")}
+                              </td>
+                            </tr>
+                          </>
+                        )}
+                        {igstAmt > 0 && (
+                          <tr>
+                            <td className="border border-navy/25 p-1">IGST ({gst.ratePct}%)</td>
+                            <td className="border border-navy/25 p-1 text-right">
+                              {igstAmt.toLocaleString("en-IN")}
+                            </td>
+                          </tr>
+                        )}
+                        <tr className="bg-navy/5 font-bold">
+                          <td className="border border-navy/25 p-1">Grand Total</td>
+                          <td className="border border-navy/25 p-1 text-right">
+                            ₹{displayGrandTotal.toLocaleString("en-IN")}
+                          </td>
+                        </tr>
+                        {advance > 0 && (
+                          <>
+                            <tr>
+                              <td className="border border-navy/25 p-1">Less: Advance Paid</td>
+                              <td className="border border-navy/25 p-1 text-right text-emerald-700">
+                                −₹{advance.toLocaleString("en-IN")}
+                              </td>
+                            </tr>
+                            <tr className="bg-amber-50 font-bold">
+                              <td className="border border-navy/25 p-1">Balance Payable</td>
+                              <td className="border border-navy/25 p-1 text-right">
+                                ₹{displayBalance.toLocaleString("en-IN")}
+                              </td>
+                            </tr>
+                          </>
+                        )}
+                      </>
+                    );
+                  })()}
                 </>
               )}
             </tbody>
@@ -481,7 +504,8 @@ export function LrDocumentSheet({ form, copyBadge, compact = false }: LrDocument
 
           {!hideAmounts && (
             <p className="mt-1.5 text-[9.5px] italic text-navy/85">
-              <strong>In Words:</strong> {numberToIndianWords(advance > 0 ? balancePayable : gst.grandTotal)}
+              <strong>{advance > 0 ? "Balance in Words:" : "In Words:"}</strong>{" "}
+              {numberToIndianWords(advance > 0 ? balancePayable : gst.grandTotal)}
             </p>
           )}
         </div>
@@ -520,7 +544,7 @@ export function LrDocumentSheet({ form, copyBadge, compact = false }: LrDocument
       <div className={`flex items-end justify-between gap-4 ${compact ? "mt-3 pt-2" : "mt-5 pt-3"} text-[9.5px]`}>
         <div className="max-w-[48%] text-[8.5px] leading-snug text-muted-foreground">
           1. Goods carried {form.riskMode.toLowerCase()}. 2. Demurrage/detention extra if unloading exceeds free
-          hours. 3. Subject to origin city jurisdiction.
+          hours. 3. Subject to {form.jurisdictionCity?.trim() || "origin city"} jurisdiction.
         </div>
         <div className="flex shrink-0 gap-6 font-semibold text-navy/85">
           <span className="border-t border-navy/45 pt-1">Consignor / Driver Sign</span>

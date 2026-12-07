@@ -47,6 +47,7 @@ import {
   sanitizeLrFilename,
 } from "@/lib/tools/lr-export";
 import { lrVehicleTypeSuggestions } from "@/lib/tools/indian-trucks-master";
+import { getIstDateIso } from "@/lib/tools/ist-date";
 
 type SavedParty = {
   name: string;
@@ -66,7 +67,7 @@ const defaultForm: LrFormData = {
   jurisdictionCity: "Nagpur",
   logoDataUrl: "",
   lrNumber: "LR-2026-0104",
-  lrDate: new Date().toISOString().slice(0, 10),
+  lrDate: getIstDateIso(),
   copyLabel: "Original - Consignor Copy",
   printLayout: "single",
   template: "classic",
@@ -98,7 +99,7 @@ const defaultForm: LrFormData = {
     },
   ],
   invoiceNo: "INV/26-27/0892",
-  invoiceDate: new Date().toISOString().slice(0, 10),
+  invoiceDate: getIstDateIso(),
   declaredValue: "1850000",
   ewayBillNo: "271009845120",
   ewayBillExpiry: "",
@@ -464,7 +465,7 @@ export default function LrBiltyGenerator() {
       ]}
       relatedLinks={[
         { label: "Documents & Print Studio in ZAFTYS TMS", to: paths.documents, kind: "Platform" },
-        { label: "GTA GST RCM vs. 18% Forward Charge Checker", to: paths.tools.gtaGstRcmCalculator, kind: "Tool" },
+        { label: "MoRTH ODC Permit & Trailer Matcher", to: paths.tools.odcPermitMatcher, kind: "Tool" },
         { label: "e-Way Bill Validity Calculator (Normal & ODC)", to: paths.tools.ewayBillValidityCalculator, kind: "Tool" },
       ]}
     >
@@ -870,6 +871,14 @@ export default function LrBiltyGenerator() {
                         className="rounded-md bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-slate-100 hover:bg-white/20"
                       >
                         To
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`Remove saved party ${p.name}`}
+                        onClick={() => setSavedParties((prev) => prev.filter((item) => item.name !== p.name))}
+                        className="rounded-md p-0.5 text-slate-400 hover:bg-rose-500/20 hover:text-rose-200"
+                      >
+                        <X size={11} />
                       </button>
                     </div>
                   ))}
@@ -1568,20 +1577,22 @@ export default function LrBiltyGenerator() {
             )}
 
             {form.printLayout === "three-copy" && (
-              <div className="space-y-4 print:space-y-0">
-                <div className={`lr-page-break ${previewCopyIndex === 0 ? "block" : "hidden print:block"}`}>
-                  <LrDocumentSheet form={form} copyBadge={THREE_COPY_BADGES[0]} />
+              <>
+                <div className="space-y-4 print:space-y-0">
+                  <div className={`lr-page-break ${previewCopyIndex === 0 ? "block" : "hidden print:block"}`}>
+                    <LrDocumentSheet form={form} copyBadge={THREE_COPY_BADGES[0]} />
+                  </div>
+                  <div className={`lr-page-break ${previewCopyIndex === 1 ? "block" : "hidden print:block"}`}>
+                    <LrDocumentSheet form={form} copyBadge={THREE_COPY_BADGES[1]} />
+                  </div>
+                  <div className={`lr-page-break ${previewCopyIndex === 2 ? "block" : "hidden print:block"}`}>
+                    <LrDocumentSheet form={form} copyBadge={THREE_COPY_BADGES[2]} />
+                  </div>
                 </div>
-                <div className={`lr-page-break ${previewCopyIndex === 1 ? "block" : "hidden print:block"}`}>
-                  <LrDocumentSheet form={form} copyBadge={THREE_COPY_BADGES[1]} />
-                </div>
-                <div className={`lr-page-break ${previewCopyIndex === 2 ? "block" : "hidden print:block"}`}>
-                  <LrDocumentSheet form={form} copyBadge={THREE_COPY_BADGES[2]} />
-                </div>
-                <p className="hw-module rounded-xl p-3 text-xs text-slate-300 print:hidden">
+                <p className="hw-module mt-4 rounded-xl p-3 text-xs text-slate-300 print:hidden">
                   <strong className="text-white">3-Copy Set Active:</strong> Use the Copy 1 / Copy 2 / Copy 3 buttons above to inspect each sheet. Exporting PDF or Printing outputs all 3 full-page A4 copies (including the POD box).
                 </p>
-              </div>
+              </>
             )}
           </div>
         </div>

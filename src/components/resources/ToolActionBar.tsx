@@ -1,14 +1,17 @@
-import { useState } from "react";
-import { Check, Copy, MessageCircle, RotateCcw } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { Check, Copy, FileDown, Loader2, MessageCircle, RotateCcw } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 
 type ToolActionBarProps = {
   toolSlug: string;
   summaryText: string;
   onReset?: () => void;
+  onDownloadPdf?: () => void | Promise<void>;
+  pdfLabel?: string;
   resetLabel?: string;
   copyLabel?: string;
   whatsappLabel?: string;
+  extraActions?: ReactNode;
   className?: string;
 };
 
@@ -20,12 +23,27 @@ export function ToolActionBar({
   toolSlug,
   summaryText,
   onReset,
+  onDownloadPdf,
+  pdfLabel = "Download PDF",
   resetLabel = "Reset",
   copyLabel = "Copy Summary",
   whatsappLabel = "Share on WhatsApp",
+  extraActions,
   className = "",
 }: ToolActionBarProps) {
   const [copied, setCopied] = useState(false);
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
+
+  const handleDownloadPdf = async () => {
+    if (!onDownloadPdf || downloadingPdf) return;
+    trackEvent("tool_pdf_download", { tool_slug: toolSlug });
+    setDownloadingPdf(true);
+    try {
+      await onDownloadPdf();
+    } finally {
+      setDownloadingPdf(false);
+    }
+  };
 
   const handleCopy = async () => {
     trackEvent("tool_calculate_click", { tool_slug: toolSlug, action: "copy_summary" });
@@ -71,6 +89,22 @@ export function ToolActionBar({
         <MessageCircle size={13} className="mr-1.5 text-slate-300" />
         {whatsappLabel}
       </button>
+      {onDownloadPdf && (
+        <button
+          type="button"
+          onClick={handleDownloadPdf}
+          disabled={downloadingPdf}
+          className="hw-key hw-key-tone-sky inline-flex min-h-[38px] items-center whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 disabled:opacity-60"
+        >
+          {downloadingPdf ? (
+            <Loader2 size={13} className="mr-1.5 animate-spin" />
+          ) : (
+            <FileDown size={13} className="mr-1.5" />
+          )}
+          {downloadingPdf ? "Generating..." : pdfLabel}
+        </button>
+      )}
+      {extraActions}
       {onReset && (
         <button
           type="button"

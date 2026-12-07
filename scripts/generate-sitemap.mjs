@@ -153,7 +153,7 @@ const staticUrls = [
   { path: "/free-tools/diesel-escalation-calculator", priority: "0.85", changefreq: "weekly", lastmod: today },
   { path: "/free-tools/freight-rate-calculator", priority: "0.85", changefreq: "weekly", lastmod: today },
   { path: "/free-tools/eway-bill-validity-calculator", priority: "0.85", changefreq: "weekly", lastmod: today },
-  { path: "/free-tools/gta-gst-rcm-calculator", priority: "0.85", changefreq: "weekly", lastmod: today },
+  { path: "/free-tools/odc-permit-trailer-matcher", priority: "0.85", changefreq: "weekly", lastmod: today },
   { path: "/free-tools/trip-profit-calculator", priority: "0.85", changefreq: "weekly", lastmod: today },
   { path: "/reports", priority: "0.8", changefreq: "weekly", lastmod: today },
   { path: "/blog", priority: "0.8", changefreq: "weekly", lastmod: today },

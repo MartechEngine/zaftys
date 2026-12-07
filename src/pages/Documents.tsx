@@ -85,8 +85,8 @@ const relatedDocumentTools = [
     blurb: "Generate branded 3-copy A4 or 2-up Half-A4 Lorry Receipts right in your browser.",
   },
   {
-    label: "GTA GST 5% RCM vs 18% FCM Calculator",
-    to: paths.tools.gtaGstRcmCalculator,
+    label: "GTA GST 5% RCM vs 18% FCM Guide",
+    to: "/blog/gst-on-gta-rcm-forward-charge-consignment-note-rules-guide",
     tag: "Tax & ITC",
     blurb: "Verify CGST+SGST vs IGST splits and compare all 3 Indian GTA tax regimes.",
   },

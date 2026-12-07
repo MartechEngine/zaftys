@@ -20,8 +20,8 @@ const INTERLINK_BY_SLUG: Record<string, InterlinkSet> = {
   },
   "gst-on-gta-rcm-forward-charge-consignment-note-rules-guide": {
     hub: { label: "Documents & Print Studio", to: paths.documents },
-    tool: { label: "GTA GST 5% RCM vs 18% FCM Calculator", to: paths.tools.gtaGstRcmCalculator },
-    corridor: { label: "Free Online LR / Bilty PDF Maker", to: paths.tools.lrBiltyGenerator },
+    tool: { label: "Free Online LR / Bilty PDF Maker", to: paths.tools.lrBiltyGenerator },
+    corridor: { label: "e-Way Bill Validity Calculator", to: paths.tools.ewayBillValidityCalculator },
   },
   "india-axle-load-gvw-limits-heavy-freight": {
     hub: { label: "ZAFTYS TMS (₹2,999/mo)", to: paths.technology.tms },
@@ -40,7 +40,7 @@ const INTERLINK_BY_SLUG: Record<string, InterlinkSet> = {
   },
   "odc-cargo-india-morth-hydraulic-trailer-route-survey-permits": {
     hub: { label: "Dedicated Fleet Services", to: paths.logistics.dedicated },
-    tool: { label: "e-Way Bill Validity (20 km/day ODC)", to: paths.tools.ewayBillValidityCalculator },
+    tool: { label: "MoRTH ODC Permit & Trailer Matcher", to: paths.tools.odcPermitMatcher },
     corridor: { label: "Surat-Hazira → Nagpur / Chandrapur", to: "/logistics/corridors/surat-hazira-nagpur-chandrapur" },
   },
   "steel-coil-transport-basics": {

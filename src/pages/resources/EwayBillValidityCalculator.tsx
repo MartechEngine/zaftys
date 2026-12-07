@@ -1,20 +1,30 @@
-import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
-import { AlertTriangle, ArrowRight, CheckCircle2, Clock } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { AlertTriangle, ArrowRight, CalendarPlus, CheckCircle2, Clock } from "lucide-react";
 import { ToolPageLayout } from "@/components/resources/ToolPageLayout";
 import { ToolActionBar } from "@/components/resources/ToolActionBar";
 import { Input } from "@/components/ui/input";
 import { calculateEwayBillValidity } from "@/lib/tools/calculators";
+import { getIstDateIso, getIstTimeHm } from "@/lib/tools/ist-date";
+import { downloadToolSummaryPdf } from "@/lib/tools/tool-pdf";
 import { paths } from "@/lib/site-paths";
 
 const distancePresets = [150, 350, 650, 1200, 1800] as const;
 
 export default function EwayBillValidityCalculator() {
+  const [searchParams] = useSearchParams();
   const [distanceKm, setDistanceKm] = useState(650);
   const [cargoType, setCargoType] = useState<"normal" | "odc">("normal");
-  const [generatedDate, setGeneratedDate] = useState(new Date().toISOString().slice(0, 10));
+  const [generatedDate, setGeneratedDate] = useState(() => getIstDateIso());
   const [generatedTime, setGeneratedTime] = useState("14:00");
   const [expectedHours, setExpectedHours] = useState(60);
+
+  useEffect(() => {
+    const qType = searchParams.get("cargoType");
+    const qDist = searchParams.get("distance");
+    if (qType === "odc" || qType === "normal") setCargoType(qType);
+    if (qDist && Number(qDist) > 0) setDistanceKm(Number(qDist));
+  }, [searchParams]);
 
   const result = useMemo(
     () =>
@@ -30,24 +40,49 @@ export default function EwayBillValidityCalculator() {
 
   const setNowIst = () => {
     const now = new Date();
-    const istOffsetMs = 330 * 60 * 1000;
-    const utcMs = now.getTime() + now.getTimezoneOffset() * 60 * 1000;
-    const ist = new Date(utcMs + istOffsetMs);
-    const yyyy = ist.getFullYear();
-    const mm = String(ist.getMonth() + 1).padStart(2, "0");
-    const dd = String(ist.getDate()).padStart(2, "0");
-    const hh = String(ist.getHours()).padStart(2, "0");
-    const min = String(ist.getMinutes()).padStart(2, "0");
-    setGeneratedDate(`${yyyy}-${mm}-${dd}`);
-    setGeneratedTime(`${hh}:${min}`);
+    setGeneratedDate(getIstDateIso(now));
+    setGeneratedTime(getIstTimeHm(now));
   };
 
   const resetAll = () => {
     setDistanceKm(650);
     setCargoType("normal");
-    setGeneratedDate(new Date().toISOString().slice(0, 10));
+    setGeneratedDate(getIstDateIso());
     setGeneratedTime("14:00");
     setExpectedHours(60);
+  };
+
+  const downloadIcsReminder = () => {
+    const toIcsUtc = (d: Date) =>
+      d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+    const start = result.extStartDateObj;
+    const end = new Date(start.getTime() + 30 * 60 * 1000);
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//ZAFTYS//e-Way Bill Alert//EN",
+      "BEGIN:VEVENT",
+      `UID:zaftys-ewb-${Date.now()}@zaftys.com`,
+      `DTSTAMP:${toIcsUtc(new Date())}`,
+      `DTSTART:${toIcsUtc(start)}`,
+      `DTEND:${toIcsUtc(end)}`,
+      `SUMMARY:e-Way Bill Extension Window Open (${distanceKm} km ${cargoType.toUpperCase()})`,
+      `DESCRIPTION:8-hour Part-B extension window opened. Final expiry: ${result.expiryFormatted}. Extension cutoff: ${result.extensionEndFormatted}.`,
+      "BEGIN:VALARM",
+      "TRIGGER:-PT15M",
+      "ACTION:DISPLAY",
+      "DESCRIPTION:Extend e-Way Bill on NIC portal",
+      "END:VALARM",
+      "END:VEVENT",
+      "END:VCALENDAR",
+    ].join("\r\n");
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `ZAFTYS-eWay-Reminder-${result.expiryIsoDate}.ics`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   const summaryText = [
@@ -161,6 +196,42 @@ export default function EwayBillValidityCalculator() {
           <ToolActionBar
             toolSlug="eway-bill-validity-calculator"
             summaryText={summaryText}
+            onDownloadPdf={() =>
+              downloadToolSummaryPdf({
+                filename: `ZAFTYS-eWay-Validity-${result.expiryIsoDate}.pdf`,
+                title: "GST e-Way Bill Validity & Extension Brief",
+                subtitle: `CGST Rule 138(10) · ${cargoType === "odc" ? "ODC / Multimodal (20 km/day)" : "Normal Cargo (200 km/day)"}`,
+                badge: result.liveStatus,
+                sections: [
+                  {
+                    heading: "Validity & Extension Window",
+                    rows: [
+                      ["Distance & Pace", `${distanceKm} km @ ${result.kmPerDay} km/day`],
+                      ["Generated (IST)", `${generatedDate} ${generatedTime} IST`],
+                      ["Legal Validity", `${result.validityDays} Day(s) (~${result.totalHoursAvailable} hours)`],
+                      ["Exact Expiry", result.expiryFormatted],
+                      ["8-Hr Extension Opens", result.extensionStartFormatted],
+                      ["Final Extension Cutoff", result.extensionEndFormatted],
+                    ],
+                  },
+                ],
+                notes: [
+                  "Extension is permitted only within 8 hours before or 8 hours after expiry on the NIC e-Way Bill portal.",
+                  "Moving goods with an expired e-Way Bill attracts Section 129 CGST detention & 200% tax penalty.",
+                ],
+              })
+            }
+            pdfLabel="Download Brief PDF"
+            extraActions={
+              <button
+                type="button"
+                onClick={downloadIcsReminder}
+                className="hw-key inline-flex min-h-[38px] items-center whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-semibold text-slate-100 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+              >
+                <CalendarPlus size={13} className="mr-1.5 text-teal-300" />
+                Add Calendar Alarm
+              </button>
+            }
             onReset={resetAll}
             whatsappLabel="Send Alert on WhatsApp"
           />
