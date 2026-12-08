@@ -60,7 +60,7 @@ export const dualLedgerSections: readonly BlogSection[] = [
   {
     heading: "Eight-step dual-ledger accounting SOP for transport offices",
     paragraphs: [
-      "Standardize your office workflow with the 8 steps below. Run [ZAFTYS TMS](/zaftys-tms) at a flat **₹2,999/mo or ₹25,000/yr** ([/pricing](/pricing)) with 0% per-LR fees, and source direct, KYC-verified attached trucks on [TranZfort](/network/tranzfort).",
+      "Standardize your office workflow with the 8 steps below. Run [ZAFTYS TMS](/zaftys-tms) at a flat **₹2,999/mo or ₹25,000/yr** ([/pricing](/pricing)) with 0% per-LR fees, extract handwritten lorry receipts and truck hire challans locally with [NAN-C AI](/nan-c), and source direct, KYC-verified attached trucks on [TranZfort](/network/tranzfort).",
     ],
     exhibits: dualLedgerExhibits["Eight-step dual-ledger accounting SOP for transport offices"],
   },

@@ -44,7 +44,7 @@ export const tripProfitSections: readonly BlogSection[] = [
   {
     heading: "The 15%-30% empty-return drag on one-way corridors",
     paragraphs: [
-      "Deadheading 200-400 km empty to find a return load inflates your effective loaded-km break-even by 15%-20%. For corridor-level backhaul planning strategies, see our companion [Reduce Empty Return Trips](/blog/reduce-empty-return-trips) guide and explore balanced lanes like [Pune Round-Trip](/logistics/corridors/pune-round-trip).",
+      "Deadheading 200-400 km empty to find a return load inflates your effective loaded-km break-even by 15%-20%. For corridor-level backhaul planning strategies, see our companion [Reduce Empty Return Trips](/blog/reduce-empty-return-trips) guide and explore balanced lanes like [Pune-Nagpur-Chandrapur](/logistics/corridors/pune-nagpur-chandrapur).",
     ],
   },
   {

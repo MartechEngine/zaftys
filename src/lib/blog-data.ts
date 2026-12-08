@@ -455,6 +455,8 @@ export const blogPosts: readonly BlogPost[] = [
       "commercial-vehicle-verification-india-bogus-trucks-fraud-prevention",
       "gst-on-gta-rcm-forward-charge-consignment-note-rules-guide",
       "5-hidden-cost-leaks-heavy-industrial-freight-tms-3pl-guide",
+      "tms-software-pricing-india-2026-3-year-tco-comparison",
+      "truck-trip-profit-breakeven-emi-empty-return-broker-commission-india",
     ],
     faqs: freightProcurementFaqs,
     sections: freightProcurementSections,
@@ -547,6 +549,8 @@ export const blogPosts: readonly BlogPost[] = [
       "online-truck-load-marketplaces-india-freight-apps-guide",
       "commercial-vehicle-verification-india-bogus-trucks-fraud-prevention",
       "gst-on-gta-rcm-forward-charge-consignment-note-rules-guide",
+      "dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan",
+      "tms-software-pricing-india-2026-3-year-tco-comparison",
     ],
     faqs: indentOtifFaqs,
     sections: indentOtifSections,
@@ -638,6 +642,8 @@ export const blogPosts: readonly BlogPost[] = [
       "truck-freight-rates-india-cost-rate-benchmarking-guide",
       "transporter-indent-management-otif-india-placement-sla-guide",
       "32-feet-container-truck-dimensions-payload-sxl-mxl-guide",
+      "commercial-fastag-kyv-blacklist-ulip-sim-gps-truck-tracking-2026",
+      "lorry-receipt-bilty-format-carriage-by-road-act-gst-rule-54-3",
     ],
     faqs: vehicleVerificationFaqs,
     sections: vehicleVerificationSections,
@@ -742,6 +748,8 @@ export const blogPosts: readonly BlogPost[] = [
       "container-trucking-logistics-india",
       "online-truck-load-marketplaces-india-freight-apps-guide",
       "commercial-vehicle-verification-india-bogus-trucks-fraud-prevention",
+      "truck-trip-profit-breakeven-emi-empty-return-broker-commission-india",
+      "lorry-receipt-bilty-format-carriage-by-road-act-gst-rule-54-3",
     ],
     faqs: container32ftFaqs,
     sections: container32ftSections,
@@ -846,6 +854,9 @@ export const blogPosts: readonly BlogPost[] = [
       "5-hidden-cost-leaks-heavy-industrial-freight-tms-3pl-guide",
       "online-truck-load-marketplaces-india-freight-apps-guide",
       "transporter-indent-management-otif-india-placement-sla-guide",
+      "lorry-receipt-bilty-format-carriage-by-road-act-gst-rule-54-3",
+      "tds-on-freight-section-393-194c-10-truck-declaration-fy-2026-27",
+      "dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan",
     ],
     faqs: gtaGstFaqs,
     sections: gtaGstSections,
@@ -940,6 +951,8 @@ export const blogPosts: readonly BlogPost[] = [
       "transporter-indent-management-otif-india-placement-sla-guide",
       "commercial-vehicle-verification-india-bogus-trucks-fraud-prevention",
       "32-feet-container-truck-dimensions-payload-sxl-mxl-guide",
+      "truck-trip-profit-breakeven-emi-empty-return-broker-commission-india",
+      "commercial-fastag-kyv-blacklist-ulip-sim-gps-truck-tracking-2026",
     ],
     faqs: loadMarketplaceFaqs,
     sections: loadMarketplaceSections,
@@ -1024,6 +1037,8 @@ export const blogPosts: readonly BlogPost[] = [
       "spot-market-vs-dedicated-fleet-india",
       "epod-fastag-eway-bill-billing-india",
       "planning-industrial-shipments",
+      "lorry-receipt-bilty-format-carriage-by-road-act-gst-rule-54-3",
+      "eway-bill-validity-extension-odc-20km-180-day-rule-india",
     ],
     faqs: ftlVsPtlFaqs,
     sections: ftlVsPtlSections,
@@ -1106,8 +1121,10 @@ export const blogPosts: readonly BlogPost[] = [
       "truck-freight-rates-india-cost-rate-benchmarking-guide",
       "epod-fastag-eway-bill-billing-india",
       "5-hidden-cost-leaks-heavy-industrial-freight-tms-3pl-guide",
-      "diesel-surcharge-freight-contract-india",,
+      "diesel-surcharge-freight-contract-india",
       "ftl-vs-ptl-freight-services-india-cost-break-even-guide",
+      "lorry-receipt-bilty-format-carriage-by-road-act-gst-rule-54-3",
+      "commercial-fastag-kyv-blacklist-ulip-sim-gps-truck-tracking-2026",
     ],
     faqs: transitDamageFaqs,
     sections: transitDamageSections,
@@ -1175,6 +1192,7 @@ export const blogPosts: readonly BlogPost[] = [
       "odc-cargo-india-morth-hydraulic-trailer-route-survey-permits",
       "chemical-hazchem-transportation-india-peso-trem-tanker-safety",
       "container-trucking-logistics-india",
+      "truck-trip-profit-breakeven-emi-empty-return-broker-commission-india",
     ],
     faqs: railFaqs,
     sections: railSections,
@@ -1316,6 +1334,8 @@ export const blogPosts: readonly BlogPost[] = [
       "india-axle-load-gvw-limits-heavy-freight",
       "truck-freight-rates-india-cost-rate-benchmarking-guide",
       "spot-market-vs-dedicated-fleet-india",
+      "lorry-receipt-bilty-format-carriage-by-road-act-gst-rule-54-3",
+      "eway-bill-validity-extension-odc-20km-180-day-rule-india",
     ],
     faqs: hazchemFaqs,
     sections: hazchemSections,
@@ -1390,8 +1410,10 @@ export const blogPosts: readonly BlogPost[] = [
       "india-axle-load-gvw-limits-heavy-freight",
       "container-trucking-logistics-india",
       "spot-market-vs-dedicated-fleet-india",
-      "transit-damage-shortage-cargo-insurance-india-carrier-liability-guide",,
+      "transit-damage-shortage-cargo-insurance-india-carrier-liability-guide",
       "ftl-vs-ptl-freight-services-india-cost-break-even-guide",
+      "truck-trip-profit-breakeven-emi-empty-return-broker-commission-india",
+      "commercial-fastag-kyv-blacklist-ulip-sim-gps-truck-tracking-2026",
     ],
     faqs: freightRateFaqs,
     sections: freightRateSections,
@@ -1416,7 +1438,7 @@ export const blogPosts: readonly BlogPost[] = [
       "Plant queues and empty miles stay physical. The system should make them measurable.",
     ],
     midCtaAfterHeading: "How to evaluate before you buy",
-    relatedSlugs: ["tms-evaluation-guide-indian-manufacturers", "industrial-tms-control-stack-india", "epod-fastag-eway-bill-billing-india", "india-axle-load-gvw-limits-heavy-freight", "planning-industrial-shipments"],
+    relatedSlugs: ["tms-evaluation-guide-indian-manufacturers", "industrial-tms-control-stack-india", "epod-fastag-eway-bill-billing-india", "india-axle-load-gvw-limits-heavy-freight", "planning-industrial-shipments", "tms-software-pricing-india-2026-3-year-tco-comparison", "offline-local-ai-indian-logistics-bilty-ocr-rate-privacy-nan-c"],
     faqs: [
       {
         question: "Is GPS tracking the same as a TMS?",
@@ -1573,6 +1595,13 @@ export const blogPosts: readonly BlogPost[] = [
           "[ZAFTYS TMS](/zaftys-tms) · [ZAFTYS TMS Login](/login) · [TranZfort](https://www.tranzfort.com)",
         ],
       },
+      {
+        heading: "Free Tools, Platform & 2026 Related Guides",
+        paragraphs: [
+          "Move beyond map-pin GPS by testing browser-local dispatch tools first: generate compliant 3-copy consignment notes in our free [Online LR / Bilty PDF Maker](/free-tools/lr-bilty-generator) and check Part-B transit hours in the [e-Way Bill Validity Calculator](/free-tools/eway-bill-validity-calculator).",
+          "For full plant dispatch control, run [ZAFTYS TMS](/zaftys-tms) at a flat ₹2,999/month or ₹25,000/year for 5 seats ([Pricing](/pricing)) with One-Push Overflow to [TranZfort](/network/tranzfort) (0% commission, 20 free loads/day) and offline [NAN-C AI](/nan-c) for exception triage. Pair this guide with [Industrial TMS Control Stack](/blog/industrial-tms-control-stack-india), [TMS Evaluation Guide for Indian Manufacturers](/blog/tms-evaluation-guide-indian-manufacturers), and [TMS Software Pricing India 2026 (3-Year TCO)](/blog/tms-software-pricing-india-2026-3-year-tco-comparison).",
+        ],
+      },
     ],
     cta: { label: "Explore ZAFTYS TMS", to: "/zaftys-tms" },
   },
@@ -1612,6 +1641,7 @@ export const blogPosts: readonly BlogPost[] = [
       "planning-industrial-shipments",
       "spot-market-vs-dedicated-fleet-india",
       "transit-damage-shortage-cargo-insurance-india-carrier-liability-guide",
+      "odc-trailer-selection-flatbed-semi-low-bed-low-bed-hydraulic-india",
     ],
     faqs: [
       {
@@ -1776,6 +1806,13 @@ export const blogPosts: readonly BlogPost[] = [
           "[TranZfort](https://www.tranzfort.com) · [Steel & metals at ZAFTYS](/industries/steel-metals)",
         ],
       },
+      {
+        heading: "Free Tools, Fleet & 2026 Related Guides",
+        paragraphs: [
+          "Before staging a coil-well or flatbed trailer at the mill weighbridge, verify tandem/tridem axle group limits in our [India Axle Load & GVW Limit Calculator](/free-tools/axle-load-gvw-calculator) and benchmark dedicated flatbed lane economics in the [Truck Freight Rate & PTKM Calculator](/free-tools/freight-rate-calculator).",
+          "Charter coil-well flatbeds on [ZAFTYS Fleet](/fleet), contract primary steel-mill lanes via [ZAFTYS Contract Logistics](/logistics/contract-logistics), or manage mill dispatch and weighbridge slips in [ZAFTYS TMS](/zaftys-tms) (₹2,999/mo flat; see [Pricing](/pricing)). See also [India Axle Load Norms & GVW Limits](/blog/india-axle-load-gvw-limits-heavy-freight) and [ODC Trailer Selection: Flatbed, Semi-Low-Bed & Low-Bed](/blog/odc-trailer-selection-flatbed-semi-low-bed-low-bed-hydraulic-india).",
+        ],
+      },
     ],
     cta: { label: "Steel & metals logistics", to: "/industries/steel-metals" },
   },
@@ -1798,7 +1835,7 @@ export const blogPosts: readonly BlogPost[] = [
       "Share volume, packaging, and slot rules before the vehicle reaches the plant.",
     ],
     midCtaAfterHeading: "Break TAT into stages",
-    relatedSlugs: ["plant-detention-tat-yard-gate-india", "planning-industrial-shipments", "reduce-empty-return-trips", "india-axle-load-gvw-limits-heavy-freight"],
+    relatedSlugs: ["plant-detention-tat-yard-gate-india", "planning-industrial-shipments", "reduce-empty-return-trips", "india-axle-load-gvw-limits-heavy-freight", "truck-trip-profit-breakeven-emi-empty-return-broker-commission-india"],
     faqs: [
       {
         question: "What causes detention at cement plants?",
@@ -1954,6 +1991,13 @@ export const blogPosts: readonly BlogPost[] = [
           "[TranZfort](https://www.tranzfort.com) · [Cement logistics at ZAFTYS](/industries/cement)",
         ],
       },
+      {
+        heading: "Free Tools, Fleet & 2026 Related Guides",
+        paragraphs: [
+          "Quantify how packing-plant gate queues erode corridor margins using our [Truck Trip Profit & Margin Calculator](/free-tools/trip-profit-calculator), and check fly-ash bulker or tipper gross weight caps in the [India Axle Load & GVW Limit Calculator](/free-tools/axle-load-gvw-calculator).",
+          "Deploy dedicated cement and bulk fleets through [ZAFTYS Contract Logistics](/logistics/contract-logistics) and enforce 5-stage yard TAT timestamps inside [ZAFTYS TMS](/zaftys-tms) (₹2,999/mo for 5 seats; see [Pricing](/pricing)). Read our companion guides on [Plant Detention & Turnaround Time (TAT)](/blog/plant-detention-tat-yard-gate-india) and [5 Hidden Cost Leaks in Heavy Industrial Freight](/blog/5-hidden-cost-leaks-heavy-industrial-freight-tms-3pl-guide).",
+        ],
+      },
     ],
     cta: { label: "Cement & construction logistics", to: "/industries/cement" },
   },
@@ -1976,7 +2020,7 @@ export const blogPosts: readonly BlogPost[] = [
       "Scale with a corridor plan and TranZfort overflow, not a new vendor every peak week.",
     ],
     midCtaAfterHeading: "One-page checklist (use before every industrial booking)",
-    relatedSlugs: ["spot-market-vs-dedicated-fleet-india", "reduce-empty-return-trips", "plant-detention-tat-yard-gate-india", "tms-for-heavy-haul", "ftl-vs-ptl-freight-services-india-cost-break-even-guide"],
+    relatedSlugs: ["spot-market-vs-dedicated-fleet-india", "reduce-empty-return-trips", "plant-detention-tat-yard-gate-india", "tms-for-heavy-haul", "ftl-vs-ptl-freight-services-india-cost-break-even-guide", "32-feet-container-truck-dimensions-payload-sxl-mxl-guide", "lorry-receipt-bilty-format-carriage-by-road-act-gst-rule-54-3"],
     faqs: [
       {
         question: "What should be confirmed before requesting a truck?",
@@ -2133,6 +2177,13 @@ export const blogPosts: readonly BlogPost[] = [
           "[TranZfort](https://www.tranzfort.com) · [ZAFTYS services](/logistics) · [ZAFTYS TMS](/zaftys-tms) · [Fleet](/fleet)",
         ],
       },
+      {
+        heading: "Free Tools, Fleet & 2026 Related Guides",
+        paragraphs: [
+          "Before confirming a vehicle at the loading bay, match cargo CFT/CBM to vehicle body in the [32ft Container & Truck Load Calculator](/free-tools/32ft-container-load-calculator) and confirm legal net payload in the [India Axle Load & GVW Limit Calculator](/free-tools/axle-load-gvw-calculator).",
+          "Access LCVs to multi-axle trailers on [ZAFTYS Fleet](/fleet), schedule factory dispatch windows in [ZAFTYS TMS](/zaftys-tms) (flat ₹2,999/mo; see [Pricing](/pricing)), and source verified overflow capacity at 0% commission on [TranZfort](/network/tranzfort). Related 2026 guides: [32-Foot Container Trucks: SXL vs MXL](/blog/32-feet-container-truck-dimensions-payload-sxl-mxl-guide) and [Transporter Indent Management & OTIF](/blog/transporter-indent-management-otif-india-placement-sla-guide).",
+        ],
+      },
     ],
     cta: { label: "Industrial freight", to: "/logistics/industrial-freight" },
   },
@@ -2155,7 +2206,7 @@ export const blogPosts: readonly BlogPost[] = [
       "Pair lanes, match body type on the return, and use TranZfort when cover is missing.",
     ],
     midCtaAfterHeading: "What you can do this month",
-    relatedSlugs: ["spot-market-vs-dedicated-fleet-india", "container-trucking-logistics-india", "planning-industrial-shipments", "epod-fastag-eway-bill-billing-india"],
+    relatedSlugs: ["spot-market-vs-dedicated-fleet-india", "container-trucking-logistics-india", "planning-industrial-shipments", "epod-fastag-eway-bill-billing-india", "truck-trip-profit-breakeven-emi-empty-return-broker-commission-india"],
     faqs: [
       {
         question: "What causes empty return trips on industrial FTL?",
@@ -2284,6 +2335,13 @@ export const blogPosts: readonly BlogPost[] = [
           "[TranZfort](https://www.tranzfort.com) · [TranZfort marketplace](/network/tranzfort) · [ZAFTYS TMS](/zaftys-tms)",
         ],
       },
+      {
+        heading: "Free Tools, Backhaul & 2026 Related Guides",
+        paragraphs: [
+          "Measure the true P&L drag of empty deadhead kilometres with our [Truck Trip Profit & Margin Calculator](/free-tools/trip-profit-calculator) and model round-trip breakeven ₹/km in the [Truck Freight Rate & PTKM Calculator](/free-tools/freight-rate-calculator).",
+          "Eliminate return-leg broker spreads by booking direct 0%-commission backhaul loads on [TranZfort](/network/tranzfort) (20 free loads/day, built-in offline [NAN-C AI](/nan-c)) or partnering on balanced corridors via [ZAFTYS Contract Logistics](/logistics/contract-logistics). Read [Truck Trip Profit & Breakeven Arithmetic 2026](/blog/truck-trip-profit-breakeven-emi-empty-return-broker-commission-india) and [Container Trucking in India](/blog/container-trucking-logistics-india).",
+        ],
+      },
     ],
     cta: { label: "Open TranZfort", to: "/network/tranzfort" },
   },
@@ -2320,6 +2378,8 @@ export const blogPosts: readonly BlogPost[] = [
       "plant-detention-tat-yard-gate-india",
       "industrial-tms-control-stack-india",
       "spot-market-vs-dedicated-fleet-india",
+      "tms-software-pricing-india-2026-3-year-tco-comparison",
+      "offline-local-ai-indian-logistics-bilty-ocr-rate-privacy-nan-c",
     ],
     faqs: [
       {
@@ -2484,6 +2544,13 @@ export const blogPosts: readonly BlogPost[] = [
           "[ZAFTYS TMS](/zaftys-tms) · [TranZfort](https://www.tranzfort.com) · [industrial TMS control stack](/blog/industrial-tms-control-stack-india) · [planning commercial shipments](/blog/planning-industrial-shipments)",
         ],
       },
+      {
+        heading: "Free Tools, Platform Pricing & 2026 Related Guides",
+        paragraphs: [
+          "Benchmark software ROI against your fleet's per-tonne-km baseline in the [Truck Freight Rate & PTKM Calculator](/free-tools/freight-rate-calculator) before scoring vendor RFPs.",
+          "Compare legacy per-trip SaaS against [ZAFTYS TMS](/zaftys-tms) at a flat ₹2,999/month or ₹25,000/year for 5 seats (0% per-trip fees, One-Push Overflow to [TranZfort](/network/tranzfort), and built-in offline [NAN-C AI](/nan-c) on 4-12GB RAM hardware; see [Pricing](/pricing)). Read [TMS Software Pricing India 2026 (3-Year TCO)](/blog/tms-software-pricing-india-2026-3-year-tco-comparison) and [Offline Local AI vs Cloud APIs (NAN-C)](/blog/offline-local-ai-indian-logistics-bilty-ocr-rate-privacy-nan-c).",
+        ],
+      },
     ],
     cta: { label: "Explore ZAFTYS TMS", to: "/zaftys-tms" },
   },
@@ -2531,6 +2598,8 @@ export const blogPosts: readonly BlogPost[] = [
       "container-trucking-logistics-india",
       "planning-industrial-shipments",
       "tms-evaluation-guide-indian-manufacturers",
+      "odc-trailer-selection-flatbed-semi-low-bed-low-bed-hydraulic-india",
+      "odc-route-survey-civil-work-power-shutdown-state-pwd-permits-india",
     ],
     faqs: [
       {
@@ -2675,6 +2744,13 @@ export const blogPosts: readonly BlogPost[] = [
           "[ZAFTYS TMS](/zaftys-tms) · [steel coil transport](/blog/steel-coil-transport-basics) · [TMS evaluation guide](/blog/tms-evaluation-guide-indian-manufacturers)",
         ],
       },
+      {
+        heading: "Free Tools, Fleet & 2026 ODC Companion Guides",
+        paragraphs: [
+          "Verify legal GVW and axle group caps from 6-wheeler rigids to 18-wheeler trailers in our [India Axle Load & GVW Limit Calculator](/free-tools/axle-load-gvw-calculator), and screen over-dimensional dimensions in the [MoRTH ODC Permit & Trailer Matcher](/free-tools/odc-permit-trailer-matcher).",
+          "Lock weighbridge tickets to RC GVW caps inside [ZAFTYS TMS](/zaftys-tms) ([Pricing](/pricing)) or charter high-payload multi-axle rigs from [ZAFTYS Fleet](/fleet). For heavy project moves, see [ODC Trailer Selection: Flatbed, Semi-Low & Modular Hydraulic](/blog/odc-trailer-selection-flatbed-semi-low-bed-low-bed-hydraulic-india) and [ODC Route Survey & State PWD Permits](/blog/odc-route-survey-civil-work-power-shutdown-state-pwd-permits-india).",
+        ],
+      },
     ],
     cta: { label: "Industrial freight", to: "/logistics/industrial-freight" },
   },
@@ -2713,8 +2789,10 @@ export const blogPosts: readonly BlogPost[] = [
       "reduce-empty-return-trips",
       "tms-evaluation-guide-indian-manufacturers",
       "planning-industrial-shipments",
-      "transit-damage-shortage-cargo-insurance-india-carrier-liability-guide",,
+      "transit-damage-shortage-cargo-insurance-india-carrier-liability-guide",
       "ftl-vs-ptl-freight-services-india-cost-break-even-guide",
+      "freight-procurement-strategy-india-marketplace-managed-transport-dedicated-fleet",
+      "truck-trip-profit-breakeven-emi-empty-return-broker-commission-india",
     ],
     faqs: [
       {
@@ -2917,6 +2995,13 @@ export const blogPosts: readonly BlogPost[] = [
           "[ZAFTYS TMS](/zaftys-tms) · [TranZfort](/network/tranzfort) · [reduce empty return trips](/blog/reduce-empty-return-trips)",
         ],
       },
+      {
+        heading: "Free Tools, Capacity & 2026 Related Guides",
+        paragraphs: [
+          "Model dedicated fleet fixed monthly cost against spot market spend in the [Truck Trip Profit & Margin Calculator](/free-tools/trip-profit-calculator) and [Truck Freight Rate & PTKM Calculator](/free-tools/freight-rate-calculator).",
+          "Contract guaranteed SLA capacity via [ZAFTYS Contract Logistics](/logistics/contract-logistics) and [Dedicated Fleet](/logistics/dedicated-fleet), while routing month-end surge loads at 0% commission on [TranZfort](/network/tranzfort) from [ZAFTYS TMS](/zaftys-tms) ([Pricing](/pricing)). Read [Freight Procurement Strategy in India](/blog/freight-procurement-strategy-india-marketplace-managed-transport-dedicated-fleet) and [Transporter Indent Management & OTIF](/blog/transporter-indent-management-otif-india-placement-sla-guide).",
+        ],
+      },
     ],
     cta: { label: "Dedicated fleet", to: "/logistics/dedicated-fleet" },
   },
@@ -2955,6 +3040,7 @@ export const blogPosts: readonly BlogPost[] = [
       "epod-fastag-eway-bill-billing-india",
       "industrial-tms-control-stack-india",
       "india-axle-load-gvw-limits-heavy-freight",
+      "dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan",
     ],
     faqs: [
       {
@@ -3150,6 +3236,13 @@ export const blogPosts: readonly BlogPost[] = [
           "[ZAFTYS TMS](/zaftys-tms) · [industrial TMS control stack](/blog/industrial-tms-control-stack-india) · [TMS evaluation guide](/blog/tms-evaluation-guide-indian-manufacturers)",
         ],
       },
+      {
+        heading: "Free Tools, Yard Control & 2026 Related Guides",
+        paragraphs: [
+          "Calculate how daily truck detention erodes corridor margins using our [Truck Trip Profit & Margin Calculator](/free-tools/trip-profit-calculator).",
+          "Automate 5-stage yard TAT timestamps inside [ZAFTYS TMS](/zaftys-tms) (flat ₹2,999/mo; see [Pricing](/pricing)) with offline [NAN-C AI](/nan-c) gate/weighbridge OCR, or enforce SLA-backed yard turnaround via [ZAFTYS Contract Logistics](/logistics/contract-logistics). Related 2026 guides: [5 Hidden Cost Leaks in Heavy Industrial Freight](/blog/5-hidden-cost-leaks-heavy-industrial-freight-tms-3pl-guide) and [Dual-Ledger Transport Accounting](/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan).",
+        ],
+      },
     ],
     cta: { label: "Manufacturing logistics", to: "/industries/manufacturing" },
   },
@@ -3190,6 +3283,8 @@ export const blogPosts: readonly BlogPost[] = [
       "planning-industrial-shipments",
       "fastag-mlff-gnss-tolling-india-freight",
       "transit-damage-shortage-cargo-insurance-india-carrier-liability-guide",
+      "lorry-receipt-bilty-format-carriage-by-road-act-gst-rule-54-3",
+      "commercial-fastag-kyv-blacklist-ulip-sim-gps-truck-tracking-2026",
     ],
     faqs: [
       {
@@ -3402,6 +3497,13 @@ export const blogPosts: readonly BlogPost[] = [
           "[ZAFTYS TMS](/zaftys-tms) · [industrial TMS control stack](/blog/industrial-tms-control-stack-india) · [TMS evaluation guide](/blog/tms-evaluation-guide-indian-manufacturers)",
         ],
       },
+      {
+        heading: "Free Tools, Billing Automation & 2026 Related Guides",
+        paragraphs: [
+          "Generate print-ready 3-copy consignment notes in our free [Online LR / Bilty PDF Maker](/free-tools/lr-bilty-generator) and check Part-B transit days before dispatch in the [e-Way Bill Validity Calculator](/free-tools/eway-bill-validity-calculator).",
+          "Run 3-way match (PO, LR/ePOD, FASTag/IRN) in [ZAFTYS TMS](/zaftys-tms) (₹2,999/mo flat; see [Pricing](/pricing)) with local [NAN-C AI](/nan-c) Bilty and POD OCR. Read our 2026 companion guides: [e-Way Bill Validity & Extension (20 km vs 200 km, 180-Day Rule)](/blog/eway-bill-validity-extension-odc-20km-180-day-rule-india), [Lorry Receipt (LR / Bilty) Compliance & Rule 54(3)](/blog/lorry-receipt-bilty-format-carriage-by-road-act-gst-rule-54-3), and [Commercial FASTag KYV & ULIP Tracking](/blog/commercial-fastag-kyv-blacklist-ulip-sim-gps-truck-tracking-2026).",
+        ],
+      },
     ],
     cta: { label: "Explore ZAFTYS TMS", to: "/zaftys-tms" },
   },
@@ -3461,6 +3563,8 @@ export const blogPosts: readonly BlogPost[] = [
       "india-axle-load-gvw-limits-heavy-freight",
       "reduce-empty-return-trips",
       "spot-market-vs-dedicated-fleet-india",
+      "32-feet-container-truck-dimensions-payload-sxl-mxl-guide",
+      "truck-trip-profit-breakeven-emi-empty-return-broker-commission-india",
     ],
     faqs: [
       {
@@ -3704,6 +3808,13 @@ export const blogPosts: readonly BlogPost[] = [
         ],
         exhibits: containerIndiaExhibits["What good programs tend to show"],
       },
+      {
+        heading: "Free Tools, Port Chassis & 2026 Related Guides",
+        paragraphs: [
+          "Plan 20ft, 40ft HQ, and 32ft container CFT/weight limits in the [32ft Container & Truck Load Calculator](/free-tools/32ft-container-load-calculator), and compute port round-trip breakeven rates in our [Truck Trip Profit & Margin Calculator](/free-tools/trip-profit-calculator).",
+          "Deploy dedicated skeletal port chassis via [ZAFTYS Fleet](/fleet) and [Container Transportation](/logistics/container-transportation), and match Mundra and JNPA return loads at 0% commission on [TranZfort](/network/tranzfort) ([ZAFTYS TMS Pricing](/pricing)). See also [32-Foot Container Trucks: SXL vs MXL](/blog/32-feet-container-truck-dimensions-payload-sxl-mxl-guide) and [Truck Trip Profit & Breakeven Arithmetic](/blog/truck-trip-profit-breakeven-emi-empty-return-broker-commission-india).",
+        ],
+      },
     ],
     cta: { label: "Port and container road", to: "/industries/container-transport" },
   },
@@ -3765,6 +3876,8 @@ export const blogPosts: readonly BlogPost[] = [
       "india-axle-load-gvw-limits-heavy-freight",
       "plant-detention-tat-yard-gate-india",
       "epod-fastag-eway-bill-billing-india",
+      "dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan",
+      "tms-software-pricing-india-2026-3-year-tco-comparison",
     ],
     faqs: [
       {
@@ -3836,7 +3949,7 @@ export const blogPosts: readonly BlogPost[] = [
         question: "Where do ULIP and Vahan fit?",
         answer:
           "ULIP can expose vehicle and licence data to onboarded applications. Useful at the gate when your agreements are live - not a free public lookup.",
-      },,
+      },
       {
         question: "What is a weighbridge lock in a TMS?",
         answer:
@@ -4054,6 +4167,13 @@ export const blogPosts: readonly BlogPost[] = [
         ],
         exhibits: tmsControlStackExhibits["What to do next"],
       },
+      {
+        heading: "Free Tools, Print Studio & 2026 Related Guides",
+        paragraphs: [
+          "Test the document and compliance layer immediately with our [Online LR / Bilty PDF Maker](/free-tools/lr-bilty-generator) and [e-Way Bill Validity Calculator](/free-tools/eway-bill-validity-calculator).",
+          "Implement the full Gate-to-Pay control stack in [ZAFTYS TMS](/zaftys-tms) at a flat ₹2,999/month or ₹25,000/year for 5 seats ([Pricing](/pricing)), including the A4/3-inch Thermal [Documents Studio](/documents) and offline [NAN-C AI](/nan-c) for 4-12GB RAM hardware. Pair this architecture with [Dual-Ledger Transport Accounting](/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan) and [TMS Software Pricing India 2026 (3-Year TCO)](/blog/tms-software-pricing-india-2026-3-year-tco-comparison).",
+        ],
+      },
     ],
     cta: { label: "Explore ZAFTYS TMS", to: "/zaftys-tms" },
   },
@@ -4126,9 +4246,11 @@ export const blogPosts: readonly BlogPost[] = [
       "plant-detention-tat-yard-gate-india",
       "india-axle-load-gvw-limits-heavy-freight",
       "epod-fastag-eway-bill-billing-india",
-      "fastag-mlff-gnss-tolling-india-freight",,
-      "transit-damage-shortage-cargo-insurance-india-carrier-liability-guide",,
+      "fastag-mlff-gnss-tolling-india-freight",
+      "transit-damage-shortage-cargo-insurance-india-carrier-liability-guide",
       "ftl-vs-ptl-freight-services-india-cost-break-even-guide",
+      "dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan",
+      "tms-software-pricing-india-2026-3-year-tco-comparison",
     ],
     faqs: [
       {
@@ -4441,6 +4563,13 @@ export const blogPosts: readonly BlogPost[] = [
         exhibits:
           costLeaksExhibits["The Master 25-Point Industrial Freight Scorecard"],
       },
+      {
+        heading: "Free Tools, AI Audit & 2026 Related Guides",
+        paragraphs: [
+          "Audit plant detention and deadhead leakage in the [Truck Trip Profit & Margin Calculator](/free-tools/trip-profit-calculator) and prevent weighbridge overload fines in the [India Axle Load & GVW Limit Calculator](/free-tools/axle-load-gvw-calculator).",
+          "Plug these 5 cost leaks with [ZAFTYS Contract Logistics](/logistics/contract-logistics) and [ZAFTYS TMS](/zaftys-tms) (₹2,999/mo flat; [Pricing](/pricing)), backed by offline [NAN-C AI](/nan-c) to catch weighbridge and shortage variances at the gate. Read [Dual-Ledger Transport Accounting](/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan) and [TMS Software Pricing India 2026](/blog/tms-software-pricing-india-2026-3-year-tco-comparison).",
+        ],
+      },
     ],
     cta: { label: "Explore ZAFTYS Logistics & TMS", to: "/logistics" },
   },
@@ -4511,8 +4640,10 @@ export const blogPosts: readonly BlogPost[] = [
       "container-trucking-logistics-india",
       "reduce-empty-return-trips",
       "epod-fastag-eway-bill-billing-india",
-      "fastag-mlff-gnss-tolling-india-freight",,
+      "fastag-mlff-gnss-tolling-india-freight",
       "transit-damage-shortage-cargo-insurance-india-carrier-liability-guide",
+      "tds-on-freight-section-393-194c-10-truck-declaration-fy-2026-27",
+      "truck-trip-profit-breakeven-emi-empty-return-broker-commission-india",
     ],
     faqs: [
       {
@@ -4715,6 +4846,13 @@ export const blogPosts: readonly BlogPost[] = [
         ],
         exhibits: dieselClauseExhibits["Nineteen checks before you sign"],
       },
+      {
+        heading: "Free Tools, Contract Indexing & 2026 Related Guides",
+        paragraphs: [
+          "Run upward fuel escalations or downward negative freight adjustments with a copyable contract clause in our [Diesel Escalation & Negative Adjustment Calculator](/free-tools/diesel-escalation-calculator), and rebuild base lane rates in the [Truck Freight Rate & PTKM Calculator](/free-tools/freight-rate-calculator).",
+          "Manage indexed rate cards inside [ZAFTYS TMS](/zaftys-tms) ([Pricing](/pricing)), contract dedicated corridors via [ZAFTYS Contract Logistics](/logistics/contract-logistics), or check live spot lane benchmarks on [TranZfort](/network/tranzfort). Related 2026 guides: [TDS on Freight (Section 194C to 393, FY 2026-27)](/blog/tds-on-freight-section-393-194c-10-truck-declaration-fy-2026-27) and [Truck Trip Profit & Breakeven Arithmetic](/blog/truck-trip-profit-breakeven-emi-empty-return-broker-commission-india).",
+        ],
+      },
     ],
     cta: { label: "Explore contract logistics", to: "/logistics/contract-logistics" },
   },
@@ -4776,6 +4914,7 @@ export const blogPosts: readonly BlogPost[] = [
       "india-axle-load-gvw-limits-heavy-freight",
       "5-hidden-cost-leaks-heavy-industrial-freight-tms-3pl-guide",
       "industrial-tms-control-stack-india",
+      "commercial-fastag-kyv-blacklist-ulip-sim-gps-truck-tracking-2026",
     ],
     faqs: [
       {
@@ -4893,6 +5032,13 @@ export const blogPosts: readonly BlogPost[] = [
           "A freight desk does not need a satellite story to tighten toll. It needs the right tag, the right class, a debit that names the place, and a contract line that keeps toll out of diesel. Fit the clause to the system billing the truck this month.",
         ],
         exhibits: tollGnssExhibits["Twenty checks: do now, wait, and do not sign"],
+      },
+      {
+        heading: "Free Tools, ULIP Sync & 2026 Related Guides",
+        paragraphs: [
+          "Factor highway FASTag toll burden into corridor bids with the [Truck Freight Rate & PTKM Calculator](/free-tools/freight-rate-calculator) and check net trip margin impact in the [Truck Trip Profit & Margin Calculator](/free-tools/trip-profit-calculator).",
+          "Sync FASTag plaza crossings and ULIP VAHAN telemetry directly to trip ledgers via [ZAFTYS Tracking](/zaftys-tms/tracking) and [Logistics APIs](/zaftys-tms/apis) ([Pricing](/pricing)), or hire FASTag-active trucks at 0% commission on [TranZfort](/network/tranzfort). Read our 2026 companion guide: [Commercial FASTag KYV Blacklist, Private Pass Exclusion & ULIP Tracking](/blog/commercial-fastag-kyv-blacklist-ulip-sim-gps-truck-tracking-2026).",
+        ],
       },
     ],
     cta: { label: "Explore ZAFTYS TMS", to: "/zaftys-tms" },

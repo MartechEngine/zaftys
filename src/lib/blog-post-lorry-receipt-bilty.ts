@@ -86,7 +86,7 @@ export const lrBiltySections: readonly BlogSection[] = [
   {
     heading: "Eight-step compliant LR / Bilty dispatch checklist",
     paragraphs: [
-      "Standardize every booking counter with the 8-step SOP below. Pair your LR with valid Part-B timing via our [e-Way Bill Validity Calculator](/free-tools/eway-bill-validity-calculator), and source KYC-verified trucks on [TranZfort](/network/tranzfort) when overflow capacity is needed.",
+      "Standardize every booking counter with the 8-step SOP below. Pair your LR with valid Part-B timing via our [e-Way Bill Validity Calculator](/free-tools/eway-bill-validity-calculator), digitize handwritten LR copies offline with [NAN-C AI](/nan-c) (4-12GB RAM, ₹0 token burn), and source KYC-verified trucks on [TranZfort](/network/tranzfort) when overflow capacity is needed.",
     ],
     exhibits: lrBiltyExhibits["Eight-step compliant LR / Bilty dispatch checklist"],
   },
