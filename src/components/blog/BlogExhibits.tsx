@@ -1,6 +1,6 @@
 /** Blog exhibits for Basics and Deep-researched templates. */
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
+import { Check, Copy, Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
 import type { BlogExhibit } from "@/lib/blog-data";
 import { zaftysViz } from "@/lib/blog-exhibits-tms-eval";
 import { cn } from "@/lib/utils";
@@ -466,6 +466,65 @@ function ZoomableExhibitImage({
   );
 }
 
+function CopyableCalloutItem({
+  title,
+  body,
+  copyText,
+  copyLabel,
+}: {
+  title: string;
+  body: string;
+  copyText: string;
+  copyLabel?: string;
+}) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(copyText);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = copyText;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    }
+  };
+
+  return (
+    <div className="rounded-xl border border-navy/20 bg-white p-4 sm:p-5">
+      <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <h3 className="font-heading text-sm font-bold normal-case tracking-normal text-navy">
+          {title}
+        </h3>
+        <button
+          type="button"
+          onClick={handleCopy}
+          className={cn(
+            "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors",
+            copied
+              ? "border-emerald-500/60 bg-emerald-600 text-white"
+              : "border-slate-700 bg-slate-900 text-slate-100 hover:bg-slate-800",
+          )}
+        >
+          {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+          <span>{copied ? "✓ Copied to Clipboard!" : (copyLabel ?? "Copy Template")}</span>
+        </button>
+      </div>
+      <div className="relative rounded-lg border border-slate-700 bg-slate-900 p-4 font-mono text-sm leading-relaxed text-slate-100 whitespace-pre-wrap">
+        {body}
+      </div>
+    </div>
+  );
+}
+
 export function BlogExhibitBlock({ exhibit }: { exhibit: BlogExhibit }) {
   if (exhibit.kind === "donut") {
     return (
@@ -683,6 +742,17 @@ export function BlogExhibitBlock({ exhibit }: { exhibit: BlogExhibit }) {
       <FigureChrome caption={exhibit.caption} source={exhibit.source}>
         <div className={exhibitGridClass(exhibit.items.length).replace("gap-3", "gap-4")}>
           {exhibit.items.map((item) => {
+            if (item.copyText) {
+              return (
+                <CopyableCalloutItem
+                  key={item.title}
+                  title={item.title}
+                  body={item.body}
+                  copyText={item.copyText}
+                  copyLabel={item.copyLabel}
+                />
+              );
+            }
             const tone = item.tone ?? "navy";
             return (
               <div key={item.title} className={`rounded-xl border p-5 ${toneBorder[tone]}`}>

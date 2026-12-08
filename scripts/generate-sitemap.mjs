@@ -163,12 +163,28 @@ const staticUrls = [
   { path: "/legal-notice", priority: "0.3", changefreq: "yearly", lastmod: today },
 ];
 
-const blogUrls = blogPostUrls().map((p) => ({
-  path: `/blog/${p.slug}`,
-  priority: "0.7",
-  changefreq: "monthly",
-  lastmod: p.lastmod,
-}));
+const NEW_BLOG_SLUGS = new Set([
+  "eway-bill-validity-extension-odc-20km-180-day-rule-india",
+  "odc-route-survey-civil-work-power-shutdown-state-pwd-permits-india",
+  "odc-trailer-selection-flatbed-semi-low-bed-low-bed-hydraulic-india",
+  "lorry-receipt-bilty-format-carriage-by-road-act-gst-rule-54-3",
+  "tds-on-freight-section-393-194c-10-truck-declaration-fy-2026-27",
+  "dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan",
+  "truck-trip-profit-breakeven-emi-empty-return-broker-commission-india",
+  "tms-software-pricing-india-2026-3-year-tco-comparison",
+  "offline-local-ai-indian-logistics-bilty-ocr-rate-privacy-nan-c",
+  "commercial-fastag-kyv-blacklist-ulip-sim-gps-truck-tracking-2026",
+]);
+
+const blogUrls = blogPostUrls().map((p) => {
+  const isNew = NEW_BLOG_SLUGS.has(p.slug);
+  return {
+    path: `/blog/${p.slug}`,
+    priority: isNew ? "0.8" : "0.7",
+    changefreq: isNew ? "weekly" : "monthly",
+    lastmod: isNew ? today : p.lastmod,
+  };
+});
 
 const marketReportUrls = reportUrls().map((p) => ({
   path: `/reports/${p.slug}`,

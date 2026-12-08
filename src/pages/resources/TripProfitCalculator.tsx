@@ -201,6 +201,7 @@ export default function TripProfitCalculator() {
         },
       ]}
       relatedLinks={[
+        { label: "Guide: How to Calculate Truck Breakeven ₹/km and Cut Brokerage Losses", to: "/blog/truck-trip-profit-breakeven-emi-empty-return-broker-commission-india", kind: "Guide" },
         { label: "Free Truck Load Apps & Marketplaces Guide", to: "/blog/online-truck-load-marketplaces-india-freight-apps-guide", kind: "Guide" },
         { label: "How to Reduce Empty Return Trips", to: "/blog/reduce-empty-return-trips", kind: "Guide" },
         { label: "Truck Freight Rate & PTKM Calculator", to: paths.tools.freightRateCalculator, kind: "Tool" },

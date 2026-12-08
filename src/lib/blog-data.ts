@@ -265,7 +265,13 @@ export type BlogExhibit =
       kind: "callout";
       caption: string;
       source?: string;
-      items: readonly { title: string; body: string; tone?: "navy" | "teal" | "warm" }[];
+      items: readonly {
+        title: string;
+        body: string;
+        tone?: "navy" | "teal" | "warm";
+        copyText?: string;
+        copyLabel?: string;
+      }[];
     }
   | {
       kind: "flow";
@@ -1242,6 +1248,8 @@ export const blogPosts: readonly BlogPost[] = [
     ],
     relatedSlugs: [
       "eway-bill-validity-extension-odc-20km-180-day-rule-india",
+      "odc-route-survey-civil-work-power-shutdown-state-pwd-permits-india",
+      "odc-trailer-selection-flatbed-semi-low-bed-low-bed-hydraulic-india",
       "chemical-hazchem-transportation-india-peso-trem-tanker-safety",
       "india-axle-load-gvw-limits-heavy-freight",
       "rail-rakes-vs-road-ftl-india-dedicated-freight-corridor",
@@ -4982,8 +4990,8 @@ export const blogPosts: readonly BlogPost[] = [
     },
     category: "operations",
     tags: ["ODC Route Survey", "MoRTH ODC Portal", "State PWD Permit", "Railway OHE Shutdown", "Section 194(1A)", "Project Cargo", "India"],
-    publishedAt: "2026-12-07",
-    updatedAt: "2026-12-07",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     author: "ZAFTYS Operations & Supply Chain Research",
     template: "deep-research",
     subtitle: "morth-owc.nic.in nomination - State PWD last 20 km - DISCOM & 25 kV OHE blocks - Sec 194(1A)",
@@ -5044,8 +5052,8 @@ export const blogPosts: readonly BlogPost[] = [
     },
     category: "operations",
     tags: ["ODC Trailer", "Low-Bed Trailer", "Semi-Low-Bed", "Hydraulic Modular", "Deck Height", "Heavy Machinery", "India"],
-    publishedAt: "2026-12-07",
-    updatedAt: "2026-12-07",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     author: "ZAFTYS Operations & Supply Chain Research",
     template: "deep-research",
     subtitle: "Loaded-envelope arithmetic - ROB clearance - Tare weight multiplier - Ground clearance - CoG & rigging",
@@ -5099,8 +5107,8 @@ export const blogPosts: readonly BlogPost[] = [
     },
     category: "operations",
     tags: ["Lorry Receipt", "Bilty Format", "GST Rule 54(3)", "Carriage by Road Act 2007", "Thermal Bilty", "GTA", "India"],
-    publishedAt: "2026-12-07",
-    updatedAt: "2026-12-07",
+    publishedAt: "2026-12-06",
+    updatedAt: "2026-12-06",
     author: "ZAFTYS Operations & Supply Chain Research",
     template: "deep-research",
     subtitle: "Form 8 triplicate - CGST Rule 54(3) 10 fields - Owner vs Carrier Risk - Paid / To Pay / TBB - A4 & Thermal",
@@ -5154,8 +5162,8 @@ export const blogPosts: readonly BlogPost[] = [
     },
     category: "operations",
     tags: ["TDS on Freight", "Section 393", "Section 194C", "10 Truck Declaration", "Form 140", "Income Tax Act 2025", "India"],
-    publishedAt: "2026-12-07",
-    updatedAt: "2026-12-07",
+    publishedAt: "2026-12-06",
+    updatedAt: "2026-12-06",
     author: "ZAFTYS Operations & Supply Chain Research",
     template: "deep-research",
     subtitle: "Sec 194C -> Sec 393 - Sec 393(4) 10-truck form - Form 140 - GST exclusion - Copyable FY 2026-27 template",
@@ -5209,8 +5217,8 @@ export const blogPosts: readonly BlogPost[] = [
     },
     category: "operations",
     tags: ["Transport Accounting", "Truck Hire Challan", "Dual Ledger", "Tally Connector", "POD Balance", "ZAFTYS TMS", "India"],
-    publishedAt: "2026-12-07",
-    updatedAt: "2026-12-07",
+    publishedAt: "2026-12-03",
+    updatedAt: "2026-12-03",
     author: "ZAFTYS Operations & Supply Chain Research",
     template: "deep-research",
     subtitle: "Party Freight Bill vs Truck Hire Challan - Petrol-pump diesel slips - POD-gated balance - Tally sync",
@@ -5264,8 +5272,8 @@ export const blogPosts: readonly BlogPost[] = [
     },
     category: "operations",
     tags: ["Truck Trip Profit", "Breakeven Cost per km", "Empty Return", "Broker Commission", "32ft MXL", "TranZfort", "India"],
-    publishedAt: "2026-12-07",
-    updatedAt: "2026-12-07",
+    publishedAt: "2026-12-04",
+    updatedAt: "2026-12-04",
     author: "ZAFTYS Operations & Supply Chain Research",
     template: "deep-research",
     subtitle: "Standing EMI burn - 19ft / 32ft SXL / MXL / 40ft cost floor - 15-30% deadhead - 0% commission TranZfort",
@@ -5319,8 +5327,8 @@ export const blogPosts: readonly BlogPost[] = [
     },
     category: "tms",
     tags: ["TMS Pricing India", "Fleet Software Cost", "3 Year TCO", "ZAFTYS TMS", "Transport ERP", "2026"],
-    publishedAt: "2026-12-07",
-    updatedAt: "2026-12-07",
+    publishedAt: "2026-12-03",
+    updatedAt: "2026-12-03",
     author: "ZAFTYS Operations & Supply Chain Research",
     template: "deep-research",
     subtitle: "Per-vehicle SaaS vs Per-LR fees vs Custom SQL vs Flat ₹25,000/yr org pricing - 36-month TCO",
@@ -5374,8 +5382,8 @@ export const blogPosts: readonly BlogPost[] = [
     },
     category: "technology",
     tags: ["Offline AI", "NAN-C AI", "Bilty OCR", "Local LLM", "BYOK", "Data Privacy", "Indian Logistics"],
-    publishedAt: "2026-12-07",
-    updatedAt: "2026-12-07",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     author: "ZAFTYS Operations & Supply Chain Research",
     template: "deep-research",
     subtitle: "4GB-12GB RAM local baseline - WhatsApp indent parsing - Bilty OCR - BYOK & Pricing Fairness Guarantee",
@@ -5429,8 +5437,8 @@ export const blogPosts: readonly BlogPost[] = [
     },
     category: "operations",
     tags: ["Commercial FASTag", "FASTag KYV 2026", "ULIP API", "VAHAN SARATHI", "1.25x UPI Penalty", "Truck Tracking", "India"],
-    publishedAt: "2026-12-07",
-    updatedAt: "2026-12-07",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     author: "ZAFTYS Operations & Supply Chain Research",
     template: "deep-research",
     subtitle: "Private pass exclusion - Loose-tag blacklisting - 2x cash / 1.25x UPI - ULIP goulip.in - SIM vs GPS",

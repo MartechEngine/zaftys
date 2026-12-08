@@ -167,6 +167,7 @@ export default function EwayBillValidityCalculator() {
         },
       ]}
       relatedLinks={[
+        { label: "Guide: Managing the 20 km/Day ODC Rule & 8-Hour Extension Window", to: "/blog/eway-bill-validity-extension-odc-20km-180-day-rule-india", kind: "Guide" },
         { label: "ePOD, FASTag & e-Way Bill Compliance Guide", to: "/blog/epod-fastag-eway-bill-billing-india", kind: "Guide" },
         { label: "MoRTH ODC Guidelines & Permits Guide", to: "/blog/odc-cargo-india-morth-hydraulic-trailer-route-survey-permits", kind: "Guide" },
         { label: "Free Online LR / Bilty PDF Maker", to: paths.tools.lrBiltyGenerator, kind: "Tool" },

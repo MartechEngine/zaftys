@@ -173,4 +173,14 @@ export const odcSections: readonly BlogSection[] = [
     ],
     exhibits: odcExhibits["What the dispatch file must hold"],
   },
+  {
+    heading: "Related ODC Masterclasses (2026 Regulations)",
+    paragraphs: [
+      "Once you have screened your axle-line class under Rule 93 and the 27 October 2025 MoRTH circular, use these three 2026 companion guides to lock down highway validity, utility shutdowns, and trailer deck clearances:",
+      "1. [20 km/day e-Way Bill Validity & Extension Rules (CGST Rule 138(10))](/blog/eway-bill-validity-extension-odc-20km-180-day-rule-india) - covers the Part-B clock start, midnight IST expiry trap, strict 8-hour extension window, 180-day invoice age wall, 360-day ceiling, and Section 129 vs Circular 64/38/2018-GST defence.",
+      "2. [MoRTH OWC Permits, Power Shutdowns & Route Survey SOP](/blog/odc-route-survey-civil-work-power-shutdown-state-pwd-permits-india) - covers consignor nomination on morth-owc.nic.in, State PWD and District Police NOCs for the last 20 km, 25 kV Railway OHE and DISCOM shutdown timelines, culvert ramping, and Section 194(1A) ₹20,000 fines.",
+      "3. [ODC Trailer Selection: Low-Bed, Semi-Low & Modular Hydraulic Axles](/blog/odc-trailer-selection-flatbed-semi-low-bed-low-bed-hydraulic-india) - compares deck heights (1.50 m flatbed vs 0.55 m low-bed vs hydraulic drop-beam), ROB clearance math, tare-weight multipliers, and ground-clearance risks.",
+      "Run your next project move through our free browser-local tools before issuing a PO: [e-Way Bill Validity Calculator](/free-tools/eway-bill-validity-calculator) and [India Axle Load & GVW Limit Calculator](/free-tools/axle-load-gvw-calculator).",
+    ],
+  },
 ];

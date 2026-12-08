@@ -464,6 +464,7 @@ export default function LrBiltyGenerator() {
         },
       ]}
       relatedLinks={[
+        { label: "Read the Official Guide: Carriage by Road Act & GST Rule 54(3) Bilty Compliance", to: "/blog/lorry-receipt-bilty-format-carriage-by-road-act-gst-rule-54-3", kind: "Guide" },
         { label: "Documents & Print Studio in ZAFTYS TMS", to: paths.documents, kind: "Platform" },
         { label: "MoRTH ODC Permit & Trailer Matcher", to: paths.tools.odcPermitMatcher, kind: "Tool" },
         { label: "e-Way Bill Validity Calculator (Normal & ODC)", to: paths.tools.ewayBillValidityCalculator, kind: "Tool" },
