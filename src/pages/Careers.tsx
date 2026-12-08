@@ -25,18 +25,14 @@ const Careers = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    role: "General Application",
+    resumeUrl: "",
     website: "",
-    resumeFileName: "",
   });
 
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { id, value } = e.target;
     setFormData((prev) => ({ ...prev, [id]: value }));
-  };
-
-  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    setFormData((prev) => ({ ...prev, resumeFileName: file ? file.name : "" }));
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -52,10 +48,14 @@ const Careers = () => {
         body: JSON.stringify(formData),
       });
 
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
       const result = await response.json();
 
       if (result.success) {
-        trackEvent("form_careers_success", { placement: "careers-form" });
+        trackEvent("form_careers_success", { placement: "careers-form", role: formData.role });
         toast({
           title: "Application Submitted",
           description: "Our HR team will review your profile and get in touch.",
@@ -63,8 +63,9 @@ const Careers = () => {
         setFormData({
           name: "",
           email: "",
+          role: "General Application",
+          resumeUrl: "",
           website: "",
-          resumeFileName: "",
         });
         (e.currentTarget as HTMLFormElement).reset();
       } else {
@@ -208,7 +209,15 @@ const Careers = () => {
                     </div>
                   </div>
 
-                  <Button variant="accent" className="mt-auto w-full">
+                  <Button
+                    type="button"
+                    variant="accent"
+                    className="mt-auto w-full"
+                    onClick={() => {
+                      setFormData((prev) => ({ ...prev, role: job.title }));
+                      document.getElementById("careers-form")?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                  >
                     Apply Now
                   </Button>
                 </CardContent>
@@ -271,12 +280,31 @@ const Careers = () => {
                   </div>
                   
                   <div className="space-y-2">
-                    <Label htmlFor="resume" className="text-gray-200">Upload Resume / CV</Label>
+                    <Label htmlFor="role" className="text-gray-200">Role</Label>
+                    <select
+                      id="role"
+                      value={formData.role}
+                      onChange={handleChange}
+                      className="flex h-10 w-full rounded-md border border-white/20 bg-navy px-3 py-2 text-sm text-white"
+                    >
+                      <option value="General Application">General Application</option>
+                      {positions.map((pos) => (
+                        <option key={pos.title} value={pos.title}>
+                          {pos.title}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="resumeUrl" className="text-gray-200">Resume / LinkedIn / Portfolio URL</Label>
                     <Input
-                      id="resume"
-                      type="file"
-                      className="bg-white/10 border-white/20 text-white file:text-white file:bg-accent file:border-0 file:mr-4 file:px-4 file:rounded-sm hover:file:bg-accent-light cursor-pointer"
-                      onChange={handleFileChange}
+                      id="resumeUrl"
+                      type="url"
+                      placeholder="https://linkedin.com/in/your-profile or Google Drive resume link"
+                      className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+                      value={formData.resumeUrl}
+                      onChange={handleChange}
                       required
                     />
                   </div>

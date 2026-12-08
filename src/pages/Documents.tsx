@@ -128,7 +128,7 @@ const documentsFaqs = [
 
 export default function Documents() {
   return (
-    <div className="min-h-screen bg-white pt-24">
+    <div className="min-h-screen bg-white">
       <SEO
         title={pageSeo.documents.title}
         description={pageSeo.documents.description}
@@ -143,7 +143,7 @@ export default function Documents() {
       />
 
       {/* Hero */}
-      <section className="bg-navy py-16 text-white md:py-24">
+      <section className="bg-navy pt-32 pb-16 text-white md:pt-40 md:pb-24">
         <div className="container mx-auto container-padding max-w-6xl">
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>
@@ -171,16 +171,16 @@ export default function Documents() {
               </div>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link to={paths.tools.lrBiltyGenerator}>
-                  <Button variant="accent" size="lg" className="font-semibold">
+                <Button asChild variant="accent" size="lg" className="font-semibold">
+                  <Link to={paths.tools.lrBiltyGenerator}>
                     Try Free LR / Bilty Maker (No Login) <ArrowRight size={16} className="ml-2" />
-                  </Button>
-                </Link>
-                <Link to={paths.pricing}>
-                  <Button variant="on-dark-outline" size="lg" className="font-semibold">
+                  </Link>
+                </Button>
+                <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
+                  <Link to={paths.pricing}>
                     Unlock Print Studio (₹2,999/mo)
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </div>
             <IntelligenceProductShot
@@ -256,8 +256,8 @@ export default function Documents() {
                 <thead>
                   <tr className="border-b border-border text-navy">
                     <th className="py-3 pr-4">Capability</th>
-                    <th className="py-3 pr-4">Free LR Maker (`/free-tools`)</th>
-                    <th className="py-3">Print Studio (`ZAFTYS TMS ₹2,999/mo`)</th>
+                    <th className="py-3 pr-4">Free LR Maker (/free-tools)</th>
+                    <th className="py-3">Print Studio (ZAFTYS TMS ₹2,999/mo)</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/70">
@@ -295,16 +295,16 @@ export default function Documents() {
                 </p>
               </div>
               <div className="flex shrink-0 flex-wrap gap-3">
-                <Link to={paths.tools.lrBiltyGenerator}>
-                  <Button variant="on-dark-outline" size="sm" className="font-semibold">
+                <Button asChild variant="on-dark-outline" size="sm" className="font-semibold">
+                  <Link to={paths.tools.lrBiltyGenerator}>
                     Generate Free LR PDF
-                  </Button>
-                </Link>
-                <Link to={paths.pricing}>
-                  <Button variant="accent" size="sm" className="font-semibold">
+                  </Link>
+                </Button>
+                <Button asChild variant="accent" size="sm" className="font-semibold">
+                  <Link to={paths.pricing}>
                     Upgrade to Print Studio (₹2,999/mo) <ArrowRight size={14} className="ml-1.5" />
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </div>
           </div>
@@ -381,16 +381,16 @@ export default function Documents() {
             Book a 15-minute live Print Studio demo with our Amravati desk, or print your first digital LR free right now.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Link to={`${paths.contact}?intent=demo&topic=print-studio`}>
-              <Button variant="accent" size="lg" className="font-semibold">
+            <Button asChild variant="accent" size="lg" className="font-semibold">
+              <Link to={`${paths.contact}?intent=demo&topic=print-studio`}>
                 Book Print Studio Demo <ArrowRight size={16} className="ml-2" />
-              </Button>
-            </Link>
-            <Link to={paths.tools.lrBiltyGenerator}>
-              <Button variant="on-dark-outline" size="lg" className="font-semibold">
+              </Link>
+            </Button>
+            <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
+              <Link to={paths.tools.lrBiltyGenerator}>
                 Try Free LR Maker
-              </Button>
-            </Link>
+              </Link>
+            </Button>
             <WhatsAppButton label="WhatsApp Desk" placement="documents-footer" />
           </div>
         </div>

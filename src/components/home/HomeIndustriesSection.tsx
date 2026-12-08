@@ -48,11 +48,11 @@ export function HomeIndustriesSection() {
         </div>
 
         <div className="text-center">
-          <Link to={paths.industries}>
-            <Button variant="outline-brand">
+          <Button asChild variant="outline-brand">
+            <Link to={paths.industries}>
               All industries <ArrowRight className="ml-2" size={16} />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
       </div>
     </section>

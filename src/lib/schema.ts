@@ -116,7 +116,7 @@ export const localBusinessSchema = {
 
 export const logisticsServiceSchema = {
   "@context": "https://schema.org",
-  "@type": "LogisticsService",
+  "@type": "Service",
   name: "ZAFTYS",
   alternateName: ["ZAFTYS Logistics Solutions Pvt Ltd", "ZAFTYS Logistics", "Zaftys"],
   url: BASE,
@@ -163,7 +163,7 @@ export const softwareApplicationSchema = {
         "@type": "UnitPriceSpecification",
         price: "2999",
         priceCurrency: "INR",
-        billingIncrement: "P1M",
+        unitCode: "MON",
       },
       availability: "https://schema.org/InStock",
       description:
@@ -178,7 +178,7 @@ export const softwareApplicationSchema = {
         "@type": "UnitPriceSpecification",
         price: "25000",
         priceCurrency: "INR",
-        billingIncrement: "P1Y",
+        unitCode: "ANN",
       },
       availability: "https://schema.org/InStock",
       description:
@@ -304,7 +304,7 @@ export function logisticsServiceLeafSchema(opts: {
   const path = opts.url.startsWith("http") ? opts.url : `${BASE}${opts.url}`;
   return {
     "@context": "https://schema.org",
-    "@type": "LogisticsService",
+    "@type": "Service",
     name: opts.name,
     description: opts.description,
     url: path,
@@ -321,20 +321,18 @@ export function corridorServiceSchema(corridor: CorridorDef): Record<string, unk
 
   return {
     "@context": "https://schema.org",
-    "@type": ["Service", "DeliveryService"],
+    "@type": "Service",
     "@id": `${pageUrl}#service`,
     name: corridor.title,
     description: corridor.seoDescription,
     url: pageUrl,
     serviceType: corridor.title,
     provider: organizationRef,
-    areaServed: placeNames.map((name) => ({ "@type": "City", name })),
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "INR",
-      description: "Contact ZAFTYS for a corridor freight quote",
-      url: `${BASE}/contact`,
-      availability: "https://schema.org/InStock",
+    areaServed: placeNames.map((name) => ({ "@type": "Place", name })),
+    potentialAction: {
+      "@type": "CommunicateAction",
+      target: `${BASE}/contact`,
+      name: "Request corridor freight quote",
     },
   };
 }
@@ -386,13 +384,17 @@ export function webToolApplicationSchema(tool: {
   slug: string;
   name: string;
   description: string;
+  hubPath?: string;
+  priceCurrency?: string;
 }): Record<string, unknown> {
+  const hub = tool.hubPath ?? "/free-tools";
+  const currency = tool.priceCurrency ?? (hub === "/tools" ? "USD" : "INR");
   return {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     name: tool.name,
     description: tool.description,
-    url: `${BASE}/free-tools/${tool.slug}`,
+    url: `${BASE}${hub}/${tool.slug}`,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     browserRequirements: "Requires JavaScript. Runs locally in browser without login.",
@@ -400,7 +402,7 @@ export function webToolApplicationSchema(tool: {
     offers: {
       "@type": "Offer",
       price: "0",
-      priceCurrency: "INR",
+      priceCurrency: currency,
       availability: "https://schema.org/InStock",
     },
   };
@@ -410,9 +412,11 @@ export function webToolHowToSchema(tool: {
   slug: string;
   name: string;
   description: string;
+  hubPath?: string;
   steps: readonly { heading: string; paragraphs: readonly string[] }[];
 }): Record<string, unknown> | null {
   if (tool.steps.length === 0) return null;
+  const hub = tool.hubPath ?? "/free-tools";
   return {
     "@context": "https://schema.org",
     "@type": "HowTo",
@@ -428,7 +432,7 @@ export function webToolHowToSchema(tool: {
       position: index + 1,
       name: section.heading,
       text: section.paragraphs.join(" "),
-      url: `${BASE}/free-tools/${tool.slug}`,
+      url: `${BASE}${hub}/${tool.slug}`,
     })),
   };
 }
@@ -459,7 +463,7 @@ export const pricingSoftwareSchema = {
         "@type": "UnitPriceSpecification",
         price: "2999",
         priceCurrency: "INR",
-        billingIncrement: "P1M",
+        unitCode: "MON",
       },
       description: "5 operational seats, dispatch board, A4/Thermal Print Studio, One-Push TranZfort overflow, fleet & billing, plus offline-ready NAN-C baseline & 1,000 monthly credits.",
       availability: "https://schema.org/InStock",
@@ -473,7 +477,7 @@ export const pricingSoftwareSchema = {
         "@type": "UnitPriceSpecification",
         price: "25000",
         priceCurrency: "INR",
-        billingIncrement: "P1Y",
+        unitCode: "ANN",
       },
       description: "Annual plan (~₹2,083/month, ~30% savings) with single-invoice procurement.",
       availability: "https://schema.org/InStock",

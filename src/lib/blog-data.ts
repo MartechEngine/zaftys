@@ -163,6 +163,79 @@ import {
   freightProcurementSections,
 } from "@/lib/blog-post-freight-procurement";
 import {
+  lclFclKpis,
+  lclFclReferences,
+  lclFclTakeaways,
+} from "@/lib/blog-exhibits-global-lcl-fcl";
+import {
+  ltlAccessorialKpis,
+  ltlAccessorialReferences,
+  ltlAccessorialTakeaways,
+} from "@/lib/blog-exhibits-global-ltl-accessorial";
+import {
+  nmfcDensityKpis,
+  nmfcDensityReferences,
+  nmfcDensityTakeaways,
+} from "@/lib/blog-exhibits-global-nmfc";
+import {
+  oceanSurchargesKpis,
+  oceanSurchargesReferences,
+  oceanSurchargesTakeaways,
+} from "@/lib/blog-exhibits-global-ocean-surcharges";
+import {
+  containerDimsKpis,
+  containerDimsReferences,
+  containerDimsTakeaways,
+} from "@/lib/blog-exhibits-global-container-dims";
+import {
+  chargeableWeightKpis,
+  chargeableWeightReferences,
+  chargeableWeightTakeaways,
+} from "@/lib/blog-exhibits-global-chargeable-weight";
+import {
+  commercialInvoiceKpis,
+  commercialInvoiceReferences,
+  commercialInvoiceTakeaways,
+} from "@/lib/blog-exhibits-global-commercial-invoice";
+import {
+  demurrageDetentionKpis,
+  demurrageDetentionReferences,
+  demurrageDetentionTakeaways,
+} from "@/lib/blog-exhibits-global-demurrage";
+import {
+  palletFitKpis,
+  palletFitReferences,
+  palletFitTakeaways,
+} from "@/lib/blog-exhibits-global-pallet-fit";
+import {
+  incoterms2020Kpis,
+  incoterms2020References,
+  incoterms2020Takeaways,
+} from "@/lib/blog-exhibits-global-incoterms";
+
+import {
+  chargeableWeightVsActualWeightAirCourierLclFormulasFaqs,
+  chargeableWeightVsActualWeightAirCourierLclFormulasSections,
+  commercialInvoicePackingListCustomsHoldMistakesGuideFaqs,
+  commercialInvoicePackingListCustomsHoldMistakesGuideSections,
+  demurrageVsDetentionVsPerDiemFreeTimeDisputeGuideFaqs,
+  demurrageVsDetentionVsPerDiemFreeTimeDisputeGuideSections,
+  eurEpalVsGma48x40VsIsoPalletDimensionsContainerFitFaqs,
+  eurEpalVsGma48x40VsIsoPalletDimensionsContainerFitSections,
+  incoterms2020FobVsCifVsDapVsDdpComparisonGuideFaqs,
+  incoterms2020FobVsCifVsDapVsDdpComparisonGuideSections,
+  lclVsFclShippingCbmBreakEvenDestinationFeesGuideFaqs,
+  lclVsFclShippingCbmBreakEvenDestinationFeesGuideSections,
+  ltlAccessorialFeesLiftgateLimitedAccessTonuDetentionGuideFaqs,
+  ltlAccessorialFeesLiftgateLimitedAccessTonuDetentionGuideSections,
+  nmfcFreightClassDensityChartLtlReclassificationGuideFaqs,
+  nmfcFreightClassDensityChartLtlReclassificationGuideSections,
+  oceanFreightSurchargesDecodedGriBafCafPssThcGuideFaqs,
+  oceanFreightSurchargesDecodedGriBafCafPssThcGuideSections,
+  shippingContainerDimensions20ft40ftHc53ftDryVanGuideFaqs,
+  shippingContainerDimensions20ft40ftHc53ftDryVanGuideSections,
+} from "@/lib/blog-posts-global";
+import {
   WHATSAPP_32FT_CONTAINER_MESSAGE,
   WHATSAPP_FREIGHT_PROCUREMENT_MESSAGE,
   WHATSAPP_FTL_VS_PTL_MESSAGE,
@@ -317,12 +390,19 @@ export type BlogSection = {
   subsections?: readonly BlogSubsection[];
 };
 
+export type BlogFaq = {
+  question: string;
+  answer: string;
+};
+
 export type BlogPost = {
   slug: string;
   title: string;
   seoTitle: string;
   seoDescription: string;
   category: BlogCategory;
+  /** Optional og:locale override (defaults to "en_IN"; pass "en_US" on global posts). */
+  locale?: string;
   /** Visible topical labels. Also emitted as Article keywords. */
   tags?: readonly string[];
   publishedAt: string;
@@ -341,7 +421,7 @@ export type BlogPost = {
   kpis?: readonly BlogKpi[];
   heroImage?: string;
   /** Match the source asset to avoid an editorial crop in the masthead. */
-  heroAspectRatio?: string;
+  heroAspectRatio?: "4/3" | "3/2" | "16/10" | "2/1" | "16/9" | "square";
   /** Source dimensions for social and Article image metadata when verified. */
   heroWidth?: number;
   heroHeight?: number;
@@ -659,9 +739,9 @@ export const blogPosts: readonly BlogPost[] = [
     slug: "32-feet-container-truck-dimensions-payload-sxl-mxl-guide",
     title:
       "32-Foot Container Trucks in India: SXL vs. MXL Dimensions, Payload Capacity, Volumetric Weight, and Sizing Guide",
-    seoTitle: "32 Ft Container Dimensions & Capacity (SXL/MXL) | ZAFTYS",
+    seoTitle: "SXL vs MXL Meaning: 32 Ft Container Size & Capacity | ZAFTYS",
     seoDescription:
-      "32ft container truck size (32x8x8 ft): SXL carries 7-9T, MXL 14-18T (~2,048 CFT / 58 CBM). Compare High Cube height, tare weight & free CFT calculator.",
+      "SXL (7–9T Single Axle) vs MXL (14–18T Multi-Axle): 32ft container dimensions (32×8×8 ft / 9,754×2,438×2,438 mm, 2,048 CFT / 58 CBM) + free load calculator.",
     quickAnswer: {
       eyebrow: "60-Second Spec Answer",
       headline: "32 Feet Container Truck Dimensions & Payload (India)",
@@ -2557,9 +2637,9 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "india-axle-load-gvw-limits-heavy-freight",
     title: "Understanding India's Axle Load Norms and GVW Limits: How Heavy Freight Shippers Avoid Penalties and Plant Delays",
-    seoTitle: "India Axle Load Limits & GVW Chart (MoRTH 2026) | ZAFTYS",
+    seoTitle: "India Axle Load & GVW Chart (18.5T–55T MoRTH 2026) | ZAFTYS",
     seoDescription:
-      "MoRTH axle load & GVW chart (18.5T 6W to 55T 6-axle trailer), net payload after tare, 5% tolerance & Section 194 overload fines (₹20,000 + ₹2,000/T).",
+      "MoRTH GVW & axle load limit table (6W 18.5T, 10W 28T, 12W 35T, 14W 42T, 16W 47.5T, 6-axle 55T), net payload after tare & Sec 194 fines + free GVW calculator.",
     quickAnswer: {
       eyebrow: "60-Second MoRTH Chart",
       headline: "India Truck Legal GVW & Section 194 Overload Rules",
@@ -5471,7 +5551,7 @@ export const blogPosts: readonly BlogPost[] = [
       toolCta: { label: "Calculate ROI in Trip Profit Tool", to: "/free-tools/trip-profit-calculator" },
       secondaryCta: { label: "See Full ZAFTYS Pricing", to: "/pricing" },
     },
-    category: "tms",
+    category: "technology",
     tags: ["TMS Pricing India", "Fleet Software Cost", "3 Year TCO", "ZAFTYS TMS", "Transport ERP", "2026"],
     publishedAt: "2026-12-03",
     updatedAt: "2026-12-03",
@@ -5618,6 +5698,556 @@ export const blogPosts: readonly BlogPost[] = [
     sections: fastagKyvUlipSections,
     cta: { label: "Explore ZAFTYS TMS Tracking", to: "/zaftys-tms/tracking" },
   },
+  {
+    slug: "chargeable-weight-vs-actual-weight-air-courier-lcl-formulas",
+    title: "Chargeable Weight vs. Actual Weight: Air, Courier & Ocean LCL Formulas (With Worked Examples)",
+    seoTitle: "Chargeable vs Actual Weight: Air, Courier & LCL Formulas",
+    seoDescription: "Exact dimensional weight formulas for IATA Air (÷6000 / ÷166), Express Courier (÷5000 / ÷139), and Ocean LCL W/M (1 CBM = 1,000 kg) with worked examples.",
+    category: "operations",
+    locale: "en_US",
+    tags: ["Chargeable Weight", "DIM Weight", "CBM", "Air Freight", "Ocean LCL", "Courier"],
+    publishedAt: "2026-12-08",
+    updatedAt: "2026-12-09",
+    author: "ZAFTYS Global Freight Research",
+    summary: "Exact dimensional weight formulas for IATA Air (÷6000 / ÷166), express daily rates (÷5000 / ÷139), UPS Retail at 166, and Ocean LCL W/M (1 CBM = 1,000 kg) with worked examples.",
+    readMinutes: 32,
+    template: "deep-research",
+    subtitle: "IATA Air (÷6000 / ÷166) · Express daily (÷5000 / ÷139) · UPS Retail 166 · Ocean LCL W/M · Per-piece rounding",
+    heroImage: "/images/blog/chargeable-weight-dim-air-lcl.jpg",
+    heroAspectRatio: "16/9",
+    heroWidth: 1280,
+    heroHeight: 720,
+    heroAlt:
+      "Cardboard carton on a warehouse floor scale with a tape measure and clipboard for chargeable weight vs actual weight checks",
+    quickAnswer: {
+      headline: "Chargeable Weight = max(Actual Gross Weight, Volumetric / DIM Weight)",
+      rows: [
+        { label: "IATA Air Freight", value: "(L × W × H cm) ÷ 6,000 kg  |  (L × W × H in) ÷ 166 lbs" },
+        { label: "Express daily vs UPS Retail", value: "DHL, FedEx, and UPS Daily: ÷ 5,000 or ÷ 139. UPS Retail Rates use ÷ 166, not 139." },
+        { label: "Ocean LCL (W/M)", value: "1 CBM = 1,000 kg (bills the greater of CBM or metric tonnes). Industry practice, not a statute." },
+      ],
+      toolCta: { label: "Open CBM & DIM Weight Calculator", to: "/tools/cbm-dim-weight-calculator" },
+    },
+    kpis: chargeableWeightKpis,
+    takeaways: chargeableWeightTakeaways,
+    references: chargeableWeightReferences,
+    midCtas: [
+      {
+        afterHeading: "Worked multi-box example: the same 40 cartons on four modes",
+        eyebrow: "Same cartons, four divisors",
+        title: "Run the 40-carton manifest in the CBM and DIM calculator",
+        body: "Compare IATA ÷6,000, express ÷5,000, and ocean weight-or-measure on your own carton list before you accept a per-kilogram rate.",
+        cta: { label: "Open CBM & DIM Weight Calculator", to: "/tools/cbm-dim-weight-calculator" },
+      },
+      {
+        afterHeading: "Ocean LCL weight or measure when the cargo is dense",
+        eyebrow: "W/M is not the landed cost",
+        title: "Add destination CFS fees to the revenue-ton line",
+        body: "A cheap per-CBM quote still loses to a 20ft box once fixed destination charges are in the model. Free time and THC sit beside the ocean rate.",
+        cta: { label: "Open Landed Cost Calculator", to: "/tools/landed-cost-lcl-fcl-calculator" },
+      },
+    ],
+    relatedSlugs: ["shipping-container-dimensions-20ft-40ft-hc-53ft-dry-van-guide", "commercial-invoice-packing-list-customs-hold-mistakes-guide"],
+    faqs: chargeableWeightVsActualWeightAirCourierLclFormulasFaqs,
+    sections: chargeableWeightVsActualWeightAirCourierLclFormulasSections,
+    cta: { label: "Open CBM & DIM Calculator", to: "/tools/cbm-dim-weight-calculator" },
+  },
+  {
+    slug: "commercial-invoice-packing-list-customs-hold-mistakes-guide",
+    title: "Commercial Invoice & Packing List Mistakes That Trigger Customs Holds (With Free PDF Generators)",
+    seoTitle: "Commercial Invoice & Packing List Mistakes | Customs Holds",
+    seoDescription: "Avoid costly customs holds: the 8 most common Commercial Invoice and Packing List errors (HS codes, Incoterms, weight mismatches) + free PDF generators.",
+    category: "operations",
+    locale: "en_US",
+    tags: ["Commercial Invoice", "Packing List", "Customs Hold", "HS Code", "EXIM Compliance"],
+    publishedAt: "2026-12-08",
+    updatedAt: "2026-12-09",
+    author: "ZAFTYS Global Trade & Customs Research",
+    summary: "Avoid customs queries: commercial invoice and packing list errors (HS codes, Incoterms, weight mismatches) mapped to 19 CFR 141.86, plus free PDF generators.",
+    readMinutes: 30,
+    template: "deep-research",
+    subtitle: "8 costly customs audit triggers · HS/HTS precision · Gross vs Net weight alignment · 1-click Invoice-to-Packing-List workflow",
+    heroImage: "/images/blog/commercial-invoice-packing-list-customs.jpg",
+    heroAspectRatio: "16/9",
+    heroWidth: 1280,
+    heroHeight: 720,
+    heroAlt:
+      "Export desk with blank shipping papers, stamp pad, and sample cartons overlooking a containership at port for customs invoice checks",
+    quickAnswer: {
+      headline: "What a commercial invoice must show before the broker files",
+      rows: [
+        { label: "Common triggers", value: "Vague descriptions, thin HS or HTS codes, an Incoterm with no named place, or weights that do not match. Not a fake hold-rate statistic." },
+        { label: "US baseline", value: "19 CFR 141.86: parties, description, price or value, itemized charges, origin, assists, and the contents of each package" },
+        { label: "In-browser PDFs", value: "Commercial invoice generator hands the same lines to the packing list generator" },
+      ],
+      toolCta: { label: "Open Commercial Invoice PDF Maker", to: "/tools/commercial-invoice-generator" },
+    },
+    kpis: commercialInvoiceKpis,
+    takeaways: commercialInvoiceTakeaways,
+    references: commercialInvoiceReferences,
+    midCtas: [
+      {
+        afterHeading: "What 19 CFR 141.86 requires on a US commercial invoice",
+        eyebrow: "Invoice fields, then a PDF",
+        title: "Build a commercial invoice with the charges split out",
+        body: "Parties, Incoterms and named place, currency, and separate freight and insurance lines. The PDF is generated in the browser.",
+        cta: { label: "Open Commercial Invoice PDF Maker", to: "/tools/commercial-invoice-generator" },
+      },
+      {
+        afterHeading: "Invoice to packing list handoff",
+        eyebrow: "One invoice number, two files",
+        title: "Generate the matching packing list without retyping",
+        body: "The handoff copies exporter, consignee, invoice reference, and lines. Add marks, net and gross weight, and outer dimensions before you send the set.",
+        cta: { label: "Open Packing List PDF Maker", to: "/tools/packing-list-generator" },
+      },
+    ],
+    relatedSlugs: ["chargeable-weight-vs-actual-weight-air-courier-lcl-formulas", "demurrage-vs-detention-vs-per-diem-free-time-dispute-guide"],
+    faqs: commercialInvoicePackingListCustomsHoldMistakesGuideFaqs,
+    sections: commercialInvoicePackingListCustomsHoldMistakesGuideSections,
+    cta: { label: "Open Commercial Invoice PDF Maker", to: "/tools/commercial-invoice-generator" },
+  },
+  {
+    slug: "demurrage-vs-detention-vs-per-diem-free-time-dispute-guide",
+    title: "Demurrage vs. Detention vs. Per Diem: Free-Time Rules, Port Storage Slabs & How to Dispute Charges",
+    seoTitle: "Demurrage vs Detention vs Per Diem: Free Time Dispute Guide",
+    seoDescription: "Exact difference between ocean demurrage, detention, and per diem, typical port free-time slabs (dry vs reefer), FMC billing rules, and dispute steps.",
+    category: "operations",
+    locale: "en_US",
+    tags: ["Demurrage", "Detention", "Per Diem", "Port Storage", "Ocean Freight", "FMC"],
+    publishedAt: "2026-12-08",
+    updatedAt: "2026-12-09",
+    author: "ZAFTYS Global Maritime & Compliance Research",
+    summary: "Demurrage, detention, and per diem are different clocks. Free-time day counts are tariffs, not FMC law. US invoices follow 46 CFR Part 541, including a 30-day issuance rule.",
+    readMinutes: 34,
+    template: "deep-research",
+    subtitle: "Inside-port vs outside-port clocks · Tiered daily slabs · Dry vs Reefer free time · US FMC 30-day billing rules · Dispute evidence",
+    heroImage: "/images/blog/demurrage-detention-per-diem-port.jpg",
+    heroAspectRatio: "16/9",
+    heroWidth: 1280,
+    heroHeight: 720,
+    heroAlt:
+      "Loaded shipping container on chassis waiting at a terminal gate among stacked boxes, illustrating demurrage and detention free time",
+    quickAnswer: {
+      headline: "Demurrage vs. Detention vs. Per Diem Clocks",
+      rows: [
+        { label: "Demurrage", value: "Full container inside the terminal past free time. Typical dry grants are about 4 to 7 days. That band is a tariff, not an FMC day count." },
+        { label: "Detention (per diem)", value: "Carrier equipment outside the terminal past free time. Some tariffs use per diem for both clocks. Read the contract." },
+        { label: "US invoice rule", value: "46 CFR 541.6 contents, 541.5 if fields are missing, 541.7 issued within 30 calendar days or the billed party need not pay" },
+      ],
+      toolCta: { label: "Open Landed Cost Calculator", to: "/tools/landed-cost-lcl-fcl-calculator" },
+    },
+    kpis: demurrageDetentionKpis,
+    takeaways: demurrageDetentionTakeaways,
+    references: demurrageDetentionReferences,
+    midCtas: [
+      {
+        afterHeading: "Typical free-time bands are contracts, not FMC day counts",
+        eyebrow: "Days from the contract, dollars from the model",
+        title: "Price a pessimistic dwell next to the ocean rate",
+        body: "Type the free-time grant you actually have. Four or five dry days is a market pattern, not a regulation. The calculator does not invent the clock.",
+        cta: { label: "Open Landed Cost Calculator", to: "/tools/landed-cost-lcl-fcl-calculator" },
+      },
+      {
+        afterHeading: "A dispute pack mapped to the billing rule",
+        eyebrow: "541.6 before you pay the lump sum",
+        title: "Model the days you could not get waived",
+        body: "A missing free-time date or a late invoice is a Part 541 argument. Whatever remains is a landed-cost input for the next booking.",
+        cta: { label: "Open Landed Cost Calculator", to: "/tools/landed-cost-lcl-fcl-calculator" },
+      },
+    ],
+    relatedSlugs: ["commercial-invoice-packing-list-customs-hold-mistakes-guide", "eur-epal-vs-gma-48x40-vs-iso-pallet-dimensions-container-fit"],
+    faqs: demurrageVsDetentionVsPerDiemFreeTimeDisputeGuideFaqs,
+    sections: demurrageVsDetentionVsPerDiemFreeTimeDisputeGuideSections,
+    cta: { label: "Open Landed Cost Calculator", to: "/tools/landed-cost-lcl-fcl-calculator" },
+  },
+  {
+    slug: "eur-epal-vs-gma-48x40-vs-iso-pallet-dimensions-container-fit",
+    title: "EUR/EPAL vs. GMA 48×40 vs. ISO Pallets: Exact Dimensions, Max Weight & Container Fit Rules",
+    seoTitle: "EUR EPAL vs GMA 48x40 vs ISO Pallet Dimensions & Fit",
+    seoDescription: "Exact dimensions, tare weights, dynamic load limits, and 20ft/40ft/53ft container fit counts for EUR/EPAL (1200x800), US GMA (48x40 in), and ISO pallets.",
+    category: "operations",
+    locale: "en_US",
+    tags: ["EUR Pallet", "EPAL", "GMA 48x40", "ISO Pallet", "Container Fit", "Warehousing"],
+    publishedAt: "2026-12-08",
+    updatedAt: "2026-12-09",
+    author: "ZAFTYS Global Warehousing & Packaging Research",
+    summary: "EPAL 1 is 800 x 1200 x 144 mm. GMA is 48 x 40 inches. Container fits are ranges by stow pattern, and wood in international trade needs an ISPM 15 mark.",
+    readMinutes: 28,
+    template: "deep-research",
+    subtitle: "Metric vs Imperial footprints · ISPM-15 export rules · Pinwheel loading in 40ft containers · Warehouse racking compatibility",
+    heroImage: "/images/blog/eur-epal-gma-iso-pallet-fit.jpg",
+    heroAspectRatio: "16/9",
+    heroWidth: 1280,
+    heroHeight: 720,
+    heroAlt:
+      "Three wooden pallets with cartons on a warehouse floor showing EUR EPAL, GMA 48x40, and ISO pallet footprints for container fit",
+    quickAnswer: {
+      headline: "EUR/EPAL vs. GMA 48×40 vs. ISO Pallet Specs",
+      rows: [
+        { label: "EUR / EPAL 1", value: "800 x 1200 x 144 mm, about 25 kg, 1,500 kg working load. Often 9 to 11 in a 20ft and 23 to 25 in a 40ft. Verify the pattern." },
+        { label: "GMA 48 x 40 in", value: "About 1219 x 1016 mm. Often 20 to 21 on a 40ft floor and 26 to 30 in a 53ft van. A dominant ANSI MH1 size, not the only US pallet." },
+        { label: "Regional sizes", value: "1200 x 1000 mm and 1100 x 1100 mm are common ISO 6780-family decks. Name the millimetres." },
+      ],
+      toolCta: { label: "Open Container & Pallet Calculator", to: "/tools/container-pallet-load-calculator" },
+    },
+    kpis: palletFitKpis,
+    takeaways: palletFitTakeaways,
+    references: palletFitReferences,
+    midCtas: [
+      {
+        afterHeading: "How many pallets fit a 20ft, 40ft, and 40ft high cube",
+        eyebrow: "Ranges, then your stow",
+        title: "Check straight and pinwheel counts before you book",
+        body: "High cube adds height, not floor slots. Keep the range until the load drawing and the payload both close.",
+        cta: { label: "Open Container & Pallet Calculator", to: "/tools/container-pallet-load-calculator" },
+      },
+      {
+        afterHeading: "Pallet tare, plastic export pallets, and chargeable weight",
+        eyebrow: "The deck is freight",
+        title: "Put pallet tare and height into the DIM calculator",
+        body: "An EPAL deck is about 25 kg and 0.138 CBM. Air and courier charge the greater of scale weight and volumetric weight, wood included.",
+        cta: { label: "Open CBM & DIM Weight Calculator", to: "/tools/cbm-dim-weight-calculator" },
+      },
+    ],
+    relatedSlugs: ["demurrage-vs-detention-vs-per-diem-free-time-dispute-guide", "incoterms-2020-fob-vs-cif-vs-dap-vs-ddp-comparison-guide"],
+    faqs: eurEpalVsGma48x40VsIsoPalletDimensionsContainerFitFaqs,
+    sections: eurEpalVsGma48x40VsIsoPalletDimensionsContainerFitSections,
+    cta: { label: "Open Container & Pallet Calculator", to: "/tools/container-pallet-load-calculator" },
+  },
+  {
+    slug: "incoterms-2020-fob-vs-cif-vs-dap-vs-ddp-comparison-guide",
+    title: "Incoterms 2020 Side-by-Side: FOB vs. CIF vs. DAP vs. DDP (Cost, Risk & Insurance Matrix)",
+    seoTitle: "Incoterms 2020: FOB vs CIF vs DAP vs DDP Matrix | ZAFTYS",
+    seoDescription: "Clear Incoterms 2020 comparison of FOB, CIF, DAP, and DDP: who pays ocean freight, insurance, customs clearance, import duty/VAT, and where risk transfers.",
+    category: "operations",
+    locale: "en_US",
+    tags: ["Incoterms 2020", "FOB vs CIF", "DAP vs DDP", "EXIM", "Trade Compliance"],
+    publishedAt: "2026-12-08",
+    updatedAt: "2026-12-09",
+    author: "ZAFTYS Global Trade & EXIM Research",
+    summary: "Incoterms 2020 comparison of FOB, CIF, DAP, and DDP: cost and risk are different columns, CIF insurance stays at Clause (C), and container cargo belongs on FCA.",
+    readMinutes: 36,
+    template: "deep-research",
+    subtitle: "Cost vs Risk transfer · Why CIF tricks new importers · DDP VAT recovery traps · Container vs bulk rules",
+    heroImage: "/images/blog/incoterms-2020-fob-cif-dap-ddp.jpg",
+    heroAspectRatio: "16/9",
+    heroWidth: 1280,
+    heroHeight: 720,
+    heroAlt:
+      "Gantry crane loading a sealed container onto a containership at quay, illustrating Incoterms 2020 FOB CIF DAP and DDP risk transfer",
+    quickAnswer: {
+      headline: "Incoterms 2020 Cost & Risk Transfer Summary",
+      rows: [
+        { label: "FOB (Free On Board)", value: "Seller clears export customs & loads vessel; Buyer controls ocean freight, insurance & destination fees" },
+        { label: "CIF (Cost, Insurance & Freight)", value: "Seller pays freight & minimum Clause (C) insurance to destination port, but risk transfers at origin" },
+        { label: "DAP vs. DDP", value: "Under DAP, Buyer pays import duty & VAT; under DDP, Seller pays everything including duty & VAT" },
+      ],
+      toolCta: { label: "Open Landed Cost Calculator", to: "/tools/landed-cost-lcl-fcl-calculator" },
+    },
+    kpis: incoterms2020Kpis,
+    takeaways: incoterms2020Takeaways,
+    references: incoterms2020References,
+    midCtas: [
+      {
+        afterHeading: "Side-by-side cost, risk, and insurance matrix",
+        eyebrow: "Labels, then money",
+        title: "Price FOB against CIF with your freight, not the example",
+        body: "The Rotterdam table in this guide is pedagogy. Put your ocean rate, insurance, duty, and destination fees into the landed-cost model before you pick a rule.",
+        cta: { label: "Open Landed Cost Calculator", to: "/tools/landed-cost-lcl-fcl-calculator" },
+      },
+      {
+        afterHeading: "The named-place string that belongs on the invoice",
+        eyebrow: "Rule, place, Incoterms 2020",
+        title: "Print a complete Incoterms line on the commercial invoice",
+        body: "FOB needs a port. DAP and DDP need an address. Split product, freight, and insurance so the broker can build the customs value.",
+        cta: { label: "Open Commercial Invoice PDF Maker", to: "/tools/commercial-invoice-generator" },
+      },
+    ],
+    relatedSlugs: ["eur-epal-vs-gma-48x40-vs-iso-pallet-dimensions-container-fit", "lcl-vs-fcl-shipping-cbm-break-even-destination-fees-guide"],
+    faqs: incoterms2020FobVsCifVsDapVsDdpComparisonGuideFaqs,
+    sections: incoterms2020FobVsCifVsDapVsDdpComparisonGuideSections,
+    cta: { label: "Open Landed Cost Calculator", to: "/tools/landed-cost-lcl-fcl-calculator" },
+  },
+  {
+    slug: "lcl-vs-fcl-shipping-cbm-break-even-destination-fees-guide",
+    title: "LCL vs. FCL Shipping: The Exact CBM Break-Even Formula + Hidden Destination Fees Explained",
+    seoTitle: "LCL vs FCL Shipping Break-Even Formula & Destination Fees",
+    seoDescription: "Learn the exact CBM break-even formula between Ocean LCL and 20ft FCL, why hidden destination CFS/THC/DO fees erase cheap per-CBM quotes, and landed cost math.",
+    category: "operations",
+    locale: "en_US",
+    tags: ["LCL vs FCL", "Ocean Freight", "CBM Break-Even", "Landed Cost", "CFS Fees"],
+    publishedAt: "2026-12-08",
+    updatedAt: "2026-12-09",
+    author: "ZAFTYS Global Maritime & EXIM Research",
+    summary: "Learn the exact CBM break-even formula between Ocean LCL and 20ft FCL, why hidden destination CFS/THC/DO fees erase cheap per-CBM quotes, and landed cost math.",
+    readMinutes: 32,
+    template: "deep-research",
+    subtitle: "Break-even CBM math · Destination CFS & Delivery Order traps · Damage & customs hold risks · FOB vs CIF duty valuation",
+    heroImage: "/images/blog/lcl-vs-fcl-cbm-break-even.jpg",
+    heroAspectRatio: "16/9",
+    heroWidth: 1280,
+    heroHeight: 720,
+    heroAlt:
+      "Warehouse workers consolidating palletized cartons into an open container beside a sealed full container for LCL vs FCL shipping",
+    quickAnswer: {
+      headline: "LCL vs. 20ft FCL Break-Even Rule",
+      rows: [
+        { label: "Typical Switch Point", value: "12 to 15 CBM (varies by destination CFS, THC, and Delivery Order minimums)" },
+        { label: "Break-Even Formula", value: "(20ft FCL All-In Rate − LCL Fixed Origin/Dest Fees) ÷ LCL Rate per CBM" },
+        { label: "Hidden LCL Trap", value: "Cheap $40–$80/CBM quotes often hide $500–$950 in destination deconsolidation & DO fees" },
+      ],
+      toolCta: { label: "Open LCL vs FCL Calculator", to: "/tools/landed-cost-lcl-fcl-calculator" },
+    },
+    reviewNote:
+      "Worked Ningbo to Rotterdam dollars, the 6.5 percent duty, and the 19 percent VAT are illustrative. Destination fee bands are 2024-2026 market ranges, not a tariff.",
+    kpis: lclFclKpis,
+    takeaways: lclFclTakeaways,
+    references: lclFclReferences,
+    midCtas: [
+      {
+        afterHeading: "Worked Ningbo to Rotterdam landed cost at 14 CBM",
+        eyebrow: "Recompute the tipping point",
+        title: "Run your CBM, weight, and both quotes",
+        body: "The 12.61 CBM figure is this lane's arithmetic. Put your LCL variable rate, fixed destination fees, and 20ft all-in into the landed-cost calculator before you book.",
+        cta: { label: "Open LCL vs FCL Calculator", to: "/tools/landed-cost-lcl-fcl-calculator" },
+      },
+      {
+        afterHeading: "Pre-booking checklist: measure, demand all-in, then book",
+        eyebrow: "Measure the pallet, not the carton",
+        title: "Check cube before the consolidator cutoff",
+        body: "A late 1.5 CBM correction moves the break-even after the master container is built. Confirm outer dimensions in the CBM calculator first.",
+        cta: { label: "Open CBM and DIM Calculator", to: "/tools/cbm-dim-weight-calculator" },
+      },
+    ],
+    relatedSlugs: ["incoterms-2020-fob-vs-cif-vs-dap-vs-ddp-comparison-guide", "ltl-accessorial-fees-liftgate-limited-access-tonu-detention-guide"],
+    faqs: lclVsFclShippingCbmBreakEvenDestinationFeesGuideFaqs,
+    sections: lclVsFclShippingCbmBreakEvenDestinationFeesGuideSections,
+    cta: { label: "Open LCL vs FCL Calculator", to: "/tools/landed-cost-lcl-fcl-calculator" },
+  },
+  {
+    slug: "ltl-accessorial-fees-liftgate-limited-access-tonu-detention-guide",
+    title: "LTL Accessorial Fees Complete Guide: Liftgate, Limited Access, TONU, Detention & Inside Delivery",
+    seoTitle: "LTL Accessorial Fees Guide: Liftgate, TONU & Detention",
+    seoDescription: "Complete US & Canada LTL accessorial surcharge guide: Liftgate, Residential, Limited Access, Inside Delivery, Appointment, Detention, Reclass, and TONU.",
+    category: "operations",
+    locale: "en_US",
+    tags: ["LTL Accessorials", "Liftgate", "TONU", "Detention", "Limited Access", "US Trucking"],
+    publishedAt: "2026-12-08",
+    updatedAt: "2026-12-09",
+    author: "ZAFTYS US Road Freight Research",
+    summary: "Complete US & Canada LTL accessorial surcharge guide: Liftgate, Residential, Limited Access, Inside Delivery, Appointment, Detention, Reclass, and TONU.",
+    readMinutes: 30,
+    template: "deep-research",
+    subtitle: "Surprise invoice decoder · Typical 2026 fee ranges · Limited Access definitions · How to audit carrier invoices",
+    heroImage: "/images/blog/ltl-accessorial-liftgate-detention.jpg",
+    heroAspectRatio: "16/9",
+    heroWidth: 1280,
+    heroHeight: 720,
+    heroAlt:
+      "US LTL box truck with hydraulic liftgate lowered at a warehouse dock delivering shrink-wrapped pallets",
+    quickAnswer: {
+      headline: "Common US/Canada LTL Accessorial Surcharges",
+      rows: [
+        { label: "Delivery Accessorials", value: "Liftgate ($85–$175), Limited Access ($95–$190), Residential ($110–$210)" },
+        { label: "Billing & Reclass", value: "NMFC Reclassification fees ($150–$400+) when declared density misses carrier laser check" },
+        { label: "Prevention", value: "Verify exact pallet dimensions and PCF density before booking" },
+      ],
+      toolCta: { label: "Open NMFC Freight Class Calculator", to: "/tools/freight-class-density-calculator" },
+    },
+    reviewNote:
+      "Accessorial dollar bands are illustrative carrier rules-tariff ranges, not federal prices. The 180-day contest window is 49 U.S.C. 13710.",
+    kpis: ltlAccessorialKpis,
+    takeaways: ltlAccessorialTakeaways,
+    references: ltlAccessorialReferences,
+    midCtas: [
+      {
+        afterHeading: "Worked Chicago to Dallas: declared accessorials versus the tariff penalty",
+        eyebrow: "Declare the dock before dispatch",
+        title: "Price the class before the accessorial stacks on it",
+        body: "Liftgate and limited access are the building. Reclass is the pallet. Measure pounds per cubic foot before the bill of lading is cut.",
+        cta: { label: "Open Freight Class Calculator", to: "/tools/freight-class-density-calculator" },
+      },
+      {
+        afterHeading: "Five-step invoice audit and annual accessorial caps",
+        eyebrow: "Same inches on the dispute file",
+        title: "Put the pallet dimensions on a packing list",
+        body: "A weight-and-inspection credit needs the inches you declared. Generate the packing list that matches the scale ticket.",
+        cta: { label: "Open Packing List Generator", to: "/tools/packing-list-generator" },
+      },
+    ],
+    relatedSlugs: ["lcl-vs-fcl-shipping-cbm-break-even-destination-fees-guide", "nmfc-freight-class-density-chart-ltl-reclassification-guide"],
+    faqs: ltlAccessorialFeesLiftgateLimitedAccessTonuDetentionGuideFaqs,
+    sections: ltlAccessorialFeesLiftgateLimitedAccessTonuDetentionGuideSections,
+    cta: { label: "Open NMFC Freight Class Calculator", to: "/tools/freight-class-density-calculator" },
+  },
+  {
+    slug: "nmfc-freight-class-density-chart-ltl-reclassification-guide",
+    title: "NMFC Freight Class & Density Chart (2026–2027): How LTL Reclassification Fees Work & How to Avoid Them",
+    seoTitle: "NMFC Freight Class Density Chart 2026 | Avoid LTL Reclass",
+    seoDescription: "Updated NMFC Docket 2025-1 13-tier density scale (Classes 50–400), PCF formula, non-stackable 96-inch rule, overlength fees, and how to avoid LTL reclass bills.",
+    category: "operations",
+    locale: "en_US",
+    tags: ["NMFC", "Freight Class", "LTL", "Density", "PCF", "US Trucking", "Reclassification"],
+    publishedAt: "2026-12-08",
+    updatedAt: "2026-12-09",
+    author: "ZAFTYS Global Freight & US LTL Research",
+    summary: "Updated NMFC Docket 2025-1 13-tier density scale (Classes 50–400), PCF formula, non-stackable 96-inch rule, overlength fees, and how to avoid LTL reclass bills.",
+    readMinutes: 32,
+    template: "deep-research",
+    subtitle: "NMFC Docket 2025-1 (13-tier scale) · PCF density formula · Laser dimensioner traps · Non-stackable 96\" rule · Reclassification dispute checklist",
+    heroImage: "/images/blog/nmfc-freight-class-density-chart.jpg",
+    heroAspectRatio: "16/9",
+    heroWidth: 1280,
+    heroHeight: 720,
+    heroAlt:
+      "Warehouse worker measuring a shrink-wrapped pallet with a tape while a handheld scanner checks NMFC freight class density",
+    quickAnswer: {
+      headline: "NMFC Docket 2025-1 13-Tier Density Scale",
+      rows: [
+        { label: "Active Scale (2026)", value: "13 density tiers from Class 50 (50+ PCF, lowest rate) to Class 400 (<1 PCF, highest rate)" },
+        { label: "PCF Formula", value: "Total Weight (lbs) ÷ ((L_in × W_in × H_in) ÷ 1,728) — include pallet & wrap overhang" },
+        { label: "Reclass Risk", value: "±0.5 PCF boundary margin or non-stackable 96-inch rule can trigger $150–$400 reclass bills" },
+      ],
+      toolCta: { label: "Open NMFC Freight Class Calculator", to: "/tools/freight-class-density-calculator" },
+    },
+    reviewNote:
+      "The 13-sub scale follows NMFTA Docket 2025-1. Inspection fees and the 96-inch non-stackable treatment are carrier practice, not NMFTA prices.",
+    kpis: nmfcDensityKpis,
+    takeaways: nmfcDensityTakeaways,
+    references: nmfcDensityReferences,
+    midCtas: [
+      {
+        afterHeading: "Worked example: two inches of overhang and a class jump",
+        eyebrow: "12.19 PCF is not a safe Class 85",
+        title: "Check the half-PCF boundary before pickup",
+        body: "The worked pallets sat 0.19 PCF above a class floor. Run outermost inches and gross pounds, including a non-stackable test.",
+        cta: { label: "Open Freight Class Calculator", to: "/tools/freight-class-density-calculator" },
+      },
+      {
+        afterHeading: "Five checks before the pallet leaves the dock",
+        eyebrow: "Defend the inches later",
+        title: "Record gross weight and outer size on the packing list",
+        body: "The dispute file is the scale photo plus the packing list. Generate it before the driver signs, not after the invoice.",
+        cta: { label: "Open Packing List Generator", to: "/tools/packing-list-generator" },
+      },
+    ],
+    relatedSlugs: ["ltl-accessorial-fees-liftgate-limited-access-tonu-detention-guide", "ocean-freight-surcharges-decoded-gri-baf-caf-pss-thc-guide"],
+    faqs: nmfcFreightClassDensityChartLtlReclassificationGuideFaqs,
+    sections: nmfcFreightClassDensityChartLtlReclassificationGuideSections,
+    cta: { label: "Open NMFC Freight Class Calculator", to: "/tools/freight-class-density-calculator" },
+  },
+  {
+    slug: "ocean-freight-surcharges-decoded-gri-baf-caf-pss-thc-guide",
+    title: "Ocean Freight Surcharges Decoded: GRI, BAF, CAF, PSS, EBS, LSS & THC (2026–2027 Guide)",
+    seoTitle: "Ocean Freight Surcharges Decoded: GRI, BAF, CAF, PSS & THC",
+    seoDescription: "Complete breakdown of ocean shipping surcharges—GRI, BAF, CAF, PSS, EBS, LSS, THC, and ISPS—how carriers calculate them, and which ones you can negotiate.",
+    category: "operations",
+    locale: "en_US",
+    tags: ["Ocean Surcharges", "GRI", "BAF", "PSS", "THC", "Maritime Freight"],
+    publishedAt: "2026-12-08",
+    updatedAt: "2026-12-09",
+    author: "ZAFTYS Global Maritime Research",
+    summary: "Complete breakdown of ocean shipping surcharges—GRI, BAF, CAF, PSS, EBS, LSS, THC, and ISPS—how carriers calculate them, and which ones you can negotiate.",
+    readMinutes: 30,
+    template: "deep-research",
+    subtitle: "Line-item glossary · Variable vs fixed surcharges · Negotiable vs pass-through fees · Rate-validity audit checklist",
+    heroImage: "/images/blog/ocean-freight-surcharges-gri-baf-thc.jpg",
+    heroAspectRatio: "16/9",
+    heroWidth: 1280,
+    heroHeight: 720,
+    heroAlt:
+      "Containership under a port gantry crane at dusk with stacked boxes on deck, illustrating ocean freight surcharges and THC",
+    quickAnswer: {
+      headline: "Ocean Freight Surcharges & All-In Quote Audit",
+      rows: [
+        { label: "Mandatory Add-Ons", value: "Spot quotes often exclude $600–$1,800+ per FEU in THC, BAF, LSS, ISPS, and seasonal GRI/PSS" },
+        { label: "Variable vs. Fixed", value: "GRI/PSS/BAF fluctuate monthly; Origin/Dest THC and Doc fees are fixed per container/BL" },
+        { label: "Best Practice", value: "Always compare forwarders on All-In Port-to-Port or Door-to-Door landed cost" },
+      ],
+      toolCta: { label: "Open Landed Cost Calculator", to: "/tools/landed-cost-lcl-fcl-calculator" },
+    },
+    reviewNote:
+      "Surcharge definitions follow carrier glossaries. Dollar bands and the Shenzhen to Hamburg quote are illustrative. No global statute sets BAF or GRI amounts.",
+    kpis: oceanSurchargesKpis,
+    takeaways: oceanSurchargesTakeaways,
+    references: oceanSurchargesReferences,
+    midCtas: [
+      {
+        afterHeading: "Worked Shenzhen to Hamburg quote: low base versus true all-in",
+        eyebrow: "Add the lines the subject line omitted",
+        title: "Compare all-in totals, then duty",
+        body: "A lower base rate lost by USD 290 in the worked quote. Normalise BAF, PSS, THC, and documents, then see the duty effect.",
+        cta: { label: "Open Landed Cost Calculator", to: "/tools/landed-cost-lcl-fcl-calculator" },
+      },
+      {
+        afterHeading: "Five checks before you accept a forwarder quote",
+        eyebrow: "Free time is part of the rate",
+        title: "Put the all-in number next to the clock",
+        body: "Destination THC and documentation belong in the same total as ocean freight. Run that total through landed cost before you accept a 14-day quote.",
+        cta: { label: "Open LCL vs FCL Calculator", to: "/tools/landed-cost-lcl-fcl-calculator" },
+      },
+    ],
+    relatedSlugs: ["nmfc-freight-class-density-chart-ltl-reclassification-guide", "shipping-container-dimensions-20ft-40ft-hc-53ft-dry-van-guide"],
+    faqs: oceanFreightSurchargesDecodedGriBafCafPssThcGuideFaqs,
+    sections: oceanFreightSurchargesDecodedGriBafCafPssThcGuideSections,
+    cta: { label: "Open Landed Cost Calculator", to: "/tools/landed-cost-lcl-fcl-calculator" },
+  },
+  {
+    slug: "shipping-container-dimensions-20ft-40ft-hc-53ft-dry-van-guide",
+    title: "20ft vs. 40ft vs. 40ft High Cube vs. 53ft Dry Van: Exact Internal Dimensions, Door Openings & Pallet Capacity",
+    seoTitle: "20ft vs 40ft vs 40ft HC vs 53ft Dry Van Dimensions & Pallets",
+    seoDescription: "Exact internal L×W×H, door opening widths, max payload weights, and EUR vs GMA 48x40 pallet capacities for 20ft, 40ft, 40ft HC, and 53ft Dry Van trailers.",
+    category: "operations",
+    locale: "en_US",
+    tags: ["Container Dimensions", "20ft", "40ft High Cube", "53ft Dry Van", "Pallet Capacity"],
+    publishedAt: "2026-12-08",
+    updatedAt: "2026-12-09",
+    author: "ZAFTYS Global Equipment Engineering",
+    summary: "Exact internal L×W×H, door opening widths, max payload weights, and EUR vs GMA 48x40 pallet capacities for 20ft, 40ft, 40ft HC, and 53ft Dry Van trailers.",
+    readMinutes: 30,
+    template: "deep-research",
+    subtitle: "Internal L×W×H · Door opening clearance · Max CSC & US highway payloads · EUR vs GMA floor & double-stack counts",
+    heroImage: "/images/blog/shipping-container-dimensions-20-40-hc-53.jpg",
+    heroAspectRatio: "16/9",
+    heroWidth: 1280,
+    heroHeight: 720,
+    heroAlt:
+      "Side-by-side 20ft, 40ft, 40ft high-cube containers and a 53ft dry van trailer in a depot yard for dimension comparison",
+    quickAnswer: {
+      headline: "20ft, 40ft, 40ft High Cube & 53ft Dry Van Specs",
+      rows: [
+        { label: "20ft Dry Container", value: "5.90 × 2.35 × 2.39 m (~33.2 CBM) | ~28,200 kg max | 11 EUR or 10 GMA pallets" },
+        { label: "40ft Dry / 40ft HC", value: "12.03 × 2.35 × 2.39/2.69 m (~67.7 / 76.3 CBM) | ~26,500 kg | 23–24 EUR or 20 GMA pallets" },
+        { label: "53ft US Dry Van", value: "16.00 × 2.54 × 2.79 m (~113.6 CBM) | ~45,000 lbs (20,412 kg) US highway limit | 26–30 GMA" },
+      ],
+      toolCta: { label: "Open Container & Pallet Calculator", to: "/tools/container-pallet-load-calculator" },
+    },
+    reviewNote:
+      "Internal dimensions are typical carrier nominals (ISO 668 classifies the external series). Read the CSC plate. The 53ft dry van is domestic equipment, not an ocean box.",
+    kpis: containerDimsKpis,
+    takeaways: containerDimsTakeaways,
+    references: containerDimsReferences,
+    midCtas: [
+      {
+        afterHeading: "Worked plan: 600 cartons in a 40ft standard versus a 40ft high cube",
+        eyebrow: "The door, not the ceiling",
+        title: "Test this carton against the door opening",
+        body: "The standard box held 480 of 600 cartons. Model your own footprint, layers, and stack before you take the cheaper cube.",
+        cta: { label: "Open Container and Pallet Calculator", to: "/tools/container-pallet-load-calculator" },
+      },
+      {
+        afterHeading: "SOLAS verified gross mass: Method 1 and Method 2",
+        eyebrow: "Method 2 is a packing list",
+        title: "Total net, gross, and tare before the VGM cutoff",
+        body: "Verified gross mass is cargo plus packaging plus the tare on the plate. Generate the packing list that those numbers come from.",
+        cta: { label: "Open Packing List Generator", to: "/tools/packing-list-generator" },
+      },
+    ],
+    relatedSlugs: ["ocean-freight-surcharges-decoded-gri-baf-caf-pss-thc-guide", "chargeable-weight-vs-actual-weight-air-courier-lcl-formulas"],
+    faqs: shippingContainerDimensions20ft40ftHc53ftDryVanGuideFaqs,
+    sections: shippingContainerDimensions20ft40ftHc53ftDryVanGuideSections,
+    cta: { label: "Open Container & Pallet Calculator", to: "/tools/container-pallet-load-calculator" },
+  },
 ];
 
 export function listPosts(): BlogPost[] {
@@ -5651,7 +6281,7 @@ export function getPostBySlug(slug: string): BlogPost | undefined {
   return blogPosts.find((post) => post.slug === slug);
 }
 
-export function relatedPosts(post: BlogPost, limit = 3): BlogPost[] {
+export function relatedPosts(post: BlogPost, limit = 6): BlogPost[] {
   const found = post.relatedSlugs
     .map((slug) => getPostBySlug(slug))
     .filter((p): p is BlogPost => Boolean(p));

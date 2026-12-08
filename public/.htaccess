@@ -18,18 +18,20 @@ DirectorySlash Off
   RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
   RewriteRule ^index\.html$ / [R=301,L]
 
-  # Never rewrite API, static crawler files, or existing assets
+  # Block direct execution of internal PHP helpers; never rewrite API or static crawler files
+  RewriteRule ^api/_ - [F,L]
   RewriteRule ^api/ - [L]
   RewriteRule ^config/ - [F,L]
-  RewriteRule ^sitemap\.xml$ - [L]
+  RewriteRule ^sitemap(?:_index|-[a-z]+)?\.xml$ - [L]
   RewriteRule ^sitemap\.php$ - [L]
   RewriteRule ^robots\.txt$ - [L]
+  RewriteRule ^ads\.txt$ - [L]
   RewriteRule ^og-image\.png$ - [L]
   RewriteRule ^favicon\.ico$ - [L]
 
   # Block leftover or direct PDF URLs (gated files live under /files/market-reports/)
-  RewriteRule ^files/market-reports/.*\.pdf$ - [F,L]
-  RewriteRule ^reports/[^/]+\.pdf$ - [F,L]
+  RewriteRule ^files/market-reports/.*\.pdf$ - [F,L,NC]
+  RewriteRule ^reports/[^/]+\.pdf$ - [F,L,NC]
 
   # Catalog page (prerendered reports/index.html). Match slash-free URL only so
   # /reports/ can 301 to /reports like every other route.
@@ -39,6 +41,10 @@ DirectorySlash Off
 
   # Product pages  -  menu-aligned slugs (server 301 for crawlers)
   RewriteRule ^tms/?$ /zaftys-tms [R=301,L,QSA]
+  RewriteRule ^technology/zaftys-tms/?$ /zaftys-tms [R=301,L,QSA]
+  RewriteRule ^technology/fleet-management/?$ /zaftys-tms/fleet-management [R=301,L,QSA]
+  RewriteRule ^technology/tracking/?$ /zaftys-tms/tracking [R=301,L,QSA]
+  RewriteRule ^technology/apis/?$ /zaftys-tms/apis [R=301,L,QSA]
   RewriteRule ^technology/?$ /zaftys-tms [R=301,L,QSA]
   RewriteRule ^platform/?$ /zaftys-tms [R=301,L,QSA]
   RewriteRule ^services/?$ /logistics [R=301,L,QSA]
@@ -104,18 +110,40 @@ DirectorySlash Off
   RewriteRule ^industries(?:/[A-Za-z0-9-]+)?/?$ index.html [END]
   RewriteRule ^resources(?:/[A-Za-z0-9-]+)?/?$ index.html [END]
   RewriteRule ^free-tools(?:/[A-Za-z0-9-]+)?/?$ index.html [END]
+  RewriteRule ^tools(?:/[A-Za-z0-9-]+)?/?$ index.html [END]
 </IfModule>
 
 ErrorDocument 404 /index.html
 
 # Prefer HTML sneak-peek pages over raw PDF URLs in search
 <IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  <FilesMatch "\.(xml|php)$">
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
   <FilesMatch "\.pdf$">
     Header set X-Robots-Tag "noindex, follow"
   </FilesMatch>
   Header set X-Robots-Tag "noindex, follow" env=NOINDEX
   # Do not let hCDN store slash 301s (that cache caused the /reports loop).
   Header always set Cache-Control "no-store" "expr=%{REQUEST_STATUS} =~ m#^30#"
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType video/mp4 "access plus 1 month"
+  ExpiresByType video/webm "access plus 1 month"
 </IfModule>
 
 # Correct types for crawlers

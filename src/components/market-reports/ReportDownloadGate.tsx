@@ -58,13 +58,13 @@ export function ReportDownloadGate({
     }
   }, [autoOpen]);
 
-  const finishIntent = (token?: string) => {
+  const finishIntent = (actionIntent: "download" | "read", token?: string) => {
     const downloadUrl = gatedReportPdfUrl(reportSlug, { download: true, token });
     const readUrl = gatedReportPdfUrl(reportSlug, { token });
     setUnlocked(true);
     setOpen(false);
 
-    if (intent === "download" && downloadUrl) {
+    if (actionIntent === "download" && downloadUrl) {
       trackEvent("report_download", { page: reportSlug });
       if (onUnlockedDownload) {
         onUnlockedDownload(downloadUrl);
@@ -73,7 +73,7 @@ export function ReportDownloadGate({
       }
       return;
     }
-    if (intent === "read") {
+    if (actionIntent === "read") {
       if (onUnlockedRead) {
         onUnlockedRead();
       } else if (readUrl) {
@@ -85,7 +85,7 @@ export function ReportDownloadGate({
   const requestDownload = () => {
     if (hasReportAccess()) {
       setIntent("download");
-      finishIntent();
+      finishIntent("download");
       return;
     }
     setIntent("download");
@@ -95,7 +95,7 @@ export function ReportDownloadGate({
   const requestRead = () => {
     if (hasReportAccess()) {
       setIntent("read");
-      finishIntent();
+      finishIntent("read");
       return;
     }
     setIntent("read");
@@ -120,7 +120,7 @@ export function ReportDownloadGate({
         title: "Report unlocked",
         description: "Thanks. You can download or read ZAFTYS market reports on this device.",
       });
-      finishIntent(result.accessToken);
+      finishIntent(intent ?? "download", result.accessToken);
       setForm({ name: "", jobTitle: "", email: "", website: "" });
     } catch (err) {
       toast({

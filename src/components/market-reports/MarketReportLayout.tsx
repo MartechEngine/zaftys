@@ -31,11 +31,11 @@ function ReportCta({ report }: { report: MarketReport }) {
   const cta = report.cta;
   if ("to" in cta) {
     return (
-      <Link to={cta.to}>
-        <Button size="lg" variant="on-dark">
+      <Button asChild size="lg" variant="on-dark">
+        <Link to={cta.to}>
           {cta.label} <ArrowRight className="ml-2" size={16} />
-        </Button>
-      </Link>
+        </Link>
+      </Button>
     );
   }
   return <WhatsAppButton label={cta.label} />;
@@ -252,11 +252,11 @@ export function MarketReportLayout({ report }: MarketReportLayoutProps) {
                       <WhatsAppButton label="Discuss on WhatsApp" className="w-full" />
                     </div>
                   ) : (
-                    <Link to={report.cta.to} className="block">
-                      <Button size="lg" variant="outline-brand" className="w-full">
+                    <Button asChild size="lg" variant="outline-brand" className="w-full">
+                      <Link to={report.cta.to} className="block">
                         {report.cta.label}
-                      </Button>
-                    </Link>
+                      </Link>
+                    </Button>
                   )}
                 </div>
               </div>

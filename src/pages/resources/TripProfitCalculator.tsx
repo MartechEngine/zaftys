@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { AlertTriangle, CheckCircle2, TrendingUp } from "lucide-react";
 import { ToolPageLayout } from "@/components/resources/ToolPageLayout";
@@ -6,28 +6,95 @@ import { ToolActionBar } from "@/components/resources/ToolActionBar";
 import { Input } from "@/components/ui/input";
 import { calculateTripProfit } from "@/lib/tools/calculators";
 import { downloadToolSummaryPdf } from "@/lib/tools/tool-pdf";
+import { useToolStorage } from "@/lib/tools/useToolStorage";
 import { paths } from "@/lib/site-paths";
+
+type TripProfitState = {
+  revenue: number;
+  distanceKm: number;
+  dieselMode: "direct" | "kmpl";
+  diesel: number;
+  dieselPrice: number;
+  kmpl: number;
+  toll: number;
+  batta: number;
+  loadingMisc: number;
+  commMode: "inr" | "pct";
+  commissionVal: number;
+  detentionCost: number;
+  emiFixed: number;
+  tripsPerMonth: number;
+  includeReturn: boolean;
+  returnRevenue: number;
+  returnDistanceKm: number;
+  returnCommission: number;
+};
+
+const INITIAL_TRIP_PROFIT_STATE: TripProfitState = {
+  revenue: 58000,
+  distanceKm: 750,
+  dieselMode: "direct",
+  diesel: 21500,
+  dieselPrice: 95.2,
+  kmpl: 3.5,
+  toll: 3400,
+  batta: 3000,
+  loadingMisc: 1800,
+  commMode: "inr",
+  commissionVal: 3500,
+  detentionCost: 1500,
+  emiFixed: 12500,
+  tripsPerMonth: 6,
+  includeReturn: false,
+  returnRevenue: 42000,
+  returnDistanceKm: 750,
+  returnCommission: 2500,
+};
 
 export default function TripProfitCalculator() {
   const [searchParams] = useSearchParams();
-  const [revenue, setRevenue] = useState(58000);
-  const [distanceKm, setDistanceKm] = useState(750);
-  const [dieselMode, setDieselMode] = useState<"direct" | "kmpl">("direct");
-  const [diesel, setDiesel] = useState(21500);
-  const [dieselPrice, setDieselPrice] = useState(95.2);
-  const [kmpl, setKmpl] = useState(3.5);
-  const [toll, setToll] = useState(3400);
-  const [batta, setBatta] = useState(3000);
-  const [loadingMisc, setLoadingMisc] = useState(1800);
-  const [commMode, setCommMode] = useState<"inr" | "pct">("inr");
-  const [commissionVal, setCommissionVal] = useState(3500);
-  const [detentionCost, setDetentionCost] = useState(1500);
-  const [emiFixed, setEmiFixed] = useState(12500);
-  const [tripsPerMonth, setTripsPerMonth] = useState(6);
-  const [includeReturn, setIncludeReturn] = useState(false);
-  const [returnRevenue, setReturnRevenue] = useState(42000);
-  const [returnDistanceKm, setReturnDistanceKm] = useState(750);
-  const [returnCommission, setReturnCommission] = useState(2500);
+  const [state, setState] = useToolStorage<TripProfitState>(
+    "zaftys_tool_trip_profit_v1",
+    INITIAL_TRIP_PROFIT_STATE,
+  );
+  const {
+    revenue,
+    distanceKm,
+    dieselMode,
+    diesel,
+    dieselPrice,
+    kmpl,
+    toll,
+    batta,
+    loadingMisc,
+    commMode,
+    commissionVal,
+    detentionCost,
+    emiFixed,
+    tripsPerMonth,
+    includeReturn,
+    returnRevenue,
+    returnDistanceKm,
+    returnCommission,
+  } = state;
+  const setRevenue = (v: number) => setState((p) => ({ ...p, revenue: v }));
+  const setDistanceKm = (v: number) => setState((p) => ({ ...p, distanceKm: v }));
+  const setDieselMode = (v: "direct" | "kmpl") => setState((p) => ({ ...p, dieselMode: v }));
+  const setDiesel = (v: number) => setState((p) => ({ ...p, diesel: v }));
+  const setDieselPrice = (v: number) => setState((p) => ({ ...p, dieselPrice: v }));
+  const setKmpl = (v: number) => setState((p) => ({ ...p, kmpl: v }));
+  const setToll = (v: number) => setState((p) => ({ ...p, toll: v }));
+  const setBatta = (v: number) => setState((p) => ({ ...p, batta: v }));
+  const setLoadingMisc = (v: number) => setState((p) => ({ ...p, loadingMisc: v }));
+  const setCommMode = (v: "inr" | "pct") => setState((p) => ({ ...p, commMode: v }));
+  const setCommissionVal = (v: number) => setState((p) => ({ ...p, commissionVal: v }));
+  const setDetentionCost = (v: number) => setState((p) => ({ ...p, detentionCost: v }));
+  const setEmiFixed = (v: number) => setState((p) => ({ ...p, emiFixed: v }));
+  const setTripsPerMonth = (v: number) => setState((p) => ({ ...p, tripsPerMonth: v }));
+  const setIncludeReturn = (v: boolean) => setState((p) => ({ ...p, includeReturn: v }));
+  const setReturnRevenue = (v: number) => setState((p) => ({ ...p, returnRevenue: v }));
+  const setReturnDistanceKm = (v: number) => setState((p) => ({ ...p, returnDistanceKm: v }));
+  const setReturnCommission = (v: number) => setState((p) => ({ ...p, returnCommission: v }));
 
   // Accept deep-link handoff from Freight Rate Calculator
   useEffect(() => {
@@ -44,6 +111,10 @@ export default function TripProfitCalculator() {
     }
     if (qToll !== null && !Number.isNaN(Number(qToll))) setToll(Math.max(0, Number(qToll)));
     if (qEmi !== null && !Number.isNaN(Number(qEmi))) setEmiFixed(Math.max(0, Number(qEmi)));
+    const qBatta = searchParams.get("batta") ?? searchParams.get("driverAndMisc");
+    if (qBatta !== null && qBatta !== "" && !Number.isNaN(Number(qBatta))) {
+      setBatta(Math.max(0, Number(qBatta)));
+    }
   }, [searchParams]);
 
   const totalDistForFuel = distanceKm + (includeReturn ? returnDistanceKm : 0);
@@ -118,8 +189,8 @@ export default function TripProfitCalculator() {
   const revBase = Math.max(1, result.totalRevenue);
   const costBars = [
     { label: "Diesel", val: effectiveDiesel, color: "bg-slate-200", dot: "bg-slate-200" },
-    { label: "EMI / Fixed", val: emiFixed, color: "bg-slate-400", dot: "bg-slate-400" },
-    { label: "Toll + Crew + Misc", val: toll + batta + loadingMisc, color: "bg-sky-400/70", dot: "bg-sky-400/70" },
+    { label: "EMI / Fixed", val: effectiveEmi, color: "bg-slate-400", dot: "bg-slate-400" },
+    { label: "Toll + Crew + Misc", val: effectiveToll + effectiveBatta + loadingMisc, color: "bg-sky-400/70", dot: "bg-sky-400/70" },
     { label: "Broker Comm.", val: result.totalCommission, color: "bg-amber-400/70", dot: "bg-amber-400/70" },
     { label: "Detention", val: detentionCost, color: "bg-rose-400/75", dot: "bg-rose-400/75" },
   ];

@@ -68,11 +68,39 @@ export type TruckComparisonRow = {
   volumeFillPct: number;
   weightFillPct: number;
   floorFillPct: number;
+  truckFloorSqFt: number;
   effectiveSpacePct: number;
   heightExceeds: boolean;
+  lengthExceeds: boolean;
+  widthExceeds: boolean;
+  doorExceeds: boolean;
+  doorWidthFt: number;
+  doorHeightFt: number;
   trucksNeeded: number;
-  verdict: "Best Fit" | "Fits" | "Tight Fit" | "Cube-Out" | "Weigh-Out" | "Height Exceeds" | "Multi-Truck";
+  verdict:
+    | "Best Fit"
+    | "Fits"
+    | "Tight Fit"
+    | "Cube-Out"
+    | "Weigh-Out"
+    | "Height Exceeds"
+    | "Dim Exceeds"
+    | "Door Exceeds"
+    | "Multi-Truck";
 };
+
+/** Closed-body door opening. 24 ft+ bodies use a 7.6 × 7.5 ft door; smaller bodies sit inside the box. */
+export function truckDoorClearanceFt(t: TruckDeckSpec): { doorWidthFt: number; doorHeightFt: number } {
+  const wideBody = t.lengthFt >= 24 && t.widthFt >= 8;
+  const doorWidthFt = wideBody
+    ? Math.min(t.widthFt, 7.6)
+    : Math.min(t.widthFt, Number((t.widthFt * 0.96).toFixed(2)));
+  const standardDoorHeight = wideBody && t.heightFt <= 8.2;
+  const doorHeightFt = standardDoorHeight
+    ? Math.min(t.heightFt, 7.5)
+    : Math.min(t.heightFt, Number((t.heightFt * 0.96).toFixed(2)));
+  return { doorWidthFt, doorHeightFt };
+}
 
 export function calculateMultiSkuLoad(params: {
   items: readonly CargoSkuItem[];
@@ -85,6 +113,8 @@ export function calculateMultiSkuLoad(params: {
   let totalWeightKg = 0;
   let totalFloorRequiredSqFt = 0;
   let maxUnitHeightFt = 0;
+  let maxPlanLengthFt = 0;
+  let maxPlanWidthFt = 0;
   let totalUnits = 0;
 
   const parsedItems = params.items.map((item) => {
@@ -95,7 +125,13 @@ export function calculateMultiSkuLoad(params: {
     totalUnits += qty;
     totalCft += lFt * wFt * hFt * qty;
     totalWeightKg += Math.max(0, item.weightKgPerUnit) * qty;
-    if (hFt > maxUnitHeightFt) maxUnitHeightFt = hFt;
+    if (qty > 0 && hFt > maxUnitHeightFt) maxUnitHeightFt = hFt;
+    if (qty > 0) {
+      const alongFt = Math.max(lFt, wFt);
+      const acrossFt = Math.min(lFt, wFt);
+      if (alongFt > maxPlanLengthFt) maxPlanLengthFt = alongFt;
+      if (acrossFt > maxPlanWidthFt) maxPlanWidthFt = acrossFt;
+    }
 
     const layers = item.stackable ? Math.max(1, item.maxLayers) : 1;
     const floorUnits = Math.ceil(qty / layers);
@@ -108,28 +144,43 @@ export function calculateMultiSkuLoad(params: {
   const densityKgPerCft = totalCft > 0 ? totalWeightKg / totalCft : 0;
 
   const evaluateTruck = (t: TruckDeckSpec): TruckComparisonRow => {
+    const door = truckDoorClearanceFt(t);
     const usableCft = t.grossCft * eff;
     const usableFloor = t.floorSqFt * eff;
     const volumeFillPct = usableCft > 0 ? (totalCft / usableCft) * 100 : 0;
 
     // Height-aware floor footprint: cap stack layers to what physically fits under t.heightFt
     let truckFloorSqFt = 0;
+    let lengthExceeds = false;
+    let widthExceeds = false;
+    let doorExceeds = false;
     for (const it of parsedItems) {
       const maxFitLayers = it.hFt > 0 ? Math.max(1, Math.floor(t.heightFt / it.hFt)) : 1;
       const effectiveLayers = Math.min(it.layers, maxFitLayers);
       truckFloorSqFt += it.lFt * it.wFt * Math.ceil(it.qty / effectiveLayers);
+
+      if (it.qty <= 0) continue;
+      const alongFt = Math.max(it.lFt, it.wFt);
+      const acrossFt = Math.min(it.lFt, it.wFt);
+      if (alongFt > t.lengthFt + 0.01) lengthExceeds = true;
+      if (acrossFt > t.widthFt + 0.01) widthExceeds = true;
+      if (acrossFt > door.doorWidthFt + 0.01 || it.hFt > door.doorHeightFt + 0.01) doorExceeds = true;
     }
 
     const floorFillPct = usableFloor > 0 ? (truckFloorSqFt / usableFloor) * 100 : 0;
     const effectiveSpacePct = Math.max(volumeFillPct, floorFillPct);
     const weightFillPct = t.typicalPayloadMt > 0 ? (totalWeightMt / t.typicalPayloadMt) * 100 : 0;
-    const heightExceeds = maxUnitHeightFt > t.heightFt;
+    const heightExceeds = maxUnitHeightFt > t.heightFt + 0.01;
     const maxPct = Math.max(effectiveSpacePct, weightFillPct);
     const trucksNeeded = Math.max(1, Math.ceil(maxPct / 100));
 
     let verdict: TruckComparisonRow["verdict"] = "Fits";
-    if (heightExceeds) {
+    if (lengthExceeds || widthExceeds) {
+      verdict = "Dim Exceeds";
+    } else if (heightExceeds) {
       verdict = trucksNeeded > 1 ? "Multi-Truck" : "Height Exceeds";
+    } else if (doorExceeds) {
+      verdict = "Door Exceeds";
     } else if (trucksNeeded > 1) {
       if (effectiveSpacePct > 100 && weightFillPct <= 100) verdict = "Cube-Out";
       else if (weightFillPct > 100 && effectiveSpacePct <= 100) verdict = "Weigh-Out";
@@ -143,16 +194,27 @@ export function calculateMultiSkuLoad(params: {
       volumeFillPct,
       weightFillPct,
       floorFillPct,
+      truckFloorSqFt,
       effectiveSpacePct,
       heightExceeds,
+      lengthExceeds,
+      widthExceeds,
+      doorExceeds,
+      doorWidthFt: door.doorWidthFt,
+      doorHeightFt: door.doorHeightFt,
       trucksNeeded,
       verdict,
     };
   };
 
+  const pieceBlocked = (c: TruckComparisonRow) =>
+    c.heightExceeds || c.lengthExceeds || c.widthExceeds || c.doorExceeds;
+  const fitRank = (c: TruckComparisonRow) =>
+    (c.lengthExceeds || c.widthExceeds || c.heightExceeds ? 2 : 0) + (c.doorExceeds ? 1 : 0);
+
   const comparisons = indianContainerTrucks.map(evaluateTruck);
   const bestSingle = comparisons.find(
-    (c) => !c.heightExceeds && c.effectiveSpacePct <= 100 && c.weightFillPct <= 100,
+    (c) => !pieceBlocked(c) && c.effectiveSpacePct <= 100 && c.weightFillPct <= 100,
   );
   if (bestSingle) {
     bestSingle.verdict = "Best Fit";
@@ -163,7 +225,9 @@ export function calculateMultiSkuLoad(params: {
   const recommendedRow =
     bestSingle ??
     comparisons.reduce((best, cur) => {
-      if (cur.heightExceeds !== best.heightExceeds) return cur.heightExceeds ? best : cur;
+      const curRank = fitRank(cur);
+      const bestRank = fitRank(best);
+      if (curRank !== bestRank) return curRank < bestRank ? cur : best;
       if (cur.trucksNeeded !== best.trucksNeeded) return cur.trucksNeeded < best.trucksNeeded ? cur : best;
       return cur.truck.typicalPayloadMt > best.truck.typicalPayloadMt ? cur : best;
     }, comparisons[comparisons.length - 1]);
@@ -183,7 +247,10 @@ export function calculateMultiSkuLoad(params: {
     totalWeightKg,
     totalWeightMt,
     totalFloorRequiredSqFt,
+    truckFloorSqFt: targetRow.truckFloorSqFt,
     maxUnitHeightFt,
+    maxPlanLengthFt,
+    maxPlanWidthFt,
     densityKgPerCft,
     usableCft: targetRow.truck.grossCft * eff,
     usableFloorSqFt: targetRow.truck.floorSqFt * eff,
@@ -1075,11 +1142,13 @@ export function calculateOdcPermitAndTrailer(params: {
   const usesIndivisibleExemption =
     params.indivisible && !isOdc && (overWidthStandard || overHeightStandard);
 
-  // Check if cargo fits on ordinary S.O. 3467(E) trailer (max 55T GCW, ~40T payload)
+  // Check if cargo fits on ordinary S.O. 3467(E) trailer / rigid truck (respecting deck.maxLegalGcwMt)
   const ordinaryGrossMt = weightMt + deck.typicalTareMt;
-  const isOwcOrdinary = ordinaryGrossMt > 55.0;
+  const isOwcOrdinary = ordinaryGrossMt > deck.maxLegalGcwMt;
 
-  // Recommend best trailer type
+  // Recommend best trailer type (evaluate lower-deck options before escalating to Hydraulic Modular)
+  const canFitLowbed = heightM + 0.55 <= allowedHeightM && weightMt <= 38.5 && !overLength && !overWidth;
+  const canFitSemiLowbed = heightM + 0.95 <= allowedHeightM && weightMt <= 40 && !overLength && !overWidth;
   let recommendedTrailer = "";
   let recommendedHt: MorthHtClassSpec | null = null;
   let estimatedTrailerGrossMt = ordinaryGrossMt;
@@ -1092,13 +1161,17 @@ export function calculateOdcPermitAndTrailer(params: {
         weightMt <= 18.5
           ? "3-Axle 10W / 2-Axle 40ft Flatbed (S.O. 3467(E))"
           : "40ft Flatbed / High-Side (5–6 Axle Tractor-Trailer, 46T–55T)";
-    } else if (heightM + 0.95 <= allowedHeightM && weightMt <= 40) {
+    } else if (canFitSemiLowbed) {
       recommendedTrailer = "Semi-Lowbed 3-Axle Trailer (0.95 m deck, up to 55T GCW)";
-    } else if (heightM + 0.55 <= allowedHeightM && weightMt <= 38.5) {
+    } else if (canFitLowbed) {
       recommendedTrailer = "Lowbed / Drop-Deck 3-Axle Trailer (0.55 m deck, up to 55T GCW)";
     } else {
       recommendedTrailer = "Modular Hydraulic Trailer (MoRTH ODC Permit Required)";
     }
+  } else if (overHeight && canFitSemiLowbed) {
+    recommendedTrailer = "Switch to Semi-Lowbed 3-Axle Trailer (0.95 m deck — avoids hydraulic ODC)";
+  } else if (overHeight && canFitLowbed) {
+    recommendedTrailer = "Switch to Lowbed / Drop-Deck 3-Axle Trailer (0.55 m deck — avoids hydraulic ODC)";
   } else {
     recommendedTrailer = "Modular Hydraulic Trailer + 3-Axle Ballast Puller";
   }
@@ -1214,8 +1287,14 @@ export function calculateTripProfit(params: {
   const monthlyRevenue = totalRevenue * tripsPerMonth;
   const annualCommissionLeakage = totalCommission * tripsPerMonth * 12;
 
-  const healthVerdict: "Healthy Margin" | "Thin Margin" | "Loss-Making Trip" =
-    marginPct >= 15 ? "Healthy Margin" : marginPct >= 5 ? "Thin Margin" : "Loss-Making Trip";
+  const healthVerdict: "Healthy Margin" | "Thin Margin" | "Critical / Near-Breakeven" | "Loss-Making Trip" =
+    netProfit < 0
+      ? "Loss-Making Trip"
+      : marginPct >= 15
+        ? "Healthy Margin"
+        : marginPct >= 5
+          ? "Thin Margin"
+          : "Critical / Near-Breakeven";
 
   return {
     totalRevenue,

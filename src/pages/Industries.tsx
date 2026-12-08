@@ -51,11 +51,11 @@ const Industries = () => {
             subject={heroMailSubjects.industryHub}
             body={heroMailBodies.industryHub}
           />
-          <Link to={paths.logistics.hub}>
-            <Button size="lg" variant="on-dark-outline">
+          <Button asChild size="lg" variant="on-dark-outline">
+            <Link to={paths.logistics.hub}>
               Transportation
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </CTAGroup>
       </PageHero>
 
@@ -160,11 +160,11 @@ const Industries = () => {
               body={heroMailBodies.industryHub}
             />
             <WhatsAppButton label="Chat on WhatsApp" placement="industries-hub-cta" />
-            <Link to={paths.logistics.hub}>
-              <Button size="lg" variant="on-dark-outline">
+            <Button asChild size="lg" variant="on-dark-outline">
+              <Link to={paths.logistics.hub}>
                 Transportation
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </CTAGroup>
         </div>
       </section>

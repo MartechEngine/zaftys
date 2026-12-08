@@ -123,10 +123,12 @@ export function LogisticsServiceCtas({
   serviceId,
   cta,
   secondary,
+  surface = "light",
 }: {
   serviceId: string;
   cta: LogisticsLeafCta;
   secondary: { label: string; path: string };
+  surface?: "light" | "navy";
 }) {
   const primary =
     cta === "contract"
@@ -148,7 +150,12 @@ export function LogisticsServiceCtas({
       {cta !== "contract" ? (
         <WhatsAppButton label="Chat on WhatsApp" placement={`logistics-${serviceId}`} />
       ) : null}
-      <Link to={secondary.path} className="inline-flex items-center text-sm font-semibold text-primary hover:underline">
+      <Link
+        to={secondary.path}
+        className={`inline-flex items-center text-sm font-semibold hover:underline ${
+          surface === "navy" ? "text-white/90 hover:text-white" : "text-primary"
+        }`}
+      >
         {secondary.label} <ArrowRight className="ml-1.5" size={14} />
       </Link>
     </div>

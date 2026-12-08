@@ -47,11 +47,11 @@ const About = () => {
       >
         <CTAGroup className="justify-start sm:justify-start">
           <WhatsAppButton label={c.finalCta.primaryLabel} />
-          <Link to={paths.logistics.hub}>
-            <Button size="lg" variant="on-dark-outline">
+          <Button asChild size="lg" variant="on-dark-outline">
+            <Link to={paths.logistics.hub}>
               {c.finalCta.tertiaryLabel}
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </CTAGroup>
       </PageHero>
 
@@ -263,17 +263,17 @@ const About = () => {
 
           <CTAGroup className="mt-8 justify-center">
             <WhatsAppButton label={c.desk.ctaPrimary} placement="about-desk" />
-            <Link to={paths.logistics.corridors}>
-              <Button variant="outline-brand">Routes & Corridors</Button>
-            </Link>
-            <Link to={paths.fleet}>
-              <Button variant="outline-brand">{c.desk.ctaSecondary}</Button>
-            </Link>
-            <Link to={paths.logistics.hub}>
-              <Button variant="outline-brand">
+            <Button asChild variant="outline-brand">
+              <Link to={paths.logistics.corridors}>Routes & Corridors</Link>
+            </Button>
+            <Button asChild variant="outline-brand">
+              <Link to={paths.fleet}>{c.desk.ctaSecondary}</Link>
+            </Button>
+            <Button asChild variant="outline-brand">
+              <Link to={paths.logistics.hub}>
                 {c.desk.ctaTertiary} <ArrowRight className="ml-2" size={16} />
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </CTAGroup>
         </div>
       </section>
@@ -411,11 +411,11 @@ const About = () => {
               body={aboutProfileMail.body}
               variant="on-dark-outline"
             />
-            <Link to={paths.logistics.hub}>
-              <Button size="lg" variant="on-dark-outline">
+            <Button asChild size="lg" variant="on-dark-outline">
+              <Link to={paths.logistics.hub}>
                 {c.finalCta.tertiaryLabel}
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </CTAGroup>
         </div>
       </section>

@@ -54,23 +54,29 @@ function threeDigits(n: number): string {
   return twoDigits(rem);
 }
 
+/** Indian grouping for any non-negative integer, including 1000+ crore. */
+function indianIntegerWords(n: number): string {
+  if (n <= 0) return "";
+  if (n < 1000) return threeDigits(n);
+
+  const crore = Math.floor(n / 10000000);
+  const lakh = Math.floor((n % 10000000) / 100000);
+  const thousand = Math.floor((n % 100000) / 1000);
+  const rest = n % 1000;
+
+  const parts: string[] = [];
+  if (crore) parts.push(`${indianIntegerWords(crore)} Crore`);
+  if (lakh) parts.push(`${twoDigits(lakh)} Lakh`);
+  if (thousand) parts.push(`${twoDigits(thousand)} Thousand`);
+  if (rest) parts.push(threeDigits(rest));
+  return parts.join(" ");
+}
+
 /** Converts a rupee amount into Indian numbering system words (Lakhs / Crores). */
 export function numberToIndianWords(amount: number): string {
   const rounded = Math.round(Math.max(0, Number.isFinite(amount) ? amount : 0));
   if (rounded === 0) return "Rupees Zero Only";
-
-  const crore = Math.floor(rounded / 10000000);
-  const lakh = Math.floor((rounded % 10000000) / 100000);
-  const thousand = Math.floor((rounded % 100000) / 1000);
-  const rest = rounded % 1000;
-
-  const parts: string[] = [];
-  if (crore) parts.push(`${threeDigits(crore)} Crore`);
-  if (lakh) parts.push(`${twoDigits(lakh)} Lakh`);
-  if (thousand) parts.push(`${twoDigits(thousand)} Thousand`);
-  if (rest) parts.push(threeDigits(rest));
-
-  return `Rupees ${parts.join(" ")} Only`;
+  return `Rupees ${indianIntegerWords(rounded)} Only`;
 }
 
 const GSTIN_REGEX = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/;

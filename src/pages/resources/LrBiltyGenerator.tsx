@@ -128,6 +128,26 @@ const THREE_COPY_BADGES = [
   "Triplicate - Driver / POD Copy",
 ] as const;
 
+const LR_CHARGE_KEYS = new Set<keyof LrFormData>([
+  "basicFreight",
+  "loadingCharges",
+  "unloadingCharges",
+  "biltyCharges",
+  "otherCharges",
+  "advancePaid",
+]);
+
+function clampLrCharge(raw: string): string {
+  if (raw.trim() === "") return raw;
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n >= 0) return raw;
+  return "0";
+}
+
+function lrChargeAmount(raw: string): number {
+  return Math.max(0, Number(raw) || 0);
+}
+
 export default function LrBiltyGenerator() {
   const [searchParams] = useSearchParams();
   const [form, setForm, clearForm] = useToolStorage<LrFormData>(
@@ -153,7 +173,7 @@ export default function LrBiltyGenerator() {
     setForm((prev) => ({
       ...prev,
       ...(qGst && ["rcm_5", "fcm_5", "fcm_18", "exempt"].includes(qGst) ? { gstMode: qGst } : {}),
-      ...(qFreight && !Number.isNaN(Number(qFreight)) ? { basicFreight: qFreight } : {}),
+      ...(qFreight && !Number.isNaN(Number(qFreight)) ? { basicFreight: clampLrCharge(qFreight) } : {}),
       ...(qExpiry ? { ewayBillExpiry: qExpiry } : {}),
     }));
   }, [searchParams, setForm]);
@@ -171,7 +191,11 @@ export default function LrBiltyGenerator() {
   }, [transporterState, billingState, setForm]);
 
   const update = <K extends keyof LrFormData>(key: K, value: LrFormData[K]) => {
-    setForm((prev) => ({ ...prev, [key]: value }));
+    const next =
+      typeof value === "string" && LR_CHARGE_KEYS.has(key)
+        ? (clampLrCharge(value) as LrFormData[K])
+        : value;
+    setForm((prev) => ({ ...prev, [key]: next }));
   };
 
   const handleLogoUpload = (e: ChangeEvent<HTMLInputElement>) => {
@@ -311,8 +335,15 @@ export default function LrBiltyGenerator() {
       if (pages.length === 0) throw new Error("No LR sheet found to export.");
 
       if (format === "png") {
-        await downloadLrAsPng(pages[0], filenameBase);
-        setExportSuccess(`Saved ${filenameBase}.png to your device.`);
+        const targetPage = pages[previewCopyIndex] ?? pages[0];
+        const copySuffix =
+          form.printLayout === "three-copy" ? `-copy-${previewCopyIndex + 1}` : "";
+        await downloadLrAsPng(targetPage, `${filenameBase}${copySuffix}`);
+        setExportSuccess(
+          form.printLayout === "three-copy"
+            ? `Saved ${filenameBase}${copySuffix}.png (${THREE_COPY_BADGES[previewCopyIndex]}).`
+            : `Saved ${filenameBase}.png to your device.`,
+        );
       } else {
         await downloadLrAsPdf(pages, filenameBase);
         setExportSuccess(`Saved ${filenameBase}.pdf (${pages.length} A4 page${pages.length > 1 ? "s" : ""}) to your device.`);
@@ -327,12 +358,13 @@ export default function LrBiltyGenerator() {
   };
 
   const liveMetrics = useMemo(() => {
+    const advance = lrChargeAmount(form.advancePaid);
     const subtotal =
-      (Number(form.basicFreight) || 0) +
-      (Number(form.loadingCharges) || 0) +
-      (Number(form.unloadingCharges) || 0) +
-      (Number(form.biltyCharges) || 0) +
-      (Number(form.otherCharges) || 0);
+      lrChargeAmount(form.basicFreight) +
+      lrChargeAmount(form.loadingCharges) +
+      lrChargeAmount(form.unloadingCharges) +
+      lrChargeAmount(form.biltyCharges) +
+      lrChargeAmount(form.otherCharges);
     const gst = getLrGstMeta({
       mode: form.gstMode,
       subtotal,
@@ -340,8 +372,8 @@ export default function LrBiltyGenerator() {
       gstPayableBy: form.gstMode === "rcm_5" ? form.billingParty : "GTA",
     });
     const totalWt = form.cargoItems.reduce((s, r) => s + (Number(r.chargedWeight) || 0), 0);
-    const balance = Math.max(0, gst.grandTotal - (Number(form.advancePaid) || 0));
-    return { subtotal, gst, totalWt, balance };
+    const balance = Math.max(0, gst.grandTotal - advance);
+    return { subtotal, gst, totalWt, balance, advance };
   }, [form]);
 
   const summaryText = useMemo(() => {
@@ -356,7 +388,7 @@ export default function LrBiltyGenerator() {
       `Charged Weight: ${liveMetrics.totalWt} ${form.weightUnit} | e-Way Bill: ${form.ewayBillNo || "-"}`,
       form.hideFreightOnPrint
         ? `Freight: ${form.freightBasis}`
-        : `Total (${form.freightBasis}): ₹${Math.round(liveMetrics.gst.grandTotal).toLocaleString("en-IN")} | Advance: ₹${(Number(form.advancePaid) || 0).toLocaleString("en-IN")}`,
+        : `Total (${form.freightBasis}): ₹${Math.round(liveMetrics.gst.grandTotal).toLocaleString("en-IN")} | Advance: ₹${liveMetrics.advance.toLocaleString("en-IN")}`,
       `Generated free via ZAFTYS: https://zaftys.com${paths.tools.lrBiltyGenerator}`,
     ]
       .filter(Boolean)

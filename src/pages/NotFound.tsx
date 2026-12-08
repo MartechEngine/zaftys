@@ -20,17 +20,17 @@ const NotFound = () => {
           Try home, services, or contact. ZAFTYS TMS and TranZfort are also a click away.
         </p>
         <CTAGroup>
-          <Link to="/">
-            <Button size="lg" variant="accent">
+          <Button asChild size="lg" variant="accent">
+            <Link to="/">
               <ArrowLeft className="mr-2" size={20} /> Return Home
-            </Button>
-          </Link>
-          <Link to="/logistics">
-            <Button size="lg" variant="on-dark-outline">Logistics Services</Button>
-          </Link>
-          <Link to="/contact">
-            <Button size="lg" variant="on-dark-outline">Contact</Button>
-          </Link>
+            </Link>
+          </Button>
+          <Button asChild size="lg" variant="on-dark-outline">
+            <Link to="/logistics">Logistics Services</Link>
+          </Button>
+          <Button asChild size="lg" variant="on-dark-outline">
+            <Link to="/contact">Contact</Link>
+          </Button>
         </CTAGroup>
         <p className="mt-6 text-sm text-gray-400">
           <Link to="/zaftys-tms" className="underline hover:text-white">ZAFTYS TMS</Link>

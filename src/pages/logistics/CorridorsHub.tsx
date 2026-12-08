@@ -63,11 +63,11 @@ const CorridorsHub = () => {
             body={corridorQuote.body}
           />
           <WhatsAppButton label="Chat on WhatsApp" placement="corridors-hub-hero" />
-          <Link to={paths.logistics.hub}>
-            <Button size="lg" variant="on-dark-outline">
+          <Button asChild size="lg" variant="on-dark-outline">
+            <Link to={paths.logistics.hub}>
               All logistics
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </CTAGroup>
       </PageHero>
 
@@ -86,12 +86,12 @@ const CorridorsHub = () => {
                 Built for transport offices, fleets, brokers, and shippers across every state and transport nagar in India — with offline NAN-C and 20 free loads/day on TranZfort.
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <Link to={paths.technology.tms}>
-                  <Button variant="accent" size="sm">Explore ZAFTYS TMS</Button>
-                </Link>
-                <Link to={paths.network.tranzfort}>
-                  <Button variant="on-dark-outline" size="sm">Explore TranZfort (0%)</Button>
-                </Link>
+                <Button asChild variant="accent" size="sm">
+                  <Link to={paths.technology.tms}>Explore ZAFTYS TMS</Link>
+                </Button>
+                <Button asChild variant="on-dark-outline" size="sm">
+                  <Link to={paths.network.tranzfort}>Explore TranZfort (0%)</Link>
+                </Button>
               </div>
             </div>
             <div className="rounded-xl border border-white/15 bg-white/5 p-5">
@@ -383,11 +383,11 @@ const CorridorsHub = () => {
           <p className="mx-auto mb-8 max-w-xl text-lg text-gray-300">{copy.ctaLead}</p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <WhatsAppButton label="WhatsApp the desk" placement="corridors-hub-footer" />
-            <Link to={paths.contact}>
-              <Button size="lg" variant="on-dark-outline">
+            <Button asChild size="lg" variant="on-dark-outline">
+              <Link to={paths.contact}>
                 Contact form
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       </section>

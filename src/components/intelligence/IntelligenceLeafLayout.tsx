@@ -42,11 +42,11 @@ export function IntelligenceLeafLayout({ copy }: Props) {
       >
         <CTAGroup className="justify-start sm:justify-start">
           {c.hero.primaryCtaPath ? (
-            <Link to={c.hero.primaryCtaPath}>
-              <Button size="lg" variant="accent">
+            <Button asChild size="lg" variant="accent">
+              <Link to={c.hero.primaryCtaPath}>
                 {c.hero.primaryCtaLabel}
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           ) : (
             <HeroEmailButton
               label={c.hero.primaryCtaLabel}
@@ -54,11 +54,11 @@ export function IntelligenceLeafLayout({ copy }: Props) {
               body={c.mail.body}
             />
           )}
-          <Link to={c.hero.secondaryCta.path}>
-            <Button size="lg" variant="on-dark-outline">
+          <Button asChild size="lg" variant="on-dark-outline">
+            <Link to={c.hero.secondaryCta.path}>
               {c.hero.secondaryCta.label}
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </CTAGroup>
       </PageHero>
 
@@ -190,9 +190,9 @@ export function IntelligenceLeafLayout({ copy }: Props) {
               ))}
             </ul>
             <div className="mt-8">
-              <Link to={c.dataNotes.cta.path}>
-                <Button variant="accent">{c.dataNotes.cta.label}</Button>
-              </Link>
+              <Button asChild variant="accent">
+                <Link to={c.dataNotes.cta.path}>{c.dataNotes.cta.label}</Link>
+              </Button>
             </div>
           </div>
         </div>
@@ -253,9 +253,9 @@ export function IntelligenceLeafLayout({ copy }: Props) {
           <p className="mx-auto mt-4 max-w-xl text-base text-gray-300">{c.finalCta.lead}</p>
           <CTAGroup className="mt-8">
             {c.finalCta.primaryPath ? (
-              <Link to={c.finalCta.primaryPath}>
-                <Button variant="accent">{c.finalCta.primaryLabel}</Button>
-              </Link>
+              <Button asChild variant="accent">
+                <Link to={c.finalCta.primaryPath}>{c.finalCta.primaryLabel}</Link>
+              </Button>
             ) : (
               <HeroEmailButton
                 label={c.finalCta.primaryLabel}
@@ -263,9 +263,9 @@ export function IntelligenceLeafLayout({ copy }: Props) {
                 body={c.mail.body}
               />
             )}
-            <Link to={c.finalCta.secondary.path}>
-              <Button variant="on-dark-outline">{c.finalCta.secondary.label}</Button>
-            </Link>
+            <Button asChild variant="on-dark-outline">
+              <Link to={c.finalCta.secondary.path}>{c.finalCta.secondary.label}</Link>
+            </Button>
           </CTAGroup>
         </div>
       </section>

@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * Button fills - see `src/lib/cta-recipe.ts` for when to use each variant.
+ * Button fills - accent for primary commercial CTAs, on-dark for navy heroes.
  *
  * Primary brand CTA = accent (orange).
  * Secondary on light = outline-brand (white → navy).

@@ -36,7 +36,7 @@ const nanCFaqs = [
 
 export default function NanC() {
   return (
-    <div className="min-h-screen bg-white pt-24">
+    <div className="min-h-screen bg-white">
       <SEO
         title={pageSeo.nanC.title}
         description={pageSeo.nanC.description}
@@ -51,7 +51,7 @@ export default function NanC() {
         ]}
       />
 
-      <section className="bg-navy py-16 text-white md:py-24">
+      <section className="bg-navy pt-32 pb-16 text-white md:pt-40 md:pb-24">
         <div className="container mx-auto container-padding max-w-6xl">
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>
@@ -65,22 +65,22 @@ export default function NanC() {
                 Indian highways have dead zones. Cloud AI fails when the signal drops. NAN-C is a local small-LLM built to run directly on 4GB to 12GB RAM phones and office hardware with Low/Medium/High compute modes and ₹0 token burn—backed by 1,000 monthly managed credits for deep Bilty/POD OCR.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link
-                  to={`${paths.contact}?intent=demo&topic=nan-c`}
-                  onClick={() => trackEvent("ai_page_cta_click", { intent: "demo" })}
-                >
-                  <Button variant="on-dark" size="lg" className="font-semibold">
+                <Button asChild variant="on-dark" size="lg" className="font-semibold">
+                  <Link
+                    to={`${paths.contact}?intent=demo&topic=nan-c`}
+                    onClick={() => trackEvent("ai_page_cta_click", { intent: "demo" })}
+                  >
                     See NAN-C in Action <ArrowRight size={16} className="ml-2" />
-                  </Button>
-                </Link>
-                <Link
-                  to={`${paths.pricing}#ai-packs`}
-                  onClick={() => trackEvent("ai_page_cta_click", { intent: "pricing" })}
-                >
-                  <Button variant="on-dark-outline" size="lg" className="font-semibold">
+                  </Link>
+                </Button>
+                <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
+                  <Link
+                    to={`${paths.pricing}#ai-packs`}
+                    onClick={() => trackEvent("ai_page_cta_click", { intent: "pricing" })}
+                  >
                     View AI Credit Packs (from ₹499)
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </div>
             <IntelligenceProductShot

@@ -7,24 +7,54 @@ import { Input } from "@/components/ui/input";
 import { calculateEwayBillValidity } from "@/lib/tools/calculators";
 import { getIstDateIso, getIstTimeHm } from "@/lib/tools/ist-date";
 import { downloadToolSummaryPdf } from "@/lib/tools/tool-pdf";
+import { useToolStorage } from "@/lib/tools/useToolStorage";
 import { paths } from "@/lib/site-paths";
 
 const distancePresets = [150, 350, 650, 1200, 1800] as const;
 
+type EwayState = {
+  distanceKm: number;
+  cargoType: "normal" | "odc";
+  generatedDate: string;
+  generatedTime: string;
+  expectedHours: number;
+};
+
 export default function EwayBillValidityCalculator() {
   const [searchParams] = useSearchParams();
-  const [distanceKm, setDistanceKm] = useState(650);
-  const [cargoType, setCargoType] = useState<"normal" | "odc">("normal");
-  const [generatedDate, setGeneratedDate] = useState(() => getIstDateIso());
-  const [generatedTime, setGeneratedTime] = useState("14:00");
-  const [expectedHours, setExpectedHours] = useState(60);
+  const [state, setState, clearState] = useToolStorage<EwayState>(
+    "zaftys_tool_eway_v1",
+    {
+      distanceKm: 650,
+      cargoType: "normal",
+      generatedDate: getIstDateIso(),
+      generatedTime: "14:00",
+      expectedHours: 60,
+    },
+  );
+  const { distanceKm, cargoType, generatedDate, generatedTime, expectedHours } = state;
+  const setDistanceKm = (v: number) => setState((p) => ({ ...p, distanceKm: v }));
+  const setCargoType = (v: "normal" | "odc") => setState((p) => ({ ...p, cargoType: v }));
+  const setGeneratedDate = (v: string) => setState((p) => ({ ...p, generatedDate: v }));
+  const setGeneratedTime = (v: string) => setState((p) => ({ ...p, generatedTime: v }));
+  const setExpectedHours = (v: number) => setState((p) => ({ ...p, expectedHours: v }));
+  const [nowTick, setNowTick] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(() => setNowTick((n) => n + 1), 60_000);
+    return () => window.clearInterval(id);
+  }, []);
 
   useEffect(() => {
     const qType = searchParams.get("cargoType");
     const qDist = searchParams.get("distance");
-    if (qType === "odc" || qType === "normal") setCargoType(qType);
-    if (qDist && Number(qDist) > 0) setDistanceKm(Number(qDist));
-  }, [searchParams]);
+    if (qType === "odc" || qType === "normal") {
+      setState((p) => ({ ...p, cargoType: qType }));
+    }
+    if (qDist && Number(qDist) > 0) {
+      setState((p) => ({ ...p, distanceKm: Number(qDist) }));
+    }
+  }, [searchParams, setState]);
 
   const result = useMemo(
     () =>
@@ -35,7 +65,7 @@ export default function EwayBillValidityCalculator() {
         generatedTime,
         expectedTransitHours: expectedHours,
       }),
-    [distanceKm, cargoType, generatedDate, generatedTime, expectedHours],
+    [distanceKm, cargoType, generatedDate, generatedTime, expectedHours, nowTick],
   );
 
   const setNowIst = () => {
@@ -45,11 +75,7 @@ export default function EwayBillValidityCalculator() {
   };
 
   const resetAll = () => {
-    setDistanceKm(650);
-    setCargoType("normal");
-    setGeneratedDate(getIstDateIso());
-    setGeneratedTime("14:00");
-    setExpectedHours(60);
+    clearState();
   };
 
   const downloadIcsReminder = () => {
@@ -85,6 +111,19 @@ export default function EwayBillValidityCalculator() {
     URL.revokeObjectURL(url);
   };
 
+  const googleCalUrl = useMemo(() => {
+    const stamp = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+    const start = result.extStartDateObj;
+    const end = new Date(start.getTime() + 30 * 60 * 1000);
+    const params = new URLSearchParams({
+      action: "TEMPLATE",
+      text: `e-Way Bill Extension Window Open (${distanceKm} km ${cargoType.toUpperCase()})`,
+      dates: `${stamp(start)}/${stamp(end)}`,
+      details: `8-hour Part-B extension window opened. Final expiry: ${result.expiryFormatted}. Extension cutoff: ${result.extensionEndFormatted}.`,
+    });
+    return `https://calendar.google.com/calendar/render?${params.toString()}`;
+  }, [result, distanceKm, cargoType]);
+
   const summaryText = [
     `GST e-Way Bill Validity Alert (ZAFTYS)`,
     `Type: ${cargoType === "odc" ? "ODC / Multimodal Ship (20 km/day)" : "Normal Road Cargo (200 km/day)"} | Distance: ${distanceKm} km`,
@@ -102,6 +141,10 @@ export default function EwayBillValidityCalculator() {
   const transitPct = Math.min(
     120,
     (Math.max(0, expectedHours) / Math.max(1, result.totalHoursAvailable)) * 100,
+  );
+  const extOpenPct = Math.min(
+    100,
+    Math.max(0, ((result.totalHoursAvailable - 8) / Math.max(1, result.totalHoursAvailable)) * 100),
   );
 
   const statusTone =
@@ -223,16 +266,6 @@ export default function EwayBillValidityCalculator() {
               })
             }
             pdfLabel="Download Brief PDF"
-            extraActions={
-              <button
-                type="button"
-                onClick={downloadIcsReminder}
-                className="hw-key inline-flex min-h-[38px] items-center whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-semibold text-slate-100 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
-              >
-                <CalendarPlus size={13} className="mr-1.5 text-teal-300" />
-                Add Calendar Alarm
-              </button>
-            }
             onReset={resetAll}
             whatsappLabel="Send Alert on WhatsApp"
           />
@@ -360,6 +393,11 @@ export default function EwayBillValidityCalculator() {
                 <p className="mt-1 font-heading text-base font-bold text-white tabular-nums">
                   {result.expiryFormatted}
                 </p>
+                <p className="mt-0.5 text-xs text-slate-300 tabular-nums">
+                  {result.hoursRemaining >= 0
+                    ? `${result.hoursRemaining.toLocaleString("en-IN")}h remaining`
+                    : `${Math.abs(result.hoursRemaining).toLocaleString("en-IN")}h past expiry`}
+                </p>
               </div>
             </div>
 
@@ -371,20 +409,35 @@ export default function EwayBillValidityCalculator() {
                   {expectedHours}h / {result.totalHoursAvailable}h
                 </span>
               </div>
-              <div className="hw-well h-3.5 w-full overflow-hidden rounded-full p-0.5">
-                <div
-                  className={`h-full rounded-full transition-all ${
-                    result.delayRisk
-                      ? "bg-rose-400/80"
-                      : "bg-slate-300/85"
-                  }`}
-                  style={{ width: `${Math.min(100, transitPct)}%` }}
+              <div className="relative">
+                <div className="hw-well h-3.5 w-full overflow-hidden rounded-full p-0.5">
+                  <div
+                    className={`h-full rounded-full transition-all ${
+                      result.delayRisk
+                        ? "bg-rose-400/80"
+                        : "bg-slate-300/85"
+                    }`}
+                    style={{ width: `${Math.min(100, transitPct)}%` }}
+                  />
+                </div>
+                <span
+                  className="pointer-events-none absolute top-0 h-3.5 w-0.5 -translate-x-1/2 bg-amber-300"
+                  style={{ left: `${extOpenPct}%` }}
+                  aria-hidden
                 />
               </div>
-              <div className="flex justify-between text-[11px] text-slate-300 tabular-nums">
-                <span>Generated ({generatedTime} IST)</span>
-                <span>−8h Ext. Opens</span>
-                <span>11:59 PM Expiry</span>
+              <div className="relative h-8 text-[11px] text-slate-300 tabular-nums">
+                <span className="absolute left-0 top-0 max-w-[34%]">Generated ({generatedTime} IST)</span>
+                <span
+                  className="absolute top-0 whitespace-nowrap text-amber-200"
+                  style={{
+                    left: `${extOpenPct}%`,
+                    transform: extOpenPct > 72 ? "translateX(-100%)" : "translateX(-50%)",
+                  }}
+                >
+                  −8h Ext. Opens
+                </span>
+                <span className="absolute right-0 top-0">11:59 PM Expiry</span>
               </div>
             </div>
 
@@ -401,6 +454,24 @@ export default function EwayBillValidityCalculator() {
                   <span className="block text-[11px] text-slate-300">Final Cutoff (+8 hrs)</span>
                   <strong className="mt-0.5 block text-slate-100">{result.extensionEndFormatted}</strong>
                 </div>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={googleCalUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hw-key inline-flex min-h-[36px] items-center rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-100 hover:text-white"
+                >
+                  <CalendarPlus size={13} className="mr-1.5 text-teal-300" />
+                  Google Calendar
+                </a>
+                <button
+                  type="button"
+                  onClick={downloadIcsReminder}
+                  className="hw-key inline-flex min-h-[36px] items-center rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-100 hover:text-white"
+                >
+                  Download .ics
+                </button>
               </div>
             </div>
 

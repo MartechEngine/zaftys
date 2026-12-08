@@ -190,11 +190,11 @@ const Navigation = () => {
               <UserCircle size={17} />
               Login
             </Link>
-            <Link to={`${paths.contact}?intent=demo`}>
-              <Button variant="accent" size="sm" className="font-semibold uppercase tracking-wide text-xs px-4">
+            <Button asChild variant="accent" size="sm" className="font-semibold uppercase tracking-wide text-xs px-4">
+              <Link to={`${paths.contact}?intent=demo`}>
                 Book Demo
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
 
           <button
@@ -280,17 +280,17 @@ const Navigation = () => {
                 );
               })}
               <div className="pt-4 px-4 border-t border-gray-100 mt-2 space-y-2">
-                <Link to={`${paths.contact}?intent=demo`} className="block">
-                  <Button variant="accent" className="w-full justify-center font-semibold uppercase tracking-wide">
+                <Button asChild variant="accent" className="w-full justify-center font-semibold uppercase tracking-wide">
+                  <Link to={`${paths.contact}?intent=demo`} className="block">
                     Book Demo
-                  </Button>
-                </Link>
-                <Link to={paths.login} className="block">
-                  <Button variant="outline" className="w-full justify-center gap-2 font-semibold uppercase tracking-wide">
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="w-full justify-center gap-2 font-semibold uppercase tracking-wide">
+                  <Link to={paths.login} className="block">
                     <UserCircle size={18} />
                     Login
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </div>
           </div>

@@ -5,6 +5,9 @@ export const zaftysViz = {
   primaryBright: "#3D7CC9",
   teal: "#0D9488",
   warm: "#D97706",
+  amber: "#D97706",
+  slate: "#475569",
+  muted: "#94A3B8",
   panel: "#F8FAFC",
 } as const;
 

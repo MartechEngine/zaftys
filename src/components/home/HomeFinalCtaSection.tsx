@@ -18,22 +18,22 @@ export function HomeFinalCtaSection() {
       </h2>
       <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-300">{finalCta.lead}</p>
       <CTAGroup className="mt-8">
-        <Link to={`${paths.contact}?intent=demo`}>
-          <Button size="lg" variant="accent">
+        <Button asChild size="lg" variant="accent">
+          <Link to={`${paths.contact}?intent=demo`}>
             Book a TMS Demo
-          </Button>
-        </Link>
+          </Link>
+        </Button>
         <TranZfortAppCta
           label="Post a Free Load"
           placement="home-final-cta"
           variant="on-dark-outline"
         />
         <WhatsAppButton label="Request Freight Quote" placement="footer-cta" intent="quote" />
-        <Link to={paths.pricing}>
-          <Button size="lg" variant="on-dark-outline">
+        <Button asChild size="lg" variant="on-dark-outline">
+          <Link to={paths.pricing}>
             See ₹2,999/mo Pricing
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </CTAGroup>
     </MarketingFinalCta>
   );

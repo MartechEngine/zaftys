@@ -15,16 +15,18 @@ const ReportPdfReader = () => {
   const report = slug ? getReportBySlug(slug) : undefined;
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
 
+  const reportSlug = report?.slug;
+
   useEffect(() => {
-    if (!report) return;
+    if (!reportSlug) return;
     if (hasReportAccess()) {
-      const url = gatedReportPdfUrl(report.slug);
+      const url = gatedReportPdfUrl(reportSlug);
       setPdfUrl(url);
-      trackEvent("report_pdf_open", { page: report.slug });
+      trackEvent("report_pdf_open", { page: reportSlug });
     } else {
       setPdfUrl(null);
     }
-  }, [report?.slug]);
+  }, [reportSlug]);
 
   if (!report) {
     return <NotFound />;
@@ -35,7 +37,6 @@ const ReportPdfReader = () => {
       <SEO
         title={report.seoTitle}
         description={report.seoDescription}
-        canonical={`/reports/${report.slug}`}
         noindex
         robots="noindex, follow"
       />

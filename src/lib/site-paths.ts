@@ -58,6 +58,16 @@ export const paths = {
     odcPermitMatcher: "/free-tools/odc-permit-trailer-matcher",
     tripProfitCalculator: "/free-tools/trip-profit-calculator",
   },
+  /** Global EXIM & US/EU supply chain tools under /tools/* */
+  globalTools: "/tools",
+  globalToolsMap: {
+    cbmDimWeightCalculator: "/tools/cbm-dim-weight-calculator",
+    containerPalletLoadCalculator: "/tools/container-pallet-load-calculator",
+    freightClassDensityCalculator: "/tools/freight-class-density-calculator",
+    landedCostLclFclCalculator: "/tools/landed-cost-lcl-fcl-calculator",
+    commercialInvoiceGenerator: "/tools/commercial-invoice-generator",
+    packingListGenerator: "/tools/packing-list-generator",
+  },
   login: "/login",
   loginActivate: "/login/activate",
 } as const;
@@ -71,7 +81,7 @@ export function freeToolPath(slug: string): string {
   return `${paths.freeTools}/${slug}`;
 }
 
-export function useCasePath(slug: string): string {
+export function getUseCasePath(slug: string): string {
   return `${paths.useCases}/${slug}`;
 }
 

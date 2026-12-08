@@ -42,9 +42,9 @@ export function HomeNetworkSection() {
               </p>
               <CTAGroup className="mt-6 justify-start">
                 <TranZfortAppCta label="Download TranZfort Free" placement="home" showArrow />
-                <Link to={paths.network.tranzfort}>
-                  <Button variant="on-dark-outline">Explore TranZfort (0%)</Button>
-                </Link>
+                <Button asChild variant="on-dark-outline">
+                  <Link to={paths.network.tranzfort}>Explore TranZfort (0%)</Link>
+                </Button>
                 <Button asChild variant="on-dark-outline">
                   <a
                     href={externalLinks.tranzfort}

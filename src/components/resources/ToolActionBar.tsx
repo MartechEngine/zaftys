@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Check, Copy, FileDown, Loader2, MessageCircle, RotateCcw } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { useToast } from "@/hooks/use-toast";
 
 type ToolActionBarProps = {
   toolSlug: string;
@@ -31,8 +32,10 @@ export function ToolActionBar({
   extraActions,
   className = "",
 }: ToolActionBarProps) {
+  const { toast } = useToast();
   const [copied, setCopied] = useState(false);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
 
   const handleDownloadPdf = async () => {
     if (!onDownloadPdf || downloadingPdf) return;
@@ -40,6 +43,7 @@ export function ToolActionBar({
     setDownloadingPdf(true);
     try {
       await onDownloadPdf();
+      toast({ title: "PDF downloaded", description: "Your summary PDF has been saved." });
     } finally {
       setDownloadingPdf(false);
     }
@@ -50,6 +54,7 @@ export function ToolActionBar({
     try {
       await navigator.clipboard.writeText(summaryText);
       setCopied(true);
+      toast({ title: "Copied to clipboard", description: "Summary ready to paste or share." });
       setTimeout(() => setCopied(false), 2000);
     } catch {
       // Clipboard blocked in non-HTTPS contexts
@@ -63,8 +68,15 @@ export function ToolActionBar({
   };
 
   const handleReset = () => {
+    if (!confirmReset) {
+      setConfirmReset(true);
+      setTimeout(() => setConfirmReset(false), 3000);
+      return;
+    }
+    setConfirmReset(false);
     trackEvent("tool_calculate_click", { tool_slug: toolSlug, action: "reset" });
     onReset?.();
+    toast({ title: "Inputs reset", description: "Restored calculator to default values." });
   };
 
   return (
@@ -109,10 +121,12 @@ export function ToolActionBar({
         <button
           type="button"
           onClick={handleReset}
-          className="hw-key inline-flex min-h-[38px] items-center whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-medium text-slate-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+          className={`hw-key inline-flex min-h-[38px] items-center whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 ${
+            confirmReset ? "text-amber-300 ring-1 ring-amber-400/50" : "text-slate-200 hover:text-white"
+          }`}
         >
-          <RotateCcw size={13} className="mr-1.5 text-slate-300" />
-          {resetLabel}
+          <RotateCcw size={13} className={`mr-1.5 ${confirmReset ? "text-amber-300" : "text-slate-300"}`} />
+          {confirmReset ? "Confirm Reset?" : resetLabel}
         </button>
       )}
     </div>

@@ -50,12 +50,12 @@ export function HomePlatformSection() {
                 ))}
               </ul>
               <CTAGroup className="mt-6 justify-start">
-                <Link to={paths.technology.tms}>
-                  <Button variant="accent">Explore ZAFTYS TMS</Button>
-                </Link>
-                <Link to={paths.pricing}>
-                  <Button variant="outline-brand">See ₹2,999/mo Pricing</Button>
-                </Link>
+                <Button asChild variant="accent">
+                  <Link to={paths.technology.tms}>Explore ZAFTYS TMS</Link>
+                </Button>
+                <Button asChild variant="outline-brand">
+                  <Link to={paths.pricing}>See ₹2,999/mo Pricing</Link>
+                </Button>
               </CTAGroup>
             </div>
           </div>

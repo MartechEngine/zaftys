@@ -1,5 +1,5 @@
 /** Deep-researched Blog Template  -  research dossier surface (distinct from Basics). */
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -46,11 +46,11 @@ function PostCta({
 }) {
   if ("to" in cta) {
     return (
-      <Link to={cta.to}>
-        <Button size="lg" variant={onDark ? "on-dark" : accent ? "accent" : "default"}>
+      <Button asChild size="lg" variant={onDark ? "on-dark" : accent ? "accent" : "default"}>
+        <Link to={cta.to}>
           {cta.label} <ArrowRight className="ml-2" size={16} />
-        </Button>
-      </Link>
+        </Link>
+      </Button>
     );
   }
   return <WhatsAppButton label={cta.label} message={cta.message ?? fallbackMessage} intent="blog-deep-research" />;
@@ -218,11 +218,12 @@ function useActiveHash(ids: readonly string[]) {
 export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
   const related = relatedPosts(post, post.template === "deep-research" ? 4 : 3);
   const { previous, next } = adjacentPosts(post);
-  const toc = buildToc(post);
+  const toc = useMemo(() => buildToc(post), [post]);
+  const tocIds = useMemo(() => toc.map((item) => item.id), [toc]);
   const chapterCount = post.sections.length;
   const firstChapterId = post.sections[0] ? sectionAnchor(post.sections[0].heading) : undefined;
   const midAfterIndex = midArticleInsertAfterIndex(post.sections.length);
-  const activeId = useActiveHash(toc.map((item) => item.id));
+  const activeId = useActiveHash(tocIds);
 
   return (
     <DeepResearchExhibitProvider>
@@ -455,22 +456,23 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                   <SmartAdSlot slotId="post_answer" />
                 </div>
 
-                <nav
-                  aria-label="On this page"
-                  className="mb-6 rounded-xl border border-navy/10 bg-white p-4 xl:hidden"
-                >
-                  <p className="text-[10px] font-heading font-bold tracking-widest text-[#0B7F8A]">Chapters</p>
-                  <ol className="mt-3 columns-1 gap-x-6 sm:columns-2">
-                    {toc.map((item) => (
-                      <li key={item.id} className="mb-1.5 break-inside-avoid">
-                        <a href={`#${item.id}`} className="text-sm text-[#0B7F8A] hover:underline">
-                          {item.chapter != null ? `${String(item.chapter).padStart(2, "0")} ` : ""}
-                          {item.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ol>
-                </nav>
+                <details className="mb-6 rounded-xl border border-navy/10 bg-white p-4 xl:hidden">
+                  <summary className="cursor-pointer list-none text-xs font-heading font-bold uppercase tracking-widest text-[#0B7F8A]">
+                    Chapters ({toc.length}) — Tap to expand
+                  </summary>
+                  <nav aria-label="On this page">
+                    <ol className="mt-3 columns-1 gap-x-6 sm:columns-2">
+                      {toc.map((item) => (
+                        <li key={item.id} className="mb-1.5 break-inside-avoid">
+                          <a href={`#${item.id}`} className="text-sm text-[#0B7F8A] hover:underline">
+                            {item.chapter != null ? `${String(item.chapter).padStart(2, "0")} ` : ""}
+                            {item.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  </nav>
+                </details>
 
                 {/* Mobile-only single 3-slide horizontal auto-scrolling ad widget right below Chapters (once per page) */}
                 <MobileHorizontalAdCarousel className="mb-8 mt-0" />
@@ -681,23 +683,23 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
               <PostCta cta={post.cta} onDark fallbackMessage={post.whatsappMessage} />
               {post.whatsappMessage && "to" in post.cta ? (
                 <WhatsAppButton
-                  label="WhatsApp liability desk"
+                  label="Ask on WhatsApp"
                   message={post.whatsappMessage}
                   intent="blog-deep-research-end"
                 />
               ) : null}
               {"to" in post.cta && post.cta.to !== "/zaftys-tms" ? (
-                <Link to="/zaftys-tms">
-                  <Button size="lg" variant="on-dark-outline">
+                <Button asChild size="lg" variant="on-dark-outline">
+                  <Link to="/zaftys-tms">
                     Explore ZAFTYS TMS
-                  </Button>
-                </Link>
-              ) : null}
-              <Link to="/network/tranzfort">
-                <Button size="lg" variant="on-dark-outline">
-                  Explore TranZfort
+                  </Link>
                 </Button>
-              </Link>
+              ) : null}
+              <Button asChild size="lg" variant="on-dark-outline">
+                <Link to="/network/tranzfort">
+                  Explore TranZfort
+                </Link>
+              </Button>
             </CTAGroup>
             <p className="mt-6 text-sm text-white/55">
               Or return to the{" "}

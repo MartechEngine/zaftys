@@ -19,10 +19,10 @@ const isSidebarSlot = (slotId: AdSlotId) =>
 const minHeightBySlot: Record<AdSlotId, string> = {
   post_answer: "min-h-[125px] md:min-h-[130px]",
   mid_card: "min-h-[152px] md:min-h-[172px]",
-  sidebar: "min-h-[180px]",
-  sidebar_1: "min-h-[180px]",
-  sidebar_2: "min-h-[180px]",
-  sidebar_3: "min-h-[180px]",
+  sidebar: "min-h-[250px]",
+  sidebar_1: "min-h-[250px]",
+  sidebar_2: "min-h-[250px]",
+  sidebar_3: "min-h-[250px]",
 };
 
 /**
@@ -95,41 +95,66 @@ export function SmartAdSlot({
     const phase = videoPhaseBySlot[slotId];
     let delayTimer: number | undefined;
     let initialized = false;
+    let isVisible = false;
 
-    const applyPhaseAndPlay = () => {
-      if (initialized) return;
-      initialized = true;
-      video.playbackRate = phase.playbackRate;
-      if (Number.isFinite(video.duration) && video.duration > 0 && phase.startFraction > 0) {
-        try {
-          video.currentTime = video.duration * phase.startFraction;
-        } catch {
-          // Ignore seek errors on unbuffered streams
-        }
-      }
-      if (prefersReducedMotion) {
+    const tryPlay = () => {
+      if (prefersReducedMotion || !isVisible || document.visibilityState === "hidden") {
         video.pause();
         return;
       }
-      if (phase.startDelayMs > 0) {
-        video.pause();
-        delayTimer = window.setTimeout(() => {
-          video.play().catch(() => {});
-        }, phase.startDelayMs);
-      } else {
-        video.play().catch(() => {});
+      if (!initialized) {
+        initialized = true;
+        video.playbackRate = phase.playbackRate;
+        if (Number.isFinite(video.duration) && video.duration > 0 && phase.startFraction > 0) {
+          try {
+            video.currentTime = video.duration * phase.startFraction;
+          } catch {
+            // Ignore seek errors on unbuffered streams
+          }
+        }
+        if (phase.startDelayMs > 0) {
+          delayTimer = window.setTimeout(() => {
+            if (isVisible && !prefersReducedMotion) video.play().catch(() => {});
+          }, phase.startDelayMs);
+          return;
+        }
       }
+      video.play().catch(() => {});
     };
 
-    if (video.readyState >= 1) {
-      applyPhaseAndPlay();
+    const observer =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              isVisible = Boolean(entries[0]?.isIntersecting);
+              if (isVisible) {
+                tryPlay();
+              } else {
+                video.pause();
+              }
+            },
+            { rootMargin: "120px 0px", threshold: 0.05 },
+          )
+        : null;
+
+    if (observer) {
+      observer.observe(video);
     } else {
-      video.addEventListener("loadedmetadata", applyPhaseAndPlay, { once: true });
+      isVisible = true;
+      tryPlay();
     }
 
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") video.pause();
+      else tryPlay();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
     return () => {
-      video.removeEventListener("loadedmetadata", applyPhaseAndPlay);
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
       if (delayTimer !== undefined) window.clearTimeout(delayTimer);
+      video.pause();
     };
   }, [activeVideoSrc, slotId, prefersReducedMotion]);
   const label =
@@ -190,7 +215,7 @@ export function SmartAdSlot({
           loop
           muted
           playsInline
-          preload="metadata"
+          preload="none"
           aria-label={media.alt}
           className="block h-full w-full object-cover"
         />

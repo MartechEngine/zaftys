@@ -95,17 +95,17 @@ export function AgenticSurfacesBand() {
                   ))}
                 </ul>
                 {card.external ? (
-                  <a href={card.ctaHref} target="_blank" rel="noopener noreferrer">
-                    <Button variant="outline-brand" size="sm" className="w-full font-semibold">
+                  <Button asChild variant="outline-brand" size="sm" className="w-full font-semibold">
+                    <a href={card.ctaHref} target="_blank" rel="noopener noreferrer">
                       {card.ctaLabel} <ArrowRight size={14} className="ml-1.5" />
-                    </Button>
-                  </a>
+                    </a>
+                  </Button>
                 ) : (
-                  <Link to={card.ctaHref}>
-                    <Button variant="outline-brand" size="sm" className="w-full font-semibold">
+                  <Button asChild variant="outline-brand" size="sm" className="w-full font-semibold">
+                    <Link to={card.ctaHref}>
                       {card.ctaLabel} <ArrowRight size={14} className="ml-1.5" />
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 )}
               </CardContent>
             </Card>

@@ -11,11 +11,13 @@ const MarketReport = () => {
   const { slug } = useParams<{ slug: string }>();
   const report = slug ? getReportBySlug(slug) : undefined;
 
+  const reportSlug = report?.slug;
+
   useEffect(() => {
-    if (report) {
-      trackEvent("report_view", { page: report.slug });
+    if (reportSlug) {
+      trackEvent("report_view", { page: reportSlug });
     }
-  }, [report?.slug]);
+  }, [reportSlug]);
 
   if (!report) {
     return <NotFound />;

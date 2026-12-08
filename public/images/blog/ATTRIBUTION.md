@@ -29,6 +29,16 @@ Images live in `public/images/blog/`.
 | tms-software-pricing-india-2026-3-year-tco-comparison | `/images/blog/tms-pricing-tco-india.jpg` | Generated for ZAFTYS blog (two managers comparing a dashboard overlooking a truck yard). |
 | offline-local-ai-indian-logistics-bilty-ocr-rate-privacy-nan-c | `/images/blog/offline-local-ai-logistics-india.jpg` | Generated for ZAFTYS blog (plain transport office, paper note and laptop, truck on a weighbridge). |
 | commercial-fastag-kyv-blacklist-ulip-sim-gps-truck-tracking-2026 | `/images/blog/commercial-fastag-kyv-ulip-india.jpg` | Generated for ZAFTYS blog (container truck under overhead scanners at a highway toll plaza). |
+| chargeable-weight-vs-actual-weight-air-courier-lcl-formulas | `/images/blog/chargeable-weight-dim-air-lcl.jpg` | Generated for ZAFTYS blog (carton on floor scale with tape measure for DIM / chargeable weight). |
+| commercial-invoice-packing-list-customs-hold-mistakes-guide | `/images/blog/commercial-invoice-packing-list-customs.jpg` | Generated for ZAFTYS blog (export desk papers and sample cartons overlooking a containership). |
+| demurrage-vs-detention-vs-per-diem-free-time-dispute-guide | `/images/blog/demurrage-detention-per-diem-port.jpg` | Generated for ZAFTYS blog (loaded container waiting at a terminal among stacked boxes). |
+| eur-epal-vs-gma-48x40-vs-iso-pallet-dimensions-container-fit | `/images/blog/eur-epal-gma-iso-pallet-fit.jpg` | Generated for ZAFTYS blog (wooden pallets and cartons in a warehouse for pallet footprint comparison). |
+| incoterms-2020-fob-vs-cif-vs-dap-vs-ddp-comparison-guide | `/images/blog/incoterms-2020-fob-cif-dap-ddp.jpg` | Generated for ZAFTYS blog (gantry crane loading a container onto a ship at quay). |
+| lcl-vs-fcl-shipping-cbm-break-even-destination-fees-guide | `/images/blog/lcl-vs-fcl-cbm-break-even.jpg` | Generated for ZAFTYS blog (open consolidating container beside a sealed FCL container). |
+| ltl-accessorial-fees-liftgate-limited-access-tonu-detention-guide | `/images/blog/ltl-accessorial-liftgate-detention.jpg` | Generated for ZAFTYS blog (US LTL box truck with liftgate at a warehouse dock). |
+| nmfc-freight-class-density-chart-ltl-reclassification-guide | `/images/blog/nmfc-freight-class-density-chart.jpg` | Generated for ZAFTYS blog (worker measuring a wrapped pallet with tape and handheld scanner). |
+| ocean-freight-surcharges-decoded-gri-baf-caf-pss-thc-guide | `/images/blog/ocean-freight-surcharges-gri-baf-thc.jpg` | Generated for ZAFTYS blog (containership under gantry crane at dusk). |
+| shipping-container-dimensions-20ft-40ft-hc-53ft-dry-van-guide | `/images/blog/shipping-container-dimensions-20-40-hc-53.jpg` | Generated for ZAFTYS blog (20ft, 40ft, high-cube, and 53ft dry van side-by-side in a depot). |
 
 ## Scripts
 

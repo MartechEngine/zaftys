@@ -65,11 +65,11 @@ export function LogisticsServiceLeaf({ leaf }: Props) {
           {cta !== "contract" ? (
             <WhatsAppButton label="Chat on WhatsApp" placement={`logistics-leaf-${service.id}-hero`} />
           ) : null}
-          <Link to={paths.logistics.hub}>
-            <Button size="lg" variant="on-dark-outline">
+          <Button asChild size="lg" variant="on-dark-outline">
+            <Link to={paths.logistics.hub}>
               All logistics
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </CTAGroup>
       </PageHero>
 
@@ -114,6 +114,7 @@ export function LogisticsServiceLeaf({ leaf }: Props) {
               serviceId={`${service.id}-footer`}
               cta={cta}
               secondary={{ label: "All logistics", path: paths.logistics.hub }}
+              surface="navy"
             />
           </div>
         </div>

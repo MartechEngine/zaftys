@@ -74,23 +74,21 @@ const FreeTools = () => {
         imageAlt={pageHeroAlts.resources}
       >
         <CTAGroup className="justify-start sm:justify-start">
-          <Link to={paths.tools.lrBiltyGenerator}>
-            <Button size="lg" variant="accent">
+          <Button asChild size="lg" variant="accent">
+            <Link to={paths.tools.lrBiltyGenerator}>
               Open Free LR / Bilty Maker <ArrowRight className="ml-2" size={18} />
-            </Button>
-          </Link>
-          <Link to={paths.resources}>
-            <Button size="lg" variant="on-dark-outline">
-              Back to Resources
-            </Button>
-          </Link>
+            </Link>
+          </Button>
+          <Button asChild size="lg" variant="on-dark-outline">
+            <Link to={paths.globalTools}>
+              Global EXIM Tools
+            </Link>
+          </Button>
         </CTAGroup>
       </PageHero>
 
       <section className="section-padding bg-slate-50">
         <div className="container mx-auto container-padding max-w-6xl">
-          <MobileHorizontalAdCarousel visibility="always" className="mb-10 mt-0" />
-
           {/* 4-Step Dispatch Workflow Strip */}
           <div className="mb-8 rounded-xl border border-border bg-white p-4 shadow-sm">
             <p className="mb-2.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
@@ -171,6 +169,8 @@ const FreeTools = () => {
             ))}
           </div>
 
+          <MobileHorizontalAdCarousel visibility="always" className="mt-10" />
+
           <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-xl border border-navy/15 bg-navy p-6 text-white md:flex-row md:items-center md:p-8">
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-widest text-accent">
@@ -184,16 +184,16 @@ const FreeTools = () => {
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-3">
-              <Link to={paths.pricing}>
-                <Button variant="accent" size="lg">
+              <Button asChild variant="accent" size="lg">
+                <Link to={paths.pricing}>
                   See Pricing <ArrowRight className="ml-2" size={16} />
-                </Button>
-              </Link>
-              <Link to={`${paths.contact}?intent=demo`}>
-                <Button variant="on-dark-outline" size="lg">
+                </Link>
+              </Button>
+              <Button asChild variant="on-dark-outline" size="lg">
+                <Link to={`${paths.contact}?intent=demo`}>
                   Book Demo
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </div>
           </div>
         </div>

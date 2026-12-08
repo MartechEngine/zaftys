@@ -55,7 +55,8 @@ const Footer = () => {
     setIsSubmitting(true);
 
     try {
-      const result = await subscribeNewsletter(email, "footer");
+      const honeypot = (e.currentTarget.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
+      const result = await subscribeNewsletter(email, "footer", honeypot);
 
       if (result.success) {
         toast({

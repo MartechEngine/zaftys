@@ -5,27 +5,27 @@ export const pageSeo = {
   home: {
     title: "ZAFTYS | Contract Logistics & Agentic Transport OS India",
     description:
-      "Asset-backed 3PL and transport software for India. Run your desk with our ₹2,999/mo Agentic TMS, offline-ready NAN-C AI, and 0%-commission TranZfort marketplace.",
+      "Asset-backed 3PL and transport software for India. ₹2,999/mo Agentic TMS, offline NAN-C AI, and 0%-commission TranZfort marketplace.",
   },
   logistics: {
     title: "3PL, Contract Logistics & Heavy FTL India | ZAFTYS",
     description:
-      "Asset-backed 3PL & contract FTL with own trucks across Maharashtra, Gujarat, Andhra Pradesh, Telangana, Karnataka, MP & Chhattisgarh + all-India port containers.",
+      "Asset-backed 3PL and contract FTL with own trucks across Maharashtra, Gujarat, AP, Telangana, Karnataka, MP, Chhattisgarh, and port corridors.",
   },
   corridors: {
     title: "Pan-India FTL Routes & Own-Truck Corridors | ZAFTYS",
     description:
-      "Own trucks across 7 core states: Mumbai/Pune-Nagpur, Hazira/Silvassa/Vapi-Nagpur, Raipur/Durg-Nagpur, Mumbai/Hazira-Delhi NCR, Kolkata/Haldia/UP/Bihar & Mundra/JNPT containers.",
+      "Own-truck corridors: Mumbai/Pune-Nagpur, Hazira/Vapi-Nagpur, Raipur-Nagpur, Delhi NCR, east coast, and Mundra/JNPT container legs.",
   },
   networkHub: {
     title: "Transportation Network India | Own Fleet & Partners | ZAFTYS",
     description:
-      "Owned fleet first. Verified partner overflow. 0%-commission TranZfort for digital matching. Download the TranZfort app on Google Play. Labels stay honest across Indian corridors.",
+      "Owned fleet first, verified partner overflow, and 0%-commission TranZfort matching. Download the TranZfort app on Google Play.",
   },
   technologyHub: {
-    title: "ZAFTYS TMS | Agentic Transport Software at ₹2,999/mo | ZAFTYS",
+    title: "ZAFTYS TMS | Agentic Transport Software ₹2,999/mo | ZAFTYS",
     description:
-      "Enterprise-grade transport OS without the enterprise price tag. Dispatch, A4/Thermal LR/Bilty printing, One-Push TranZfort overflow, fleet maintenance & NAN-C for ₹2,999/mo.",
+      "Transport OS without enterprise pricing: dispatch, A4/Thermal LR printing, TranZfort overflow, fleet care, and NAN-C for ₹2,999/mo.",
   },
   intelligenceHub: {
     title: "Logistics Intelligence | Analytics & Market Reports | ZAFTYS",
@@ -48,9 +48,9 @@ export const pageSeo = {
       "0% commission. Post up to 20 loads a day for free with 2-30 day validity. Find trucks, approve bookings, and chat in Hindi/English on any Android phone.",
   },
   technology: {
-    title: "ZAFTYS TMS | Agentic Transport Software at ₹2,999/mo | ZAFTYS",
+    title: "ZAFTYS TMS | Agentic Transport Software ₹2,999/mo | ZAFTYS",
     description:
-      "Enterprise-grade transport OS without the enterprise price tag. Dispatch, A4/Thermal LR/Bilty printing, One-Push TranZfort overflow, fleet maintenance & NAN-C for ₹2,999/mo.",
+      "Transport OS without enterprise pricing: dispatch, A4/Thermal LR printing, TranZfort overflow, fleet care, and NAN-C for ₹2,999/mo.",
   },
   industries: {
     title: "Industries We Serve | Cement, Steel, Mining & More | ZAFTYS",
@@ -60,12 +60,12 @@ export const pageSeo = {
   partner: {
     title: "Become a Partner | Fleet Network or Truck Ownership | ZAFTYS",
     description:
-      "Become a ZAFTYS partner in India. Put trucks you already run on TranZfort, download the app to find loads, or enquire about an operating partnership around a truck you own.",
+      "Partner with ZAFTYS: put trucks on TranZfort, find loads in the app, or enquire about an operating partnership around a truck you own.",
   },
   about: {
     title: "About Us | Transport OS & Industrial Freight Desk | ZAFTYS",
     description:
-      "ZAFTYS is headquartered in Badnera, Amravati and operated by ZAFTYS Logistics Solutions Pvt Ltd. Operator-built TMS, TranZfort network, and asset-backed 3PL across India.",
+      "ZAFTYS Logistics Solutions Pvt Ltd (Badnera, Amravati): operator-built TMS, TranZfort network, and asset-backed 3PL across India.",
   },
   contact: {
     title: "Contact ZAFTYS | Freight Quote, TMS Demo, Partner | ZAFTYS",
@@ -113,9 +113,9 @@ export const pageSeo = {
       "This page does not exist. Return to ZAFTYS, ZAFTYS TMS, TranZfort, or Contact for demos and industrial freight quotes.",
   },
   blog: {
-    title: "Blog | FTL, TMS, Plant Ops & Container Trucking India | ZAFTYS",
+    title: "Blog | FTL, TMS & Container Trucking India | ZAFTYS",
     description:
-      "Practical India FTL guides: TMS beyond GPS, steel coil and cement windows, axle/GVW, spot vs dedicated, plant detention, ePOD/e-Way Bill, and container trucking.",
+      "India FTL guides: TMS beyond GPS, steel/cement windows, axle/GVW, spot vs dedicated, plant detention, ePOD/e-Way Bill, and container trucking.",
   },
   resources: {
     title: "Resources | Free Tools, Blog & Market Reports | ZAFTYS",
@@ -128,28 +128,28 @@ export const pageSeo = {
       "Free no-login Indian logistics tools: Online LR/Bilty PDF Maker, 32ft SXL/MXL Load Calculator, Axle GVW Checker, Diesel Escalation & Freight Rate Calculators.",
   },
   reports: {
-    title: "Market Reports | Global Logistics and Digital Freight | ZAFTYS",
+    title: "Market Reports | Global Logistics & Digital Freight | ZAFTYS",
     description:
-      "ZAFTYS Analytics: global logistics market size and forecast 2027-2036, and digital freight matching platform revenue. Crawlable HTML briefs; PDF gated.",
+      "Global logistics market size and forecast 2027-2036, plus digital freight matching revenue. Crawlable HTML briefs; PDF gated.",
   },
   pricing: {
     title: "Pricing | TMS ₹2,999/mo & TranZfort 0% Commission | ZAFTYS",
     description:
-      "Transparent transport software pricing in India: ZAFTYS TMS at ₹2,999/mo or ₹25,000/yr (5 seats + NAN-C). TranZfort load marketplace is 0% commission & ₹0 forever.",
+      "ZAFTYS TMS at ₹2,999/mo or ₹25,000/yr (5 seats + NAN-C). TranZfort load marketplace stays 0% commission and ₹0 forever.",
   },
   documents: {
     title: "Bilty & LR Software India | Print Studio | ZAFTYS",
     description:
-      "Generate branded 3-copy A4/Thermal Bilty, LR & GR tied to live trips and GST billing in ZAFTYS TMS (₹2,999/mo)—or use our free no-login online LR PDF maker now.",
+      "Branded 3-copy A4/Thermal Bilty, LR and GR in ZAFTYS TMS (₹2,999/mo), or use the free no-login online LR PDF maker now.",
   },
   nanC: {
     title: "NAN-C | Local & Offline-First Logistics AI Copilot | ZAFTYS",
     description:
-      "Built for the highway. NAN-C runs locally on 4-12GB RAM phones and office hardware with Low/Medium/High compute modes and ₹0 token burn. Shipped inside ZAFTYS TMS.",
+      "NAN-C runs locally on 4-12GB RAM phones and office hardware with Low/Medium/High modes and ₹0 token burn. Inside ZAFTYS TMS.",
   },
   useCases: {
     title: "Transport Software Use Cases India | SME & Fleets | ZAFTYS",
     description:
-      "How 10-50 truck SME transporters, multi-branch offices, brokers & bilty-heavy desks replace WhatsApp and Excel with ZAFTYS TMS (₹2,999/mo) + 0%-commission TranZfort.",
+      "How SME transporters, multi-branch offices, brokers, and bilty desks replace WhatsApp/Excel with ZAFTYS TMS and TranZfort.",
   },
 } as const;

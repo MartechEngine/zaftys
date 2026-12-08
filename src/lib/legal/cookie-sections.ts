@@ -48,11 +48,11 @@ export const cookieSections: LegalSection[] = [
       },
       {
         type: "p",
-        text: "Editorial blog articles (/blog/*), market reports (/reports/*), and free logistics calculators (/free-tools/*) may display ZAFTYS house banners (ZAFTYS TMS, TranZfort), direct B2B sponsor banners, or third-party advertising networks such as Google AdSense. Third-party ad vendors including Google may use cookies to serve ads based on prior visits; users can opt out of personalised advertising via Google Ads Settings (https://adssettings.google.com/) or browser cookie controls. Core commercial product, pricing, login, and legal pages remain free of third-party ad networks.",
+        text: "Editorial blog articles (/blog/*), market reports (/reports/*), and free logistics calculators (/free-tools/* and /tools/*) may display ZAFTYS house banners (ZAFTYS TMS, TranZfort), direct B2B sponsor banners, or third-party advertising networks such as Google AdSense. Third-party ad vendors including Google may use cookies to serve ads based on prior visits; users can opt out of personalised advertising via Google Ads Settings (https://adssettings.google.com/) or browser cookie controls. Core commercial product, pricing, login, and legal pages remain free of third-party ad networks.",
       },
       {
         type: "h3",
-        text: "Browser-local storage on Free Tools (/free-tools/*)",
+        text: "Browser-local storage on Free Tools (/free-tools/* and /tools/*)",
       },
       {
         type: "p",

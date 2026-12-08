@@ -11,7 +11,36 @@ const root = path.join(__dirname, "..");
 const outPath = path.join(root, "public", "sitemap.xml");
 
 const BASE = "https://zaftys.com";
-const today = new Date().toISOString().slice(0, 10);
+
+/** Prefer source mtime over "today" so unchanged marketing URLs keep a stable lastmod. */
+function fileLastmod(...relPaths) {
+  let latest = 0;
+  for (const rel of relPaths) {
+    try {
+      const ms = fs.statSync(path.join(root, rel)).mtimeMs;
+      if (ms > latest) latest = ms;
+    } catch {
+      // Missing file is fine; fall through.
+    }
+  }
+  if (!latest) return new Date().toISOString().slice(0, 10);
+  return new Date(latest).toISOString().slice(0, 10);
+}
+
+const marketingLastmod = fileLastmod(
+  "src/lib/page-seo.ts",
+  "src/App.tsx",
+  "src/lib/site-paths.ts",
+  "src/lib/nav-config.ts",
+);
+const toolsLastmod = fileLastmod(
+  "src/lib/global-tools-catalog.ts",
+  "src/lib/free-tools-catalog.ts",
+  "src/pages/GlobalTools.tsx",
+  "src/pages/FreeTools.tsx",
+);
+const blogHubLastmod = fileLastmod("src/lib/blog-data.ts", "src/pages/Blog.tsx");
+const indexLastmod = [marketingLastmod, toolsLastmod, blogHubLastmod].sort().at(-1);
 
 /** Parse publishedAt from blog-data.ts without importing TS */
 function blogPostUrlsFromFile(filePath) {
@@ -96,71 +125,82 @@ const industrySlugs = industrySlugsFromData();
 const corridorSlugs = corridorSlugsFromData();
 const useCaseSlugs = useCaseSlugsFromData();
 
+const m = marketingLastmod;
+const t = toolsLastmod;
+const b = blogHubLastmod;
+
 const staticUrls = [
-  { path: "/", priority: "1.0", changefreq: "weekly", lastmod: today },
-  { path: "/logistics", priority: "0.9", changefreq: "weekly", lastmod: today },
-  { path: "/logistics/3pl-transportation", priority: "0.85", changefreq: "monthly", lastmod: today },
-  { path: "/logistics/contract-logistics", priority: "0.85", changefreq: "monthly", lastmod: today },
-  { path: "/logistics/dedicated-fleet", priority: "0.85", changefreq: "monthly", lastmod: today },
-  { path: "/logistics/industrial-freight", priority: "0.85", changefreq: "monthly", lastmod: today },
-  { path: "/logistics/container-transportation", priority: "0.85", changefreq: "monthly", lastmod: today },
-  { path: "/logistics/corridors", priority: "0.9", changefreq: "weekly", lastmod: today },
+  { path: "/", priority: "1.0", changefreq: "weekly", lastmod: m },
+  { path: "/logistics", priority: "0.9", changefreq: "weekly", lastmod: m },
+  { path: "/logistics/3pl-transportation", priority: "0.85", changefreq: "monthly", lastmod: m },
+  { path: "/logistics/contract-logistics", priority: "0.85", changefreq: "monthly", lastmod: m },
+  { path: "/logistics/dedicated-fleet", priority: "0.85", changefreq: "monthly", lastmod: m },
+  { path: "/logistics/industrial-freight", priority: "0.85", changefreq: "monthly", lastmod: m },
+  { path: "/logistics/container-transportation", priority: "0.85", changefreq: "monthly", lastmod: m },
+  { path: "/logistics/corridors", priority: "0.9", changefreq: "weekly", lastmod: m },
   ...corridorSlugs.map((slug) => ({
     path: `/logistics/corridors/${slug}`,
     priority: "0.85",
     changefreq: "monthly",
-    lastmod: today,
+    lastmod: m,
   })),
-  { path: "/network", priority: "0.9", changefreq: "weekly", lastmod: today },
-  { path: "/network/tranzfort", priority: "0.9", changefreq: "weekly", lastmod: today },
-  { path: "/network/transporter-network", priority: "0.8", changefreq: "monthly", lastmod: today },
-  { path: "/network/truck-capacity", priority: "0.8", changefreq: "monthly", lastmod: today },
-  { path: "/zaftys-tms", priority: "0.9", changefreq: "weekly", lastmod: today },
-  { path: "/zaftys-tms/fleet-management", priority: "0.8", changefreq: "monthly", lastmod: today },
-  { path: "/zaftys-tms/tracking", priority: "0.8", changefreq: "monthly", lastmod: today },
-  { path: "/zaftys-tms/apis", priority: "0.8", changefreq: "monthly", lastmod: today },
-  { path: "/documents", priority: "0.9", changefreq: "weekly", lastmod: today },
-  { path: "/nan-c", priority: "0.9", changefreq: "weekly", lastmod: today },
-  { path: "/pricing", priority: "0.95", changefreq: "weekly", lastmod: today },
-  { path: "/use-cases", priority: "0.85", changefreq: "monthly", lastmod: today },
+  { path: "/network", priority: "0.9", changefreq: "weekly", lastmod: m },
+  { path: "/network/tranzfort", priority: "0.9", changefreq: "weekly", lastmod: m },
+  { path: "/network/transporter-network", priority: "0.8", changefreq: "monthly", lastmod: m },
+  { path: "/network/truck-capacity", priority: "0.8", changefreq: "monthly", lastmod: m },
+  { path: "/zaftys-tms", priority: "0.9", changefreq: "weekly", lastmod: m },
+  { path: "/zaftys-tms/fleet-management", priority: "0.8", changefreq: "monthly", lastmod: m },
+  { path: "/zaftys-tms/tracking", priority: "0.8", changefreq: "monthly", lastmod: m },
+  { path: "/zaftys-tms/apis", priority: "0.8", changefreq: "monthly", lastmod: m },
+  { path: "/documents", priority: "0.9", changefreq: "weekly", lastmod: m },
+  { path: "/nan-c", priority: "0.9", changefreq: "weekly", lastmod: m },
+  { path: "/pricing", priority: "0.95", changefreq: "weekly", lastmod: m },
+  { path: "/use-cases", priority: "0.85", changefreq: "monthly", lastmod: m },
   ...useCaseSlugs.map((slug) => ({
     path: `/use-cases/${slug}`,
     priority: "0.8",
     changefreq: "monthly",
-    lastmod: today,
+    lastmod: m,
   })),
-  { path: "/intelligence", priority: "0.8", changefreq: "weekly", lastmod: today },
-  { path: "/intelligence/analytics", priority: "0.75", changefreq: "monthly", lastmod: today },
-  { path: "/intelligence/freight-rates", priority: "0.75", changefreq: "monthly", lastmod: today },
-  { path: "/intelligence/market-intelligence", priority: "0.75", changefreq: "monthly", lastmod: today },
-  { path: "/fleet", priority: "0.8", changefreq: "monthly", lastmod: today },
-  { path: "/industries", priority: "0.8", changefreq: "weekly", lastmod: today },
+  { path: "/intelligence", priority: "0.8", changefreq: "weekly", lastmod: m },
+  { path: "/intelligence/analytics", priority: "0.75", changefreq: "monthly", lastmod: m },
+  { path: "/intelligence/freight-rates", priority: "0.75", changefreq: "monthly", lastmod: m },
+  { path: "/intelligence/market-intelligence", priority: "0.75", changefreq: "monthly", lastmod: m },
+  { path: "/fleet", priority: "0.8", changefreq: "monthly", lastmod: m },
+  { path: "/industries", priority: "0.8", changefreq: "weekly", lastmod: m },
   ...industrySlugs.map((slug) => ({
     path: `/industries/${slug}`,
     priority: "0.7",
     changefreq: "monthly",
-    lastmod: today,
+    lastmod: m,
   })),
-  { path: "/partner", priority: "0.8", changefreq: "monthly", lastmod: today },
-  { path: "/about", priority: "0.7", changefreq: "monthly", lastmod: today },
-  { path: "/contact", priority: "0.8", changefreq: "monthly", lastmod: today },
-  { path: "/careers", priority: "0.5", changefreq: "monthly", lastmod: today },
-  { path: "/resources", priority: "0.85", changefreq: "weekly", lastmod: today },
-  { path: "/free-tools", priority: "0.9", changefreq: "weekly", lastmod: today },
-  { path: "/free-tools/lr-bilty-generator", priority: "0.9", changefreq: "weekly", lastmod: today },
-  { path: "/free-tools/32ft-container-load-calculator", priority: "0.85", changefreq: "weekly", lastmod: today },
-  { path: "/free-tools/axle-load-gvw-calculator", priority: "0.85", changefreq: "weekly", lastmod: today },
-  { path: "/free-tools/diesel-escalation-calculator", priority: "0.85", changefreq: "weekly", lastmod: today },
-  { path: "/free-tools/freight-rate-calculator", priority: "0.85", changefreq: "weekly", lastmod: today },
-  { path: "/free-tools/eway-bill-validity-calculator", priority: "0.85", changefreq: "weekly", lastmod: today },
-  { path: "/free-tools/odc-permit-trailer-matcher", priority: "0.85", changefreq: "weekly", lastmod: today },
-  { path: "/free-tools/trip-profit-calculator", priority: "0.85", changefreq: "weekly", lastmod: today },
-  { path: "/reports", priority: "0.8", changefreq: "weekly", lastmod: today },
-  { path: "/blog", priority: "0.8", changefreq: "weekly", lastmod: today },
-  { path: "/privacy", priority: "0.3", changefreq: "yearly", lastmod: today },
-  { path: "/terms", priority: "0.3", changefreq: "yearly", lastmod: today },
-  { path: "/cookies", priority: "0.3", changefreq: "yearly", lastmod: today },
-  { path: "/legal-notice", priority: "0.3", changefreq: "yearly", lastmod: today },
+  { path: "/partner", priority: "0.8", changefreq: "monthly", lastmod: m },
+  { path: "/about", priority: "0.7", changefreq: "monthly", lastmod: m },
+  { path: "/contact", priority: "0.8", changefreq: "monthly", lastmod: m },
+  { path: "/careers", priority: "0.5", changefreq: "monthly", lastmod: m },
+  { path: "/resources", priority: "0.85", changefreq: "weekly", lastmod: m },
+  { path: "/free-tools", priority: "0.9", changefreq: "weekly", lastmod: t },
+  { path: "/tools", priority: "0.9", changefreq: "weekly", lastmod: t },
+  { path: "/tools/cbm-dim-weight-calculator", priority: "0.9", changefreq: "monthly", lastmod: t },
+  { path: "/tools/container-pallet-load-calculator", priority: "0.9", changefreq: "monthly", lastmod: t },
+  { path: "/tools/freight-class-density-calculator", priority: "0.9", changefreq: "monthly", lastmod: t },
+  { path: "/tools/landed-cost-lcl-fcl-calculator", priority: "0.9", changefreq: "monthly", lastmod: t },
+  { path: "/tools/commercial-invoice-generator", priority: "0.9", changefreq: "monthly", lastmod: t },
+  { path: "/tools/packing-list-generator", priority: "0.9", changefreq: "monthly", lastmod: t },
+  { path: "/free-tools/lr-bilty-generator", priority: "0.9", changefreq: "weekly", lastmod: t },
+  { path: "/free-tools/32ft-container-load-calculator", priority: "0.85", changefreq: "weekly", lastmod: t },
+  { path: "/free-tools/axle-load-gvw-calculator", priority: "0.85", changefreq: "weekly", lastmod: t },
+  { path: "/free-tools/diesel-escalation-calculator", priority: "0.85", changefreq: "weekly", lastmod: t },
+  { path: "/free-tools/freight-rate-calculator", priority: "0.85", changefreq: "weekly", lastmod: t },
+  { path: "/free-tools/eway-bill-validity-calculator", priority: "0.85", changefreq: "weekly", lastmod: t },
+  { path: "/free-tools/odc-permit-trailer-matcher", priority: "0.85", changefreq: "weekly", lastmod: t },
+  { path: "/free-tools/trip-profit-calculator", priority: "0.85", changefreq: "weekly", lastmod: t },
+  { path: "/reports", priority: "0.8", changefreq: "weekly", lastmod: b },
+  { path: "/blog", priority: "0.8", changefreq: "weekly", lastmod: b },
+  { path: "/privacy", priority: "0.3", changefreq: "yearly", lastmod: m },
+  { path: "/terms", priority: "0.3", changefreq: "yearly", lastmod: m },
+  { path: "/cookies", priority: "0.3", changefreq: "yearly", lastmod: m },
+  { path: "/legal-notice", priority: "0.3", changefreq: "yearly", lastmod: m },
 ];
 
 const NEW_BLOG_SLUGS = new Set([
@@ -182,7 +222,7 @@ const blogUrls = blogPostUrls().map((p) => {
     path: `/blog/${p.slug}`,
     priority: isNew ? "0.8" : "0.7",
     changefreq: isNew ? "weekly" : "monthly",
-    lastmod: isNew ? today : p.lastmod,
+    lastmod: p.lastmod,
   };
 });
 
@@ -199,24 +239,49 @@ function escapeXml(s) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-const body = all
-  .map(
-    (u) => `  <url>
+function renderUrlset(items) {
+  const body = items
+    .map(
+      (u) => `  <url>
     <loc>${escapeXml(BASE + (u.path === "/" ? "/" : u.path))}</loc>
     <lastmod>${u.lastmod}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`,
-  )
-  .join("\n");
+    )
+    .join("\n");
 
-const xml = `<?xml version="1.0" encoding="UTF-8"?>
+  return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${body}
 </urlset>
 `;
+}
 
+const xml = renderUrlset(all);
 fs.writeFileSync(outPath, xml, "utf8");
+
+// Also emit segmented sitemaps (core, tools, blog) + sitemap_index.xml
+const isToolUrl = (u) => u.path === "/tools" || u.path.startsWith("/tools/") || u.path === "/free-tools" || u.path.startsWith("/free-tools/");
+const isBlogOrReport = (u) => u.path === "/blog" || u.path.startsWith("/blog/") || u.path === "/reports" || u.path.startsWith("/reports/");
+
+const coreUrls = all.filter((u) => !isToolUrl(u) && !isBlogOrReport(u));
+const toolUrls = all.filter(isToolUrl);
+const blogAndReportUrls = all.filter(isBlogOrReport);
+
+fs.writeFileSync(path.join(root, "public", "sitemap-core.xml"), renderUrlset(coreUrls), "utf8");
+fs.writeFileSync(path.join(root, "public", "sitemap-tools.xml"), renderUrlset(toolUrls), "utf8");
+fs.writeFileSync(path.join(root, "public", "sitemap-blog.xml"), renderUrlset(blogAndReportUrls), "utf8");
+
+const indexXml = `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>${BASE}/sitemap-core.xml</loc><lastmod>${indexLastmod}</lastmod></sitemap>
+  <sitemap><loc>${BASE}/sitemap-tools.xml</loc><lastmod>${toolsLastmod}</lastmod></sitemap>
+  <sitemap><loc>${BASE}/sitemap-blog.xml</loc><lastmod>${blogHubLastmod}</lastmod></sitemap>
+</sitemapindex>
+`;
+fs.writeFileSync(path.join(root, "public", "sitemap_index.xml"), indexXml, "utf8");
+
 console.log(
-  `Wrote ${all.length} URLs → ${outPath} (corridors=${corridorSlugs.length}, use-cases=${useCaseSlugs.length}, industries=${industrySlugs.length}, blogs=${blogUrls.length}, reports=${marketReportUrls.length})`,
+  `Wrote ${all.length} URLs → ${outPath} + segmented sitemaps (corridors=${corridorSlugs.length}, use-cases=${useCaseSlugs.length}, industries=${industrySlugs.length}, blogs=${blogUrls.length}, reports=${marketReportUrls.length})`,
 );

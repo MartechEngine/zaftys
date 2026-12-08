@@ -39,7 +39,11 @@ export function TranZfortAppCta({
         target={mobile ? "_self" : "_blank"}
         rel={mobile ? undefined : "noopener noreferrer"}
         onClick={() =>
-          trackEvent("cta_tranzfort", { placement, intent: "app_download", mobile })
+          trackEvent("cta_tranzfort", {
+            placement,
+            intent: "app_download",
+            mobile: mobile ? "1" : "0",
+          })
         }
       >
         <span>{label}</span>

@@ -22,15 +22,14 @@ import { IntelligenceProductShot } from "@/components/intelligence/IntelligenceV
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { TranZfortAppCta } from "@/components/TranZfortAppCta";
 import { pageSeo } from "@/lib/page-seo";
-import { paths, useCasePath } from "@/lib/site-paths";
+import { paths, getUseCasePath } from "@/lib/site-paths";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import NotFound from "@/pages/NotFound";
 import {
   stackComparisonRows,
   useCaseList,
   type UseCaseDef,
 } from "@/lib/use-cases-data";
-
-export { useCaseList };
 
 const iconByKey: Record<UseCaseDef["iconKey"], LucideIcon> = {
   truck: Truck,
@@ -52,28 +51,35 @@ export default function UseCases() {
   const { slug } = useParams<{ slug?: string }>();
   const active = slug ? useCaseList.find((u) => u.slug === slug) : undefined;
 
+  if (slug && !active) {
+    return <NotFound />;
+  }
+
   if (active) {
     const ActiveIcon = iconByKey[active.iconKey];
-    const otherCases = useCaseList.filter((u) => u.slug !== active.slug).slice(0, 3);
+    const activeIdx = useCaseList.findIndex((u) => u.slug === active.slug);
+    const otherCases = [1, 2, 3].map(
+      (offset) => useCaseList[(activeIdx + offset) % useCaseList.length],
+    );
 
     return (
-      <div className="min-h-screen bg-white pt-24">
+      <div className="min-h-screen bg-white">
         <SEO
           title={active.seoTitle}
           description={active.seoDescription}
-          canonical={useCasePath(active.slug)}
+          canonical={getUseCasePath(active.slug)}
           schema={[
             faqSchema(active.faqs),
             breadcrumbSchema([
               { name: "Home", path: "/" },
               { name: "Use Cases", path: paths.useCases },
-              { name: active.title, path: useCasePath(active.slug) },
+              { name: active.title, path: getUseCasePath(active.slug) },
             ]),
           ]}
         />
 
         {/* Hero */}
-        <section className="bg-navy py-16 text-white md:py-24">
+        <section className="bg-navy pt-32 pb-16 text-white md:pt-40 md:pb-24">
           <div className="container mx-auto container-padding max-w-5xl">
             <Link
               to={paths.useCases}
@@ -122,16 +128,16 @@ export default function UseCases() {
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to={active.primaryCta.to}>
-                <Button variant="accent" size="lg" className="font-semibold">
+              <Button asChild variant="accent" size="lg" className="font-semibold">
+                <Link to={active.primaryCta.to}>
                   {active.primaryCta.label} <ArrowRight size={16} className="ml-2" />
-                </Button>
-              </Link>
-              <Link to={active.secondaryCta.to}>
-                <Button variant="on-dark-outline" size="lg" className="font-semibold">
+                </Link>
+              </Button>
+              <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
+                <Link to={active.secondaryCta.to}>
                   {active.secondaryCta.label}
-                </Button>
-              </Link>
+                </Link>
+              </Button>
               <WhatsAppButton label="WhatsApp Desk" placement={`use-case-${active.slug}`} />
             </div>
           </div>
@@ -316,7 +322,7 @@ export default function UseCases() {
                 {otherCases.map((other) => (
                   <Link
                     key={other.slug}
-                    to={useCasePath(other.slug)}
+                    to={getUseCasePath(other.slug)}
                     className="group rounded-xl border border-border bg-white p-5 transition-all hover:border-primary/40 hover:shadow-sm"
                   >
                     <p className="text-[11px] font-bold uppercase tracking-wider text-accent">
@@ -345,11 +351,11 @@ export default function UseCases() {
               Book a 15-minute walkthrough with our Amravati operations desk, or start testing our free browser tools immediately.
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <Link to={active.primaryCta.to}>
-                <Button variant="accent" size="lg" className="font-semibold">
+              <Button asChild variant="accent" size="lg" className="font-semibold">
+                <Link to={active.primaryCta.to}>
                   {active.primaryCta.label} <ArrowRight size={16} className="ml-2" />
-                </Button>
-              </Link>
+                </Link>
+              </Button>
               <WhatsAppButton label="Chat on WhatsApp" placement={`use-case-footer-${active.slug}`} />
             </div>
           </div>
@@ -359,7 +365,7 @@ export default function UseCases() {
   }
 
   return (
-    <div className="min-h-screen bg-white pt-24">
+    <div className="min-h-screen bg-white">
       <SEO
         title={pageSeo.useCases.title}
         description={pageSeo.useCases.description}
@@ -373,7 +379,7 @@ export default function UseCases() {
       />
 
       {/* Hub Hero with Dual CTAs & 6 Role Quick-Jump Pills */}
-      <section className="bg-navy py-16 text-white md:py-24">
+      <section className="bg-navy pt-32 pb-16 text-white md:pt-40 md:pb-24">
         <div className="container mx-auto container-padding max-w-5xl text-center">
           <Badge variant="outline" className="mb-4 border-cyan/40 text-cyan">
             ZAFTYS Transport OS · 6 Operational Playbooks
@@ -386,28 +392,28 @@ export default function UseCases() {
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link to={`${paths.contact}?intent=demo`}>
-              <Button variant="accent" size="lg" className="font-semibold">
+            <Button asChild variant="accent" size="lg" className="font-semibold">
+              <Link to={`${paths.contact}?intent=demo`}>
                 Book 15-Min Live Demo <ArrowRight size={16} className="ml-2" />
-              </Button>
-            </Link>
-            <Link to={paths.pricing}>
-              <Button variant="on-dark-outline" size="lg" className="font-semibold">
+              </Link>
+            </Button>
+            <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
+              <Link to={paths.pricing}>
                 See ₹2,999/mo Pricing
-              </Button>
-            </Link>
-            <Link to={paths.freeTools}>
-              <Button variant="on-dark-outline" size="lg" className="font-semibold">
+              </Link>
+            </Button>
+            <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
+              <Link to={paths.freeTools}>
                 Try 8 Free Tools
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
 
           <div className="mt-8 flex flex-wrap justify-center gap-2">
             {useCaseList.map((u) => (
               <Link
                 key={u.slug}
-                to={useCasePath(u.slug)}
+                to={getUseCasePath(u.slug)}
                 className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-gray-200 transition-colors hover:border-accent hover:text-white"
               >
                 {u.shortTitle}
@@ -474,7 +480,7 @@ export default function UseCases() {
 
                     <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4">
                       <Link
-                        to={useCasePath(item.slug)}
+                        to={getUseCasePath(item.slug)}
                         className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline"
                       >
                         Read Full Playbook <ArrowRight size={15} />
@@ -527,11 +533,11 @@ export default function UseCases() {
                       {row.highlights}
                     </td>
                     <td className="px-5 py-4 text-right">
-                      <Link to={row.ctaTo}>
-                        <Button variant="outline-brand" size="sm">
+                      <Button asChild variant="outline-brand" size="sm">
+                        <Link to={row.ctaTo}>
                           {row.ctaLabel}
-                        </Button>
-                      </Link>
+                        </Link>
+                      </Button>
                     </td>
                   </tr>
                 ))}
@@ -590,11 +596,11 @@ export default function UseCases() {
             Tell our Amravati operations desk your truck count, branches, or corridors — we will map the exact ₹2,999/mo TMS, 0%-commission TranZfort, or 3PL setup in 15 minutes.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link to={`${paths.contact}?intent=demo`}>
-              <Button variant="accent" size="lg" className="font-semibold">
+            <Button asChild variant="accent" size="lg" className="font-semibold">
+              <Link to={`${paths.contact}?intent=demo`}>
                 Book 15-Min Walkthrough <ArrowRight size={16} className="ml-2" />
-              </Button>
-            </Link>
+              </Link>
+            </Button>
             <WhatsAppButton label="WhatsApp Our Desk" placement="use-cases-hub-footer" />
             <TranZfortAppCta
               label="Download TranZfort Free"

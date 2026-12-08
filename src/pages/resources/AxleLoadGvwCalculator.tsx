@@ -12,6 +12,7 @@ import {
 } from "@/lib/tools/calculators";
 import type { TruckMasterEntry } from "@/lib/tools/indian-trucks-master";
 import { downloadToolSummaryPdf } from "@/lib/tools/tool-pdf";
+import { useToolStorage } from "@/lib/tools/useToolStorage";
 import { paths } from "@/lib/site-paths";
 
 function AxleSchematicSvg({
@@ -27,7 +28,8 @@ function AxleSchematicSvg({
   const width = 360;
   const spacing = width / (groups.length + 1);
   const baseSum = groups.reduce((s, g) => s + g.capMt, 0);
-  const scale = baseSum > 0 ? effectiveGvwMt / baseSum : 1;
+  const nonPneumaticTarget = pneumatic && config.pneumaticBonusMt > 0 ? effectiveGvwMt - config.pneumaticBonusMt : effectiveGvwMt;
+  const scale = baseSum > 0 ? nonPneumaticTarget / baseSum : 1;
 
   return (
     <div className="hw-well rounded-2xl p-3.5">
@@ -49,8 +51,8 @@ function AxleSchematicSvg({
         {groups.map((grp, idx) => {
           const cx = spacing * (idx + 1);
           const adjCap =
-            pneumatic && idx === groups.length - 1 && config.pneumaticBonusMt > 0 && Math.abs(scale - 1) < 0.1
-              ? grp.capMt + config.pneumaticBonusMt
+            pneumatic && idx === groups.length - 1 && config.pneumaticBonusMt > 0
+              ? Number((grp.capMt * scale + config.pneumaticBonusMt).toFixed(1))
               : Number((grp.capMt * scale).toFixed(1));
           return (
             <g key={grp.label}>
@@ -71,16 +73,69 @@ function AxleSchematicSvg({
   );
 }
 
+type MassUnit = "MT" | "kg";
+
+function massInputValue(mt: number, unit: MassUnit): number | "" {
+  if (!mt) return "";
+  if (unit === "kg") return Math.round(mt * 1000);
+  return mt;
+}
+
+function massFromInput(raw: string, unit: MassUnit): number {
+  const n = Number(raw);
+  if (!Number.isFinite(n)) return 0;
+  const mt = unit === "kg" ? n / 1000 : n;
+  return Math.max(0, mt);
+}
+
+type AxleState = {
+  mode: "plan" | "weighbridge";
+  configId: string;
+  pneumatic: boolean;
+  tareMt: number;
+  cargoMt: number;
+  grossSlipMt: number;
+  rcGvwOverride: string;
+};
+
 export default function AxleLoadGvwCalculator() {
   const [category, setCategory] = useState<"All" | AxleCategory>("All");
-  const [mode, setMode] = useState<"plan" | "weighbridge">("plan");
-  const [configId, setConfigId] = useState("10w-3a");
-  const [pneumatic, setPneumatic] = useState(false);
-  const [tareMt, setTareMt] = useState(9.5);
-  const [cargoMt, setCargoMt] = useState(18.0);
-  const [grossSlipMt, setGrossSlipMt] = useState(27.5);
-  const [rcGvwOverride, setRcGvwOverride] = useState("");
+  const [state, setState] = useToolStorage<AxleState>("zaftys_tool_axle_gvw_v1", {
+    mode: "plan",
+    configId: "10w-3a",
+    pneumatic: false,
+    tareMt: 9.5,
+    cargoMt: 18.0,
+    grossSlipMt: 27.5,
+    rcGvwOverride: "",
+  });
+  const { mode, configId, pneumatic, tareMt, cargoMt, grossSlipMt, rcGvwOverride } = state;
+  const setMode = (v: "plan" | "weighbridge") => setState((p) => ({ ...p, mode: v }));
+  const setConfigId = (v: string) => setState((p) => ({ ...p, configId: v }));
+  const setPneumatic = (v: boolean) => setState((p) => ({ ...p, pneumatic: v }));
+  const setTareMt = (v: number) => setState((p) => ({ ...p, tareMt: v }));
+  const setCargoMt = (v: number) => setState((p) => ({ ...p, cargoMt: v }));
+  const setGrossSlipMt = (v: number) => setState((p) => ({ ...p, grossSlipMt: v }));
+  const setRcGvwOverride = (v: string) => setState((p) => ({ ...p, rcGvwOverride: v }));
+  const switchMode = (next: "plan" | "weighbridge") => {
+    setState((p) => {
+      if (p.mode === next) return p;
+      if (next === "weighbridge") {
+        return {
+          ...p,
+          mode: next,
+          grossSlipMt: Number((Math.max(0, p.tareMt) + Math.max(0, p.cargoMt)).toFixed(2)),
+        };
+      }
+      return {
+        ...p,
+        mode: next,
+        cargoMt: Number(Math.max(0, p.grossSlipMt - p.tareMt).toFixed(2)),
+      };
+    });
+  };
   const [selectedModelLabel, setSelectedModelLabel] = useState<string | null>(null);
+  const [massUnit, setMassUnit] = useState<MassUnit>("MT");
 
   const groupedConfigs = useMemo(() => {
     const groups: { label: AxleCategory; items: AxleConfigSpec[] }[] = [
@@ -352,7 +407,7 @@ export default function AxleLoadGvwCalculator() {
               <div className="hw-well grid grid-cols-2 gap-1.5 rounded-2xl p-1.5">
                 <button
                   type="button"
-                  onClick={() => setMode("plan")}
+                  onClick={() => switchMode("plan")}
                   className={`min-h-[38px] rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
                     mode === "plan" ? "hw-key-tone-amber text-white" : "text-slate-300 hover:text-white"
                   }`}
@@ -361,7 +416,7 @@ export default function AxleLoadGvwCalculator() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setMode("weighbridge")}
+                  onClick={() => switchMode("weighbridge")}
                   className={`min-h-[38px] rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
                     mode === "weighbridge"
                       ? "hw-key-tone-amber text-white"
@@ -372,18 +427,36 @@ export default function AxleLoadGvwCalculator() {
                 </button>
               </div>
 
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-slate-200">Weight Unit</span>
+                <div className="hw-well inline-flex gap-1 rounded-xl p-1">
+                  {(["MT", "kg"] as const).map((unit) => (
+                    <button
+                      key={unit}
+                      type="button"
+                      onClick={() => setMassUnit(unit)}
+                      className={`min-h-[32px] rounded-lg px-3 py-1 text-[11px] font-bold transition-all ${
+                        massUnit === unit ? "hw-key-tone-amber text-white" : "text-slate-300 hover:text-white"
+                      }`}
+                    >
+                      {unit}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               <div className="grid gap-3.5 sm:grid-cols-2">
                 <div>
                   <label className="mb-1.5 block text-xs font-semibold text-slate-200">
-                    Unladen / Tare Weight (MT)
+                    Unladen / Tare Weight ({massUnit})
                   </label>
                   <Input
                     type="number"
-                    step="0.5"
-                    min={1}
+                    step={massUnit === "kg" ? "1" : "0.01"}
+                    min={0}
                     className="tabular-nums"
-                    value={tareMt || ""}
-                    onChange={(e) => setTareMt(Number(e.target.value))}
+                    value={massInputValue(tareMt, massUnit)}
+                    onChange={(e) => setTareMt(massFromInput(e.target.value, massUnit))}
                   />
                   <p className="mt-1 text-[11px] text-slate-300 tabular-nums">
                     Typical band: {result.config.tareBandLabel}
@@ -392,33 +465,34 @@ export default function AxleLoadGvwCalculator() {
                 {mode === "plan" ? (
                   <div>
                     <label className="mb-1.5 block text-xs font-semibold text-slate-200">
-                      Planned Cargo Weight (MT)
+                      Planned Cargo Weight ({massUnit})
                     </label>
                     <Input
                       type="number"
-                      step="0.5"
+                      step={massUnit === "kg" ? "1" : "0.01"}
                       min={0}
                       className="tabular-nums"
-                      value={cargoMt || ""}
-                      onChange={(e) => setCargoMt(Number(e.target.value))}
+                      value={massInputValue(cargoMt, massUnit)}
+                      onChange={(e) => setCargoMt(massFromInput(e.target.value, massUnit))}
                     />
                   </div>
                 ) : (
                   <div>
                     <label className="mb-1.5 block text-xs font-semibold text-slate-200">
-                      Weighbridge Gross Weight (MT)
+                      Weighbridge Gross Weight ({massUnit})
                     </label>
                     <Input
                       type="number"
-                      step="0.5"
-                      min={1}
+                      step={massUnit === "kg" ? "1" : "0.01"}
+                      min={0}
                       className="tabular-nums"
-                      value={grossSlipMt || ""}
-                      onChange={(e) => setGrossSlipMt(Number(e.target.value))}
+                      value={massInputValue(grossSlipMt, massUnit)}
+                      onChange={(e) => setGrossSlipMt(massFromInput(e.target.value, massUnit))}
                     />
                     {grossBelowTare && (
                       <p className="mt-1 text-[11px] font-semibold text-rose-300">
-                        Gross weighbridge weight cannot be less than Tare ({tareMt} MT).
+                        Gross weighbridge weight cannot be less than Tare (
+                        {massUnit === "kg" ? Math.round(tareMt * 1000).toLocaleString("en-IN") : tareMt} {massUnit}).
                       </p>
                     )}
                   </div>

@@ -11,6 +11,7 @@ import {
   type UnitLength,
 } from "@/lib/tools/calculators";
 import { downloadToolSummaryPdf } from "@/lib/tools/tool-pdf";
+import { useToolStorage } from "@/lib/tools/useToolStorage";
 import { paths } from "@/lib/site-paths";
 
 const cargoPresets: {
@@ -93,10 +94,22 @@ const defaultItems: CargoSkuItem[] = [
   { id: "sku-1", ...cargoPresets[0].item },
 ];
 
+type Container32State = {
+  items: CargoSkuItem[];
+  efficiency: number;
+  targetTruckId: string;
+};
+
 export default function Container32ftCalculator() {
-  const [items, setItems] = useState<CargoSkuItem[]>(defaultItems);
-  const [efficiency, setEfficiency] = useState(85);
-  const [targetTruckId, setTargetTruckId] = useState("32ft-sxl");
+  const [state, setState] = useToolStorage<Container32State>(
+    "zaftys_tool_container32_v1",
+    { items: defaultItems, efficiency: 85, targetTruckId: "32ft-sxl" },
+  );
+  const { items, efficiency, targetTruckId } = state;
+  const setItems = (v: CargoSkuItem[] | ((prev: CargoSkuItem[]) => CargoSkuItem[])) =>
+    setState((p) => ({ ...p, items: typeof v === "function" ? v(p.items) : v }));
+  const setEfficiency = (v: number) => setState((p) => ({ ...p, efficiency: v }));
+  const setTargetTruckId = (v: string) => setState((p) => ({ ...p, targetTruckId: v }));
   const [activePresetIdx, setActivePresetIdx] = useState<number | null>(0);
 
   const result = useMemo(
@@ -161,7 +174,7 @@ export default function Container32ftCalculator() {
   const summaryText = [
     `32ft Container & Truck Load Estimate (ZAFTYS)`,
     `Total Cargo: ${result.totalUnits} units | ${result.totalCft.toFixed(0)} CFT (${result.totalCbm.toFixed(1)} CBM) | ${result.totalWeightMt.toFixed(2)} MT`,
-    `Density: ${result.densityKgPerCft.toFixed(1)} kg/CFT | Floor Needed: ${result.totalFloorRequiredSqFt.toFixed(0)} sq ft`,
+    `Density: ${result.densityKgPerCft.toFixed(1)} kg/CFT | Floor: ${result.truckFloorSqFt.toFixed(0)} sq ft capped vs ${result.totalFloorRequiredSqFt.toFixed(0)} sq ft required`,
     `Target (${result.targetRow.truck.label}): Volume ${result.targetRow.volumeFillPct.toFixed(0)}% | Weight ${result.targetRow.weightFillPct.toFixed(0)}% (${result.limitType})`,
     `Recommended: ${result.recommendedRow.trucksNeeded > 1 ? `${result.recommendedRow.trucksNeeded} × ` : ""}${result.recommendedRow.truck.label}`,
     `Calculate free: https://zaftys.com${paths.tools.container32ftCalculator}`,
@@ -185,7 +198,10 @@ export default function Container32ftCalculator() {
             ["Total Volume", `${result.totalCft.toFixed(0)} CFT (${result.totalCbm.toFixed(2)} CBM)`],
             ["Total Weight", `${result.totalWeightMt.toFixed(2)} MT (${result.totalWeightKg.toLocaleString("en-IN")} kg)`],
             ["Cargo Density", `${result.densityKgPerCft.toFixed(2)} kg / CFT`],
-            ["Floor Footprint Needed", `${result.totalFloorRequiredSqFt.toFixed(0)} sq ft`],
+            [
+              "Floor Footprint",
+              `${result.truckFloorSqFt.toFixed(0)} sq ft capped vs ${result.totalFloorRequiredSqFt.toFixed(0)} sq ft required`,
+            ],
             ["Packing Efficiency", `${Math.min(100, Math.max(50, efficiency))}%`],
           ],
         },
@@ -473,7 +489,7 @@ export default function Container32ftCalculator() {
                   className="tabular-nums"
                   value={efficiency || ""}
                   onChange={(e) => setEfficiency(Number(e.target.value))}
-                  onBlur={() => setEfficiency((v) => Math.min(100, Math.max(50, v || 85)))}
+                  onBlur={() => setEfficiency(Math.min(100, Math.max(50, efficiency || 85)))}
                 />
               </div>
             </div>
@@ -537,8 +553,8 @@ export default function Container32ftCalculator() {
                 <div className="mb-1.5 flex justify-between gap-2 font-semibold text-slate-200 tabular-nums">
                   <span>Deck Floor Fill (Stack-Aware)</span>
                   <span className={result.targetRow.floorFillPct > 100 ? "text-rose-300" : "text-slate-200"}>
-                    {result.targetRow.floorFillPct.toFixed(1)}% ({result.totalFloorRequiredSqFt.toFixed(0)} /{" "}
-                    {result.usableFloorSqFt.toFixed(0)} sq ft)
+                    {result.targetRow.floorFillPct.toFixed(1)}% ({result.truckFloorSqFt.toFixed(0)} capped vs{" "}
+                    {result.totalFloorRequiredSqFt.toFixed(0)} required sq ft)
                   </span>
                 </div>
                 <div className="hw-well h-3.5 w-full overflow-hidden rounded-full p-0.5">
@@ -576,6 +592,25 @@ export default function Container32ftCalculator() {
                 <p className="rounded-xl border border-rose-500/40 bg-rose-950/60 px-3 py-2 font-semibold text-rose-200">
                   Height Warning: Tallest unit ({result.maxUnitHeightFt.toFixed(1)} ft) exceeds{" "}
                   {result.targetRow.truck.label} internal height ({result.targetRow.truck.heightFt} ft).
+                </p>
+              )}
+              {result.targetRow.lengthExceeds && (
+                <p className="rounded-xl border border-rose-500/40 bg-rose-950/60 px-3 py-2 font-semibold text-rose-200">
+                  Length Warning: Longest side ({result.maxPlanLengthFt.toFixed(1)} ft) exceeds{" "}
+                  {result.targetRow.truck.label} deck length ({result.targetRow.truck.lengthFt} ft), even turned 90°.
+                </p>
+              )}
+              {result.targetRow.widthExceeds && (
+                <p className="rounded-xl border border-rose-500/40 bg-rose-950/60 px-3 py-2 font-semibold text-rose-200">
+                  Width Warning: Narrowest side ({result.maxPlanWidthFt.toFixed(1)} ft) exceeds{" "}
+                  {result.targetRow.truck.label} internal width ({result.targetRow.truck.widthFt} ft) and the{" "}
+                  {result.targetRow.doorWidthFt.toFixed(1)} ft door, even turned 90°.
+                </p>
+              )}
+              {result.targetRow.doorExceeds && !result.targetRow.widthExceeds && !result.targetRow.heightExceeds && (
+                <p className="rounded-xl border border-amber-500/40 bg-amber-950/50 px-3 py-2 font-semibold text-amber-100">
+                  Door Clearance: A unit clears the {result.targetRow.truck.widthFt} × {result.targetRow.truck.heightFt} ft box but not the{" "}
+                  {result.targetRow.doorWidthFt.toFixed(1)} × {result.targetRow.doorHeightFt.toFixed(1)} ft door.
                 </p>
               )}
             </div>
@@ -657,7 +692,9 @@ export default function Container32ftCalculator() {
                               ? "text-emerald-300"
                               : row.verdict === "Fits" || row.verdict === "Tight Fit"
                                 ? "text-slate-200"
-                                : "text-rose-300"
+                                : row.verdict === "Door Exceeds"
+                                  ? "text-amber-300"
+                                  : "text-rose-300"
                           }`}
                         >
                           {row.verdict}

@@ -32,7 +32,7 @@ const IndustryDetail = () => {
   ];
 
   const quoteBody = industry.whatsappPrefill
-    ? `Hi ZAFTYS,\n\n${industry.whatsappPrefill}\n\n`
+    ? `${industry.whatsappPrefill}\n\n`
     : `Hi ZAFTYS,\n\nI'd like a quote for ${industry.title} logistics.\n\nCorridor:\nLoad type:\nVolume:\n\n`;
 
   return (
@@ -66,11 +66,11 @@ const IndustryDetail = () => {
             subject={heroMailSubjects.industryQuote(industry.title)}
             body={quoteBody}
           />
-          <Link to={paths.logistics.hub}>
-            <Button size="lg" variant="on-dark-outline">
+          <Button asChild size="lg" variant="on-dark-outline">
+            <Link to={paths.logistics.hub}>
               Transportation
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </CTAGroup>
       </PageHero>
 
@@ -343,9 +343,9 @@ const IndustryDetail = () => {
                 body={`Hi ZAFTYS,\n\nI'd like a quote for ${industry.title}.\n\nCorridor:\nProduct:\nVolume:\n\n`}
               />
               <WhatsAppButton label="Chat on WhatsApp" message={industry.whatsappPrefill} />
-              <Link to={paths.fleet}>
-                <Button variant="on-dark-outline">Fleet</Button>
-              </Link>
+              <Button asChild variant="on-dark-outline">
+                <Link to={paths.fleet}>Fleet</Link>
+              </Button>
             </CTAGroup>
           </div>
         </div>

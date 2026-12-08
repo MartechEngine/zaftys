@@ -85,11 +85,11 @@ export function HomeOperatingModelSection() {
             subject={homeQuoteEmail.subject}
             body={homeQuoteEmail.body}
           />
-          <Link to={paths.logistics.hub}>
-            <Button variant="outline-brand">
+          <Button asChild variant="outline-brand">
+            <Link to={paths.logistics.hub}>
               How we operate <ArrowRight className="ml-2" size={16} />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </CTAGroup>
       </div>
     </section>

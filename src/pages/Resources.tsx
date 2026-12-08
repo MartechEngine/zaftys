@@ -23,7 +23,7 @@ const Resources = () => {
     {
       icon: Calculator,
       title: "Free Tools",
-      body: `${toolCount} browser-local calculators and makers—LR/Bilty PDF, 32ft load, axle/GVW, diesel escalation, freight rate, e-Way Bill, GTA GST, and trip profit. No login.`,
+      body: `${toolCount} browser-local calculators and makers—LR/Bilty PDF, 32ft load, axle/GVW, diesel escalation, freight rate, e-Way Bill, ODC permit, and trip profit. No login.`,
       to: paths.freeTools,
       cta: "Browse free tools",
       variant: "accent" as const,
@@ -69,16 +69,21 @@ const Resources = () => {
         imageAlt={pageHeroAlts.resources}
       >
         <CTAGroup className="justify-start sm:justify-start">
-          <Link to={paths.freeTools}>
-            <Button size="lg" variant="accent">
+          <Button asChild size="lg" variant="accent">
+            <Link to={paths.freeTools}>
               Open Free Tools <ArrowRight className="ml-2" size={18} />
-            </Button>
-          </Link>
-          <Link to={paths.blog}>
-            <Button size="lg" variant="on-dark-outline">
+            </Link>
+          </Button>
+          <Button asChild size="lg" variant="on-dark-outline">
+            <Link to={paths.globalTools}>
+              Global EXIM Tools
+            </Link>
+          </Button>
+          <Button asChild size="lg" variant="on-dark-outline">
+            <Link to={paths.blog}>
               Read ops blogs
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </CTAGroup>
       </PageHero>
 
@@ -105,11 +110,11 @@ const Resources = () => {
                   </div>
                   <h2 className="mb-3 font-heading text-2xl font-bold text-navy">{hub.title}</h2>
                   <p className="mb-6 flex-1 leading-relaxed text-muted-foreground">{hub.body}</p>
-                  <Link to={hub.to}>
-                    <Button variant={hub.variant} className="w-full">
+                  <Button asChild variant={hub.variant} className="w-full">
+                    <Link to={hub.to}>
                       {hub.cta} <ArrowRight className="ml-2" size={16} />
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 </CardContent>
               </Card>
             ))}

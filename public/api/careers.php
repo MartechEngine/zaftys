@@ -20,6 +20,8 @@ if (zaftys_honeypot($input)) {
 
 $name = zaftys_clip((string) ($input['name'] ?? ''), 120);
 $email = zaftys_clip((string) ($input['email'] ?? ''), 255);
+$role = zaftys_clip((string) ($input['role'] ?? 'General Application'), 120);
+$resumeUrl = zaftys_clip((string) ($input['resumeUrl'] ?? ''), 300);
 $resumeFileName = zaftys_clip((string) ($input['resumeFileName'] ?? ''), 200);
 
 if ($name === '' || $email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -29,9 +31,12 @@ if ($name === '' || $email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL))
 }
 
 $to = (string) zaftys_secret('mail_careers', 'careers@zaftys.com');
-$subject = 'New Careers Application (General)';
-$body = "New general careers application from the website.\n\n";
-$body .= "Name: {$name}\nEmail: {$email}\n";
+$subject = "New Careers Application ({$role})";
+$body = "New careers application from the website.\n\n";
+$body .= "Role: {$role}\nName: {$name}\nEmail: {$email}\n";
+if ($resumeUrl !== '') {
+    $body .= "Resume / Portfolio URL: {$resumeUrl}\n";
+}
 if ($resumeFileName !== '') {
     $body .= "Resume file name (not attached): {$resumeFileName}\n";
 }

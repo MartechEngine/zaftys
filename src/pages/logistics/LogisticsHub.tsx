@@ -87,11 +87,11 @@ const LogisticsHub = () => {
             body={logisticsHubQuote.body}
           />
           <WhatsAppButton label="Chat on WhatsApp" placement="logistics-hub-hero" />
-          <Link to={paths.fleet}>
-            <Button size="lg" variant="on-dark-outline">
+          <Button asChild size="lg" variant="on-dark-outline">
+            <Link to={paths.fleet}>
               Our Fleet
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </CTAGroup>
       </PageHero>
 
@@ -231,11 +231,11 @@ const LogisticsHub = () => {
               body={logisticsHubQuote.bodyShort}
             />
             <WhatsAppButton label="Chat on WhatsApp" placement="logistics-hub-cta" />
-            <Link to={paths.fleet}>
-              <Button size="lg" variant="on-dark-outline">
+            <Button asChild size="lg" variant="on-dark-outline">
+              <Link to={paths.fleet}>
                 Our Fleet
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </CTAGroup>
         </div>
       </section>

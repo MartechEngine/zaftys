@@ -1,6 +1,6 @@
 import { FormEvent, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, Eye, EyeOff, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ExternalLink, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import SEO from "@/components/SEO";
@@ -18,28 +18,26 @@ const Login = () => {
   const navigate = useNavigate();
   const [mode, setMode] = useState<LoginMode>("admin");
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
 
   function switchMode(next: LoginMode) {
     setMode(next);
     setEmail("");
-    setPassword("");
   }
 
-  function buildActivateUrl(source: "google" | "email" | "forgot") {
+  function goToActivate(source: "google" | "email" | "forgot") {
     const query = new URLSearchParams({ source, mode });
-    if (email.trim()) query.set("email", email.trim());
-    return `${paths.loginActivate}?${query.toString()}`;
+    navigate(`${paths.loginActivate}?${query.toString()}`, {
+      state: { source, mode, email: email.trim() },
+    });
   }
 
   function continueWithGoogle() {
-    navigate(buildActivateUrl("google"));
+    goToActivate("google");
   }
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    navigate(buildActivateUrl("email"));
+    goToActivate("email");
   }
 
   return (
@@ -219,40 +217,6 @@ const Login = () => {
                       required
                     />
                   </div>
-
-                  <div>
-                    <div className="mb-1 flex items-center justify-between">
-                      <label htmlFor="password" className="text-xs font-semibold text-navy">
-                        Password
-                      </label>
-                      <Link
-                        to={buildActivateUrl("forgot")}
-                        className="text-xs font-semibold text-teal-700 hover:underline"
-                      >
-                        Forgot password?
-                      </Link>
-                    </div>
-                    <div className="relative">
-                      <Input
-                        id="password"
-                        name="password"
-                        type={showPassword ? "text" : "password"}
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        placeholder="Enter password"
-                        className="h-11 rounded-xl border-slate-200 bg-slate-50/70 pr-10 focus-visible:bg-white"
-                        required
-                      />
-                      <button
-                        type="button"
-                        aria-label={showPassword ? "Hide password" : "Show password"}
-                        onClick={() => setShowPassword((prev) => !prev)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-navy"
-                      >
-                        {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                      </button>
-                    </div>
-                  </div>
                 </div>
 
                 <Button
@@ -261,7 +225,18 @@ const Login = () => {
                   size="lg"
                   className="h-11 w-full rounded-xl font-semibold"
                 >
-                  Sign in to ZAFTYS TMS
+                  Continue to ZAFTYS TMS
+                </Button>
+
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="h-11 w-full rounded-xl border-slate-200 font-semibold text-navy"
+                >
+                  <a href="https://app.zaftys.com" target="_blank" rel="noopener noreferrer">
+                    Open app.zaftys.com <ExternalLink className="ml-2" size={15} />
+                  </a>
                 </Button>
 
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-4 text-xs text-muted-foreground">
@@ -271,7 +246,7 @@ const Login = () => {
                       Request TMS Demo
                     </Link>
                   </span>
-                  <a href={mailtoCompany} className="hover:text-navy hover:underline">
+                  <a href={mailtoCompany()} className="hover:text-navy hover:underline">
                     {COMPANY_EMAIL}
                   </a>
                 </div>

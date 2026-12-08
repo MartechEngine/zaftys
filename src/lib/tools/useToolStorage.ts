@@ -1,10 +1,14 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
  * Browser-local persistence hook for zero-login free tools.
- * Safe during SSR/prerender; never transmits user data to any server.
+ * Debounces writes (250ms) and avoids re-persisting immediately after clear().
  */
 export function useToolStorage<T>(storageKey: string, initialValue: T) {
+  const initialRef = useRef(initialValue);
+  initialRef.current = initialValue;
+  const skipNextPersistRef = useRef(false);
+
   const [value, setValue] = useState<T>(() => {
     if (typeof window === "undefined") return initialValue;
     try {
@@ -22,14 +26,22 @@ export function useToolStorage<T>(storageKey: string, initialValue: T) {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    try {
-      window.localStorage.setItem(storageKey, JSON.stringify(value));
-    } catch {
-      // Ignore storage quota or private-mode errors
+    if (skipNextPersistRef.current) {
+      skipNextPersistRef.current = false;
+      return;
     }
+    const timer = window.setTimeout(() => {
+      try {
+        window.localStorage.setItem(storageKey, JSON.stringify(value));
+      } catch {
+        // Ignore storage quota or private-mode errors
+      }
+    }, 250);
+    return () => window.clearTimeout(timer);
   }, [storageKey, value]);
 
   const clear = useCallback(() => {
+    skipNextPersistRef.current = true;
     if (typeof window !== "undefined") {
       try {
         window.localStorage.removeItem(storageKey);
@@ -37,8 +49,8 @@ export function useToolStorage<T>(storageKey: string, initialValue: T) {
         // Ignore
       }
     }
-    setValue(initialValue);
-  }, [initialValue, storageKey]);
+    setValue(initialRef.current);
+  }, [storageKey]);
 
   return [value, setValue, clear] as const;
 }

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import type { LucideIcon } from "lucide-react";
 import { ArrowRight, Calculator, ChevronRight, Sparkles } from "lucide-react";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
@@ -38,6 +39,13 @@ type ToolPageLayoutProps = {
   guideSections: readonly ToolGuideSection[];
   faqs: readonly ToolFaqItem[];
   relatedLinks: readonly { label: string; to: string; kind: "Tool" | "Guide" | "Platform" }[];
+  /** Optional overrides for /tools/* global hub (defaults to /free-tools). */
+  hubPath?: string;
+  hubLabel?: string;
+  catalog?: readonly { slug: string; title: string; to: string; icon: LucideIcon }[];
+  switcherLabels?: Record<string, string>;
+  locale?: string;
+  toolbarExtra?: ReactNode;
   children: ReactNode;
 };
 
@@ -87,10 +95,16 @@ export function ToolPageLayout({
   guideSections,
   faqs,
   relatedLinks,
+  hubPath = paths.freeTools,
+  hubLabel = "Free Tools",
+  catalog = freeToolsCatalog,
+  switcherLabels = shortSwitcherLabelBySlug,
+  locale = "en_IN",
+  toolbarExtra,
   children,
 }: ToolPageLayoutProps) {
-  const canonical = `${paths.freeTools}/${slug}`;
-  const currentTool = freeToolsCatalog.find((t) => t.slug === slug);
+  const canonical = `${hubPath}/${slug}`;
+  const currentTool = catalog.find((t) => t.slug === slug);
   const currentTheme = toolThemeBySlug[slug] ?? defaultToolTheme;
   const CurrentIcon = currentTool?.icon ?? Calculator;
 
@@ -98,8 +112,10 @@ export function ToolPageLayout({
     slug,
     name,
     description: seoDescription,
+    hubPath,
     steps: guideSections,
   });
+  const isGlobal = hubPath === paths.globalTools;
 
   return (
     <div className="min-h-screen bg-surface pt-20 md:pt-24 print:min-h-0 print:bg-white print:pt-0">
@@ -107,14 +123,21 @@ export function ToolPageLayout({
         title={seoTitle}
         description={seoDescription}
         canonical={canonical}
+        locale={locale}
         schema={[
-          webToolApplicationSchema({ slug, name, description: seoDescription }),
+          webToolApplicationSchema({
+            slug,
+            name,
+            description: seoDescription,
+            hubPath,
+            priceCurrency: locale === "en_US" ? "USD" : "INR",
+          }),
           ...(howTo ? [howTo] : []),
           faqSchema(faqs),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Resources", path: paths.resources },
-            { name: "Free Tools", path: paths.freeTools },
+            { name: hubLabel, path: hubPath },
             { name, path: canonical },
           ]),
         ]}
@@ -142,8 +165,8 @@ export function ToolPageLayout({
                 <ChevronRight size={12} className="text-slate-400" />
               </li>
               <li>
-                <Link to={paths.freeTools} className="font-medium text-navy/80 hover:text-navy hover:underline">
-                  Free Tools
+                <Link to={hubPath} className="font-medium text-navy/80 hover:text-navy hover:underline">
+                  {hubLabel}
                 </Link>
               </li>
               <li aria-hidden="true">
@@ -179,7 +202,7 @@ export function ToolPageLayout({
               aria-label="Switch between free logistics tools"
               className="flex items-center gap-1.5 overflow-x-auto no-scrollbar rounded-xl border border-border bg-surface p-1.5"
             >
-              {freeToolsCatalog.map((tool) => {
+              {catalog.map((tool) => {
                 const isActive = tool.slug === slug;
                 const Icon = tool.icon;
                 const toolTheme = toolThemeBySlug[tool.slug] ?? defaultToolTheme;
@@ -195,11 +218,12 @@ export function ToolPageLayout({
                     }`}
                   >
                     <Icon size={13} className={isActive ? "text-white" : toolTheme.lightBadgeTextClass} />
-                    <span>{shortSwitcherLabelBySlug[tool.slug] ?? tool.title}</span>
+                    <span>{switcherLabels[tool.slug] ?? tool.title}</span>
                   </Link>
                 );
               })}
             </div>
+            {toolbarExtra ? <div className="mt-3">{toolbarExtra}</div> : null}
           </div>
         </div>
       </section>
@@ -209,7 +233,7 @@ export function ToolPageLayout({
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_17.5rem] xl:grid-cols-[minmax(0,1fr)_18.5rem] print:block">
             <div className="min-w-0">
               {/* Dark Matte Tactile Skeuomorphic Hardware Unit (Strictly Scoped to the Tool Itself) */}
-              <div className="hw-workbench-canvas hw-tool-housing relative overflow-hidden rounded-2xl px-5 pb-6 pt-7 sm:px-7 sm:pb-7 sm:pt-8 lg:px-8 lg:pb-8 lg:pt-9 print:overflow-visible print:rounded-none print:border-0 print:bg-white print:p-0 print:shadow-none">
+              <div className="hw-workbench-canvas hw-tool-housing relative overflow-x-clip rounded-2xl px-5 pb-6 pt-7 sm:px-7 sm:pb-7 sm:pt-8 lg:px-8 lg:pb-8 lg:pt-9 print:overflow-visible print:rounded-none print:border-0 print:bg-white print:p-0 print:shadow-none">
                 <span
                   aria-hidden="true"
                   className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-slate-700/70 via-slate-400/60 to-slate-700/70 print:hidden"
@@ -233,20 +257,20 @@ export function ToolPageLayout({
                   </div>
                   <p className="text-sm leading-relaxed text-slate-100">{conversionText}</p>
                 </div>
-                <Link
-                  to={conversionCtaTo}
-                  onClick={() =>
-                    trackEvent("tool_result_cta_click", {
-                      tool_slug: slug,
-                      cta_target: conversionCtaTo,
-                    })
-                  }
-                  className="shrink-0"
-                >
-                  <Button variant="accent" className="w-full sm:w-auto">
+                <Button asChild variant="accent" className="w-full sm:w-auto">
+                  <Link
+                    to={conversionCtaTo}
+                    onClick={() =>
+                      trackEvent("tool_result_cta_click", {
+                        tool_slug: slug,
+                        cta_target: conversionCtaTo,
+                      })
+                    }
+                    className="shrink-0"
+                  >
                     {conversionCtaLabel} <ArrowRight size={15} className="ml-1.5" />
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
 
               {/* Zone B Slot 1 (Laptop & Desktop lg+): After-value leaderboard */}
@@ -257,7 +281,8 @@ export function ToolPageLayout({
               {/* Formula, Statutory Basis & Worked Indian Example (Light Editorial Card) */}
               <article className="mt-8 rounded-2xl border border-border bg-white p-5 shadow-sm sm:p-6 md:p-8 print:hidden">
                 <div className={`mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider ${currentTheme.lightBadgeTextClass}`}>
-                  <Calculator size={15} /> Formula, Rules &amp; Worked Indian Example
+                  <Calculator size={15} />{" "}
+                  {isGlobal ? "Formula, Standards & Export Guidance" : "Formula, Rules & Worked Indian Example"}
                 </div>
                 <div className="space-y-6">
                   {guideSections.map((sec) => (
@@ -333,8 +358,10 @@ export function ToolPageLayout({
 
               <p className="mt-8 text-xs leading-relaxed text-slate-500 print:hidden">
                 <strong className="text-navy">Scope Note:</strong> All calculations and operational templates run locally in your
-                browser without login. Indicative outputs should be verified against your vehicle RC, GSTIN
-                records, and applicable MoRTH/CGST notifications.
+                browser without login.{" "}
+                {isGlobal
+                  ? "Indicative outputs should be verified against carrier tariffs, customs regulations, and commercial contracts."
+                  : "Indicative outputs should be verified against your vehicle RC, GSTIN records, and applicable MoRTH/CGST notifications."}
               </p>
             </div>
 
@@ -344,16 +371,18 @@ export function ToolPageLayout({
                 <SidebarAdStack />
                 <div className="rounded-xl border border-border bg-white px-4 py-4 shadow-sm">
                   <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500">
-                    Automate in TMS
+                    {isGlobal ? "Global EXIM Suite" : "Automate in TMS"}
                   </p>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                    Print Studio, fleet &amp; billing from ₹2,999/mo (5 seats).
+                    {isGlobal
+                      ? "6 free browser-local EXIM calculators & customs PDF generators."
+                      : "Print Studio, fleet & billing from ₹2,999/mo (5 seats)."}
                   </p>
                   <Link
-                    to={paths.pricing}
+                    to={isGlobal ? paths.globalTools : paths.pricing}
                     className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-accent hover:underline"
                   >
-                    View Pricing <ArrowRight size={12} />
+                    {isGlobal ? "Browse All Global Tools" : "View Pricing"} <ArrowRight size={12} />
                   </Link>
                 </div>
               </StickyAdFirstRail>

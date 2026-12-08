@@ -35,11 +35,11 @@ type BlogPostLayoutProps = {
 function PostCtaButton({ cta, onDark = false }: { cta: BlogPost["cta"]; onDark?: boolean }) {
   if ("to" in cta) {
     return (
-      <Link to={cta.to}>
-        <Button size="lg" variant={onDark ? "on-dark" : "default"}>
+      <Button asChild size="lg" variant={onDark ? "on-dark" : "default"}>
+        <Link to={cta.to}>
           {cta.label} <ArrowRight className="ml-2" size={16} />
-        </Button>
-      </Link>
+        </Link>
+      </Button>
     );
   }
   return <WhatsAppButton label={cta.label} />;
@@ -437,16 +437,16 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
           </p>
           <CTAGroup>
             <PostCta post={post} onDark />
-            <Link to="/zaftys-tms">
-              <Button size="lg" variant="on-dark-outline">
+            <Button asChild size="lg" variant="on-dark-outline">
+              <Link to="/zaftys-tms">
                 Explore ZAFTYS TMS
-              </Button>
-            </Link>
-            <Link to="/network/tranzfort">
-              <Button size="lg" variant="on-dark-outline">
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="on-dark-outline">
+              <Link to="/network/tranzfort">
                 Explore TranZfort
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </CTAGroup>
           <p className="mt-6 text-sm text-white/55">
             Or return to the{" "}

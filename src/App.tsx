@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { HelmetProvider } from "react-helmet-async";
 import { BrowserRouter, Routes, Route, useLocation, Navigate, useParams } from "react-router-dom";
@@ -18,7 +17,6 @@ import Home from "./pages/Home";
 const About = lazy(() => import("./pages/About"));
 const Technology = lazy(() => import("./pages/Technology"));
 const Network = lazy(() => import("./pages/Network"));
-const Services = lazy(() => import("./pages/Services"));
 const Industries = lazy(() => import("./pages/Industries"));
 const IndustryDetail = lazy(() => import("./pages/IndustryDetail"));
 const Fleet = lazy(() => import("./pages/Fleet"));
@@ -29,6 +27,13 @@ const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const Resources = lazy(() => import("./pages/Resources"));
 const FreeTools = lazy(() => import("./pages/FreeTools"));
+const GlobalTools = lazy(() => import("./pages/GlobalTools"));
+const CbmDimWeightCalculator = lazy(() => import("./pages/tools/CbmDimWeightCalculator"));
+const ContainerPalletLoadCalculator = lazy(() => import("./pages/tools/ContainerPalletLoadCalculator"));
+const FreightClassDensityCalculator = lazy(() => import("./pages/tools/FreightClassDensityCalculator"));
+const LandedCostLclFclCalculator = lazy(() => import("./pages/tools/LandedCostLclFclCalculator"));
+const CommercialInvoiceGenerator = lazy(() => import("./pages/tools/CommercialInvoiceGenerator"));
+const PackingListGenerator = lazy(() => import("./pages/tools/PackingListGenerator"));
 const MarketReports = lazy(() => import("./pages/MarketReports"));
 const MarketReport = lazy(() => import("./pages/MarketReport"));
 const ReportPdfReader = lazy(() => import("./pages/ReportPdfReader"));
@@ -84,8 +89,6 @@ const IntelligenceHub = lazy(() => import("./pages/intelligence/IntelligenceHub"
 const ZaftysAnalytics = lazy(() => import("./pages/intelligence/AnalyticsPage"));
 const FreightRateIntelligence = lazy(() => import("./pages/intelligence/FreightRatesPage"));
 const MarketIntelligence = lazy(() => import("./pages/intelligence/MarketIntelligencePage"));
-const SupplyChainAi = lazy(() => import("./pages/intelligence/SupplyChainAiPage"));
-
 const PageFallback = () => (
   <div className="min-h-[40vh] flex items-center justify-center" role="status" aria-label="Loading page">
     <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
@@ -144,10 +147,19 @@ const AppShell = () => {
     <>
       <ScrollToTop />
       {!isAuthPage && (
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-navy focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
+      )}
+      {!isAuthPage && (
         <div className="print:hidden">
           <Navigation />
         </div>
       )}
+      <main id="main-content">
       <Routes>
         <Route path="/" element={<Home />} />
 
@@ -228,6 +240,31 @@ const AppShell = () => {
         <Route path="/blog/:slug" element={<LazyPage><BlogPost /></LazyPage>} />
         <Route path={paths.resources} element={<LazyPage><Resources /></LazyPage>} />
         <Route path={paths.freeTools} element={<LazyPage><FreeTools /></LazyPage>} />
+        <Route path={paths.globalTools} element={<LazyPage><GlobalTools /></LazyPage>} />
+        <Route
+          path={paths.globalToolsMap.cbmDimWeightCalculator}
+          element={<LazyPage><CbmDimWeightCalculator /></LazyPage>}
+        />
+        <Route
+          path={paths.globalToolsMap.containerPalletLoadCalculator}
+          element={<LazyPage><ContainerPalletLoadCalculator /></LazyPage>}
+        />
+        <Route
+          path={paths.globalToolsMap.freightClassDensityCalculator}
+          element={<LazyPage><FreightClassDensityCalculator /></LazyPage>}
+        />
+        <Route
+          path={paths.globalToolsMap.landedCostLclFclCalculator}
+          element={<LazyPage><LandedCostLclFclCalculator /></LazyPage>}
+        />
+        <Route
+          path={paths.globalToolsMap.commercialInvoiceGenerator}
+          element={<LazyPage><CommercialInvoiceGenerator /></LazyPage>}
+        />
+        <Route
+          path={paths.globalToolsMap.packingListGenerator}
+          element={<LazyPage><PackingListGenerator /></LazyPage>}
+        />
         {/* Zone B Free No-Login Tools under /free-tools/* */}
         <Route path={paths.tools.lrBiltyGenerator} element={<LazyPage><LrBiltyGenerator /></LazyPage>} />
         <Route path={paths.tools.container32ftCalculator} element={<LazyPage><Container32ftCalculator /></LazyPage>} />
@@ -268,6 +305,7 @@ const AppShell = () => {
         <Route path={paths.loginActivate} element={<LazyPage><LoginActivate /></LazyPage>} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </main>
       {!isAuthPage && (
         <div className="print:hidden">
           <Footer />
@@ -282,7 +320,6 @@ const App = () => (
   <HelmetProvider>
     <TooltipProvider>
       <Toaster />
-      <Sonner />
       <BrowserRouter>
         <AppShell />
       </BrowserRouter>

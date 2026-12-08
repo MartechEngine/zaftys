@@ -93,11 +93,11 @@ const Fleet = () => {
             subject={heroMailSubjects.fleet}
             body={heroMailBodies.fleet}
           />
-          <Link to={paths.logistics.hub}>
-            <Button size="lg" variant="on-dark-outline">
+          <Button asChild size="lg" variant="on-dark-outline">
+            <Link to={paths.logistics.hub}>
               Transportation
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </CTAGroup>
       </PageHero>
 
@@ -413,11 +413,11 @@ const Fleet = () => {
               body={heroMailBodies.fleet}
             />
             <WhatsAppButton label="Chat on WhatsApp" placement="fleet-cta" />
-            <Link to={paths.logistics.hub}>
-              <Button size="lg" variant="on-dark-outline">
+            <Button asChild size="lg" variant="on-dark-outline">
+              <Link to={paths.logistics.hub}>
                 Transportation
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </CTAGroup>
         </div>
       </section>

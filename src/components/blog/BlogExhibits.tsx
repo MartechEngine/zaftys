@@ -1,9 +1,33 @@
 /** Blog exhibits for Basics and Deep-researched templates. */
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { Check, Copy, Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
 import type { BlogExhibit } from "@/lib/blog-data";
 import { zaftysViz } from "@/lib/blog-exhibits-tms-eval";
+import { splitMarkdownLinks } from "@/lib/markdown-links";
 import { cn } from "@/lib/utils";
+
+function InlineRichText({ text }: { text: string }) {
+  return (
+    <>
+      {splitMarkdownLinks(text).map((part, idx) => {
+        if (part.kind === "link" && part.href) {
+          const isInternal = part.href.startsWith("/");
+          return isInternal ? (
+            <Link key={`${idx}-${part.href}`} to={part.href} className="font-semibold text-primary underline underline-offset-2 hover:text-accent">
+              {part.value}
+            </Link>
+          ) : (
+            <a key={`${idx}-${part.href}`} href={part.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-2 hover:text-accent">
+              {part.value}
+            </a>
+          );
+        }
+        return <span key={idx}>{part.value}</span>;
+      })}
+    </>
+  );
+}
 
 const DeepExhibitContext = createContext(false);
 
@@ -48,7 +72,11 @@ function FigureChrome({
         </figcaption>
       ) : null}
       {children}
-      {source ? <p className="mt-4 text-xs leading-relaxed text-navy/70">{source}</p> : null}
+      {source ? (
+        <p className="mt-4 text-xs leading-relaxed text-navy/70">
+          <InlineRichText text={source} />
+        </p>
+      ) : null}
     </figure>
   );
 }
@@ -627,7 +655,9 @@ export function BlogExhibitBlock({ exhibit }: { exhibit: BlogExhibit }) {
               <li key={item.title} className="rounded-xl border border-navy/10 bg-white p-5 shadow-sm">
                 <span className="font-heading text-xs font-bold text-[#1E4D8C]">{String(index + 1).padStart(2, "0")}</span>
                 <h3 className="mt-1 font-heading text-base font-bold normal-case tracking-normal text-navy">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-navy/90">{item.body}</p>
+                <p className="mt-2 text-sm leading-relaxed text-navy/90">
+                  <InlineRichText text={item.body} />
+                </p>
               </li>
             ))}
           </ol>
@@ -759,7 +789,9 @@ export function BlogExhibitBlock({ exhibit }: { exhibit: BlogExhibit }) {
                 <h3 className={`font-heading text-sm font-bold normal-case tracking-normal ${toneTitle[tone]}`}>
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-navy/90">{item.body}</p>
+                <p className="mt-2 text-sm leading-relaxed text-navy/90">
+                  <InlineRichText text={item.body} />
+                </p>
               </div>
             );
           })}

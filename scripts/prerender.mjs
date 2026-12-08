@@ -36,8 +36,10 @@ function outFileFor(routePath) {
 }
 
 function stripHomeLcpPreload(html, routePath) {
-  if (routePath === "/") return html;
-  return html.replace(/\s*<link[^>]*hero-home[^>]*>/gi, "");
+  // Strip inline #lcp-shell script from all prerendered HTML (the real hero is already serialized).
+  let out = html.replace(/\s*<script>\s*\(function\s*\(\)\s*\{[\s\S]*?lcp-shell[\s\S]*?\}\)\(\);\s*<\/script>/gi, "");
+  if (routePath === "/") return out;
+  return out.replace(/\s*<link[^>]*hero-home[^>]*>/gi, "");
 }
 
 async function waitForPage(page, routePath) {
@@ -121,7 +123,9 @@ async function main() {
     throw new Error("dist/index.html missing — run vite build first");
   }
 
-  const routes = routesFromSitemap();
+  const rawRoutes = routesFromSitemap();
+  // Prerender "/" LAST so dist/index.html is never mutated before other routes snapshot it.
+  const routes = [...rawRoutes.filter((r) => r !== "/"), ...(rawRoutes.includes("/") ? ["/"] : [])];
   console.log(`Prerendering ${routes.length} routes…`);
 
   const server = await preview({

@@ -5,6 +5,7 @@ import { ToolActionBar } from "@/components/resources/ToolActionBar";
 import { Input } from "@/components/ui/input";
 import { calculateDieselEscalation } from "@/lib/tools/calculators";
 import { downloadToolSummaryPdf } from "@/lib/tools/tool-pdf";
+import { useToolStorage } from "@/lib/tools/useToolStorage";
 import { paths } from "@/lib/site-paths";
 
 const ioclCities = [
@@ -16,26 +17,89 @@ const ioclCities = [
   "Bengaluru (IOCL Retail)",
   "Chennai (IOCL Retail)",
   "Kolkata (IOCL Retail)",
+  "Hyderabad (IOCL Retail)",
+  "Surat (IOCL Retail)",
+  "Jaipur (IOCL Retail)",
+  "Indore (IOCL Retail)",
+  "Raipur (IOCL Retail)",
 ];
 
 const quickPumpDeltas = [-5, -2, 2, 5] as const;
 
+type DieselState = {
+  method: "weightage" | "kmpl";
+  rateUnit: "trip" | "km" | "mt";
+  baseRate: number;
+  baseDiesel: number;
+  currentDiesel: number;
+  fuelWeightage: number;
+  distanceKm: number;
+  kmpl: number;
+  deadbandValue: number;
+  deadbandMode: "inr" | "pct";
+  deadbandRule: "full" | "excess";
+  tripsPerMonth: number;
+  payloadMt: number;
+  ioclCity: string;
+  reviewCycle: string;
+};
+
+const INITIAL_DIESEL_STATE: DieselState = {
+  method: "weightage",
+  rateUnit: "trip",
+  baseRate: 50000,
+  baseDiesel: 90.0,
+  currentDiesel: 95.2,
+  fuelWeightage: 40,
+  distanceKm: 750,
+  kmpl: 3.5,
+  deadbandValue: 1.0,
+  deadbandMode: "inr",
+  deadbandRule: "full",
+  tripsPerMonth: 20,
+  payloadMt: 16,
+  ioclCity: ioclCities[0],
+  reviewCycle: "1st and 16th of every month",
+};
+
 export default function DieselEscalationCalculator() {
-  const [method, setMethod] = useState<"weightage" | "kmpl">("weightage");
-  const [rateUnit, setRateUnit] = useState<"trip" | "km" | "mt">("trip");
-  const [baseRate, setBaseRate] = useState(50000);
-  const [baseDiesel, setBaseDiesel] = useState(90.0);
-  const [currentDiesel, setCurrentDiesel] = useState(95.2);
-  const [fuelWeightage, setFuelWeightage] = useState(40);
-  const [distanceKm, setDistanceKm] = useState(750);
-  const [kmpl, setKmpl] = useState(3.5);
-  const [deadbandValue, setDeadbandValue] = useState(1.0);
-  const [deadbandMode, setDeadbandMode] = useState<"inr" | "pct">("inr");
-  const [deadbandRule, setDeadbandRule] = useState<"full" | "excess">("full");
-  const [tripsPerMonth, setTripsPerMonth] = useState(20);
-  const [payloadMt, setPayloadMt] = useState(16);
-  const [ioclCity, setIoclCity] = useState(ioclCities[0]);
-  const [reviewCycle, setReviewCycle] = useState("1st and 16th of every month");
+  const [state, setState, clearState] = useToolStorage<DieselState>(
+    "zaftys_tool_diesel_v1",
+    INITIAL_DIESEL_STATE,
+  );
+  const {
+    method,
+    rateUnit,
+    baseRate,
+    baseDiesel,
+    currentDiesel,
+    fuelWeightage,
+    distanceKm,
+    kmpl,
+    deadbandValue,
+    deadbandMode,
+    deadbandRule,
+    tripsPerMonth,
+    payloadMt,
+    ioclCity,
+    reviewCycle,
+  } = state;
+  const setMethod = (v: "weightage" | "kmpl") => setState((p) => ({ ...p, method: v }));
+  const setRateUnit = (v: "trip" | "km" | "mt") => setState((p) => ({ ...p, rateUnit: v }));
+  const setBaseRate = (v: number) => setState((p) => ({ ...p, baseRate: v }));
+  const setBaseDiesel = (v: number) => setState((p) => ({ ...p, baseDiesel: v }));
+  const setCurrentDiesel = (v: number | ((prev: number) => number)) =>
+    setState((p) => ({ ...p, currentDiesel: typeof v === "function" ? v(p.currentDiesel) : v }));
+  const setFuelWeightage = (v: number) => setState((p) => ({ ...p, fuelWeightage: v }));
+  const setDistanceKm = (v: number) => setState((p) => ({ ...p, distanceKm: v }));
+  const setKmpl = (v: number) => setState((p) => ({ ...p, kmpl: v }));
+  const setDeadbandValue = (v: number) => setState((p) => ({ ...p, deadbandValue: v }));
+  const setDeadbandMode = (v: "inr" | "pct") => setState((p) => ({ ...p, deadbandMode: v }));
+  const setDeadbandRule = (v: "full" | "excess") => setState((p) => ({ ...p, deadbandRule: v }));
+  const setTripsPerMonth = (v: number) => setState((p) => ({ ...p, tripsPerMonth: v }));
+  const setPayloadMt = (v: number) => setState((p) => ({ ...p, payloadMt: v }));
+  const setIoclCity = (v: string) => setState((p) => ({ ...p, ioclCity: v }));
+  const setReviewCycle = (v: string) => setState((p) => ({ ...p, reviewCycle: v }));
   const [copied, setCopied] = useState(false);
 
   const result = useMemo(
@@ -87,29 +151,20 @@ export default function DieselEscalationCalculator() {
   };
 
   const resetAll = () => {
-    setMethod("weightage");
-    setRateUnit("trip");
-    setBaseRate(50000);
-    setBaseDiesel(90.0);
-    setCurrentDiesel(95.2);
-    setFuelWeightage(40);
-    setDistanceKm(750);
-    setKmpl(3.5);
-    setDeadbandValue(1.0);
-    setDeadbandMode("inr");
-    setDeadbandRule("full");
-    setTripsPerMonth(20);
-    setIoclCity(ioclCities[0]);
-    setReviewCycle("1st and 16th of every month");
+    clearState();
   };
 
   const unitLabel = rateUnit === "trip" ? "/trip" : rateUnit === "km" ? "/km" : "/MT";
+  const fmtRate = (n: number) =>
+    rateUnit === "km"
+      ? n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      : Math.round(n).toLocaleString("en-IN");
 
   const summaryText = [
     `Diesel Escalation / Negative Adjustment (ZAFTYS)`,
     `Method: ${method === "weightage" ? `${fuelWeightage}% Fuel Weightage` : `${distanceKm} km @ ${kmpl} km/L`}`,
     `Diesel: ₹${baseDiesel.toFixed(2)}/L → ₹${currentDiesel.toFixed(2)}/L (${result.dieselDelta >= 0 ? "+" : ""}₹${result.dieselDelta.toFixed(2)}/L)`,
-    `Revised Rate: ₹${Math.round(result.revisedRate).toLocaleString("en-IN")}${unitLabel} (${result.deltaInr >= 0 ? "+" : ""}₹${Math.round(result.deltaInr).toLocaleString("en-IN")} | ${result.deltaPct >= 0 ? "+" : ""}${result.deltaPct.toFixed(2)}%)`,
+    `Revised Rate: ₹${fmtRate(result.revisedRate)}${unitLabel} (${result.deltaInr >= 0 ? "+" : ""}₹${fmtRate(result.deltaInr)} | ${result.deltaPct >= 0 ? "+" : ""}${result.deltaPct.toFixed(2)}%)`,
     `Status: ${result.adjustmentType}`,
     `Monthly Impact (${tripsPerMonth} trips): ${result.monthlyDeltaInr >= 0 ? "+" : ""}₹${Math.round(result.monthlyDeltaInr).toLocaleString("en-IN")}/mo`,
     `Calculate free: https://zaftys.com${paths.tools.dieselEscalationCalculator}`,
@@ -213,7 +268,7 @@ export default function DieselEscalationCalculator() {
                       ["Base Freight Rate", `₹${baseRate.toLocaleString("en-IN")} / ${rateUnit}`],
                       ["Base -> Current Diesel", `₹${baseDiesel.toFixed(2)}/L -> ₹${currentDiesel.toFixed(2)}/L (${result.dieselDelta >= 0 ? "+" : ""}₹${result.dieselDelta.toFixed(2)}/L)`],
                       ["Deadband & Rule", `${deadbandValue} ${deadbandMode === "inr" ? "₹/L" : "%"} (${deadbandRule === "excess" ? "Excess only" : "Full delta"})`],
-                      ["Revised Freight Rate", `₹${result.revisedRate.toLocaleString("en-IN", { maximumFractionDigits: 2 })} / ${rateUnit} (${result.deltaInr >= 0 ? "+" : ""}₹${Math.round(result.deltaInr).toLocaleString("en-IN")})`],
+                      ["Revised Freight Rate", `₹${rateUnit === "km" ? fmtRate(result.revisedRate) : result.revisedRate.toLocaleString("en-IN", { maximumFractionDigits: 2 })} / ${rateUnit} (${result.deltaInr >= 0 ? "+" : ""}₹${fmtRate(result.deltaInr)})`],
                       ["Monthly / Annual Impact", `${result.monthlyDeltaInr >= 0 ? "+" : ""}₹${Math.round(result.monthlyDeltaInr).toLocaleString("en-IN")}/mo · ${result.annualDeltaInr >= 0 ? "+" : ""}₹${Math.round(result.annualDeltaInr).toLocaleString("en-IN")}/yr`],
                     ],
                   },
@@ -221,7 +276,7 @@ export default function DieselEscalationCalculator() {
                     heading: "±₹6/L Sensitivity Rate Ladder",
                     rows: result.sensitivitySteps.map((s) => [
                       `${s.step >= 0 ? "+" : ""}${s.step} ₹/L (Pump ₹${s.dieselPrice.toFixed(2)}/L)`,
-                      `₹${s.revisedRate.toLocaleString("en-IN", { maximumFractionDigits: 2 })} / ${rateUnit} (${s.deltaInr >= 0 ? "+" : ""}₹${Math.round(s.deltaInr).toLocaleString("en-IN")})`,
+                      `₹${rateUnit === "km" ? fmtRate(s.revisedRate) : s.revisedRate.toLocaleString("en-IN", { maximumFractionDigits: 2 })} / ${rateUnit} (${s.deltaInr >= 0 ? "+" : ""}₹${fmtRate(s.deltaInr)})`,
                     ]),
                   },
                 ],
@@ -307,19 +362,34 @@ export default function DieselEscalationCalculator() {
               </div>
 
               {method === "weightage" ? (
-                <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-200">
-                    Fuel Weightage in Freight (%)
-                  </label>
-                  <Input
-                    type="number"
-                    min={10}
-                    max={70}
-                    className="tabular-nums"
-                    value={fuelWeightage || ""}
-                    onChange={(e) => setFuelWeightage(Number(e.target.value))}
-                  />
-                </div>
+                <>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                      Fuel Weightage in Freight (%)
+                    </label>
+                    <Input
+                      type="number"
+                      min={10}
+                      max={70}
+                      className="tabular-nums"
+                      value={fuelWeightage || ""}
+                      onChange={(e) => setFuelWeightage(Math.min(100, Math.max(0, Number(e.target.value))))}
+                    />
+                  </div>
+                  {rateUnit === "km" ? (
+                    <div>
+                      <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                        Billable Distance (km, for Monthly Impact)
+                      </label>
+                      <Input
+                        type="number"
+                        className="tabular-nums"
+                        value={distanceKm || ""}
+                        onChange={(e) => setDistanceKm(Number(e.target.value))}
+                      />
+                    </div>
+                  ) : null}
+                </>
               ) : (
                 <>
                   <div>
@@ -425,17 +495,18 @@ export default function DieselEscalationCalculator() {
 
               <div>
                 <label className="mb-1.5 block text-xs font-semibold text-slate-200">IOCL Benchmark City</label>
-                <select
-                  className="flex h-10 w-full rounded-xl px-3 py-2 text-xs"
+                <Input
+                  list="iocl-city-presets"
                   value={ioclCity}
                   onChange={(e) => setIoclCity(e.target.value)}
-                >
+                  placeholder="Type a city or choose a preset"
+                  className="h-10 rounded-xl text-xs"
+                />
+                <datalist id="iocl-city-presets">
                   {ioclCities.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
+                    <option key={c} value={c} />
                   ))}
-                </select>
+                </datalist>
               </div>
               <div>
                 <label className="mb-1.5 block text-xs font-semibold text-slate-200">Contract Review Cycle</label>
@@ -474,7 +545,7 @@ export default function DieselEscalationCalculator() {
                   Revised Rate ({unitLabel})
                 </p>
                 <p className="mt-1 font-heading text-2xl font-bold text-white tabular-nums">
-                  ₹{Math.round(result.revisedRate).toLocaleString("en-IN")}
+                  ₹{fmtRate(result.revisedRate)}
                 </p>
               </div>
               <div
@@ -496,7 +567,7 @@ export default function DieselEscalationCalculator() {
                         : "text-white"
                   }`}
                 >
-                  {result.deltaInr >= 0 ? "+" : ""}₹{Math.round(result.deltaInr).toLocaleString("en-IN")}
+                  {result.deltaInr >= 0 ? "+" : ""}₹{fmtRate(result.deltaInr)}
                 </p>
                 <p className="mt-0.5 text-xs text-slate-300 tabular-nums">
                   {result.deltaPct >= 0 ? "+" : ""}
@@ -596,10 +667,10 @@ export default function DieselEscalationCalculator() {
                             : "text-slate-200"
                       }`}
                     >
-                      {row.deltaInr >= 0 ? "+" : ""}₹{Math.round(row.deltaInr).toLocaleString("en-IN")}
+                      {row.deltaInr >= 0 ? "+" : ""}₹{fmtRate(row.deltaInr)}
                     </td>
                     <td className="px-3 py-2 text-right font-bold text-white">
-                      ₹{Math.round(row.revisedRate).toLocaleString("en-IN")}
+                      ₹{fmtRate(row.revisedRate)}
                     </td>
                   </tr>
                 ))}

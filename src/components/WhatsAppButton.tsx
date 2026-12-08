@@ -16,7 +16,7 @@ type WhatsAppButtonProps = {
 
 /**
  * WhatsApp CTA - always solid green (`whatsapp` variant).
- * See `src/lib/cta-recipe.ts`.
+ * Use for WhatsApp primary CTAs and the floating FAB.
  */
 export function WhatsAppButton({
   message,
@@ -50,7 +50,7 @@ export function WhatsAppFab({ message }: { message?: string }) {
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
       onClick={() => trackEvent("cta_whatsapp", { placement: "fab" })}
-      className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-xl transition-all hover:scale-105 hover:bg-whatsapp-hover md:bottom-8 md:right-8"
+      className="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-xl transition-all hover:scale-105 hover:bg-whatsapp-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:bottom-8 md:right-8"
     >
       <MessageCircle size={28} />
     </a>

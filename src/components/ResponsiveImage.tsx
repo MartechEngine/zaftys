@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ImageIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -39,8 +39,15 @@ const ResponsiveImage = ({
   width,
   height,
 }: ResponsiveImageProps) => {
-  const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const [loaded, setLoaded] = useState(Boolean(priority));
   const [error, setError] = useState(false);
+
+  useEffect(() => {
+    setError(false);
+    const complete = Boolean(imgRef.current?.complete && imgRef.current.naturalWidth > 0);
+    setLoaded(Boolean(priority) || complete);
+  }, [src, priority]);
 
   const fitClass = objectFit === "cover" ? "object-cover" : "object-contain";
 
@@ -64,6 +71,7 @@ const ResponsiveImage = ({
         </div>
       ) : (
         <img
+          ref={imgRef}
           src={src}
           alt={alt}
           width={width}

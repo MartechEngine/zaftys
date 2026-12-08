@@ -23,7 +23,6 @@ import {
   faqPageSchema,
   organizationSchema,
   softwareApplicationSchema,
-  websiteSchema,
 } from "@/lib/schema";
 import heroTechnology from "@/assets/hero-technology.webp";
 
@@ -37,7 +36,6 @@ const Technology = () => (
       canonical={paths.technology.tms}
       schema={[
         organizationSchema,
-        websiteSchema,
         softwareApplicationSchema,
         faqPageSchema([...c.faqs]),
         breadcrumbSchema([
@@ -55,16 +53,16 @@ const Technology = () => (
       imageAlt={pageHeroAlts.technology}
     >
       <CTAGroup className="justify-start sm:justify-start">
-        <Link to={`${paths.contact}?intent=demo&plan=monthly`}>
-          <Button size="lg" variant="accent" className="font-semibold">
+        <Button asChild size="lg" variant="accent" className="font-semibold">
+          <Link to={`${paths.contact}?intent=demo&plan=monthly`}>
             Start Your ₹2,999/mo Subscription <ArrowRight className="ml-2" size={18} />
-          </Button>
-        </Link>
-        <Link to={paths.pricing}>
-          <Button size="lg" variant="on-dark-outline">
+          </Link>
+        </Button>
+        <Button asChild size="lg" variant="on-dark-outline">
+          <Link to={paths.pricing}>
             See Transparent Pricing
-          </Button>
-        </Link>
+          </Link>
+        </Button>
         <HeroEmailButton
           label={c.finalCta.primaryLabel}
           subject={technologyDemoMail.subject}
@@ -93,11 +91,11 @@ const Technology = () => (
             Don't do data entry twice. When your own fleet is booked out, publish any open indent from ZAFTYS TMS straight to TranZfort (0% commission) while keeping LR, ePOD, and GST billing unified.
           </p>
         </div>
-        <Link to={paths.network.tranzfort} className="shrink-0">
-          <Button variant="on-dark-outline" size="lg">
+        <Button asChild variant="on-dark-outline" size="lg">
+          <Link to={paths.network.tranzfort} className="shrink-0">
             Explore TranZfort (0%) <ArrowRight className="ml-2" size={16} />
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </div>
     </section>
 
@@ -208,17 +206,17 @@ const Technology = () => (
                     ))}
                   </ul>
                   <div className="mt-8 flex flex-wrap gap-3">
-                    <Link to={module.cta.path}>
-                      <Button variant="outline-brand">
+                    <Button asChild variant="outline-brand">
+                      <Link to={module.cta.path}>
                         {module.cta.label} <ArrowRight className="ml-2" size={16} />
-                      </Button>
-                    </Link>
-                    {"secondaryCta" in module && module.secondaryCta ? (
-                      <Link to={module.secondaryCta.path}>
-                        <Button variant="ghost" className="text-navy">
-                          {module.secondaryCta.label}
-                        </Button>
                       </Link>
+                    </Button>
+                    {"secondaryCta" in module && module.secondaryCta ? (
+                      <Button asChild variant="ghost" className="text-navy">
+                        <Link to={module.secondaryCta.path}>
+                          {module.secondaryCta.label}
+                        </Link>
+                      </Button>
                     ) : null}
                   </div>
                 </div>
@@ -278,12 +276,12 @@ const Technology = () => (
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to={c.live.primary.path}>
-                <Button variant="accent">{c.live.primary.label}</Button>
-              </Link>
-              <Link to={c.live.secondary.path}>
-                <Button variant="on-dark-outline">{c.live.secondary.label}</Button>
-              </Link>
+              <Button asChild variant="accent">
+                <Link to={c.live.primary.path}>{c.live.primary.label}</Link>
+              </Button>
+              <Button asChild variant="on-dark-outline">
+                <Link to={c.live.secondary.path}>{c.live.secondary.label}</Link>
+              </Button>
             </div>
           </div>
           <IntelligenceProductShot
@@ -398,9 +396,9 @@ const Technology = () => (
             subject={technologyDemoMail.subject}
             body={technologyDemoMail.body}
           />
-          <Link to={paths.login}>
-            <Button variant="on-dark-outline">{c.finalCta.secondaryLabel}</Button>
-          </Link>
+          <Button asChild variant="on-dark-outline">
+            <Link to={paths.login}>{c.finalCta.secondaryLabel}</Link>
+          </Button>
         </CTAGroup>
       </div>
     </section>

@@ -16,6 +16,8 @@ interface SEOProps {
   publishedTime?: string;
   /** ISO date  -  blog article modified */
   modifiedTime?: string;
+  /** Open Graph locale (defaults to "en_IN"; use "en_US" for global pages). */
+  locale?: string;
 }
 
 const BASE_URL = "https://zaftys.com";
@@ -54,12 +56,13 @@ const SEO = ({
   robots,
   publishedTime,
   modifiedTime,
+  locale = "en_IN",
 }: SEOProps) => {
   const fullTitle = brandedTitle(title);
-  const robotsContent = robots ?? (noindex ? "noindex, nofollow" : undefined);
+  const robotsContent = robots ?? (noindex ? "noindex, nofollow" : "max-image-preview:large");
   const pageUrl = canonical != null ? absoluteUrl(canonical) : BASE_URL;
   const imageUrl = image.startsWith("http") ? image : `${BASE_URL}${image}`;
-  const showCanonical = canonical != null || !robotsContent;
+  const showCanonical = canonical != null || (!noindex && !robots);
   const isDefaultOg = image === DEFAULT_OG_IMAGE || imageUrl.endsWith(DEFAULT_OG_IMAGE);
   const resolvedImageWidth = imageWidth ?? (isDefaultOg ? 1200 : undefined);
   const resolvedImageHeight = imageHeight ?? (isDefaultOg ? 630 : undefined);
@@ -73,7 +76,7 @@ const SEO = ({
 
       <meta property="og:type" content={type} />
       <meta property="og:site_name" content="ZAFTYS" />
-      <meta property="og:locale" content="en_IN" />
+      <meta property="og:locale" content={locale} />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={showCanonical ? pageUrl : BASE_URL} />

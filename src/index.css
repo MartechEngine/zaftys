@@ -45,9 +45,9 @@ All colors MUST be HSL.
     --accent-light: 25 100% 63%;
 
     /* WhatsApp CTA fills (semantic only) */
-    --whatsapp: 142 70% 45%;
-    --whatsapp-hover: 142 70% 38%;
-    --whatsapp-border: 142 70% 36%;
+    --whatsapp: 142 70% 40%;
+    --whatsapp-hover: 142 70% 33%;
+    --whatsapp-border: 142 70% 31%;
 
     /* Muted warm amber (semantic warnings only) */
     --yellow: 38 92% 50%;
@@ -118,9 +118,9 @@ All colors MUST be HSL.
     --accent-foreground: 0 0% 100%;
     --accent-light: 25 100% 70%;
 
-    --whatsapp: 142 70% 49%;
-    --whatsapp-hover: 142 70% 42%;
-    --whatsapp-border: 142 70% 40%;
+    --whatsapp: 142 70% 40%;
+    --whatsapp-hover: 142 70% 33%;
+    --whatsapp-border: 142 70% 31%;
     
     --secondary: 220 40% 18%;
     --secondary-foreground: 0 0% 98%;

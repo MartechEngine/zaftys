@@ -58,7 +58,7 @@ export default function Pricing() {
   };
 
   return (
-    <div className="min-h-screen bg-white pt-24">
+    <div className="min-h-screen bg-white">
       <SEO
         title={pageSeo.pricing.title}
         description={pageSeo.pricing.description}
@@ -73,7 +73,7 @@ export default function Pricing() {
         ]}
       />
 
-      <section className="bg-navy py-16 text-white md:py-24">
+      <section className="bg-navy pt-32 pb-16 text-white md:pt-40 md:pb-24">
         <div className="container mx-auto container-padding max-w-5xl text-center">
           <Badge variant="outline" className="mb-4 border-cyan/40 text-cyan">
             Transparent India SaaS & Network Pricing
@@ -141,16 +141,16 @@ export default function Pricing() {
                   ))}
                 </ul>
                 <div className="flex flex-col gap-3 pt-2">
-                  <a
-                    href={externalLinks.tranzfort}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent("cta_tranzfort", { placement: "pricing_card" })}
-                  >
-                    <Button variant="outline" size="lg" className="w-full font-semibold">
+                  <Button asChild variant="outline" size="lg" className="w-full font-semibold">
+                    <a
+                      href={externalLinks.tranzfort}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackEvent("cta_tranzfort", { placement: "pricing_card" })}
+                    >
                       Join TranZfort Free (₹0) <ArrowRight size={16} className="ml-2" />
-                    </Button>
-                  </a>
+                    </a>
+                  </Button>
                   <Link to={paths.network.tranzfort} className="text-center text-xs font-semibold text-primary hover:underline">
                     Learn how TranZfort works →
                   </Link>
@@ -198,14 +198,14 @@ export default function Pricing() {
                   ))}
                 </ul>
                 <div className="flex flex-col gap-3 pt-2">
-                  <Link
-                    to={`${paths.contact}?intent=demo&plan=${annual ? "annual" : "monthly"}`}
-                    onClick={() => trackEvent("cta_demo", { placement: "pricing_tms_card", plan: annual ? "annual" : "monthly" })}
-                  >
-                    <Button variant="accent" size="lg" className="w-full font-semibold">
+                  <Button asChild variant="accent" size="lg" className="w-full font-semibold">
+                    <Link
+                      to={`${paths.contact}?intent=demo&plan=${annual ? "annual" : "monthly"}`}
+                      onClick={() => trackEvent("cta_demo", { placement: "pricing_tms_card", plan: annual ? "annual" : "monthly" })}
+                    >
                       Book 15-Min Live Demo <ArrowRight size={16} className="ml-2" />
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                   <Link to={paths.technology.tms} className="text-center text-xs font-semibold text-primary hover:underline">
                     Explore full ZAFTYS TMS capabilities →
                   </Link>

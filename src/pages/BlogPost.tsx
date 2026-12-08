@@ -37,6 +37,7 @@ const BlogPost = () => {
         imageWidth={post.heroWidth}
         imageHeight={post.heroHeight}
         type="article"
+        locale={post.locale}
         publishedTime={post.publishedAt}
         modifiedTime={postModifiedAt(post)}
         schema={schema}

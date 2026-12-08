@@ -294,7 +294,12 @@ export const logisticsServiceIndex = [
 ] as const;
 
 /** Shared shape for hub teasers and leaf bodies */
-export type LogisticsServiceCopy = typeof logisticsHubCopy.threePl;
+export type LogisticsServiceCopy =
+  | typeof logisticsHubCopy.threePl
+  | typeof logisticsHubCopy.container
+  | typeof logisticsHubCopy.industrial
+  | typeof logisticsHubCopy.contract
+  | typeof logisticsHubCopy.dedicated;
 
 export const logisticsHubQuote = {
   label: "Request Transportation",

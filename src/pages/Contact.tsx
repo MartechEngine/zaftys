@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -32,6 +32,8 @@ const Contact = () => {
   const initialIntent = searchParams.get("intent") || "";
   const initialPlan = searchParams.get("plan") || "";
   const initialSurface = searchParams.get("surface") || "";
+  const initialTopic = searchParams.get("topic") || "";
+  const initialUseCase = searchParams.get("useCase") || "";
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Controlled form state, including honeypot field "website"
@@ -45,11 +47,47 @@ const Contact = () => {
     role: "",
     fleetBand: "",
     currentTools: "",
-    priorityPain: initialSurface === "desktop" ? "Desktop App & Local Print" : "",
+    priorityPain:
+      initialSurface === "desktop"
+        ? "Desktop App & Local Print"
+        : initialTopic === "nan-c"
+          ? "NAN-C (OCR + Approvals)"
+          : "",
     demoMode: "15-Min Zoom / Google Meet",
-    message: initialPlan ? `Interested in ZAFTYS TMS (${initialPlan} plan). ` : "",
+    message: initialPlan
+      ? `Interested in ZAFTYS TMS (${initialPlan} plan). `
+      : initialUseCase
+        ? `Interested in ${initialUseCase} workflow. `
+        : "",
     website: "",
   });
+
+  useEffect(() => {
+    const intent = searchParams.get("intent") || "";
+    const plan = searchParams.get("plan") || "";
+    const surface = searchParams.get("surface") || "";
+    const topic = searchParams.get("topic") || "";
+    const useCase = searchParams.get("useCase") || "";
+    if (!intent && !plan && !surface && !topic && !useCase) return;
+
+    setFormData((prev) => ({
+      ...prev,
+      interest:
+        intent === "demo" ? "demo" : intent === "quote" ? "quote" : prev.interest,
+      priorityPain:
+        surface === "desktop"
+          ? "Desktop App & Local Print"
+          : topic === "nan-c"
+            ? "NAN-C (OCR + Approvals)"
+            : prev.priorityPain,
+      message:
+        !prev.message && plan
+          ? `Interested in ZAFTYS TMS (${plan} plan). `
+          : !prev.message && useCase
+            ? `Interested in ${useCase} workflow. `
+            : prev.message,
+    }));
+  }, [searchParams]);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { id, value } = e.target;
@@ -96,6 +134,10 @@ const Contact = () => {
         },
         body: JSON.stringify(payload),
       });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
 
       const result = await response.json();
 
@@ -195,9 +237,30 @@ const Contact = () => {
                 <info.icon size={22} />
               </div>
               <h3 className="mb-2 font-heading text-lg font-bold text-navy">{info.title}</h3>
-              {info.details.map((detail, dIndex) => (
-                <p key={dIndex} className="text-muted-foreground">{detail}</p>
-              ))}
+              {info.details.map((detail, dIndex) => {
+                if (info.title === "Phone Support") {
+                  const tel = detail.replace(/[^+\d]/g, "");
+                  return (
+                    <p key={dIndex} className="text-muted-foreground">
+                      <a href={`tel:${tel}`} className="hover:text-primary hover:underline">
+                        {detail}
+                      </a>
+                    </p>
+                  );
+                }
+                if (info.title === "Email Us") {
+                  return (
+                    <p key={dIndex} className="text-muted-foreground">
+                      <a href={`mailto:${detail}`} className="hover:text-primary hover:underline">
+                        {detail}
+                      </a>
+                    </p>
+                  );
+                }
+                return (
+                  <p key={dIndex} className="text-muted-foreground">{detail}</p>
+                );
+              })}
             </div>
           ))}
           </div>

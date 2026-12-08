@@ -20,24 +20,83 @@ import {
 } from "@/lib/tools/calculators";
 import type { TruckMasterEntry } from "@/lib/tools/indian-trucks-master";
 import { downloadToolSummaryPdf } from "@/lib/tools/tool-pdf";
+import { useToolStorage } from "@/lib/tools/useToolStorage";
 import { paths } from "@/lib/site-paths";
+
+type FreightRateState = {
+  presetId: string;
+  distanceKm: number;
+  dieselPrice: number;
+  kmpl: number;
+  payloadMt: number;
+  tollInr: number;
+  tollAuto: boolean;
+  driverAndMisc: number;
+  tripDays: number;
+  daysAuto: boolean;
+  fixedPerDay: number;
+  emptyReturnPct: number;
+  marginPct: number;
+  compareQuote: string;
+  laneName: string;
+};
+
+const INITIAL_FREIGHT_RATE_STATE: FreightRateState = {
+  presetId: "32ft-mxl",
+  distanceKm: 750,
+  dieselPrice: 95.2,
+  kmpl: 3.6,
+  payloadMt: 16,
+  tollInr: 3375,
+  tollAuto: true,
+  driverAndMisc: 3500,
+  tripDays: 3,
+  daysAuto: true,
+  fixedPerDay: 4600,
+  emptyReturnPct: 15,
+  marginPct: 10,
+  compareQuote: "",
+  laneName: "",
+};
 
 export default function FreightRateCalculator() {
   const [searchParams] = useSearchParams();
-  const [presetId, setPresetId] = useState("32ft-mxl");
-  const [distanceKm, setDistanceKm] = useState(750);
-  const [dieselPrice, setDieselPrice] = useState(95.2);
-  const [kmpl, setKmpl] = useState(3.6);
-  const [payloadMt, setPayloadMt] = useState(16);
-  const [tollInr, setTollInr] = useState(3375);
-  const [tollAuto, setTollAuto] = useState(true);
-  const [driverAndMisc, setDriverAndMisc] = useState(3500);
-  const [tripDays, setTripDays] = useState(3);
-  const [daysAuto, setDaysAuto] = useState(true);
-  const [fixedPerDay, setFixedPerDay] = useState(4600);
-  const [emptyReturnPct, setEmptyReturnPct] = useState(15);
-  const [marginPct, setMarginPct] = useState(10);
-  const [compareQuote, setCompareQuote] = useState("");
+  const [state, setState] = useToolStorage<FreightRateState>(
+    "zaftys_tool_freight_rate_v1",
+    INITIAL_FREIGHT_RATE_STATE,
+  );
+  const {
+    presetId,
+    distanceKm,
+    dieselPrice,
+    kmpl,
+    payloadMt,
+    tollInr,
+    tollAuto,
+    driverAndMisc,
+    tripDays,
+    daysAuto,
+    fixedPerDay,
+    emptyReturnPct,
+    marginPct,
+    compareQuote,
+    laneName,
+  } = state;
+  const setPresetId = (v: string) => setState((p) => ({ ...p, presetId: v }));
+  const setDistanceKm = (v: number) => setState((p) => ({ ...p, distanceKm: v }));
+  const setDieselPrice = (v: number) => setState((p) => ({ ...p, dieselPrice: v }));
+  const setKmpl = (v: number) => setState((p) => ({ ...p, kmpl: v }));
+  const setPayloadMt = (v: number) => setState((p) => ({ ...p, payloadMt: v }));
+  const setTollInr = (v: number) => setState((p) => ({ ...p, tollInr: v }));
+  const setTollAuto = (v: boolean) => setState((p) => ({ ...p, tollAuto: v }));
+  const setDriverAndMisc = (v: number) => setState((p) => ({ ...p, driverAndMisc: v }));
+  const setTripDays = (v: number) => setState((p) => ({ ...p, tripDays: v }));
+  const setDaysAuto = (v: boolean) => setState((p) => ({ ...p, daysAuto: v }));
+  const setFixedPerDay = (v: number) => setState((p) => ({ ...p, fixedPerDay: v }));
+  const setEmptyReturnPct = (v: number) => setState((p) => ({ ...p, emptyReturnPct: v }));
+  const setMarginPct = (v: number) => setState((p) => ({ ...p, marginPct: v }));
+  const setCompareQuote = (v: string) => setState((p) => ({ ...p, compareQuote: v }));
+  const setLaneName = (v: string) => setState((p) => ({ ...p, laneName: v }));
   const [showTruckDirectory, setShowTruckDirectory] = useState(false);
 
   // Accept deep-link handoff from 32ft Load Calculator
@@ -48,6 +107,7 @@ export default function FreightRateCalculator() {
     const nextDist = qDist && Number(qDist) > 0 ? Number(qDist) : distanceKm;
     if (qDist && Number(qDist) > 0) {
       setDistanceKm(nextDist);
+      setLaneName("");
       setTripDays(Math.max(1, Math.ceil(nextDist / 350) + 1));
       setDaysAuto(true);
     }
@@ -68,7 +128,8 @@ export default function FreightRateCalculator() {
   const currentPreset =
     freightRatePresets.find((x) => x.id === presetId) ?? freightRatePresets[5];
 
-  const handleDistanceChange = (nextKm: number) => {
+  const handleDistanceChange = (nextKm: number, laneLabel = "") => {
+    setLaneName(laneLabel);
     setDistanceKm(nextKm);
     if (tollAuto) setTollInr(Math.round(Math.max(0, nextKm) * currentPreset.tollPerKm));
     if (daysAuto) setTripDays(Math.max(1, Math.ceil(Math.max(1, nextKm) / 350) + 1));
@@ -108,6 +169,7 @@ export default function FreightRateCalculator() {
     setEmptyReturnPct(15);
     setMarginPct(10);
     setCompareQuote("");
+    setLaneName("");
   };
 
   const result = useMemo(
@@ -155,16 +217,21 @@ export default function FreightRateCalculator() {
     result.midQuote,
   )}&distance=${distanceKm}&diesel=${Math.round(result.dieselCost)}&toll=${Math.round(
     tollInr,
-  )}&emi=${Math.round(result.fixedCost)}`;
+  )}&emi=${Math.round(result.fixedCost)}&batta=${Math.round(driverAndMisc)}`;
 
   const summaryText = [
     `Indian FTL Freight Benchmark (ZAFTYS)`,
-    `Truck: ${currentPreset.label} | Distance: ${distanceKm} km | Payload: ${payloadMt} MT`,
+    `Truck: ${currentPreset.label}${laneName ? ` | Lane: ${laneName}` : ""} | Distance: ${distanceKm} km | Payload: ${payloadMt} MT`,
     `Indicative Rate Band: ₹${Math.round(result.lowQuote).toLocaleString("en-IN")} – ₹${Math.round(result.highQuote).toLocaleString("en-IN")} (Mid: ₹${Math.round(result.midQuote).toLocaleString("en-IN")})`,
     `Metrics: ₹${result.ratePerKm.toFixed(1)}/km | ₹${Math.round(result.ratePerMt).toLocaleString("en-IN")}/MT | PTKM: ₹${result.ptkm.toFixed(2)}`,
     `Cost Stack: Diesel ₹${Math.round(result.dieselCost).toLocaleString("en-IN")} | Toll+Crew ₹${Math.round(result.tollAndCrew).toLocaleString("en-IN")} | Fixed ₹${Math.round(result.fixedCost).toLocaleString("en-IN")}`,
+    result.quoteComparison
+      ? `Quote Verdict: ${result.quoteComparison.verdict} (₹${Number(compareQuote).toLocaleString("en-IN")})`
+      : "",
     `Benchmark free: https://zaftys.com${paths.tools.freightRateCalculator}`,
-  ].join("\n");
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   const verdictStyle =
     result.quoteComparison?.verdict === "Below Cost"
@@ -240,12 +307,12 @@ export default function FreightRateCalculator() {
               Corridors:
             </span>
             {popularIndianCorridors.map((c) => {
-              const active = distanceKm === c.km;
+              const active = laneName === c.label;
               return (
                 <button
                   key={c.label}
                   type="button"
-                  onClick={() => handleDistanceChange(c.km)}
+                  onClick={() => handleDistanceChange(c.km, c.label)}
                   className={`min-h-[34px] rounded-xl px-2.5 py-1 text-[11px] font-semibold transition-all tabular-nums ${
                     active
                       ? "hw-key-tone-indigo text-white"
@@ -264,7 +331,7 @@ export default function FreightRateCalculator() {
               downloadToolSummaryPdf({
                 filename: `ZAFTYS-Freight-Quote-Benchmark-${currentPreset.id}.pdf`,
                 title: "FTL Freight Rate & PTKM Quote Benchmark",
-                subtitle: `${currentPreset.label} · ${distanceKm} km · ${payloadMt} MT`,
+                subtitle: `${laneName ? `${laneName} · ` : ""}${currentPreset.label} · ${distanceKm} km · ${payloadMt} MT`,
                 badge: `Mid Quote ₹${Math.round(result.midQuote).toLocaleString("en-IN")}`,
                 sections: [
                   {
@@ -275,6 +342,14 @@ export default function FreightRateCalculator() {
                       ["Rate per km", `₹${result.ratePerKm.toFixed(2)} / km`],
                       ["Rate per MT", `₹${Math.round(result.ratePerMt).toLocaleString("en-IN")} / MT`],
                       ["PTKM (Per Tonne-Km)", `₹${result.ptkm.toFixed(2)} / tonne-km`],
+                      ...(result.quoteComparison
+                        ? [
+                            [
+                              "Incoming Quote Verdict",
+                              `${result.quoteComparison.verdict} - ₹${Number(compareQuote).toLocaleString("en-IN")} (${result.quoteComparison.diffInr >= 0 ? "+" : ""}₹${Math.round(result.quoteComparison.diffInr).toLocaleString("en-IN")}, ${result.quoteComparison.diffPct >= 0 ? "+" : ""}${result.quoteComparison.diffPct.toFixed(1)}%)`,
+                            ] as [string, string],
+                          ]
+                        : []),
                     ],
                   },
                   {

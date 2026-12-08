@@ -8,6 +8,7 @@ import {
   Users,
   CheckCircle2,
   X,
+  type LucideIcon,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
@@ -28,16 +29,17 @@ import {
   tranzfortSoftwareApplicationSchema,
 } from "@/lib/schema";
 
-const highlightIcons = [Route, Mic, Smartphone, Shield, Network, Users] as const;
-
-const highlightLinks: (string | null)[] = [
-  "#how-it-works",
-  "#explore-app",
-  null,
-  "/partner",
-  "#how-it-works",
-  "#compare",
-];
+const highlightMeta: Record<
+  (typeof networkHighlights)[number]["title"],
+  { icon: LucideIcon; link: string | null }
+> = {
+  "20 free loads/day (2–30 day validity)": { icon: Route, link: "#how-it-works" },
+  "0% commission — zero hidden margins": { icon: Users, link: "#compare" },
+  "In-app chat + embedded load cards": { icon: Smartphone, link: "#explore-app" },
+  "Hindi & English voice (TTS)": { icon: Mic, link: "#explore-app" },
+  "Verified truckers & LR/POD uploads": { icon: Shield, link: "/partner" },
+  "Live One-Push from ZAFTYS TMS": { icon: Network, link: "#how-it-works" },
+};
 
 const pulseItems = [
   { label: "0% Commission", sublabel: "Zero hidden margins" },
@@ -84,15 +86,14 @@ const audienceCards = [
 ];
 
 function HighlightCard({
-  index,
   item,
   Icon,
+  link,
 }: {
-  index: number;
   item: (typeof networkHighlights)[number];
-  Icon: (typeof highlightIcons)[number];
+  Icon: LucideIcon;
+  link: string | null;
 }) {
-  const link = highlightLinks[index];
   const isRoute = link?.startsWith("/");
   const card = (
     <Card className="h-full border border-border bg-white shadow-sm transition-[box-shadow,border-color] duration-200 hover:border-primary/35 hover:shadow-md">
@@ -303,9 +304,17 @@ const NetworkPage = () => {
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
-            {networkHighlights.map((item, index) => (
-              <HighlightCard key={item.title} index={index} item={item} Icon={highlightIcons[index]} />
-            ))}
+            {networkHighlights.map((item) => {
+              const meta = highlightMeta[item.title];
+              return (
+                <HighlightCard
+                  key={item.title}
+                  item={item}
+                  Icon={meta.icon}
+                  link={meta.link}
+                />
+              );
+            })}
           </div>
         </div>
       </section>

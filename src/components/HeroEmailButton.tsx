@@ -10,7 +10,6 @@ type HeroEmailButtonProps = {
    * accent = primary CTA (default; orange solid)
    * on-dark-outline = secondary on navy
    * on-dark = solid white on navy (rare)
-   * @see src/lib/cta-recipe.ts
    */
   variant?: "accent" | "on-dark" | "on-dark-outline";
   className?: string;

@@ -10,6 +10,7 @@
     "build:dev": "vite build --mode development",
     "sitemap": "node scripts/generate-sitemap.mjs",
     "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "secrets:generate": "node scripts/generate-zaftys-secrets.mjs"
   },
@@ -29,7 +30,6 @@
     "react-dom": "^18.3.1",
     "react-helmet-async": "^2.0.5",
     "react-router-dom": "^6.30.1",
-    "sonner": "^1.7.4",
     "tailwind-merge": "^2.6.0",
     "tailwindcss-animate": "^1.0.7"
   },

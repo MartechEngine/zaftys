@@ -44,6 +44,10 @@ zaftys_ensure_page_visit_geo_columns($pdo);
 function zaftys_csv_field($value): string
 {
     $text = $value === null ? '' : (string) $value;
+    $text = str_replace(["\r", "\n"], ' ', $text);
+    if ($text !== '' && preg_match('/^[=+\-@\t]/', $text) === 1) {
+        $text = "'" . $text;
+    }
     return '"' . str_replace('"', '""', $text) . '"';
 }
 

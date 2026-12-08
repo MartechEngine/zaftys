@@ -74,11 +74,11 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
               WhatsApp this lane
             </a>
           </Button>
-          <Link to={paths.contact}>
-            <Button size="lg" variant="on-dark-outline">
+          <Button asChild size="lg" variant="on-dark-outline">
+            <Link to={paths.contact}>
               Contact
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </CTAGroup>
       </PageHero>
 
@@ -212,9 +212,9 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
                       WhatsApp This Lane
                     </a>
                   </Button>
-                  <Link to={paths.technology.tms}>
-                    <Button size="sm" variant="outline-brand">ZAFTYS TMS</Button>
-                  </Link>
+                  <Button asChild size="sm" variant="outline-brand">
+                    <Link to={paths.technology.tms}>ZAFTYS TMS</Link>
+                  </Button>
                 </div>
               </div>
               <div className="border border-primary/25 bg-white p-5">
@@ -228,11 +228,11 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
                   Post up to 20 loads/day for free (2–30 day validity) on the TranZfort Marketplace and get zero-commission bids today.
                 </p>
                 <div className="mt-4">
-                  <Link to={paths.network.tranzfort}>
-                    <Button size="sm" variant="outline-brand">
+                  <Button asChild size="sm" variant="outline-brand">
+                    <Link to={paths.network.tranzfort}>
                       Post Free on TranZfort <ArrowRight className="ml-1.5" size={14} />
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 </div>
               </div>
             </div>
@@ -298,11 +298,11 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
                 WhatsApp quote
               </a>
             </Button>
-            <Link to={paths.contact}>
-              <Button size="lg" variant="on-dark-outline">
+            <Button asChild size="lg" variant="on-dark-outline">
+              <Link to={paths.contact}>
                 Contact form
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       </section>

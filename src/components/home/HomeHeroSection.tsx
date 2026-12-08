@@ -64,11 +64,11 @@ export function HomeHeroSection() {
             </p>
             <div className="animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
               <CTAGroup className="justify-start sm:justify-start">
-                <Link to={paths.technology.tms}>
-                  <Button size="lg" variant="accent" className="font-semibold">
+                <Button asChild size="lg" variant="accent" className="font-semibold">
+                  <Link to={paths.technology.tms}>
                     Book a TMS Demo <ArrowRight className="ml-2" size={18} />
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
                 <TranZfortAppCta
                   label="Post a Free Load"
                   placement="home-hero"

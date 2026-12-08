@@ -41,16 +41,16 @@ const NetworkHub = () => (
       imageAlt="ZAFTYS transportation network and TranZfort marketplace"
     >
       <CTAGroup className="justify-start sm:justify-start">
-        <Link to={c.finalCta.primaryPath}>
-          <Button size="lg" variant="accent">
+        <Button asChild size="lg" variant="accent">
+          <Link to={c.finalCta.primaryPath}>
             {c.finalCta.primaryLabel} <ArrowRight className="ml-2" size={18} />
-          </Button>
-        </Link>
-        <Link to={c.finalCta.secondaryPath}>
-          <Button size="lg" variant="on-dark-outline">
+          </Link>
+        </Button>
+        <Button asChild size="lg" variant="on-dark-outline">
+          <Link to={c.finalCta.secondaryPath}>
             {c.finalCta.secondaryLabel}
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </CTAGroup>
     </PageHero>
 
@@ -137,17 +137,17 @@ const NetworkHub = () => (
                     {module.id === "tranzfort" ? (
                       <TranZfortAppCta placement="network-hub" variant="accent" size="default" />
                     ) : null}
-                    <Link to={module.cta.path}>
-                      <Button variant="outline-brand">
+                    <Button asChild variant="outline-brand">
+                      <Link to={module.cta.path}>
                         {module.cta.label} <ArrowRight className="ml-2" size={16} />
-                      </Button>
-                    </Link>
-                    {"secondaryCta" in module && module.secondaryCta ? (
-                      <Link to={module.secondaryCta.path}>
-                        <Button variant="ghost" className="text-navy">
-                          {module.secondaryCta.label}
-                        </Button>
                       </Link>
+                    </Button>
+                    {"secondaryCta" in module && module.secondaryCta ? (
+                      <Button asChild variant="ghost" className="text-navy">
+                        <Link to={module.secondaryCta.path}>
+                          {module.secondaryCta.label}
+                        </Link>
+                      </Button>
                     ) : null}
                   </div>
                 </div>
@@ -249,12 +249,12 @@ const NetworkHub = () => (
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-base text-gray-300">{c.finalCta.lead}</p>
         <CTAGroup className="mt-8">
-          <Link to={c.finalCta.primaryPath}>
-            <Button variant="accent">{c.finalCta.primaryLabel}</Button>
-          </Link>
-          <Link to={c.finalCta.secondaryPath}>
-            <Button variant="on-dark-outline">{c.finalCta.secondaryLabel}</Button>
-          </Link>
+          <Button asChild variant="accent">
+            <Link to={c.finalCta.primaryPath}>{c.finalCta.primaryLabel}</Link>
+          </Button>
+          <Button asChild variant="on-dark-outline">
+            <Link to={c.finalCta.secondaryPath}>{c.finalCta.secondaryLabel}</Link>
+          </Button>
         </CTAGroup>
       </div>
     </section>

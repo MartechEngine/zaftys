@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import {
   AlertTriangle,
@@ -17,6 +17,7 @@ import {
   type OdcTrailerDeckId,
 } from "@/lib/tools/calculators";
 import { downloadToolSummaryPdf } from "@/lib/tools/tool-pdf";
+import { useToolStorage } from "@/lib/tools/useToolStorage";
 import { paths } from "@/lib/site-paths";
 
 type DimUnit = "m" | "ft" | "mm";
@@ -122,15 +123,39 @@ const faqs: readonly ToolFaqItem[] = [
   },
 ];
 
+type OdcState = {
+  unit: DimUnit;
+  lengthM: number;
+  widthM: number;
+  heightM: number;
+  weightMt: number;
+  indivisible: boolean;
+  deckId: OdcTrailerDeckId;
+  distanceKm: number;
+};
+
+const INITIAL_ODC_STATE: OdcState = {
+  unit: "m",
+  lengthM: 8.2,
+  widthM: 3.4,
+  heightM: 3.8,
+  weightMt: 115,
+  indivisible: true,
+  deckId: "hydraulic_modular",
+  distanceKm: 650,
+};
+
 export default function OdcPermitMatcher() {
-  const [unit, setUnit] = useState<DimUnit>("m");
-  const [lengthM, setLengthM] = useState(8.2);
-  const [widthM, setWidthM] = useState(3.4);
-  const [heightM, setHeightM] = useState(3.8);
-  const [weightMt, setWeightMt] = useState(115);
-  const [indivisible, setIndivisible] = useState(true);
-  const [deckId, setDeckId] = useState<OdcTrailerDeckId>("hydraulic_modular");
-  const [distanceKm, setDistanceKm] = useState(650);
+  const [state, setState] = useToolStorage<OdcState>("zaftys_tool_odc_v1", INITIAL_ODC_STATE);
+  const { unit, lengthM, widthM, heightM, weightMt, indivisible, deckId, distanceKm } = state;
+  const setUnit = (v: DimUnit) => setState((p) => ({ ...p, unit: v }));
+  const setLengthM = (v: number) => setState((p) => ({ ...p, lengthM: v }));
+  const setWidthM = (v: number) => setState((p) => ({ ...p, widthM: v }));
+  const setHeightM = (v: number) => setState((p) => ({ ...p, heightM: v }));
+  const setWeightMt = (v: number) => setState((p) => ({ ...p, weightMt: v }));
+  const setIndivisible = (v: boolean) => setState((p) => ({ ...p, indivisible: v }));
+  const setDeckId = (v: OdcTrailerDeckId) => setState((p) => ({ ...p, deckId: v }));
+  const setDistanceKm = (v: number) => setState((p) => ({ ...p, distanceKm: v }));
 
   const result = useMemo(
     () =>
@@ -428,7 +453,7 @@ Check free: https://zaftys.com${paths.tools.odcPermitMatcher}`;
             </div>
 
             {/* Recommended Trailer & HT Class */}
-            <div className="hw-lcd rounded-2xl p-4 sm:p-5 space-y-3">
+            <div className="hw-lcd-panel rounded-2xl p-4 sm:p-5 space-y-3">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-wider text-violet-300">

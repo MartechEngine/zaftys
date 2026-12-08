@@ -1,37 +1,70 @@
 import fs from "fs";
+import path from "path";
 
-function check(name, html, needles) {
+function check(name, html, needles, forbidden = []) {
   const miss = needles.filter((n) => !html.includes(n));
-  console.log(miss.length ? `FAIL ${name}: missing ${miss.join(" | ")}` : `OK   ${name}`);
-  return miss.length === 0;
+  const bad = forbidden.filter((f) => html.includes(f));
+  if (miss.length || bad.length) {
+    console.log(
+      `FAIL ${name}:` +
+        (miss.length ? ` missing=[${miss.join(" | ")}]` : "") +
+        (bad.length ? ` forbidden=[${bad.join(" | ")}]` : ""),
+    );
+    return false;
+  }
+  console.log(`OK   ${name}`);
+  return true;
 }
 
-const home = fs.readFileSync("dist/index.html", "utf8");
-const about = fs.readFileSync("dist/about/index.html", "utf8");
-const hub = fs.readFileSync("dist/logistics/corridors/index.html", "utf8");
-const leaf = fs.readFileSync(
-  "dist/logistics/corridors/surat-hazira-nagpur-chandrapur/index.html",
-  "utf8",
-);
+const checks = [
+  check(
+    "home",
+    fs.readFileSync("dist/index.html", "utf8"),
+    [
+      "ZAFTYS | Contract Logistics &amp; Agentic Transport OS India",
+      'og:site_name" content="ZAFTYS"',
+      'name="robots" content="max-image-preview:large"',
+      "application/ld+json",
+    ],
+    ["LogisticsService", "DeliveryService", "lcp-shell"],
+  ),
+  check(
+    "about",
+    fs.readFileSync("dist/about/index.html", "utf8"),
+    ["About Us", "Badnera", 'rel="canonical" href="https://zaftys.com/about"'],
+    ["lcp-shell"],
+  ),
+  check(
+    "corridors-hub",
+    fs.readFileSync("dist/logistics/corridors/index.html", "utf8"),
+    ["Corridors", "application/ld+json", 'rel="canonical" href="https://zaftys.com/logistics/corridors"'],
+    ["LogisticsService", "DeliveryService"],
+  ),
+  check(
+    "corridor-leaf",
+    fs.readFileSync("dist/logistics/corridors/surat-hazira-nagpur-chandrapur/index.html", "utf8"),
+    ["Hazira", '"@type":"Service"', 'rel="canonical" href="https://zaftys.com/logistics/corridors/surat-hazira-nagpur-chandrapur"'],
+    ["DeliveryService"],
+  ),
+  check(
+    "global-tools-hub",
+    fs.readFileSync("dist/tools/index.html", "utf8"),
+    ['og:locale" content="en_US"', 'rel="canonical" href="https://zaftys.com/tools"', "CollectionPage"],
+  ),
+  check(
+    "global-cbm-tool",
+    fs.readFileSync("dist/tools/cbm-dim-weight-calculator/index.html", "utf8"),
+    [
+      'og:locale" content="en_US"',
+      'rel="canonical" href="https://zaftys.com/tools/cbm-dim-weight-calculator"',
+      '"priceCurrency":"USD"',
+      "https://zaftys.com/tools/cbm-dim-weight-calculator",
+    ],
+    ["https://zaftys.com/free-tools/cbm-dim-weight-calculator", "Worked Indian Example", "MoRTH/CGST"],
+  ),
+];
 
-const allOk = [
-  check("home", home, [
-    // HTML serializes & as &amp; in attributes/title
-    "ZAFTYS | 3PL &amp; Contract Logistics India",
-    'og:site_name" content="ZAFTYS"',
-    "youtube.com/@ZAFTYS",
-    "x.com/zaftyslogistics",
-    "ZAFTYS.</span>",
-    "application/ld+json",
-  ]),
-  check("about", about, [
-    "About ZAFTYS | Contract Logistics",
-    "Shop and Establishment",
-    "Badnera",
-    "Who ZAFTYS is",
-  ]),
-  check("hub", hub, ["Routes", "Corridors", "Surat-Nagpur", "application/ld+json"]),
-  check("leaf", leaf, ["Surat and Hazira", "DeliveryService", "Surat-Nagpur"]),
-].every(Boolean);
+const adsTxtExists = fs.existsSync(path.join("dist", "ads.txt"));
+console.log(adsTxtExists ? "OK   dist/ads.txt" : "FAIL dist/ads.txt missing");
 
-process.exit(allOk ? 0 : 1);
+process.exit(checks.every(Boolean) && adsTxtExists ? 0 : 1);

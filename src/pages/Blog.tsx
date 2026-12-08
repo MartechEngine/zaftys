@@ -71,7 +71,8 @@ const Blog = () => {
     if (!email) return;
     setIsSubmitting(true);
     try {
-      const result = await subscribeNewsletter(email, "blog");
+      const honeypot = (e.currentTarget.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
+      const result = await subscribeNewsletter(email, "blog", honeypot);
       if (result.success) {
         toast({ title: "Subscribed", description: "You have been added to our newsletter list." });
         setEmail("");
@@ -112,11 +113,11 @@ const Blog = () => {
         imageAlt={pageHeroAlts.resources}
       >
         <CTAGroup className="justify-start sm:justify-start">
-          <a href="#posts">
-            <Button size="lg" variant="on-dark">
+          <Button asChild size="lg" variant="on-dark">
+            <a href="#posts">
               Browse posts
-            </Button>
-          </a>
+            </a>
+          </Button>
             <WhatsAppButton label="Ask on WhatsApp" />
         </CTAGroup>
       </PageHero>
@@ -171,7 +172,7 @@ const Blog = () => {
                       {featured.heroImage ? (
                         <ResponsiveImage
                           src={featured.heroImage}
-                          alt={`${featured.title} | ZAFTYS Blog`}
+                          alt={featured.heroAlt ?? `${featured.title} | ZAFTYS Blog`}
                           fill
                           priority
                           objectFit="cover"
@@ -230,7 +231,7 @@ const Blog = () => {
                         <div className="relative">
                           <ResponsiveImage
                             src={post.heroImage}
-                            alt={`${post.title} | ZAFTYS Blog`}
+                            alt={post.heroAlt ?? `${post.title} | ZAFTYS Blog`}
                             aspectRatio="16/10"
                             objectFit="cover"
                           />

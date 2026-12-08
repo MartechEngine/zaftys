@@ -62,11 +62,11 @@ const MarketReports = () => {
             </Badge>
           </div>
           <CTAGroup className="justify-start sm:justify-start">
-            <a href="#reports-catalog">
-              <Button size="lg" variant="on-dark">
+            <Button asChild size="lg" variant="on-dark">
+              <a href="#reports-catalog">
                 Browse reports
-              </Button>
-            </a>
+              </a>
+            </Button>
             <WhatsAppButton label="Request custom lane study" />
           </CTAGroup>
         </div>
@@ -189,16 +189,16 @@ const MarketReports = () => {
                         ) : null}
 
                         <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
-                          <Link to={`/reports/${report.slug}`}>
-                            <Button variant="accent">
+                          <Button asChild variant="accent">
+                            <Link to={`/reports/${report.slug}`}>
                               View report &amp; preview <ArrowRight className="ml-2" size={16} />
-                            </Button>
-                          </Link>
-                          <Link to={`/reports/${report.slug}/read`}>
-                            <Button variant="outline-brand">
+                            </Link>
+                          </Button>
+                          <Button asChild variant="outline-brand">
+                            <Link to={`/reports/${report.slug}/read`}>
                               <BookOpen className="mr-2" size={15} /> Read PDF online
-                            </Button>
-                          </Link>
+                            </Link>
+                          </Button>
                         </div>
                       </div>
                     </div>
@@ -212,7 +212,7 @@ const MarketReports = () => {
               </div>
 
               {/* Cross-navigation utility strip */}
-              <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <Link
                   to={paths.blog}
                   className="group flex items-start gap-4 rounded-xl border border-border bg-white p-5 shadow-sm transition-all hover:border-primary/40 hover:shadow-md"
@@ -241,7 +241,23 @@ const MarketReports = () => {
                       8 Free Freight Calculators
                     </p>
                     <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                      No-login LR/Bilty PDF maker, 32ft container load planner, GVW axle, diesel &amp; GST calculators.
+                      No-login LR/Bilty PDF maker, 32ft container load planner, GVW axle, diesel &amp; ODC permit calculators.
+                    </p>
+                  </div>
+                </Link>
+                <Link
+                  to={paths.globalTools}
+                  className="group flex items-start gap-4 rounded-xl border border-border bg-white p-5 shadow-sm transition-all hover:border-primary/40 hover:shadow-md"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-navy/5 text-navy group-hover:bg-primary group-hover:text-white transition-colors">
+                    <Calculator size={18} />
+                  </span>
+                  <div>
+                    <p className="font-heading text-sm font-bold text-navy group-hover:text-primary transition-colors">
+                      Global EXIM &amp; US Freight Tools
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                      CBM &amp; DIM weight, 3D container load, NMFC class, LCL/FCL landed cost, and export PDFs.
                     </p>
                   </div>
                 </Link>

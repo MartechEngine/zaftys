@@ -50,11 +50,11 @@ const IntelligenceHub = () => (
           subject={intelligenceInquiryMail.subject}
           body={intelligenceInquiryMail.body}
         />
-        <Link to={paths.reports}>
-          <Button size="lg" variant="on-dark-outline">
+        <Button asChild size="lg" variant="on-dark-outline">
+          <Link to={paths.reports}>
             {c.finalCta.secondaryLabel}
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </CTAGroup>
     </PageHero>
 
@@ -166,17 +166,17 @@ const IntelligenceHub = () => (
                     ))}
                   </ul>
                   <div className="mt-8 flex flex-wrap gap-3">
-                    <Link to={module.cta.path}>
-                      <Button variant="outline-brand">
+                    <Button asChild variant="outline-brand">
+                      <Link to={module.cta.path}>
                         {module.cta.label} <ArrowRight className="ml-2" size={16} />
-                      </Button>
-                    </Link>
-                    {"secondaryCta" in module && module.secondaryCta ? (
-                      <Link to={module.secondaryCta.path}>
-                        <Button variant="ghost" className="text-navy">
-                          {module.secondaryCta.label}
-                        </Button>
                       </Link>
+                    </Button>
+                    {"secondaryCta" in module && module.secondaryCta ? (
+                      <Button asChild variant="ghost" className="text-navy">
+                        <Link to={module.secondaryCta.path}>
+                          {module.secondaryCta.label}
+                        </Link>
+                      </Button>
                     ) : null}
                   </div>
                 </div>
@@ -224,12 +224,12 @@ const IntelligenceHub = () => (
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to={c.dataFoundation.ctaTms.path}>
-                <Button variant="accent">{c.dataFoundation.ctaTms.label}</Button>
-              </Link>
-              <Link to={c.dataFoundation.ctaLogistics.path}>
-                <Button variant="on-dark-outline">{c.dataFoundation.ctaLogistics.label}</Button>
-              </Link>
+              <Button asChild variant="accent">
+                <Link to={c.dataFoundation.ctaTms.path}>{c.dataFoundation.ctaTms.label}</Link>
+              </Button>
+              <Button asChild variant="on-dark-outline">
+                <Link to={c.dataFoundation.ctaLogistics.path}>{c.dataFoundation.ctaLogistics.label}</Link>
+              </Button>
             </div>
           </div>
           <IntelligenceProductShot
@@ -277,9 +277,9 @@ const IntelligenceHub = () => (
             subject={intelligenceInquiryMail.subject}
             body={intelligenceInquiryMail.body}
           />
-          <Link to={paths.reports}>
-            <Button variant="on-dark-outline">{c.finalCta.secondaryLabel}</Button>
-          </Link>
+          <Button asChild variant="on-dark-outline">
+            <Link to={paths.reports}>{c.finalCta.secondaryLabel}</Link>
+          </Button>
         </CTAGroup>
       </div>
     </section>

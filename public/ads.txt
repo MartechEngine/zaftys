@@ -1,0 +1,3 @@
+# ZAFTYS ads.txt (IAB Tech Lab format)
+# Uncomment and replace with your Google AdSense publisher ID once approved:
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

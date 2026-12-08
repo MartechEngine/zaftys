@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -44,9 +44,11 @@ const SOURCE_COPY: Record<
 
 const LoginActivate = () => {
   const [params] = useSearchParams();
-  const source = params.get("source") ?? "email";
-  const mode = params.get("mode") === "seat" ? "Team seat" : "Company admin";
-  const email = (params.get("email") ?? "").trim();
+  const location = useLocation();
+  const state = (location.state ?? {}) as { source?: string; mode?: string; email?: string };
+  const source = state.source ?? params.get("source") ?? "email";
+  const mode = (state.mode ?? params.get("mode")) === "seat" ? "Team seat" : "Company admin";
+  const email = (state.email ?? params.get("email") ?? "").trim();
 
   const copy = SOURCE_COPY[source] ?? SOURCE_COPY.email;
 
