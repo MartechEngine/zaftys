@@ -128,7 +128,7 @@ const Footer = () => {
                 {isSubmitting ? "Subscribing..." : "Subscribe"}
               </Button>
             </form>
-            <p className="text-gray-500 text-xs mt-3">
+            <p className="text-gray-300 text-xs mt-3">
               Unsubscribe anytime at {SUBSCRIBERS_EMAIL}.
             </p>
           </div>
@@ -233,7 +233,7 @@ const Footer = () => {
                     })}
                   </div>
                   <div>
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-300">
                       TranZfort app
                     </p>
                     <TranZfortPlayBadge placement="footer-social" />
@@ -248,11 +248,11 @@ const Footer = () => {
       <div className="border-t border-white/5 bg-black/20">
         <div className="container mx-auto container-padding py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-gray-300">
               © {new Date().getFullYear()} {brandEntity.brandName}. Operated by {legalEntity.name}.{" "}
               {legalEntity.credentialsLong}. All rights reserved.
             </p>
-            <div className="flex flex-wrap gap-6 text-sm text-gray-500">
+            <div className="flex flex-wrap gap-6 text-sm text-gray-300">
               {legal.map((item) => (
                 <Link key={item.name} to={item.path} className="hover:text-white transition-colors">
                   {item.name}

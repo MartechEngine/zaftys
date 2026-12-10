@@ -133,11 +133,11 @@ const Navigation = () => {
                   onMouseEnter={() => setOpenDesktopGroup(entry.id)}
                   onMouseLeave={() => setOpenDesktopGroup(null)}
                 >
-                  <div className="inline-flex items-center">
+                  <div className="inline-flex items-center gap-0.5">
                     <Link
                       to={entry.hubPath}
                       className={cn(
-                        "pl-2 pr-1 py-2 rounded-l-md text-sm font-bold transition-colors uppercase tracking-wide",
+                        "inline-flex min-h-[40px] items-center pl-2.5 pr-1.5 py-2 rounded-l-md text-sm font-bold transition-colors uppercase tracking-wide",
                         active ? "text-accent" : "text-navy hover:text-accent hover:bg-navy/5",
                       )}
                     >
@@ -146,7 +146,7 @@ const Navigation = () => {
                     <button
                       type="button"
                       className={cn(
-                        "pr-2 py-2 rounded-r-md transition-colors inline-flex items-center",
+                        "inline-flex min-h-[40px] min-w-[32px] items-center justify-center px-2 py-2 rounded-r-md transition-colors",
                         active ? "text-accent" : "text-navy hover:text-accent hover:bg-navy/5",
                       )}
                       aria-expanded={open}
@@ -154,7 +154,7 @@ const Navigation = () => {
                       aria-label={`${entry.label} menu`}
                       onClick={() => setOpenDesktopGroup(open ? null : entry.id)}
                     >
-                      <ChevronDown size={12} />
+                      <ChevronDown size={14} />
                     </button>
                   </div>
                   {open ? (

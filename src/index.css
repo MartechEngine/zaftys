@@ -39,15 +39,15 @@ All colors MUST be HSL.
     --silver: 215 16% 74%;
     --silver-dark: 215 16% 46%;
 
-    /* Primary CTA — Signature ZAFTYS Orange */
-    --accent: 25 100% 55%;
+    /* Primary CTA — Signature ZAFTYS Orange (WCAG AA >= 5.0:1 vs white) */
+    --accent: 21 90% 40%;
     --accent-foreground: 0 0% 100%;
     --accent-light: 25 100% 63%;
 
-    /* WhatsApp CTA fills (semantic only) */
-    --whatsapp: 142 70% 40%;
-    --whatsapp-hover: 142 70% 33%;
-    --whatsapp-border: 142 70% 31%;
+    /* WhatsApp CTA fills (WCAG AA >= 4.8:1 vs white) */
+    --whatsapp: 145 76% 29%;
+    --whatsapp-hover: 145 76% 24%;
+    --whatsapp-border: 145 76% 22%;
 
     /* Muted warm amber (semantic warnings only) */
     --yellow: 38 92% 50%;

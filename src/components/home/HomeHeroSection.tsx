@@ -43,29 +43,23 @@ export function HomeHeroSection() {
         </div>
         <div className="container relative z-10 mx-auto container-padding">
           <div className="max-w-4xl text-white">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-accent animate-fade-in-up">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-accent-light">
               {hero.badge}
             </p>
-            <h1 className="mb-4 animate-fade-in-up break-words font-heading text-3xl font-bold leading-tight sm:mb-6 sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl">
+            <h1 className="mb-4 break-words font-heading text-3xl font-bold leading-tight sm:mb-6 sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl">
               {hero.h1.map((line) => (
                 <span key={line} className="block">
                   {line}
                 </span>
               ))}
             </h1>
-            <p
-              className="mb-4 max-w-2xl animate-fade-in-up text-base font-light text-gray-200 sm:text-lg md:text-xl lg:text-2xl"
-              style={{ animationDelay: "0.2s" }}
-            >
+            <p className="mb-4 max-w-2xl text-base font-light text-gray-200 sm:text-lg md:text-xl lg:text-2xl">
               {hero.lead}
             </p>
-            <p
-              className="mb-10 animate-fade-in-up text-xs uppercase tracking-wider text-accent/90"
-              style={{ animationDelay: "0.3s" }}
-            >
+            <p className="mb-10 text-xs uppercase tracking-wider text-accent-light">
               {hero.tagline}
             </p>
-            <div className="animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
+            <div>
               <CTAGroup className="justify-start sm:justify-start">
                 <WhatsAppButton
                   label="Verify for Free AI TMS"
