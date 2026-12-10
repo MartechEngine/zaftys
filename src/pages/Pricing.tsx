@@ -1,11 +1,8 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowRight,
-  Building2,
   Check,
   Cpu,
-  ExternalLink,
   ShieldCheck,
   Sparkles,
   Truck,
@@ -13,20 +10,30 @@ import {
 } from "lucide-react";
 import SEO from "@/components/SEO";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AgenticSurfacesBand } from "@/components/AgenticSurfacesBand";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { TranZfortAppCta } from "@/components/TranZfortAppCta";
 import { pageSeo } from "@/lib/page-seo";
 import { paths } from "@/lib/site-paths";
 import { breadcrumbSchema, faqSchema, pricingSoftwareSchema } from "@/lib/schema";
 import { trackEvent } from "@/lib/analytics";
-import { externalLinks } from "@/lib/constants";
+import {
+  WHATSAPP_TMS_ENTERPRISE_MESSAGE,
+  WHATSAPP_TMS_FREE_VERIFY_MESSAGE,
+  WHATSAPP_TMS_TEAM_MESSAGE,
+} from "@/lib/constants";
 
 const pricingFaqs = [
   {
+    question: "How do I get access to ZAFTYS TMS? Is there direct self-signup?",
+    answer:
+      "ZAFTYS TMS does not have open self-signup — we only approve verified transport operators and businesses. You can activate in two fast ways: (1) message our desk on WhatsApp for quick verification, or (2) verify as a Supplier inside the TranZfort Android app (Google Play) — that exact same verified TranZfort login works directly on app.zaftys.com.",
+  },
+  {
     question: "Is ZAFTYS TMS really free for a single user, including local AI?",
     answer:
-      "Yes. Single-user ZAFTYS TMS is ₹0 forever—not a 14-day trial. You get core dispatch, A4/Thermal Bilty & LR Print Studio, fleet records, GST billing, One-Push TranZfort overflow, and unlimited free local running NAN-C AI on your own device with ₹0 token burn.",
+      "Yes. Once verified, single-user ZAFTYS TMS is ₹0 forever—not a 14-day trial. You get core dispatch, A4/Thermal Bilty & LR Print Studio, fleet records, GST billing, One-Push TranZfort overflow, and unlimited free local running NAN-C AI on your own device with ₹0 token burn.",
   },
   {
     question: "What is the difference between Local NAN-C AI, Gemini AI, and BYOK?",
@@ -181,20 +188,16 @@ export default function Pricing() {
                   ))}
                 </ul>
                 <div className="flex flex-col gap-3 pt-2">
-                  <Button
-                    asChild
-                    size="lg"
-                    className="w-full bg-emerald-600 font-semibold text-white hover:bg-emerald-700"
-                  >
-                    <a
-                      href={externalLinks.app}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => trackEvent("cta_tms_free_start", { placement: "pricing_solo_card" })}
-                    >
-                      Start Free on ZAFTYS TMS <ExternalLink size={15} className="ml-2" />
-                    </a>
-                  </Button>
+                  <WhatsAppButton
+                    label="WhatsApp to Verify Free TMS"
+                    message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
+                    placement="pricing_solo_card"
+                    intent="tms_free_verify"
+                    className="w-full font-semibold"
+                  />
+                  <p className="text-center text-[11px] leading-relaxed text-muted-foreground">
+                    No direct self-signup. Approve via WhatsApp, or verify as a Supplier on TranZfort (Play Store) — same login works on app.zaftys.com.
+                  </p>
                   <Link to={paths.nanC} className="text-center text-xs font-semibold text-primary hover:underline">
                     See how unlimited local NAN-C AI works →
                   </Link>
@@ -228,14 +231,13 @@ export default function Pricing() {
                   ))}
                 </ul>
                 <div className="flex flex-col gap-3 pt-2">
-                  <Button asChild variant="accent" size="lg" className="w-full font-semibold">
-                    <Link
-                      to={`${paths.contact}?intent=demo&plan=team`}
-                      onClick={() => trackEvent("cta_demo", { placement: "pricing_team_card", plan: "team" })}
-                    >
-                      Book 15-Min Live Demo <ArrowRight size={16} className="ml-2" />
-                    </Link>
-                  </Button>
+                  <WhatsAppButton
+                    label="WhatsApp for Team AI TMS"
+                    message={WHATSAPP_TMS_TEAM_MESSAGE}
+                    placement="pricing_team_card"
+                    intent="tms_team_verify"
+                    className="w-full font-semibold"
+                  />
                   <Link
                     to={paths.technology.tms}
                     className="text-center text-xs font-semibold text-primary hover:underline"
@@ -271,14 +273,13 @@ export default function Pricing() {
                   ))}
                 </ul>
                 <div className="flex flex-col gap-3 pt-2">
-                  <Button asChild variant="outline" size="lg" className="w-full font-semibold">
-                    <Link
-                      to={`${paths.contact}?intent=demo&plan=enterprise`}
-                      onClick={() => trackEvent("cta_demo", { placement: "pricing_enterprise_card", plan: "enterprise" })}
-                    >
-                      Contact Sales <Building2 size={16} className="ml-2" />
-                    </Link>
-                  </Button>
+                  <WhatsAppButton
+                    label="WhatsApp Enterprise Sales"
+                    message={WHATSAPP_TMS_ENTERPRISE_MESSAGE}
+                    placement="pricing_enterprise_card"
+                    intent="tms_enterprise"
+                    className="w-full font-semibold"
+                  />
                   <Link
                     to={paths.technology.apis}
                     className="text-center text-xs font-semibold text-primary hover:underline"
@@ -322,18 +323,15 @@ export default function Pricing() {
                     <span className="text-sm font-medium text-muted-foreground">/ Always Free Forever</span>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    No listing fees, no search fees, no per-trip brokerage cuts, and no forced memberships.
+                    Ready to download on Google Play. Verify as a Supplier on TranZfort and use the exact same verified login on app.zaftys.com.
                   </p>
-                  <Button asChild variant="outline" size="lg" className="mt-1 w-full font-semibold">
-                    <a
-                      href={externalLinks.tranzfort}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => trackEvent("cta_tranzfort", { placement: "pricing_card" })}
-                    >
-                      Join TranZfort Free (₹0) <ArrowRight size={16} className="ml-2" />
-                    </a>
-                  </Button>
+                  <TranZfortAppCta
+                    label="Download TranZfort on Google Play"
+                    placement="pricing_card"
+                    variant="accent"
+                    className="mt-1 w-full font-semibold"
+                    showArrow
+                  />
                   <Link
                     to={paths.network.tranzfort}
                     className="text-center text-xs font-semibold text-primary hover:underline"

@@ -1,16 +1,17 @@
 ﻿import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle2, Cpu, KeyRound, Lock, ShieldCheck, Sparkles } from "lucide-react";
+import { CheckCircle2, Cpu, KeyRound, Lock, ShieldCheck, Sparkles } from "lucide-react";
 import SEO from "@/components/SEO";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { IntelligenceProductShot } from "@/components/intelligence/IntelligenceVisuals";
 import { AgentChatMediaPair } from "@/components/AgentChatMediaPair";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { pageSeo } from "@/lib/page-seo";
 import { paths } from "@/lib/site-paths";
 import { breadcrumbSchema, faqSchema, nanCSoftwareSchema } from "@/lib/schema";
 import { trackEvent } from "@/lib/analytics";
-import { externalLinks } from "@/lib/constants";
+import { WHATSAPP_NANC_AI_TMS_MESSAGE } from "@/lib/constants";
 
 const nanCFaqs = [
   {
@@ -66,16 +67,12 @@ export default function NanC() {
                 Indian highways have dead zones and cloud AI tokens get expensive. NAN-C is a local small-LLM built to run directly on 4GB to 12GB RAM phones and office hardware—unlimited and free forever inside single-user ZAFTYS TMS, with Gemini Cloud AI and BYOK on the ₹2,999/mo Team plan.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Button asChild variant="on-dark" size="lg" className="font-semibold">
-                  <a
-                    href={externalLinks.app}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent("ai_page_cta_click", { intent: "start_free" })}
-                  >
-                    Start Free TMS + Local NAN-C <ArrowRight size={16} className="ml-2" />
-                  </a>
-                </Button>
+                <WhatsAppButton
+                  label="WhatsApp to Activate AI TMS"
+                  message={WHATSAPP_NANC_AI_TMS_MESSAGE}
+                  placement="nanc-hero"
+                  intent="nanc_ai_tms"
+                />
                 <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
                   <Link
                     to={paths.pricing}
@@ -85,6 +82,9 @@ export default function NanC() {
                   </Link>
                 </Button>
               </div>
+              <p className="mt-4 text-xs text-slate-300">
+                Ready today. Verify via WhatsApp for instant approval, or verify as a Supplier on TranZfort (Google Play) and use the exact same login on app.zaftys.com.
+              </p>
             </div>
             <IntelligenceProductShot
               src="/images/tms/2026-agent-chat-desktop.webp"
@@ -172,20 +172,15 @@ export default function NanC() {
             <Card className="border border-border bg-white">
               <CardHeader>
                 <Lock className="mb-2 text-primary" size={24} />
-                <CardTitle className="text-lg text-navy">Execution Continuity & Roadmap</CardTitle>
+                <CardTitle className="text-lg text-navy">Production-Ready Continuity &amp; Verified Access</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3 text-sm text-navy/80">
                 <p>
                   <strong>Zero-Meter Guarantee:</strong> Local NAN-C AI is unlimited and free forever, and core TMS tools never lock behind token paywalls.
                 </p>
-                <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950">
-                  <Badge variant="outline" className="mb-1 border-amber-400 text-amber-900">
-                    Coming Soon
-                  </Badge>
-                  <p>
-                    Deeper multi-step autonomous workflow orchestration across dispatch, exception escalation, and billing reconciliation.
-                  </p>
-                </div>
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  <strong>Verified Access Only:</strong> Approve your Free 1-User or Team AI TMS workspace via WhatsApp, or verify as a Supplier on the TranZfort app (Google Play) and sign in to app.zaftys.com with the exact same credentials.
+                </p>
               </CardContent>
             </Card>
           </div>

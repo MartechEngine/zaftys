@@ -38,7 +38,7 @@ export const technologyHubCopy = {
   workflow: {
     eyebrow: "Connected workflow",
     h2: "From indent to analytics without leaving the trip",
-    lead: "Every step writes back to the same movement. That is what makes Analytics and desk AI research possible later.",
+    lead: "Every step writes back to the same movement, powering live Analytics and ready-today NAN-C AI copilot workflows.",
     steps: [
       "Order",
       "Load planning",
@@ -179,7 +179,7 @@ export const technologyHubCopy = {
       {
         name: "Logistics Intelligence",
         path: paths.intelligence.hub,
-        blurb: "Rates, reports, and desk AI research",
+        blurb: "Live operations analytics, rate context, and NAN-C AI",
       },
       {
         name: "Logistics services",

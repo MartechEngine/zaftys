@@ -22,7 +22,7 @@ export const pageHeroCopy = {
   intelligenceHub: {
     badge: "Logistics Intelligence",
     h1: "Decisions from the trips you actually run.",
-    lead: "Operations analytics, exception views, lane rate context, market reports, and desk AI research on top of ZAFTYS TMS. Capabilities labeled Available, Beta, or Research.",
+    lead: "Operations analytics, exception views, lane rate context, market reports, and live NAN-C AI on top of ZAFTYS TMS.",
   },
   services: {
     badge: "Commercial transport",

@@ -4,7 +4,7 @@ import { ArrowLeft, ExternalLink, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import SEO from "@/components/SEO";
-import { COMPANY_EMAIL, mailtoCompany } from "@/lib/constants";
+import { COMPANY_EMAIL, externalLinks, mailtoCompany } from "@/lib/constants";
 import { pageSeo } from "@/lib/page-seo";
 import { paths } from "@/lib/site-paths";
 
@@ -97,11 +97,20 @@ const Login = () => {
                   <ShieldCheck size={13} /> Workspace Access
                 </p>
                 <p className="mt-1.5 text-sm font-semibold text-navy">
-                  Company admins and invited team seats sign in with activated ZAFTYS credentials.
+                  No direct self-signup — verified accounts only.
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  Start free forever for 1 user with unlimited local NAN-C AI, or scale to 5 team
-                  seats with Gemini AI &amp; BYOK at ₹2,999/mo.
+                  Approve your Free 1-User AI TMS (or ₹2,999/mo Team) via WhatsApp verification, or
+                  verify as a Supplier on the{" "}
+                  <a
+                    href={externalLinks.tranzfortPlayStore}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-teal-800 underline"
+                  >
+                    TranZfort app (Google Play)
+                  </a>{" "}
+                  — the exact same login works on app.zaftys.com.
                 </p>
               </div>
 
@@ -176,8 +185,9 @@ const Login = () => {
                 {mode === "admin" ? (
                   <div className="space-y-3">
                     <p className="text-xs leading-relaxed text-muted-foreground">
-                      Sign in as your company admin account. There is no public signup. Access is
-                      provisioned for verified organisations.
+                      No direct self-signup — we approve accounts after verification. Already verified
+                      as a Supplier on TranZfort? Your exact same credentials work directly on
+                      app.zaftys.com.
                     </p>
                     <Button
                       type="button"

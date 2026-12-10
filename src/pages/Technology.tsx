@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 import { PageHero } from "@/components/PageHero";
 import { CTAGroup } from "@/components/CTAGroup";
-import { HeroEmailButton } from "@/components/HeroEmailButton";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { TranZfortAppCta } from "@/components/TranZfortAppCta";
 import {
   IntelligenceProductShot,
   IntelligenceStatusLabel,
@@ -12,13 +13,10 @@ import {
 import { AgenticSurfacesBand } from "@/components/AgenticSurfacesBand";
 import { AgentChatMediaPair } from "@/components/AgentChatMediaPair";
 import { paths } from "@/lib/site-paths";
-import { externalLinks } from "@/lib/constants";
+import { WHATSAPP_TMS_FREE_VERIFY_MESSAGE } from "@/lib/constants";
 import { pageSeo } from "@/lib/page-seo";
 import { pageHeroAlts } from "@/lib/page-heroes";
-import {
-  technologyDemoMail,
-  technologyHubCopy,
-} from "@/lib/technology-hub-copy";
+import { technologyHubCopy } from "@/lib/technology-hub-copy";
 import {
   breadcrumbSchema,
   faqPageSchema,
@@ -54,27 +52,28 @@ const Technology = () => (
       imageAlt={pageHeroAlts.technology}
     >
       <CTAGroup className="justify-start sm:justify-start">
-        <Button asChild size="lg" variant="accent" className="font-semibold">
-          <a href={externalLinks.app} target="_blank" rel="noopener noreferrer">
-            Start Free TMS (1 User) <ArrowRight className="ml-2" size={18} />
-          </a>
-        </Button>
+        <WhatsAppButton
+          label="WhatsApp to Verify Free AI TMS"
+          message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
+          placement="tms-hero"
+          intent="tms_free_verify"
+        />
+        <TranZfortAppCta
+          label="Verify via TranZfort (Play Store)"
+          placement="tms-hero"
+          variant="on-dark-outline"
+          showArrow
+        />
         <Button asChild size="lg" variant="on-dark-outline">
           <Link to={paths.pricing}>
             See Free &amp; ₹2,999/mo Pricing
           </Link>
         </Button>
-        <HeroEmailButton
-          label={c.finalCta.primaryLabel}
-          subject={technologyDemoMail.subject}
-          body={technologyDemoMail.body}
-          variant="on-dark-outline"
-        />
       </CTAGroup>
-      <p className="mt-4 text-xs text-white/75">
-        Already have a workspace?{" "}
+      <p className="mt-4 text-xs text-white/80">
+        No direct self-signup: we approve TMS users after quick verification on WhatsApp, or verify as a Supplier on TranZfort — that same login works on{" "}
         <Link to={paths.login} className="font-semibold text-white underline hover:text-accent">
-          Login at app.zaftys.com →
+          app.zaftys.com →
         </Link>
       </p>
     </PageHero>
@@ -392,10 +391,16 @@ const Technology = () => (
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-base text-gray-300">{c.finalCta.lead}</p>
         <CTAGroup className="mt-8">
-          <HeroEmailButton
-            label={c.finalCta.primaryLabel}
-            subject={technologyDemoMail.subject}
-            body={technologyDemoMail.body}
+          <WhatsAppButton
+            label="WhatsApp to Verify Free AI TMS"
+            message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
+            placement="tms-final-cta"
+            intent="tms_free_verify"
+          />
+          <TranZfortAppCta
+            label="Verify via TranZfort (Play Store)"
+            placement="tms-final-cta"
+            variant="on-dark-outline"
           />
           <Button asChild variant="on-dark-outline">
             <Link to={paths.login}>{c.finalCta.secondaryLabel}</Link>

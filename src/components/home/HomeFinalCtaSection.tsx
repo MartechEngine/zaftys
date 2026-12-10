@@ -5,7 +5,7 @@ import { TranZfortAppCta } from "@/components/TranZfortAppCta";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { MarketingFinalCta } from "@/components/marketing/MarketingChrome";
 import { homeCopy } from "@/lib/home-copy";
-import { externalLinks } from "@/lib/constants";
+import { WHATSAPP_TMS_FREE_VERIFY_MESSAGE } from "@/lib/constants";
 import { paths } from "@/lib/site-paths";
 
 /** Navy final CTA: accent → TranZfort → WhatsApp → on-dark-outline */
@@ -19,17 +19,17 @@ export function HomeFinalCtaSection() {
       </h2>
       <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-300">{finalCta.lead}</p>
       <CTAGroup className="mt-8">
-        <Button asChild size="lg" variant="accent">
-          <a href={externalLinks.app} target="_blank" rel="noopener noreferrer">
-            Start Free TMS (1 User)
-          </a>
-        </Button>
+        <WhatsAppButton
+          label="Verify for Free AI TMS"
+          message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
+          placement="home-final-cta"
+          intent="tms_free_verify"
+        />
         <TranZfortAppCta
-          label="Post a Free Load"
+          label="Download TranZfort (Play Store)"
           placement="home-final-cta"
           variant="on-dark-outline"
         />
-        <WhatsAppButton label="Request Freight Quote" placement="footer-cta" intent="quote" />
         <Button asChild size="lg" variant="on-dark-outline">
           <Link to={paths.pricing}>
             See Free &amp; Team Pricing

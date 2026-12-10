@@ -85,8 +85,8 @@ const sidebarCard2: AdSlotConfig = {
     badge: "TranZfort · Suppliers",
     headline: "Post Industrial Loads Free & Book Verified Trucks (₹0 Commission)",
     body: "Direct transporter bids, in-app chat with embedded load cards & fast dispatch.",
-    ctaLabel: "Post Load Free",
-    href: "https://www.tranzfort.com/?role=supplier&utm_source=zaftys_banner&utm_campaign=tranzfort_supplier",
+    ctaLabel: "Download on Play Store",
+    href: "https://play.google.com/store/apps/details?id=com.tranzfort.app",
     external: true,
     media: {
       kind: "video",
@@ -108,8 +108,8 @@ const sidebarCard3: AdSlotConfig = {
     badge: "TranZfort · Truckers",
     headline: "Find Direct Return Loads at ₹0 Commission on TranZfort",
     body: "Stop paying 5-10% broker cuts. Chat directly with shippers & book return trips.",
-    ctaLabel: "Find Return Loads",
-    href: "https://www.tranzfort.com/?role=trucker&utm_source=zaftys_banner&utm_campaign=tranzfort_trucker",
+    ctaLabel: "Download on Play Store",
+    href: "https://play.google.com/store/apps/details?id=com.tranzfort.app",
     external: true,
     media: {
       kind: "video",
@@ -157,8 +157,8 @@ export const adSlotsConfig: Record<AdSlotId, AdSlotConfig> = {
       badge: "TranZfort · ₹0 Commission",
       headline: "Find direct return loads or post loads free on TranZfort",
       body: "Direct supplier and trucker matching on Android across Indian corridors.",
-      ctaLabel: "Explore TranZfort",
-      href: "https://www.tranzfort.com/?utm_source=zaftys_mid_card&utm_campaign=tranzfort_network",
+      ctaLabel: "Download TranZfort Free",
+      href: "https://play.google.com/store/apps/details?id=com.tranzfort.app",
       external: true,
       media: {
         kind: "video",

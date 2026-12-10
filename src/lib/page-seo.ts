@@ -80,7 +80,7 @@ export const pageSeo = {
   login: {
     title: "Login | ZAFTYS TMS | ZAFTYS",
     description:
-      "Sign in to ZAFTYS TMS for dispatch, fleet, and customer visibility. Access is by invitation. No public signup.",
+      "Sign in to ZAFTYS AI TMS (app.zaftys.com). Verified accounts only: approve via WhatsApp, or verify as a Supplier on TranZfort (Google Play) and use the same login.",
   },
   loginActivate: {
     title: "Activate Workspace Credentials | ZAFTYS TMS | ZAFTYS",

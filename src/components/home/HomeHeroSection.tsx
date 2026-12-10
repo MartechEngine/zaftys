@@ -5,7 +5,10 @@ import { CTAGroup } from "@/components/CTAGroup";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { TranZfortAppCta } from "@/components/TranZfortAppCta";
 import { homeCopy } from "@/lib/home-copy";
-import { externalLinks, homeTrustStrip } from "@/lib/constants";
+import {
+  homeTrustStrip,
+  WHATSAPP_TMS_FREE_VERIFY_MESSAGE,
+} from "@/lib/constants";
 import { paths } from "@/lib/site-paths";
 
 export function HomeHeroSection() {
@@ -64,19 +67,27 @@ export function HomeHeroSection() {
             </p>
             <div className="animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
               <CTAGroup className="justify-start sm:justify-start">
-                <Button asChild size="lg" variant="accent" className="font-semibold">
-                  <a href={externalLinks.app} target="_blank" rel="noopener noreferrer">
-                    Start Free TMS (1 User) <ArrowRight className="ml-2" size={18} />
-                  </a>
-                </Button>
+                <WhatsAppButton
+                  label="Verify for Free AI TMS"
+                  message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
+                  placement="home-hero-tms"
+                  intent="tms_free_verify"
+                />
                 <TranZfortAppCta
-                  label="Post a Free Load"
+                  label="Download TranZfort (Play Store)"
                   placement="home-hero"
                   variant="on-dark-outline"
                   showArrow
                 />
-                <WhatsAppButton label="Request Freight Quote" />
+                <Button asChild size="lg" variant="on-dark-outline" className="font-semibold">
+                  <Link to={paths.pricing}>
+                    See Pricing <ArrowRight className="ml-2" size={18} />
+                  </Link>
+                </Button>
               </CTAGroup>
+              <p className="mt-3 text-xs text-white/75">
+                Verified access only (no public self-signup): approve via WhatsApp, or verify as a Supplier on TranZfort — the exact same login works on app.zaftys.com.
+              </p>
               <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-white/80">
                 <Link to={paths.freeTools} className="inline-flex items-center gap-1 hover:text-cyan transition-colors">
                   8 Free Logistics Tools <ArrowRight size={13} />

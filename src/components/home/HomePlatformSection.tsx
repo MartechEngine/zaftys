@@ -3,9 +3,10 @@ import { CheckCircle2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { LazyTmsScreensCarousel } from "@/components/LazyTmsScreensCarousel";
 import { CTAGroup } from "@/components/CTAGroup";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { MarketingEyebrow } from "@/components/marketing/MarketingChrome";
 import { homeCopy } from "@/lib/home-copy";
-import { externalLinks } from "@/lib/constants";
+import { WHATSAPP_TMS_FREE_VERIFY_MESSAGE } from "@/lib/constants";
 import { paths } from "@/lib/site-paths";
 
 export function HomePlatformSection() {
@@ -51,15 +52,20 @@ export function HomePlatformSection() {
                 ))}
               </ul>
               <CTAGroup className="mt-6 justify-start">
-                <Button asChild variant="accent">
-                  <a href={externalLinks.app} target="_blank" rel="noopener noreferrer">
-                    Start Free TMS (1 User)
-                  </a>
-                </Button>
+                <WhatsAppButton
+                  label="WhatsApp to Activate Free AI TMS"
+                  message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
+                  placement="home-platform-tms"
+                  intent="tms_free_verify"
+                  size="default"
+                />
                 <Button asChild variant="outline-brand">
                   <Link to={paths.pricing}>See Free &amp; ₹2,999/mo Plans</Link>
                 </Button>
               </CTAGroup>
+              <p className="mt-3 text-xs text-muted-foreground">
+                Verified access only — approve via WhatsApp, or verify as a Supplier on TranZfort (Play Store) and sign in to app.zaftys.com with the same auth.
+              </p>
             </div>
           </div>
         </div>

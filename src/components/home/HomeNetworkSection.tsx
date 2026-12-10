@@ -5,8 +5,6 @@ import { CTAGroup } from "@/components/CTAGroup";
 import { TranZfortAppCta } from "@/components/TranZfortAppCta";
 import { MarketingEyebrow } from "@/components/marketing/MarketingChrome";
 import { homeCopy } from "@/lib/home-copy";
-import { externalLinks } from "@/lib/constants";
-import { trackEvent } from "@/lib/analytics";
 import { paths } from "@/lib/site-paths";
 
 export function HomeNetworkSection() {
@@ -41,21 +39,14 @@ export function HomeNetworkSection() {
                 {network.tranzfort.lead}
               </p>
               <CTAGroup className="mt-6 justify-start">
-                <TranZfortAppCta label="Download TranZfort Free" placement="home" showArrow />
+                <TranZfortAppCta label="Download TranZfort on Google Play" placement="home" showArrow />
                 <Button asChild variant="on-dark-outline">
                   <Link to={paths.network.tranzfort}>Explore TranZfort (0%)</Link>
                 </Button>
-                <Button asChild variant="on-dark-outline">
-                  <a
-                    href={externalLinks.tranzfort}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent("cta_tranzfort", { placement: "home", intent: "website" })}
-                  >
-                    Open Web App
-                  </a>
-                </Button>
               </CTAGroup>
+              <p className="mt-3 text-xs text-gray-300">
+                Ready to download on Android. Verify as a Supplier on TranZfort and use the exact same verified login on app.zaftys.com.
+              </p>
             </div>
             <div className="w-full lg:w-1/2">
               <LazyTranZfortScreensCarousel surface="navy" />

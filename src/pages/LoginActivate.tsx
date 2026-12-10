@@ -16,6 +16,7 @@ import {
   COMPANY_PHONE_DISPLAY,
   COMPANY_PHONE_TEL,
   WHATSAPP_TMS_ACTIVATE_MESSAGE,
+  externalLinks,
   mailtoCompany,
 } from "@/lib/constants";
 import { pageSeo } from "@/lib/page-seo";
@@ -36,9 +37,9 @@ const SOURCE_COPY: Record<
     lead: "For security, password resets and new seat activations are verified directly by the ZAFTYS Onboarding Desk.",
   },
   email: {
-    badge: "Workspace Access Required",
-    heading: "Activate your ZAFTYS TMS credentials",
-    lead: "There is no public self-signup for ZAFTYS TMS. Contact our live onboarding desk via WhatsApp or email to activate your company admin or team seat login.",
+    badge: "Verified Access Only",
+    heading: "Verify & activate your ZAFTYS AI TMS credentials",
+    lead: "ZAFTYS TMS does not have direct self-signup — we approve users after quick verification on WhatsApp. Or verify as a Supplier inside the TranZfort Android app (Google Play), and the exact same login works on app.zaftys.com.",
   },
 };
 
@@ -266,10 +267,28 @@ const LoginActivate = () => {
 
               {/* Direct Info Strip */}
               <div className="mt-6 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 text-xs text-muted-foreground">
-                <p className="font-semibold text-navy">What to share for fastest activation:</p>
+                <p className="font-semibold text-navy">
+                  Already verified as a Supplier on TranZfort?
+                </p>
                 <p className="mt-1 leading-relaxed">
-                  Your transport company name, work email address (for Google or password sign-in),
-                  number of branches/seats needed, and GSTIN (optional for trial demo).
+                  Your verified TranZfort Supplier auth works directly on{" "}
+                  <a
+                    href={externalLinks.app}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-teal-800 underline"
+                  >
+                    app.zaftys.com
+                  </a>
+                  . Not on TranZfort yet?{" "}
+                  <a
+                    href={externalLinks.tranzfortPlayStore}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-teal-800 underline"
+                  >
+                    Download TranZfort on Google Play →
+                  </a>
                 </p>
               </div>
 

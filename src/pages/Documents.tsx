@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { IntelligenceProductShot } from "@/components/intelligence/IntelligenceVisuals";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { WHATSAPP_TMS_FREE_VERIFY_MESSAGE } from "@/lib/constants";
 import { pageSeo } from "@/lib/page-seo";
 import { paths } from "@/lib/site-paths";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
@@ -176,11 +177,13 @@ export default function Documents() {
                     Try Free LR / Bilty Maker (No Login) <ArrowRight size={16} className="ml-2" />
                   </Link>
                 </Button>
-                <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
-                  <Link to={paths.pricing}>
-                    Start Print Studio Free (1 User)
-                  </Link>
-                </Button>
+                <WhatsAppButton
+                  label="WhatsApp to Verify Print Studio (Free 1-User)"
+                  message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
+                  placement="documents-hero"
+                  intent="tms_free_verify"
+                  className="font-semibold"
+                />
               </div>
             </div>
             <IntelligenceProductShot

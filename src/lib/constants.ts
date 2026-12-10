@@ -99,10 +99,22 @@ export const WHATSAPP_POST_LOAD_MESSAGE =
   "Hi ZAFTYS, I want to post a load on TranZfort.\n\nFrom:\nTo:\nTruck type:\nTimeline:\n";
 
 export const WHATSAPP_TMS_DEMO_MESSAGE =
-  "Hi ZAFTYS, I'd like a ZAFTYS TMS demo.\n\nCompany:\nRole:\nUse case (dispatch / ePOD / shipper portal):\n";
+  "Hi ZAFTYS, I'd like to activate or see a live walkthrough of ZAFTYS AI TMS.\n\nCompany:\nRole:\nPlan (Free 1-User Solo / ₹2,999 Team / Enterprise):\nUse case (dispatch / Print Studio LR / NAN-C AI):\n";
+
+export const WHATSAPP_TMS_FREE_VERIFY_MESSAGE =
+  "Hi ZAFTYS, I want to verify and activate my Free Single-User ZAFTYS AI TMS (with unlimited local NAN-C AI).\n\nName:\nCompany / Transport Name:\nCity:\nWork Email (or verified TranZfort Supplier phone):\n";
+
+export const WHATSAPP_TMS_TEAM_MESSAGE =
+  "Hi ZAFTYS, I want to activate ZAFTYS AI TMS Team (₹2,999/mo · 5 seats + Local LLM + Gemini + BYOK).\n\nName:\nCompany:\nCity / Fleet size:\nTeam seats needed:\n";
+
+export const WHATSAPP_TMS_ENTERPRISE_MESSAGE =
+  "Hi ZAFTYS, I need Enterprise custom pricing for ZAFTYS AI TMS.\n\nName:\nCompany:\nBranches / Fleet size:\nRequired integrations (ERP / Tally / APIs / Custom AI):\n";
+
+export const WHATSAPP_NANC_AI_TMS_MESSAGE =
+  "Hi ZAFTYS, I want to verify and start ZAFTYS AI TMS with unlimited free local running NAN-C AI.\n\nName:\nCompany:\nDevice (Android / Windows / Mac):\nPlan (Free 1-User Solo / ₹2,999 Team / Enterprise):\n";
 
 export const WHATSAPP_TMS_ACTIVATE_MESSAGE =
-  "Hi ZAFTYS, please activate my ZAFTYS TMS workspace credentials.\n\nCompany:\nCity / Fleet size:\n";
+  "Hi ZAFTYS, please verify and activate my ZAFTYS AI TMS workspace credentials.\n\nCompany:\nCity / Fleet size:\nAlready verified as TranZfort Supplier? (Yes / No):\n";
 
 export const WHATSAPP_PARTNER_MESSAGE =
   "Hi ZAFTYS, I want to talk about becoming a partner (fleet / TranZfort or truck ownership).\n\nPath:\nCompany:\nFleet size or capital band:\nCorridors:\n";
