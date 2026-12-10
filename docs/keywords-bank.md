@@ -6,6 +6,10 @@
 - **Zone A (Ad-Free Commercial):** `/`, `/zaftys-tms`, `/documents`, `/nancy-ai`, `/pricing`, `/network/tranzfort`, `/use-cases/*`, `/industries/*`, `/logistics/*`, `/fleet`
 - **Zone B (AdSense + Direct B2B Ads + Funnel CTAs):** `/resources/*` (No-Login Free Tools), `/blog/*`, `/reports/*`
 
+> **PRICING & SEO POSITIONING UPDATE (2026-12-10):** ZAFTYS updated pricing on **December 10, 2026** to: **TranZfort Always Free (`₹0`)**, **ZAFTYS TMS Solo Free Forever (`₹0`, 1 user + Unlimited Free Local Running NAN-C AI)**, **ZAFTYS TMS Team (`₹2,999/mo`, 5 seats + Local LLM + Gemini + BYOK)**, and **Enterprise (Custom)** — retiring `₹25,000/yr` and `NAN-C Credit Packs`.
+> **Priority New Commercial Keywords Unlocked (Target: `/pricing`, `/zaftys-tms`, `/nan-c` [Zone A]):**
+> `free tms software india` · `free transport management software india` · `free single user tms india` · `free tms with local ai` · `unlimited free local llm transport software` · `offline ai tms india` · `byok transport software gemini ai`
+
 ---
 
 ## Cluster 1: Existing GSC Striking-Distance & High-Impression Keywords (Immediate CTR & Snippet Wins)

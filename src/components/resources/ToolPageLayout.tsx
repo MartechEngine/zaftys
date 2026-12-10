@@ -376,7 +376,7 @@ export function ToolPageLayout({
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                     {isGlobal
                       ? "6 free browser-local EXIM calculators & customs PDF generators."
-                      : "Print Studio, fleet & billing from ₹2,999/mo (5 seats)."}
+                      : "Free for 1 user + unlimited local NAN-C AI (5-seat Team ₹2,999/mo)."}
                   </p>
                   <Link
                     to={isGlobal ? paths.globalTools : paths.pricing}

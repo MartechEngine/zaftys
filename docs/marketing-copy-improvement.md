@@ -1,9 +1,18 @@
 # ZAFTYS Marketing Copy, Positioning & Conversion Improvement Plan
 
 **File:** `docs/marketing-copy-improvement.md`  
-**Date:** 6 Dec 2026  
-**Status:** Founder-Confirmed Positioning Lock — Ready for Implementation  
+**Date:** 6 Dec 2026 *(Pricing & Positioning Updated: **10 Dec 2026**)*  
+**Status:** Founder-Confirmed Positioning Lock — Pricing Overhaul Active (`2026-12-10`)  
 **Scope:** Full-site positioning lock, Meta/SERP + JSON-LD Schema overhaul, Global Header Navigation bifurcation, page-by-page & section-by-section copy overhaul, and blog/corridor interlinking funnel.
+
+> **PRICING & POSITIONING UPDATE (2026-12-10 — Supersedes earlier `₹2,999/mo or ₹25,000/yr` + AI Credit Pack pricing below):**
+> On **December 10, 2026**, ZAFTYS changed its pricing across the platform and doubled down in marketing copy on **"Free TMS with Unlimited Free Local Running LLM"**:
+> - **TranZfort Network — Always Free (`₹0` / 0% Commission Forever):** Post up to 20 loads/day free (2–30 day validity), free local NAN-C AI in the Android app, One-Push Overflow from ZAFTYS TMS.
+> - **ZAFTYS TMS Solo — Free Forever (`₹0`, Single User):** 1 operational user seat free forever + **Unlimited Free Local Running NAN-C AI** (on-device LLM, ₹0 token burn, offline-ready), full core TMS (dispatch, A4/Thermal Print Studio LR/Bilty, fleet, GST billing, One-Push TranZfort overflow). Direct CTA → `https://app.zaftys.com`.
+> - **ZAFTYS TMS Team — `₹2,999/month` (5 Seats):** 5 role-based seats + **Unlimited Local LLM + built-in Gemini Cloud AI + BYOK** (Bring Your Own Key). Zero per-trip commissions. *(`₹25,000/yr` annual plan and `NAN-C Credit Packs` are retired.)*
+> - **ZAFTYS TMS Enterprise — Custom Pricing:** Multi-branch seats, ERP/Tally/Logistics APIs, custom/private AI deployment, dedicated onboarding & SLA.
+> - **Modular Add-Ons:** Keep seat/fleet (`₹399/seat/mo`, `₹799/mo` +25 trucks) and India compliance packs (`WhatsApp ₹499`, `VAHAN ₹299`, `FASTag ₹499/mo`); **NAN-C Credit Packs removed**.
+> - **Rollout Status:** `/pricing`, `pageSeo.pricing`, `pricingSoftwareSchema`, and `AgenticSurfacesBand` shipped on `2026-12-10`; site-wide copy rollout (`Home`, `Nav`, `/zaftys-tms`, `/nan-c`, `/documents`, `/use-cases`, `index.html`, banners, and blogs) queued next.
 
 ---
 

@@ -1679,7 +1679,7 @@ export const blogPosts: readonly BlogPost[] = [
         heading: "Free Tools, Platform & 2026 Related Guides",
         paragraphs: [
           "Move beyond map-pin GPS by testing browser-local dispatch tools first: generate compliant 3-copy consignment notes in our free [Online LR / Bilty PDF Maker](/free-tools/lr-bilty-generator) and check Part-B transit hours in the [e-Way Bill Validity Calculator](/free-tools/eway-bill-validity-calculator).",
-          "For full plant dispatch control, run [ZAFTYS TMS](/zaftys-tms) at a flat ₹2,999/month or ₹25,000/year for 5 seats ([Pricing](/pricing)) with One-Push Overflow to [TranZfort](/network/tranzfort) (0% commission, 20 free loads/day) and offline [NAN-C AI](/nan-c) for exception triage. Pair this guide with [Industrial TMS Control Stack](/blog/industrial-tms-control-stack-india), [TMS Evaluation Guide for Indian Manufacturers](/blog/tms-evaluation-guide-indian-manufacturers), and [TMS Software Pricing India 2026 (3-Year TCO)](/blog/tms-software-pricing-india-2026-3-year-tco-comparison).",
+          "For full plant dispatch control, start [ZAFTYS TMS](/zaftys-tms) free for 1 user (+ unlimited local NAN-C AI) or scale to ₹2,999/month for 5 seats + Gemini + BYOK ([Pricing](/pricing)) with One-Push Overflow to [TranZfort](/network/tranzfort) (always free, 0% commission, 20 loads/day). Pair this guide with [Industrial TMS Control Stack](/blog/industrial-tms-control-stack-india), [TMS Evaluation Guide for Indian Manufacturers](/blog/tms-evaluation-guide-indian-manufacturers), and [TMS Software Pricing India 2026 (3-Year TCO)](/blog/tms-software-pricing-india-2026-3-year-tco-comparison).",
         ],
       },
     ],
@@ -2628,7 +2628,7 @@ export const blogPosts: readonly BlogPost[] = [
         heading: "Free Tools, Platform Pricing & 2026 Related Guides",
         paragraphs: [
           "Benchmark software ROI against your fleet's per-tonne-km baseline in the [Truck Freight Rate & PTKM Calculator](/free-tools/freight-rate-calculator) before scoring vendor RFPs.",
-          "Compare legacy per-trip SaaS against [ZAFTYS TMS](/zaftys-tms) at a flat ₹2,999/month or ₹25,000/year for 5 seats (0% per-trip fees, One-Push Overflow to [TranZfort](/network/tranzfort), and built-in offline [NAN-C AI](/nan-c) on 4-12GB RAM hardware; see [Pricing](/pricing)). Read [TMS Software Pricing India 2026 (3-Year TCO)](/blog/tms-software-pricing-india-2026-3-year-tco-comparison) and [Offline Local AI vs Cloud APIs (NAN-C)](/blog/offline-local-ai-indian-logistics-bilty-ocr-rate-privacy-nan-c).",
+          "Compare legacy per-trip SaaS against [ZAFTYS TMS](/zaftys-tms) — free forever for 1 user (+ unlimited local [NAN-C AI](/nan-c)) or ₹2,999/month for 5 seats + Gemini + BYOK (0% per-trip fees, One-Push Overflow to always-free [TranZfort](/network/tranzfort); see [Pricing](/pricing)). Read [TMS Software Pricing India 2026 (3-Year TCO)](/blog/tms-software-pricing-india-2026-3-year-tco-comparison) and [Offline Local AI vs Cloud APIs (NAN-C)](/blog/offline-local-ai-indian-logistics-bilty-ocr-rate-privacy-nan-c).",
         ],
       },
     ],
@@ -4251,7 +4251,7 @@ export const blogPosts: readonly BlogPost[] = [
         heading: "Free Tools, Print Studio & 2026 Related Guides",
         paragraphs: [
           "Test the document and compliance layer immediately with our [Online LR / Bilty PDF Maker](/free-tools/lr-bilty-generator) and [e-Way Bill Validity Calculator](/free-tools/eway-bill-validity-calculator).",
-          "Implement the full Gate-to-Pay control stack in [ZAFTYS TMS](/zaftys-tms) at a flat ₹2,999/month or ₹25,000/year for 5 seats ([Pricing](/pricing)), including the A4/3-inch Thermal [Documents Studio](/documents) and offline [NAN-C AI](/nan-c) for 4-12GB RAM hardware. Pair this architecture with [Dual-Ledger Transport Accounting](/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan) and [TMS Software Pricing India 2026 (3-Year TCO)](/blog/tms-software-pricing-india-2026-3-year-tco-comparison).",
+          "Implement the full Gate-to-Pay control stack in [ZAFTYS TMS](/zaftys-tms) — free forever for 1 user (+ unlimited local [NAN-C AI](/nan-c)) or ₹2,999/month for 5 seats + Gemini + BYOK ([Pricing](/pricing)), including the A4/3-inch Thermal [Documents Studio](/documents). Pair this architecture with [Dual-Ledger Transport Accounting](/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan) and [TMS Software Pricing India 2026 (3-Year TCO)](/blog/tms-software-pricing-india-2026-3-year-tco-comparison).",
         ],
       },
     ],
@@ -5181,7 +5181,7 @@ export const blogPosts: readonly BlogPost[] = [
         afterHeading: "The 180-day invoice wall, 360-day cap, and Ship-To GSTIN status",
         eyebrow: "Zero missed midnight expiries",
         title: "Automate T-8h e-Way Bill alerts in ZAFTYS TMS",
-        body: "Track every active Part-B expiry, 8-hour extension window, and cumulative 360-day ceiling alongside LR and ePOD records for ₹2,999/mo or ₹25,000/yr.",
+        body: "Track every active Part-B expiry, 8-hour extension window, and cumulative 360-day ceiling alongside LR and ePOD records — free for 1 user or ₹2,999/mo for 5 seats.",
         cta: { label: "Explore ZAFTYS TMS", to: "/zaftys-tms" },
       },
     ],
@@ -5464,7 +5464,7 @@ export const blogPosts: readonly BlogPost[] = [
         afterHeading: "Why Excel & generic accounting apps break at 50+ trips/month",
         eyebrow: "Keep Tally for CA audits, TMS for trips",
         title: "Link LRs, Hire Challans, Diesel Slips & ePOD in ZAFTYS TMS",
-        body: "Flat ₹2,999/mo or ₹25,000/yr for 5 seats with 0% per-LR fees and clean Tally Connector export.",
+        body: "Free forever for 1 user (+ unlimited local NAN-C AI), or ₹2,999/mo for 5 seats + Gemini + BYOK with 0% per-LR fees and clean Tally Connector export.",
         cta: { label: "Explore ZAFTYS TMS", to: "/zaftys-tms" },
       },
     ],
@@ -5538,7 +5538,7 @@ export const blogPosts: readonly BlogPost[] = [
     title: "Transport Management Software Pricing in India (2026): Why Per-Vehicle & Per-Trip SaaS Traps Bleed Mid-Sized Fleets (3-Year TCO Math)",
     seoTitle: "TMS Software Cost India 2026: 3-Year TCO Comparison | ZAFTYS",
     seoDescription:
-      "Compare 2026 Indian TMS pricing: ₹150-₹800/truck/mo SaaS, per-LR fees, ₹3.5L-₹20L+ enterprise ERPs vs flat ₹25,000/yr org pricing across a 3-year TCO.",
+      "Compare 2026 Indian TMS pricing: ₹150-₹800/truck/mo SaaS, per-LR fees & ₹3.5L-₹20L+ ERPs vs Free 1-User TMS (+ Local AI) and ₹2,999/mo Team across 3-year TCO.",
     quickAnswer: {
       eyebrow: "60-Second TMS TCO",
       headline: "Per-Vehicle SaaS vs Flat Org Pricing (36-Month Math)",
@@ -5546,7 +5546,7 @@ export const blogPosts: readonly BlogPost[] = [
         { label: "Per-Vehicle SaaS", value: "₹150-₹800/truck/mo = ₹5.76L over 3 yrs for 40 trucks (@ ₹400/mo)" },
         { label: "Enterprise / Custom SQL", value: "₹3.5L-₹20L+/yr SaaS or ₹12L-₹35L custom SQL build" },
         { label: "Hidden Cost Traps", value: "Attached truck fees, AIS-140 hardware lock-in, NIC/WhatsApp markups" },
-        { label: "ZAFTYS Flat Org Plan", value: "₹2,999/mo or ₹25,000/yr (5 seats, 0% per-trip fee, ₹75k over 3 yrs)" },
+        { label: "ZAFTYS TMS Plans", value: "₹0 Solo (1 user + unlimited local NAN-C) · ₹2,999/mo Team (5 seats + Gemini + BYOK)" },
       ],
       toolCta: { label: "Calculate ROI in Trip Profit Tool", to: "/free-tools/trip-profit-calculator" },
       secondaryCta: { label: "See Full ZAFTYS Pricing", to: "/pricing" },
@@ -5557,9 +5557,9 @@ export const blogPosts: readonly BlogPost[] = [
     updatedAt: "2026-12-03",
     author: "ZAFTYS Operations & Supply Chain Research",
     template: "deep-research",
-    subtitle: "Per-vehicle SaaS vs Per-LR fees vs Custom SQL vs Flat ₹25,000/yr org pricing - 36-month TCO",
+    subtitle: "Per-vehicle SaaS vs Per-LR fees vs Custom SQL vs Free 1-User & ₹2,999/mo Team TMS - 36-month TCO",
     summary:
-      "An honest 3-year Total Cost of Ownership (TCO) teardown of Indian TMS pricing models in 2026—exposing per-vehicle attached-truck traps, per-LR fees, and hardware lock-ins vs flat ₹25,000/yr org pricing.",
+      "An honest 3-year Total Cost of Ownership (TCO) teardown of Indian TMS pricing models in 2026—exposing per-vehicle attached-truck traps, per-LR fees, and hardware lock-ins vs Free 1-User TMS (+ Unlimited Local AI) and flat ₹2,999/mo Team pricing.",
     readMinutes: 20,
     heroImage: "/images/blog/tms-pricing-tco-india.jpg",
     heroAspectRatio: "16/9",
@@ -5573,7 +5573,7 @@ export const blogPosts: readonly BlogPost[] = [
       {
         afterHeading: "3-year TCO math: 15 trucks vs 40 trucks vs 100 trucks",
         eyebrow: "Transparent flat org pricing",
-        title: "Start ZAFTYS TMS at ₹2,999/mo or ₹25,000/yr (5 Seats)",
+        title: "Start ZAFTYS TMS Free (1 User + Local AI) or ₹2,999/mo Team",
         body: "0% per-trip fee, desktop + web + mobile apps, NAN-C local AI baseline, and optional VAHAN (₹299) / FASTag Sync (₹499/mo) packs.",
         cta: { label: "View Transparent Pricing", to: "/pricing" },
       },

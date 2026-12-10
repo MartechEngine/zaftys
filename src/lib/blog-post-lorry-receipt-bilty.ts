@@ -79,7 +79,7 @@ export const lrBiltySections: readonly BlogSection[] = [
     heading: "Three-copy circulation & transitioning from carbon books to A4 / thermal",
     paragraphs: [
       "Rule 10 mandates triplicate issuance so consignor, consignee, and carrier each hold a matching record. Modern transport offices are retiring messy carbon books in favor of two clean digital formats: **A4 PDF** (ideal for industrial FTL, ODC, and TBB corporate files) and **3-inch (80 mm) / 4-inch (100 mm) thermal receipts** (ideal for high-speed PTL/parcel counters).",
-      "Start with zero-login browser A4 PDFs in our free [Online LR / Bilty PDF Maker](/free-tools/lr-bilty-generator). Once you dispatch 20+ LRs daily and need saved party GSTINs, auto-numbering, and 3\"/4\" thermal templates, upgrade to **ZAFTYS TMS Print Studio** ([/documents](/documents), [/zaftys-tms](/zaftys-tms)) at a flat ₹2,999/mo or ₹25,000/yr ([/pricing](/pricing)).",
+      "Start with zero-login browser A4 PDFs in our free [Online LR / Bilty PDF Maker](/free-tools/lr-bilty-generator). Once you dispatch 20+ LRs daily and need saved party GSTINs, auto-numbering, and 3\"/4\" thermal templates, start **ZAFTYS TMS Print Studio** ([/documents](/documents), [/zaftys-tms](/zaftys-tms)) free forever for 1 user (+ unlimited local NAN-C AI) or ₹2,999/mo for 5 seats ([/pricing](/pricing)).",
     ],
     exhibits: lrBiltyExhibits["Three-copy circulation & transitioning from carbon books to A4 / thermal"],
   },

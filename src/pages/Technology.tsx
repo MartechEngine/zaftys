@@ -12,6 +12,7 @@ import {
 import { AgenticSurfacesBand } from "@/components/AgenticSurfacesBand";
 import { AgentChatMediaPair } from "@/components/AgentChatMediaPair";
 import { paths } from "@/lib/site-paths";
+import { externalLinks } from "@/lib/constants";
 import { pageSeo } from "@/lib/page-seo";
 import { pageHeroAlts } from "@/lib/page-heroes";
 import {
@@ -54,13 +55,13 @@ const Technology = () => (
     >
       <CTAGroup className="justify-start sm:justify-start">
         <Button asChild size="lg" variant="accent" className="font-semibold">
-          <Link to={`${paths.contact}?intent=demo&plan=monthly`}>
-            Start Your ₹2,999/mo Subscription <ArrowRight className="ml-2" size={18} />
-          </Link>
+          <a href={externalLinks.app} target="_blank" rel="noopener noreferrer">
+            Start Free TMS (1 User) <ArrowRight className="ml-2" size={18} />
+          </a>
         </Button>
         <Button asChild size="lg" variant="on-dark-outline">
           <Link to={paths.pricing}>
-            See Transparent Pricing
+            See Free &amp; ₹2,999/mo Pricing
           </Link>
         </Button>
         <HeroEmailButton
@@ -168,7 +169,7 @@ const Technology = () => (
             Dispatch, visibility, fleet, and APIs on one spine
           </h2>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-            Real screens from ZAFTYS TMS. Dispatch, A4/Thermal Print Studio LR/Bilty, live GPS, One-Push TranZfort overflow, fleet, and NAN-C on one workspace from ₹2,999/mo (₹25,000/yr).
+            Real screens from ZAFTYS TMS. Dispatch, A4/Thermal Print Studio LR/Bilty, live GPS, One-Push TranZfort overflow, fleet, and unlimited local NAN-C AI — free forever for 1 user, or ₹2,999/mo for 5 seats + Gemini + BYOK.
           </p>
         </div>
 

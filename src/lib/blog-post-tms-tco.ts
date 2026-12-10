@@ -11,7 +11,7 @@ export const tmsTcoFaqs: readonly BlogFaq[] = [
   {
     question: "What is the 3-year TCO of a flat-fee TMS vs per-vehicle SaaS for 40 trucks?",
     answer:
-      "At ₹400/truck/month, 40 trucks cost ₹5.76 lakh over 36 months (plus setup/API fees). Flat org pricing like ZAFTYS TMS (₹25,000/year for 5 seats, 0% per-trip fee) totals ₹75,000 over 3 years - saving ₹5 lakh+.",
+      "At ₹400/truck/month, 40 trucks cost ₹5.76 lakh over 36 months (plus setup/API fees). ZAFTYS TMS is ₹0 forever for 1 user (with unlimited local NAN-C AI) and ₹2,999/month for 5 seats + Gemini + BYOK (₹1.08 lakh over 3 years) - saving ₹4.6 lakh+.",
   },
   {
     question: "What hidden fees should I watch out for in Indian TMS quotes?",
@@ -21,7 +21,7 @@ export const tmsTcoFaqs: readonly BlogFaq[] = [
   {
     question: "Does ZAFTYS TMS charge per vehicle or per trip?",
     answer:
-      "No. ZAFTYS TMS uses flat organization pricing (₹2,999/month or ₹25,000/year for 5 seats with 0% per-trip or per-LR fees), with optional modular compliance packs like VAHAN Pack (₹299) and FASTag Sync (₹499/mo).",
+      "No. ZAFTYS TMS is free forever for 1 user with unlimited local running NAN-C AI, or a flat ₹2,999/month for 5 seats + Gemini + BYOK (0% per-trip or per-LR fees), plus custom Enterprise and optional modular compliance packs like VAHAN Pack (₹299) and FASTag Sync (₹499/mo).",
   },
 ];
 
@@ -43,17 +43,17 @@ export const tmsTcoSections: readonly BlogSection[] = [
   {
     heading: "3-year TCO math: 15 trucks vs 40 trucks vs 100 trucks",
     paragraphs: [
-      "Over 36 months, per-vehicle and per-trip multipliers compound rapidly. For a 40-truck operation running 400 trips/month, flat org pricing ([/pricing](/pricing) - **₹25,000/yr or ₹2,999/mo**, 5 seats, desktop + web + mobile) saves **₹4L-₹10L+** over three years compared to per-vehicle or enterprise suites.",
+      "Over 36 months, per-vehicle and per-trip multipliers compound rapidly. For a 40-truck operation running 400 trips/month, single-user ZAFTYS TMS is **₹0 forever** (with unlimited local NAN-C AI), and the 5-seat Team plan ([/pricing](/pricing) - **₹2,999/mo**, local LLM + Gemini + BYOK, desktop + web + mobile) saves **₹4L-₹10L+** over three years compared to per-vehicle or enterprise suites.",
       "Even better, pairing [ZAFTYS TMS](/zaftys-tms) with [TranZfort](/network/tranzfort) (**₹0 / 0% commission**) ensures your load sourcing never carries hidden marketplace markups.",
     ],
     exhibits: tmsTcoExhibits["3-year TCO math: 15 trucks vs 40 trucks vs 100 trucks"],
   },
   {
-    heading: "ROI check: recovering ₹25,000/year in Week 1",
+    heading: "ROI check: recovering ₹2,999/month in Week 1",
     paragraphs: [
-      "Stopping a single unbilled detention, catching one missing diesel slip in your [dual-ledger trip accounting](/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan), or preventing one expired e-Way Bill pays for a full year of flat-fee TMS. Model your trip margins in our [Trip Profit Calculator](/free-tools/trip-profit-calculator) and [Diesel Escalation Calculator](/free-tools/diesel-escalation-calculator).",
+      "Stopping a single unbilled detention, catching one missing diesel slip in your [dual-ledger trip accounting](/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan), or preventing one expired e-Way Bill pays for months of flat-fee Team TMS—and solo desks start at ₹0 forever. Model your trip margins in our [Trip Profit Calculator](/free-tools/trip-profit-calculator) and [Diesel Escalation Calculator](/free-tools/diesel-escalation-calculator).",
     ],
-    exhibits: tmsTcoExhibits["ROI check: recovering ₹25,000/year in Week 1"],
+    exhibits: tmsTcoExhibits["ROI check: recovering ₹2,999/month in Week 1"],
   },
   {
     heading: "Seven-point TMS pricing audit checklist before signing any annual contract",

@@ -146,8 +146,8 @@ const LoginActivate = () => {
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-teal-700" />
                   <span>
-                    <strong className="text-navy">3. Go live same day</strong> with activated
-                    credentials and 5 included user seats (from ₹2,999/mo).
+                    <strong className="text-navy">3. Go live same day</strong> with Free 1-User TMS
+                    (+ unlimited local NAN-C AI) or 5-seat Team workspace (₹2,999/mo).
                   </span>
                 </li>
               </ol>
@@ -282,7 +282,7 @@ const LoginActivate = () => {
                 </Link>
                 <div className="flex flex-wrap items-center gap-4">
                   <Link to={paths.pricing} className="font-semibold text-teal-700 hover:underline">
-                    View TMS Pricing (₹2,999/mo)
+                    View Free &amp; Team Pricing
                   </Link>
                   <Link to={paths.freeTools} className="hover:text-navy hover:underline">
                     Try Free Tools

@@ -24,12 +24,12 @@ const INTERLINK_BY_SLUG: Record<string, InterlinkSet> = {
     corridor: { label: "JNPT / Nhava Sheva Container Haulage", to: "/logistics/corridors/jnpt-nhava-sheva-container" },
   },
   "india-axle-load-gvw-limits-heavy-freight": {
-    hub: { label: "ZAFTYS TMS (₹2,999/mo)", to: paths.technology.tms },
+    hub: { label: "ZAFTYS TMS (Free for 1 User)", to: paths.technology.tms },
     tool: { label: "India Axle Load & GVW Calculator", to: paths.tools.axleLoadCalculator },
     corridor: { label: "Surat-Hazira → Nagpur / Chandrapur", to: "/logistics/corridors/surat-hazira-nagpur-chandrapur" },
   },
   "diesel-surcharge-freight-contract-india": {
-    hub: { label: "ZAFTYS TMS Pricing (₹2,999/mo)", to: paths.pricing },
+    hub: { label: "ZAFTYS TMS Pricing (Free · ₹2,999/mo)", to: paths.pricing },
     tool: { label: "Diesel Escalation & Negative Adjustment", to: paths.tools.dieselEscalationCalculator },
     corridor: { label: "Contract Logistics Services", to: paths.logistics.contract },
   },
@@ -149,7 +149,7 @@ const INTERLINK_BY_SLUG: Record<string, InterlinkSet> = {
     corridor: { label: "Bellary → Mumbai Steel Corridor", to: "/logistics/corridors/bellary-mumbai" },
   },
   "tms-for-heavy-haul": {
-    hub: { label: "ZAFTYS TMS (₹2,999/mo · 5 Seats)", to: paths.technology.tms },
+    hub: { label: "ZAFTYS TMS (Free 1-User · ₹2,999 Team)", to: paths.technology.tms },
     tool: { label: "Axle Load & GVW Compliance Calculator", to: paths.tools.axleLoadCalculator },
     corridor: { label: "Raipur–Durg → Nagpur–Chandrapur Corridor", to: "/logistics/corridors/raipur-durg-nagpur-chandrapur" },
   },
@@ -234,7 +234,7 @@ const INTERLINK_BY_SLUG: Record<string, InterlinkSet> = {
     corridor: { label: "South India FTL Corridors", to: "/logistics/corridors/south-india-hyderabad-bengaluru-chennai" },
   },
   "tms-software-pricing-india-2026-3-year-tco-comparison": {
-    hub: { label: "ZAFTYS TMS Transparent Pricing (₹2,999/mo)", to: paths.pricing },
+    hub: { label: "ZAFTYS TMS Pricing (Free Solo · ₹2,999 Team)", to: paths.pricing },
     tool: { label: "Truck Trip Profit & Breakeven Calculator", to: paths.tools.tripProfitCalculator },
     corridor: { label: "Global Logistics Market Report", to: "/reports/global-logistics-market-2027-2036" },
   },
@@ -251,7 +251,7 @@ const INTERLINK_BY_SLUG: Record<string, InterlinkSet> = {
 };
 
 const DEFAULT_INTERLINKS: InterlinkSet = {
-  hub: { label: "ZAFTYS TMS & Pricing (₹2,999/mo)", to: paths.pricing },
+  hub: { label: "ZAFTYS TMS & Pricing (Free Solo · ₹2,999 Team)", to: paths.pricing },
   tool: { label: "Free Online LR / Bilty PDF Maker", to: paths.tools.lrBiltyGenerator },
   corridor: { label: "All Active FTL Routes & Corridors", to: paths.logistics.corridors },
 };

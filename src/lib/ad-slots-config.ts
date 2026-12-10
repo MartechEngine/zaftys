@@ -61,8 +61,8 @@ const sidebarCard1: AdSlotConfig = {
   house: {
     id: "house-tms-webapp",
     badge: "ZAFTYS TMS",
-    headline: "Run dispatch, Print Studio LR/Bilty & GST billing from ₹2,999/mo",
-    body: "5 seats, automated LR series, ePOD & NAN-C - Cloud + Desktop.",
+    headline: "Free 1-User TMS + Unlimited Local NAN-C AI (Team ₹2,999/mo)",
+    body: "Dispatch, Print Studio LR/Bilty & GST billing free for 1 user — or 5 seats + Gemini + BYOK.",
     ctaLabel: "Explore ZAFTYS TMS",
     href: "/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms",
     media: {
@@ -71,7 +71,7 @@ const sidebarCard1: AdSlotConfig = {
       cardSrc: "/images/banners/tms-card.mp4",
       posterWideSrc: "/images/banners/tms-wide.png",
       posterCardSrc: "/images/banners/tms-card.jpg",
-      alt: "ZAFTYS TMS - Dispatch, Bilty & GST Billing from ₹2,999/mo (5 Seats + NAN-C)",
+      alt: "ZAFTYS TMS - Free 1-User TMS + Unlimited Local NAN-C AI (5-Seat Team ₹2,999/mo)",
     },
   },
 };
@@ -134,8 +134,8 @@ export const adSlotsConfig: Record<AdSlotId, AdSlotConfig> = {
     house: {
       id: "house-tms-post-answer",
       badge: "ZAFTYS TMS",
-      headline: "ZAFTYS TMS - Dispatch, Bilty & GST Billing from ₹2,999/mo",
-      body: "Print Studio + NAN-C + 5 Seats on Cloud & Desktop.",
+      headline: "Free 1-User ZAFTYS TMS + Unlimited Local NAN-C AI",
+      body: "Print Studio + Dispatch + GST Billing free for 1 user, or 5 seats + Gemini + BYOK at ₹2,999/mo.",
       ctaLabel: "See TMS Pricing",
       href: "/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms",
       media: {
@@ -144,7 +144,7 @@ export const adSlotsConfig: Record<AdSlotId, AdSlotConfig> = {
         cardSrc: "/images/banners/tms-card.mp4",
         posterWideSrc: "/images/banners/tms-wide.png",
         posterCardSrc: "/images/banners/tms-card.jpg",
-        alt: "ZAFTYS TMS - Dispatch, Bilty & GST Billing from ₹2,999/mo (5 Seats + NAN-C)",
+        alt: "ZAFTYS TMS - Free 1-User TMS + Unlimited Local NAN-C AI (5-Seat Team ₹2,999/mo)",
       },
     },
   },

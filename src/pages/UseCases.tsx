@@ -388,7 +388,7 @@ export default function UseCases() {
             Built for how Indian transport offices, fleets, and plants actually run.
           </h1>
           <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-gray-300 md:text-lg">
-            Whether you run 15 own trucks, a multi-branch transport nagar office, brokered overflow lanes, or an industrial plant — combine ₹2,999/mo Agentic TMS, offline NAN-C, 0%-commission TranZfort, and asset-backed 3PL.
+            Whether you run 15 own trucks, a multi-branch transport nagar office, brokered overflow lanes, or an industrial plant — start free with single-user TMS + unlimited local NAN-C AI, scale to ₹2,999/mo Team (5 seats + Gemini + BYOK), and connect always-free TranZfort.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -399,7 +399,7 @@ export default function UseCases() {
             </Button>
             <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
               <Link to={paths.pricing}>
-                See ₹2,999/mo Pricing
+                See Free &amp; ₹2,999/mo Pricing
               </Link>
             </Button>
             <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
@@ -593,7 +593,7 @@ export default function UseCases() {
             Not sure which setup fits your desk?
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-gray-300 md:text-base">
-            Tell our Amravati operations desk your truck count, branches, or corridors — we will map the exact ₹2,999/mo TMS, 0%-commission TranZfort, or 3PL setup in 15 minutes.
+            Tell our Amravati operations desk your truck count, branches, or corridors — we will map the exact Free Solo TMS, ₹2,999/mo Team, Enterprise, or always-free TranZfort setup in 15 minutes.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild variant="accent" size="lg" className="font-semibold">

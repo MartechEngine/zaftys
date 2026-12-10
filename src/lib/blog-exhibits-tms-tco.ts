@@ -24,10 +24,10 @@ export const tmsTcoKpis: readonly BlogKpi[] = [
       "Upfront custom software development cost before server hosting, security patches, and developer retainers.",
   },
   {
-    value: "₹25,000/yr",
-    label: "ZAFTYS TMS flat org plan",
+    value: "₹0 Solo · ₹2,999/mo",
+    label: "ZAFTYS TMS Solo & Team",
     detail:
-      "Or ₹2,999/mo: includes 5 user seats, 0% per-trip fee, desktop + web + mobile apps, and NAN-C local AI baseline.",
+      "Free forever for 1 user + unlimited local NAN-C AI, or ₹2,999/mo for 5 seats + Gemini + BYOK, 0% per-trip fee, desktop + web + mobile.",
   },
   {
     value: "0%",
@@ -47,7 +47,7 @@ export const tmsTcoTakeaways = [
   "Per-vehicle SaaS (₹150-₹800/truck/mo) looks cheap at 5 trucks, but a 40-truck fleet pays ₹1.9L-₹3.8L/year before AIS-140 hardware, WhatsApp credits, or NIC API surcharges.",
   "Always check whether market-attached / hired trucks count toward your per-vehicle billing cap - many vendors charge for every RC entered.",
   "Per-LR or per-trip micro-fees spike unpredictably during peak Q3-Q4 dispatch months.",
-  "Flat organization pricing (₹25,000/yr or ₹2,999/mo for 5 seats, 0% per-trip fee) keeps 3-year TCO predictable, with optional modular add-ons (VAHAN Pack ₹299, FASTag Sync ₹499/mo).",
+  "Free single-user TMS + unlimited local NAN-C AI (₹0 forever) or flat ₹2,999/mo Team (5 seats + Gemini + BYOK, 0% per-trip fee) keeps 3-year TCO predictable, with optional modular add-ons (VAHAN Pack ₹299, FASTag Sync ₹499/mo).",
 ] as const;
 
 export const tmsTcoReferences = [
@@ -85,7 +85,7 @@ export const tmsTcoExhibits: Record<string, readonly BlogExhibit[]> = {
         ],
         [
           "Flat Org Pricing (ZAFTYS)",
-          "₹2,999/mo or ₹25,000/yr",
+          "₹0 Solo (1 user) · ₹2,999/mo Team (5 seats)",
           "Transparent optional packs (VAHAN ₹299, FASTag ₹499/mo)",
           "Built for 15-100+ truck fleets, agencies & 3PLs",
         ],
@@ -96,17 +96,17 @@ export const tmsTcoExhibits: Record<string, readonly BlogExhibit[]> = {
     {
       kind: "bars",
       caption: "Illustrative 3-year (36-month) software TCO for a 40-truck Indian fleet",
-      source: "Workshop TCO arithmetic: Per-Vehicle SaaS (@ ₹400/truck/mo x 40 x 36 = ₹5.76L), Per-Trip (@ ₹25 x 400 trips/mo x 36 = ₹3.60L), Enterprise (₹3.5L/yr x 3 = ₹10.5L), ZAFTYS Flat (₹25k/yr x 3 = ₹0.75L).",
+      source: "Workshop TCO arithmetic: Per-Vehicle SaaS (@ ₹400/truck/mo x 40 x 36 = ₹5.76L), Per-Trip (@ ₹25 x 400 trips/mo x 36 = ₹3.60L), Enterprise (₹3.5L/yr x 3 = ₹10.5L), ZAFTYS Team (₹2,999/mo x 36 = ₹1.08L; Solo 1-User = ₹0).",
       unit: "₹",
       items: [
-        { label: "ZAFTYS TMS Flat Org (₹25,000/yr x 3)", value: 75000 },
+        { label: "ZAFTYS TMS Team (₹2,999/mo x 36, 5 seats)", value: 107964 },
         { label: "Per-Trip Fee (@ ₹25 x 400/mo x 36)", value: 360000 },
         { label: "Per-Vehicle SaaS (@ ₹400/truck/mo x 40 x 36)", value: 576000 },
         { label: "Entry Enterprise TMS (₹3.5L/yr x 3)", value: 1050000 },
       ],
     },
   ],
-  "ROI check: recovering ₹25,000/year in Week 1": [
+  "ROI check: recovering ₹2,999/month in Week 1": [
     {
       kind: "tiles",
       caption: "Four operational leaks where one recovery pays for an entire year of flat-fee TMS",
@@ -114,7 +114,7 @@ export const tmsTcoExhibits: Record<string, readonly BlogExhibit[]> = {
       items: [
         {
           title: "1 Unbilled Plant Detention",
-          body: "Recovering ₹3,000/day detention across 9 missed days pays ₹27,000 - exceeding the ₹25,000 annual fee.",
+          body: "Recovering a single ₹3,000 detention day pays for an entire month of the 5-seat Team TMS—while solo users pay ₹0 forever.",
         },
         {
           title: "1 Prevented Sec 129 EWB Fine",
@@ -154,7 +154,7 @@ export const tmsTcoExhibits: Record<string, readonly BlogExhibit[]> = {
           body: "Confirm exact monthly add-on pricing (e.g., VAHAN ₹299, FASTag Sync ₹499/mo).",
         },
         {
-          title: "What happens if AI credits run out?",
+          title: "Is local AI unlimited or metered by token credits?",
           body: "Verify core dispatch and billing stay 100% usable at ₹0 AI spend (NAN-C Pricing Fairness).",
         },
         {
@@ -163,7 +163,7 @@ export const tmsTcoExhibits: Record<string, readonly BlogExhibit[]> = {
         },
         {
           title: "Compare final 3-year TCO on /pricing",
-          body: "Review ZAFTYS TMS plans (₹2,999/mo or ₹25,000/yr) with 5 seats included.",
+          body: "Review ZAFTYS TMS plans: Free 1-User Solo (+ unlimited local NAN-C AI), ₹2,999/mo Team (5 seats + Gemini + BYOK), and Custom Enterprise.",
         },
       ],
     },

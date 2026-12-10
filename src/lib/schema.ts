@@ -156,7 +156,16 @@ export const softwareApplicationSchema = {
   offers: [
     {
       "@type": "Offer",
-      name: "ZAFTYS TMS Monthly (5 Seats + NAN-C)",
+      name: "ZAFTYS TMS Solo (Free Single User + Unlimited Local NAN-C AI)",
+      price: "0",
+      priceCurrency: "INR",
+      availability: "https://schema.org/InStock",
+      description:
+        "Free single-user TMS forever with unlimited local running NAN-C AI (zero token burn), dispatch, Print Studio LR/Bilty, One-Push TranZfort overflow, fleet care, and GST billing.",
+    },
+    {
+      "@type": "Offer",
+      name: "ZAFTYS TMS Team (5 Seats + Local LLM + Gemini + BYOK)",
       price: "2999",
       priceCurrency: "INR",
       priceSpecification: {
@@ -167,26 +176,19 @@ export const softwareApplicationSchema = {
       },
       availability: "https://schema.org/InStock",
       description:
-        "Flat monthly organization plan with 5 seats, Print Studio LR/Bilty, One-Push TranZfort overflow, fleet maintenance, GST billing, and NAN-C AI included. Zero per-trip commissions.",
+        "Flat monthly team plan with 5 role-based seats, unlimited local NAN-C LLM, built-in Gemini cloud AI, BYOK, Print Studio LR/Bilty, One-Push TranZfort overflow, fleet maintenance, and GST billing. Zero per-trip commissions.",
     },
     {
       "@type": "Offer",
-      name: "ZAFTYS TMS Annual (5 Seats + NAN-C)",
-      price: "25000",
+      name: "ZAFTYS TMS Enterprise (Custom Pricing)",
       priceCurrency: "INR",
-      priceSpecification: {
-        "@type": "UnitPriceSpecification",
-        price: "25000",
-        priceCurrency: "INR",
-        unitCode: "ANN",
-      },
       availability: "https://schema.org/InStock",
       description:
-        "Annual plan (~₹2,083/month, ~30% savings) with single GST invoice procurement and zero per-trip commissions.",
+        "Custom multi-branch seats, ERP/API integrations, custom AI deployment, and dedicated onboarding SLA.",
     },
   ],
   description:
-    "Enterprise Agentic Transport Management System for India at ₹2,999/month. Live dispatch, A4/Thermal LR & Bilty printing, One-Push TranZfort overflow, fleet maintenance, GST billing, and offline-ready NAN-C AI.",
+    "Free single-user Agentic Transport Management System for India with unlimited free local running NAN-C AI. Scale to 5 seats + Gemini AI + BYOK at ₹2,999/month, or custom Enterprise.",
   provider: organizationRef,
   url: `${BASE}/zaftys-tms`,
   installUrl: "https://app.zaftys.com",
@@ -272,23 +274,23 @@ export const nanCSoftwareSchema = {
   applicationCategory: "BusinessApplication",
   operatingSystem: "Android, Windows, macOS, Web",
   featureList: [
-    "Local small-LLM running on 4-12GB RAM Android phones and office hardware",
+    "Unlimited free local running small-LLM on 4-12GB RAM Android phones and office hardware",
     "Adjustable Low, Medium, and High compute modes with ₹0 local token burn",
-    "1,000 monthly managed credits included in ZAFTYS TMS for deep Bilty and POD OCR",
-    "Bring Your Own Key (BYOK) support",
+    "Included free forever in single-user ZAFTYS TMS and TranZfort app",
+    "Built-in Gemini Cloud AI & Bring Your Own Key (BYOK) on ₹2,999/mo Team plan",
     "Human-in-the-loop mutation approvals with full audit trail",
   ],
   offers: {
     "@type": "Offer",
-    name: "NAN-C Local Mode (Included in ZAFTYS TMS)",
+    name: "NAN-C Local Mode (Unlimited Free in Single-User ZAFTYS TMS & TranZfort)",
     price: "0",
     priceCurrency: "INR",
     availability: "https://schema.org/InStock",
     description:
-      "NAN-C runs locally on 4-12GB RAM phones and office hardware with Low/Medium/High compute modes at ₹0 token burn inside ZAFTYS TMS (₹2,999/mo), plus 1,000 monthly managed OCR credits and optional packs from ₹499.",
+      "Unlimited free local running NAN-C AI on 4-12GB RAM phones and office hardware with Low/Medium/High compute modes at ₹0 token burn inside free single-user ZAFTYS TMS. Add Gemini Cloud AI and BYOK on the ₹2,999/mo Team plan.",
   },
   description:
-    "Offline-first logistics AI copilot built for Indian highways. Runs locally on 4-12GB RAM phones and office hardware with adjustable Low/Medium/High compute modes, zero metered token burn, and managed Bilty/POD OCR inside ZAFTYS TMS.",
+    "Unlimited free local running logistics AI copilot built for Indian highways. Runs on 4-12GB RAM phones and office hardware with zero token burn inside free single-user ZAFTYS TMS, plus Gemini AI and BYOK on Team.",
   provider: organizationRef,
   url: `${BASE}/nan-c`,
   installUrl: "https://app.zaftys.com",
@@ -442,21 +444,31 @@ export const pricingSoftwareSchema = {
   "@type": "SoftwareApplication",
   name: "ZAFTYS TMS",
   applicationCategory: "BusinessApplication",
-  operatingSystem: "Web, Android, iOS",
+  operatingSystem: "Web, Windows, macOS, Android",
   url: `${BASE}/pricing`,
   provider: organizationRef,
   offers: [
     {
       "@type": "Offer",
-      name: "TranZfort Supplier & Trucker Network",
+      name: "TranZfort Supplier & Trucker Network (Always Free)",
       price: "0",
       priceCurrency: "INR",
-      description: "0% commission forever. Post up to 20 loads/day with 2-30 day validity. Zero listing or search fees.",
+      description:
+        "Always free, 0% commission forever. Post up to 20 loads/day with 2-30 day validity. Zero listing or search fees.",
       availability: "https://schema.org/InStock",
     },
     {
       "@type": "Offer",
-      name: "ZAFTYS TMS Monthly",
+      name: "ZAFTYS TMS Solo (Free Single User + Unlimited Local NAN-C AI)",
+      price: "0",
+      priceCurrency: "INR",
+      description:
+        "Free single-user TMS forever with unlimited local running NAN-C AI (zero token burn), dispatch, A4/Thermal Print Studio LR/Bilty, fleet records, billing, and One-Push TranZfort overflow.",
+      availability: "https://schema.org/InStock",
+    },
+    {
+      "@type": "Offer",
+      name: "ZAFTYS TMS Team (5 Seats + Local LLM + Gemini + BYOK)",
       price: "2999",
       priceCurrency: "INR",
       priceSpecification: {
@@ -465,21 +477,16 @@ export const pricingSoftwareSchema = {
         priceCurrency: "INR",
         unitCode: "MON",
       },
-      description: "5 operational seats, dispatch board, A4/Thermal Print Studio, One-Push TranZfort overflow, fleet & billing, plus offline-ready NAN-C baseline & 1,000 monthly credits.",
+      description:
+        "5 operational seats with role-based permissions, unlimited local NAN-C LLM, built-in Gemini cloud AI, Bring Your Own Key (BYOK), Cloud + Desktop + Mobile, Print Studio, and GST billing. Zero per-trip commissions.",
       availability: "https://schema.org/InStock",
     },
     {
       "@type": "Offer",
-      name: "ZAFTYS TMS Annual",
-      price: "25000",
+      name: "ZAFTYS TMS Enterprise (Custom Pricing)",
       priceCurrency: "INR",
-      priceSpecification: {
-        "@type": "UnitPriceSpecification",
-        price: "25000",
-        priceCurrency: "INR",
-        unitCode: "ANN",
-      },
-      description: "Annual plan (~₹2,083/month, ~30% savings) with single-invoice procurement.",
+      description:
+        "Custom multi-branch seats, dedicated ERP and API integrations, custom AI deployment, and priority onboarding SLA.",
       availability: "https://schema.org/InStock",
     },
   ],

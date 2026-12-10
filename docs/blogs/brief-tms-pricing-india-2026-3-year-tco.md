@@ -5,6 +5,14 @@
 - **Category:** `tms` / `software`
 - **Template:** `deep-research` (`DeepResearchBlogLayout`)
 
+> **PRICING UPDATE (2026-12-10):** ZAFTYS updated its pricing model on **December 10, 2026** (retiring `₹25,000/yr` and `NAN-C Credit Packs`). When refreshing the live blog post (`src/lib/blog-post-tms-tco.ts` & `src/lib/blog-exhibits-tms-tco.ts`), align all ZAFTYS TCO rows to the new pricing:
+> - **TranZfort Network:** Always Free (`₹0` / 0% commission forever).
+> - **ZAFTYS TMS Solo (Free Forever):** `₹0` (3-year TCO = **₹0**) — 1 user + **Unlimited Free Local Running NAN-C AI** (₹0 token burn, offline-ready), Print Studio, dispatch, fleet, GST billing, One-Push TranZfort overflow.
+> - **ZAFTYS TMS Team:** **₹2,999/month** (`₹35,988/yr`, 3-year TCO = **₹1,07,964**) — 5 role-based seats + **Unlimited Local LLM + Gemini Cloud AI + BYOK**, 0% per-trip fee.
+> - **ZAFTYS TMS Enterprise:** Custom pricing (multi-branch, ERP/API integrations, custom AI, SLA).
+> - **Modular Add-Ons:** Seat/fleet (`₹399/seat/mo`, `₹799/mo` +25 trucks) & India compliance packs (`VAHAN ₹299`, `FASTag ₹499/mo`, `WhatsApp ₹499`); NAN-C Credit Packs retired.
+> - **Marketing Angle:** Double down on **"Free TMS with Unlimited Free Local Running LLM."**
+
 ---
 
 ## 1. SEO & Meta Spec (Strict Hygiene)

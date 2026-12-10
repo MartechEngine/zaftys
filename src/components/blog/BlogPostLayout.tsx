@@ -86,10 +86,10 @@ function defaultMidCtaForPost(post: BlogPost): {
   const s = post.slug.toLowerCase();
   if (/(indent|verification|tms|dispatch|detention|tat|fleet)/.test(s)) {
     return {
-      eyebrow: "ZAFTYS TMS · ₹2,999/mo",
+      eyebrow: "ZAFTYS TMS · Free for 1 User + Unlimited Local AI",
       title: "Managing manual indents on WhatsApp?",
-      body: "ZAFTYS TMS automates dispatch, A4/Thermal bilty printing, and live One-Push TranZfort overflow with built-in offline NAN-C AI for just ₹2,999/mo (5 seats, zero per-trip commissions).",
-      cta: { label: "Explore ZAFTYS TMS", to: paths.technology.tms },
+      body: "Start free forever with single-user ZAFTYS TMS and unlimited local running NAN-C AI (dispatch, A4/Thermal bilty printing, One-Push TranZfort overflow), or scale to 5 seats + Gemini + BYOK at ₹2,999/mo.",
+      cta: { label: "Explore Free ZAFTYS TMS", to: paths.technology.tms },
     };
   }
   if (/(gst|bilty|lr|epod|eway|billing)/.test(s)) {

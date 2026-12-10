@@ -5,7 +5,7 @@ import { CTAGroup } from "@/components/CTAGroup";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { TranZfortAppCta } from "@/components/TranZfortAppCta";
 import { homeCopy } from "@/lib/home-copy";
-import { homeTrustStrip } from "@/lib/constants";
+import { externalLinks, homeTrustStrip } from "@/lib/constants";
 import { paths } from "@/lib/site-paths";
 
 export function HomeHeroSection() {
@@ -65,9 +65,9 @@ export function HomeHeroSection() {
             <div className="animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
               <CTAGroup className="justify-start sm:justify-start">
                 <Button asChild size="lg" variant="accent" className="font-semibold">
-                  <Link to={paths.technology.tms}>
-                    Book a TMS Demo <ArrowRight className="ml-2" size={18} />
-                  </Link>
+                  <a href={externalLinks.app} target="_blank" rel="noopener noreferrer">
+                    Start Free TMS (1 User) <ArrowRight className="ml-2" size={18} />
+                  </a>
                 </Button>
                 <TranZfortAppCta
                   label="Post a Free Load"
@@ -83,11 +83,11 @@ export function HomeHeroSection() {
                 </Link>
                 <span aria-hidden="true" className="text-white/30">·</span>
                 <Link to={paths.nanC} className="inline-flex items-center gap-1 hover:text-cyan transition-colors">
-                  NAN-C Offline AI (Free Local) <ArrowRight size={13} />
+                  Unlimited Free Local NAN-C AI <ArrowRight size={13} />
                 </Link>
                 <span aria-hidden="true" className="text-white/30">·</span>
                 <Link to={paths.pricing} className="inline-flex items-center gap-1 hover:text-cyan transition-colors">
-                  ₹2,999/mo or ₹25k/yr TMS Pricing <ArrowRight size={13} />
+                  Free Solo · ₹2,999/mo Team Pricing <ArrowRight size={13} />
                 </Link>
               </div>
             </div>

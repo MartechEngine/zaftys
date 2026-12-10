@@ -110,22 +110,24 @@ Retain all HARD-LOCKED `/logistics/*` service leaves and `/logistics/corridors/*
 
 ---
 
-### Page 5: Pricing (`/pricing`) — Hub 5 (**NEW**)
-- **SEO Title:** `ZAFTYS TMS Pricing India | ₹2,999/mo & Free TranZfort | ZAFTYS` *(trim: `ZAFTYS Pricing | TMS ₹2,999/mo & TranZfort ₹0 | ZAFTYS` — 54 chars)*
-- **Meta Description:** `Transparent transport software pricing in India: ZAFTYS TMS at ₹2,999/mo or ₹25,000/yr (5 seats + Nancy AI included). TranZfort supplier & trucker apps ₹0 forever.`
-- **JSON-LD:** `Product` / `SoftwareApplication` with `AggregateOffer` (`0`, `2999`, `25000` INR), `FAQPage`, `BreadcrumbList`
-- **H1:** `Simple transport software pricing. Zero per-trip commissions.`
-- **Layout:**
-  1. Billing Toggle (`Monthly ₹2,999/org` vs `Annual ₹25,000/org` — saves `~30%` / `~₹2,083/mo`; fires `pricing_annual_toggle`)
-  2. **Two Side-by-Side Core Plan Cards:**
-     - **TranZfort Network (`₹0 / Always Free`):** Zero commission, free load posting, free truck discovery, Supplier & Trucker apps → CTA `Join TranZfort Free (₹0)`.
-     - **ZAFTYS TMS (`₹2,999/mo` or `₹25,000/yr`):** 5 operational seats, Dispatch Board, Print Studio (LR/Bilty), Fleet & Maintenance, Billing & Reports, Public Track Links, Nancy AI (Local + 50/day & 1,000/mo managed + BYOK) → CTA `Book 15-Min Live Demo`.
-  3. **3-Column Modular PAYG Add-Ons (`#addons`):**
+### Page 5: Pricing (`/pricing`) — Hub 5 (**UPDATED 2026-12-10**)
+> **Pricing Change Log (2026-12-10):** Retired the old `₹25,000/year` annual toggle and `NAN-C Credit Packs` (`₹499 / ₹1,199 / ₹2,999`). Launched **Free Single-User TMS + Unlimited Free Local Running NAN-C AI**, `₹2,999/mo` Team (5 seats + Local LLM + Gemini + BYOK), **Custom Enterprise**, and **Always-Free TranZfort**. Marketing headline doubles down on **Free TMS with Unlimited Free Local Running LLM**.
+
+- **SEO Title:** `Pricing | Free TMS + Unlimited Local AI & ₹2,999/mo Team | ZAFTYS`
+- **Meta Description:** `Free single-user ZAFTYS TMS with unlimited free local NAN-C AI. Scale to 5 seats + Gemini AI + BYOK at ₹2,999/mo, custom Enterprise, and always-free TranZfort.`
+- **JSON-LD:** `SoftwareApplication` (`pricingSoftwareSchema`) with `Offer` entries for TranZfort (`0` INR), TMS Solo (`0` INR), TMS Team (`2999` INR / `MON`), and TMS Enterprise (Custom), plus `FAQPage` and `BreadcrumbList`
+- **H1:** `Free Transport Software. Unlimited Local Running AI.`
+- **Layout (Shipped 2026-12-10):**
+  1. **Hero Value Pills:** Free Single-User TMS + Unlimited Local LLM (`₹0`) · Team 5 Seats + Local LLM + Gemini + BYOK (`₹2,999/mo`) · TranZfort Always Free (`0% Commission`).
+  2. **3-Tier ZAFTYS TMS Grid:**
+     - **ZAFTYS TMS Solo (`₹0 / forever · 1 user`):** Full core TMS (dispatch, A4/Thermal Print Studio LR/Bilty, fleet, GST billing, One-Push TranZfort overflow, Web + Desktop) + **Unlimited free local running NAN-C AI** (`₹0` token burn, offline-ready) → Direct CTA `Start Free on ZAFTYS TMS` (`https://app.zaftys.com`).
+     - **ZAFTYS TMS Team (`₹2,999/mo · 5 seats`, Most Popular):** Everything in Solo + 5 role-based seats + Unlimited Local LLM + built-in **Gemini Cloud AI** + **BYOK (Bring Your Own Key)** + Mobile Companion → CTA `Book 15-Min Live Demo` (`/contact?intent=demo&plan=team`).
+     - **Enterprise (`Custom`):** Multi-branch seats, custom/private AI deployment, ERP/Tally/Logistics APIs, dedicated onboarding & SLA → CTA `Contact Sales` (`/contact?intent=demo&plan=enterprise`).
+  3. **Dedicated TranZfort Always-Free Banner (`₹0 Forever`):** 0% commission forever, 20 free loads/day (2–30 day validity), free local NAN-C AI in Android app, One-Push Overflow from TMS → CTA `Join TranZfort Free (₹0)`.
+  4. **2-Column Modular PAYG Add-Ons (`#addons` — NAN-C Credit Packs retired):**
      - *Team & Fleet Scale:* Extra Seat (`₹399/seat/mo`) · Fleet Scale Block +25 trucks (`₹799/mo`) · Storage/Archive expansion (catalog).
-     - *Nancy AI Packs (`#ai-packs`):* Pack S (`₹499` / +1,000) · Pack M (`₹1,199` / +3,000) · Pack L (`₹2,999` / +10,000).
      - *India Compliance & Comms:* WhatsApp Utility Pack (`₹499`) · VAHAN Compliance Pack (`₹299`) · FASTag Sync (`₹499/mo`) · e-Way/GSP & Tally Connectors (catalog).
-  4. **Pricing Fairness Guarantee:** Core TMS stays 100% usable even when AI credits hit zero. No hidden per-trip commissions. Single-invoice annual procurement available.
-  5. **Pricing & Billing FAQ** (fires `pricing_faq_expand`).
+  5. **Zero-Meter AI & Pricing Fairness Guarantee** + `AgenticSurfacesBand` + **Pricing & Billing FAQ** (fires `pricing_faq_expand`).
 
 ---
 

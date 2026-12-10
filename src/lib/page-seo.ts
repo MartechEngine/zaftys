@@ -3,9 +3,9 @@ import { COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 
 export const pageSeo = {
   home: {
-    title: "ZAFTYS | Contract Logistics & Agentic Transport OS India",
+    title: "ZAFTYS | Contract Logistics & Free AI Transport OS India",
     description:
-      "Asset-backed 3PL and transport software for India. ₹2,999/mo Agentic TMS, offline NAN-C AI, and 0%-commission TranZfort marketplace.",
+      "Asset-backed 3PL & Free Transport OS for India. Free single-user TMS with unlimited local NAN-C AI, ₹2,999/mo Team (5 seats + Gemini + BYOK), and free TranZfort.",
   },
   logistics: {
     title: "3PL, Contract Logistics & Heavy FTL India | ZAFTYS",
@@ -23,9 +23,9 @@ export const pageSeo = {
       "Owned fleet first, verified partner overflow, and 0%-commission TranZfort matching. Download the TranZfort app on Google Play.",
   },
   technologyHub: {
-    title: "ZAFTYS TMS | Agentic Transport Software ₹2,999/mo | ZAFTYS",
+    title: "ZAFTYS TMS | Free Single-User TMS + Unlimited Local AI | ZAFTYS",
     description:
-      "Transport OS without enterprise pricing: dispatch, A4/Thermal LR printing, TranZfort overflow, fleet care, and NAN-C for ₹2,999/mo.",
+      "Free single-user TMS with unlimited free local NAN-C AI, dispatch, A4/Thermal LR printing & TranZfort overflow. Scale to 5 seats + Gemini + BYOK at ₹2,999/mo.",
   },
   intelligenceHub: {
     title: "Logistics Intelligence | Analytics & Market Reports | ZAFTYS",
@@ -48,9 +48,9 @@ export const pageSeo = {
       "0% commission. Post up to 20 loads a day for free with 2-30 day validity. Find trucks, approve bookings, and chat in Hindi/English on any Android phone.",
   },
   technology: {
-    title: "ZAFTYS TMS | Agentic Transport Software ₹2,999/mo | ZAFTYS",
+    title: "ZAFTYS TMS | Free Single-User TMS + Unlimited Local AI | ZAFTYS",
     description:
-      "Transport OS without enterprise pricing: dispatch, A4/Thermal LR printing, TranZfort overflow, fleet care, and NAN-C for ₹2,999/mo.",
+      "Free single-user TMS with unlimited free local NAN-C AI, dispatch, A4/Thermal LR printing & TranZfort overflow. Scale to 5 seats + Gemini + BYOK at ₹2,999/mo.",
   },
   industries: {
     title: "Industries We Serve | Cement, Steel, Mining & More | ZAFTYS",
@@ -133,19 +133,19 @@ export const pageSeo = {
       "Global logistics market size and forecast 2027-2036, plus digital freight matching revenue. Crawlable HTML briefs; PDF gated.",
   },
   pricing: {
-    title: "Pricing | TMS ₹2,999/mo & TranZfort 0% Commission | ZAFTYS",
+    title: "Pricing | Free TMS + Unlimited Local AI & ₹2,999/mo Team | ZAFTYS",
     description:
-      "ZAFTYS TMS at ₹2,999/mo or ₹25,000/yr (5 seats + NAN-C). TranZfort load marketplace stays 0% commission and ₹0 forever.",
+      "Free single-user ZAFTYS TMS with unlimited free local NAN-C AI. Scale to 5 seats + Gemini AI + BYOK at ₹2,999/mo, custom Enterprise, and always-free TranZfort.",
   },
   documents: {
-    title: "Bilty & LR Software India | Print Studio | ZAFTYS",
+    title: "Bilty & LR Software India | Free TMS Print Studio | ZAFTYS",
     description:
-      "Branded 3-copy A4/Thermal Bilty, LR and GR in ZAFTYS TMS (₹2,999/mo), or use the free no-login online LR PDF maker now.",
+      "Branded 3-copy A4/Thermal Bilty, LR and GR free in single-user ZAFTYS TMS (with unlimited local NAN-C AI), or use the free no-login online LR PDF maker now.",
   },
   nanC: {
-    title: "NAN-C | Local & Offline-First Logistics AI Copilot | ZAFTYS",
+    title: "NAN-C | Unlimited Free Local Running Logistics AI | ZAFTYS",
     description:
-      "NAN-C runs locally on 4-12GB RAM phones and office hardware with Low/Medium/High modes and ₹0 token burn. Inside ZAFTYS TMS.",
+      "Unlimited free local running NAN-C AI on 4-12GB RAM phones and PCs at ₹0 token burn inside free single-user ZAFTYS TMS. Add Gemini AI & BYOK on ₹2,999/mo Team.",
   },
   useCases: {
     title: "Transport Software Use Cases India | SME & Fleets | ZAFTYS",

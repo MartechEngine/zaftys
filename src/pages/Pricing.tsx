@@ -1,6 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, ShieldCheck, Sparkles, Truck, Users } from "lucide-react";
+import {
+  ArrowRight,
+  Building2,
+  Check,
+  Cpu,
+  ExternalLink,
+  ShieldCheck,
+  Sparkles,
+  Truck,
+  Users,
+} from "lucide-react";
 import SEO from "@/components/SEO";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,48 +24,78 @@ import { externalLinks } from "@/lib/constants";
 
 const pricingFaqs = [
   {
-    question: "What happens if my monthly NAN-C managed credits finish?",
+    question: "Is ZAFTYS TMS really free for a single user, including local AI?",
     answer:
-      "Core ZAFTYS TMS workflows—dispatch board, A4/Thermal Bilty/LR Print Studio, fleet records, maintenance, tracking links, and billing—remain 100% usable. You can continue using built-in local NAN-C on 4–12GB RAM phones or office hardware at ₹0 token burn, plug in your own API key (BYOK), or add an optional AI Credit Pack starting at ₹499.",
+      "Yes. Single-user ZAFTYS TMS is ₹0 forever—not a 14-day trial. You get core dispatch, A4/Thermal Bilty & LR Print Studio, fleet records, GST billing, One-Push TranZfort overflow, and unlimited free local running NAN-C AI on your own device with ₹0 token burn.",
+  },
+  {
+    question: "What is the difference between Local NAN-C AI, Gemini AI, and BYOK?",
+    answer:
+      "Local NAN-C AI runs directly on your 4–12GB RAM Android phone or office PC—completely free, unlimited, private, and offline-ready on highway dead zones. On the ₹2,999/month Team plan, you also unlock built-in Gemini cloud AI for heavy Bilty/POD OCR and deeper reasoning, plus Bring Your Own Key (BYOK) so you can plug in your own AI provider keys with zero markup.",
   },
   {
     question: "Are there any per-trip commissions on ZAFTYS TMS or TranZfort?",
     answer:
-      "Zero per-trip commissions on ZAFTYS TMS. You pay a flat organization fee (₹2,999/month or ₹25,000/year). TranZfort is strictly 0% commission forever—post up to 20 loads a day for free with 2 to 30-day validity.",
+      "Zero per-trip or per-LR commissions on ZAFTYS TMS—whether you are on the Free Solo plan, the ₹2,999/month Team plan, or Enterprise. TranZfort is also always free at 0% commission forever: post up to 20 loads/day with 2 to 30-day validity.",
   },
   {
-    question: "How many users and branches are included in the ₹2,999/month plan?",
+    question: "What is included in the ₹2,999/month Team plan, and how do extra seats work?",
     answer:
-      "Every ZAFTYS TMS organization includes 5 operational seats with role-based permissions. Additional seats can be added anytime at ₹399/seat/month.",
+      "The Team plan is a flat ₹2,999/month per organization and includes 5 operational seats with role-based permissions, unlimited local NAN-C LLM, built-in Gemini AI, BYOK support, Cloud + Desktop + Mobile access, Print Studio, fleet care, and GST billing. Need more seats? Add extra seats anytime at ₹399/seat/month.",
   },
   {
-    question: "Can we get a single GST invoice for annual procurement?",
+    question: "When should we choose Enterprise custom pricing?",
     answer:
-      "Yes. The annual plan is billed at ₹25,000/year (~₹2,083/month, saving ~30%) with a single GST-compliant tax invoice issued by ZAFTYS Logistics Solutions Pvt Ltd.",
+      "Choose Enterprise if you run multiple branches, need custom seat blocks or dedicated fleet limits, want ERP/Tally/Logistics API integrations, require private AI deployment, or need a dedicated onboarding SLA and consolidated procurement invoicing.",
   },
   {
     question: "How does One-Push Overflow work between ZAFTYS TMS and TranZfort?",
     answer:
-      "One-Push Overflow is live today. Don't do data entry twice—push your open loads directly from ZAFTYS TMS to the 0%-commission TranZfort marketplace with one click while keeping your LR, ePOD, and GST billing unified.",
-  },
-  {
-    question: "Does NAN-C work offline on highway dead zones?",
-    answer:
-      "Yes. NAN-C is a local small-LLM built to run directly on 4GB to 12GB RAM Android phones and office hardware with adjustable Low/Medium/High compute modes and ₹0 metered token burn.",
+      "One-Push Overflow is live on every TMS plan, including Free Solo. Don't do data entry twice—push your open loads directly from ZAFTYS TMS to the always-free, 0%-commission TranZfort marketplace in one click while keeping your LR, ePOD, and GST billing unified.",
   },
 ] as const;
 
-export default function Pricing() {
-  const [annual, setAnnual] = useState(true);
+const soloFeatures = [
+  "1 operational user seat — free forever, no trial expiry",
+  "Unlimited free local running NAN-C AI (on-device LLM, ₹0 token burn, works offline)",
+  "Dispatch board, trip lifecycle & public shipment tracking links",
+  "A4 & Thermal Print Studio (branded 3-copy LR / Bilty / GR tied to trips)",
+  "Live One-Push Overflow directly to always-free TranZfort marketplace",
+  "Fleet registry, maintenance logs, party ledgers & GST billing",
+  "Cloud Web SaaS + Downloadable Desktop App included",
+] as const;
 
+const teamFeatures = [
+  "Everything in Free Solo, scaled for multi-desk transport teams",
+  "5 operational seats with role-based permissions (Owner, Dispatch, Accounts, Counter)",
+  "Unlimited free local running NAN-C LLM (offline-ready, ₹0 token burn)",
+  "Built-in Gemini Cloud AI for deep Bilty/POD OCR & complex dispatch reasoning",
+  "Bring Your Own Key (BYOK) — connect your own model API keys directly",
+  "Cloud SaaS + Downloadable Desktop App + Mobile Companion synced live",
+  "GST & TDS 194C billing, fleet compliance alerts & full audit trails",
+] as const;
+
+const enterpriseFeatures = [
+  "Everything in Team, tailored for multi-branch fleets, 3PLs & shippers",
+  "Custom seat blocks, branch hierarchies & granular approval controls",
+  "Local LLM + Gemini + BYOK + custom or private AI deployment options",
+  "Custom ERP, SAP/Tally, e-Way Bill & Logistics API integrations",
+  "Dedicated onboarding engineer, data migration & custom LR templates",
+  "Priority SLA support & consolidated GST procurement invoicing",
+] as const;
+
+const tranzfortFeatures = [
+  "Always free, 0% commission forever — zero hidden brokerage margins",
+  "Post up to 20 loads/day free with 2 to 30-day validity",
+  "Free local NAN-C AI built into the TranZfort Android app (works offline)",
+  "In-app chat with embedded load cards, booking approvals & LR/POD uploads",
+  "Live One-Push Overflow directly from ZAFTYS TMS",
+] as const;
+
+export default function Pricing() {
   useEffect(() => {
     trackEvent("pricing_plan_view", { page: paths.pricing });
   }, []);
-
-  const toggleBilling = (isAnnual: boolean) => {
-    setAnnual(isAnnual);
-    trackEvent("pricing_annual_toggle", { plan: isAnnual ? "annual" : "monthly" });
-  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -73,67 +113,67 @@ export default function Pricing() {
         ]}
       />
 
+      {/* Hero */}
       <section className="bg-navy pt-32 pb-16 text-white md:pt-40 md:pb-24">
         <div className="container mx-auto container-padding max-w-5xl text-center">
           <Badge variant="outline" className="mb-4 border-cyan/40 text-cyan">
-            Transparent India SaaS & Network Pricing
+            Free TMS · Unlimited Free Local AI · 0% Commission Network
           </Badge>
           <h1 className="font-heading text-3xl font-bold leading-tight md:text-5xl">
-            Simple transport software pricing. Zero per-trip commissions.
+            Free Transport Software. Unlimited Local Running AI.
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-gray-300 md:text-lg">
-            Run ZAFTYS TMS at ₹2,999/month or ₹25,000/year (~₹2,083/month). TranZfort supplier and trucker access is always free.
+          <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-gray-300 md:text-lg">
+            Run single-user ZAFTYS TMS completely free with unlimited local running NAN-C AI—zero token bills, zero per-trip commissions. Scale to 5 seats with Gemini AI &amp; BYOK at ₹2,999/month, or go Custom Enterprise. TranZfort is always free.
           </p>
 
-          <div className="mt-8 inline-flex items-center rounded-xl border border-white/15 bg-white/5 p-1.5">
-            <button
-              type="button"
-              onClick={() => toggleBilling(false)}
-              className={`rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${
-                !annual ? "bg-accent text-white" : "text-gray-300 hover:text-white"
-              }`}
-            >
-              Monthly (₹2,999/mo)
-            </button>
-            <button
-              type="button"
-              onClick={() => toggleBilling(true)}
-              className={`rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${
-                annual ? "bg-accent text-white" : "text-gray-300 hover:text-white"
-              }`}
-            >
-              Annual (₹25,000/yr · Save ~30%)
-            </button>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-4 py-2 text-emerald-200">
+              <Cpu size={14} /> Free Single-User TMS + Unlimited Local LLM
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-gray-200">
+              <Sparkles size={14} className="text-cyan" /> ₹2,999/mo · 5 Seats + Local LLM + Gemini + BYOK
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-gray-200">
+              <Truck size={14} className="text-accent" /> TranZfort Always Free (0% Commission)
+            </span>
           </div>
         </div>
       </section>
 
+      {/* 3-Tier ZAFTYS TMS Plans */}
       <section className="section-padding bg-slate-50">
-        <div className="container mx-auto container-padding max-w-5xl">
-          <div className="grid gap-8 md:grid-cols-2">
-            <Card className="border-2 border-border bg-white shadow-sm">
+        <div className="container mx-auto container-padding max-w-6xl">
+          <div className="mb-12 text-center">
+            <Badge variant="secondary" className="mb-3">
+              ZAFTYS TMS Plans
+            </Badge>
+            <h2 className="font-heading text-2xl font-bold text-navy md:text-3xl">
+              Start Free Forever. Upgrade Only When Your Team Grows.
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground md:text-base">
+              Every plan includes unlimited free local running NAN-C AI and zero per-trip commissions. No per-truck software tax.
+            </p>
+          </div>
+
+          <div className="grid gap-8 lg:grid-cols-3">
+            {/* Tier 1: Free Single-User TMS */}
+            <Card className="flex flex-col border-2 border-emerald-500/40 bg-white shadow-sm">
               <CardHeader className="pb-4">
-                <Badge variant="secondary" className="mb-2 w-fit">
-                  Supplier & Trucker Network
+                <Badge className="mb-2 w-fit bg-emerald-600 text-white hover:bg-emerald-600">
+                  Free Forever · 1 User
                 </Badge>
-                <CardTitle className="font-heading text-2xl text-navy">TranZfort Network</CardTitle>
+                <CardTitle className="font-heading text-2xl text-navy">ZAFTYS TMS Solo</CardTitle>
                 <div className="mt-4 flex items-baseline gap-2">
                   <span className="font-heading text-4xl font-bold text-navy">₹0</span>
-                  <span className="text-sm text-muted-foreground">/ Always Free</span>
+                  <span className="text-sm text-muted-foreground">/ forever · 1 user</span>
                 </div>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  0% commission. Stop losing 10-24% on hidden brokerage margins. Post 20 loads/day free with 2 to 30-day validity.
+                  Full single-user TMS with unlimited free local running NAN-C AI directly on your PC or phone.
                 </p>
               </CardHeader>
-              <CardContent className="space-y-6">
+              <CardContent className="flex flex-1 flex-col justify-between space-y-6">
                 <ul className="space-y-3 text-sm text-navy/90">
-                  {[
-                    "0% commission forever — free for all suppliers & truckers, zero hidden fees",
-                    "Post up to 20 loads/day for free with 2 to 30-day validity",
-                    "Free local NAN-C AI built into the TranZfort Android app (works offline)",
-                    "In-app chat with embedded load cards, booking approvals & LR/POD uploads",
-                    "Live One-Push Overflow directly from ZAFTYS TMS",
-                  ].map((item) => (
+                  {soloFeatures.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <Check size={16} className="mt-0.5 shrink-0 text-emerald-600" />
                       <span>{item}</span>
@@ -141,56 +181,46 @@ export default function Pricing() {
                   ))}
                 </ul>
                 <div className="flex flex-col gap-3 pt-2">
-                  <Button asChild variant="outline" size="lg" className="w-full font-semibold">
+                  <Button
+                    asChild
+                    size="lg"
+                    className="w-full bg-emerald-600 font-semibold text-white hover:bg-emerald-700"
+                  >
                     <a
-                      href={externalLinks.tranzfort}
+                      href={externalLinks.app}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={() => trackEvent("cta_tranzfort", { placement: "pricing_card" })}
+                      onClick={() => trackEvent("cta_tms_free_start", { placement: "pricing_solo_card" })}
                     >
-                      Join TranZfort Free (₹0) <ArrowRight size={16} className="ml-2" />
+                      Start Free on ZAFTYS TMS <ExternalLink size={15} className="ml-2" />
                     </a>
                   </Button>
-                  <Link to={paths.network.tranzfort} className="text-center text-xs font-semibold text-primary hover:underline">
-                    Learn how TranZfort works →
+                  <Link to={paths.nanC} className="text-center text-xs font-semibold text-primary hover:underline">
+                    See how unlimited local NAN-C AI works →
                   </Link>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="relative border-2 border-primary bg-white shadow-lg">
+            {/* Tier 2: Team ₹2,999/mo (5 Seats) */}
+            <Card className="relative flex flex-col border-2 border-primary bg-white shadow-lg">
               <div className="absolute -top-3.5 right-6 rounded-full bg-[image:var(--gradient-navy-orange)] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-sm">
-                Most Popular · 5 Seats Included
+                Most Popular · 5 Seats
               </div>
               <CardHeader className="pb-4">
-                <Badge className="mb-2 w-fit bg-primary text-white">Core Transport OS</Badge>
-                <CardTitle className="font-heading text-2xl text-navy">ZAFTYS TMS</CardTitle>
+                <Badge className="mb-2 w-fit bg-primary text-white">Team Transport OS</Badge>
+                <CardTitle className="font-heading text-2xl text-navy">ZAFTYS TMS Team</CardTitle>
                 <div className="mt-4 flex items-baseline gap-2">
-                  <span className="font-heading text-4xl font-bold text-navy">
-                    {annual ? "₹25,000" : "₹2,999"}
-                  </span>
-                  <span className="text-sm text-muted-foreground">
-                    {annual ? "/ org / year (~₹2,083/mo)" : "/ org / month"}
-                  </span>
+                  <span className="font-heading text-4xl font-bold text-navy">₹2,999</span>
+                  <span className="text-sm text-muted-foreground">/ org / month</span>
                 </div>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  {annual
-                    ? "Save ~30% (2+ months free) with single-invoice GST procurement."
-                    : "Flat monthly organization plan. Switch to annual anytime."}
+                  5 role-based seats with unlimited local LLM, built-in Gemini cloud AI, and Bring Your Own Key (BYOK).
                 </p>
               </CardHeader>
-              <CardContent className="space-y-6">
+              <CardContent className="flex flex-1 flex-col justify-between space-y-6">
                 <ul className="space-y-3 text-sm text-navy/90">
-                  {[
-                    "5 operational seats with role-based permissions",
-                    "Cloud SaaS + Downloadable Desktop App + Mobile Companion included",
-                    "Dispatch board, trip lifecycle & public shipment tracking links",
-                    "A4 & Thermal Print Studio (branded 3-copy LR / Bilty / GR tied to trips)",
-                    "Live One-Push Overflow directly to 0%-commission TranZfort marketplace",
-                    "Fleet registry, compliance alerts, maintenance & work orders",
-                    "Commercial billing, party ledgers, GST & TDS 194C workflows",
-                    "NAN-C AI included: 4–12GB RAM local small-LLM (₹0 burn) + 1,000/mo OCR credits + BYOK",
-                  ].map((item) => (
+                  {teamFeatures.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <Check size={16} className="mt-0.5 shrink-0 text-primary" />
                       <span>{item}</span>
@@ -200,38 +230,140 @@ export default function Pricing() {
                 <div className="flex flex-col gap-3 pt-2">
                   <Button asChild variant="accent" size="lg" className="w-full font-semibold">
                     <Link
-                      to={`${paths.contact}?intent=demo&plan=${annual ? "annual" : "monthly"}`}
-                      onClick={() => trackEvent("cta_demo", { placement: "pricing_tms_card", plan: annual ? "annual" : "monthly" })}
+                      to={`${paths.contact}?intent=demo&plan=team`}
+                      onClick={() => trackEvent("cta_demo", { placement: "pricing_team_card", plan: "team" })}
                     >
                       Book 15-Min Live Demo <ArrowRight size={16} className="ml-2" />
                     </Link>
                   </Button>
-                  <Link to={paths.technology.tms} className="text-center text-xs font-semibold text-primary hover:underline">
+                  <Link
+                    to={paths.technology.tms}
+                    className="text-center text-xs font-semibold text-primary hover:underline"
+                  >
                     Explore full ZAFTYS TMS capabilities →
                   </Link>
                 </div>
               </CardContent>
             </Card>
+
+            {/* Tier 3: Enterprise (Custom Pricing) */}
+            <Card className="flex flex-col border-2 border-border bg-white shadow-sm">
+              <CardHeader className="pb-4">
+                <Badge variant="secondary" className="mb-2 w-fit">
+                  Multi-Branch &amp; 3PLs
+                </Badge>
+                <CardTitle className="font-heading text-2xl text-navy">Enterprise</CardTitle>
+                <div className="mt-4 flex items-baseline gap-2">
+                  <span className="font-heading text-4xl font-bold text-navy">Custom</span>
+                  <span className="text-sm text-muted-foreground">/ tailored pricing</span>
+                </div>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  For large fleets, manufacturers, and multi-branch logistics companies needing custom scale and ERP APIs.
+                </p>
+              </CardHeader>
+              <CardContent className="flex flex-1 flex-col justify-between space-y-6">
+                <ul className="space-y-3 text-sm text-navy/90">
+                  {enterpriseFeatures.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <Check size={16} className="mt-0.5 shrink-0 text-navy" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex flex-col gap-3 pt-2">
+                  <Button asChild variant="outline" size="lg" className="w-full font-semibold">
+                    <Link
+                      to={`${paths.contact}?intent=demo&plan=enterprise`}
+                      onClick={() => trackEvent("cta_demo", { placement: "pricing_enterprise_card", plan: "enterprise" })}
+                    >
+                      Contact Sales <Building2 size={16} className="ml-2" />
+                    </Link>
+                  </Button>
+                  <Link
+                    to={paths.technology.apis}
+                    className="text-center text-xs font-semibold text-primary hover:underline"
+                  >
+                    Explore ERP &amp; Logistics APIs →
+                  </Link>
+                </div>
+              </CardContent>
+            </Card>
           </div>
+
+          {/* Dedicated TranZfort Always-Free Banner */}
+          <Card className="mt-10 border-2 border-navy/15 bg-white shadow-sm">
+            <CardContent className="p-6 md:p-8">
+              <div className="grid items-center gap-8 lg:grid-cols-12">
+                <div className="lg:col-span-7">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant="secondary">Supplier &amp; Trucker Marketplace</Badge>
+                    <Badge className="bg-emerald-600 text-white hover:bg-emerald-600">
+                      ₹0 · Always Free · 0% Commission
+                    </Badge>
+                  </div>
+                  <h3 className="mt-3 font-heading text-2xl font-bold text-navy">
+                    TranZfort Network — Always Free for Shippers &amp; Truckers
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    Stop losing 10–24% on hidden brokerage margins. Use TranZfort standalone on Android or connect it via One-Push Overflow directly from ZAFTYS TMS.
+                  </p>
+                  <ul className="mt-4 grid gap-2.5 text-sm text-navy/90 sm:grid-cols-2">
+                    {tranzfortFeatures.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <Check size={15} className="mt-0.5 shrink-0 text-emerald-600" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="flex flex-col gap-3 lg:col-span-5 lg:border-l lg:border-border lg:pl-8">
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-heading text-4xl font-bold text-navy">₹0</span>
+                    <span className="text-sm font-medium text-muted-foreground">/ Always Free Forever</span>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    No listing fees, no search fees, no per-trip brokerage cuts, and no forced memberships.
+                  </p>
+                  <Button asChild variant="outline" size="lg" className="mt-1 w-full font-semibold">
+                    <a
+                      href={externalLinks.tranzfort}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackEvent("cta_tranzfort", { placement: "pricing_card" })}
+                    >
+                      Join TranZfort Free (₹0) <ArrowRight size={16} className="ml-2" />
+                    </a>
+                  </Button>
+                  <Link
+                    to={paths.network.tranzfort}
+                    className="text-center text-xs font-semibold text-primary hover:underline"
+                  >
+                    Learn how TranZfort works →
+                  </Link>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </section>
 
+      {/* Modular Add-Ons (Seat/Fleet + Compliance, no AI Credit Packs) */}
       <section id="addons" className="section-padding bg-white">
-        <div className="container mx-auto container-padding max-w-6xl">
+        <div className="container mx-auto container-padding max-w-5xl">
           <div className="mb-12 text-center">
             <h2 className="font-heading text-2xl font-bold text-navy md:text-3xl">
               Modular Pay-As-You-Grow Add-Ons
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground md:text-base">
-              Add seats, fleet blocks, NAN-C credit packs, or India compliance connectors only when your operation needs them.
+              Add extra team seats, fleet blocks, or India compliance connectors only when your operation needs them. Local NAN-C AI stays unlimited and free.
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2">
             <Card className="border border-border">
               <CardHeader>
                 <Users className="mb-2 text-primary" size={24} />
-                <CardTitle className="text-lg text-navy">Team & Fleet Scale</CardTitle>
+                <CardTitle className="text-lg text-navy">Team &amp; Fleet Scale</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3 text-sm">
                 <div className="flex justify-between border-b pb-2">
@@ -243,29 +375,8 @@ export default function Pricing() {
                   <strong className="text-navy">₹799 / mo</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span>Archive & Storage Expansion</span>
+                  <span>Archive &amp; Storage Expansion</span>
                   <strong className="text-navy">Catalog Add-On</strong>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card id="ai-packs" className="border border-border">
-              <CardHeader>
-                <Sparkles className="mb-2 text-primary" size={24} />
-                <CardTitle className="text-lg text-navy">NAN-C Credit Packs</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3 text-sm">
-                <div className="flex justify-between border-b pb-2">
-                  <span>AI Pack S (+1,000 credits)</span>
-                  <strong className="text-navy">₹499</strong>
-                </div>
-                <div className="flex justify-between border-b pb-2">
-                  <span>AI Pack M (+3,000 credits)</span>
-                  <strong className="text-navy">₹1,199</strong>
-                </div>
-                <div className="flex justify-between">
-                  <span>AI Pack L (+10,000 OCR tier)</span>
-                  <strong className="text-navy">₹2,999</strong>
                 </div>
               </CardContent>
             </Card>
@@ -273,7 +384,7 @@ export default function Pricing() {
             <Card className="border border-border">
               <CardHeader>
                 <Truck className="mb-2 text-primary" size={24} />
-                <CardTitle className="text-lg text-navy">India Compliance & Comms</CardTitle>
+                <CardTitle className="text-lg text-navy">India Compliance &amp; Comms</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3 text-sm">
                 <div className="flex justify-between border-b pb-2">
@@ -289,7 +400,7 @@ export default function Pricing() {
                   <strong className="text-navy">₹499 / mo</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span>e-Way / GSP & Tally Connectors</span>
+                  <span>e-Way / GSP &amp; Tally Connectors</span>
                   <strong className="text-navy">Catalog Add-On</strong>
                 </div>
               </CardContent>
@@ -299,9 +410,11 @@ export default function Pricing() {
           <div className="mt-10 flex items-start gap-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-6">
             <ShieldCheck className="mt-0.5 shrink-0 text-emerald-700" size={24} />
             <div>
-              <h3 className="font-heading text-base font-bold text-navy">Pricing Fairness Guarantee</h3>
+              <h3 className="font-heading text-base font-bold text-navy">
+                Zero-Meter AI &amp; Pricing Fairness Guarantee
+              </h3>
               <p className="mt-1 text-sm leading-relaxed text-navy/80">
-                Core TMS workflows (dispatch, LR/Bilty printing, fleet maintenance, and billing) remain 100% usable even when premium NAN-C credits reach zero. Bring Your Own Key (BYOK) and built-in local NAN-C keep your monthly software bill predictable.
+                Core TMS workflows (dispatch, LR/Bilty printing, fleet maintenance, and GST billing) and your local running NAN-C AI remain 100% usable with zero token burn. Upgrade to Team (₹2,999/mo) for 5 seats, built-in Gemini AI, and Bring Your Own Key (BYOK) control whenever your desk is ready.
               </p>
             </div>
           </div>
@@ -310,10 +423,11 @@ export default function Pricing() {
 
       <AgenticSurfacesBand />
 
+      {/* FAQ */}
       <section className="section-padding bg-white">
         <div className="container mx-auto container-padding max-w-3xl">
           <h2 className="mb-8 text-center font-heading text-2xl font-bold text-navy md:text-3xl">
-            Pricing & Billing FAQ
+            Pricing &amp; Billing FAQ
           </h2>
           <div className="space-y-4">
             {pricingFaqs.map((faq) => (

@@ -84,7 +84,7 @@ export const tdsSec393Sections: readonly BlogSection[] = [
   {
     heading: "Eight-step accounts & dispatch TDS compliance checklist",
     paragraphs: [
-      "Automating PAN checks, 10-truck declaration expiry, and GST-excluded TDS calculation prevents year-end disallowances. Store vendor PANs and declarations directly inside [ZAFTYS TMS](/zaftys-tms) ([/pricing](/pricing) - ₹2,999/mo or ₹25,000/yr) and capture compliant LR details at gate-out using our [Online LR / Bilty PDF Maker](/free-tools/lr-bilty-generator).",
+      "Automating PAN checks, 10-truck declaration expiry, and GST-excluded TDS calculation prevents year-end disallowances. Store vendor PANs and declarations directly inside [ZAFTYS TMS](/zaftys-tms) ([/pricing](/pricing) - free for 1 user + unlimited local AI, or ₹2,999/mo Team) and capture compliant LR details at gate-out using our [Online LR / Bilty PDF Maker](/free-tools/lr-bilty-generator).",
     ],
     exhibits: tdsSec393Exhibits["Eight-step accounts & dispatch TDS compliance checklist"],
   },

@@ -63,7 +63,7 @@ const capabilities = [
   {
     icon: ScanText,
     title: "NAN-C Bilty & POD OCR",
-    body: "Extract consignor, weight, freight, and POD remarks from phone photos using 1,000 included monthly managed credits + offline local NAN-C (4–12GB RAM).",
+    body: "Extract consignor, weight, freight, and POD remarks from phone photos using unlimited free local NAN-C (4–12GB RAM), plus Gemini Cloud AI & BYOK on the ₹2,999/mo Team plan.",
   },
   {
     icon: Monitor,
@@ -107,7 +107,7 @@ const documentsFaqs = [
   {
     question: "Does Print Studio work with Thermal printers and during Transport Nagar Wi-Fi drops?",
     answer:
-      "Yes. Print Studio supports A4 3-copy, 2-up Half-A4, and thermal printer formats. Using the downloadable ZAFTYS TMS Desktop App (included in ₹2,999/mo), your booking counter can keep printing even when internet drops.",
+      "Yes. Print Studio supports A4 3-copy, 2-up Half-A4, and thermal printer formats. Using the downloadable ZAFTYS TMS Desktop App (included free for 1 user, and in ₹2,999/mo Team), your booking counter can keep printing even when internet drops.",
   },
   {
     question: "What is the difference between Bilty, Lorry Receipt (LR), and Consignment Note?",
@@ -122,7 +122,7 @@ const documentsFaqs = [
   {
     question: "How much does Print Studio cost?",
     answer:
-      "Print Studio is included inside the flat ₹2,999/month (or ₹25,000/year) ZAFTYS TMS organization plan — along with 5 seats, live dispatch, fleet maintenance, GST billing, One-Push TranZfort overflow, and NAN-C AI.",
+      "Print Studio is included free forever in single-user ZAFTYS TMS (with unlimited local NAN-C AI), and scales to 5 seats with Gemini Cloud AI + BYOK on the ₹2,999/month Team plan — along with live dispatch, fleet maintenance, GST billing, and One-Push TranZfort overflow.",
   },
 ] as const;
 
@@ -148,7 +148,7 @@ export default function Documents() {
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>
               <Badge variant="outline" className="mb-4 border-cyan/40 text-cyan">
-                Documents &amp; Print Studio · Included in ₹2,999/mo ZAFTYS TMS
+                Documents &amp; Print Studio · Free for 1 User in ZAFTYS TMS
               </Badge>
               <h1 className="font-heading text-3xl font-bold leading-tight md:text-5xl">
                 A4, Thermal &amp; 3-Copy Bilty / LR software tied directly to your trips.
@@ -178,7 +178,7 @@ export default function Documents() {
                 </Button>
                 <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
                   <Link to={paths.pricing}>
-                    Unlock Print Studio (₹2,999/mo)
+                    Start Print Studio Free (1 User)
                   </Link>
                 </Button>
               </div>
@@ -257,7 +257,7 @@ export default function Documents() {
                   <tr className="border-b border-border text-navy">
                     <th className="py-3 pr-4">Capability</th>
                     <th className="py-3 pr-4">Free LR Maker (/free-tools)</th>
-                    <th className="py-3">Print Studio (ZAFTYS TMS ₹2,999/mo)</th>
+                    <th className="py-3">Print Studio (Free 1-User TMS / ₹2,999 Team)</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/70">
@@ -267,7 +267,7 @@ export default function Documents() {
                     ["Branch LR Number Series", "Local browser +1 increment", "Automated branch-wise sequential series & audit log"],
                     ["Offline Counter Printing", "Browser-local", "Offline-resilient Windows/Mac Desktop App"],
                     ["Party Ledger, ePOD & GST Billing", "—", "1-click LR-to-Invoice, 5% RCM / 18% FCM & Tally export"],
-                    ["NAN-C Bilty / POD OCR", "—", "Included (offline 4–12GB RAM + 1,000 OCR credits/mo + BYOK)"],
+                    ["NAN-C Bilty / POD OCR", "—", "Unlimited free local LLM (4–12GB RAM) + Gemini & BYOK on Team"],
                   ].map(([cap, freeVal, tmsVal]) => (
                     <tr key={cap}>
                       <td className="py-3 pr-4 font-medium text-navy">{cap}</td>
@@ -291,7 +291,7 @@ export default function Documents() {
               <div className="flex items-start gap-2.5">
                 <Sparkles size={18} className="mt-0.5 shrink-0 text-accent" />
                 <p className="text-sm text-gray-200">
-                  Test our formatting free right now, or automate all branches with Print Studio + NAN-C at <strong>₹2,999/mo</strong>.
+                  Test our formatting free right now, start Print Studio + unlimited local NAN-C <strong>free for 1 user</strong>, or scale to 5 seats at <strong>₹2,999/mo</strong>.
                 </p>
               </div>
               <div className="flex shrink-0 flex-wrap gap-3">
@@ -302,7 +302,7 @@ export default function Documents() {
                 </Button>
                 <Button asChild variant="accent" size="sm" className="font-semibold">
                   <Link to={paths.pricing}>
-                    Upgrade to Print Studio (₹2,999/mo) <ArrowRight size={14} className="ml-1.5" />
+                    Start Free or See ₹2,999/mo Team <ArrowRight size={14} className="ml-1.5" />
                   </Link>
                 </Button>
               </div>

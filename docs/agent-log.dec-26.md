@@ -251,3 +251,29 @@
   - Updated [src/pages/Login.tsx](src/pages/Login.tsx) so "Continue with Google", email/password submit, and "Forgot password?" route cleanly to `/login/activate?source=...&mode=...`.
   - Updated [src/App.tsx](src/App.tsx), [src/lib/site-paths.ts](src/lib/site-paths.ts), [src/lib/page-seo.ts](src/lib/page-seo.ts), [src/lib/constants.ts](src/lib/constants.ts), [public/.htaccess](public/.htaccess), and [src/lib/blog-data.ts](src/lib/blog-data.ts) (replaced stale `app.zaftys.com` reference link with `/login`).
 - **Verification:** `npx tsc --noEmit`, `npx eslint`, `node scripts/predeploy-check.mjs`, and `npx vite build` — all passed.
+
+---
+
+## [2026-12-10 18:45 IST] — Pricing Model Overhaul & `/pricing` Page Rebuild
+
+- **Mode:** Brainstorm → Code Implementation (`/pricing` + SEO/Schema) → Documentation Sync across `.md` suite
+- **What Changed (Pricing Update — 2026-12-10):**
+  - **Retired:** Legacy `₹25,000/year` annual toggle and `NAN-C Credit Packs` (`₹499 / ₹1,199 / ₹2,999`).
+  - **New Pricing Model (Locked 2026-12-10):**
+    1. **TranZfort Network — Always Free (`₹0` / 0% commission forever):** Post up to 20 loads/day with 2–30 day validity, free local NAN-C AI in the Android app, One-Push Overflow from ZAFTYS TMS.
+    2. **ZAFTYS TMS Solo — Free Forever (`₹0`, 1 user):** Single-user TMS free forever + **Unlimited Free Local Running NAN-C AI** (on-device LLM, ₹0 token burn, offline-ready), dispatch, A4/Thermal Print Studio LR/Bilty, fleet records, GST billing, One-Push TranZfort overflow. Direct CTA → `https://app.zaftys.com`.
+    3. **ZAFTYS TMS Team — `₹2,999/month` (5 seats):** 5 role-based operational seats + **Unlimited Local LLM + built-in Gemini Cloud AI + BYOK** (Bring Your Own Key). Zero per-trip commissions.
+    4. **ZAFTYS TMS Enterprise — Custom Pricing:** Multi-branch scale, custom seat blocks, ERP/Tally/Logistics API integrations, custom/private AI deployment, dedicated onboarding & SLA.
+    5. **Modular Add-Ons:** Kept Team & Fleet Scale (`₹399/seat/mo`, `₹799/mo` +25 trucks) and India Compliance & Comms (`WhatsApp ₹499`, `VAHAN ₹299`, `FASTag ₹499/mo`); removed AI Credit Packs.
+  - **Marketing Positioning Lock:** Double down across copy and SEO on **"Free TMS with Unlimited Free Local Running LLM."**
+- **Files Modified:**
+  - `src/pages/Pricing.tsx` — Rebuilt into 3-tier TMS grid (Solo Free / Team ₹2,999/mo / Enterprise Custom) + dedicated TranZfort Always-Free companion card + 2-column Add-Ons + rewritten FAQs.
+  - `src/lib/page-seo.ts` — Updated `pageSeo.pricing` title & meta description.
+  - `src/lib/schema.ts` — Updated `pricingSoftwareSchema` JSON-LD offers (`TranZfort ₹0`, `TMS Solo ₹0`, `TMS Team ₹2,999/mo`, `TMS Enterprise Custom`).
+  - `src/components/AgenticSurfacesBand.tsx` — Updated badge to `Free Solo & ₹2,999/mo Team`.
+  - Updated active `.md` blueprints, briefs, and checklists (`docs/marketing-copy-improvement.md`, `docs/page-copy-and-ia-blueprint.md`, `docs/review-improvement.md`, `docs/todo-dec-26.md`, `docs/new-sitemap.dec-26.md`, `docs/adsense-and-sponsor-monetization.md`, `docs/keywords-bank.md`, `docs/blogs/brief-tms-pricing-india-2026-3-year-tco.md`, `docs/blogs/brief-nan-c-offline-local-ai-logistics-privacy.md`).
+- **Checks Run:**
+  - `npx tsc --noEmit` — PASS (exit 0)
+  - `npm run build` (`generate-sitemap.mjs` + `vite build` + 126-route `prerender.mjs`) — PASS (exit 0)
+- **Next Recommended Action:**
+  - Roll out the 2026-12-10 pricing and **"Free TMS + Unlimited Free Local Running LLM"** messaging across the remaining site pages (`index.html`, Home, Nav, `/zaftys-tms`, `/nan-c`, `/documents`, `/use-cases`, `/login`, Zone B house banners, and TCO/NAN-C blog posts).

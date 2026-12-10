@@ -30,7 +30,7 @@ export const dualLedgerKpis: readonly BlogKpi[] = [
       "Locking final truck hire balance behind clean POD upload prevents shortage write-offs and missed detention recovery.",
   },
   {
-    value: "₹25,000/yr",
+    value: "₹0 · ₹2,999/mo",
     label: "ZAFTYS TMS dual-ledger cost",
     detail:
       "Flat org pricing (or ₹2,999/mo) for 5 seats with LR, Hire Challan, POD lock, and Tally Connector.",

@@ -5,6 +5,7 @@ import { LazyTmsScreensCarousel } from "@/components/LazyTmsScreensCarousel";
 import { CTAGroup } from "@/components/CTAGroup";
 import { MarketingEyebrow } from "@/components/marketing/MarketingChrome";
 import { homeCopy } from "@/lib/home-copy";
+import { externalLinks } from "@/lib/constants";
 import { paths } from "@/lib/site-paths";
 
 export function HomePlatformSection() {
@@ -51,10 +52,12 @@ export function HomePlatformSection() {
               </ul>
               <CTAGroup className="mt-6 justify-start">
                 <Button asChild variant="accent">
-                  <Link to={paths.technology.tms}>Explore ZAFTYS TMS</Link>
+                  <a href={externalLinks.app} target="_blank" rel="noopener noreferrer">
+                    Start Free TMS (1 User)
+                  </a>
                 </Button>
                 <Button asChild variant="outline-brand">
-                  <Link to={paths.pricing}>See ₹2,999/mo Pricing</Link>
+                  <Link to={paths.pricing}>See Free &amp; ₹2,999/mo Plans</Link>
                 </Button>
               </CTAGroup>
             </div>

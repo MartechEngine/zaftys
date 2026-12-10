@@ -100,8 +100,8 @@ const Login = () => {
                   Company admins and invited team seats sign in with activated ZAFTYS credentials.
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  Access is provisioned for verified transport organisations (5 seats included from
-                  ₹2,999/mo).
+                  Start free forever for 1 user with unlimited local NAN-C AI, or scale to 5 team
+                  seats with Gemini AI &amp; BYOK at ₹2,999/mo.
                 </p>
               </div>
 

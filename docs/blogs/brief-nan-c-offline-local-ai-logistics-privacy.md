@@ -5,6 +5,13 @@
 - **Category:** `technology` / `ai`
 - **Template:** `deep-research` (`DeepResearchBlogLayout`)
 
+> **PRICING & AI PACKAGING UPDATE (2026-12-10):** On **December 10, 2026**, ZAFTYS retired `NAN-C Credit Packs` (`₹499 / ₹1,199 / ₹2,999`) and `₹25,000/yr` pricing in favor of a zero-meter AI structure:
+> - **Free Single-User TMS (Solo — `₹0` Forever):** Includes **Unlimited Free Local Running NAN-C AI** (on-device LLM on 4–12GB RAM phones/PCs, ₹0 token burn, offline-ready).
+> - **Team (`₹2,999/mo`, 5 seats):** Includes **Unlimited Local LLM + built-in Gemini Cloud AI + BYOK** (Bring Your Own Key).
+> - **Enterprise (Custom):** Local LLM + Gemini + BYOK + custom/private AI deployment.
+> - **TranZfort App:** Always Free (`₹0`) with free local NAN-C AI built in.
+> - **Marketing Copy Lock:** Double down on **"Free TMS with Unlimited Free Local Running LLM."**
+
 ---
 
 ## 1. SEO & Meta Spec (Strict Hygiene)

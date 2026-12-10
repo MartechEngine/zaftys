@@ -3,11 +3,11 @@
 
 export const homeCopy = {
   hero: {
-    badge: "Asset-Backed 3PL · ₹2,999/mo Agentic TMS · 0% Commission Marketplace",
+    badge: "Free Single-User TMS · Unlimited Local NAN-C AI · Always-Free TranZfort",
     h1: ["Real Trucks.", "Real Logistics.", "Radical Transport Tech."],
     lead:
-      "We move heavy industrial freight across India. We also build the software that powers it: an Agentic TMS for ₹2,999/month, the zero-commission TranZfort marketplace, and offline-first NAN-C AI.",
-    tagline: "Owned Fleet First · One-Push Overflow · Zero Per-Trip TMS Commissions",
+      "We move heavy industrial freight across India and give transporters our software free: a single-user TMS with unlimited free local running NAN-C AI, the always-free TranZfort marketplace, and ₹2,999/mo Team plans (5 seats + Gemini + BYOK).",
+    tagline: "Free 1-User TMS + Unlimited Local LLM · Always-Free TranZfort · Zero Per-Trip Commissions",
     heroImageAlt: "ZAFTYS commercial trucks and transport technology platform across India",
   },
   operatingModel: {
@@ -26,17 +26,17 @@ export const homeCopy = {
     lead: "That operating model runs across heavy industrial verticals. Different cargo and truck class, same desk.",
   },
   platform: {
-    eyebrow: "ZAFTYS TMS · Live SaaS",
-    h2: "Enterprise Agentic TMS. ₹2,999/Month. Zero Per-Trip Commissions.",
-    lead: "Stop overpaying for bloated cloud ERP. ZAFTYS TMS gives your dispatch desk A4/Thermal LR & Bilty printing, GST billing, fleet maintenance, One-Push TranZfort overflow, and offline-ready NAN-C AI with 5 seats included.",
+    eyebrow: "ZAFTYS TMS · Free for 1 User + Unlimited Local AI",
+    h2: "Free Single-User TMS. Unlimited Local Running AI. Zero Commissions.",
+    lead: "Stop overpaying for bloated cloud ERP or metered AI tokens. Start free forever with 1-user ZAFTYS TMS and unlimited local running NAN-C AI—complete with A4/Thermal LR & Bilty printing, GST billing, fleet maintenance, and One-Push TranZfort overflow. Scale to 5 seats + Gemini + BYOK for ₹2,999/mo.",
     tms: {
-      badge: "ZAFTYS TMS · ₹2,999/mo (₹25,000/yr)",
+      badge: "Free for 1 User · ₹2,999/mo Team (5 Seats)",
       h3: "The exact system our Amravati desk dispatches on daily.",
-      lead: "Plan, dispatch, print 3-copy biltys, push overflow loads to TranZfort in one click, and run NAN-C locally on 4–12GB RAM phones or office hardware.",
+      lead: "Plan, dispatch, print 3-copy biltys, push overflow loads to TranZfort in one click, and run unlimited local NAN-C AI on 4–12GB RAM phones or office PCs at ₹0 token burn.",
       bullets: [
-        "₹2,999/mo or ₹25,000/yr (Save ~30%) with 5 seats included",
-        "Live One-Push Overflow: push open TMS loads to free TranZfort in 1 click",
-        "Offline-ready NAN-C AI + A4/Thermal Print Studio included",
+        "₹0 forever for 1 user + unlimited free local running NAN-C AI",
+        "₹2,999/mo Team: 5 seats + Local LLM + Gemini Cloud AI + BYOK",
+        "Live One-Push Overflow to always-free TranZfort + A4/Thermal Print Studio",
       ],
     },
   },
@@ -68,8 +68,8 @@ export const homeCopy = {
     },
   },
   finalCta: {
-    h2: "Move freight or upgrade your transport OS today.",
-    lead: "Start ZAFTYS TMS at ₹2,999/mo, post 20 free loads/day on TranZfort, or indent industrial capacity with our Amravati desk.",
+    h2: "Move freight or start your Free AI Transport OS today.",
+    lead: "Start free forever with single-user ZAFTYS TMS + unlimited local NAN-C AI, scale to 5 seats + Gemini + BYOK at ₹2,999/mo, or post 20 free loads/day on TranZfort.",
   },
 } as const;
 

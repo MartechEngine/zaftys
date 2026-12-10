@@ -51,13 +51,13 @@ export const useCaseList: readonly UseCaseDef[] = [
     shortTitle: "10–50 Truck Fleets",
     seoTitle: "TMS for 10-50 Truck Transporters India | ZAFTYS",
     seoDescription:
-      "Replace WhatsApp and Excel with ZAFTYS TMS at ₹2,999/mo: dispatch board, A4/Thermal LR/Bilty Print Studio, fleet maintenance, One-Push TranZfort overflow, and offline NAN-C.",
+      "Replace WhatsApp and Excel with free single-user ZAFTYS TMS + unlimited local NAN-C AI (or ₹2,999/mo Team for 5 seats + Gemini + BYOK): dispatch board, Print Studio, fleet care, and TranZfort overflow.",
     eyebrow: "Moving Off WhatsApp & Excel",
     summary:
       "Built for fleet owners and transport offices across hubs like Nagpur, Amravati, Raipur, Pune, and Indore who outgrew spreadsheets but refuse ₹25,000+/mo enterprise ERP bloat.",
     transformation: "Scattered WhatsApp groups & 45-day billing delays → 1 dispatch board, instant 3-copy LR, and same-week GST billing.",
     hubs: "Nagpur · Amravati · Raipur · Indore · Pune",
-    priceAnchor: "₹2,999/mo · 5 Seats + NAN-C",
+    priceAnchor: "Free for 1 User · ₹2,999/mo Team",
     stackPills: ["ZAFTYS TMS", "Print Studio", "Offline NAN-C", "One-Push TranZfort"],
     pains: [
       "Trip status, driver advances, and truck availability trapped in personal WhatsApp chats",
@@ -66,7 +66,7 @@ export const useCaseList: readonly UseCaseDef[] = [
       "Losing peak shipper indents when own trucks are busy because overflow takes too many calls",
     ],
     solutions: [
-      "Single dispatch board with 5 included operational seats at ₹2,999/mo (₹25,000/yr) — zero per-trip commissions",
+      "Start ₹0 forever for 1 user + unlimited local NAN-C AI, or upgrade to ₹2,999/mo Team (5 seats + Gemini + BYOK) — zero per-trip commissions",
       "A4 & Thermal 3-copy LR/Bilty Print Studio + public shipment tracking links for shippers",
       "Fleet compliance expiry alerts, maintenance work orders, and offline NAN-C POD OCR on 4–12GB RAM phones",
       "Live One-Push Overflow: push unallocated indents straight from ZAFTYS TMS to 0%-commission TranZfort",
@@ -94,7 +94,7 @@ export const useCaseList: readonly UseCaseDef[] = [
       },
     ],
     costBreakdown: {
-      zaftysLine: "₹2,999/mo (or ₹25,000/yr) · 5 seats · Print Studio · Local NAN-C + 1,000 OCR credits · TranZfort ₹0",
+      zaftysLine: "Free forever (1 user + unlimited local NAN-C) · ₹2,999/mo Team (5 seats + Gemini + BYOK) · TranZfort ₹0",
       legacyLine: "₹18,000–₹35,000/mo legacy ERP + per-truck fees + paid AI add-ons",
       highlight: "Save ₹1.8L–₹3.5L/year while cutting billing cycle time from 45 days to under 7 days.",
     },
@@ -115,10 +115,10 @@ export const useCaseList: readonly UseCaseDef[] = [
       },
       {
         question: "Are there any per-truck or per-trip fees as my fleet grows?",
-        answer: "Zero per-trip commissions. Your flat ₹2,999/mo plan includes 5 seats and NAN-C; you only add extra seats (₹399/mo) or +25 truck fleet blocks (₹799/mo) when you scale.",
+        answer: "Zero per-trip commissions. Single-user TMS + unlimited local NAN-C AI is ₹0 forever; the ₹2,999/mo Team plan includes 5 seats + Gemini + BYOK, with extra seats at ₹399/mo or +25 truck fleet blocks at ₹799/mo when you scale.",
       },
     ],
-    primaryCta: { label: "See ₹2,999/mo Pricing", to: paths.pricing },
+    primaryCta: { label: "See Free & ₹2,999/mo Pricing", to: paths.pricing },
     secondaryCta: { label: "Book 15-Min Live Demo", to: `${paths.contact}?intent=demo&useCase=sme-transporters` },
   },
   {
@@ -211,7 +211,7 @@ export const useCaseList: readonly UseCaseDef[] = [
       "Run contracted shipper indents inside ZAFTYS TMS and push peak overflow straight to the 0%-commission TranZfort marketplace in one click — without losing trip visibility or margin.",
     transformation: "10–24% middleman margin leakage & double data entry → 1-click overflow push to 0%-commission TranZfort with verified truckers.",
     hubs: "Pan-India Industrial & Port Corridors",
-    priceAnchor: "₹2,999/mo TMS + 0% TranZfort",
+    priceAnchor: "Free 1-User TMS + Always-Free TranZfort",
     stackPills: ["One-Push Overflow", "TranZfort (0%)", "20 Free Loads/Day", "VAHAN & FASTag Add-ons"],
     pains: [
       "Unverified trucks from random WhatsApp groups risking fake-truck (farzi gaadi) fraud",
@@ -248,7 +248,7 @@ export const useCaseList: readonly UseCaseDef[] = [
       },
     ],
     costBreakdown: {
-      zaftysLine: "₹0 commission on TranZfort (20 loads/day free) + ₹2,999/mo ZAFTYS TMS for full dispatch & billing",
+      zaftysLine: "₹0 commission on TranZfort (always free) + Free 1-user ZAFTYS TMS (or ₹2,999/mo Team for 5 seats)",
       legacyLine: "10–24% brokerage leakage per trip + paid load-board memberships",
       highlight: "Saving just 5% margin on two ₹40,000 FTL loads pays for an entire month of ZAFTYS TMS.",
     },
@@ -288,7 +288,7 @@ export const useCaseList: readonly UseCaseDef[] = [
       "Designed for high-volume dispatch and accounts desks where every handwritten bilty error, missing POD, or GST mismatch delays shipper payments by weeks.",
     transformation: "Carbon bilty books & manual invoice re-entry → Branded A4/Thermal 3-copy Print Studio + NAN-C OCR + 1-click GST billing.",
     hubs: "Bhiwandi · Surat · Ahmedabad · Ludhiana · Jaipur",
-    priceAnchor: "Free LR Maker → ₹2,999/mo Print Studio",
+    priceAnchor: "Free 1-User Print Studio · ₹2,999/mo Team",
     stackPills: ["A4 & Thermal Print Studio", "NAN-C POD OCR", "GST 5% RCM / 18% FCM", "Free LR Maker"],
     pains: [
       "Handwritten biltys with arithmetic errors and missing CGST Rule 54 declarations",
@@ -298,7 +298,7 @@ export const useCaseList: readonly UseCaseDef[] = [
     ],
     solutions: [
       "Branded 3-copy A4 & Thermal LR/Bilty Print Studio linked directly to trip & party records",
-      "NAN-C OCR extracts consignor, LR number, weight, and POD remarks with human approval (1,000 credits/mo included)",
+      "Unlimited free local NAN-C AI extracts consignor, LR number, weight, and POD remarks with human approval (+ Gemini & BYOK on Team)",
       "Built-in Paid / To-Pay / TBB, HSN 996511, 5% RCM vs 18% Forward Charge, and TDS 194C workflows",
       "Free no-login LR / Bilty PDF & PNG Maker available right now for instant testing",
     ],
@@ -325,7 +325,7 @@ export const useCaseList: readonly UseCaseDef[] = [
       },
     ],
     costBreakdown: {
-      zaftysLine: "₹0 for Free Online LR Maker · ₹2,999/mo for full Print Studio + NAN-C OCR (1,000 credits/mo) + GST Billing",
+      zaftysLine: "₹0 Free Online LR Maker · ₹0 Free 1-User TMS Print Studio + Local NAN-C · ₹2,999/mo Team (5 seats + Gemini + BYOK)",
       legacyLine: "₹15,000+/mo billing software + separate OCR tool + manual clerk overtime",
       highlight: "Eliminate double data entry and get shipper invoices approved on the first submission.",
     },
@@ -341,7 +341,7 @@ export const useCaseList: readonly UseCaseDef[] = [
     ],
     faqs: [
       {
-        question: "Can I test ZAFTYS bilty formatting before buying the ₹2,999/mo plan?",
+        question: "Can I test ZAFTYS bilty formatting before moving to the Team plan?",
         answer: "Yes — open our Free Online LR / Bilty Maker (/free-tools/lr-bilty-generator) with zero login to generate 3-copy A4 and 2-up Half-A4 PDFs or PNGs right in your browser.",
       },
       {
@@ -518,7 +518,7 @@ export const stackComparisonRows = [
   {
     profile: "SME Fleet / Broker Office (10–50 Trucks)",
     recommended: "ZAFTYS TMS + NAN-C + TranZfort",
-    price: "₹2,999/mo (₹25,000/yr · 5 Seats)",
+    price: "Free (1 User) · ₹2,999/mo (5 Seats)",
     highlights: "Dispatch board, A4/Thermal Print Studio, live One-Push Overflow, offline NAN-C (4–12GB RAM)",
     ctaLabel: "See TMS Pricing",
     ctaTo: paths.pricing,

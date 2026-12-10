@@ -12,7 +12,7 @@
 
 | Zone | Exact Route Prefixes | Ad Policy | Allowed Monetization |
 | :--- | :--- | :--- | :--- |
-| **Zone A (Commercial & Trust)** | `/`, `/zaftys-tms*`, `/documents`, `/nancy-ai`, `/pricing`, `/network*`, `/use-cases*`, `/industries*`, `/logistics*`, `/fleet`, `/about`, `/contact`, `/partner`, `/careers`, `/security`, `/login`, `/privacy`, `/terms`, `/cookies`, `/legal-notice` | **100% AD-FREE** (Zero AdSense scripts or sponsor banners) | Direct SaaS demos (`₹2,999/mo`), TranZfort signups, Freight Desk quotes |
+| **Zone A (Commercial & Trust)** | `/`, `/zaftys-tms*`, `/documents`, `/nan-c`, `/pricing`, `/network*`, `/use-cases*`, `/industries*`, `/logistics*`, `/fleet`, `/about`, `/contact`, `/partner`, `/careers`, `/security`, `/login`, `/privacy`, `/terms`, `/cookies`, `/legal-notice` | **100% AD-FREE** (Zero AdSense scripts or sponsor banners) | Free Solo TMS (`₹0` + Unlimited Local AI) signups, Team (`₹2,999/mo`, 5 seats + Local LLM + Gemini + BYOK) demos, Enterprise inquiries, Always-Free TranZfort signups, Freight Desk quotes *(Pricing updated 2026-12-10)* |
 | **Zone B (Traffic & Utility Engine)** | `/resources`, `/free-tools`, `/free-tools/*` (8 Free Tools), `/blog`, `/blog/*` (27+ Guides), `/reports`, `/reports/*` | **Manual `SmartAdSlot` Only** (AdSense fallback + Direct B2B Sponsor override) | Google AdSense + Direct B2B Sponsor retainers + ZAFTYS funnel CTAs |
 
 **Hard Engineering Rule:** Never load Google AdSense `<script>` globally on Zone A routes if avoidable, or strictly gate `<SmartAdSlot />` rendering to Zone B layouts only.

@@ -55,7 +55,7 @@ https://zaftys.com/
 │   ├── /zaftys-tms/apis
 │   ├── /documents                       Print Studio (LR/Bilty/GR)
 │   ├── /nancy-ai                        Nancy AI (replaces /intelligence/ai)
-│   ├── /pricing                         TMS ₹2,999 + TranZfort ₹0 (+ #ai-packs)
+│   ├── /pricing                         Free Single-User TMS + Unlimited Local AI · ₹2,999/mo Team (5 seats + Gemini + BYOK) · Custom Enterprise · TranZfort ₹0 (Updated 2026-12-10; ₹25k/yr & #ai-packs retired)
 │   ├── /use-cases                       Hub
 │   │   ├── /use-cases/sme-transporters
 │   │   ├── /use-cases/multi-branch-dispatch

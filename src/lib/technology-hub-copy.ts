@@ -8,9 +8,9 @@ import { paths } from "@/lib/site-paths";
 
 export const technologyHubCopy = {
   hero: {
-    badge: "ZAFTYS TMS · Live · ₹2,999/mo (5 Seats + NAN-C)",
-    h1: "Enterprise Agentic TMS. ₹2,999/Month. Zero Per-Trip Commissions.",
-    lead: "Stop overpaying for cloud software. ZAFTYS TMS gives your dispatch desk full control: A4/Thermal LR and Bilty printing, GST billing, fleet registries, One-Push Overflow to the free TranZfort marketplace, and offline-ready NAN-C AI (₹25,000/yr).",
+    badge: "ZAFTYS TMS · Free for 1 User + Unlimited Local AI",
+    h1: "Free Single-User TMS. Unlimited Local Running AI.",
+    lead: "Start free forever with single-user ZAFTYS TMS and unlimited free local running NAN-C AI: A4/Thermal LR and Bilty printing, GST billing, fleet registries, and One-Push Overflow to always-free TranZfort. Scale to 5 seats + Gemini + BYOK at ₹2,999/mo.",
   },
   intro: {
     eyebrow: "What it is",
@@ -18,16 +18,16 @@ export const technologyHubCopy = {
     lead: "Peers sell generic TMS suites. We ship the stack that already runs plant windows, weighbridge loops, Own vs Network labeling, One-Push TranZfort overflow, and ePOD close-out on corridors ZAFTYS executes.",
     pillars: [
       {
-        title: "₹2,999/mo · 5 seats included",
-        body: "Flat org pricing (₹25,000/year). Zero per-trip commissions. A4/Thermal Print Studio LR/Bilty, GST billing, and NAN-C included.",
+        title: "Free for 1 user · ₹2,999/mo Team",
+        body: "₹0 forever for 1 user with unlimited local NAN-C AI. Scale to 5 seats + Gemini Cloud AI + BYOK at ₹2,999/mo, or custom Enterprise.",
       },
       {
         title: "One-Push TranZfort Overflow",
-        body: "Don't do data entry twice. Push open TMS loads directly to the 0%-commission TranZfort marketplace with one click.",
+        body: "Don't do data entry twice. Push open TMS loads directly to the always-free, 0%-commission TranZfort marketplace with one click.",
       },
       {
-        title: "Offline-Ready NAN-C AI",
-        body: "Runs locally on 4–12GB RAM phones & office hardware with ₹0 token burn, plus 1,000 monthly managed OCR credits.",
+        title: "Unlimited Free Local NAN-C AI",
+        body: "Runs locally on 4–12GB RAM phones & office hardware with ₹0 token burn forever. Unlock Gemini Cloud AI & BYOK on the Team plan.",
       },
       {
         title: "Built for Indian gates",
@@ -68,7 +68,7 @@ export const technologyHubCopy = {
       imageAlt: "ZAFTYS TMS Command Center with operational KPIs",
       caption: "Command Center · ZAFTYS TMS",
       cta: { label: "Sign in / Request access", path: paths.login },
-      secondaryCta: { label: "View pricing (₹2,999/mo)", path: paths.pricing },
+      secondaryCta: { label: "View pricing (Free & ₹2,999/mo)", path: paths.pricing },
     },
     {
       id: "tracking",

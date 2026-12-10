@@ -10,22 +10,23 @@ import { pageSeo } from "@/lib/page-seo";
 import { paths } from "@/lib/site-paths";
 import { breadcrumbSchema, faqSchema, nanCSoftwareSchema } from "@/lib/schema";
 import { trackEvent } from "@/lib/analytics";
+import { externalLinks } from "@/lib/constants";
 
 const nanCFaqs = [
   {
-    question: "Is NAN-C free in TranZfort and ZAFTYS TMS?",
+    question: "Is NAN-C really unlimited and free in single-user ZAFTYS TMS and TranZfort?",
     answer:
-      "Yes. Local NAN-C AI runs free on-device inside both the TranZfort app (for suppliers and truckers) and ZAFTYS TMS on 4–12GB RAM Android phones and office hardware with Low/Medium/High compute modes and ₹0 token burn. ZAFTYS TMS organizations (₹2,999/mo or ₹25,000/yr for 5 seats) also include 1,000 monthly managed cloud AI credits, document OCR, human-in-the-loop approvals, and BYOK support.",
+      "Yes. Unlimited free local running NAN-C AI is built into both single-user ZAFTYS TMS (₹0 forever) and the always-free TranZfort app. It runs on 4–12GB RAM Android phones and office hardware with Low/Medium/High compute modes and ₹0 token burn. On the ₹2,999/mo Team plan (5 seats), you also unlock built-in Gemini Cloud AI and BYOK support.",
   },
   {
     question: "Does NAN-C work offline in highway dead zones?",
     answer:
-      "Yes. Indian highways have dead zones where cloud-only AI fails. NAN-C runs locally on 4GB to 12GB RAM phones and office hardware so fast lookups and operational Q&A keep running at ₹0 metered token burn.",
+      "Yes. Indian highways have dead zones where cloud-only AI fails. NAN-C runs locally on 4GB to 12GB RAM phones and office hardware so fast lookups and operational Q&A keep running unlimited at ₹0 metered token burn.",
   },
   {
-    question: "Does ZAFTYS TMS stop working if my managed AI credits run out?",
+    question: "Are there any AI credit packs or token limits on ZAFTYS TMS?",
     answer:
-      "Never. Execution continuity is guaranteed—dispatch, Print Studio, fleet maintenance, tracking, and billing remain 100% operational. You can continue on local NAN-C at ₹0 burn, connect your own API key (BYOK), or add an optional credit pack starting at ₹499.",
+      "No. Local NAN-C AI is unlimited and free forever, and core TMS workflows (dispatch, Print Studio, fleet maintenance, tracking, and billing) never lock. On the ₹2,999/mo Team plan, you get built-in Gemini Cloud AI plus Bring Your Own Key (BYOK) for full cost control.",
   },
   {
     question: "Can NAN-C edit my trips or invoices without permission?",
@@ -56,29 +57,31 @@ export default function NanC() {
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>
               <Badge variant="outline" className="mb-4 border-silver/40 text-silver">
-                NAN-C · Local &amp; Offline-First Copilot · Shipped in ZAFTYS TMS
+                NAN-C · Unlimited Free Local LLM · Included in Free 1-User TMS
               </Badge>
               <h1 className="font-heading text-3xl font-bold leading-tight md:text-5xl">
-                NAN-C: The Logistics AI Copilot That Doesn't Need 5G.
+                NAN-C: Unlimited Free Local Running Logistics AI.
               </h1>
               <p className="mt-5 text-base leading-relaxed text-slate-300 md:text-lg">
-                Indian highways have dead zones. Cloud AI fails when the signal drops. NAN-C is a local small-LLM built to run directly on 4GB to 12GB RAM phones and office hardware with Low/Medium/High compute modes and ₹0 token burn—backed by 1,000 monthly managed credits for deep Bilty/POD OCR.
+                Indian highways have dead zones and cloud AI tokens get expensive. NAN-C is a local small-LLM built to run directly on 4GB to 12GB RAM phones and office hardware—unlimited and free forever inside single-user ZAFTYS TMS, with Gemini Cloud AI and BYOK on the ₹2,999/mo Team plan.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Button asChild variant="on-dark" size="lg" className="font-semibold">
-                  <Link
-                    to={`${paths.contact}?intent=demo&topic=nan-c`}
-                    onClick={() => trackEvent("ai_page_cta_click", { intent: "demo" })}
+                  <a
+                    href={externalLinks.app}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent("ai_page_cta_click", { intent: "start_free" })}
                   >
-                    See NAN-C in Action <ArrowRight size={16} className="ml-2" />
-                  </Link>
+                    Start Free TMS + Local NAN-C <ArrowRight size={16} className="ml-2" />
+                  </a>
                 </Button>
                 <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
                   <Link
-                    to={`${paths.pricing}#ai-packs`}
+                    to={paths.pricing}
                     onClick={() => trackEvent("ai_page_cta_click", { intent: "pricing" })}
                   >
-                    View AI Credit Packs (from ₹499)
+                    Compare Free Solo &amp; ₹2,999/mo Team
                   </Link>
                 </Button>
               </div>
@@ -97,7 +100,7 @@ export default function NanC() {
         <div className="container mx-auto container-padding max-w-6xl">
           <AgentChatMediaPair
             heading="Run the TMS from chat — 4–12GB RAM phones and office desktops"
-            subcopy="Same offline-ready NAN-C workflow on both surfaces: ask in plain language, review exceptions, then confirm before anything writes. Local Low/Medium/High compute, managed OCR credits, or BYOK."
+            subcopy="Same offline-ready NAN-C workflow on both surfaces: ask in plain language, review exceptions, then confirm before anything writes. Unlimited free local compute, built-in Gemini Cloud AI, or BYOK."
           />
         </div>
       </section>
@@ -109,7 +112,7 @@ export default function NanC() {
               Adjustable Compute Modes (Low / Medium / High) + 3-Mode AI Economics
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground">
-              Adjust NAN-C's compute mode based on your device RAM (4GB to 12GB). Get fast lookups and operational Q&amp;A with ₹0 token burn on local hardware, or use managed premium credits for deep Bilty/POD OCR.
+              Adjust NAN-C's compute mode based on your device RAM (4GB to 12GB). Run unlimited local Q&amp;A at ₹0 forever on Free Solo TMS, or combine Local LLM + Gemini Cloud AI + BYOK on the ₹2,999/mo Team plan.
             </p>
           </div>
 
@@ -128,11 +131,11 @@ export default function NanC() {
             <Card className="border-2 border-primary bg-white shadow-sm">
               <CardHeader>
                 <Sparkles className="mb-2 text-primary" size={24} />
-                <Badge className="mb-2 w-fit bg-primary text-white">Included in ₹2,999/mo TMS</Badge>
-                <CardTitle className="text-lg text-navy">2. Managed Premium Credits</CardTitle>
+                <Badge className="mb-2 w-fit bg-primary text-white">Included in ₹2,999/mo Team</Badge>
+                <CardTitle className="text-lg text-navy">2. Built-in Gemini Cloud AI</CardTitle>
               </CardHeader>
               <CardContent className="text-sm leading-relaxed text-muted-foreground">
-                50 credits/day & 1,000 credits/month included for Bilty/POD OCR and structured summaries. Optional packs: S (₹499), M (₹1,199), L (₹2,999).
+                Included in the 5-seat ₹2,999/mo Team plan for heavy Bilty/POD OCR, structured multi-document extraction, and deeper cloud dispatch reasoning.
               </CardContent>
             </Card>
 
@@ -173,7 +176,7 @@ export default function NanC() {
               </CardHeader>
               <CardContent className="space-y-3 text-sm text-navy/80">
                 <p>
-                  <strong>Zero-Lock Guarantee:</strong> Core TMS tools never lock when premium AI credits reach zero.
+                  <strong>Zero-Meter Guarantee:</strong> Local NAN-C AI is unlimited and free forever, and core TMS tools never lock behind token paywalls.
                 </p>
                 <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950">
                   <Badge variant="outline" className="mb-1 border-amber-400 text-amber-900">

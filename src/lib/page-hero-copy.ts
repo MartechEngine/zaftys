@@ -15,9 +15,9 @@ export const pageHeroCopy = {
     lead: "Owned fleet when we have the truck. Verified partner capacity when the lane needs more. TranZfort extends the network digitally at 0% commission.",
   },
   technologyHub: {
-    badge: "ZAFTYS TMS · Live · ₹2,999/mo (5 Seats + NAN-C)",
-    h1: "Enterprise Agentic TMS. ₹2,999/Month. Zero Per-Trip Commissions.",
-    lead: "Stop overpaying for cloud software. ZAFTYS TMS gives your dispatch desk A4/Thermal LR & Bilty printing, GST billing, fleet registries, live One-Push Overflow to TranZfort, and offline-ready NAN-C AI (₹25,000/yr).",
+    badge: "ZAFTYS TMS · Free for 1 User + Unlimited Local AI",
+    h1: "Free Single-User TMS. Unlimited Local Running AI.",
+    lead: "Start free forever with 1-user ZAFTYS TMS and unlimited local running NAN-C AI: A4/Thermal LR & Bilty printing, GST billing, fleet registries, and live One-Push Overflow to TranZfort. Scale to 5 seats + Gemini + BYOK at ₹2,999/mo.",
   },
   intelligenceHub: {
     badge: "Logistics Intelligence",
@@ -41,9 +41,9 @@ export const pageHeroCopy = {
     lead: "Stop losing 10-24% on hidden brokerage margins. Post 20 loads a day for free directly to the TranZfort network with 2 to 30-day validity, zero hidden fees, and zero forced memberships.",
   },
   technology: {
-    badge: "ZAFTYS TMS · Live · ₹2,999/mo (5 Seats + NAN-C)",
-    h1: "Enterprise Agentic TMS. ₹2,999/Month. Zero Per-Trip Commissions.",
-    lead: "Stop overpaying for cloud software. ZAFTYS TMS gives your dispatch desk A4/Thermal LR & Bilty printing, GST billing, fleet registries, live One-Push Overflow to TranZfort, and offline-ready NAN-C AI (₹25,000/yr).",
+    badge: "ZAFTYS TMS · Free for 1 User + Unlimited Local AI",
+    h1: "Free Single-User TMS. Unlimited Local Running AI.",
+    lead: "Start free forever with 1-user ZAFTYS TMS and unlimited local running NAN-C AI: A4/Thermal LR & Bilty printing, GST billing, fleet registries, and live One-Push Overflow to TranZfort. Scale to 5 seats + Gemini + BYOK at ₹2,999/mo.",
   },
   industries: {
     badge: "Built for industrial freight",

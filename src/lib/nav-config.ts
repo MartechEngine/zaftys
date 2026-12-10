@@ -35,9 +35,9 @@ export const headerNav: readonly HeaderNavEntry[] = [
     label: "Tech Stack",
     hubPath: paths.technology.tms,
     items: [
-      { name: "ZAFTYS TMS (₹2,999/mo)", path: paths.technology.tms },
-      { name: "TranZfort Marketplace (0%)", path: paths.network.tranzfort },
-      { name: "NAN-C (Offline AI)", path: paths.nanC },
+      { name: "ZAFTYS TMS (Free for 1 User)", path: paths.technology.tms },
+      { name: "TranZfort Marketplace (Always Free)", path: paths.network.tranzfort },
+      { name: "NAN-C (Unlimited Free Local AI)", path: paths.nanC },
       { name: "Free Tools (No Login)", path: paths.freeTools },
       { name: "Global EXIM Tools", path: paths.globalTools },
       { name: "Documents & Print Studio", path: paths.documents },

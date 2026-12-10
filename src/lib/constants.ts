@@ -426,10 +426,10 @@ export const networkHighlights = [
 
 /** Qualitative & pricing trust strip - verified labels */
 export const homeTrustStrip = [
-  { label: "₹2,999/mo", sublabel: "Agentic TMS · 5 Seats" },
-  { label: "0% Commission", sublabel: "TranZfort · 20 Loads/Day" },
-  { label: "4–12GB RAM AI", sublabel: "Offline-Ready NAN-C" },
-  { label: "Own Fleet First", sublabel: "Labeled Network Overflow" },
+  { label: "₹0 Forever", sublabel: "Free 1-User TMS + Local AI" },
+  { label: "₹2,999/mo", sublabel: "5 Seats · Gemini + BYOK" },
+  { label: "Unlimited Local AI", sublabel: "Offline NAN-C · ₹0 Burn" },
+  { label: "0% Commission", sublabel: "TranZfort · Always Free" },
   { label: "Print Studio", sublabel: "A4 / Thermal LR & Bilty" },
-  { label: "60+ Years", sublabel: "Trucking Heritage" },
+  { label: "Own Fleet First", sublabel: "Labeled Network Overflow" },
 ] as const;

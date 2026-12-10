@@ -9,9 +9,9 @@ export const nanCAiFaqs: readonly BlogFaq[] = [
       "Yes. ZAFTYS's NAN-C local small-LLM baseline is engineered to run on everyday 4GB-12GB RAM office hardware for structured dispatch prep and local document workflows without requiring expensive cloud GPUs.",
   },
   {
-    question: "What happens in ZAFTYS TMS if my AI credits run out?",
+    question: "Are there any AI token limits or credit packs in ZAFTYS TMS?",
     answer:
-      "Nothing breaks. Under the Pricing Fairness Guarantee, core dispatch, LR printing, trip ledgers, and ePOD remain 100% operational at zero AI credits, and you can also plug in your own API key (BYOK).",
+      "No. Local NAN-C AI is unlimited and free forever inside single-user ZAFTYS TMS (₹0), and core dispatch, LR printing, trip ledgers, and ePOD remain 100% operational. On the ₹2,999/mo Team plan (5 seats), you also get built-in Gemini Cloud AI and Bring Your Own Key (BYOK).",
   },
   {
     question: "Why should Indian transporters avoid uploading rate cards to public cloud AI?",
@@ -30,7 +30,7 @@ export const nanCAiSections: readonly BlogSection[] = [
     heading: "Why cloud-only AI fails at Indian transport nagars & weighbridges",
     paragraphs: [
       "Most 'AI for logistics' pitches assume continuous fiber internet, unlimited SaaS budgets, and shippers happy to stream their confidential customer rate cards to external servers. Walk into a real Indian Transport Nagar or a remote factory weighbridge and all three assumptions break: 4G drops mid-shift, per-token OCR bills spike in peak season, and no agency wants its party freight margins sitting on third-party AI logs.",
-      "That is why ZAFTYS built **NAN-C** ([/nan-c](/nan-c)) around a local-first architecture: a lightweight small-LLM baseline running on everyday **4GB-12GB RAM** hardware, paired with optional managed credits and **BYOK (Bring Your Own Key)**.",
+      "That is why ZAFTYS built **NAN-C** ([/nan-c](/nan-c)) around a local-first architecture: an unlimited free local running small-LLM on everyday **4GB-12GB RAM** hardware inside free single-user ZAFTYS TMS, paired with built-in **Gemini Cloud AI** and **BYOK (Bring Your Own Key)** on the ₹2,999/mo Team plan.",
     ],
     exhibits: nanCAiExhibits["Why cloud-only AI fails at Indian transport nagars & weighbridges"],
   },

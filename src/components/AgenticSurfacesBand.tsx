@@ -57,7 +57,7 @@ export function AgenticSurfacesBand() {
       <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 text-center">
           <Badge variant="outline" className="mb-3 border-navy/25 bg-white text-navy">
-            <Sparkles size={12} className="mr-1.5" /> Agentic Transport OS · Included in ₹2,999/mo Plan
+            <Sparkles size={12} className="mr-1.5" /> Agentic Transport OS · Free Solo &amp; ₹2,999/mo Team
           </Badge>
           <h2 className="font-heading text-2xl font-bold tracking-tight text-navy md:text-3xl">
             One Agentic TMS. Cloud SaaS, Desktop App & Mobile.

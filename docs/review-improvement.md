@@ -8,7 +8,13 @@
 **Primary Geography:** India (90%+ of current organic clicks; Old Town, Badnera, Amravati, 444701, Maharashtra ops desk)  
 **Legal & Brand Entity Lock (Updated Dec 2026 — see [`brand-entity-and-legal-name-plan.md`](./brand-entity-and-legal-name-plan.md)):** Public brand & trademark target = **`ZAFTYS`** (bare brand — NEVER dilute `<title>`, `<h1>`, or `Organization.name` with the full corporate name) | Registered legal entity = **`ZAFTYS LOGISTICS SOLUTIONS PVT LTD`** (`ZAFTYS Logistics Solutions Pvt Ltd` in footer/legal/schema `legalName`) | All `<title>` tags end with `| ZAFTYS`.
 
-> **Governance & Precedence (Dec 2026 Lock):**
+> **Governance & Precedence (Dec 2026 Lock — Pricing Updated 2026-12-10):**
+> - **Pricing Model Lock (`2026-12-10` — Supersedes earlier `₹2,999/mo or ₹25,000/yr` + AI Credit Packs pricing in this doc):**
+>   - **TranZfort:** Always Free (`₹0` / 0% commission forever).
+>   - **ZAFTYS TMS Solo (Free Forever):** `₹0` — 1 user (single user) + **Unlimited Free Local Running NAN-C AI** (on-device LLM, ₹0 token burn). Direct CTA → `https://app.zaftys.com`.
+>   - **ZAFTYS TMS Team:** `₹2,999/month` — 5 seats + Unlimited Local LLM + built-in **Gemini Cloud AI** + **BYOK** (Bring Your Own Key). *(`₹25,000/yr` annual plan and `NAN-C Credit Packs` retired.)*
+>   - **ZAFTYS TMS Enterprise:** Custom pricing for multi-branch fleets, ERP/API integrations, and custom/private AI deployment.
+>   - **Marketing Copy Lock:** Double down on **"Free TMS with Unlimited Free Local Running LLM."**
 > - **Supersedes:** Aug 2026 Logistics-first Home Hero & 6-item Nav lock in `docs/rewamp.md` (pivots Home to Dual-Door Transport OS SaaS + Freight Desk and streamlines top nav to 5 pillars + `Login` + `Book Demo`), and supersedes *"Do not fill gutters with ads"* in `docs/blog-report-layout-design.md` §3.2 **strictly for Zone B** (`/blog/*`, `/resources/*`).
 > - **Preserves (HARD LOCKS):**
 >   1. `docs/SEO-improvement-22-8-26.md` HARD LOCK — keep all 5 rich `/logistics/*` service leaves (`3pl-transportation`, `contract-logistics`, `dedicated-fleet`, `industrial-freight`, `container-transportation`) indexable; never 301-retire them.
