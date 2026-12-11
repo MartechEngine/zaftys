@@ -90,7 +90,10 @@ jobs:
           ZAFTS_SECRETS_OUT: secrets-deploy/zaftys-secrets.php
         run: |
           mkdir -p secrets-deploy
-          rm -rf dist/config
+          # Remove only secrets from dist, preserve dist/config/migrations/
+          rm -f dist/config/zaftys-secrets*.php
+          mkdir -p dist/config/migrations
+          cp -r public/config/migrations/* dist/config/migrations/ 2>/dev/null || true
           node scripts/generate-zaftys-secrets.mjs
 
       - name: Package build into zip & create extractor
@@ -146,21 +149,20 @@ jobs:
               raw_server, port_str = raw_server.split(':', 1)
               port = int(port_str)
 
-          # Force IPv4 resolution
           ipv4 = socket.gethostbyname(raw_server)
-          print(f"Connecting strictly over IPv4 to {raw_server} [{ipv4}]:{port}...")
+          print(f"Connecting to {raw_server} [{ipv4}]:{port}...")
 
           ftp = ftplib.FTP()
           ftp.connect(ipv4, port, timeout=60)
           ftp.login(os.environ['FTP_USERNAME'], os.environ['FTP_PASSWORD'])
           ftp.set_pasv(True)
-          print("Logged in successfully! Current directory:", ftp.pwd())
+          print("Logged in. Directory:", ftp.pwd())
 
           target_path = os.environ.get('FTP_PATH', '').strip('/')
           if target_path and not ftp.pwd().rstrip('/').endswith(target_path):
               try:
                   ftp.cwd(target_path)
-                  print(f"Changed directory to: {ftp.pwd()}")
+                  print(f"Changed to: {ftp.pwd()}")
               except Exception as e:
                   print(f"Notice: cwd('{target_path}') skipped ({e}), staying in {ftp.pwd()}")
 
@@ -247,13 +249,14 @@ jobs:
           fi
           for attempt in 1 2 3 4 5 6; do
             echo "Migration attempt ${attempt}"
-            if curl -fsS -X POST "${SITE_URL}/api/migrate.php" \
+            if response=$(curl -fsS -X POST "${SITE_URL}/api/migrate.php" \
               -H "X-Zaftys-Migrate-Token: ${MIGRATE_TOKEN}" \
-              -H "Content-Type: application/json"; then
-              echo
-              echo "Migration succeeded"
+              -H "Content-Type: application/json"); then
+              echo "Migration output: $response"
+              echo "Migration succeeded!"
               exit 0
             fi
+            echo "Attempt ${attempt} returned error, retrying in 8s..."
             sleep 8
           done
           echo "Migration failed after retries"
