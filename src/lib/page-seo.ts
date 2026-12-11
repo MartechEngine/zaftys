@@ -1,4 +1,4 @@
-/** Page titles & meta descriptions - titles end with `| ZAFTYS` for bare-brand entity strength. */
+﻿/** Page titles & meta descriptions - titles end with `| ZAFTYS` for bare-brand entity strength. */
 import { COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 
 export const pageSeo = {
@@ -123,9 +123,9 @@ export const pageSeo = {
       "ZAFTYS Resources hub: open free no-login logistics calculators, operations blogs, and institutional market reports for Indian freight teams.",
   },
   freeTools: {
-    title: "Free Logistics Tools & Calculators India | ZAFTYS",
+    title: "Free Logistics Tools & Calculators: India & Global | ZAFTYS",
     description:
-      "Free no-login Indian logistics tools: Online LR/Bilty PDF Maker, 32ft SXL/MXL Load Calculator, Axle GVW Checker, Diesel Escalation & Freight Rate Calculators.",
+      "Free logistics tools: LR/Bilty maker, truck load, freight rate and trip profit calculators, CBM & DIM weight, container loading, LCL vs FCL, commercial invoice and packing list generators.",
   },
   reports: {
     title: "Market Reports | Global Logistics & Digital Freight | ZAFTYS",
@@ -153,3 +153,4 @@ export const pageSeo = {
       "How SME transporters, multi-branch offices, brokers, and bilty desks replace WhatsApp/Excel with ZAFTYS TMS and TranZfort.",
   },
 } as const;
+

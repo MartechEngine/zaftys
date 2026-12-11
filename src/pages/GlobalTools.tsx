@@ -91,6 +91,7 @@ const GlobalTools = () => {
         </CTAGroup>
       </PageHero>
 
+      <section className="border-b border-border bg-amber-50 py-3 text-center text-sm"><Link to={paths.freeTools} className="font-semibold text-primary hover:underline">See all 14 free logistics tools in the consolidated directory at /free-tools →</Link></section>
       <section className="border-b border-border bg-surface py-4">
         <div className="container mx-auto container-padding max-w-6xl">
           <div className="flex flex-wrap items-center justify-between gap-3">

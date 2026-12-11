@@ -57,7 +57,7 @@ const flowSteps = [
 
 const networkBenefits = [
   { title: "20 free loads/day (2–30 day validity)", desc: "Post up to 20 loads every day with 2 to 30-day validity. No listing fees, no search fees, and no forced memberships." },
-  { title: "0% commission: keep 10–24% margin", desc: "Stop losing 10-24% on hidden brokerage margins. Connect directly with verified shippers and truck owners." },
+  { title: "Free marketplace access", desc: "A free marketplace for suppliers and truckers: connect directly with counterparties and agree freight rates and payment conditions between yourselves." },
   { title: "In-app chat + load card preview", desc: "Route, weight, and rate details stay pinned inside chat, no scattered WhatsApp screenshots." },
   { title: "Verified truckers & LR/POD uploads", desc: "RC, KYC document review, booking approvals, and LR/POD photo proofs inside the app." },
   { title: "Live One-Push from ZAFTYS TMS", desc: "Don't do data entry twice. Push open TMS loads straight to the free TranZfort marketplace in one click." },
@@ -244,7 +244,7 @@ const NetworkPage = () => {
               0% Commission. No Listing Fees. No Forced Memberships.
             </h2>
             <p className="text-muted-foreground">
-              Stop losing 10-24% on hidden brokerage margins. Post up to 20 loads a day for free with 2 to 30-day validity, with zero listing fees and zero search fees.
+              TranZfort is a free freight marketplace for suppliers and truckers. Post loads, discover transport opportunities, connect with counterparties and coordinate bookings. Suppliers and truckers agree freight rates and payment conditions directly; ZAFTYS does not guarantee loads, bookings, payment or truck availability.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">

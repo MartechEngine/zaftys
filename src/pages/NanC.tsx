@@ -9,6 +9,7 @@ import { AgentChatMediaPair } from "@/components/AgentChatMediaPair";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { pageSeo } from "@/lib/page-seo";
 import { paths } from "@/lib/site-paths";
+import { PRODUCT_COPY } from "@/lib/product-marketing";
 import { breadcrumbSchema, faqSchema, nanCSoftwareSchema } from "@/lib/schema";
 import { trackEvent } from "@/lib/analytics";
 import { WHATSAPP_NANC_AI_TMS_MESSAGE, mailtoCompany } from "@/lib/constants";
@@ -17,7 +18,7 @@ const nanCFaqs = [
   {
     question: "Is local NAN-C AI really unlimited and free in $0 Solo Domestic & International TMS?",
     answer:
-      "Yes. Unlimited free local running NAN-C AI is built into both Domestic Solo ($0/mo) and International EXIM Solo ($0/mo), as well as the always-free TranZfort app. It runs on 4–12 GB RAM phones and office PCs with $0 token burn. Solo includes local NAN-C only (no BYOK or cloud credits). Team ($79/mo Domestic · $179/mo EXIM) and Enterprise ($399/$649/mo) unlock monthly Managed Cloud AI credits and BYOK.",
+      "Yes. Unlimited free local running NAN-C AI is built into both Domestic Solo ($0/mo) and International EXIM Solo ($0/mo), as well as the always-free TranZfort app. It runs on 4–32 GB RAM (target range) phones and office PCs with $0 token burn. Solo includes local NAN-C only (no BYOK or cloud credits). Team ($79/mo Domestic · $179/mo EXIM) and Enterprise ($399/$649/mo) unlock monthly Managed Cloud AI credits and BYOK.",
   },
   {
     question: "How does NAN-C prevent AI math hallucinations on taxes, rates, and 3D loads?",
@@ -64,7 +65,7 @@ export default function NanC() {
                 NAN-C: Unlimited Free Local AI for Domestic &amp; Global Supply Chains.
               </h1>
               <p className="mt-5 text-base leading-relaxed text-slate-300 md:text-lg">
-                Run your entire Domestic Road and International EXIM TMS from chat, voice, or PDF drops. NAN-C runs locally on 4–12 GB RAM devices at $0 token burn inside $0 Solo TMS, and scales to Managed Cloud AI Credits + BYOK on Team ($79/$179/mo) and Enterprise.
+                Run your entire Domestic Road and International EXIM TMS from chat, voice, or PDF drops. NAN-C runs locally on 4–32 GB RAM (target range) devices at $0 token burn inside $0 Solo TMS, and scales to Managed Cloud AI Credits + BYOK on Team ($79/$179/mo) and Enterprise.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <WhatsAppButton
@@ -109,8 +110,8 @@ export default function NanC() {
       <section className="section-padding bg-white">
         <div className="container mx-auto container-padding max-w-6xl">
           <AgentChatMediaPair
-            heading="Run the TMS from chat, 4–12GB RAM phones and office desktops"
-            subcopy="Same offline-ready NAN-C workflow on both surfaces: ask in plain language, review exceptions, then confirm before anything writes. Unlimited free local compute, built-in Gemini Cloud AI, or BYOK."
+            heading="Run the TMS from chat, 4–32 GB RAM (target range) phones and office desktops"
+            subcopy="Same NAN-C workflow (local execution where your hardware supports it) on both surfaces: ask in plain language, review exceptions, then confirm before anything writes. Unlimited free local compute, built-in Gemini Cloud AI, or BYOK."
           />
         </div>
       </section>
@@ -131,7 +132,7 @@ export default function NanC() {
               <CardHeader>
                 <Cpu className="mb-2 text-primary" size={24} />
                 <Badge variant="secondary" className="mb-2 w-fit">$0 Token Burn · Included on $0 Solo</Badge>
-                <CardTitle className="text-lg text-navy">1. Local NAN-C LLM (4–12 GB RAM)</CardTitle>
+                <CardTitle className="text-lg text-navy">1. Local NAN-C LLM (4–32 GB RAM (target range))</CardTitle>
               </CardHeader>
               <CardContent className="text-sm leading-relaxed text-muted-foreground">
                 Tier 0 Ultra-Edge (4–6 GB RAM) &amp; Tier 1 Office Desktop (8–12 GB RAM) run offline dispatch, LR/EXIM doc drafting, and passive email parsing at $0 metered token burn.
@@ -186,7 +187,7 @@ export default function NanC() {
               </CardHeader>
               <CardContent className="space-y-3 text-sm text-navy/80">
                 <p>
-                  <strong>Zero-Meter Guarantee:</strong> Local NAN-C AI is unlimited and free forever, and core TMS tools never lock behind token paywalls.
+                  <strong>Local execution:</strong> Local NAN-C runs on your own hardware without per-token charges from ZAFTYS. Performance depends on your device and the model variant; the 4–32 GB RAM range is a target, not a guarantee.
                 </p>
                 <p className="text-xs leading-relaxed text-muted-foreground">
                   <strong>Verified Access Only:</strong> Approve your Free 1-User or Team AI TMS workspace via WhatsApp, or verify as a Supplier on the TranZfort app (Google Play) and sign in to app.zaftys.com with the exact same credentials.
@@ -194,6 +195,34 @@ export default function NanC() {
               </CardContent>
             </Card>
           </div>
+        </div>
+      </section>
+
+      <section className="section-padding bg-slate-50" aria-labelledby="nanc-open-model">
+        <div className="container mx-auto container-padding max-w-3xl">
+          <h2 id="nanc-open-model" className="font-heading text-2xl font-bold text-navy">
+            Open logistics model: Coming Soon
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-navy/80">
+            {PRODUCT_COPY.nanC.openModel} {PRODUCT_COPY.nanC.hardware} NAN-C is the public name of this
+            initiative; "Nancy" refers to the former name of the conversational assistant and
+            /nancy-ai redirects here.
+          </p>
+          <ul className="mt-4 grid gap-2 text-sm text-navy/80 sm:grid-cols-2">
+            {[
+              "Model card",
+              "Published licence",
+              "Hardware requirements",
+              "Quantized model variants",
+              "Benchmarks",
+              "Download link",
+              "Local installation instructions",
+            ].map((item) => (
+              <li key={item} className="rounded-lg border border-dashed border-border bg-white px-3 py-2">
+                {item} <span className="text-xs text-muted-foreground">(planned, not yet published)</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

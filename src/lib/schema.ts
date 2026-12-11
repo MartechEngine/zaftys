@@ -1,4 +1,4 @@
-/** JSON-LD structured data  -  site-wide helpers */
+﻿/** JSON-LD structured data  -  site-wide helpers */
 
 import {
   COMPANY_EMAIL,
@@ -423,7 +423,7 @@ export const freeToolsHubSchema = {
   "@type": "CollectionPage",
   name: "ZAFTYS Free Logistics Tools",
   description:
-    "Free no-login Indian logistics calculators and LR/Bilty maker from ZAFTYS. Runs locally in the browser.",
+    "Free Indian and global logistics calculators and document generators from ZAFTYS: transport, freight costing, load planning, compliance and shipping documents.",
   publisher: organizationRef,
   url: `${BASE}/free-tools`,
 };
@@ -742,3 +742,4 @@ export function faqPageSchema(
 }
 
 export const faqSchema = faqPageSchema;
+

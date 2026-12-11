@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   Check,
@@ -29,7 +29,6 @@ import {
   mailtoCompany,
 } from "@/lib/constants";
 
-type PricingTrack = "domestic" | "international";
 
 type TierDef = {
   id: "solo" | "team" | "enterprise";
@@ -258,7 +257,7 @@ const pricingFaqs = [
   {
     question: "How do Local NAN-C AI, Managed Cloud AI Credits, and BYOK work?",
     answer:
-      "Local NAN-C AI runs directly on your 4–12 GB RAM PC or phone with $0 token burn on every plan, including $0 Solo. Team ($79 / $179/mo) and Enterprise ($399 / $649/mo) unlock monthly Managed Cloud AI credits (1,000 to 10,000/mo) for heavy multimodal OCR and complex re-planning, plus Bring Your Own Key (BYOK) so you can plug in your own AI provider keys with zero markup. Optional Cloud AI Packs (+3,000 credits) are $25/mo.",
+      "Local NAN-C AI runs on your own PC or phone (target 4–32 GB RAM, depending on model variant and device) with $0 token burn on every plan, including $0 Solo. Team ($79 / $179/mo) and Enterprise ($399 / $649/mo) unlock monthly Managed Cloud AI credits (1,000 to 10,000/mo) for heavy multimodal OCR and complex re-planning, plus Bring Your Own Key (BYOK) so you can plug in your own AI provider keys with zero markup. Optional Cloud AI Packs (+3,000 credits) are $25/mo.",
   },
   {
     question: "What is BYOC (Bring Your Own Carrier Credentials) on International TMS?",
@@ -273,22 +272,16 @@ const pricingFaqs = [
 ] as const;
 
 export default function Pricing() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const initialTrack: PricingTrack =
-    searchParams.get("track") === "international" ? "international" : "domestic";
-  const [track, setTrack] = useState<PricingTrack>(initialTrack);
+  const [searchParams] = useSearchParams();
+  const requestedTrack = searchParams.get("track");
 
   useEffect(() => {
-    trackEvent("pricing_plan_view", { page: paths.pricing, track });
-  }, [track]);
-
-  const selectTrack = (next: PricingTrack) => {
-    setTrack(next);
-    setSearchParams(next === "international" ? { track: "international" } : {}, { replace: true });
-    trackEvent("pricing_track_toggle", { track: next });
-  };
-
-  const activeTiers = track === "domestic" ? domesticTiers : internationalTiers;
+    trackEvent("pricing_plan_view", { page: paths.pricing, track: "all" });
+    // Keep legacy ?track=international deep links working: scroll to that section.
+    if (requestedTrack === "international") {
+      document.getElementById("international-pricing")?.scrollIntoView();
+    }
+  }, [requestedTrack]);
 
   return (
     <div className="min-h-screen bg-white">
@@ -319,36 +312,24 @@ export default function Pricing() {
             Start free forever on Domestic Road or International EXIM Solo ($0/mo) with unlimited free local running NAN-C AI. Scale to 5-seat Team plans with Managed Cloud AI, BYOK &amp; BYOC from $79/mo (Domestic) or $179/mo (International), with zero per-shipment commissions.
           </p>
 
-          {/* Track Toggle */}
+          {/* Section anchors (both regions are always visible below; no hidden tabs) */}
           <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-white/15 bg-white/5 p-1.5">
-            <button
-              type="button"
-              onClick={() => selectTrack("domestic")}
-              className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors ${
-                track === "domestic"
-                  ? "bg-accent text-white shadow-sm"
-                  : "text-gray-200 hover:text-white"
-              }`}
+            <a
+              href="#domestic-pricing"
+              className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-sm"
             >
               <Truck size={16} /> Domestic TMS (Road &amp; Fleet)
-            </button>
-            <button
-              type="button"
-              onClick={() => selectTrack("international")}
-              className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors ${
-                track === "international"
-                  ? "bg-accent text-white shadow-sm"
-                  : "text-gray-200 hover:text-white"
-              }`}
+            </a>
+            <a
+              href="#international-pricing"
+              className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-gray-200 hover:text-white"
             >
               <Globe2 size={16} /> International TMS (EXIM + Road)
-            </button>
+            </a>
           </div>
 
           <p className="mt-4 text-xs text-gray-300">
-            {track === "international"
-              ? "International TMS includes full Domestic first- and last-mile road operations: hybrid shippers never need two subscriptions."
-              : "All prices in USD per month. Account signup is available: contact ZAFTYS via Email or WhatsApp for quick verification and activation."}
+            Both Domestic and International plans are shown below. Prices are listed in USD per month as currently published in this site's source; taxes (e.g. GST/VAT) and renewal terms are confirmed at activation. Contact ZAFTYS via Email or WhatsApp for verification and activation.
           </p>
         </div>
       </section>
@@ -356,6 +337,10 @@ export default function Pricing() {
       {/* 3-Tier Plan Cards */}
       <section className="section-padding bg-slate-50">
         <div className="container mx-auto container-padding max-w-6xl">
+          {(["domestic", "international"] as const).map((track) => {
+          const activeTiers = track === "domestic" ? domesticTiers : internationalTiers;
+          return (
+          <div key={track} id={`${track}-pricing`} className="mb-16 scroll-mt-24">
           <div className="mb-10 text-center">
             <Badge variant="secondary" className="mb-3">
               {track === "domestic"
@@ -474,6 +459,9 @@ export default function Pricing() {
               </Card>
             ))}
           </div>
+          </div>
+          );
+          })}
 
           {/* Dedicated TranZfort Always-Free Banner */}
           <Card className="mt-10 border-2 border-navy/15 bg-white shadow-sm">

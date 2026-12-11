@@ -1,4 +1,4 @@
-import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+﻿import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -436,7 +436,7 @@ const Contact = () => {
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="quote">Freight quote (any truck class)</SelectItem>
-                        <SelectItem value="demo">ZAFTYS TMS demo (₹2,999/mo)</SelectItem>
+                        <SelectItem value="demo">ZAFTYS TMS demo</SelectItem>
                         <SelectItem value="network-partner">Network partner / fleet registration</SelectItem>
                         <SelectItem value="tranzfort-post">TranZfort (post loads)</SelectItem>
                         <SelectItem value="tranzfort-find">TranZfort (find loads)</SelectItem>
@@ -600,3 +600,4 @@ const Contact = () => {
 };
 
 export default Contact;
+

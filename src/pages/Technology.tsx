@@ -309,7 +309,7 @@ const Technology = () => (
             Dispatch, Print Studio &amp; NAN-C in Action
           </h2>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-muted-foreground">
-            Live walkthroughs from ZAFTYS TMS: dispatch board with live One-Push TranZfort overflow, A4/Thermal Print Studio LR/Bilty, and offline-ready NAN-C AI copilot.
+            Live walkthroughs from ZAFTYS TMS: dispatch board with live One-Push TranZfort overflow, A4/Thermal Print Studio LR/Bilty, and the NAN-C AI copilot.
           </p>
         </div>
         <div className="grid gap-6 md:grid-cols-3">
