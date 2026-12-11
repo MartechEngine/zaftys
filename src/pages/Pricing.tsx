@@ -169,7 +169,7 @@ const internationalTiers: readonly TierDef[] = [
     emailSubject: "Verify & Activate ZAFTYS International EXIM TMS Solo ($0/mo)",
     emailBody:
       "Hi ZAFTYS Team,\n\nPlease verify and activate my Free International EXIM TMS Solo ($0/mo) account.\n\nName:\nCompany:\nCountry / City:\nPrimary lanes (Ocean / Air / Rail):\nWork Email:\n",
-    secondaryLink: { label: "Try 6 Free Browser EXIM Tools →", to: paths.globalTools },
+    secondaryLink: { label: "Try 6 Free Browser EXIM Tools →", to: paths.freeTools },
   },
   {
     id: "team",

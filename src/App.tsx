@@ -27,7 +27,7 @@ const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const Resources = lazy(() => import("./pages/Resources"));
 const FreeTools = lazy(() => import("./pages/FreeTools"));
-const GlobalTools = lazy(() => import("./pages/GlobalTools"));
+
 const CbmDimWeightCalculator = lazy(() => import("./pages/tools/CbmDimWeightCalculator"));
 const ContainerPalletLoadCalculator = lazy(() => import("./pages/tools/ContainerPalletLoadCalculator"));
 const FreightClassDensityCalculator = lazy(() => import("./pages/tools/FreightClassDensityCalculator"));
@@ -240,7 +240,7 @@ const AppShell = () => {
         <Route path="/blog/:slug" element={<LazyPage><BlogPost /></LazyPage>} />
         <Route path={paths.resources} element={<LazyPage><Resources /></LazyPage>} />
         <Route path={paths.freeTools} element={<LazyPage><FreeTools /></LazyPage>} />
-        <Route path={paths.globalTools} element={<LazyPage><GlobalTools /></LazyPage>} />
+        <Route path={paths.globalTools} element={<Navigate to={paths.freeTools} replace />} />
         <Route
           path={paths.globalToolsMap.cbmDimWeightCalculator}
           element={<LazyPage><CbmDimWeightCalculator /></LazyPage>}

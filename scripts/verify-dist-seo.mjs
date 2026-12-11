@@ -47,11 +47,6 @@ const checks = [
     ["DeliveryService"],
   ),
   check(
-    "global-tools-hub",
-    fs.readFileSync("dist/tools/index.html", "utf8"),
-    ['og:locale" content="en_US"', 'rel="canonical" href="https://zaftys.com/tools"', "CollectionPage"],
-  ),
-  check(
     "global-cbm-tool",
     fs.readFileSync("dist/tools/cbm-dim-weight-calculator/index.html", "utf8"),
     [

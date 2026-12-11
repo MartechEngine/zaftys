@@ -98,7 +98,7 @@ export function HomeHeroSection() {
                   Unlimited Free Local NAN-C AI <ArrowRight size={13} />
                 </Link>
                 <span aria-hidden="true" className="text-white/30">·</span>
-                <Link to={paths.globalTools} className="inline-flex items-center gap-1 hover:text-cyan transition-colors">
+                <Link to={paths.freeTools} className="inline-flex items-center gap-1 hover:text-cyan transition-colors">
                   Free Global EXIM &amp; India Tools <ArrowRight size={13} />
                 </Link>
               </div>

@@ -36,7 +36,6 @@ const marketingLastmod = fileLastmod(
 const toolsLastmod = fileLastmod(
   "src/lib/global-tools-catalog.ts",
   "src/lib/free-tools-catalog.ts",
-  "src/pages/GlobalTools.tsx",
   "src/pages/FreeTools.tsx",
 );
 const blogHubLastmod = fileLastmod("src/lib/blog-data.ts", "src/pages/Blog.tsx");
@@ -180,7 +179,6 @@ const staticUrls = [
   { path: "/careers", priority: "0.5", changefreq: "monthly", lastmod: m },
   { path: "/resources", priority: "0.85", changefreq: "weekly", lastmod: m },
   { path: "/free-tools", priority: "0.9", changefreq: "weekly", lastmod: t },
-  { path: "/tools", priority: "0.9", changefreq: "weekly", lastmod: t },
   { path: "/tools/cbm-dim-weight-calculator", priority: "0.9", changefreq: "monthly", lastmod: t },
   { path: "/tools/container-pallet-load-calculator", priority: "0.9", changefreq: "monthly", lastmod: t },
   { path: "/tools/freight-class-density-calculator", priority: "0.9", changefreq: "monthly", lastmod: t },

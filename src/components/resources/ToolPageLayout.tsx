@@ -137,7 +137,7 @@ export function ToolPageLayout({
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Resources", path: paths.resources },
-            { name: hubLabel, path: hubPath },
+            { name: hubLabel, path: isGlobal ? paths.freeTools : hubPath },
             { name, path: canonical },
           ]),
         ]}
@@ -165,7 +165,7 @@ export function ToolPageLayout({
                 <ChevronRight size={12} className="text-slate-400" />
               </li>
               <li>
-                <Link to={hubPath} className="font-medium text-navy/80 hover:text-navy hover:underline">
+                <Link to={isGlobal ? paths.freeTools : hubPath} className="font-medium text-navy/80 hover:text-navy hover:underline">
                   {hubLabel}
                 </Link>
               </li>
@@ -379,7 +379,7 @@ export function ToolPageLayout({
                       : "$0/mo Solo (Domestic & EXIM) + free local NAN-C AI. Team from $79/mo."}
                   </p>
                   <Link
-                    to={isGlobal ? paths.globalTools : paths.pricing}
+                    to={isGlobal ? paths.freeTools : paths.pricing}
                     className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-accent hover:underline"
                   >
                     {isGlobal ? "Browse All Global Tools" : "View Pricing"} <ArrowRight size={12} />

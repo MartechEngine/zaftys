@@ -51,6 +51,8 @@ DirectorySlash Off
   RewriteRule ^tranzfort-network/?$ /network/tranzfort [R=301,L,QSA]
   RewriteRule ^intelligence/ai/?$ /nan-c [R=301,L,QSA]
   RewriteRule ^nancy-ai/?$ /nan-c [R=301,L,QSA]
+  # /tools hub retired; individual /tools/<slug> tool pages are unchanged
+  RewriteRule ^tools/?$ /free-tools [R=301,L,QSA]
 
   # Industry slug aliases
   RewriteRule ^industries/mining/?$ /industries/coal-mining [R=301,L,QSA]

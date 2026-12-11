@@ -75,7 +75,7 @@ const Resources = () => {
             </Link>
           </Button>
           <Button asChild size="lg" variant="on-dark-outline">
-            <Link to={paths.globalTools}>
+            <Link to={paths.freeTools}>
               Global EXIM Tools
             </Link>
           </Button>

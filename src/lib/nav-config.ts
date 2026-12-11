@@ -39,7 +39,6 @@ export const headerNav: readonly HeaderNavEntry[] = [
       { name: "TranZfort Marketplace ($0 Free)", path: paths.network.tranzfort },
       { name: "NAN-C (Free Local AI Agent)", path: paths.nanC },
       { name: "Free Tools (No Login)", path: paths.freeTools },
-      { name: "Global EXIM Tools", path: paths.globalTools },
       { name: "Documents & Print Studio", path: paths.documents },
       { name: "Use Cases", path: paths.useCases },
     ],
@@ -146,7 +145,6 @@ export const footerColumns = [
     links: [
       { name: "Resources Hub", path: paths.resources },
       { name: "Free Tools (No Login)", path: paths.freeTools },
-      { name: "Global EXIM Tools", path: paths.globalTools },
       { name: "LR / Bilty PDF Maker", path: paths.tools.lrBiltyGenerator },
       { name: "32ft Load Calculator", path: paths.tools.container32ftCalculator },
       { name: "Axle & GVW Calculator", path: paths.tools.axleLoadCalculator },

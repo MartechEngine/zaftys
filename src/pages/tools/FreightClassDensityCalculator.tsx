@@ -324,7 +324,7 @@ const FreightClassDensityCalculator = () => {
       relatedLinks={[
         { label: "Container & Pallet Load Tool", to: paths.globalToolsMap.containerPalletLoadCalculator, kind: "Tool" },
         { label: "CBM & DIM Weight Tool", to: paths.globalToolsMap.cbmDimWeightCalculator, kind: "Tool" },
-        { label: "All Global Tools", to: paths.globalTools, kind: "Tool" },
+        { label: "All Global Tools", to: paths.freeTools, kind: "Tool" },
       ]}
     >
       <div className="space-y-6 text-slate-100">

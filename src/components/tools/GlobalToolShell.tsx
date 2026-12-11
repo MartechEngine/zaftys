@@ -57,7 +57,7 @@ export function GlobalToolShell({
   showCurrency = false,
   nextStepText = "Explore all 6 browser-local EXIM calculators and zero-watermark export document generators.",
   nextStepCtaLabel = "All Global Tools",
-  nextStepTo = paths.globalTools,
+  nextStepTo = paths.freeTools,
   guideSections,
   faqs,
   relatedLinks,

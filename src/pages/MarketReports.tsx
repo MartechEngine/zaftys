@@ -246,7 +246,7 @@ const MarketReports = () => {
                   </div>
                 </Link>
                 <Link
-                  to={paths.globalTools}
+                  to={paths.freeTools}
                   className="group flex items-start gap-4 rounded-xl border border-border bg-white p-5 shadow-sm transition-all hover:border-primary/40 hover:shadow-md"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-navy/5 text-navy group-hover:bg-primary group-hover:text-white transition-colors">

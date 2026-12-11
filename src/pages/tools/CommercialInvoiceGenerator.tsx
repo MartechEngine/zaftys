@@ -312,7 +312,7 @@ const CommercialInvoiceGenerator = () => {
       relatedLinks={[
         { label: "Packing List Generator", to: paths.globalToolsMap.packingListGenerator, kind: "Tool" },
         { label: "Landed Cost Calculator", to: paths.globalToolsMap.landedCostLclFclCalculator, kind: "Tool" },
-        { label: "All Global Tools", to: paths.globalTools, kind: "Tool" },
+        { label: "All Global Tools", to: paths.freeTools, kind: "Tool" },
       ]}
     >
       <div className="space-y-5 text-slate-100">
