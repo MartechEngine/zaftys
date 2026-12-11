@@ -25,8 +25,23 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
       - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
+        run: |
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
+            npx playwright install --with-deps chromium
+          else
+            npx playwright install-deps chromium
+          fi
+
+      - name: Lint & Typecheck
+        run: npm run lint && npm run typecheck
 
       - name: Build
         env:
@@ -52,7 +67,7 @@ jobs:
             fi
           fi
 
-      - name: Generate Hostinger secrets PHP
+      - name: Generate Hostinger secrets PHP (outside public_html)
         env:
           DB_HOST: ${{ secrets.DB_HOST }}
           DB_NAME: ${{ secrets.DB_NAME }}
@@ -72,17 +87,24 @@ jobs:
           MAIL_VISITS: ${{ secrets.MAIL_VISITS }}
           IP_HASH_SALT: ${{ secrets.IP_HASH_SALT }}
           MIGRATE_TOKEN: ${{ secrets.MIGRATE_TOKEN }}
-          ZAFTS_SECRETS_OUT: dist/config/zaftys-secrets.php
-        run: node scripts/generate-zaftys-secrets.mjs
+          # Staging dir for a sibling deploy next to public_html (see _config.php preferred path)
+          ZAFTS_SECRETS_OUT: secrets-deploy/zaftys-secrets.php
+        run: |
+          mkdir -p secrets-deploy
+          # Never ship secrets inside the public web root package
+          rm -rf dist/config
+          node scripts/generate-zaftys-secrets.mjs
 
-      - name: Deploy to Hostinger via FTP
+      - name: Deploy site to Hostinger via FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
+          protocol: ftps
           port: 21
+          timeout: 120000
+          security: loose
           local-dir: dist/
           # FTP_PATH secret should be set to "public_html/" for zaftys.com
           server-dir: ${{ secrets.FTP_PATH }}
@@ -94,7 +116,24 @@ jobs:
             **/node_modules/**
             **/*.map
             **/zaftys-secrets.example.php
-          dangerous-clean-slate: true
+            **/zaftys-secrets.php
+            **/config/zaftys-secrets.php
+          dangerous-clean-slate: false
+
+      - name: Deploy secrets above public_html via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: secrets-deploy/
+          # Sibling of public_html: account-root/config/zaftys-secrets.php
+          # Matches public/api/_config.php preferred candidate dirname(__DIR__, 2)/config/
+          server-dir: config/
+          log-level: verbose
+          dangerous-clean-slate: false
 
       - name: Run newsletter SQL migration
         env:
