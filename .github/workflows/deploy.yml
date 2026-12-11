@@ -117,7 +117,7 @@ jobs:
             **/zaftys-secrets.example.php
             **/zaftys-secrets.php
             **/config/zaftys-secrets.php
-          dangerous-clean-slate: false
+          dangerous-clean-slate: true
 
       - name: Deploy secrets above public_html via FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
