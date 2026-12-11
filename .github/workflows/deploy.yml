@@ -90,19 +90,22 @@ jobs:
           ZAFTS_SECRETS_OUT: secrets-deploy/zaftys-secrets.php
         run: |
           mkdir -p secrets-deploy
-          # Remove only secrets from dist, preserve dist/config/migrations/
           rm -f dist/config/zaftys-secrets*.php
           mkdir -p dist/config/migrations
           cp -r public/config/migrations/* dist/config/migrations/ 2>/dev/null || true
           node scripts/generate-zaftys-secrets.mjs
 
-      - name: Package build into zip & create extractor
+      - name: Package build into 10MB chunks & create extractor
         env:
           MIGRATE_TOKEN: ${{ secrets.MIGRATE_TOKEN }}
         run: |
           mkdir -p deploy-package
           cd dist
           zip -r -q ../deploy-package/deploy.zip .
+          cd ../deploy-package
+          # Split into 10MB parts to stay well below Hostinger's 50MB FTP file ceiling
+          split -b 10M deploy.zip deploy.part_
+          rm -f deploy.zip
           cd ..
 
           cat << 'EOF' > deploy-package/extract-deploy.php
@@ -113,11 +116,24 @@ jobs:
               http_response_code(403);
               die(json_encode(['error' => 'Unauthorized']));
           }
-          $zipPath = __DIR__ . '/deploy.zip';
-          if (!file_exists($zipPath)) {
+
+          $parts = glob(__DIR__ . '/deploy.part_*');
+          if (empty($parts)) {
               http_response_code(404);
-              die(json_encode(['error' => 'deploy.zip not found']));
+              die(json_encode(['error' => 'No deploy parts found']));
           }
+          sort($parts, SORT_STRING);
+
+          $zipPath = __DIR__ . '/deploy.zip';
+          $out = fopen($zipPath, 'wb');
+          foreach ($parts as $part) {
+              $in = fopen($part, 'rb');
+              stream_copy_to_stream($in, $out);
+              fclose($in);
+              @unlink($part);
+          }
+          fclose($out);
+
           $zip = new ZipArchive();
           if ($zip->open($zipPath) === TRUE) {
               $zip->extractTo(__DIR__);
@@ -127,13 +143,13 @@ jobs:
               echo json_encode(['success' => true]);
           } else {
               http_response_code(500);
-              echo json_encode(['error' => 'Failed to extract zip']);
+              echo json_encode(['error' => 'Failed to extract assembled zip']);
           }
           EOF
 
           sed -i "s|getenv('EXPECTED_TOKEN')|'${MIGRATE_TOKEN}'|g" deploy-package/extract-deploy.php
 
-      - name: Upload zip package to Hostinger (IPv4)
+      - name: Upload chunked package to Hostinger (IPv4)
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
@@ -166,16 +182,17 @@ jobs:
               except Exception as e:
                   print(f"Notice: cwd('{target_path}') skipped ({e}), staying in {ftp.pwd()}")
 
-          for filename in ['deploy.zip', 'extract-deploy.php']:
+          files = sorted(os.listdir('deploy-package'))
+          for filename in files:
               local_path = os.path.join('deploy-package', filename)
               size_mb = round(os.path.getsize(local_path) / 1024 / 1024, 2)
               print(f"Uploading {filename} ({size_mb} MB)...")
               with open(local_path, 'rb') as f:
-                  ftp.storbinary(f'STOR {filename}', f, blocksize=131072)
+                  ftp.storbinary(f'STOR {filename}', f, blocksize=65536)
               print(f"Uploaded {filename} successfully!")
 
           ftp.quit()
-          print("Upload finished!")
+          print("All package chunks uploaded!")
           PYEOF
 
       - name: Extract zip package on Hostinger
@@ -229,7 +246,7 @@ jobs:
           if os.path.exists(local_file):
               print("Uploading zaftys-secrets.php...")
               with open(local_file, 'rb') as f:
-                  ftp.storbinary('STOR zaftys-secrets.php', f, blocksize=131072)
+                  ftp.storbinary('STOR zaftys-secrets.php', f, blocksize=65536)
               print("zaftys-secrets.php uploaded successfully!")
 
           ftp.quit()
