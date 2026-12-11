@@ -99,22 +99,22 @@ export const WHATSAPP_POST_LOAD_MESSAGE =
   "Hi ZAFTYS, I want to post a load on TranZfort.\n\nFrom:\nTo:\nTruck type:\nTimeline:\n";
 
 export const WHATSAPP_TMS_DEMO_MESSAGE =
-  "Hi ZAFTYS, I'd like to activate or see a live walkthrough of ZAFTYS AI TMS.\n\nCompany:\nRole:\nPlan (Free 1-User Solo / ₹2,999 Team / Enterprise):\nUse case (dispatch / Print Studio LR / NAN-C AI):\n";
+  "Hi ZAFTYS, I'd like to verify and activate ZAFTYS AI TMS.\n\nCompany:\nRole:\nTrack (Domestic TMS / International EXIM TMS):\nPlan (Solo $0 / Team $79 or $179 / Enterprise $399 or $649):\nUse case (dispatch / EXIM / Print Studio / NAN-C AI):\n";
 
 export const WHATSAPP_TMS_FREE_VERIFY_MESSAGE =
-  "Hi ZAFTYS, I want to verify and activate my Free Single-User ZAFTYS AI TMS (with unlimited local NAN-C AI).\n\nName:\nCompany / Transport Name:\nCity:\nWork Email (or verified TranZfort Supplier phone):\n";
+  "Hi ZAFTYS, I want to verify and activate my Free Solo ZAFTYS AI TMS ($0/mo with unlimited free local NAN-C AI).\n\nName:\nCompany:\nCountry / City:\nTrack (Domestic Road TMS / International EXIM TMS):\nWork Email:\n";
 
 export const WHATSAPP_TMS_TEAM_MESSAGE =
-  "Hi ZAFTYS, I want to activate ZAFTYS AI TMS Team (₹2,999/mo · 5 seats + Local LLM + Gemini + BYOK).\n\nName:\nCompany:\nCity / Fleet size:\nTeam seats needed:\n";
+  "Hi ZAFTYS, I want to verify and activate ZAFTYS AI TMS Team (5 seats + Local NAN-C + Cloud AI + BYOK).\n\nName:\nCompany:\nCountry / City:\nTrack (Domestic Team $79/mo / International EXIM Team $179/mo):\nFleet / Monthly shipments:\n";
 
 export const WHATSAPP_TMS_ENTERPRISE_MESSAGE =
-  "Hi ZAFTYS, I need Enterprise custom pricing for ZAFTYS AI TMS.\n\nName:\nCompany:\nBranches / Fleet size:\nRequired integrations (ERP / Tally / APIs / Custom AI):\n";
+  "Hi ZAFTYS, I want to activate ZAFTYS AI TMS Enterprise (25+ seats + YMS + ERP APIs + Autonomous NAN-C).\n\nName:\nCompany:\nCountry / Branches:\nTrack (Domestic $399/mo / International EXIM $649/mo / Custom):\nRequired integrations (ERP / Tally / SAP / Oracle / APIs):\n";
 
 export const WHATSAPP_NANC_AI_TMS_MESSAGE =
-  "Hi ZAFTYS, I want to verify and start ZAFTYS AI TMS with unlimited free local running NAN-C AI.\n\nName:\nCompany:\nDevice (Android / Windows / Mac):\nPlan (Free 1-User Solo / ₹2,999 Team / Enterprise):\n";
+  "Hi ZAFTYS, I want to verify and activate ZAFTYS AI TMS with NAN-C Local & Agentic AI.\n\nName:\nCompany:\nTrack (Domestic TMS / International EXIM TMS):\nPlan (Solo $0 Local AI / Team $79 or $179 / Enterprise $399 or $649):\nDevice (Windows / Mac / Android):\n";
 
 export const WHATSAPP_TMS_ACTIVATE_MESSAGE =
-  "Hi ZAFTYS, please verify and activate my ZAFTYS AI TMS workspace credentials.\n\nCompany:\nCity / Fleet size:\nAlready verified as TranZfort Supplier? (Yes / No):\n";
+  "Hi ZAFTYS, please verify and activate my ZAFTYS AI TMS account.\n\nCompany:\nCountry / City:\nTrack (Domestic TMS / International EXIM TMS):\nPlan (Solo $0 / Team / Enterprise):\n";
 
 export const WHATSAPP_PARTNER_MESSAGE =
   "Hi ZAFTYS, I want to talk about becoming a partner (fleet / TranZfort or truck ownership).\n\nPath:\nCompany:\nFleet size or capital band:\nCorridors:\n";
@@ -309,11 +309,11 @@ export const vehicleClasses = [
 
 /** Industries shown on homepage - keep in sync with industries-data */
 export const homeIndustries = [
-  { name: "Cement & Construction", slug: "cement", image: "/images/marketing/industry-cement.webp" },
+  { name: "Cement & Construction", slug: "cement", image: "/images/marketing/industry-cement.webp?v=2" },
   { name: "Port & Container Road", slug: "container-transport", image: "/images/marketing/industry-container.webp" },
-  { name: "Mining Products", slug: "coal-mining", image: "/images/marketing/industry-coal-mining.webp" },
-  { name: "Steel & Metals", slug: "steel-metals", image: "/images/marketing/industry-steel-metals.webp" },
-  { name: "Manufacturing", slug: "manufacturing", image: "/images/marketing/industry-manufacturing.webp" },
+  { name: "Mining Products", slug: "coal-mining", image: "/images/marketing/industry-coal-mining.webp?v=2" },
+  { name: "Steel & Metals", slug: "steel-metals", image: "/images/marketing/industry-steel-metals.webp?v=2" },
+  { name: "Manufacturing", slug: "manufacturing", image: "/images/marketing/industry-manufacturing.webp?v=2" },
   { name: "FMCG", slug: "fmcg", image: "/images/marketing/industry-fmcg.webp" },
   { name: "Chemicals", slug: "chemicals", image: "/images/marketing/industry-chemicals.webp" },
   { name: "Industrial Logistics", slug: "industrial-logistics", image: "/images/marketing/industry-industrial-logistics.webp" },
@@ -438,10 +438,10 @@ export const networkHighlights = [
 
 /** Qualitative & pricing trust strip - verified labels */
 export const homeTrustStrip = [
-  { label: "₹0 Forever", sublabel: "Free 1-User TMS + Local AI" },
-  { label: "₹2,999/mo", sublabel: "5 Seats · Gemini + BYOK" },
-  { label: "Unlimited Local AI", sublabel: "Offline NAN-C · ₹0 Burn" },
-  { label: "0% Commission", sublabel: "TranZfort · Always Free" },
-  { label: "Print Studio", sublabel: "A4 / Thermal LR & Bilty" },
-  { label: "Own Fleet First", sublabel: "Labeled Network Overflow" },
+  { label: "$0 Forever", sublabel: "Free Solo Dom & EXIM TMS" },
+  { label: "Free Local AI", sublabel: "Unlimited Offline NAN-C" },
+  { label: "$79 / $179", sublabel: "5-Seat Dom & EXIM Team" },
+  { label: "0% Commission", sublabel: "Zero Per-Shipment Fees" },
+  { label: "DCSA & ONE Record", sublabel: "BYOC Global Visibility" },
+  { label: "3PL & Brokerage", sublabel: "Own Fleet + TranZfort" },
 ] as const;

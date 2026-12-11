@@ -61,8 +61,8 @@ const sidebarCard1: AdSlotConfig = {
   house: {
     id: "house-tms-webapp",
     badge: "ZAFTYS TMS",
-    headline: "Free 1-User TMS + Unlimited Local NAN-C AI (Team ₹2,999/mo)",
-    body: "Dispatch, Print Studio LR/Bilty & GST billing free for 1 user — or 5 seats + Gemini + BYOK.",
+    headline: "Free $0 Solo Domestic & EXIM AI TMS (Team from $79/mo)",
+    body: "Unlimited free local NAN-C AI on $0 Solo — or 5 seats + Cloud AI + BYOK from $79/mo (Dom) / $179/mo (EXIM).",
     ctaLabel: "Explore ZAFTYS TMS",
     href: "/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms",
     media: {
@@ -71,7 +71,7 @@ const sidebarCard1: AdSlotConfig = {
       cardSrc: "/images/banners/tms-card.mp4",
       posterWideSrc: "/images/banners/tms-wide.png",
       posterCardSrc: "/images/banners/tms-card.jpg",
-      alt: "ZAFTYS TMS - Free 1-User TMS + Unlimited Local NAN-C AI (5-Seat Team ₹2,999/mo)",
+      alt: "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)",
     },
   },
 };
@@ -134,8 +134,8 @@ export const adSlotsConfig: Record<AdSlotId, AdSlotConfig> = {
     house: {
       id: "house-tms-post-answer",
       badge: "ZAFTYS TMS",
-      headline: "Free 1-User ZAFTYS TMS + Unlimited Local NAN-C AI",
-      body: "Print Studio + Dispatch + GST Billing free for 1 user, or 5 seats + Gemini + BYOK at ₹2,999/mo.",
+      headline: "Free $0 Solo Domestic & International EXIM AI TMS",
+      body: "Print Studio + 3D Loader + Local NAN-C AI free for 1 user, or 5 seats + Cloud AI + BYOK from $79/mo.",
       ctaLabel: "See TMS Pricing",
       href: "/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms",
       media: {
@@ -144,7 +144,7 @@ export const adSlotsConfig: Record<AdSlotId, AdSlotConfig> = {
         cardSrc: "/images/banners/tms-card.mp4",
         posterWideSrc: "/images/banners/tms-wide.png",
         posterCardSrc: "/images/banners/tms-card.jpg",
-        alt: "ZAFTYS TMS - Free 1-User TMS + Unlimited Local NAN-C AI (5-Seat Team ₹2,999/mo)",
+        alt: "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)",
       },
     },
   },

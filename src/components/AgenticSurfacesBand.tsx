@@ -29,7 +29,7 @@ const surfaceCards = [
     points: [
       "Direct A4, thermal & dot-matrix 3-copy LR / Bilty printing",
       "Keeps working during Transport Nagar Wi-Fi drops & syncs cleanly",
-      "Built-in Local Small-LLM NAN-C runs on 4–12GB RAM phones & office hardware at ₹0 burn",
+      "Built-in Local Small-LLM NAN-C runs on 4–12 GB RAM phones & office hardware at $0 burn",
     ],
     ctaLabel: "Request Desktop Installer",
     ctaHref: `${paths.contact}?intent=demo&surface=desktop`,
@@ -41,7 +41,7 @@ const surfaceCards = [
     title: "TranZfort Android Marketplace",
     subtitle: "Live One-Push Overflow from ZAFTYS TMS",
     points: [
-      "0% commission: post up to 20 loads/day with 2–30 day validity at ₹0 forever",
+      "0% commission: post up to 20 loads/day with 2–30 day validity at $0 forever",
       "One-Push Overflow from ZAFTYS TMS + in-app chat with embedded load cards",
       "Booking approvals, LR/POD photo proofs, and Hindi/English voice read-aloud (TTS)",
     ],
@@ -57,13 +57,13 @@ export function AgenticSurfacesBand() {
       <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 text-center">
           <Badge variant="outline" className="mb-3 border-navy/25 bg-white text-navy">
-            <Sparkles size={12} className="mr-1.5" /> Agentic Transport OS · Free Solo &amp; ₹2,999/mo Team
+            <Sparkles size={12} className="mr-1.5" /> Agentic Transport OS · $0 Solo (Dom &amp; EXIM) &amp; Team from $79/mo
           </Badge>
           <h2 className="font-heading text-2xl font-bold tracking-tight text-navy md:text-3xl">
             One Agentic TMS. Cloud SaaS, Desktop App & Mobile.
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
-            Most transport software forces every branch onto a browser. ZAFTYS runs natively on Cloud, downloadable Desktop (for local printers & ₹0 local AI), and Mobile—synced in real time.
+            Most transport software forces every branch onto a browser. ZAFTYS runs natively on Cloud, downloadable Desktop (for local printers &amp; $0 local AI), and Mobile—synced across Domestic and International EXIM ops.
           </p>
         </div>
 

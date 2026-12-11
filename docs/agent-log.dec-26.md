@@ -277,3 +277,19 @@
   - `npm run build` (`generate-sitemap.mjs` + `vite build` + 126-route `prerender.mjs`) — PASS (exit 0)
 - **Next Recommended Action:**
   - Roll out the 2026-12-10 pricing and **"Free TMS + Unlimited Free Local Running LLM"** messaging across the remaining site pages (`index.html`, Home, Nav, `/zaftys-tms`, `/nan-c`, `/documents`, `/use-cases`, `/login`, Zone B house banners, and TCO/NAN-C blog posts).
+
+
+---
+
+## [2026-12-11 07:35 IST] — Global Dual-Track USD Pricing & Domestic + International EXIM Positioning Overhaul
+
+- **Mode:** Full Site-Wide Implementation + Verification + Push Live
+- **Pricing & Positioning Decisions Locked (2026-12-11):**
+  - **USD (`$`) Monthly Pricing Only** across the entire website (no `₹` INR prices, no IP/geo price switching, no monthly/annual toggle).
+  - **Dual-Track Pricing (`/pricing`):**
+    - **Domestic TMS (Road FTL, PTL & Fleet):** Solo **`$0/mo`** (1 user · 3 tracked vehicles · 40 trips/mo · 500 MB · Unlimited Local NAN-C AI only, **no BYOK**) · Team **`$79/mo`** (5 seats · 25 vehicles · 400 trips/mo · 15 GB · 1,000 cloud AI credits + Local NAN-C + BYOK) · Enterprise **`$399/mo`** or Custom (25+ seats · 150 vehicles · 2,500 trips/mo · 150 GB · 5,000 cloud AI credits).
+    - **International TMS (EXIM: Ocean, Air, Rail + Domestic Legs):** Solo **`$0/mo`** (1 user · 2 tracked vehicles · 15 EXIM shipments/mo · 500 MB · Unlimited Local NAN-C AI only, **no BYOK**) · Team **`$179/mo`** (5 seats · 25 vehicles · 400 Dom+EXIM shipments/mo · 40 GB · 2,500 cloud AI credits + Local NAN-C + BYOK + BYOC DCSA 3.0/ONE Record) · Enterprise **`$649/mo`** or Custom (25+ seats · 150 vehicles · 2,000 shipments/mo · 200 GB · 10,000 cloud AI credits).
+    - **Unified Add-Ons:** Extra Seat (`$15` Dom / `$19` Intl), Fleet Pack +25 live GPS (`$25/mo`), Volume Pack (`$35/mo`), Cloud AI Pack +3,000 credits (`$25/mo`), Global PAYG Wallet (`$1.50/container`, `$2.50/customs EDI`).
+    - **TranZfort Network:** `$0` Always Free (0% commission, Google Play download).
+  - **Product Status & CTAs:** Projected as **ready today**; signup is available with verification & activation via **Email (`info@zaftys.com`) + WhatsApp** (plus verified TranZfort Supplier auth on `app.zaftys.com`).
+  - **Home Page 5-Pillar Identity:** Domestic 3PL & Contract Logistics + Freight Brokerage (Own + TranZfort) + Domestic AI & TMS + International EXIM AI & TMS + Free Local NAN-C AI.

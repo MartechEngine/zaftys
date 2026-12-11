@@ -1,8 +1,10 @@
-import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   Check,
   Cpu,
+  Globe2,
+  Mail,
   ShieldCheck,
   Sparkles,
   Truck,
@@ -10,6 +12,7 @@ import {
 } from "lucide-react";
 import SEO from "@/components/SEO";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AgenticSurfacesBand } from "@/components/AgenticSurfacesBand";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
@@ -19,90 +22,273 @@ import { paths } from "@/lib/site-paths";
 import { breadcrumbSchema, faqSchema, pricingSoftwareSchema } from "@/lib/schema";
 import { trackEvent } from "@/lib/analytics";
 import {
+  COMPANY_EMAIL,
   WHATSAPP_TMS_ENTERPRISE_MESSAGE,
   WHATSAPP_TMS_FREE_VERIFY_MESSAGE,
   WHATSAPP_TMS_TEAM_MESSAGE,
+  mailtoCompany,
 } from "@/lib/constants";
+
+type PricingTrack = "domestic" | "international";
+
+type TierDef = {
+  id: "solo" | "team" | "enterprise";
+  badge: string;
+  name: string;
+  price: string;
+  unit: string;
+  subtitle: string;
+  popular?: boolean;
+  quotas: readonly string[];
+  features: readonly string[];
+  whatsappLabel: string;
+  whatsappMessage: string;
+  emailSubject: string;
+  emailBody: string;
+  secondaryLink: { label: string; to: string };
+};
+
+const domesticTiers: readonly TierDef[] = [
+  {
+    id: "solo",
+    badge: "Free Forever · 1 User",
+    name: "Domestic Solo",
+    price: "$0",
+    unit: "/ month · forever",
+    subtitle:
+      "Full single-user Domestic Road TMS with unlimited free local running NAN-C AI on your own PC or phone.",
+    quotas: [
+      "1 operational user",
+      "3 tracked vehicles",
+      "40 trips / month",
+      "500 MB storage",
+      "0 cloud AI (Unlimited Local NAN-C only · No BYOK)",
+    ],
+    features: [
+      "Offline-First Downloadable Desktop App + Cloud Web Workspace",
+      "Unlimited free local running NAN-C AI (on-device LLM, $0 token burn)",
+      "Core dispatch board, trip lifecycle & public shipment tracking links",
+      "A4 & Thermal Print Studio (branded 3-copy LR / Bilty / PDF docs)",
+      "Live One-Push Overflow directly to 0%-commission TranZfort marketplace",
+      "Zero per-trip or per-shipment commissions",
+    ],
+    whatsappLabel: "WhatsApp to Verify Solo ($0)",
+    whatsappMessage: WHATSAPP_TMS_FREE_VERIFY_MESSAGE,
+    emailSubject: "Verify & Activate ZAFTYS Domestic TMS Solo ($0/mo)",
+    emailBody:
+      "Hi ZAFTYS Team,\n\nPlease verify and activate my Free Domestic TMS Solo ($0/mo) account.\n\nName:\nCompany:\nCity / Country:\nWork Email:\n",
+    secondaryLink: { label: "See how local NAN-C AI works →", to: paths.nanC },
+  },
+  {
+    id: "team",
+    badge: "Growing Road Fleets · 5 Seats",
+    name: "Domestic Team",
+    price: "$79",
+    unit: "/ org / month",
+    subtitle:
+      "Full Domestic Road TMS with 5 role-based seats, Rate Cards, 3-Way Billing, Managed Cloud AI, and BYOK.",
+    popular: true,
+    quotas: [
+      "5 operational seats",
+      "25 tracked vehicles",
+      "400 trips / month",
+      "15 GB storage",
+      "1,000 cloud AI credits/mo + Unlimited Local NAN-C & BYOK",
+    ],
+    features: [
+      "Everything in Domestic Solo, scaled for multi-desk operations",
+      "Own vs. Network fleet split, Rate Cards & L1→L2→L3 waterfall tendering",
+      "3-Way Freight Audit & Commercial Billing (GST / TDS / VAT + party ledgers)",
+      "Live GPS + digital ePOD + Shipper Visibility Portal",
+      "1,000 monthly managed cloud AI credits + Bring Your Own Key (BYOK)",
+      "Cloud SaaS + Downloadable Desktop App + Mobile Companion",
+    ],
+    whatsappLabel: "WhatsApp for Domestic Team ($79)",
+    whatsappMessage: WHATSAPP_TMS_TEAM_MESSAGE,
+    emailSubject: "Activate ZAFTYS Domestic TMS Team ($79/mo · 5 Seats)",
+    emailBody:
+      "Hi ZAFTYS Team,\n\nI want to verify and activate ZAFTYS Domestic TMS Team ($79/mo · 5 seats).\n\nName:\nCompany:\nCity / Country:\nFleet size / Monthly trips:\n",
+    secondaryLink: { label: "Explore full ZAFTYS TMS capabilities →", to: paths.technology.tms },
+  },
+  {
+    id: "enterprise",
+    badge: "Multi-Branch & 3PLs · Starts 25 Seats",
+    name: "Domestic Enterprise",
+    price: "$399",
+    unit: "/ month · or Custom",
+    subtitle:
+      "High-volume fleets, 3PLs, and industrial shippers needing Dock & Yard (YMS), ERP connectors, and Autonomous NAN-C.",
+    quotas: [
+      "25 users (custom scaling)",
+      "150 tracked vehicles",
+      "2,500 trips / month",
+      "150 GB storage",
+      "5,000 cloud AI credits/mo + Unlimited Local NAN-C & BYOK",
+    ],
+    features: [
+      "Everything in Domestic Team across unlimited branches & plants",
+      "Dock Scheduling & Yard Management (YMS) with QR gate-pass & dwell timers",
+      "Multi-branch ledgers & ERP connectors (Tally, SAP, Zoho, Odoo)",
+      "Policy-bounded Autonomous NAN-C Agents with dual sign-off guardrails",
+      "Dedicated onboarding, custom SLA & immutable compliance audit logs",
+    ],
+    whatsappLabel: "WhatsApp Enterprise ($399/mo)",
+    whatsappMessage: WHATSAPP_TMS_ENTERPRISE_MESSAGE,
+    emailSubject: "ZAFTYS Domestic TMS Enterprise ($399/mo or Custom)",
+    emailBody:
+      "Hi ZAFTYS Team,\n\nI want to activate or scope ZAFTYS Domestic TMS Enterprise ($399/mo or custom).\n\nName:\nCompany:\nBranches / Fleet size:\nRequired ERP / API integrations:\n",
+    secondaryLink: { label: "Explore ERP & Logistics APIs →", to: paths.technology.apis },
+  },
+];
+
+const internationalTiers: readonly TierDef[] = [
+  {
+    id: "solo",
+    badge: "Free Forever · 1 User · EXIM + Road",
+    name: "International Solo",
+    price: "$0",
+    unit: "/ month · forever",
+    subtitle:
+      "Free single-user International EXIM TMS with 3D Container Loading, EXIM PDFs, Free Trade Data Mirror, and Local NAN-C AI.",
+    quotas: [
+      "1 operational user",
+      "2 tracked vehicles",
+      "15 EXIM shipments / month",
+      "500 MB storage",
+      "0 cloud AI (Unlimited Local NAN-C only · No BYOK)",
+    ],
+    features: [
+      "Includes Domestic first- and last-mile road operations on one spine",
+      "Unlimited free local running NAN-C AI (on-device LLM, $0 token burn)",
+      "Offline Desktop App + Native 3D Container & Pallet Load Optimizer",
+      "EXIM PDF Trade Docs (Commercial Invoice, Packing List, CoO templates)",
+      "Free Trade Data Mirror (USITC HTS, UK/EU TARIC, CSL Sanctions, FX)",
+      "Passive email & document parsing via local NAN-C AI",
+    ],
+    whatsappLabel: "WhatsApp to Verify EXIM Solo ($0)",
+    whatsappMessage: WHATSAPP_TMS_FREE_VERIFY_MESSAGE,
+    emailSubject: "Verify & Activate ZAFTYS International EXIM TMS Solo ($0/mo)",
+    emailBody:
+      "Hi ZAFTYS Team,\n\nPlease verify and activate my Free International EXIM TMS Solo ($0/mo) account.\n\nName:\nCompany:\nCountry / City:\nPrimary lanes (Ocean / Air / Rail):\nWork Email:\n",
+    secondaryLink: { label: "Try 6 Free Browser EXIM Tools →", to: paths.globalTools },
+  },
+  {
+    id: "team",
+    badge: "EXIM Shippers & Forwarders · 5 Seats",
+    name: "International Team",
+    price: "$179",
+    unit: "/ org / month",
+    subtitle:
+      "Multimodal Ocean, Air, Rail + Domestic TMS with Multi-Leg Graph, BYOC Carrier APIs, Demurrage Clocks & BYOK.",
+    popular: true,
+    quotas: [
+      "5 operational seats",
+      "25 tracked vehicles",
+      "400 shipments / mo (Dom + EXIM)",
+      "40 GB storage",
+      "2,500 cloud AI credits/mo + Unlimited Local NAN-C & BYOK",
+    ],
+    features: [
+      "Everything in Domestic Team + International Solo included",
+      "Parent Shipment → Multi-Leg Execution Graph (Ocean, Air, Rail + Road)",
+      "BYOC Carrier APIs (DCSA v3.0 Ocean & IATA ONE Record Air) — $0 aggregator tax",
+      "Automated Email / PDF / WhatsApp-to-DCSA ingestion & Demurrage Free-Day Clocks",
+      "Multi-currency Landed Cost accounting, BAF/CAF audit & Incoterms 2020 splits",
+      "2,500 monthly managed cloud AI credits + Bring Your Own Key (BYOK)",
+    ],
+    whatsappLabel: "WhatsApp for EXIM Team ($179)",
+    whatsappMessage: WHATSAPP_TMS_TEAM_MESSAGE,
+    emailSubject: "Activate ZAFTYS International EXIM TMS Team ($179/mo · 5 Seats)",
+    emailBody:
+      "Hi ZAFTYS Team,\n\nI want to verify and activate ZAFTYS International EXIM TMS Team ($179/mo · 5 seats).\n\nName:\nCompany:\nCountry / City:\nMonthly EXIM + Domestic shipments:\n",
+    secondaryLink: { label: "Explore Multimodal EXIM TMS →", to: paths.technology.tms },
+  },
+  {
+    id: "enterprise",
+    badge: "Global 3PLs & Enterprises · Starts 25 Seats",
+    name: "International Enterprise",
+    price: "$649",
+    unit: "/ month · or Custom",
+    subtitle:
+      "Global multimodal control tower with Autonomous NAN-C AgentFleet, SAP/Oracle/NetSuite connectors & External MCP Server.",
+    quotas: [
+      "25 users (custom scaling)",
+      "150 tracked vehicles",
+      "2,000 shipments / mo (Dom + EXIM)",
+      "200 GB storage",
+      "10,000 cloud AI credits/mo + Unlimited Local NAN-C & BYOK",
+    ],
+    features: [
+      "Everything in International Team scaled for global multi-entity ops",
+      "Autonomous NAN-C AgentFleet (re-tendering, demurrage alerts, bill healing)",
+      "Active Yard & Port Slot Management + empty-container return tracking",
+      "SAP S/4HANA, Oracle, NetSuite, Odoo & WMS/OMS connectors",
+      "External ZAFTYS MCP Server + Dedicated DB / On-Prem NAN-C deployment",
+    ],
+    whatsappLabel: "WhatsApp EXIM Enterprise ($649)",
+    whatsappMessage: WHATSAPP_TMS_ENTERPRISE_MESSAGE,
+    emailSubject: "ZAFTYS International EXIM Enterprise ($649/mo or Custom)",
+    emailBody:
+      "Hi ZAFTYS Team,\n\nI want to activate or scope ZAFTYS International EXIM Enterprise ($649/mo or custom).\n\nName:\nCompany:\nCountries / Branches:\nRequired ERP / Customs / API integrations:\n",
+    secondaryLink: { label: "Explore Logistics APIs & MCP →", to: paths.technology.apis },
+  },
+];
 
 const pricingFaqs = [
   {
-    question: "How do I get access to ZAFTYS TMS? Is there direct self-signup?",
+    question: "How do I activate my ZAFTYS TMS account? Is signup available?",
     answer:
-      "ZAFTYS TMS does not have open self-signup — we only approve verified transport operators and businesses. You can activate in two fast ways: (1) message our desk on WhatsApp for quick verification, or (2) verify as a Supplier inside the TranZfort Android app (Google Play) — that exact same verified TranZfort login works directly on app.zaftys.com.",
+      "Signup is available for both Domestic and International EXIM tracks, and every account is approved after quick verification to keep the platform clean and secure. Contact ZAFTYS via Email (info@zaftys.com) or WhatsApp with your company details for fast activation. India domestic operators can also verify as a Supplier on the TranZfort app (Google Play) and sign in directly to app.zaftys.com with the exact same credentials.",
   },
   {
-    question: "Is ZAFTYS TMS really free for a single user, including local AI?",
+    question: "What is included in the $0 Free Forever Solo plans (Domestic & International)?",
     answer:
-      "Yes. Once verified, single-user ZAFTYS TMS is ₹0 forever—not a 14-day trial. You get core dispatch, A4/Thermal Bilty & LR Print Studio, fleet records, GST billing, One-Push TranZfort overflow, and unlimited free local running NAN-C AI on your own device with ₹0 token burn.",
+      "Domestic Solo ($0/mo) includes 1 user, 3 tracked vehicles, 40 trips/month, 500 MB storage, offline Desktop App, Print Studio, and unlimited free local running NAN-C AI. International Solo ($0/mo) includes 1 user, 2 tracked vehicles, 15 EXIM shipments/month, 500 MB storage, 3D Container/Pallet Loader, EXIM PDF trade docs, Free Trade Data Mirror, and unlimited free local running NAN-C AI. Solo plans include local NAN-C AI only (no BYOK or cloud AI credits).",
   },
   {
-    question: "What is the difference between Local NAN-C AI, Gemini AI, and BYOK?",
+    question: "Do hybrid shippers (Domestic + International EXIM) need two subscriptions?",
     answer:
-      "Local NAN-C AI runs directly on your 4–12GB RAM Android phone or office PC—completely free, unlimited, private, and offline-ready on highway dead zones. On the ₹2,999/month Team plan, you also unlock built-in Gemini cloud AI for heavy Bilty/POD OCR and deeper reasoning, plus Bring Your Own Key (BYOK) so you can plug in your own AI provider keys with zero markup.",
+      "No. Every International TMS tier ($0 Solo, $179/mo Team, and $649/mo Enterprise) includes full Domestic first-mile and last-mile road operations on the exact same Parent Shipment → Multi-Leg Execution Graph.",
   },
   {
-    question: "Are there any per-trip commissions on ZAFTYS TMS or TranZfort?",
+    question: "What happens if we hit our monthly trip, shipment, or vehicle quota?",
     answer:
-      "Zero per-trip or per-LR commissions on ZAFTYS TMS—whether you are on the Free Solo plan, the ₹2,999/month Team plan, or Enterprise. TranZfort is also always free at 0% commission forever: post up to 20 loads/day with 2 to 30-day validity.",
+      "We only cap active live-GPS tracked vehicles—your passive vehicle directory is unlimited. All monthly trip/shipment quotas include a soft cap with a 10% grace buffer and proactive NAN-C alerts at 80% and 100%, so dispatch is never blocked mid-shift. Simply add a Volume Pack ($35/mo) or upgrade on the next billing cycle.",
   },
   {
-    question: "What is included in the ₹2,999/month Team plan, and how do extra seats work?",
+    question: "How do Local NAN-C AI, Managed Cloud AI Credits, and BYOK work?",
     answer:
-      "The Team plan is a flat ₹2,999/month per organization and includes 5 operational seats with role-based permissions, unlimited local NAN-C LLM, built-in Gemini AI, BYOK support, Cloud + Desktop + Mobile access, Print Studio, fleet care, and GST billing. Need more seats? Add extra seats anytime at ₹399/seat/month.",
+      "Local NAN-C AI runs directly on your 4–12 GB RAM PC or phone with $0 token burn on every plan, including $0 Solo. Team ($79 / $179/mo) and Enterprise ($399 / $649/mo) unlock monthly Managed Cloud AI credits (1,000 to 10,000/mo) for heavy multimodal OCR and complex re-planning, plus Bring Your Own Key (BYOK) so you can plug in your own AI provider keys with zero markup. Optional Cloud AI Packs (+3,000 credits) are $25/mo.",
   },
   {
-    question: "When should we choose Enterprise custom pricing?",
+    question: "What is BYOC (Bring Your Own Carrier Credentials) on International TMS?",
     answer:
-      "Choose Enterprise if you run multiple branches, need custom seat blocks or dedicated fleet limits, want ERP/Tally/Logistics API integrations, require private AI deployment, or need a dedicated onboarding SLA and consolidated procurement invoicing.",
+      "Instead of charging punitive per-container aggregator fees like legacy visibility vendors, ZAFTYS ships pre-built DCSA v3.0 (Ocean) and IATA ONE Record (Air) adapters plus automated Email/PDF-to-DCSA parsing. Plug in your own free carrier API keys (Maersk, Hapag-Lloyd, CMA CGM, DHL, FedEx) at $0 markup—or use our optional Global PAYG Wallet ($1.50/container) only for spot fallbacks.",
   },
   {
-    question: "How does One-Push Overflow work between ZAFTYS TMS and TranZfort?",
+    question: "Are there any per-trip or per-shipment commissions?",
     answer:
-      "One-Push Overflow is live on every TMS plan, including Free Solo. Don't do data entry twice—push your open loads directly from ZAFTYS TMS to the always-free, 0%-commission TranZfort marketplace in one click while keeping your LR, ePOD, and GST billing unified.",
+      "Zero. Whether you run Domestic FTL/PTL or International Ocean/Air/Rail EXIM, ZAFTYS charges 0% per-trip and 0% per-shipment commissions across every tier. TranZfort (our India load & truck marketplace) is also always free at $0 and 0% commission forever.",
   },
-] as const;
-
-const soloFeatures = [
-  "1 operational user seat — free forever, no trial expiry",
-  "Unlimited free local running NAN-C AI (on-device LLM, ₹0 token burn, works offline)",
-  "Dispatch board, trip lifecycle & public shipment tracking links",
-  "A4 & Thermal Print Studio (branded 3-copy LR / Bilty / GR tied to trips)",
-  "Live One-Push Overflow directly to always-free TranZfort marketplace",
-  "Fleet registry, maintenance logs, party ledgers & GST billing",
-  "Cloud Web SaaS + Downloadable Desktop App included",
-] as const;
-
-const teamFeatures = [
-  "Everything in Free Solo, scaled for multi-desk transport teams",
-  "5 operational seats with role-based permissions (Owner, Dispatch, Accounts, Counter)",
-  "Unlimited free local running NAN-C LLM (offline-ready, ₹0 token burn)",
-  "Built-in Gemini Cloud AI for deep Bilty/POD OCR & complex dispatch reasoning",
-  "Bring Your Own Key (BYOK) — connect your own model API keys directly",
-  "Cloud SaaS + Downloadable Desktop App + Mobile Companion synced live",
-  "GST & TDS 194C billing, fleet compliance alerts & full audit trails",
-] as const;
-
-const enterpriseFeatures = [
-  "Everything in Team, tailored for multi-branch fleets, 3PLs & shippers",
-  "Custom seat blocks, branch hierarchies & granular approval controls",
-  "Local LLM + Gemini + BYOK + custom or private AI deployment options",
-  "Custom ERP, SAP/Tally, e-Way Bill & Logistics API integrations",
-  "Dedicated onboarding engineer, data migration & custom LR templates",
-  "Priority SLA support & consolidated GST procurement invoicing",
-] as const;
-
-const tranzfortFeatures = [
-  "Always free, 0% commission forever — zero hidden brokerage margins",
-  "Post up to 20 loads/day free with 2 to 30-day validity",
-  "Free local NAN-C AI built into the TranZfort Android app (works offline)",
-  "In-app chat with embedded load cards, booking approvals & LR/POD uploads",
-  "Live One-Push Overflow directly from ZAFTYS TMS",
 ] as const;
 
 export default function Pricing() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialTrack: PricingTrack =
+    searchParams.get("track") === "international" ? "international" : "domestic";
+  const [track, setTrack] = useState<PricingTrack>(initialTrack);
+
   useEffect(() => {
-    trackEvent("pricing_plan_view", { page: paths.pricing });
-  }, []);
+    trackEvent("pricing_plan_view", { page: paths.pricing, track });
+  }, [track]);
+
+  const selectTrack = (next: PricingTrack) => {
+    setTrack(next);
+    setSearchParams(next === "international" ? { track: "international" } : {}, { replace: true });
+    trackEvent("pricing_track_toggle", { track: next });
+  };
+
+  const activeTiers = track === "domestic" ? domesticTiers : internationalTiers;
 
   return (
     <div className="min-h-screen bg-white">
@@ -121,174 +307,172 @@ export default function Pricing() {
       />
 
       {/* Hero */}
-      <section className="bg-navy pt-32 pb-16 text-white md:pt-40 md:pb-24">
+      <section className="bg-navy pt-32 pb-16 text-white md:pt-40 md:pb-20">
         <div className="container mx-auto container-padding max-w-5xl text-center">
           <Badge variant="outline" className="mb-4 border-cyan/40 text-cyan">
-            Free TMS · Unlimited Free Local AI · 0% Commission Network
+            Domestic Road &amp; International EXIM · $0 Solo Forever · 0% Commission
           </Badge>
           <h1 className="font-heading text-3xl font-bold leading-tight md:text-5xl">
-            Free Transport Software. Unlimited Local Running AI.
+            Free Domestic &amp; International AI TMS. Flat Monthly Pricing.
           </h1>
           <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-gray-300 md:text-lg">
-            Run single-user ZAFTYS TMS completely free with unlimited local running NAN-C AI—zero token bills, zero per-trip commissions. Scale to 5 seats with Gemini AI &amp; BYOK at ₹2,999/month, or go Custom Enterprise. TranZfort is always free.
+            Start free forever on Domestic Road or International EXIM Solo ($0/mo) with unlimited free local running NAN-C AI. Scale to 5-seat Team plans with Managed Cloud AI, BYOK &amp; BYOC from $79/mo (Domestic) or $179/mo (International)—with zero per-shipment commissions.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-4 py-2 text-emerald-200">
-              <Cpu size={14} /> Free Single-User TMS + Unlimited Local LLM
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-gray-200">
-              <Sparkles size={14} className="text-cyan" /> ₹2,999/mo · 5 Seats + Local LLM + Gemini + BYOK
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-gray-200">
-              <Truck size={14} className="text-accent" /> TranZfort Always Free (0% Commission)
-            </span>
+          {/* Track Toggle */}
+          <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-white/15 bg-white/5 p-1.5">
+            <button
+              type="button"
+              onClick={() => selectTrack("domestic")}
+              className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors ${
+                track === "domestic"
+                  ? "bg-accent text-white shadow-sm"
+                  : "text-gray-200 hover:text-white"
+              }`}
+            >
+              <Truck size={16} /> Domestic TMS (Road &amp; Fleet)
+            </button>
+            <button
+              type="button"
+              onClick={() => selectTrack("international")}
+              className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors ${
+                track === "international"
+                  ? "bg-accent text-white shadow-sm"
+                  : "text-gray-200 hover:text-white"
+              }`}
+            >
+              <Globe2 size={16} /> International TMS (EXIM + Road)
+            </button>
           </div>
+
+          <p className="mt-4 text-xs text-gray-300">
+            {track === "international"
+              ? "International TMS includes full Domestic first- and last-mile road operations — hybrid shippers never need two subscriptions."
+              : "All prices in USD per month. Account signup is available — contact ZAFTYS via Email or WhatsApp for quick verification and activation."}
+          </p>
         </div>
       </section>
 
-      {/* 3-Tier ZAFTYS TMS Plans */}
+      {/* 3-Tier Plan Cards */}
       <section className="section-padding bg-slate-50">
         <div className="container mx-auto container-padding max-w-6xl">
-          <div className="mb-12 text-center">
+          <div className="mb-10 text-center">
             <Badge variant="secondary" className="mb-3">
-              ZAFTYS TMS Plans
+              {track === "domestic"
+                ? "Track 1 · Domestic Road FTL, PTL & Fleet TMS"
+                : "Track 2 · International Multimodal EXIM (Ocean, Air, Rail + Domestic Legs)"}
             </Badge>
             <h2 className="font-heading text-2xl font-bold text-navy md:text-3xl">
-              Start Free Forever. Upgrade Only When Your Team Grows.
+              {track === "domestic"
+                ? "Domestic TMS Plans — Start at $0/mo Forever"
+                : "International EXIM TMS Plans — Start at $0/mo Forever"}
             </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground md:text-base">
-              Every plan includes unlimited free local running NAN-C AI and zero per-trip commissions. No per-truck software tax.
+            <p className="mx-auto mt-2 max-w-2xl text-sm text-muted-foreground md:text-base">
+              0% per-trip and per-shipment commission across all tiers. Soft monthly quotas with a 10% grace buffer so dispatch never stops mid-shift.
             </p>
           </div>
 
           <div className="grid gap-8 lg:grid-cols-3">
-            {/* Tier 1: Free Single-User TMS */}
-            <Card className="flex flex-col border-2 border-emerald-500/40 bg-white shadow-sm">
-              <CardHeader className="pb-4">
-                <Badge className="mb-2 w-fit bg-emerald-600 text-white hover:bg-emerald-600">
-                  Free Forever · 1 User
-                </Badge>
-                <CardTitle className="font-heading text-2xl text-navy">ZAFTYS TMS Solo</CardTitle>
-                <div className="mt-4 flex items-baseline gap-2">
-                  <span className="font-heading text-4xl font-bold text-navy">₹0</span>
-                  <span className="text-sm text-muted-foreground">/ forever · 1 user</span>
-                </div>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Full single-user TMS with unlimited free local running NAN-C AI directly on your PC or phone.
-                </p>
-              </CardHeader>
-              <CardContent className="flex flex-1 flex-col justify-between space-y-6">
-                <ul className="space-y-3 text-sm text-navy/90">
-                  {soloFeatures.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <Check size={16} className="mt-0.5 shrink-0 text-emerald-600" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex flex-col gap-3 pt-2">
-                  <WhatsAppButton
-                    label="WhatsApp to Verify Free TMS"
-                    message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
-                    placement="pricing_solo_card"
-                    intent="tms_free_verify"
-                    className="w-full font-semibold"
-                  />
-                  <p className="text-center text-[11px] leading-relaxed text-muted-foreground">
-                    No direct self-signup. Approve via WhatsApp, or verify as a Supplier on TranZfort (Play Store) — same login works on app.zaftys.com.
-                  </p>
-                  <Link to={paths.nanC} className="text-center text-xs font-semibold text-primary hover:underline">
-                    See how unlimited local NAN-C AI works →
-                  </Link>
-                </div>
-              </CardContent>
-            </Card>
+            {activeTiers.map((tier) => (
+              <Card
+                key={`${track}-${tier.id}`}
+                className={`relative flex flex-col bg-white ${
+                  tier.popular
+                    ? "border-2 border-primary shadow-lg"
+                    : tier.id === "solo"
+                      ? "border-2 border-emerald-500/40 shadow-sm"
+                      : "border-2 border-border shadow-sm"
+                }`}
+              >
+                {tier.popular ? (
+                  <div className="absolute -top-3.5 right-6 rounded-full bg-[image:var(--gradient-navy-orange)] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-sm">
+                    Most Popular · 5 Seats
+                  </div>
+                ) : null}
 
-            {/* Tier 2: Team ₹2,999/mo (5 Seats) */}
-            <Card className="relative flex flex-col border-2 border-primary bg-white shadow-lg">
-              <div className="absolute -top-3.5 right-6 rounded-full bg-[image:var(--gradient-navy-orange)] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-sm">
-                Most Popular · 5 Seats
-              </div>
-              <CardHeader className="pb-4">
-                <Badge className="mb-2 w-fit bg-primary text-white">Team Transport OS</Badge>
-                <CardTitle className="font-heading text-2xl text-navy">ZAFTYS TMS Team</CardTitle>
-                <div className="mt-4 flex items-baseline gap-2">
-                  <span className="font-heading text-4xl font-bold text-navy">₹2,999</span>
-                  <span className="text-sm text-muted-foreground">/ org / month</span>
-                </div>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  5 role-based seats with unlimited local LLM, built-in Gemini cloud AI, and Bring Your Own Key (BYOK).
-                </p>
-              </CardHeader>
-              <CardContent className="flex flex-1 flex-col justify-between space-y-6">
-                <ul className="space-y-3 text-sm text-navy/90">
-                  {teamFeatures.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <Check size={16} className="mt-0.5 shrink-0 text-primary" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex flex-col gap-3 pt-2">
-                  <WhatsAppButton
-                    label="WhatsApp for Team AI TMS"
-                    message={WHATSAPP_TMS_TEAM_MESSAGE}
-                    placement="pricing_team_card"
-                    intent="tms_team_verify"
-                    className="w-full font-semibold"
-                  />
-                  <Link
-                    to={paths.technology.tms}
-                    className="text-center text-xs font-semibold text-primary hover:underline"
+                <CardHeader className="pb-4">
+                  <Badge
+                    className={`mb-2 w-fit ${
+                      tier.id === "solo"
+                        ? "bg-emerald-700 text-white hover:bg-emerald-700"
+                        : tier.popular
+                          ? "bg-primary text-white"
+                          : "bg-secondary text-white"
+                    }`}
                   >
-                    Explore full ZAFTYS TMS capabilities →
-                  </Link>
-                </div>
-              </CardContent>
-            </Card>
+                    {tier.badge}
+                  </Badge>
+                  <CardTitle className="font-heading text-2xl text-navy">{tier.name}</CardTitle>
+                  <div className="mt-4 flex items-baseline gap-2">
+                    <span className="font-heading text-4xl font-bold text-navy">{tier.price}</span>
+                    <span className="text-sm text-muted-foreground">{tier.unit}</span>
+                  </div>
+                  <p className="mt-2 text-sm text-muted-foreground">{tier.subtitle}</p>
 
-            {/* Tier 3: Enterprise (Custom Pricing) */}
-            <Card className="flex flex-col border-2 border-border bg-white shadow-sm">
-              <CardHeader className="pb-4">
-                <Badge variant="secondary" className="mb-2 w-fit">
-                  Multi-Branch &amp; 3PLs
-                </Badge>
-                <CardTitle className="font-heading text-2xl text-navy">Enterprise</CardTitle>
-                <div className="mt-4 flex items-baseline gap-2">
-                  <span className="font-heading text-4xl font-bold text-navy">Custom</span>
-                  <span className="text-sm text-muted-foreground">/ tailored pricing</span>
-                </div>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  For large fleets, manufacturers, and multi-branch logistics companies needing custom scale and ERP APIs.
-                </p>
-              </CardHeader>
-              <CardContent className="flex flex-1 flex-col justify-between space-y-6">
-                <ul className="space-y-3 text-sm text-navy/90">
-                  {enterpriseFeatures.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <Check size={16} className="mt-0.5 shrink-0 text-navy" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex flex-col gap-3 pt-2">
-                  <WhatsAppButton
-                    label="WhatsApp Enterprise Sales"
-                    message={WHATSAPP_TMS_ENTERPRISE_MESSAGE}
-                    placement="pricing_enterprise_card"
-                    intent="tms_enterprise"
-                    className="w-full font-semibold"
-                  />
-                  <Link
-                    to={paths.technology.apis}
-                    className="text-center text-xs font-semibold text-primary hover:underline"
-                  >
-                    Explore ERP &amp; Logistics APIs →
-                  </Link>
-                </div>
-              </CardContent>
-            </Card>
+                  {/* Monthly Quotas Box */}
+                  <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                    <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-navy">
+                      Included Monthly Quotas
+                    </p>
+                    <ul className="space-y-1 text-xs text-navy/85">
+                      {tier.quotas.map((q) => (
+                        <li key={q} className="flex items-start gap-1.5">
+                          <Cpu size={12} className="mt-0.5 shrink-0 text-primary" />
+                          <span>{q}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </CardHeader>
+
+                <CardContent className="flex flex-1 flex-col justify-between space-y-6">
+                  <ul className="space-y-2.5 text-sm text-navy/90">
+                    {tier.features.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <Check
+                          size={16}
+                          className={`mt-0.5 shrink-0 ${
+                            tier.id === "solo" ? "text-emerald-700" : "text-primary"
+                          }`}
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex flex-col gap-2.5 pt-2">
+                    <WhatsAppButton
+                      label={tier.whatsappLabel}
+                      message={tier.whatsappMessage}
+                      placement={`pricing_${track}_${tier.id}_wa`}
+                      intent={`tms_${track}_${tier.id}`}
+                      className="w-full font-semibold"
+                    />
+                    <Button asChild variant="outline" size="lg" className="w-full font-semibold">
+                      <a
+                        href={mailtoCompany(tier.emailSubject, tier.emailBody)}
+                        onClick={() =>
+                          trackEvent("cta_mailto", {
+                            placement: `pricing_${track}_${tier.id}_email`,
+                          })
+                        }
+                      >
+                        <Mail size={16} className="mr-2" /> Email {COMPANY_EMAIL} to Verify
+                      </a>
+                    </Button>
+                    <p className="text-center text-[11px] leading-relaxed text-muted-foreground">
+                      Signup available — contact ZAFTYS via Email or WhatsApp to verify &amp; activate your account.
+                    </p>
+                    <Link
+                      to={tier.secondaryLink.to}
+                      className="text-center text-xs font-semibold text-primary hover:underline"
+                    >
+                      {tier.secondaryLink.label}
+                    </Link>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
           </div>
 
           {/* Dedicated TranZfort Always-Free Banner */}
@@ -297,33 +481,25 @@ export default function Pricing() {
               <div className="grid items-center gap-8 lg:grid-cols-12">
                 <div className="lg:col-span-7">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant="secondary">Supplier &amp; Trucker Marketplace</Badge>
-                    <Badge className="bg-emerald-600 text-white hover:bg-emerald-600">
-                      ₹0 · Always Free · 0% Commission
+                    <Badge variant="secondary">TranZfort Load &amp; Truck Network</Badge>
+                    <Badge className="bg-emerald-700 text-white hover:bg-emerald-700">
+                      $0 · Always Free · 0% Commission
                     </Badge>
                   </div>
                   <h3 className="mt-3 font-heading text-2xl font-bold text-navy">
-                    TranZfort Network — Always Free for Shippers &amp; Truckers
+                    TranZfort Network — Always Free Liquidity for Shippers &amp; Truckers
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    Stop losing 10–24% on hidden brokerage margins. Use TranZfort standalone on Android or connect it via One-Push Overflow directly from ZAFTYS TMS.
+                    Post up to 20 loads/day free with 2 to 30-day validity, zero brokerage commissions, and live One-Push Overflow directly from ZAFTYS TMS.
                   </p>
-                  <ul className="mt-4 grid gap-2.5 text-sm text-navy/90 sm:grid-cols-2">
-                    {tranzfortFeatures.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <Check size={15} className="mt-0.5 shrink-0 text-emerald-600" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
                 <div className="flex flex-col gap-3 lg:col-span-5 lg:border-l lg:border-border lg:pl-8">
                   <div className="flex items-baseline gap-2">
-                    <span className="font-heading text-4xl font-bold text-navy">₹0</span>
+                    <span className="font-heading text-4xl font-bold text-navy">$0</span>
                     <span className="text-sm font-medium text-muted-foreground">/ Always Free Forever</span>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    Ready to download on Google Play. Verify as a Supplier on TranZfort and use the exact same verified login on app.zaftys.com.
+                    Ready to download on Google Play. Verify as a Supplier on TranZfort and sign in to app.zaftys.com with the exact same credentials.
                   </p>
                   <TranZfortAppCta
                     label="Download TranZfort on Google Play"
@@ -345,19 +521,19 @@ export default function Pricing() {
         </div>
       </section>
 
-      {/* Modular Add-Ons (Seat/Fleet + Compliance, no AI Credit Packs) */}
+      {/* Unified USD Add-Ons */}
       <section id="addons" className="section-padding bg-white">
-        <div className="container mx-auto container-padding max-w-5xl">
+        <div className="container mx-auto container-padding max-w-6xl">
           <div className="mb-12 text-center">
             <h2 className="font-heading text-2xl font-bold text-navy md:text-3xl">
-              Modular Pay-As-You-Grow Add-Ons
+              Unified Modular Add-Ons (Domestic &amp; International)
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground md:text-base">
-              Add extra team seats, fleet blocks, or India compliance connectors only when your operation needs them. Local NAN-C AI stays unlimited and free.
+              Scale seats, live GPS vehicle blocks, shipment volume, or cloud AI credits only when you need them. Passive vehicle directories stay unlimited.
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-3">
             <Card className="border border-border">
               <CardHeader>
                 <Users className="mb-2 text-primary" size={24} />
@@ -365,41 +541,58 @@ export default function Pricing() {
               </CardHeader>
               <CardContent className="space-y-3 text-sm">
                 <div className="flex justify-between border-b pb-2">
-                  <span>Extra Operational Seat</span>
-                  <strong className="text-navy">₹399 / seat / mo</strong>
+                  <span>Extra Seat (Domestic)</span>
+                  <strong className="text-navy">$15 / user / mo</strong>
                 </div>
                 <div className="flex justify-between border-b pb-2">
-                  <span>Fleet Scale Block (+25 trucks)</span>
-                  <strong className="text-navy">₹799 / mo</strong>
+                  <span>Extra Seat (International)</span>
+                  <strong className="text-navy">$19 / user / mo</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span>Archive &amp; Storage Expansion</span>
-                  <strong className="text-navy">Catalog Add-On</strong>
+                  <span>Fleet Pack (+25 live GPS vehicles)</span>
+                  <strong className="text-navy">$25 / mo</strong>
                 </div>
               </CardContent>
             </Card>
 
             <Card className="border border-border">
               <CardHeader>
-                <Truck className="mb-2 text-primary" size={24} />
-                <CardTitle className="text-lg text-navy">India Compliance &amp; Comms</CardTitle>
+                <Sparkles className="mb-2 text-primary" size={24} />
+                <CardTitle className="text-lg text-navy">Volume &amp; Cloud AI Packs</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3 text-sm">
                 <div className="flex justify-between border-b pb-2">
-                  <span>WhatsApp Utility Pack</span>
-                  <strong className="text-navy">₹499 tier</strong>
+                  <span>Volume Pack (+500 Dom OR +250 EXIM + 25 GB)</span>
+                  <strong className="text-navy">$35 / mo</strong>
                 </div>
                 <div className="flex justify-between border-b pb-2">
-                  <span>VAHAN Compliance Pack</span>
-                  <strong className="text-navy">₹299 tier</strong>
-                </div>
-                <div className="flex justify-between border-b pb-2">
-                  <span>FASTag Sync Add-On</span>
-                  <strong className="text-navy">₹499 / mo</strong>
+                  <span>Cloud AI Pack (+3,000 managed AI/OCR credits)</span>
+                  <strong className="text-navy">$25 / mo</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span>e-Way / GSP &amp; Tally Connectors</span>
-                  <strong className="text-navy">Catalog Add-On</strong>
+                  <span>Local NAN-C AI (All Plans) &amp; BYOK (Team+)</span>
+                  <strong className="text-emerald-700">$0 extra</strong>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="border border-border">
+              <CardHeader>
+                <Globe2 className="mb-2 text-primary" size={24} />
+                <CardTitle className="text-lg text-navy">Global Pay-As-You-Go Wallet</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3 text-sm">
+                <div className="flex justify-between border-b pb-2">
+                  <span>Fallback Container Tracking (non-BYOC)</span>
+                  <strong className="text-navy">$1.50 / container</strong>
+                </div>
+                <div className="flex justify-between border-b pb-2">
+                  <span>Certified US / EU Customs EDI Filing</span>
+                  <strong className="text-navy">$2.50 / filing</strong>
+                </div>
+                <div className="flex justify-between">
+                  <span>BYOC Carrier Keys (DCSA 3.0 / ONE Record)</span>
+                  <strong className="text-emerald-700">$0 markup</strong>
                 </div>
               </CardContent>
             </Card>
@@ -409,10 +602,10 @@ export default function Pricing() {
             <ShieldCheck className="mt-0.5 shrink-0 text-emerald-700" size={24} />
             <div>
               <h3 className="font-heading text-base font-bold text-navy">
-                Zero-Meter AI &amp; Pricing Fairness Guarantee
+                Soft-Cap Grace Buffer &amp; Zero-Commission Guarantee
               </h3>
               <p className="mt-1 text-sm leading-relaxed text-navy/80">
-                Core TMS workflows (dispatch, LR/Bilty printing, fleet maintenance, and GST billing) and your local running NAN-C AI remain 100% usable with zero token burn. Upgrade to Team (₹2,999/mo) for 5 seats, built-in Gemini AI, and Bring Your Own Key (BYOK) control whenever your desk is ready.
+                Only active live-GPS vehicles count toward fleet caps—passive vehicle directories are unlimited. All monthly trip/shipment quotas include a 10% grace buffer with NAN-C alerts at 80% and 100%, so operations never stop mid-dispatch. Local NAN-C AI stays unlimited at $0 token burn across every tier.
               </p>
             </div>
           </div>
@@ -425,7 +618,7 @@ export default function Pricing() {
       <section className="section-padding bg-white">
         <div className="container mx-auto container-padding max-w-3xl">
           <h2 className="mb-8 text-center font-heading text-2xl font-bold text-navy md:text-3xl">
-            Pricing &amp; Billing FAQ
+            Pricing, Quotas &amp; Activation FAQ
           </h2>
           <div className="space-y-4">
             {pricingFaqs.map((faq) => (

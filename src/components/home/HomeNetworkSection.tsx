@@ -26,7 +26,7 @@ export function HomeNetworkSection() {
         <div className="section-band-inner-wide">
           <div className="flex flex-col items-center gap-12 lg:flex-row lg:gap-16">
             <div className="lg:w-1/2">
-              <div className="mb-4 inline-block border border-accent/30 bg-accent/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent">
+              <div className="mb-4 inline-block border border-accent-light/40 bg-accent/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent-light">
                 {network.tranzfort.badge}
               </div>
               <h3

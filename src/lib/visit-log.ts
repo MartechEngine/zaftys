@@ -23,9 +23,13 @@ export function logVisit(path: string): void {
     });
   };
 
-  if ("requestIdleCallback" in window) {
-    window.requestIdleCallback(send, { timeout: 3000 });
+  const schedule = () => {
+    globalThis.setTimeout(send, 4000);
+  };
+
+  if (document.readyState === "complete") {
+    schedule();
   } else {
-    globalThis.setTimeout(send, 2000);
+    window.addEventListener("load", schedule, { once: true });
   }
 }

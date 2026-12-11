@@ -15,9 +15,9 @@ export const pageHeroCopy = {
     lead: "Owned fleet when we have the truck. Verified partner capacity when the lane needs more. TranZfort extends the network digitally at 0% commission.",
   },
   technologyHub: {
-    badge: "ZAFTYS TMS · Free for 1 User + Unlimited Local AI",
-    h1: "Free Single-User TMS. Unlimited Local Running AI.",
-    lead: "Start free forever with 1-user ZAFTYS TMS and unlimited local running NAN-C AI: A4/Thermal LR & Bilty printing, GST billing, fleet registries, and live One-Push Overflow to TranZfort. Scale to 5 seats + Gemini + BYOK at ₹2,999/mo.",
+    badge: "ZAFTYS AI TMS · Domestic Road & International EXIM · $0 Solo",
+    h1: "Free Domestic & International AI TMS. Unlimited Local NAN-C.",
+    lead: "Run Domestic FTL/PTL road freight and International Ocean, Air, and Rail EXIM on one unified chat-first AI TMS. Start $0 Solo forever with unlimited local NAN-C AI, or scale to 5-seat Team ($79/mo Dom · $179/mo EXIM) with Cloud AI, BYOK & BYOC.",
   },
   intelligenceHub: {
     badge: "Logistics Intelligence",
@@ -41,9 +41,9 @@ export const pageHeroCopy = {
     lead: "Stop losing 10-24% on hidden brokerage margins. Post 20 loads a day for free directly to the TranZfort network with 2 to 30-day validity, zero hidden fees, and zero forced memberships.",
   },
   technology: {
-    badge: "ZAFTYS TMS · Free for 1 User + Unlimited Local AI",
-    h1: "Free Single-User TMS. Unlimited Local Running AI.",
-    lead: "Start free forever with 1-user ZAFTYS TMS and unlimited local running NAN-C AI: A4/Thermal LR & Bilty printing, GST billing, fleet registries, and live One-Push Overflow to TranZfort. Scale to 5 seats + Gemini + BYOK at ₹2,999/mo.",
+    badge: "ZAFTYS AI TMS · Domestic Road & International EXIM · $0 Solo",
+    h1: "Free Domestic & International AI TMS. Unlimited Local NAN-C.",
+    lead: "Run Domestic FTL/PTL road freight and International Ocean, Air, and Rail EXIM on one unified chat-first AI TMS. Start $0 Solo forever with unlimited local NAN-C AI, or scale to 5-seat Team ($79/mo Dom · $179/mo EXIM) with Cloud AI, BYOK & BYOC.",
   },
   industries: {
     badge: "Built for industrial freight",

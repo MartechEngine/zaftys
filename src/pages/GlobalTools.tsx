@@ -79,6 +79,11 @@ const GlobalTools = () => {
             </Link>
           </Button>
           <Button asChild size="lg" variant="on-dark-outline">
+            <Link to={`${paths.pricing}?track=international`}>
+              Free $0 International EXIM TMS <ArrowRight className="ml-2" size={15} />
+            </Link>
+          </Button>
+          <Button asChild size="lg" variant="on-dark-outline">
             <Link to={paths.freeTools}>
               <Globe2 className="mr-2" size={15} /> India Freight Tools
             </Link>

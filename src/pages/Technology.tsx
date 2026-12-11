@@ -13,7 +13,7 @@ import {
 import { AgenticSurfacesBand } from "@/components/AgenticSurfacesBand";
 import { AgentChatMediaPair } from "@/components/AgentChatMediaPair";
 import { paths } from "@/lib/site-paths";
-import { WHATSAPP_TMS_FREE_VERIFY_MESSAGE } from "@/lib/constants";
+import { WHATSAPP_TMS_FREE_VERIFY_MESSAGE, mailtoCompany } from "@/lib/constants";
 import { pageSeo } from "@/lib/page-seo";
 import { pageHeroAlts } from "@/lib/page-heroes";
 import { technologyHubCopy } from "@/lib/technology-hub-copy";
@@ -53,28 +53,33 @@ const Technology = () => (
     >
       <CTAGroup className="justify-start sm:justify-start">
         <WhatsAppButton
-          label="WhatsApp to Verify Free AI TMS"
+          label="WhatsApp to Verify $0 AI TMS"
           message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
           placement="tms-hero"
           intent="tms_free_verify"
         />
-        <TranZfortAppCta
-          label="Verify via TranZfort (Play Store)"
-          placement="tms-hero"
-          variant="on-dark-outline"
-          showArrow
-        />
+        <Button asChild size="lg" variant="accent" className="font-semibold">
+          <a
+            href={mailtoCompany(
+              "Verify & Activate ZAFTYS AI TMS ($0 Solo / Team)",
+              "Hi ZAFTYS Team,\n\nPlease verify and activate my ZAFTYS AI TMS account.\n\nTrack (Domestic TMS / International EXIM TMS):\nPlan (Solo $0 / Team $79 or $179 / Enterprise):\nCompany:\n",
+            )}
+          >
+            Email to Activate <ArrowRight className="ml-2" size={18} />
+          </a>
+        </Button>
         <Button asChild size="lg" variant="on-dark-outline">
           <Link to={paths.pricing}>
-            See Free &amp; ₹2,999/mo Pricing
+            See Dom ($0/$79) &amp; EXIM ($0/$179) Pricing
           </Link>
         </Button>
       </CTAGroup>
       <p className="mt-4 text-xs text-white/80">
-        No direct self-signup: we approve TMS users after quick verification on WhatsApp, or verify as a Supplier on TranZfort — that same login works on{" "}
-        <Link to={paths.login} className="font-semibold text-white underline hover:text-accent">
+        Signup available — contact ZAFTYS via Email or WhatsApp to verify and activate your account (verified TranZfort Suppliers sign in directly to{" "}
+        <Link to={paths.login} className="font-semibold text-white underline hover:text-accent-light">
           app.zaftys.com →
         </Link>
+        ).
       </p>
     </PageHero>
 
@@ -168,7 +173,7 @@ const Technology = () => (
             Dispatch, visibility, fleet, and APIs on one spine
           </h2>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-            Real screens from ZAFTYS TMS. Dispatch, A4/Thermal Print Studio LR/Bilty, live GPS, One-Push TranZfort overflow, fleet, and unlimited local NAN-C AI — free forever for 1 user, or ₹2,999/mo for 5 seats + Gemini + BYOK.
+            Real screens from ZAFTYS TMS. Unified Domestic Road &amp; International EXIM dispatch, Print Studio, 3D container loading, live GPS &amp; BYOC visibility, and unlimited local NAN-C AI — $0/mo Solo forever, or Team from $79/mo (Domestic) and $179/mo (International).
           </p>
         </div>
 

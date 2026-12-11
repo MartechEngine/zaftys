@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CTAGroup } from "@/components/CTAGroup";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
@@ -8,6 +8,7 @@ import { homeCopy } from "@/lib/home-copy";
 import {
   homeTrustStrip,
   WHATSAPP_TMS_FREE_VERIFY_MESSAGE,
+  mailtoCompany,
 } from "@/lib/constants";
 import { paths } from "@/lib/site-paths";
 
@@ -62,37 +63,42 @@ export function HomeHeroSection() {
             <div>
               <CTAGroup className="justify-start sm:justify-start">
                 <WhatsAppButton
-                  label="Verify for Free AI TMS"
+                  label="WhatsApp for $0 AI TMS"
                   message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
                   placement="home-hero-tms"
                   intent="tms_free_verify"
                 />
+                <Button asChild size="lg" variant="accent" className="font-semibold">
+                  <a
+                    href={mailtoCompany(
+                      "Verify & Activate ZAFTYS AI TMS ($0 Solo / Team)",
+                      "Hi ZAFTYS Team,\n\nPlease verify and activate my ZAFTYS AI TMS account.\n\nName:\nCompany:\nTrack (Domestic TMS / International EXIM TMS):\nPlan (Solo $0 / Team / Enterprise):\n",
+                    )}
+                  >
+                    <Mail className="mr-2" size={18} /> Email to Activate
+                  </a>
+                </Button>
                 <TranZfortAppCta
                   label="Download TranZfort (Play Store)"
                   placement="home-hero"
                   variant="on-dark-outline"
                   showArrow
                 />
-                <Button asChild size="lg" variant="on-dark-outline" className="font-semibold">
-                  <Link to={paths.pricing}>
-                    See Pricing <ArrowRight className="ml-2" size={18} />
-                  </Link>
-                </Button>
               </CTAGroup>
-              <p className="mt-3 text-xs text-white/75">
-                Verified access only (no public self-signup): approve via WhatsApp, or verify as a Supplier on TranZfort — the exact same login works on app.zaftys.com.
+              <p className="mt-3 text-xs text-white/80">
+                Signup available — contact ZAFTYS via Email or WhatsApp to verify and activate your account (verified TranZfort Suppliers sign in directly to app.zaftys.com).
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-white/80">
-                <Link to={paths.freeTools} className="inline-flex items-center gap-1 hover:text-cyan transition-colors">
-                  8 Free Logistics Tools <ArrowRight size={13} />
+                <Link to={paths.pricing} className="inline-flex items-center gap-1 hover:text-cyan transition-colors">
+                  Domestic ($0 / $79) &amp; International EXIM ($0 / $179) Pricing <ArrowRight size={13} />
                 </Link>
                 <span aria-hidden="true" className="text-white/30">·</span>
                 <Link to={paths.nanC} className="inline-flex items-center gap-1 hover:text-cyan transition-colors">
                   Unlimited Free Local NAN-C AI <ArrowRight size={13} />
                 </Link>
                 <span aria-hidden="true" className="text-white/30">·</span>
-                <Link to={paths.pricing} className="inline-flex items-center gap-1 hover:text-cyan transition-colors">
-                  Free Solo · ₹2,999/mo Team Pricing <ArrowRight size={13} />
+                <Link to={paths.globalTools} className="inline-flex items-center gap-1 hover:text-cyan transition-colors">
+                  Free Global EXIM &amp; India Tools <ArrowRight size={13} />
                 </Link>
               </div>
             </div>

@@ -8,9 +8,9 @@ import { paths } from "@/lib/site-paths";
 
 export const technologyHubCopy = {
   hero: {
-    badge: "ZAFTYS TMS · Free for 1 User + Unlimited Local AI",
-    h1: "Free Single-User TMS. Unlimited Local Running AI.",
-    lead: "Start free forever with single-user ZAFTYS TMS and unlimited free local running NAN-C AI: A4/Thermal LR and Bilty printing, GST billing, fleet registries, and One-Push Overflow to always-free TranZfort. Scale to 5 seats + Gemini + BYOK at ₹2,999/mo.",
+    badge: "ZAFTYS AI TMS · Domestic Road & International EXIM · $0 Solo",
+    h1: "Free Domestic & International AI TMS. Unlimited Local NAN-C.",
+    lead: "Run Domestic FTL/PTL road freight and International Ocean, Air, and Rail EXIM on one Parent Shipment → Multi-Leg Graph. Start $0/mo Solo forever with unlimited local NAN-C AI, or scale to Team ($79/mo Dom · $179/mo EXIM) and Enterprise ($399/$649/mo).",
   },
   intro: {
     eyebrow: "What it is",
@@ -18,16 +18,16 @@ export const technologyHubCopy = {
     lead: "Peers sell generic TMS suites. We ship the stack that already runs plant windows, weighbridge loops, Own vs Network labeling, One-Push TranZfort overflow, and ePOD close-out on corridors ZAFTYS executes.",
     pillars: [
       {
-        title: "Free for 1 user · ₹2,999/mo Team",
-        body: "₹0 forever for 1 user with unlimited local NAN-C AI. Scale to 5 seats + Gemini Cloud AI + BYOK at ₹2,999/mo, or custom Enterprise.",
+        title: "$0 Solo · $79 Dom · $179 EXIM",
+        body: "$0/mo forever for 1 user with unlimited local NAN-C AI (no BYOK). Scale to 5 seats + Managed Cloud AI + BYOK + BYOC on Team, or Enterprise from $399/mo.",
       },
       {
-        title: "One-Push TranZfort Overflow",
-        body: "Don't do data entry twice. Push open TMS loads directly to the always-free, 0%-commission TranZfort marketplace with one click.",
+        title: "Unified Domestic + EXIM Spine",
+        body: "Execute 1-leg domestic road trips and multi-leg Ocean/Air/Rail EXIM shipments with 3D container loading, DCSA 3.0 / ONE Record BYOC, and demurrage clocks.",
       },
       {
         title: "Unlimited Free Local NAN-C AI",
-        body: "Runs locally on 4–12GB RAM phones & office hardware with ₹0 token burn forever. Unlock Gemini Cloud AI & BYOK on the Team plan.",
+        body: "Chat-first MCP Agent OS running locally on 4–12 GB RAM devices at $0 token burn. Unlock Managed Cloud AI & BYOK on Team and Enterprise.",
       },
       {
         title: "Built for Indian gates",
@@ -68,7 +68,7 @@ export const technologyHubCopy = {
       imageAlt: "ZAFTYS TMS Command Center with operational KPIs",
       caption: "Command Center · ZAFTYS TMS",
       cta: { label: "Sign in / Request access", path: paths.login },
-      secondaryCta: { label: "View pricing (Free & ₹2,999/mo)", path: paths.pricing },
+      secondaryCta: { label: "View Pricing ($0 Solo · $79/$179 Team)", path: paths.pricing },
     },
     {
       id: "tracking",

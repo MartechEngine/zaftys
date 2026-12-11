@@ -3,12 +3,12 @@
 
 export const homeCopy = {
   hero: {
-    badge: "Free Single-User TMS · Unlimited Local NAN-C AI · Always-Free TranZfort",
-    h1: ["Real Trucks.", "Real Logistics.", "Radical Transport Tech."],
+    badge: "Domestic 3PL & Brokerage · Domestic AI TMS · International EXIM AI TMS",
+    h1: ["Real Freight.", "Global AI TMS.", "Zero Commissions."],
     lead:
-      "We move heavy industrial freight across India and give transporters our software free: a single-user TMS with unlimited free local running NAN-C AI, the always-free TranZfort marketplace, and ₹2,999/mo Team plans (5 seats + Gemini + BYOK).",
-    tagline: "Free 1-User TMS + Unlimited Local LLM · Always-Free TranZfort · Zero Per-Trip Commissions",
-    heroImageAlt: "ZAFTYS commercial trucks and transport technology platform across India",
+      "We run domestic 3PL, contract logistics, and freight brokerage—and ship the chat-first AI TMS that powers both Domestic Road and International EXIM freight. Start $0 Solo forever with unlimited free local NAN-C AI; scale to 5-seat Team from $79/mo (Domestic) or $179/mo (EXIM).",
+    tagline: "Domestic 3PL & Broker · $0 Solo Dom & EXIM AI TMS · Unlimited Local NAN-C · Always-Free TranZfort",
+    heroImageAlt: "ZAFTYS commercial trucks, global EXIM containers, and AI transport management platform",
   },
   operatingModel: {
     eyebrow: "One operational desk",
@@ -26,17 +26,17 @@ export const homeCopy = {
     lead: "That operating model runs across heavy industrial verticals. Different cargo and truck class, same desk.",
   },
   platform: {
-    eyebrow: "ZAFTYS TMS · Free for 1 User + Unlimited Local AI",
-    h2: "Free Single-User TMS. Unlimited Local Running AI. Zero Commissions.",
-    lead: "Stop overpaying for bloated cloud ERP or metered AI tokens. Start free forever with 1-user ZAFTYS TMS and unlimited local running NAN-C AI—complete with A4/Thermal LR & Bilty printing, GST billing, fleet maintenance, and One-Push TranZfort overflow. Scale to 5 seats + Gemini + BYOK for ₹2,999/mo.",
+    eyebrow: "ZAFTYS AI TMS · Domestic Road & International EXIM",
+    h2: "Free Domestic & International AI TMS. Unlimited Local NAN-C AI.",
+    lead: "Run Domestic FTL/PTL road ops and International Ocean, Air, and Rail EXIM on one unified chat-first AI TMS. Start at $0/mo Solo forever with unlimited local running NAN-C AI—or scale to 5-seat Team with Cloud AI, BYOK & BYOC from $79/mo (Domestic) or $179/mo (International).",
     tms: {
-      badge: "Free for 1 User · ₹2,999/mo Team (5 Seats)",
-      h3: "The exact system our Amravati desk dispatches on daily.",
-      lead: "Plan, dispatch, print 3-copy biltys, push overflow loads to TranZfort in one click, and run unlimited local NAN-C AI on 4–12GB RAM phones or office PCs at ₹0 token burn.",
+      badge: "$0 Solo Forever · $79/mo Dom · $179/mo EXIM",
+      h3: "One chat-first AI Transport OS for Domestic Road and Global EXIM.",
+      lead: "Dispatch domestic trucks, print 3-copy LR/Biltys, plan 3D container loads, track DCSA 3.0 & IATA ONE Record legs, and run unlimited local NAN-C AI on 4–12 GB RAM devices at $0 token burn.",
       bullets: [
-        "₹0 forever for 1 user + unlimited free local running NAN-C AI",
-        "₹2,999/mo Team: 5 seats + Local LLM + Gemini Cloud AI + BYOK",
-        "Live One-Push Overflow to always-free TranZfort + A4/Thermal Print Studio",
+        "$0/mo Solo forever (Domestic & International EXIM) + unlimited free local NAN-C AI",
+        "$79/mo Domestic Team & $179/mo International Team (5 seats + Cloud AI + BYOK + BYOC)",
+        "0% per-shipment commissions + 1-click overflow to always-free TranZfort",
       ],
     },
   },
@@ -68,8 +68,8 @@ export const homeCopy = {
     },
   },
   finalCta: {
-    h2: "Move freight or start your Free AI Transport OS today.",
-    lead: "Start free forever with single-user ZAFTYS TMS + unlimited local NAN-C AI, scale to 5 seats + Gemini + BYOK at ₹2,999/mo, or post 20 free loads/day on TranZfort.",
+    h2: "Move freight or activate your Free Domestic & International AI TMS.",
+    lead: "Verify via Email or WhatsApp to activate $0 Solo Domestic or EXIM TMS with unlimited local NAN-C AI, scale to Team from $79/mo, or book 3PL & brokerage capacity with our desk.",
   },
 } as const;
 

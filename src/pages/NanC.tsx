@@ -11,28 +11,28 @@ import { pageSeo } from "@/lib/page-seo";
 import { paths } from "@/lib/site-paths";
 import { breadcrumbSchema, faqSchema, nanCSoftwareSchema } from "@/lib/schema";
 import { trackEvent } from "@/lib/analytics";
-import { WHATSAPP_NANC_AI_TMS_MESSAGE } from "@/lib/constants";
+import { WHATSAPP_NANC_AI_TMS_MESSAGE, mailtoCompany } from "@/lib/constants";
 
 const nanCFaqs = [
   {
-    question: "Is NAN-C really unlimited and free in single-user ZAFTYS TMS and TranZfort?",
+    question: "Is local NAN-C AI really unlimited and free in $0 Solo Domestic & International TMS?",
     answer:
-      "Yes. Unlimited free local running NAN-C AI is built into both single-user ZAFTYS TMS (₹0 forever) and the always-free TranZfort app. It runs on 4–12GB RAM Android phones and office hardware with Low/Medium/High compute modes and ₹0 token burn. On the ₹2,999/mo Team plan (5 seats), you also unlock built-in Gemini Cloud AI and BYOK support.",
+      "Yes. Unlimited free local running NAN-C AI is built into both Domestic Solo ($0/mo) and International EXIM Solo ($0/mo), as well as the always-free TranZfort app. It runs on 4–12 GB RAM phones and office PCs with $0 token burn. Solo includes local NAN-C only (no BYOK or cloud credits). Team ($79/mo Domestic · $179/mo EXIM) and Enterprise ($399/$649/mo) unlock monthly Managed Cloud AI credits and BYOK.",
   },
   {
-    question: "Does NAN-C work offline in highway dead zones?",
+    question: "How does NAN-C prevent AI math hallucinations on taxes, rates, and 3D loads?",
     answer:
-      "Yes. Indian highways have dead zones where cloud-only AI fails. NAN-C runs locally on 4GB to 12GB RAM phones and office hardware so fast lookups and operational Q&A keep running unlimited at ₹0 metered token burn.",
+      "NAN-C uses an MCP Tool-First architecture (No LLM Math). It extracts structured parameters from chat, voice, or PDFs and calls deterministic solvers—rate-card engines, GST/VAT/Incoterms calculators, 3D container loaders, and OR-Tools/Valhalla routing.",
   },
   {
-    question: "Are there any AI credit packs or token limits on ZAFTYS TMS?",
+    question: "What are the 3 tiers of NAN-C Hybrid Inference & Execution Guardrails?",
     answer:
-      "No. Local NAN-C AI is unlimited and free forever, and core TMS workflows (dispatch, Print Studio, fleet maintenance, tracking, and billing) never lock. On the ₹2,999/mo Team plan, you get built-in Gemini Cloud AI plus Bring Your Own Key (BYOK) for full cost control.",
+      "Tier 0 (Ultra-Edge 4–6 GB RAM) handles offline commands & LR drafting; Tier 1 (Office Desktop 8–12 GB RAM) runs multi-turn dispatch & local ledger loops; Tier 2 (Cloud / BYOK on Team & Enterprise) powers heavy multimodal BL/Bilty OCR and multi-leg re-planning. Every action is backend-enforced via Green (auto read), Yellow (1-click confirm card), and Red (policy-gated dual sign-off + audit log) guardrails.",
   },
   {
-    question: "Can NAN-C edit my trips or invoices without permission?",
+    question: "Can we buy extra Cloud AI credits or use our own API key (BYOK)?",
     answer:
-      "No. NAN-C can search records, extract bilty/POD fields, and draft summaries freely, but any state-changing mutation requires explicit human approval and writes an audit trail.",
+      "On Team ($79/$179/mo) and Enterprise ($399/$649/mo), you get 1,000–10,000 monthly managed Cloud AI credits, Bring Your Own Key (BYOK) at $0 markup, and optional Cloud AI Packs (+3,000 credits for $25/mo). Core TMS and local NAN-C AI stay 100% operational at $0 token burn.",
   },
 ] as const;
 
@@ -58,13 +58,13 @@ export default function NanC() {
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>
               <Badge variant="outline" className="mb-4 border-silver/40 text-silver">
-                NAN-C · Unlimited Free Local LLM · Included in Free 1-User TMS
+                NAN-C · Chat-First Supply Chain Agent OS &amp; Free Local LLM
               </Badge>
               <h1 className="font-heading text-3xl font-bold leading-tight md:text-5xl">
-                NAN-C: Unlimited Free Local Running Logistics AI.
+                NAN-C: Unlimited Free Local AI for Domestic &amp; Global Supply Chains.
               </h1>
               <p className="mt-5 text-base leading-relaxed text-slate-300 md:text-lg">
-                Indian highways have dead zones and cloud AI tokens get expensive. NAN-C is a local small-LLM built to run directly on 4GB to 12GB RAM phones and office hardware—unlimited and free forever inside single-user ZAFTYS TMS, with Gemini Cloud AI and BYOK on the ₹2,999/mo Team plan.
+                Run your entire Domestic Road and International EXIM TMS from chat, voice, or PDF drops. NAN-C runs locally on 4–12 GB RAM devices at $0 token burn inside $0 Solo TMS—and scales to Managed Cloud AI Credits + BYOK on Team ($79/$179/mo) and Enterprise.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <WhatsAppButton
@@ -73,17 +73,27 @@ export default function NanC() {
                   placement="nanc-hero"
                   intent="nanc_ai_tms"
                 />
+                <Button asChild variant="accent" size="lg" className="font-semibold">
+                  <a
+                    href={mailtoCompany(
+                      "Verify & Activate ZAFTYS AI TMS + NAN-C",
+                      "Hi ZAFTYS Team,\n\nPlease verify and activate my ZAFTYS AI TMS account with NAN-C.\n\nTrack (Domestic / International EXIM):\nPlan (Solo $0 / Team $79 or $179 / Enterprise):\nCompany:\n",
+                    )}
+                  >
+                    Email to Activate
+                  </a>
+                </Button>
                 <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
                   <Link
                     to={paths.pricing}
                     onClick={() => trackEvent("ai_page_cta_click", { intent: "pricing" })}
                   >
-                    Compare Free Solo &amp; ₹2,999/mo Team
+                    Compare $0 Solo &amp; Team Plans
                   </Link>
                 </Button>
               </div>
               <p className="mt-4 text-xs text-slate-300">
-                Ready today. Verify via WhatsApp for instant approval, or verify as a Supplier on TranZfort (Google Play) and use the exact same login on app.zaftys.com.
+                Ready today. Signup available — verify via Email or WhatsApp to activate your account (or verify as a TranZfort Supplier for app.zaftys.com access).
               </p>
             </div>
             <IntelligenceProductShot
@@ -112,7 +122,7 @@ export default function NanC() {
               Adjustable Compute Modes (Low / Medium / High) + 3-Mode AI Economics
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground">
-              Adjust NAN-C's compute mode based on your device RAM (4GB to 12GB). Run unlimited local Q&amp;A at ₹0 forever on Free Solo TMS, or combine Local LLM + Gemini Cloud AI + BYOK on the ₹2,999/mo Team plan.
+              3-Tier Hybrid Inference Router: run unlimited local NAN-C at $0 forever on $0 Solo TMS (no BYOK), or unlock Managed Cloud AI Credits + BYOK on Team ($79/$179/mo) and Enterprise.
             </p>
           </div>
 
@@ -120,33 +130,33 @@ export default function NanC() {
             <Card className="border border-border bg-white">
               <CardHeader>
                 <Cpu className="mb-2 text-primary" size={24} />
-                <Badge variant="secondary" className="mb-2 w-fit">₹0 Token Burn · 4–12GB RAM</Badge>
-                <CardTitle className="text-lg text-navy">1. Local Small-LLM (Low / Med / High)</CardTitle>
+                <Badge variant="secondary" className="mb-2 w-fit">$0 Token Burn · Included on $0 Solo</Badge>
+                <CardTitle className="text-lg text-navy">1. Local NAN-C LLM (4–12 GB RAM)</CardTitle>
               </CardHeader>
               <CardContent className="text-sm leading-relaxed text-muted-foreground">
-                Runs directly on 4GB to 12GB RAM Android phones and office hardware with adjustable Low, Medium, and High compute modes for offline operational Q&amp;A and fast lookups with zero metered token burn.
+                Tier 0 Ultra-Edge (4–6 GB RAM) &amp; Tier 1 Office Desktop (8–12 GB RAM) run offline dispatch, LR/EXIM doc drafting, and passive email parsing at $0 metered token burn.
               </CardContent>
             </Card>
 
             <Card className="border-2 border-primary bg-white shadow-sm">
               <CardHeader>
                 <Sparkles className="mb-2 text-primary" size={24} />
-                <Badge className="mb-2 w-fit bg-primary text-white">Included in ₹2,999/mo Team</Badge>
-                <CardTitle className="text-lg text-navy">2. Built-in Gemini Cloud AI</CardTitle>
+                <Badge className="mb-2 w-fit bg-primary text-white">Team ($79/$179) &amp; Enterprise</Badge>
+                <CardTitle className="text-lg text-navy">2. Managed Cloud AI Credits</CardTitle>
               </CardHeader>
               <CardContent className="text-sm leading-relaxed text-muted-foreground">
-                Included in the 5-seat ₹2,999/mo Team plan for heavy Bilty/POD OCR, structured multi-document extraction, and deeper cloud dispatch reasoning.
+                1,000–10,000 monthly managed cloud credits included for heavy multimodal BL/Bilty OCR and multi-leg EXIM re-planning. Optional Cloud AI Pack: +3,000 credits for $25/mo.
               </CardContent>
             </Card>
 
             <Card className="border border-border bg-white">
               <CardHeader>
                 <KeyRound className="mb-2 text-primary" size={24} />
-                <Badge variant="secondary" className="mb-2 w-fit">Full Cost Control</Badge>
+                <Badge variant="secondary" className="mb-2 w-fit">Team &amp; Enterprise · $0 Markup</Badge>
                 <CardTitle className="text-lg text-navy">3. Bring Your Own Key (BYOK)</CardTitle>
               </CardHeader>
               <CardContent className="text-sm leading-relaxed text-muted-foreground">
-                Connect your own model provider API key directly when you want direct billing, custom models, or higher volume control.
+                Available on Team &amp; Enterprise: connect your own cloud model API key directly for unlimited cloud volume and full vendor control with zero ZAFTYS markup.
               </CardContent>
             </Card>
           </div>

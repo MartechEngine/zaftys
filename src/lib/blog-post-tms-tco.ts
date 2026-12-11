@@ -9,9 +9,9 @@ export const tmsTcoFaqs: readonly BlogFaq[] = [
       "Entry-level fleet apps run ₹150-₹300/vehicle/month (often with a 5-10 truck minimum), while full-suite per-vehicle SaaS runs ₹400-₹800/vehicle/month - costing a 40-truck fleet ₹1.9L-₹3.8L/year before hardware or API add-ons.",
   },
   {
-    question: "What is the 3-year TCO of a flat-fee TMS vs per-vehicle SaaS for 40 trucks?",
+    question: "What is the 3-year TCO of a flat-fee TMS vs per-vehicle SaaS?",
     answer:
-      "At ₹400/truck/month, 40 trucks cost ₹5.76 lakh over 36 months (plus setup/API fees). ZAFTYS TMS is ₹0 forever for 1 user (with unlimited local NAN-C AI) and ₹2,999/month for 5 seats + Gemini + BYOK (₹1.08 lakh over 3 years) - saving ₹4.6 lakh+.",
+      "Per-vehicle SaaS and legacy enterprise TMS suites charge punitive per-truck or per-container fees that compound rapidly over 36 months. ZAFTYS TMS is $0/mo forever for Solo (1 user + unlimited local NAN-C AI), $79/mo for 5-seat Domestic Team, and $179/mo for 5-seat International EXIM Team — with 0% per-shipment commissions.",
   },
   {
     question: "What hidden fees should I watch out for in Indian TMS quotes?",
@@ -21,7 +21,7 @@ export const tmsTcoFaqs: readonly BlogFaq[] = [
   {
     question: "Does ZAFTYS TMS charge per vehicle or per trip?",
     answer:
-      "No. ZAFTYS TMS is free forever for 1 user with unlimited local running NAN-C AI, or a flat ₹2,999/month for 5 seats + Gemini + BYOK (0% per-trip or per-LR fees), plus custom Enterprise and optional modular compliance packs like VAHAN Pack (₹299) and FASTag Sync (₹499/mo).",
+      "No per-trip or per-shipment commissions. ZAFTYS TMS offers $0/mo Solo forever (Domestic & International EXIM with unlimited local NAN-C AI), $79/mo Domestic Team (5 seats), $179/mo International EXIM Team (5 seats), and Enterprise ($399/$649/mo), with optional modular packs ($15-$35/mo).",
   },
 ];
 
@@ -43,7 +43,7 @@ export const tmsTcoSections: readonly BlogSection[] = [
   {
     heading: "3-year TCO math: 15 trucks vs 40 trucks vs 100 trucks",
     paragraphs: [
-      "Over 36 months, per-vehicle and per-trip multipliers compound rapidly. For a 40-truck operation running 400 trips/month, single-user ZAFTYS TMS is **₹0 forever** (with unlimited local NAN-C AI), and the 5-seat Team plan ([/pricing](/pricing) - **₹2,999/mo**, local LLM + Gemini + BYOK, desktop + web + mobile) saves **₹4L-₹10L+** over three years compared to per-vehicle or enterprise suites.",
+      "Over 36 months, per-vehicle and per-trip multipliers compound rapidly. On ZAFTYS TMS ([/pricing](/pricing)), Solo is **$0/mo forever** (with unlimited local NAN-C AI), Domestic Team is **$79/mo** (5 seats + Cloud AI + BYOK), and International EXIM Team is **$179/mo** (5 seats + Multi-Leg + BYOC + BYOK)—eliminating per-shipment commissions.",
       "Even better, pairing [ZAFTYS TMS](/zaftys-tms) with [TranZfort](/network/tranzfort) (**₹0 / 0% commission**) ensures your load sourcing never carries hidden marketplace markups.",
     ],
     exhibits: tmsTcoExhibits["3-year TCO math: 15 trucks vs 40 trucks vs 100 trucks"],

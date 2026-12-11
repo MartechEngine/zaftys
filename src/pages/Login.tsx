@@ -97,20 +97,20 @@ const Login = () => {
                   <ShieldCheck size={13} /> Workspace Access
                 </p>
                 <p className="mt-1.5 text-sm font-semibold text-navy">
-                  No direct self-signup — verified accounts only.
+                  Signup available — verified accounts only.
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  Approve your Free 1-User AI TMS (or ₹2,999/mo Team) via WhatsApp verification, or
-                  verify as a Supplier on the{" "}
+                  Contact ZAFTYS via Email or WhatsApp to verify and activate your $0 Solo (Domestic
+                  or International EXIM) or Team ($79/$179/mo) workspace — or verify as a Supplier on{" "}
                   <a
                     href={externalLinks.tranzfortPlayStore}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-semibold text-teal-800 underline"
                   >
-                    TranZfort app (Google Play)
+                    TranZfort (Google Play)
                   </a>{" "}
-                  — the exact same login works on app.zaftys.com.
+                  to sign in to app.zaftys.com with the same credentials.
                 </p>
               </div>
 
@@ -185,8 +185,8 @@ const Login = () => {
                 {mode === "admin" ? (
                   <div className="space-y-3">
                     <p className="text-xs leading-relaxed text-muted-foreground">
-                      No direct self-signup — we approve accounts after verification. Already verified
-                      as a Supplier on TranZfort? Your exact same credentials work directly on
+                      Signup is available — contact ZAFTYS via Email or WhatsApp for quick account
+                      verification and activation. Verified TranZfort Suppliers sign in directly on
                       app.zaftys.com.
                     </p>
                     <Button

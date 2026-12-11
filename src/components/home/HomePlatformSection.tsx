@@ -6,7 +6,7 @@ import { CTAGroup } from "@/components/CTAGroup";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { MarketingEyebrow } from "@/components/marketing/MarketingChrome";
 import { homeCopy } from "@/lib/home-copy";
-import { WHATSAPP_TMS_FREE_VERIFY_MESSAGE } from "@/lib/constants";
+import { WHATSAPP_TMS_FREE_VERIFY_MESSAGE, mailtoCompany } from "@/lib/constants";
 import { paths } from "@/lib/site-paths";
 
 export function HomePlatformSection() {
@@ -53,18 +53,28 @@ export function HomePlatformSection() {
               </ul>
               <CTAGroup className="mt-6 justify-start">
                 <WhatsAppButton
-                  label="WhatsApp to Activate Free AI TMS"
+                  label="WhatsApp to Verify $0 AI TMS"
                   message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
                   placement="home-platform-tms"
                   intent="tms_free_verify"
                   size="default"
                 />
+                <Button asChild variant="accent">
+                  <a
+                    href={mailtoCompany(
+                      "Verify & Activate ZAFTYS AI TMS",
+                      "Hi ZAFTYS Team,\n\nPlease verify and activate my ZAFTYS AI TMS account.\n\nTrack (Domestic / International EXIM):\nPlan (Solo $0 / Team / Enterprise):\nCompany:\n",
+                    )}
+                  >
+                    Email to Activate
+                  </a>
+                </Button>
                 <Button asChild variant="outline-brand">
-                  <Link to={paths.pricing}>See Free &amp; ₹2,999/mo Plans</Link>
+                  <Link to={paths.pricing}>Compare Dom &amp; EXIM Pricing</Link>
                 </Button>
               </CTAGroup>
               <p className="mt-3 text-xs text-muted-foreground">
-                Verified access only — approve via WhatsApp, or verify as a Supplier on TranZfort (Play Store) and sign in to app.zaftys.com with the same auth.
+                Signup available — contact ZAFTYS via Email or WhatsApp for account verification &amp; activation (verified TranZfort Suppliers sign in directly to app.zaftys.com).
               </p>
             </div>
           </div>

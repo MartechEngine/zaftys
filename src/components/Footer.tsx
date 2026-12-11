@@ -106,7 +106,7 @@ const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent("cta_tranzfort", { placement: "footer", intent: "website" })}
-              className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-accent-light"
+              className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent-light transition-colors hover:text-white"
             >
               Explore TranZfort marketplace <ArrowRight size={14} />
             </a>
