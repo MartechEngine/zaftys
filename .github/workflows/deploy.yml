@@ -87,15 +87,50 @@ jobs:
           MAIL_VISITS: ${{ secrets.MAIL_VISITS }}
           IP_HASH_SALT: ${{ secrets.IP_HASH_SALT }}
           MIGRATE_TOKEN: ${{ secrets.MIGRATE_TOKEN }}
-          # Staging dir for a sibling deploy next to public_html (see _config.php preferred path)
           ZAFTS_SECRETS_OUT: secrets-deploy/zaftys-secrets.php
         run: |
           mkdir -p secrets-deploy
-          # Never ship secrets inside the public web root package
           rm -rf dist/config
           node scripts/generate-zaftys-secrets.mjs
 
-      - name: Deploy site to Hostinger via FTPS
+      - name: Package build into zip & create extractor
+        env:
+          MIGRATE_TOKEN: ${{ secrets.MIGRATE_TOKEN }}
+        run: |
+          mkdir -p deploy-package
+          cd dist
+          zip -r -q ../deploy-package/deploy.zip .
+          cd ..
+
+          cat << 'EOF' > deploy-package/extract-deploy.php
+          <?php
+          $token = $_GET['token'] ?? '';
+          $expected = getenv('EXPECTED_TOKEN');
+          if (!$expected || !hash_equals($expected, $token)) {
+              http_response_code(403);
+              die(json_encode(['error' => 'Unauthorized']));
+          }
+          $zipPath = __DIR__ . '/deploy.zip';
+          if (!file_exists($zipPath)) {
+              http_response_code(404);
+              die(json_encode(['error' => 'deploy.zip not found']));
+          }
+          $zip = new ZipArchive();
+          if ($zip->open($zipPath) === TRUE) {
+              $zip->extractTo(__DIR__);
+              $zip->close();
+              @unlink($zipPath);
+              @unlink(__FILE__);
+              echo json_encode(['success' => true]);
+          } else {
+              http_response_code(500);
+              echo json_encode(['error' => 'Failed to extract zip']);
+          }
+          EOF
+
+          sed -i "s|getenv('EXPECTED_TOKEN')|'${MIGRATE_TOKEN}'|g" deploy-package/extract-deploy.php
+
+      - name: Upload zip package to Hostinger via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -103,23 +138,22 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
           port: 21
-          timeout: 120000
-          local-dir: dist/
-          # FTP_PATH secret should be set to "public_html/" for zaftys.com
+          local-dir: deploy-package/
           server-dir: ${{ secrets.FTP_PATH }}
-          log-level: verbose
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/.DS_Store
-            **/node_modules/**
-            **/*.map
-            **/zaftys-secrets.example.php
-            **/zaftys-secrets.php
-            **/config/zaftys-secrets.php
-          dangerous-clean-slate: true
+          dangerous-clean-slate: false
 
-      - name: Deploy secrets above public_html via FTPS
+      - name: Extract zip package on Hostinger
+        env:
+          MIGRATE_TOKEN: ${{ secrets.MIGRATE_TOKEN }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+        run: |
+          SITE_URL="${SITE_URL:-https://zaftys.com}"
+          SITE_URL="${SITE_URL%/}"
+          echo "Triggering extraction on Hostinger..."
+          response=$(curl -fsS "${SITE_URL}/extract-deploy.php?token=${MIGRATE_TOKEN}")
+          echo "Response: $response"
+
+      - name: Deploy secrets above public_html via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -128,10 +162,7 @@ jobs:
           protocol: ftp
           port: 21
           local-dir: secrets-deploy/
-          # Sibling of public_html: account-root/config/zaftys-secrets.php
-          # Matches public/api/_config.php preferred candidate dirname(__DIR__, 2)/config/
           server-dir: config/
-          log-level: verbose
           dangerous-clean-slate: false
 
       - name: Run newsletter SQL migration
