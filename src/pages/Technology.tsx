@@ -1,4 +1,4 @@
-﻿import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
@@ -75,7 +75,7 @@ const Technology = () => (
         </Button>
       </CTAGroup>
       <p className="mt-4 text-xs text-white/80">
-        Signup available — contact ZAFTYS via Email or WhatsApp to verify and activate your account (verified TranZfort Suppliers sign in directly to{" "}
+        Signup available: contact ZAFTYS via Email or WhatsApp to verify and activate your account (verified TranZfort Suppliers sign in directly to{" "}
         <Link to={paths.login} className="font-semibold text-white underline hover:text-accent-light">
           app.zaftys.com →
         </Link>
@@ -173,7 +173,7 @@ const Technology = () => (
             Dispatch, visibility, fleet, and APIs on one spine
           </h2>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-            Real screens from ZAFTYS TMS. Unified Domestic Road &amp; International EXIM dispatch, Print Studio, 3D container loading, live GPS &amp; BYOC visibility, and unlimited local NAN-C AI — $0/mo Solo forever, or Team from $79/mo (Domestic) and $179/mo (International).
+            Real screens from ZAFTYS TMS. Unified Domestic Road &amp; International EXIM dispatch, Print Studio, 3D container loading, live GPS &amp; BYOC visibility, and unlimited local NAN-C AI, $0/mo Solo forever, or Team from $79/mo (Domestic) and $179/mo (International).
           </p>
         </div>
 

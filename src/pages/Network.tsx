@@ -34,7 +34,7 @@ const highlightMeta: Record<
   { icon: LucideIcon; link: string | null }
 > = {
   "20 free loads/day (2–30 day validity)": { icon: Route, link: "#how-it-works" },
-  "0% commission — zero hidden margins": { icon: Users, link: "#compare" },
+  "0% commission, zero hidden margins": { icon: Users, link: "#compare" },
   "In-app chat + embedded load cards": { icon: Smartphone, link: "#explore-app" },
   "Hindi & English voice (TTS)": { icon: Mic, link: "#explore-app" },
   "Verified truckers & LR/POD uploads": { icon: Shield, link: "/partner" },
@@ -49,7 +49,7 @@ const pulseItems = [
 ];
 
 const flowSteps = [
-  { title: "Post up to 20 loads/day free (2–30 day validity)", desc: "Share origin, destination, and vehicle class—or push open loads straight from ZAFTYS TMS in one click." },
+  { title: "Post up to 20 loads/day free (2–30 day validity)", desc: "Share origin, destination, and vehicle class, or push open loads straight from ZAFTYS TMS in one click." },
   { title: "Chat with embedded load cards", desc: "Review route estimates, negotiate rates inside in-app chat, and inspect trucker KYC/RC docs with zero hidden brokerage cuts." },
   { title: "Approve bookings directly", desc: "One-click booking approval with zero forced memberships and 0% commission." },
   { title: "Track stages & upload LR/POD", desc: "Upload LR and POD photos inside the app, with GST billing when trips run through ZAFTYS." },
@@ -57,8 +57,8 @@ const flowSteps = [
 
 const networkBenefits = [
   { title: "20 free loads/day (2–30 day validity)", desc: "Post up to 20 loads every day with 2 to 30-day validity. No listing fees, no search fees, and no forced memberships." },
-  { title: "0% commission — keep 10–24% margin", desc: "Stop losing 10-24% on hidden brokerage margins. Connect directly with verified shippers and truck owners." },
-  { title: "In-app chat + load card preview", desc: "Route, weight, and rate details stay pinned inside chat—no scattered WhatsApp screenshots." },
+  { title: "0% commission: keep 10–24% margin", desc: "Stop losing 10-24% on hidden brokerage margins. Connect directly with verified shippers and truck owners." },
+  { title: "In-app chat + load card preview", desc: "Route, weight, and rate details stay pinned inside chat, no scattered WhatsApp screenshots." },
   { title: "Verified truckers & LR/POD uploads", desc: "RC, KYC document review, booking approvals, and LR/POD photo proofs inside the app." },
   { title: "Live One-Push from ZAFTYS TMS", desc: "Don't do data entry twice. Push open TMS loads straight to the free TranZfort marketplace in one click." },
   { title: "Built for mid-range Android + Hindi/English TTS", desc: "Lightweight highway UI with full Hindi and English text-to-speech support on everyday Android phones." },
@@ -244,7 +244,7 @@ const NetworkPage = () => {
               0% Commission. No Listing Fees. No Forced Memberships.
             </h2>
             <p className="text-muted-foreground">
-              Stop losing 10-24% on hidden brokerage margins. Post up to 20 loads a day for free with 2 to 30-day validity—with zero listing fees and zero search fees.
+              Stop losing 10-24% on hidden brokerage margins. Post up to 20 loads a day for free with 2 to 30-day validity, with zero listing fees and zero search fees.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
@@ -344,7 +344,7 @@ const NetworkPage = () => {
                 <CheckCircle2 className="text-accent shrink-0" size={20} /> TranZfort plus ZAFTYS
               </h3>
               <ul className="space-y-3 text-gray-200 text-sm">
-                <li className="flex gap-2"><span className="text-accent">·</span> 0% commission — post up to 20 loads/day free with 2 to 30-day validity</li>
+                <li className="flex gap-2"><span className="text-accent">·</span> 0% commission: post up to 20 loads/day free with 2 to 30-day validity</li>
                 <li className="flex gap-2"><span className="text-accent">·</span> Own fleet if we have the truck</li>
                 <li className="flex gap-2"><span className="text-accent">·</span> TMS on the trip we run</li>
               </ul>

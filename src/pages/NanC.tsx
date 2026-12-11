@@ -1,4 +1,4 @@
-﻿import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { CheckCircle2, Cpu, KeyRound, Lock, ShieldCheck, Sparkles } from "lucide-react";
 import SEO from "@/components/SEO";
 import { Badge } from "@/components/ui/badge";
@@ -22,7 +22,7 @@ const nanCFaqs = [
   {
     question: "How does NAN-C prevent AI math hallucinations on taxes, rates, and 3D loads?",
     answer:
-      "NAN-C uses an MCP Tool-First architecture (No LLM Math). It extracts structured parameters from chat, voice, or PDFs and calls deterministic solvers—rate-card engines, GST/VAT/Incoterms calculators, 3D container loaders, and OR-Tools/Valhalla routing.",
+      "NAN-C uses an MCP Tool-First architecture (No LLM Math). It extracts structured parameters from chat, voice, or PDFs and calls deterministic solvers, rate-card engines, GST/VAT/Incoterms calculators, 3D container loaders, and OR-Tools/Valhalla routing.",
   },
   {
     question: "What are the 3 tiers of NAN-C Hybrid Inference & Execution Guardrails?",
@@ -64,7 +64,7 @@ export default function NanC() {
                 NAN-C: Unlimited Free Local AI for Domestic &amp; Global Supply Chains.
               </h1>
               <p className="mt-5 text-base leading-relaxed text-slate-300 md:text-lg">
-                Run your entire Domestic Road and International EXIM TMS from chat, voice, or PDF drops. NAN-C runs locally on 4–12 GB RAM devices at $0 token burn inside $0 Solo TMS—and scales to Managed Cloud AI Credits + BYOK on Team ($79/$179/mo) and Enterprise.
+                Run your entire Domestic Road and International EXIM TMS from chat, voice, or PDF drops. NAN-C runs locally on 4–12 GB RAM devices at $0 token burn inside $0 Solo TMS, and scales to Managed Cloud AI Credits + BYOK on Team ($79/$179/mo) and Enterprise.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <WhatsAppButton
@@ -93,7 +93,7 @@ export default function NanC() {
                 </Button>
               </div>
               <p className="mt-4 text-xs text-slate-300">
-                Ready today. Signup available — verify via Email or WhatsApp to activate your account (or verify as a TranZfort Supplier for app.zaftys.com access).
+                Ready today. Signup available: verify via Email or WhatsApp to activate your account (or verify as a TranZfort Supplier for app.zaftys.com access).
               </p>
             </div>
             <IntelligenceProductShot
@@ -109,7 +109,7 @@ export default function NanC() {
       <section className="section-padding bg-white">
         <div className="container mx-auto container-padding max-w-6xl">
           <AgentChatMediaPair
-            heading="Run the TMS from chat — 4–12GB RAM phones and office desktops"
+            heading="Run the TMS from chat, 4–12GB RAM phones and office desktops"
             subcopy="Same offline-ready NAN-C workflow on both surfaces: ask in plain language, review exceptions, then confirm before anything writes. Unlimited free local compute, built-in Gemini Cloud AI, or BYOK."
           />
         </div>

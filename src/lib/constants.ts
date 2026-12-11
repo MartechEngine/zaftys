@@ -428,9 +428,9 @@ export const materialTypes = [
 ] as const;
 
 export const networkHighlights = [
-  { title: "20 free loads/day (2–30 day validity)", desc: "Post daily industrial or spot loads for free with 2 to 30-day validity—no listing fees or forced memberships." },
-  { title: "0% commission — zero hidden margins", desc: "Stop losing 10–24% to middlemen. Connect directly with verified shippers and truck owners." },
-  { title: "In-app chat + embedded load cards", desc: "Route, weight, and rate cards stay pinned inside chat—no messy WhatsApp screenshots." },
+  { title: "20 free loads/day (2–30 day validity)", desc: "Post daily industrial or spot loads for free with 2 to 30-day validity, no listing fees or forced memberships." },
+  { title: "0% commission, zero hidden margins", desc: "Stop losing 10–24% to middlemen. Connect directly with verified shippers and truck owners." },
+  { title: "In-app chat + embedded load cards", desc: "Route, weight, and rate cards stay pinned inside chat, no messy WhatsApp screenshots." },
   { title: "Hindi & English voice (TTS)", desc: "Built for mid-range Android phones with Hindi and English text-to-speech read-aloud on the highway." },
   { title: "Verified truckers & LR/POD uploads", desc: "KYC, RC verification, one-click booking approvals, and LR/POD photo proofs inside the app." },
   { title: "Live One-Push from ZAFTYS TMS", desc: "Push open loads straight from your ZAFTYS TMS dispatch board to TranZfort in one click." },

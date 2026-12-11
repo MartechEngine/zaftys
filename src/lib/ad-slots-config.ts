@@ -62,7 +62,7 @@ const sidebarCard1: AdSlotConfig = {
     id: "house-tms-webapp",
     badge: "ZAFTYS TMS",
     headline: "Free $0 Solo Domestic & EXIM AI TMS (Team from $79/mo)",
-    body: "Unlimited free local NAN-C AI on $0 Solo — or 5 seats + Cloud AI + BYOK from $79/mo (Dom) / $179/mo (EXIM).",
+    body: "Unlimited free local NAN-C AI on $0 Solo, or 5 seats + Cloud AI + BYOK from $79/mo (Dom) / $179/mo (EXIM).",
     ctaLabel: "Explore ZAFTYS TMS",
     href: "/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms",
     media: {

@@ -97,11 +97,11 @@ const Login = () => {
                   <ShieldCheck size={13} /> Workspace Access
                 </p>
                 <p className="mt-1.5 text-sm font-semibold text-navy">
-                  Signup available — verified accounts only.
+                  Signup available: verified accounts only.
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   Contact ZAFTYS via Email or WhatsApp to verify and activate your $0 Solo (Domestic
-                  or International EXIM) or Team ($79/$179/mo) workspace — or verify as a Supplier on{" "}
+                  or International EXIM) or Team ($79/$179/mo) workspace, or verify as a Supplier on{" "}
                   <a
                     href={externalLinks.tranzfortPlayStore}
                     target="_blank"
@@ -185,7 +185,7 @@ const Login = () => {
                 {mode === "admin" ? (
                   <div className="space-y-3">
                     <p className="text-xs leading-relaxed text-muted-foreground">
-                      Signup is available — contact ZAFTYS via Email or WhatsApp for quick account
+                      Signup is available: contact ZAFTYS via Email or WhatsApp for quick account
                       verification and activation. Verified TranZfort Suppliers sign in directly on
                       app.zaftys.com.
                     </p>

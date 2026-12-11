@@ -6,8 +6,8 @@ export const homeCopy = {
     badge: "Domestic 3PL & Brokerage · Domestic AI TMS · International EXIM AI TMS",
     h1: ["Real Freight.", "Global AI TMS.", "Zero Commissions."],
     lead:
-      "We run domestic 3PL, contract logistics, and freight brokerage—and ship the chat-first AI TMS that powers both Domestic Road and International EXIM freight. Start $0 Solo forever with unlimited free local NAN-C AI; scale to 5-seat Team from $79/mo (Domestic) or $179/mo (EXIM).",
-    tagline: "Domestic 3PL & Broker · $0 Solo Dom & EXIM AI TMS · Unlimited Local NAN-C · Always-Free TranZfort",
+      "Domestic 3PL and freight brokerage, plus the AI TMS that runs it. Start free with a $0 Solo plan for Domestic or International EXIM, with unlimited local NAN-C AI.",
+    tagline: "$0 Solo TMS · Unlimited Local AI · 0% Commission · Always-Free TranZfort",
     heroImageAlt: "ZAFTYS commercial trucks, global EXIM containers, and AI transport management platform",
   },
   operatingModel: {
@@ -28,7 +28,7 @@ export const homeCopy = {
   platform: {
     eyebrow: "ZAFTYS AI TMS · Domestic Road & International EXIM",
     h2: "Free Domestic & International AI TMS. Unlimited Local NAN-C AI.",
-    lead: "Run Domestic FTL/PTL road ops and International Ocean, Air, and Rail EXIM on one unified chat-first AI TMS. Start at $0/mo Solo forever with unlimited local running NAN-C AI—or scale to 5-seat Team with Cloud AI, BYOK & BYOC from $79/mo (Domestic) or $179/mo (International).",
+    lead: "Run Domestic FTL/PTL road ops and International Ocean, Air, and Rail EXIM on one unified chat-first AI TMS. Start at $0/mo Solo forever with unlimited local running NAN-C AI, or scale to 5-seat Team with Cloud AI, BYOK & BYOC from $79/mo (Domestic) or $179/mo (International).",
     tms: {
       badge: "$0 Solo Forever · $79/mo Dom · $179/mo EXIM",
       h3: "One chat-first AI Transport OS for Domestic Road and Global EXIM.",

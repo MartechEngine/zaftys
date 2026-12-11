@@ -66,7 +66,7 @@ export const useCaseList: readonly UseCaseDef[] = [
       "Losing peak shipper indents when own trucks are busy because overflow takes too many calls",
     ],
     solutions: [
-      "Start $0/mo forever for 1 user + unlimited local NAN-C AI, or scale to $79/mo Domestic Team (5 seats + Cloud AI + BYOK) — zero per-trip commissions",
+      "Start $0/mo forever for 1 user + unlimited local NAN-C AI, or scale to $79/mo Domestic Team (5 seats + Cloud AI + BYOK), zero per-trip commissions",
       "A4 & Thermal 3-copy LR/Bilty Print Studio + public shipment tracking links for shippers",
       "Fleet compliance expiry alerts, maintenance work orders, and offline NAN-C POD OCR on 4–12GB RAM phones",
       "Live One-Push Overflow: push unallocated indents straight from ZAFTYS TMS to 0%-commission TranZfort",
@@ -173,7 +173,7 @@ export const useCaseList: readonly UseCaseDef[] = [
     costBreakdown: {
       zaftysLine: "$79/mo Domestic Team (5 seats) + $15/mo per extra seat · Unlimited branches · Enterprise from $399/mo",
       legacyLine: "₹40,000–₹75,000/mo multi-branch ERP + annual AMC + per-branch server setup",
-      highlight: "Run 3–5 branches with 10 seats for under ₹5,000/month — single GST invoice via annual plan.",
+      highlight: "Run 3–5 branches with 10 seats for under ₹5,000/month: single GST invoice via annual plan.",
     },
     media: {
       src: "/images/tms/2026-shipments-lifecycle.webp",
@@ -208,7 +208,7 @@ export const useCaseList: readonly UseCaseDef[] = [
       "Pair ZAFTYS TMS with 0%-commission TranZfort (20 free loads/day) via live One-Push Overflow to source verified market trucks and keep 10–24% margin.",
     eyebrow: "Live One-Push TMS → TranZfort Overflow",
     summary:
-      "Run contracted shipper indents inside ZAFTYS TMS and push peak overflow straight to the 0%-commission TranZfort marketplace in one click — without losing trip visibility or margin.",
+      "Run contracted shipper indents inside ZAFTYS TMS and push peak overflow straight to the 0%-commission TranZfort marketplace in one click, without losing trip visibility or margin.",
     transformation: "10–24% middleman margin leakage & double data entry → 1-click overflow push to 0%-commission TranZfort with verified truckers.",
     hubs: "Pan-India Industrial & Port Corridors",
     priceAnchor: "$0 Solo TMS + $0 TranZfort",
@@ -221,7 +221,7 @@ export const useCaseList: readonly UseCaseDef[] = [
     ],
     solutions: [
       "Live One-Push Overflow: push open loads directly from ZAFTYS TMS to TranZfort in 1 click",
-      "0% commission forever on TranZfort — post up to 20 loads/day free with 2 to 30-day validity",
+      "0% commission forever on TranZfort: post up to 20 loads/day free with 2 to 30-day validity",
       "In-app chat with embedded load cards, KYC/RC review, plus optional VAHAN (₹299) & FASTag (₹499/mo) packs",
       "Own vs Network labeling, public tracking links, and clean ePOD close-out on every market truck",
     ],
@@ -269,7 +269,7 @@ export const useCaseList: readonly UseCaseDef[] = [
       },
       {
         question: "Do I have to re-enter my TMS load into TranZfort manually?",
-        answer: "No. One-Push Overflow is live — push open loads directly from your ZAFTYS TMS dispatch board to TranZfort with one click.",
+        answer: "No. One-Push Overflow is live: push open loads directly from your ZAFTYS TMS dispatch board to TranZfort with one click.",
       },
     ],
     primaryCta: { label: "Explore TranZfort (0% Commission)", to: paths.network.tranzfort },
@@ -342,7 +342,7 @@ export const useCaseList: readonly UseCaseDef[] = [
     faqs: [
       {
         question: "Can I test ZAFTYS bilty formatting before moving to the Team plan?",
-        answer: "Yes — open our Free Online LR / Bilty Maker (/free-tools/lr-bilty-generator) with zero login to generate 3-copy A4 and 2-up Half-A4 PDFs or PNGs right in your browser.",
+        answer: "Yes: open our Free Online LR / Bilty Maker (/free-tools/lr-bilty-generator) with zero login to generate 3-copy A4 and 2-up Half-A4 PDFs or PNGs right in your browser.",
       },
       {
         question: "Does Print Studio support Thermal printers as well as A4 laser printers?",
@@ -370,7 +370,7 @@ export const useCaseList: readonly UseCaseDef[] = [
     pains: [
       "Brokers silently substituting unverified market trucks that fail plant gate or axle checks",
       "Missed plant loading windows and weighbridge bottlenecks causing ₹5,000–₹15,000/day detention",
-      "Zero live shipment visibility — dispatchers calling transporters all day for truck locations",
+      "Zero live shipment visibility: dispatchers calling transporters all day for truck locations",
       "Delayed freight reconciliation and GST 2B mismatches from informal transport vendors",
     ],
     solutions: [
@@ -383,7 +383,7 @@ export const useCaseList: readonly UseCaseDef[] = [
       {
         stage: "1. Contract or Spot Indent",
         before: "Splitting volume across 10 uncoordinated brokers with zero SLA accountability.",
-        after: "Place recurring or spot indents with one named ZAFTYS desk — Own vs Network confirmed upfront.",
+        after: "Place recurring or spot indents with one named ZAFTYS desk: Own vs Network confirmed upfront.",
       },
       {
         stage: "2. Axle & Gate Compliance",
@@ -418,7 +418,7 @@ export const useCaseList: readonly UseCaseDef[] = [
     faqs: [
       {
         question: "How do I know if my plant load is running on a ZAFTYS owned truck or a partner truck?",
-        answer: "We confirm Own vs Network before allotment and keep both explicitly labeled inside ZAFTYS TMS — never silently blended.",
+        answer: "We confirm Own vs Network before allotment and keep both explicitly labeled inside ZAFTYS TMS, never silently blended.",
       },
       {
         question: "Which industrial corridors does the ZAFTYS Freight Desk cover?",
@@ -450,7 +450,7 @@ export const useCaseList: readonly UseCaseDef[] = [
       "Complex English-only apps that lag on mid-range 4GB Android phones on highway networks",
     ],
     solutions: [
-      "Strictly 0% commission forever — zero search fees, zero booking fees, zero forced memberships",
+      "Strictly 0% commission forever, zero search fees, zero booking fees, zero forced memberships",
       "Direct shipper & verified supplier loads with route distance, weight, and rate pinned in chat cards",
       "Built for mid-range Android phones with Hindi & English voice read-aloud (TTS) and LR/POD photo upload",
       "Scale cleanly into ZAFTYS TMS + offline NAN-C (4–12GB RAM) whenever your fleet grows past 10 trucks",
@@ -469,7 +469,7 @@ export const useCaseList: readonly UseCaseDef[] = [
       {
         stage: "3. Direct Booking Approval",
         before: "Middlemen take 10–24% cut before confirming the trip.",
-        after: "Get direct booking approval with 0% commission — keep 100% of your negotiated rate.",
+        after: "Get direct booking approval with 0% commission: keep 100% of your negotiated rate.",
       },
       {
         stage: "4. Trip Proof & Next Backhaul",
@@ -478,7 +478,7 @@ export const useCaseList: readonly UseCaseDef[] = [
       },
     ],
     costBreakdown: {
-      zaftysLine: "₹0 forever on TranZfort Android — 0% commission, zero forced memberships",
+      zaftysLine: "₹0 forever on TranZfort Android, 0% commission, zero forced memberships",
       legacyLine: "10–24% broker cut per trip (₹4,000–₹10,000 lost on every single long-haul load)",
       highlight: "Keep ₹30,000–₹80,000+ extra net profit per truck every year by cutting middleman leakage.",
     },

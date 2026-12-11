@@ -39,7 +39,7 @@ const SOURCE_COPY: Record<
   email: {
     badge: "Verified Access Only",
     heading: "Verify & activate your ZAFTYS AI TMS credentials",
-    lead: "ZAFTYS TMS does not have direct self-signup — we approve users after quick verification on WhatsApp. Or verify as a Supplier inside the TranZfort Android app (Google Play), and the exact same login works on app.zaftys.com.",
+    lead: "ZAFTYS TMS does not have direct self-signup: we approve users after quick verification on WhatsApp. Or verify as a Supplier inside the TranZfort Android app (Google Play), and the exact same login works on app.zaftys.com.",
   },
 };
 

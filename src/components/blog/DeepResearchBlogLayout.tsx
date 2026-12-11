@@ -458,7 +458,7 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
 
                 <details className="mb-6 rounded-xl border border-navy/10 bg-white p-4 xl:hidden">
                   <summary className="cursor-pointer list-none text-xs font-heading font-bold uppercase tracking-widest text-[#0B7F8A]">
-                    Chapters ({toc.length}) — Tap to expand
+                    Chapters ({toc.length}) · Tap to expand
                   </summary>
                   <nav aria-label="On this page">
                     <ol className="mt-3 columns-1 gap-x-6 sm:columns-2">

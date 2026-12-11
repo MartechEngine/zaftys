@@ -1,4 +1,4 @@
-﻿import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   ArrowRight,
   Calculator,
@@ -41,7 +41,7 @@ const documentLifecycle = [
   {
     step: "04",
     title: "1-Click Freight Invoice",
-    body: "Convert approved LRs directly into consolidated GST freight bills, party ledgers, TDS 194C records, and Tally-ready exports — zero double data entry.",
+    body: "Convert approved LRs directly into consolidated GST freight bills, party ledgers, TDS 194C records, and Tally-ready exports, zero double data entry.",
   },
 ] as const;
 
@@ -155,7 +155,7 @@ export default function Documents() {
                 A4, Thermal &amp; 3-Copy Bilty / LR software tied directly to your trips.
               </h1>
               <p className="mt-5 text-base leading-relaxed text-slate-300 md:text-lg">
-                Stop losing 30–45 days chasing paper PODs or re-typing handwritten biltys into GST invoices. Issue branded branch-wise LRs inside ZAFTYS TMS with NAN-C POD OCR — or create an instant printable PDF free without logging in.
+                Stop losing 30–45 days chasing paper PODs or re-typing handwritten biltys into GST invoices. Issue branded branch-wise LRs inside ZAFTYS TMS with NAN-C POD OCR, or create an instant printable PDF free without logging in.
               </p>
 
               <div className="mt-5 flex flex-wrap gap-2">
@@ -265,7 +265,7 @@ export default function Documents() {
                 </thead>
                 <tbody className="divide-y divide-border/70">
                   {[
-                    ["Login Required", "Zero login — browser local", "Role-based 5-seat workspace (Cloud + Desktop)"],
+                    ["Login Required", "Zero login: browser local", "Role-based 5-seat workspace (Cloud + Desktop)"],
                     ["Print Formats", "3-Copy A4, 2-Up Half-A4 PDF & PNG", "A4, 2-Up A5 & Thermal + custom company templates"],
                     ["Branch LR Number Series", "Local browser +1 increment", "Automated branch-wise sequential series & audit log"],
                     ["Offline Counter Printing", "Browser-local", "Offline-resilient Windows/Mac Desktop App"],

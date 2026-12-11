@@ -63,7 +63,7 @@ export function AgenticSurfacesBand() {
             One Agentic TMS. Cloud SaaS, Desktop App & Mobile.
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
-            Most transport software forces every branch onto a browser. ZAFTYS runs natively on Cloud, downloadable Desktop (for local printers &amp; $0 local AI), and Mobile—synced across Domestic and International EXIM ops.
+            Most transport software forces every branch onto a browser. ZAFTYS runs natively on Cloud, downloadable Desktop (for local printers &amp; $0 local AI), and Mobile, synced across Domestic and International EXIM ops.
           </p>
         </div>
 

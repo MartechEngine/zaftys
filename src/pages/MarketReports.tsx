@@ -95,7 +95,7 @@ const MarketReports = () => {
                     Published Market Intelligence
                   </h2>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    {reports.length} institutional reports in {REPORT_SEGMENT_LABEL.toLowerCase()} — executive previews + full PDF editions.
+                    {reports.length} institutional reports in {REPORT_SEGMENT_LABEL.toLowerCase()}: executive previews + full PDF editions.
                   </p>
                 </div>
                 <Link

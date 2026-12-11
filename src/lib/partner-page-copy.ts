@@ -79,7 +79,7 @@ export const partnerFaqs = {
     },
     {
       q: "What does it cost to find loads?",
-      a: "TranZfort is strictly 0% commission — post up to 20 loads/day free with 2 to 30-day validity and zero hidden fees. Registration, documents, insurance, and a real operating pattern are checked before a ZAFTYS-contracted trip. Those trips can be billed through ZAFTYS and closed in ZAFTYS TMS.",
+      a: "TranZfort is strictly 0% commission: post up to 20 loads/day free with 2 to 30-day validity and zero hidden fees. Registration, documents, insurance, and a real operating pattern are checked before a ZAFTYS-contracted trip. Those trips can be billed through ZAFTYS and closed in ZAFTYS TMS.",
     },
     {
       q: "How do I get loads on TranZfort?",

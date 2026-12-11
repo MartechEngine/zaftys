@@ -322,7 +322,7 @@ export const nanCSoftwareSchema = {
   featureList: [
     "3-Tier Hybrid Inference Router: Ultra-Edge (4-6GB RAM), Office Desktop (8-12GB RAM), and Cloud/BYOK",
     "Unlimited free local running NAN-C LLM on $0 Solo Domestic & International EXIM TMS",
-    "MCP Tool-First Architecture (No LLM Math — delegates to deterministic routing, rating & 3D solvers)",
+    "MCP Tool-First Architecture (No LLM Math: delegates to deterministic routing, rating & 3D solvers)",
     "Managed Cloud AI Credits + Bring Your Own Key (BYOK) on Team ($79/$179/mo) & Enterprise",
     "Green/Yellow/Red execution guardrails with human-in-the-loop approvals and immutable audit logs",
   ],

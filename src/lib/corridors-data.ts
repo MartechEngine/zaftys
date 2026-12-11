@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Geo-SEO corridors - aligned with live GBP service areas, description, and custom services.
  * Own fleet lanes stay labeled. Broader India coverage via TranZfort network stays labeled Network.
  * No em dash, en dash, or spaced hyphen used as a dash.
@@ -219,7 +219,7 @@ export const corridors: readonly CorridorDef[] = [
     h1: "Hazira, Silvassa and Vapi to Nagpur, Wardha and Chandrapur freight corridor.",
     badge: "Gujarat to Vidarbha · Up & Down",
     lead:
-      "Owned-fleet up-and-down FTL connecting Hazira, Surat, Silvassa, and Vapi industrial belts with Nagpur, Wardha, and Chandrapur — covering all in-between cities (Dhule, Jalgaon, Akola, Amravati) for steel, coils, chemicals, and machinery.",
+      "Owned-fleet up-and-down FTL connecting Hazira, Surat, Silvassa, and Vapi industrial belts with Nagpur, Wardha, and Chandrapur: covering all in-between cities (Dhule, Jalgaon, Akola, Amravati) for steel, coils, chemicals, and machinery.",
     seoTitle: "Hazira Silvassa Vapi to Nagpur Wardha Chandrapur Freight | ZAFTYS",
     seoDescription:
       "Own-truck up/down FTL from Hazira, Surat, Silvassa & Vapi to Nagpur, Wardha & Chandrapur (all in-between cities covered). Steel, coils, machinery, multi-axle trailers.",
@@ -267,7 +267,7 @@ export const corridors: readonly CorridorDef[] = [
     h1: "Mumbai and Pune to Nagpur and Chandrapur round-trip logistics.",
     badge: "Own Fleet · Up & Down",
     lead:
-      "Dedicated owned-fleet up-and-down logistics connecting Mumbai and Pune MIDC industrial clusters with Nagpur and Chandrapur — covering all in-between cities (Nashik, Chhatrapati Sambhajinagar, Akola, Amravati, Wardha).",
+      "Dedicated owned-fleet up-and-down logistics connecting Mumbai and Pune MIDC industrial clusters with Nagpur and Chandrapur: covering all in-between cities (Nashik, Chhatrapati Sambhajinagar, Akola, Amravati, Wardha).",
     seoTitle: "Pune to Nagpur Chandrapur Round-Trip FTL | ZAFTYS",
     seoDescription:
       "Two-way FTL between Pune and Nagpur or Chandrapur. Automotive and engineering outbounds, Vidarbha returns. Owned fleet lanes with TMS tracking. Request a quote.",
@@ -589,7 +589,7 @@ export const corridors: readonly CorridorDef[] = [
     h1: "Raipur and Durg to Nagpur and Chandrapur industrial corridor.",
     badge: "Chhattisgarh ↔ Vidarbha · Own Fleet",
     lead:
-      "High-frequency owned-fleet up-and-down FTL linking Chhattisgarh's Raipur, Durg, and Bhilai steel/cement plants with Nagpur and Chandrapur — covering all in-between hubs (Rajnandgaon, Gondia, Bhandara).",
+      "High-frequency owned-fleet up-and-down FTL linking Chhattisgarh's Raipur, Durg, and Bhilai steel/cement plants with Nagpur and Chandrapur: covering all in-between hubs (Rajnandgaon, Gondia, Bhandara).",
     seoTitle: "Raipur & Durg to Nagpur Chandrapur FTL Freight | ZAFTYS",
     seoDescription:
       "Own-truck up/down FTL between Raipur/Durg/Bhilai and Nagpur/Chandrapur. Steel, cement, coal, sponge iron & heavy bulk with ZAFTYS TMS visibility.",
@@ -636,7 +636,7 @@ export const corridors: readonly CorridorDef[] = [
     h1: "Bellary to Mumbai up-and-down heavy freight corridor.",
     badge: "Karnataka ↔ Maharashtra · Own Fleet",
     lead:
-      "Owned-fleet up-and-down heavy haulage connecting Bellary (Ballari) and Koppal steel & mineral belts with Mumbai, Navi Mumbai, and Pune — covering all in-between cities (Hubballi, Belagavi, Kolhapur, Satara).",
+      "Owned-fleet up-and-down heavy haulage connecting Bellary (Ballari) and Koppal steel & mineral belts with Mumbai, Navi Mumbai, and Pune: covering all in-between cities (Hubballi, Belagavi, Kolhapur, Satara).",
     seoTitle: "Bellary to Mumbai Up & Down Steel & FTL Freight | ZAFTYS",
     seoDescription:
       "Own-truck up/down FTL between Bellary (Ballari) and Mumbai/Pune. Steel coils, HR/CR plates, billets & multi-axle trailers with ZAFTYS TMS live tracking.",
@@ -696,7 +696,7 @@ export const corridorsHubCopy = {
   badge: "National Tech · Asset-Backed Corridors",
   h1: "Pan-India Transport OS. Owned Fleet Across 7 Core States.",
   lead:
-    "ZAFTYS TMS and the 0%-commission TranZfort app operate nationwide across India. For contract logistics and 3PL, we run our own trucks across Maharashtra, Gujarat, Andhra Pradesh, Telangana, Karnataka, Madhya Pradesh, and Chhattisgarh — plus all-India container routes from Mundra and JNPT.",
+    "ZAFTYS TMS and the 0%-commission TranZfort app operate nationwide across India. For contract logistics and 3PL, we run our own trucks across Maharashtra, Gujarat, Andhra Pradesh, Telangana, Karnataka, Madhya Pradesh, and Chhattisgarh, plus all-India container routes from Mundra and JNPT.",
   imageAlt: "ZAFTYS heavy freight trucks on national industrial corridors across India",
   areasEyebrow: "National Footprint & Owned-Fleet States",
   areasH2: "7 owned-fleet states, major hubs & pan-India reach",
@@ -709,7 +709,7 @@ export const corridorsHubCopy = {
   honestyPoints: [
     {
       title: "Owned fleet (7 core states)",
-      body: "Own trucks across Maharashtra, Gujarat, Andhra Pradesh, Telangana, Karnataka, MP, and Chhattisgarh — covering Mumbai/Pune ↔ Nagpur/Chandrapur, Hazira/Silvassa/Vapi ↔ Nagpur/Wardha/Chandrapur, Raipur/Durg ↔ Nagpur/Chandrapur, Mumbai/Hazira ↔ Delhi NCR, and East–West to Kolkata/Haldia/Bihar/UP.",
+      body: "Own trucks across Maharashtra, Gujarat, Andhra Pradesh, Telangana, Karnataka, MP, and Chhattisgarh: covering Mumbai/Pune ↔ Nagpur/Chandrapur, Hazira/Silvassa/Vapi ↔ Nagpur/Wardha/Chandrapur, Raipur/Durg ↔ Nagpur/Chandrapur, Mumbai/Hazira ↔ Delhi NCR, and East–West to Kolkata/Haldia/Bihar/UP.",
     },
     {
       title: "All-India EXIM port containers",

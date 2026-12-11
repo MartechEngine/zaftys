@@ -20,7 +20,7 @@ export function HomeHeroSection() {
       <section
         id="hero"
         aria-label="Hero"
-        className="relative flex min-h-[min(560px,100svh)] items-center overflow-hidden pb-20 pt-28 sm:min-h-[640px] sm:pb-24 sm:pt-32 md:min-h-[700px]"
+        className="relative flex min-h-[min(480px,100svh)] items-center overflow-hidden pb-14 pt-28 sm:min-h-[640px] sm:pb-24 sm:pt-32 md:min-h-[700px]"
       >
         <div className="absolute inset-0">
           <picture>
@@ -57,7 +57,7 @@ export function HomeHeroSection() {
             <p className="mb-4 max-w-2xl text-base font-light text-gray-200 sm:text-lg md:text-xl lg:text-2xl">
               {hero.lead}
             </p>
-            <p className="mb-10 text-xs uppercase tracking-wider text-accent-light">
+            <p className="mb-8 text-xs uppercase tracking-wider text-accent-light sm:mb-10">
               {hero.tagline}
             </p>
             <div>
@@ -82,13 +82,14 @@ export function HomeHeroSection() {
                   label="Download TranZfort (Play Store)"
                   placement="home-hero"
                   variant="on-dark-outline"
+                  className="hidden sm:inline-flex"
                   showArrow
                 />
               </CTAGroup>
-              <p className="mt-3 text-xs text-white/80">
-                Signup available — contact ZAFTYS via Email or WhatsApp to verify and activate your account (verified TranZfort Suppliers sign in directly to app.zaftys.com).
+              <p className="mt-3 hidden text-xs text-white/80 sm:block">
+                Signup available: contact ZAFTYS via Email or WhatsApp to verify and activate your account (verified TranZfort Suppliers sign in directly to app.zaftys.com).
               </p>
-              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-white/80">
+              <div className="mt-6 hidden flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-white/80 sm:flex">
                 <Link to={paths.pricing} className="inline-flex items-center gap-1 hover:text-cyan transition-colors">
                   Domestic ($0 / $79) &amp; International EXIM ($0 / $179) Pricing <ArrowRight size={13} />
                 </Link>

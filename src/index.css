@@ -220,10 +220,14 @@ All colors MUST be HSL.
   /* Marketing layout shells (align to Intelligence / Network / TMS hubs) */
   .section-band {
     @apply border-t border-border px-5 py-12 md:px-8 md:py-14;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 520px;
   }
 
   .section-band-wide {
     @apply border-t border-border px-5 py-12 md:px-10 md:py-16 lg:px-14;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
   }
 
   .section-band-inner {

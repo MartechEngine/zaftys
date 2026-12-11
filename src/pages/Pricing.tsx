@@ -191,7 +191,7 @@ const internationalTiers: readonly TierDef[] = [
     features: [
       "Everything in Domestic Team + International Solo included",
       "Parent Shipment → Multi-Leg Execution Graph (Ocean, Air, Rail + Road)",
-      "BYOC Carrier APIs (DCSA v3.0 Ocean & IATA ONE Record Air) — $0 aggregator tax",
+      "BYOC Carrier APIs (DCSA v3.0 Ocean & IATA ONE Record Air), $0 aggregator tax",
       "Automated Email / PDF / WhatsApp-to-DCSA ingestion & Demurrage Free-Day Clocks",
       "Multi-currency Landed Cost accounting, BAF/CAF audit & Incoterms 2020 splits",
       "2,500 monthly managed cloud AI credits + Bring Your Own Key (BYOK)",
@@ -253,7 +253,7 @@ const pricingFaqs = [
   {
     question: "What happens if we hit our monthly trip, shipment, or vehicle quota?",
     answer:
-      "We only cap active live-GPS tracked vehicles—your passive vehicle directory is unlimited. All monthly trip/shipment quotas include a soft cap with a 10% grace buffer and proactive NAN-C alerts at 80% and 100%, so dispatch is never blocked mid-shift. Simply add a Volume Pack ($35/mo) or upgrade on the next billing cycle.",
+      "We only cap active live-GPS tracked vehicles, your passive vehicle directory is unlimited. All monthly trip/shipment quotas include a soft cap with a 10% grace buffer and proactive NAN-C alerts at 80% and 100%, so dispatch is never blocked mid-shift. Simply add a Volume Pack ($35/mo) or upgrade on the next billing cycle.",
   },
   {
     question: "How do Local NAN-C AI, Managed Cloud AI Credits, and BYOK work?",
@@ -263,7 +263,7 @@ const pricingFaqs = [
   {
     question: "What is BYOC (Bring Your Own Carrier Credentials) on International TMS?",
     answer:
-      "Instead of charging punitive per-container aggregator fees like legacy visibility vendors, ZAFTYS ships pre-built DCSA v3.0 (Ocean) and IATA ONE Record (Air) adapters plus automated Email/PDF-to-DCSA parsing. Plug in your own free carrier API keys (Maersk, Hapag-Lloyd, CMA CGM, DHL, FedEx) at $0 markup—or use our optional Global PAYG Wallet ($1.50/container) only for spot fallbacks.",
+      "Instead of charging punitive per-container aggregator fees like legacy visibility vendors, ZAFTYS ships pre-built DCSA v3.0 (Ocean) and IATA ONE Record (Air) adapters plus automated Email/PDF-to-DCSA parsing. Plug in your own free carrier API keys (Maersk, Hapag-Lloyd, CMA CGM, DHL, FedEx) at $0 markup, or use our optional Global PAYG Wallet ($1.50/container) only for spot fallbacks.",
   },
   {
     question: "Are there any per-trip or per-shipment commissions?",
@@ -316,7 +316,7 @@ export default function Pricing() {
             Free Domestic &amp; International AI TMS. Flat Monthly Pricing.
           </h1>
           <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-gray-300 md:text-lg">
-            Start free forever on Domestic Road or International EXIM Solo ($0/mo) with unlimited free local running NAN-C AI. Scale to 5-seat Team plans with Managed Cloud AI, BYOK &amp; BYOC from $79/mo (Domestic) or $179/mo (International)—with zero per-shipment commissions.
+            Start free forever on Domestic Road or International EXIM Solo ($0/mo) with unlimited free local running NAN-C AI. Scale to 5-seat Team plans with Managed Cloud AI, BYOK &amp; BYOC from $79/mo (Domestic) or $179/mo (International), with zero per-shipment commissions.
           </p>
 
           {/* Track Toggle */}
@@ -347,8 +347,8 @@ export default function Pricing() {
 
           <p className="mt-4 text-xs text-gray-300">
             {track === "international"
-              ? "International TMS includes full Domestic first- and last-mile road operations — hybrid shippers never need two subscriptions."
-              : "All prices in USD per month. Account signup is available — contact ZAFTYS via Email or WhatsApp for quick verification and activation."}
+              ? "International TMS includes full Domestic first- and last-mile road operations: hybrid shippers never need two subscriptions."
+              : "All prices in USD per month. Account signup is available: contact ZAFTYS via Email or WhatsApp for quick verification and activation."}
           </p>
         </div>
       </section>
@@ -364,8 +364,8 @@ export default function Pricing() {
             </Badge>
             <h2 className="font-heading text-2xl font-bold text-navy md:text-3xl">
               {track === "domestic"
-                ? "Domestic TMS Plans — Start at $0/mo Forever"
-                : "International EXIM TMS Plans — Start at $0/mo Forever"}
+                ? "Domestic TMS Plans: Start at $0/mo Forever"
+                : "International EXIM TMS Plans: Start at $0/mo Forever"}
             </h2>
             <p className="mx-auto mt-2 max-w-2xl text-sm text-muted-foreground md:text-base">
               0% per-trip and per-shipment commission across all tiers. Soft monthly quotas with a 10% grace buffer so dispatch never stops mid-shift.
@@ -376,7 +376,7 @@ export default function Pricing() {
             {activeTiers.map((tier) => (
               <Card
                 key={`${track}-${tier.id}`}
-                className={`relative flex flex-col bg-white ${
+                className={`relative flex h-full flex-col bg-white ${
                   tier.popular
                     ? "border-2 border-primary shadow-lg"
                     : tier.id === "solo"
@@ -407,10 +407,10 @@ export default function Pricing() {
                     <span className="font-heading text-4xl font-bold text-navy">{tier.price}</span>
                     <span className="text-sm text-muted-foreground">{tier.unit}</span>
                   </div>
-                  <p className="mt-2 text-sm text-muted-foreground">{tier.subtitle}</p>
+                  <p className="mt-2 text-sm text-muted-foreground lg:min-h-[6.5rem]">{tier.subtitle}</p>
 
                   {/* Monthly Quotas Box */}
-                  <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                  <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3 lg:min-h-[10.5rem]">
                     <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-navy">
                       Included Monthly Quotas
                     </p>
@@ -425,8 +425,8 @@ export default function Pricing() {
                   </div>
                 </CardHeader>
 
-                <CardContent className="flex flex-1 flex-col justify-between space-y-6">
-                  <ul className="space-y-2.5 text-sm text-navy/90">
+                <CardContent className="flex flex-1 flex-col gap-6">
+                  <ul className="flex-1 space-y-2.5 text-sm text-navy/90">
                     {tier.features.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
                         <Check
@@ -440,7 +440,7 @@ export default function Pricing() {
                     ))}
                   </ul>
 
-                  <div className="flex flex-col gap-2.5 pt-2">
+                  <div className="mt-auto flex flex-col gap-2.5 pt-2">
                     <WhatsAppButton
                       label={tier.whatsappLabel}
                       message={tier.whatsappMessage}
@@ -460,12 +460,12 @@ export default function Pricing() {
                         <Mail size={16} className="mr-2" /> Email {COMPANY_EMAIL} to Verify
                       </a>
                     </Button>
-                    <p className="text-center text-[11px] leading-relaxed text-muted-foreground">
-                      Signup available — contact ZAFTYS via Email or WhatsApp to verify &amp; activate your account.
+                    <p className="text-center text-[11px] leading-relaxed text-muted-foreground lg:min-h-[2.75rem]">
+                      Signup available: contact ZAFTYS via Email or WhatsApp to verify &amp; activate your account.
                     </p>
                     <Link
                       to={tier.secondaryLink.to}
-                      className="text-center text-xs font-semibold text-primary hover:underline"
+                      className="text-center text-xs font-semibold text-primary hover:underline lg:min-h-[2rem]"
                     >
                       {tier.secondaryLink.label}
                     </Link>
@@ -487,7 +487,7 @@ export default function Pricing() {
                     </Badge>
                   </div>
                   <h3 className="mt-3 font-heading text-2xl font-bold text-navy">
-                    TranZfort Network — Always Free Liquidity for Shippers &amp; Truckers
+                    TranZfort Network: Always Free Liquidity for Shippers &amp; Truckers
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     Post up to 20 loads/day free with 2 to 30-day validity, zero brokerage commissions, and live One-Push Overflow directly from ZAFTYS TMS.
@@ -605,7 +605,7 @@ export default function Pricing() {
                 Soft-Cap Grace Buffer &amp; Zero-Commission Guarantee
               </h3>
               <p className="mt-1 text-sm leading-relaxed text-navy/80">
-                Only active live-GPS vehicles count toward fleet caps—passive vehicle directories are unlimited. All monthly trip/shipment quotas include a 10% grace buffer with NAN-C alerts at 80% and 100%, so operations never stop mid-dispatch. Local NAN-C AI stays unlimited at $0 token burn across every tier.
+                Only active live-GPS vehicles count toward fleet caps, passive vehicle directories are unlimited. All monthly trip/shipment quotas include a 10% grace buffer with NAN-C alerts at 80% and 100%, so operations never stop mid-dispatch. Local NAN-C AI stays unlimited at $0 token burn across every tier.
               </p>
             </div>
           </div>

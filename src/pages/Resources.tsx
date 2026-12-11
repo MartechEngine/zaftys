@@ -23,7 +23,7 @@ const Resources = () => {
     {
       icon: Calculator,
       title: "Free Tools",
-      body: `${toolCount} browser-local calculators and makers—LR/Bilty PDF, 32ft load, axle/GVW, diesel escalation, freight rate, e-Way Bill, ODC permit, and trip profit. No login.`,
+      body: `${toolCount} browser-local calculators and makers, LR/Bilty PDF, 32ft load, axle/GVW, diesel escalation, freight rate, e-Way Bill, ODC permit, and trip profit. No login.`,
       to: paths.freeTools,
       cta: "Browse free tools",
       variant: "accent" as const,
@@ -94,7 +94,7 @@ const Resources = () => {
               What you can open from Resources
             </h2>
             <p className="mt-3 text-sm text-muted-foreground md:text-base">
-              Three directories only—tools live under Free Tools; blogs and reports keep their own hubs.
+              Three directories only, tools live under Free Tools; blogs and reports keep their own hubs.
             </p>
           </div>
 

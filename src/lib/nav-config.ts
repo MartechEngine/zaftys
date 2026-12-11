@@ -22,7 +22,7 @@ export type NavFlatLink = {
 export type HeaderNavEntry = NavDropdown | NavFlatLink;
 
 /**
- * Primary header navigation (Dec 2026 5-Pillar Lock — docs/page-copy-and-ia-blueprint.md).
+ * Primary header navigation (Dec 2026 5-Pillar Lock: docs/page-copy-and-ia-blueprint.md).
  * Order: Platform ▾ · TranZfort ▾ · Freight Desk ▾ · Pricing · Resources ▾
  * Right-side actions (in Navigation.tsx): Login + Book Demo.
  *

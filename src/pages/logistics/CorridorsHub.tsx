@@ -80,10 +80,10 @@ const CorridorsHub = () => {
                 Pan-India National Tech
               </p>
               <h2 className="mt-1 font-heading text-lg font-bold">
-                ZAFTYS TMS (₹2,999/mo) &amp; TranZfort (0% Commission) — All Over India
+                ZAFTYS TMS (₹2,999/mo) &amp; TranZfort (0% Commission): All Over India
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-gray-300">
-                Built for transport offices, fleets, brokers, and shippers across every state and transport nagar in India — with offline NAN-C and 20 free loads/day on TranZfort.
+                Built for transport offices, fleets, brokers, and shippers across every state and transport nagar in India, with offline NAN-C and 20 free loads/day on TranZfort.
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Button asChild variant="accent" size="sm">
@@ -103,7 +103,7 @@ const CorridorsHub = () => {
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-gray-300">
                 Direct owned-fleet coverage across{" "}
-                <strong className="text-white">{ownedFleetStates.join(", ")}</strong> — plus up/down container movements from{" "}
+                <strong className="text-white">{ownedFleetStates.join(", ")}</strong>, plus up/down container movements from{" "}
                 <strong className="text-white">Mundra Port</strong> and{" "}
                 <strong className="text-white">JNPT</strong> to all over India.
               </p>
@@ -123,7 +123,7 @@ const CorridorsHub = () => {
               Owned-Fleet Up &amp; Down Corridors (All In-Between Cities Covered)
             </h2>
             <p className="mt-2.5 text-sm text-muted-foreground">
-              Direct company-operated trucks across Maharashtra, Gujarat, Andhra Pradesh, Telangana, Karnataka, MP, and Chhattisgarh — plus all-India EXIM containers from Mundra &amp; JNPT.
+              Direct company-operated trucks across Maharashtra, Gujarat, Andhra Pradesh, Telangana, Karnataka, MP, and Chhattisgarh, plus all-India EXIM containers from Mundra &amp; JNPT.
             </p>
           </div>
 
@@ -239,7 +239,7 @@ const CorridorsHub = () => {
                 Shipping on any Indian corridor today?
               </h3>
               <p className="mt-1 text-xs text-gray-300">
-                Stop losing 10–24% to hidden broker margins — post directly to verified truckers on TranZfort Android.
+                Stop losing 10–24% to hidden broker margins: post directly to verified truckers on TranZfort Android.
               </p>
             </div>
             <div className="shrink-0">

@@ -74,7 +74,7 @@ export function HomePlatformSection() {
                 </Button>
               </CTAGroup>
               <p className="mt-3 text-xs text-muted-foreground">
-                Signup available — contact ZAFTYS via Email or WhatsApp for account verification &amp; activation (verified TranZfort Suppliers sign in directly to app.zaftys.com).
+                Signup available: contact ZAFTYS via Email or WhatsApp for account verification &amp; activation (verified TranZfort Suppliers sign in directly to app.zaftys.com).
               </p>
             </div>
           </div>

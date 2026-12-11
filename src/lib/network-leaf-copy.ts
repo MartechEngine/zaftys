@@ -296,7 +296,7 @@ export const truckCapacityLeafCopy: IntelligenceLeafCopy = {
   honesty: {
     eyebrow: "Availability",
     h2: "Available through ZAFTYS logistics and TranZfort",
-    body: "Capacity depends on corridor, body class, and timing. We confirm Own vs Network at allotment. TranZfort marketplace is 0% commission — post up to 20 loads/day free with 2 to 30-day validity.",
+    body: "Capacity depends on corridor, body class, and timing. We confirm Own vs Network at allotment. TranZfort marketplace is 0% commission: post up to 20 loads/day free with 2 to 30-day validity.",
   },
   related: {
     eyebrow: "Related",

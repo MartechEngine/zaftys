@@ -96,7 +96,7 @@ function defaultMidCtaForPost(post: BlogPost): {
     return {
       eyebrow: "Print Studio + Free LR Maker",
       title: "Stop losing 30 days chasing paper biltys.",
-      body: "Generate branded 3-copy A4/Thermal LRs tied directly to trips, ePODs, and GST 5% RCM / 18% FCM billing in ZAFTYS Print Studio—or test our free no-login LR PDF maker right now.",
+      body: "Generate branded 3-copy A4/Thermal LRs tied directly to trips, ePODs, and GST 5% RCM / 18% FCM billing in ZAFTYS Print Studio, or test our free no-login LR PDF maker right now.",
       cta: { label: "Explore Documents & Print Studio", to: paths.documents },
     };
   }
@@ -104,14 +104,14 @@ function defaultMidCtaForPost(post: BlogPost): {
     return {
       eyebrow: "TranZfort · 0% Commission Marketplace",
       title: "Stop losing 10-24% on hidden brokerage margins.",
-      body: "Post up to 20 loads a day for free (2 to 30-day validity) directly on the 0%-commission TranZfort marketplace—with in-app chat load cards and zero forced memberships.",
+      body: "Post up to 20 loads a day for free (2 to 30-day validity) directly on the 0%-commission TranZfort marketplace, with in-app chat load cards and zero forced memberships.",
       cta: { label: "Explore TranZfort Free", to: paths.network.tranzfort },
     };
   }
   return {
     eyebrow: "ZAFTYS Freight Desk · Own + Labeled Network",
     title: "Need axle-compliant capacity on this lane?",
-    body: "Share origin, destination, cargo, and weekly volume. Our Amravati desk places owned fleet first and labeled verified partners for peak overflow—with GST billing and live TMS visibility.",
+    body: "Share origin, destination, cargo, and weekly volume. Our Amravati desk places owned fleet first and labeled verified partners for peak overflow, with GST billing and live TMS visibility.",
     cta: post.cta,
   };
 }
