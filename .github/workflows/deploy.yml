@@ -101,10 +101,9 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
+          protocol: ftp
           port: 21
           timeout: 120000
-          security: loose
           local-dir: dist/
           # FTP_PATH secret should be set to "public_html/" for zaftys.com
           server-dir: ${{ secrets.FTP_PATH }}
@@ -126,7 +125,7 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
+          protocol: ftp
           port: 21
           local-dir: secrets-deploy/
           # Sibling of public_html: account-root/config/zaftys-secrets.php
