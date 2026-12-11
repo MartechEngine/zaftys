@@ -130,7 +130,7 @@ jobs:
 
           sed -i "s|getenv('EXPECTED_TOKEN')|'${MIGRATE_TOKEN}'|g" deploy-package/extract-deploy.php
 
-      - name: Upload zip package to Hostinger
+      - name: Upload zip package to Hostinger (IPv4)
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
@@ -138,38 +138,42 @@ jobs:
           FTP_PATH: ${{ secrets.FTP_PATH }}
         run: |
           python3 - << 'PYEOF'
-          import os, sys, ftplib
+          import os, sys, socket, ftplib
 
-          server = os.environ['FTP_SERVER'].replace('ftp://', '').replace('ftps://', '').strip('/')
-          user = os.environ['FTP_USERNAME']
-          password = os.environ['FTP_PASSWORD']
-          raw_path = os.environ.get('FTP_PATH', '').strip('/')
+          raw_server = os.environ['FTP_SERVER'].replace('ftp://', '').replace('ftps://', '').strip('/')
+          port = 21
+          if ':' in raw_server:
+              raw_server, port_str = raw_server.split(':', 1)
+              port = int(port_str)
 
-          print(f"Connecting to {server}...")
-          ftp = ftplib.FTP(timeout=120)
-          ftp.connect(server, 21)
-          ftp.login(user, password)
+          # Force IPv4 resolution
+          ipv4 = socket.gethostbyname(raw_server)
+          print(f"Connecting strictly over IPv4 to {raw_server} [{ipv4}]:{port}...")
+
+          ftp = ftplib.FTP()
+          ftp.connect(ipv4, port, timeout=60)
+          ftp.login(os.environ['FTP_USERNAME'], os.environ['FTP_PASSWORD'])
           ftp.set_pasv(True)
+          print("Logged in successfully! Current directory:", ftp.pwd())
 
-          print("Logged in. Initial remote directory:", ftp.pwd())
-
-          # If FTP_PATH is specified and we're not already in it, cd into it
-          if raw_path and not ftp.pwd().endswith(raw_path):
+          target_path = os.environ.get('FTP_PATH', '').strip('/')
+          if target_path and not ftp.pwd().rstrip('/').endswith(target_path):
               try:
-                  ftp.cwd(raw_path)
-                  print("Changed directory to:", ftp.pwd())
+                  ftp.cwd(target_path)
+                  print(f"Changed directory to: {ftp.pwd()}")
               except Exception as e:
-                  print(f"Notice: cwd('{raw_path}') skipped ({e}). Current directory: {ftp.pwd()}")
+                  print(f"Notice: cwd('{target_path}') skipped ({e}), staying in {ftp.pwd()}")
 
           for filename in ['deploy.zip', 'extract-deploy.php']:
               local_path = os.path.join('deploy-package', filename)
-              print(f"Uploading {filename} ({round(os.path.getsize(local_path)/1024/1024, 2)} MB)...")
+              size_mb = round(os.path.getsize(local_path) / 1024 / 1024, 2)
+              print(f"Uploading {filename} ({size_mb} MB)...")
               with open(local_path, 'rb') as f:
-                  ftp.storbinary(f'STOR {filename}', f, blocksize=65536)
+                  ftp.storbinary(f'STOR {filename}', f, blocksize=131072)
               print(f"Uploaded {filename} successfully!")
 
           ftp.quit()
-          print("All package files uploaded!")
+          print("Upload finished!")
           PYEOF
 
       - name: Extract zip package on Hostinger
@@ -183,25 +187,27 @@ jobs:
           response=$(curl -fsS "${SITE_URL}/extract-deploy.php?token=${MIGRATE_TOKEN}")
           echo "Response: $response"
 
-      - name: Deploy secrets above public_html
+      - name: Deploy secrets above public_html (IPv4)
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
           python3 - << 'PYEOF'
-          import os, sys, ftplib
+          import os, sys, socket, ftplib
 
-          server = os.environ['FTP_SERVER'].replace('ftp://', '').replace('ftps://', '').strip('/')
-          user = os.environ['FTP_USERNAME']
-          password = os.environ['FTP_PASSWORD']
+          raw_server = os.environ['FTP_SERVER'].replace('ftp://', '').replace('ftps://', '').strip('/')
+          port = 21
+          if ':' in raw_server:
+              raw_server, port_str = raw_server.split(':', 1)
+              port = int(port_str)
 
-          ftp = ftplib.FTP(timeout=120)
-          ftp.connect(server, 21)
-          ftp.login(user, password)
+          ipv4 = socket.gethostbyname(raw_server)
+          ftp = ftplib.FTP()
+          ftp.connect(ipv4, port, timeout=60)
+          ftp.login(os.environ['FTP_USERNAME'], os.environ['FTP_PASSWORD'])
           ftp.set_pasv(True)
 
-          # Try navigating to root/config
           try:
               ftp.cwd('/')
           except Exception:
@@ -221,7 +227,7 @@ jobs:
           if os.path.exists(local_file):
               print("Uploading zaftys-secrets.php...")
               with open(local_file, 'rb') as f:
-                  ftp.storbinary('STOR zaftys-secrets.php', f, blocksize=65536)
+                  ftp.storbinary('STOR zaftys-secrets.php', f, blocksize=131072)
               print("zaftys-secrets.php uploaded successfully!")
 
           ftp.quit()
