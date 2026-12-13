@@ -137,7 +137,7 @@ export default function DetentionLayoverCalculator() {
       subtitle: `Load: ${state.loadRef || "—"} · Facility: ${state.facilityName || "—"} · Rate: ${formatSignedCurrency(Math.max(0, state.hourlyRate), sym)}/hr`,
       badge: "ZAFTYS Dispatch Claim Packet",
       timezone: "UTC",
-      footerUrl: "zaftys.com/tools",
+      footerUrl: "zaftys.com/free-tools",
       sections: [
         {
           heading: "Detention Breakdown",

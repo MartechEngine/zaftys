@@ -148,7 +148,7 @@ export default function WeeklyDispatchPlanner() {
       subtitle: `${state.truckUnit || "Truck"} · ${state.weekLabel || "Current Week"} (${state.currency})`,
       badge: "ZAFTYS Weekly Dispatch Sheet",
       timezone: "UTC",
-      footerUrl: "zaftys.com/tools",
+      footerUrl: "zaftys.com/free-tools",
       sections: [
         {
           heading: "Scheduled Loads",

@@ -208,7 +208,7 @@ export default function RateConfirmationGenerator() {
       subtitle: `PO: ${state.poNumber || "—"} · Equipment: ${state.equipment || "—"} · Total: ${formatSignedCurrency(calc.totalRate, sym)} (${state.currency})`,
       badge: "ZAFTYS Rate Confirmation Template",
       timezone: "UTC",
-      footerUrl: "zaftys.com/tools",
+      footerUrl: "zaftys.com/free-tools",
       sections: [
         {
           heading: "Parties & Authority",

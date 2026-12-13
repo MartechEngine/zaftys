@@ -73,14 +73,14 @@ const spotChecks = [
   ),
   check(
     "global-cbm-tool",
-    fs.readFileSync(path.join(DIST, "tools/cbm-dim-weight-calculator/index.html"), "utf8"),
+    fs.readFileSync(path.join(DIST, "free-tools/cbm-dim-weight-calculator/index.html"), "utf8"),
     [
       'og:locale" content="en_US"',
-      'rel="canonical" href="https://zaftys.com/tools/cbm-dim-weight-calculator"',
+      'rel="canonical" href="https://zaftys.com/free-tools/cbm-dim-weight-calculator"',
       '"priceCurrency":"USD"',
-      "https://zaftys.com/tools/cbm-dim-weight-calculator",
+      "https://zaftys.com/free-tools/cbm-dim-weight-calculator",
     ],
-    ["https://zaftys.com/free-tools/cbm-dim-weight-calculator", "Worked Indian Example", "MoRTH/CGST"],
+    ["https://zaftys.com/tools/cbm-dim-weight-calculator", "Worked Indian Example", "MoRTH/CGST"],
   ),
 ];
 if (!spotChecks.every(Boolean)) failures.push("spot-checks failed");
@@ -88,6 +88,10 @@ if (!spotChecks.every(Boolean)) failures.push("spot-checks failed");
 // 2. Sitemap vs prerendered count parity
 const sitemapXml = fs.readFileSync(path.join(DIST, "sitemap.xml"), "utf8");
 const sitemapRoutes = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname || "/");
+const legacyToolsInSitemap = sitemapRoutes.filter((r) => r === "/tools" || r.startsWith("/tools/"));
+if (legacyToolsInSitemap.length) {
+  failures.push(`Legacy /tools/* routes must not appear in sitemap.xml: ${legacyToolsInSitemap.join(", ")}`);
+}
 const distFiles = walkHtml(DIST);
 const distRoutes = new Set(
   distFiles.map((f) => {

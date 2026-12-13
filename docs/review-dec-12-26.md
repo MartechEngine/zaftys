@@ -790,26 +790,26 @@ GSC enforces a daily quota (~10–12 manual *Request Indexing* clicks per day). 
 9. `https://zaftys.com/blog/industrial-tms-control-stack-india` *(fixed `L₹` corruption)*
 10. `https://zaftys.com/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan` *(flush `http://` canonical leak)*
 
-#### Day 2 — New High-Intent Comparison Pages & Core Phase 3B Dispatch Tools (11 URLs)
+#### Day 2 — New BOFU Comparison Pages & Core Dispatch Tools (11 URLs — Unified `/free-tools/*`)
 1. `https://zaftys.com/alternatives/tms-software-india` *(**NEW**)*
 2. `https://zaftys.com/compare/zaftys-vs-superprocure` *(**NEW**)*
 3. `https://zaftys.com/compare/zaftys-vs-shipsy` *(**NEW**)*
 4. `https://zaftys.com/compare/zaftys-vs-tally-for-transport` *(**NEW**)*
 5. `https://zaftys.com/compare/tranzfort-vs-blackbuck-vahak` *(**NEW**)*
-6. `https://zaftys.com/tools/load-comparison-calculator` *(**NEW**)*
-7. `https://zaftys.com/tools/detention-layover-calculator` *(**NEW**)*
-8. `https://zaftys.com/tools/fuel-surcharge-calculator` *(**NEW**)*
-9. `https://zaftys.com/tools/rate-confirmation-generator` *(**NEW**)*
-10. `https://zaftys.com/tools/broker-carrier-verification` *(**NEW**)*
-11. `https://zaftys.com/tools/pod-invoice-checklist` *(**NEW**)*
+6. `https://zaftys.com/free-tools/load-comparison-calculator` *(**NEW**)*
+7. `https://zaftys.com/free-tools/detention-layover-calculator` *(**NEW**)*
+8. `https://zaftys.com/free-tools/fuel-surcharge-calculator` *(**NEW**)*
+9. `https://zaftys.com/free-tools/rate-confirmation-generator` *(**NEW**)*
+10. `https://zaftys.com/free-tools/broker-carrier-verification` *(**NEW**)*
+11. `https://zaftys.com/free-tools/pod-invoice-checklist` *(**NEW**)*
 
-#### Day 3 — New Phase 3C Economics Tools + Key Updated India/EXIM Pages (9 URLs)
-1. `https://zaftys.com/tools/dispatch-fee-calculator` *(**NEW**)*
-2. `https://zaftys.com/tools/driver-pay-settlement-calculator` *(**NEW**)*
-3. `https://zaftys.com/tools/freight-factoring-calculator` *(**NEW**)*
-4. `https://zaftys.com/tools/weekly-dispatch-planner` *(**NEW**)*
+#### Day 3 — New Dispatch Economics Tools & Updated High-Value Pages (9 URLs — Unified `/free-tools/*`)
+1. `https://zaftys.com/free-tools/dispatch-fee-calculator` *(**NEW**)*
+2. `https://zaftys.com/free-tools/driver-pay-settlement-calculator` *(**NEW**)*
+3. `https://zaftys.com/free-tools/freight-factoring-calculator` *(**NEW**)*
+4. `https://zaftys.com/free-tools/weekly-dispatch-planner` *(**NEW**)*
 5. `https://zaftys.com/blog/tms-software-pricing-india-2026-3-year-tco-comparison` *(recomputed USD TCO)*
 6. `https://zaftys.com/free-tools/eway-bill-validity-calculator` *(removed `Ad` DOM spam + fixed logic)*
-7. `https://zaftys.com/tools/packing-list-generator` *(removed `ZAFTYS ZAFTYS` DOM spam + fixed PDF)*
+7. `https://zaftys.com/free-tools/packing-list-generator` *(unified `/free-tools/*` + removed `ZAFTYS ZAFTYS` DOM spam + fixed PDF)*
 8. `https://zaftys.com/network/tranzfort` *(keyword-optimized title + 0% commission)*
 9. `https://zaftys.com/resources` *(expanded copy + fixed duplicate CTA)*

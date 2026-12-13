@@ -148,7 +148,7 @@ export default function DriverPaySettlementCalculator() {
       subtitle: `${state.driverName || "Driver"} · ${state.settlementPeriod || "Period"} (${state.currency})`,
       badge: "ZAFTYS Driver Settlement",
       timezone: "UTC",
-      footerUrl: "zaftys.com/tools",
+      footerUrl: "zaftys.com/free-tools",
       sections: [
         {
           heading: "Earnings Breakdown",

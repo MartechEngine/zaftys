@@ -148,8 +148,8 @@ export function GlobalToolShell({
       guideSections={guideSections}
       faqs={faqs}
       relatedLinks={relatedLinks}
-      hubPath={paths.globalTools}
-      hubLabel="Global Tools"
+      hubPath={paths.freeTools}
+      hubLabel="Free Tools"
       catalog={liveGlobalTools}
       switcherLabels={globalToolSwitcherLabels}
       locale="en_US"

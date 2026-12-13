@@ -266,7 +266,7 @@ const ContainerPalletLoadCalculator = () => {
       subtitle: `${pallet.name} · ${calc.stackTiers} tier(s)`,
       badge: "ZAFTYS Global Tools",
       timezone: "UTC",
-      footerUrl: "zaftys.com/tools",
+      footerUrl: "zaftys.com/free-tools",
       sections: [
         {
           heading: "Equipment & Cargo Summary",

@@ -82,7 +82,7 @@ export default function DispatchFeeCalculator() {
       subtitle: `${safeTrucks} Truck(s) · Baseline ${formatSignedCurrency(calc.weeklyGross, sym, { decimals: 0 })}/wk (${state.currency})`,
       badge: "ZAFTYS Fleet Economics",
       timezone: "UTC",
-      footerUrl: "zaftys.com/tools",
+      footerUrl: "zaftys.com/free-tools",
       sections: [
         {
           heading: "Monthly Direct Cost Comparison",

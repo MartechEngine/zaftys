@@ -164,7 +164,7 @@ export default function FuelSurchargeCalculator() {
       subtitle: `Source: ${state.benchmarkSource} (${state.benchmarkDate})`,
       badge: "ZAFTYS Dispatch Tools",
       timezone: "UTC",
-      footerUrl: "zaftys.com/tools",
+      footerUrl: "zaftys.com/free-tools",
       sections: [{ heading: "Contract FSC Inputs & Output", rows: methodRows }],
       notes: [
         "Contract-driven FSC calculation. Public agencies such as the US EIA publish diesel indices only and do not mandate surcharge formulas.",

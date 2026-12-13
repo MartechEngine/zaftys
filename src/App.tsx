@@ -123,6 +123,11 @@ function ResourcesSlugRedirect() {
   return <Navigate to={slug ? `/blog/${slug}` : paths.blog} replace />;
 }
 
+function LegacyGlobalToolRedirect() {
+  const { slug } = useParams<{ slug: string }>();
+  return <Navigate to={slug ? `${paths.freeTools}/${slug}` : paths.freeTools} replace />;
+}
+
 function LegacyReportRedirect({ read = false }: { read?: boolean }) {
   const { slug } = useParams<{ slug: string }>();
   const target = slug === "global-logistics-market-2026-2033"
@@ -260,7 +265,8 @@ const AppShell = () => {
         <Route path="/blog/:slug" element={<LazyPage><BlogPost /></LazyPage>} />
         <Route path={paths.resources} element={<LazyPage><Resources /></LazyPage>} />
         <Route path={paths.freeTools} element={<LazyPage><FreeTools /></LazyPage>} />
-        <Route path={paths.globalTools} element={<Navigate to={paths.freeTools} replace />} />
+        <Route path="/tools" element={<Navigate to={paths.freeTools} replace />} />
+        <Route path="/tools/:slug" element={<LegacyGlobalToolRedirect />} />
         <Route
           path={paths.globalToolsMap.cbmDimWeightCalculator}
           element={<LazyPage><CbmDimWeightCalculator /></LazyPage>}

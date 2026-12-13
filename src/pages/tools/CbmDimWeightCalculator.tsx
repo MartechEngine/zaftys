@@ -272,7 +272,7 @@ const CbmDimWeightCalculator = () => {
       subtitle: `${activeModeMeta.label} (${activeModeMeta.rule}) · ${stackable ? "Stackable" : "Non-Stackable"}`,
       badge: "ZAFTYS Global Tools",
       timezone: "UTC",
-      footerUrl: "zaftys.com/tools",
+      footerUrl: "zaftys.com/free-tools",
       sections: [
         {
           heading: "Shipment Totals",

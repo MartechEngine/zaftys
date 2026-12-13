@@ -51,8 +51,9 @@ DirectorySlash Off
   RewriteRule ^tranzfort-network/?$ /network/tranzfort [R=301,L,QSA]
   RewriteRule ^intelligence/ai/?$ /nan-c [R=301,L,QSA]
   RewriteRule ^nancy-ai/?$ /nan-c [R=301,L,QSA]
-  # /tools hub retired; individual /tools/<slug> tool pages are unchanged
+  # /tools hub and all /tools/<slug> pages unified under /free-tools (1-hop server 301)
   RewriteRule ^tools/?$ /free-tools [R=301,L,QSA]
+  RewriteRule ^tools/([A-Za-z0-9-]+)/?$ /free-tools/$1 [R=301,L,QSA]
 
   # Industry slug aliases
   RewriteRule ^industries/mining/?$ /industries/coal-mining [R=301,L,QSA]
@@ -114,7 +115,6 @@ DirectorySlash Off
   RewriteRule ^industries(?:/[A-Za-z0-9-]+)?/?$ index.html [END]
   RewriteRule ^resources(?:/[A-Za-z0-9-]+)?/?$ index.html [END]
   RewriteRule ^free-tools(?:/[A-Za-z0-9-]+)?/?$ index.html [END]
-  RewriteRule ^tools(?:/[A-Za-z0-9-]+)?/?$ index.html [END]
 </IfModule>
 
 ErrorDocument 404 /index.html

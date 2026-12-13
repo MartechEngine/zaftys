@@ -158,7 +158,7 @@ export default function BrokerCarrierVerification() {
       subtitle: `${state.region} · ${state.counterpartyRole} · Status: ${audit.status}`,
       badge: "ZAFTYS Compliance Checklist",
       timezone: "UTC",
-      footerUrl: "zaftys.com/tools",
+      footerUrl: "zaftys.com/free-tools",
       sections: [
         {
           heading: "Counterparty Details",

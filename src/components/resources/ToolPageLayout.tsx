@@ -115,7 +115,7 @@ export function ToolPageLayout({
     hubPath,
     steps: guideSections,
   });
-  const isGlobal = hubPath === paths.globalTools;
+  const isGlobal = locale === "en_US";
 
   return (
     <div className="min-h-screen bg-surface pt-20 md:pt-24 print:min-h-0 print:bg-white print:pt-0">

@@ -85,7 +85,7 @@ export default function FreightFactoringCalculator() {
       subtitle: `Invoice ${formatSignedCurrency(state.invoiceAmount, sym)} · ${state.monthlyInvoices} Loads/Mo · Net ${state.standardNetDays} (${state.currency})`,
       badge: "ZAFTYS Cashflow Analysis",
       timezone: "UTC",
-      footerUrl: "zaftys.com/tools",
+      footerUrl: "zaftys.com/free-tools",
       sections: [
         {
           heading: "Per-Invoice Breakdown",

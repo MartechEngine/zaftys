@@ -175,7 +175,7 @@ const LandedCostLclFclCalculator = () => {
       subtitle: `${cbm} CBM · ${unitsCount} units · Duty Basis: ${dutyBasis.toUpperCase()}`,
       badge: "ZAFTYS Global Tools",
       timezone: "UTC",
-      footerUrl: "zaftys.com/tools",
+      footerUrl: "zaftys.com/free-tools",
       sections: [
         {
           heading: "Ocean Mode Comparison",

@@ -194,7 +194,7 @@ export default function LoadComparisonCalculator() {
       subtitle: `Ranked by ${RANK_LABELS[rankBy]} · CPM ${sym}${profile.cpm}/${distUnit} · Dispatch ${profile.dispatchFeePct}% · Factoring ${profile.factoringFeePct}%`,
       badge: "ZAFTYS Dispatch Tools",
       timezone: "UTC",
-      footerUrl: "zaftys.com/tools",
+      footerUrl: "zaftys.com/free-tools",
       sections: ranked.map((r, idx) => ({
         heading: `#${idx + 1} ${r.offer.label} (${r.offer.broker || "Broker"}) — ${r.offer.origin || "Origin"} to ${r.offer.destination || "Dest"}`,
         rows: [

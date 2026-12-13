@@ -263,7 +263,7 @@ const FreightClassDensityCalculator = () => {
       subtitle: `Docket 2025-1 (13-Tier Scale) · ${nonStackable ? "Non-Stackable (96 in rule)" : "Standard Stackable"}`,
       badge: "ZAFTYS Global Tools",
       timezone: "UTC",
-      footerUrl: "zaftys.com/tools",
+      footerUrl: "zaftys.com/free-tools",
       sections: [
         {
           heading: "Classification Result",

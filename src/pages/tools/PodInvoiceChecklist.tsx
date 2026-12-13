@@ -146,7 +146,7 @@ export default function PodInvoiceChecklist() {
       subtitle: `Load: ${state.loadId || "—"} · Status: ${audit.readyToSubmit ? "Ready to Submit" : "Attention Needed"}`,
       badge: "ZAFTYS Billing Packet Cover",
       timezone: "UTC",
-      footerUrl: "zaftys.com/tools",
+      footerUrl: "zaftys.com/free-tools",
       sections: [
         {
           heading: "Billing Summary",
