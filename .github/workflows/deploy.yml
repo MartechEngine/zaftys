@@ -40,14 +40,14 @@ jobs:
             npx playwright install-deps chromium
           fi
 
-      - name: Lint & Typecheck
-        run: npm run lint && npm run typecheck
+      - name: Lint, Typecheck & Tool Unit Tests
+        run: npm run lint && npm run typecheck && npm run test
 
       - name: Build
         env:
           VITE_CLARITY_ID: ${{ secrets.VITE_CLARITY_ID }}
           VITE_GA_MEASUREMENT_ID: ${{ secrets.VITE_GA_MEASUREMENT_ID }}
-        run: npm run build
+        run: npm run build && npm run verify:seo
 
       - name: Add SPA fallback (.htaccess) if missing
         run: |
@@ -136,8 +136,23 @@ jobs:
 
           $zip = new ZipArchive();
           if ($zip->open($zipPath) === TRUE) {
+              $newAssets = [];
+              for ($i = 0; $i < $zip->numFiles; $i++) {
+                  $entry = $zip->getNameIndex($i);
+                  if (strpos($entry, 'assets/') === 0) {
+                      $newAssets[basename($entry)] = true;
+                  }
+              }
               $zip->extractTo(__DIR__);
               $zip->close();
+              // Safely prune stale hashed Vite bundles in /assets/ no longer referenced by this build
+              if (!empty($newAssets) && is_dir(__DIR__ . '/assets')) {
+                  foreach (glob(__DIR__ . '/assets/*') as $assetFile) {
+                      if (is_file($assetFile) && !isset($newAssets[basename($assetFile)])) {
+                          @unlink($assetFile);
+                      }
+                  }
+              }
               @unlink($zipPath);
               @unlink(__FILE__);
               echo json_encode(['success' => true]);

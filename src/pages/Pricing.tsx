@@ -169,7 +169,7 @@ const internationalTiers: readonly TierDef[] = [
     emailSubject: "Verify & Activate ZAFTYS International EXIM TMS Solo ($0/mo)",
     emailBody:
       "Hi ZAFTYS Team,\n\nPlease verify and activate my Free International EXIM TMS Solo ($0/mo) account.\n\nName:\nCompany:\nCountry / City:\nPrimary lanes (Ocean / Air / Rail):\nWork Email:\n",
-    secondaryLink: { label: "Try 6 Free Browser EXIM Tools →", to: paths.freeTools },
+    secondaryLink: { label: "Try 16 Free Browser EXIM & Dispatch Tools →", to: paths.freeTools },
   },
   {
     id: "team",
@@ -289,6 +289,7 @@ export default function Pricing() {
         title={pageSeo.pricing.title}
         description={pageSeo.pricing.description}
         canonical={paths.pricing}
+        image="/images/og/pricing.png"
         schema={[
           pricingSoftwareSchema,
           faqSchema(pricingFaqs),
@@ -329,7 +330,7 @@ export default function Pricing() {
           </div>
 
           <p className="mt-4 text-xs text-gray-300">
-            Both Domestic and International plans are shown below. Prices are listed in USD per month as currently published in this site's source; taxes (e.g. GST/VAT) and renewal terms are confirmed at activation. Contact ZAFTYS via Email or WhatsApp for verification and activation.
+            Both Domestic and International plans are billed monthly in USD; applicable taxes (GST/VAT) and billing terms are confirmed at activation. Contact ZAFTYS via Email or WhatsApp to verify and activate your workspace.
           </p>
         </div>
       </section>

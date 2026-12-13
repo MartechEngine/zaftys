@@ -7,9 +7,11 @@ type ToolActionBarProps = {
   toolSlug: string;
   summaryText: string;
   onReset?: () => void;
+  onClearBlank?: () => void;
   onDownloadPdf?: () => void | Promise<void>;
   pdfLabel?: string;
   resetLabel?: string;
+  clearBlankLabel?: string;
   copyLabel?: string;
   whatsappLabel?: string;
   extraActions?: ReactNode;
@@ -24,9 +26,11 @@ export function ToolActionBar({
   toolSlug,
   summaryText,
   onReset,
+  onClearBlank,
   onDownloadPdf,
   pdfLabel = "Download PDF",
   resetLabel = "Reset",
+  clearBlankLabel = "Start Blank",
   copyLabel = "Copy Summary",
   whatsappLabel = "Share on WhatsApp",
   extraActions,
@@ -44,6 +48,12 @@ export function ToolActionBar({
     try {
       await onDownloadPdf();
       toast({ title: "PDF downloaded", description: "Your summary PDF has been saved." });
+    } catch {
+      toast({
+        title: "PDF export failed",
+        description: "Please retry or use browser Print (Ctrl+P) to save as PDF.",
+        variant: "destructive",
+      });
     } finally {
       setDownloadingPdf(false);
     }
@@ -57,7 +67,11 @@ export function ToolActionBar({
       toast({ title: "Copied to clipboard", description: "Summary ready to paste or share." });
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Clipboard blocked in non-HTTPS contexts
+      toast({
+        title: "Clipboard blocked",
+        description: "Your browser blocked clipboard access. Use Share on WhatsApp or Download PDF.",
+        variant: "destructive",
+      });
     }
   };
 
@@ -117,6 +131,18 @@ export function ToolActionBar({
         </button>
       )}
       {extraActions}
+      {onClearBlank && (
+        <button
+          type="button"
+          onClick={() => {
+            onClearBlank();
+            toast({ title: "Cleared to blank form", description: "Sample data removed." });
+          }}
+          className="hw-key inline-flex min-h-[38px] items-center whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-medium text-slate-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+        >
+          {clearBlankLabel}
+        </button>
+      )}
       {onReset && (
         <button
           type="button"

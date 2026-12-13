@@ -24,10 +24,10 @@ export const tmsTcoKpis: readonly BlogKpi[] = [
       "Upfront custom software development cost before server hosting, security patches, and developer retainers.",
   },
   {
-    value: "₹0 Solo · ₹2,999/mo",
+    value: "$0 Solo · $79/mo",
     label: "ZAFTYS TMS Solo & Team",
     detail:
-      "Free forever for 1 user + unlimited local NAN-C AI, or ₹2,999/mo for 5 seats + Gemini + BYOK, 0% per-trip fee, desktop + web + mobile.",
+      "Free forever for 1 user + unlimited local NAN-C AI, or $79/mo Domestic Team ($179/mo EXIM) for 5 seats + Cloud AI + BYOK, 0% per-trip fee.",
   },
   {
     value: "0%",
@@ -47,7 +47,7 @@ export const tmsTcoTakeaways = [
   "Per-vehicle SaaS (₹150-₹800/truck/mo) looks cheap at 5 trucks, but a 40-truck fleet pays ₹1.9L-₹3.8L/year before AIS-140 hardware, WhatsApp credits, or NIC API surcharges.",
   "Always check whether market-attached / hired trucks count toward your per-vehicle billing cap - many vendors charge for every RC entered.",
   "Per-LR or per-trip micro-fees spike unpredictably during peak Q3-Q4 dispatch months.",
-  "Free single-user TMS + unlimited local NAN-C AI (₹0 forever) or flat ₹2,999/mo Team (5 seats + Gemini + BYOK, 0% per-trip fee) keeps 3-year TCO predictable, with optional modular add-ons (VAHAN Pack ₹299, FASTag Sync ₹499/mo).",
+  "Free single-user TMS + unlimited local NAN-C AI ($0 forever) or flat $79/mo Domestic Team ($179/mo EXIM; 5 seats + Cloud AI + BYOK, 0% per-trip fee) keeps 3-year TCO predictable, with optional modular add-ons ($15-$35/mo).",
 ] as const;
 
 export const tmsTcoReferences = [
@@ -85,8 +85,8 @@ export const tmsTcoExhibits: Record<string, readonly BlogExhibit[]> = {
         ],
         [
           "Flat Org Pricing (ZAFTYS)",
-          "₹0 Solo (1 user) · ₹2,999/mo Team (5 seats)",
-          "Transparent optional packs (VAHAN ₹299, FASTag ₹499/mo)",
+          "$0 Solo (1 user) · $79/mo Dom · $179/mo EXIM",
+          "Transparent optional packs ($15-$35/mo); 0% per-trip fee",
           "Built for 15-100+ truck fleets, agencies & 3PLs",
         ],
       ],
@@ -96,17 +96,17 @@ export const tmsTcoExhibits: Record<string, readonly BlogExhibit[]> = {
     {
       kind: "bars",
       caption: "Illustrative 3-year (36-month) software TCO for a 40-truck Indian fleet",
-      source: "Workshop TCO arithmetic: Per-Vehicle SaaS (@ ₹400/truck/mo x 40 x 36 = ₹5.76L), Per-Trip (@ ₹25 x 400 trips/mo x 36 = ₹3.60L), Enterprise (₹3.5L/yr x 3 = ₹10.5L), ZAFTYS Team (₹2,999/mo x 36 = ₹1.08L; Solo 1-User = ₹0).",
+      source: "Workshop TCO arithmetic: Per-Vehicle SaaS (@ ₹400/truck/mo x 40 x 36 = ₹5.76L), Per-Trip (@ ₹25 x 400 trips/mo x 36 = ₹3.60L), Enterprise (₹3.5L/yr x 3 = ₹10.5L), ZAFTYS Domestic Team ($79/mo x 36 = $2,844, ~₹2.42L at ₹85/USD; Solo 1-User = $0).",
       unit: "₹",
       items: [
-        { label: "ZAFTYS TMS Team (₹2,999/mo x 36, 5 seats)", value: 107964 },
+        { label: "ZAFTYS TMS Dom Team ($79/mo x 36 ≈ ₹2.42L)", value: 241740 },
         { label: "Per-Trip Fee (@ ₹25 x 400/mo x 36)", value: 360000 },
         { label: "Per-Vehicle SaaS (@ ₹400/truck/mo x 40 x 36)", value: 576000 },
         { label: "Entry Enterprise TMS (₹3.5L/yr x 3)", value: 1050000 },
       ],
     },
   ],
-  "ROI check: recovering ₹2,999/month in Week 1": [
+  "ROI check: recovering $79/month in Week 1": [
     {
       kind: "tiles",
       caption: "Four operational leaks where one recovery pays for an entire year of flat-fee TMS",
@@ -114,7 +114,7 @@ export const tmsTcoExhibits: Record<string, readonly BlogExhibit[]> = {
       items: [
         {
           title: "1 Unbilled Plant Detention",
-          body: "Recovering a single ₹3,000 detention day pays for an entire month of the 5-seat Team TMS—while solo users pay ₹0 forever.",
+          body: "Recovering two ₹3,500 detention days pays for an entire month of the 5-seat Domestic Team TMS ($79/mo)—while solo users pay $0 forever.",
         },
         {
           title: "1 Prevented Sec 129 EWB Fine",
@@ -150,12 +150,12 @@ export const tmsTcoExhibits: Record<string, readonly BlogExhibit[]> = {
           body: "Keep tracking modular (SIM, ULIP FASTag, or existing GPS) without hardware lock-in.",
         },
         {
-          title: "Are NIC e-Way Bill & VAHAN APIs included or modular?",
-          body: "Confirm exact monthly add-on pricing (e.g., VAHAN ₹299, FASTag Sync ₹499/mo).",
+          title: "Are NIC e-Way Bill & compliance APIs included or modular?",
+          body: "Confirm exact monthly add-on pricing (transparent $15-$35/mo modular packs on ZAFTYS /pricing).",
         },
         {
           title: "Is local AI unlimited or metered by token credits?",
-          body: "Verify core dispatch and billing stay 100% usable at ₹0 AI spend (NAN-C Pricing Fairness).",
+          body: "Verify core dispatch and billing stay 100% usable at $0 AI spend (NAN-C Pricing Fairness).",
         },
         {
           title: "Test unit economics in Trip Profit & Diesel Calculators",
@@ -163,7 +163,7 @@ export const tmsTcoExhibits: Record<string, readonly BlogExhibit[]> = {
         },
         {
           title: "Compare final 3-year TCO on /pricing",
-          body: "Review ZAFTYS TMS plans: Free 1-User Solo (+ unlimited local NAN-C AI), ₹2,999/mo Team (5 seats + Gemini + BYOK), and Custom Enterprise.",
+          body: "Review ZAFTYS TMS plans: Free $0 Solo (+ unlimited local NAN-C AI), $79/mo Domestic Team / $179/mo EXIM Team (5 seats + Cloud AI + BYOK), and Enterprise.",
         },
       ],
     },

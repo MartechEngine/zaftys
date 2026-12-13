@@ -27,7 +27,7 @@ export const technologyHubCopy = {
       },
       {
         title: "Unlimited Free Local NAN-C AI",
-        body: "Chat-first MCP Agent OS running locally on 4–12 GB RAM devices at $0 token burn. Unlock Managed Cloud AI & BYOK on Team and Enterprise.",
+        body: "Chat-first MCP Agent OS running locally on 4–32 GB RAM devices at $0 token burn. Unlock Managed Cloud AI & BYOK on Team and Enterprise.",
       },
       {
         title: "Built for Indian gates",

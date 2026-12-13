@@ -268,7 +268,7 @@ export default function UseCases() {
                 </h2>
               </div>
               <Link to={paths.freeTools} className="text-sm font-semibold text-primary hover:underline">
-                Open all 8 free tools →
+                Open all 24 free tools →
               </Link>
             </div>
 
@@ -404,7 +404,7 @@ export default function UseCases() {
             </Button>
             <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
               <Link to={paths.freeTools}>
-                Try 8 Free Tools
+                Try 24 Free Tools
               </Link>
             </Button>
           </div>
@@ -560,7 +560,7 @@ export default function UseCases() {
               </h2>
             </div>
             <Link to={paths.freeTools} className="text-sm font-semibold text-primary hover:underline">
-              Explore all 8 free calculators →
+              Explore all 24 free tools →
             </Link>
           </div>
 

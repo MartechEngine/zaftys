@@ -58,6 +58,16 @@ const meta: Record<string, { jurisdiction: Jurisdiction; categories: readonly Ca
   "landed-cost-lcl-fcl-calculator": { jurisdiction: "Global", categories: [GL, "Cost Calculators"] },
   "commercial-invoice-generator": { jurisdiction: "Global", categories: [GL, "Shipping Documents"] },
   "packing-list-generator": { jurisdiction: "Global", categories: [GL, "Shipping Documents"] },
+  "load-comparison-calculator": { jurisdiction: "Global", categories: [GL, "Cost Calculators"] },
+  "detention-layover-calculator": { jurisdiction: "Global", categories: [GL, "Cost Calculators"] },
+  "fuel-surcharge-calculator": { jurisdiction: "Global", categories: [GL, "Cost Calculators"] },
+  "rate-confirmation-generator": { jurisdiction: "US", categories: [GL, "Shipping Documents"] },
+  "broker-carrier-verification": { jurisdiction: "US", categories: [GL, "Compliance"] },
+  "pod-invoice-checklist": { jurisdiction: "Global", categories: [GL, "Shipping Documents", "Compliance"] },
+  "dispatch-fee-calculator": { jurisdiction: "US", categories: [GL, "Cost Calculators"] },
+  "driver-pay-settlement-calculator": { jurisdiction: "Global", categories: [GL, "Cost Calculators"] },
+  "freight-factoring-calculator": { jurisdiction: "US", categories: [GL, "Cost Calculators"] },
+  "weekly-dispatch-planner": { jurisdiction: "Global", categories: [GL, "Cost Calculators", "Load Planning"] },
 };
 
 const directory: readonly DirectoryTool[] = [
@@ -78,21 +88,23 @@ const categories: readonly ("All" | Category)[] = [
 const jurisdictionLabel: Record<Jurisdiction, string> = {
   India: "India",
   Global: "Global / Intl.",
-  US: "US regulatory (NMFC)",
+  US: "US / North America",
 };
 
 const FreeTools = () => {
   const [selectedCategory, setSelectedCategory] = useState<"All" | Category>("All");
+  const [selectedMarket, setSelectedMarket] = useState<"All" | Jurisdiction>("All");
   const [query, setQuery] = useState("");
 
   const visibleTools = useMemo(() => {
     const q = query.trim().toLowerCase();
     return directory.filter((t) => {
       if (selectedCategory !== "All" && !t.categories.includes(selectedCategory)) return false;
+      if (selectedMarket !== "All" && t.jurisdiction !== selectedMarket) return false;
       if (!q) return true;
       return `${t.title} ${t.description} ${t.jurisdiction}`.toLowerCase().includes(q);
     });
-  }, [selectedCategory, query]);
+  }, [selectedCategory, selectedMarket, query]);
 
   return (
     <div className="min-h-screen bg-background font-sans">
@@ -100,6 +112,7 @@ const FreeTools = () => {
         title={pageSeo.freeTools.title}
         description={pageSeo.freeTools.description}
         canonical={paths.freeTools}
+        image="/images/og/free-tools.png"
         schema={[
           freeToolsHubSchema,
           breadcrumbSchema([
@@ -150,6 +163,24 @@ const FreeTools = () => {
                 className="pl-9"
               />
             </div>
+          </div>
+
+          <div className="mb-3 flex flex-wrap items-center gap-2" role="group" aria-label="Filter tools by market">
+            <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Market:
+            </span>
+            {(["All", "India", "Global", "US"] as const).map((mkt) => (
+              <Button
+                key={mkt}
+                type="button"
+                size="sm"
+                variant={selectedMarket === mkt ? "default" : "outline"}
+                aria-pressed={selectedMarket === mkt}
+                onClick={() => setSelectedMarket(mkt)}
+              >
+                {mkt === "All" ? "All Markets" : mkt === "Global" ? "Global / EXIM" : mkt}
+              </Button>
+            ))}
           </div>
 
           <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter tools by category">

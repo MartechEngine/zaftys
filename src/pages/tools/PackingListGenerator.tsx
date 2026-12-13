@@ -7,7 +7,9 @@ import {
 } from "@/components/tools/GlobalToolShell";
 import { ToolActionBar } from "@/components/resources/ToolActionBar";
 import { Input } from "@/components/ui/input";
+import { ToolNumberInput } from "@/components/tools/ToolNumberInput";
 import { EXIM_DOC_DRAFT_KEY } from "@/pages/tools/CommercialInvoiceGenerator";
+import { sanitizePdfText } from "@/lib/tools/tool-pdf";
 import { useToolStorage } from "@/lib/tools/useToolStorage";
 import { paths } from "@/lib/site-paths";
 
@@ -86,6 +88,8 @@ const PackingListGenerator = () => {
     try {
       const raw = sessionStorage.getItem(EXIM_DOC_DRAFT_KEY);
       if (!raw) return;
+      // Consume once so subsequent page refreshes never overwrite the user's edited packing list.
+      sessionStorage.removeItem(EXIM_DOC_DRAFT_KEY);
       const draft = JSON.parse(raw) as {
         exporterName?: string;
         exporterAddress?: string;
@@ -94,32 +98,35 @@ const PackingListGenerator = () => {
         invoiceNumber?: string;
         items?: { pkgRange: string; description: string; qty: number }[];
       };
-      if (draft.exporterName) setShipperName(draft.exporterName);
-      if (draft.exporterAddress) setShipperAddress(draft.exporterAddress);
-      if (draft.consigneeName) setConsigneeName(draft.consigneeName);
-      if (draft.consigneeAddress) setConsigneeAddress(draft.consigneeAddress);
-      if (draft.invoiceNumber) setInvoiceRef(draft.invoiceNumber);
-      if (draft.items && draft.items.length > 0) {
-        setRows(
-          draft.items.map((it, idx) => ({
-            id: String(idx + 1),
-            pkgRange: it.pkgRange,
-            pkgType: "Carton",
-            description: it.description,
-            qty: Math.max(1, it.qty),
-            netWt: 15,
-            grossWt: 16.5,
-            length: 60,
-            width: 40,
-            height: 40,
-          })),
-        );
-      }
+      setState((prev) => ({
+        ...prev,
+        unitSystem: "metric", // Default injected package dims (60x40x40 cm, 15 kg) are metric
+        shipperName: draft.exporterName || prev.shipperName,
+        shipperAddress: draft.exporterAddress || prev.shipperAddress,
+        consigneeName: draft.consigneeName || prev.consigneeName,
+        consigneeAddress: draft.consigneeAddress || prev.consigneeAddress,
+        invoiceRef: draft.invoiceNumber || prev.invoiceRef,
+        rows:
+          Array.isArray(draft.items) && draft.items.length > 0
+            ? draft.items.map((it, idx) => ({
+                id: String(idx + 1),
+                pkgRange: it.pkgRange,
+                pkgType: "Carton",
+                description: it.description,
+                qty: Math.max(1, it.qty),
+                netWt: 15,
+                grossWt: 16.5,
+                length: 60,
+                width: 40,
+                height: 40,
+              }))
+            : prev.rows,
+      }));
       setImportedBanner(true);
     } catch {
       // Ignore parse errors
     }
-  }, []);
+  }, [setState]);
 
   const handleUnitChange = (next: GlobalUnitSystem) => {
     if (next === unitSystem) return;
@@ -145,12 +152,12 @@ const PackingListGenerator = () => {
     let totalCbm = 0;
 
     for (const r of rows) {
-      const qty = Math.max(0, r.qty);
-      const lCm = unitSystem === "metric" ? r.length : r.length * CM_PER_IN;
-      const wCm = unitSystem === "metric" ? r.width : r.width * CM_PER_IN;
-      const hCm = unitSystem === "metric" ? r.height : r.height * CM_PER_IN;
-      const netKg = unitSystem === "metric" ? r.netWt : r.netWt * KG_PER_LB;
-      const grossKg = unitSystem === "metric" ? r.grossWt : r.grossWt * KG_PER_LB;
+      const qty = Math.max(0, Number(r.qty) || 0);
+      const lCm = Math.max(0, Number(r.length) || 0) * (unitSystem === "metric" ? 1 : CM_PER_IN);
+      const wCm = Math.max(0, Number(r.width) || 0) * (unitSystem === "metric" ? 1 : CM_PER_IN);
+      const hCm = Math.max(0, Number(r.height) || 0) * (unitSystem === "metric" ? 1 : CM_PER_IN);
+      const netKg = Math.max(0, Number(r.netWt) || 0) * (unitSystem === "metric" ? 1 : KG_PER_LB);
+      const grossKg = Math.max(0, Number(r.grossWt) || 0) * (unitSystem === "metric" ? 1 : KG_PER_LB);
 
       totalPkgs += qty;
       totalNetKg += netKg * qty;
@@ -192,7 +199,7 @@ const PackingListGenerator = () => {
     doc.text("EXPORT PACKING LIST", m, 14);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
-    doc.text(`Invoice Ref: ${invoiceRef}   |   Date: ${packingDate}`, 196, 14, { align: "right" });
+    doc.text(sanitizePdfText(`Invoice Ref: ${invoiceRef}   |   Date: ${packingDate}`), 196, 14, { align: "right" });
 
     y = 32;
     doc.setTextColor(20, 30, 45);
@@ -202,12 +209,15 @@ const PackingListGenerator = () => {
     doc.text("CONSIGNEE", 110, y);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8.5);
-    doc.text(`${shipperName}\n${shipperAddress}`, m, y + 5, { maxWidth: 88 });
-    doc.text(`${consigneeName}\n${consigneeAddress}`, 110, y + 5, { maxWidth: 86 });
+    const shipLines = doc.splitTextToSize(sanitizePdfText(`${shipperName}\n${shipperAddress}`), 88);
+    const consLines = doc.splitTextToSize(sanitizePdfText(`${consigneeName}\n${consigneeAddress}`), 86);
+    doc.text(shipLines, m, y + 5);
+    doc.text(consLines, 110, y + 5);
 
-    y += 22;
-    doc.text(`Shipping Marks & Numbers: ${shippingMarks}`, m, y);
-    y += 7;
+    y += Math.max(shipLines.length, consLines.length) * 4 + 8;
+    const marksLines = doc.splitTextToSize(sanitizePdfText(`Shipping Marks & Numbers: ${shippingMarks}`), 182);
+    doc.text(marksLines, m, y);
+    y += marksLines.length * 4.2 + 4;
 
     const dimUnit = unitSystem === "metric" ? "cm" : "in";
     const drawPlHeader = () => {
@@ -236,7 +246,7 @@ const PackingListGenerator = () => {
       const grossKg = Math.max(0, unitSystem === "metric" ? r.grossWt : r.grossWt * KG_PER_LB) * qty;
       const rowCbm = (lCm * wCm * hCm * qty) / 1_000_000;
 
-      const descLines = doc.splitTextToSize(`${r.description} (${r.pkgType})`, 62);
+      const descLines = doc.splitTextToSize(sanitizePdfText(`${r.description} (${r.pkgType})`), 62);
       const rowH = Math.max(7, descLines.length * 4.2 + 2.5);
       if (y + rowH > 268) {
         doc.addPage();
@@ -244,12 +254,12 @@ const PackingListGenerator = () => {
         drawPlHeader();
       }
 
-      doc.text(r.pkgRange || "-", m + 2, y);
+      doc.text(sanitizePdfText(r.pkgRange || "-"), m + 2, y);
       doc.text(descLines, 36, y);
       doc.text(String(qty), 102, y);
-      doc.text(round2(netKg).toFixed(1), 118, y);
-      doc.text(round2(grossKg).toFixed(1), 138, y);
-      doc.text(`${round2(r.length)}×${round2(r.width)}×${round2(r.height)}`, 160, y);
+      doc.text(round2(netKg).toFixed(2), 118, y);
+      doc.text(round2(grossKg).toFixed(2), 138, y);
+      doc.text(`${round2(r.length)}x${round2(r.width)}x${round2(r.height)}`, 160, y);
       doc.text(round3(rowCbm).toFixed(3), 194, y, { align: "right" });
       y += rowH;
     }
@@ -270,6 +280,16 @@ const PackingListGenerator = () => {
     doc.setFontSize(8);
     doc.text("Authorized Signature & Company Stamp: _______________________________", m, y);
 
+    const totalPages = doc.getNumberOfPages();
+    for (let p = 1; p <= totalPages; p += 1) {
+      doc.setPage(p);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7.5);
+      doc.setTextColor(100, 116, 139);
+      doc.text("Template only -- verify weights (SOLAS VGM) and package dimensions before dispatch.", m, 288);
+      doc.text(`Page ${p} of ${totalPages}`, 196, 288, { align: "right" });
+    }
+
     const safeFile = (invoiceRef || "zaftys").replace(/[^A-Za-z0-9_-]/g, "-");
     doc.save(`packing-list-${safeFile}.pdf`);
   };
@@ -278,7 +298,7 @@ const PackingListGenerator = () => {
     <GlobalToolShell
       slug="packing-list-generator"
       name="Packing List Generator"
-      seoTitle="Free Export Packing List Generator (Auto CBM & Weight PDF)"
+      seoTitle="Free Export Packing List Generator PDF | ZAFTYS"
       seoDescription="Generate customs-ready Export Packing Lists with auto-calculated CBM, net & gross weights, shipping marks, and 1-click import from your Commercial Invoice."
       h1="Free Export Packing List Generator (Auto CBM & PDF)"
       subtitle="Build clean customs Packing Lists with automatic row-by-row CBM and net/gross weight totals—100% browser-local with zero watermarks."
@@ -324,29 +344,29 @@ const PackingListGenerator = () => {
         <div className="grid gap-4 md:grid-cols-2">
           <div className="space-y-2 rounded-xl border border-white/10 bg-white/5 p-3.5">
             <div className="text-xs font-bold uppercase tracking-wider text-sky-300">Shipper</div>
-            <Input value={shipperName} onChange={(e) => setShipperName(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-            <Input value={shipperAddress} onChange={(e) => setShipperAddress(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+            <Input aria-label="Shipper company name" placeholder="Shipper company name" value={shipperName} onChange={(e) => setShipperName(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+            <Input aria-label="Shipper address" placeholder="Shipper street, city, country" value={shipperAddress} onChange={(e) => setShipperAddress(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
           </div>
           <div className="space-y-2 rounded-xl border border-white/10 bg-white/5 p-3.5">
             <div className="text-xs font-bold uppercase tracking-wider text-sky-300">Consignee</div>
-            <Input value={consigneeName} onChange={(e) => setConsigneeName(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-            <Input value={consigneeAddress} onChange={(e) => setConsigneeAddress(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+            <Input aria-label="Consignee company name" placeholder="Consignee company name" value={consigneeName} onChange={(e) => setConsigneeName(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+            <Input aria-label="Consignee address" placeholder="Consignee street, city, country" value={consigneeAddress} onChange={(e) => setConsigneeAddress(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
           </div>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-3">
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">Invoice Reference #</label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Invoice Reference #</span>
             <Input value={invoiceRef} onChange={(e) => setInvoiceRef(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">Packing List Date</label>
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Packing List Date</span>
             <Input type="date" value={packingDate} onChange={(e) => setPackingDate(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">Shipping Marks & Numbers</label>
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Shipping Marks & Numbers</span>
             <Input value={shippingMarks} onChange={(e) => setShippingMarks(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
+          </label>
         </div>
 
         <div className="space-y-2">
@@ -363,12 +383,12 @@ const PackingListGenerator = () => {
             return (
               <div key={r.id} className="space-y-2 rounded-xl border border-white/10 bg-white/5 p-3">
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-12">
-                  <div className="sm:col-span-2">
-                    <label className="mb-1 block text-[10px] uppercase text-slate-400">Pkg # / Marks</label>
+                  <label className="block sm:col-span-2">
+                    <span className="mb-1 block text-[10px] uppercase text-slate-400">Pkg # / Marks</span>
                     <Input value={r.pkgRange} onChange={(e) => updateRow(r.id, { pkgRange: e.target.value })} placeholder="CTN 1–20" className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-                  </div>
-                  <div className="sm:col-span-2">
-                    <label className="mb-1 block text-[10px] uppercase text-slate-400">Pkg Type</label>
+                  </label>
+                  <label className="block sm:col-span-2">
+                    <span className="mb-1 block text-[10px] uppercase text-slate-400">Pkg Type</span>
                     <select value={r.pkgType} onChange={(e) => updateRow(r.id, { pkgType: e.target.value })} className="h-8 w-full rounded-md border border-white/15 bg-slate-900/70 px-2 text-xs text-white">
                       <option value="Carton">Carton</option>
                       <option value="Pallet">Pallet</option>
@@ -377,42 +397,42 @@ const PackingListGenerator = () => {
                       <option value="Bag">Bag</option>
                       <option value="IBC">IBC Tote</option>
                     </select>
-                  </div>
-                  <div className="col-span-2 sm:col-span-5">
-                    <label className="mb-1 block text-[10px] uppercase text-slate-400">Description</label>
+                  </label>
+                  <label className="block col-span-2 sm:col-span-5">
+                    <span className="mb-1 block text-[10px] uppercase text-slate-400">Description</span>
                     <Input value={r.description} onChange={(e) => updateRow(r.id, { description: e.target.value })} placeholder="Cargo description" className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-                  </div>
+                  </label>
                   <div className="flex items-end gap-1.5 col-span-2 sm:col-span-3">
-                    <div className="flex-1">
-                      <label className="mb-1 block text-[10px] uppercase text-slate-400">Pkg Qty</label>
-                      <Input type="number" min={1} value={r.qty} onChange={(e) => updateRow(r.id, { qty: Number(e.target.value) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-                    </div>
-                    <button type="button" aria-label="Remove row" onClick={() => removeRow(r.id)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-slate-400 hover:text-red-300">
+                    <label className="block flex-1">
+                      <span className="mb-1 block text-[10px] uppercase text-slate-400">Pkg Qty</span>
+                      <ToolNumberInput min={1} integer emptyFallback={1} value={r.qty} onValueChange={(v) => updateRow(r.id, { qty: v })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+                    </label>
+                    <button type="button" aria-label="Remove row" disabled={rows.length <= 1} onClick={() => removeRow(r.id)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-slate-400 hover:text-red-300 disabled:opacity-40">
                       <Trash2 size={13} />
                     </button>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-                  <div>
-                    <label className="mb-1 block text-[10px] uppercase text-slate-400">Net Wt/Pkg ({unitSystem === "metric" ? "kg" : "lbs"})</label>
-                    <Input type="number" min={0} step="any" value={r.netWt} onChange={(e) => updateRow(r.id, { netWt: Number(e.target.value) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-[10px] uppercase text-slate-400">Gross Wt/Pkg ({unitSystem === "metric" ? "kg" : "lbs"})</label>
-                    <Input type="number" min={0} step="any" value={r.grossWt} onChange={(e) => updateRow(r.id, { grossWt: Number(e.target.value) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-[10px] uppercase text-slate-400">L ({unitSystem === "metric" ? "cm" : "in"})</label>
-                    <Input type="number" min={0} step="any" value={r.length} onChange={(e) => updateRow(r.id, { length: Number(e.target.value) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-[10px] uppercase text-slate-400">W ({unitSystem === "metric" ? "cm" : "in"})</label>
-                    <Input type="number" min={0} step="any" value={r.width} onChange={(e) => updateRow(r.id, { width: Number(e.target.value) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-[10px] uppercase text-slate-400">H ({unitSystem === "metric" ? "cm" : "in"})</label>
-                    <Input type="number" min={0} step="any" value={r.height} onChange={(e) => updateRow(r.id, { height: Number(e.target.value) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-                  </div>
+                  <label className="block">
+                    <span className="mb-1 block text-[10px] uppercase text-slate-400">Net Wt/Pkg ({unitSystem === "metric" ? "kg" : "lbs"})</span>
+                    <ToolNumberInput min={0} value={r.netWt} onValueChange={(v) => updateRow(r.id, { netWt: v })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+                  </label>
+                  <label className="block">
+                    <span className="mb-1 block text-[10px] uppercase text-slate-400">Gross Wt/Pkg ({unitSystem === "metric" ? "kg" : "lbs"})</span>
+                    <ToolNumberInput min={0} value={r.grossWt} onValueChange={(v) => updateRow(r.id, { grossWt: v })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+                  </label>
+                  <label className="block">
+                    <span className="mb-1 block text-[10px] uppercase text-slate-400">L ({unitSystem === "metric" ? "cm" : "in"})</span>
+                    <ToolNumberInput min={0} value={r.length} onValueChange={(v) => updateRow(r.id, { length: v })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+                  </label>
+                  <label className="block">
+                    <span className="mb-1 block text-[10px] uppercase text-slate-400">W ({unitSystem === "metric" ? "cm" : "in"})</span>
+                    <ToolNumberInput min={0} value={r.width} onValueChange={(v) => updateRow(r.id, { width: v })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+                  </label>
+                  <label className="block">
+                    <span className="mb-1 block text-[10px] uppercase text-slate-400">H ({unitSystem === "metric" ? "cm" : "in"})</span>
+                    <ToolNumberInput min={0} value={r.height} onValueChange={(v) => updateRow(r.id, { height: v })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+                  </label>
                 </div>
                 {invalidWeight ? (
                   <p className="text-[11px] font-semibold text-amber-300">

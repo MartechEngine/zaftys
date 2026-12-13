@@ -29,7 +29,7 @@ const surfaceCards = [
     points: [
       "Direct A4, thermal & dot-matrix 3-copy LR / Bilty printing",
       "Keeps working during Transport Nagar Wi-Fi drops & syncs cleanly",
-      "Built-in Local Small-LLM NAN-C runs on 4–12 GB RAM phones & office hardware at $0 burn",
+      "Built-in Local Small-LLM NAN-C runs on 4–32 GB RAM phones & office hardware at $0 burn",
     ],
     ctaLabel: "Request Desktop Installer",
     ctaHref: `${paths.contact}?intent=demo&surface=desktop`,

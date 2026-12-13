@@ -30,10 +30,10 @@ export const fastagKyvUlipKpis: readonly BlogKpi[] = [
       "NLDSL's goulip.in federated APIs unify RC/fitness, driver licence, and RFID toll-crossing visibility.",
   },
   {
-    value: "₹299 / ₹499",
-    label: "ZAFTYS TMS compliance packs",
+    value: "$0 Solo · $79/mo",
+    label: "ZAFTYS TMS compliance tracking",
     detail:
-      "Modular VAHAN Pack (₹299) and FASTag Sync (₹499/mo) inside ZAFTYS TMS without forced per-truck GPS lock-in.",
+      "Start $0 Solo or scale to $79/mo Domestic Team (5 seats) with VAHAN/FASTag compliance tracking and zero forced GPS lock-in.",
   },
   {
     value: "4 Modes",
@@ -131,7 +131,7 @@ export const fastagKyvUlipExhibits: Record<string, readonly BlogExhibit[]> = {
         },
         {
           title: "5. Production rollout (or use ZAFTYS TMS)",
-          body: "Connect ERP directly - or skip months of integration via ZAFTYS VAHAN Pack (₹299) & FASTag Sync (₹499/mo).",
+          body: "Connect ERP directly - or skip months of integration inside ZAFTYS TMS ($0 Solo / $79/mo Domestic Team; see /pricing).",
         },
       ],
     },

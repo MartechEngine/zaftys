@@ -14,9 +14,9 @@ export const transporterNetworkLeafCopy: IntelligenceLeafCopy = {
   id: "transporter-network",
   status: "Available",
   seo: {
-    title: "Transporter Network India | Verified Carriers",
+    title: "Transporter Network India | Verified Carriers | ZAFTYS",
     description:
-      "ZAFTYS verified transporter network across India. Third-party truck capacity with RC, insurance, and onboarding checks. Labeled network overflow, never blended with owned fleet.",
+      "Verified transporter network across India: RC, insurance, and onboarding checks with labeled network overflow never blended with owned fleet.",
   },
   canonical: paths.network.transporterNetwork,
   breadcrumbs: [
@@ -176,7 +176,7 @@ export const truckCapacityLeafCopy: IntelligenceLeafCopy = {
   id: "truck-capacity",
   status: "Available",
   seo: {
-    title: "Truck Capacity Sourcing India | Own Fleet and Network",
+    title: "Truck Capacity Sourcing India | Own & Network | ZAFTYS",
     description:
       "Source owned or verified partner truck capacity in India through ZAFTYS. Own fleet first, labeled network overflow, one desk, GST on contracted trips.",
   },

@@ -103,7 +103,7 @@ function defaultMidCtaForPost(post: BlogPost): {
   if (/(marketplace|spot|load-board|return-load|freight-apps)/.test(s)) {
     return {
       eyebrow: "TranZfort · 0% Commission Marketplace",
-      title: "Stop losing 10-24% on hidden brokerage margins.",
+      title: "Book commercial loads directly at 0% commission.",
       body: "Post up to 20 loads a day for free (2 to 30-day validity) directly on the 0%-commission TranZfort marketplace, with in-app chat load cards and zero forced memberships.",
       cta: { label: "Explore TranZfort Free", to: paths.network.tranzfort },
     };

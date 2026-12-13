@@ -3,6 +3,7 @@ import { Check, Copy } from "lucide-react";
 import { ToolPageLayout } from "@/components/resources/ToolPageLayout";
 import { ToolActionBar } from "@/components/resources/ToolActionBar";
 import { Input } from "@/components/ui/input";
+import { ToolNumberInput } from "@/components/tools/ToolNumberInput";
 import { calculateDieselEscalation } from "@/lib/tools/calculators";
 import { downloadToolSummaryPdf } from "@/lib/tools/tool-pdf";
 import { useToolStorage } from "@/lib/tools/useToolStorage";
@@ -160,13 +161,23 @@ export default function DieselEscalationCalculator() {
       ? n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
       : Math.round(n).toLocaleString("en-IN");
 
+  const fmtSignedInr = (n: number, decimals = 0) => {
+    const sign = n < -1e-9 ? "-" : n > 1e-9 ? "+" : "";
+    const abs = Math.abs(n);
+    const val =
+      decimals > 0
+        ? abs.toLocaleString("en-IN", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+        : Math.round(abs).toLocaleString("en-IN");
+    return `${sign}₹${val}`;
+  };
+
   const summaryText = [
     `Diesel Escalation / Negative Adjustment (ZAFTYS)`,
     `Method: ${method === "weightage" ? `${fuelWeightage}% Fuel Weightage` : `${distanceKm} km @ ${kmpl} km/L`}`,
-    `Diesel: ₹${baseDiesel.toFixed(2)}/L → ₹${currentDiesel.toFixed(2)}/L (${result.dieselDelta >= 0 ? "+" : ""}₹${result.dieselDelta.toFixed(2)}/L)`,
-    `Revised Rate: ₹${fmtRate(result.revisedRate)}${unitLabel} (${result.deltaInr >= 0 ? "+" : ""}₹${fmtRate(result.deltaInr)} | ${result.deltaPct >= 0 ? "+" : ""}${result.deltaPct.toFixed(2)}%)`,
+    `Diesel: ₹${baseDiesel.toFixed(2)}/L → ₹${currentDiesel.toFixed(2)}/L (${fmtSignedInr(result.dieselDelta, 2)}/L)`,
+    `Revised Rate: ₹${fmtRate(result.revisedRate)}${unitLabel} (${fmtSignedInr(result.deltaInr, rateUnit === "km" ? 2 : 0)} | ${result.deltaPct >= 0 ? "+" : ""}${result.deltaPct.toFixed(2)}%)`,
     `Status: ${result.adjustmentType}`,
-    `Monthly Impact (${tripsPerMonth} trips): ${result.monthlyDeltaInr >= 0 ? "+" : ""}₹${Math.round(result.monthlyDeltaInr).toLocaleString("en-IN")}/mo`,
+    `Monthly Impact (${tripsPerMonth} trips): ${fmtSignedInr(result.monthlyDeltaInr)}/mo`,
     `Calculate free: https://zaftys.com${paths.tools.dieselEscalationCalculator}`,
   ].join("\n");
 
@@ -174,11 +185,11 @@ export default function DieselEscalationCalculator() {
     <ToolPageLayout
       slug="diesel-escalation-calculator"
       name="Diesel Escalation & Negative Adjustment Calculator"
-      seoTitle="Diesel Escalation & Freight Negative Adjustment Calculator | ZAFTYS"
-      seoDescription="Calculate transport diesel price escalation or negative freight adjustment in India. Includes sensitivity ladder, monthly impact & copyable contract clause."
+      seoTitle="Diesel Escalation & Freight Clause Calculator | ZAFTYS"
+      seoDescription="Calculate transport diesel price escalation or negative freight adjustment in India with sensitivity ladder, monthly impact & contract clause."
       h1="Diesel Escalation & Freight Negative Adjustment Calculator"
       subtitle="Calculate exact freight rate revisions when IOCL diesel prices rise (fuel escalation) or fall (freight negative adjustment) across ₹/trip, ₹/km, or ₹/MT contracts, with monthly fleet impact, sensitivity table, and a copy-ready contract clause."
-      conversionText="Automate client freight rate cards, diesel index revisions, and GST billing inside ZAFTYS TMS (₹2,999/mo for 5 seats)."
+      conversionText="Automate client freight rate cards, diesel index revisions, and GST billing inside ZAFTYS TMS ($0 Solo · $79/mo Domestic Team)."
       conversionCtaLabel="Explore ZAFTYS TMS"
       conversionCtaTo={paths.technology.tms}
       guideSections={[
@@ -227,7 +238,7 @@ export default function DieselEscalationCalculator() {
       relatedLinks={[
         { label: "How to Write a Diesel Surcharge Clause (Deep Guide)", to: "/blog/diesel-surcharge-freight-contract-india", kind: "Guide" },
         { label: "Truck Freight Rate & PTKM Calculator", to: paths.tools.freightRateCalculator, kind: "Tool" },
-        { label: "ZAFTYS TMS Pricing (₹2,999/mo)", to: paths.pricing, kind: "Platform" },
+        { label: "ZAFTYS TMS Pricing ($0 Solo · $79/mo Team)", to: paths.pricing, kind: "Platform" },
       ]}
     >
       <div className="space-y-6">
@@ -292,17 +303,17 @@ export default function DieselEscalationCalculator() {
           <div className="space-y-4">
             <h2 className="font-heading text-lg font-bold text-slate-100">1. Contract Parameters</h2>
             <div className="hw-module grid gap-3.5 rounded-2xl p-4 sm:grid-cols-2 sm:p-5">
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Base Freight Rate (₹)</label>
-                <Input
-                  type="number"
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">Base Freight Rate (₹)</span>
+                <ToolNumberInput
+                  min={0}
                   className="tabular-nums"
-                  value={baseRate || ""}
-                  onChange={(e) => setBaseRate(Number(e.target.value))}
+                  value={baseRate}
+                  onValueChange={setBaseRate}
                 />
-              </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Rate Basis</label>
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">Rate Basis</span>
                 <select
                   className="flex h-10 w-full rounded-xl px-3 py-2 text-sm"
                   value={rateUnit}
@@ -312,29 +323,27 @@ export default function DieselEscalationCalculator() {
                   <option value="km">Per Kilometre (₹/km)</option>
                   <option value="mt">Per Metric Tonne (₹/MT)</option>
                 </select>
-              </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Base Diesel Price (₹/L)</label>
-                <Input
-                  type="number"
-                  step="0.1"
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">Base Diesel Price (₹/L)</span>
+                <ToolNumberInput
+                  min={0}
                   className="tabular-nums"
-                  value={baseDiesel || ""}
-                  onChange={(e) => setBaseDiesel(Number(e.target.value))}
+                  value={baseDiesel}
+                  onValueChange={setBaseDiesel}
                 />
-              </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Current Diesel Price (₹/L)
-                </label>
-                <Input
-                  type="number"
-                  step="0.1"
+                </span>
+                <ToolNumberInput
+                  min={0}
                   className="tabular-nums"
-                  value={currentDiesel || ""}
-                  onChange={(e) => setCurrentDiesel(Number(e.target.value))}
+                  value={currentDiesel}
+                  onValueChange={setCurrentDiesel}
                 />
-              </div>
+              </label>
 
               {/* Quick Pump Swing Buttons */}
               <div className="hw-well sm:col-span-2 flex flex-wrap items-center justify-between gap-2 rounded-xl px-3 py-2">
@@ -363,100 +372,96 @@ export default function DieselEscalationCalculator() {
 
               {method === "weightage" ? (
                 <>
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                  <label className="block">
+                    <span className="mb-1.5 block text-xs font-semibold text-slate-200">
                       Fuel Weightage in Freight (%)
-                    </label>
-                    <Input
-                      type="number"
-                      min={10}
-                      max={70}
+                    </span>
+                    <ToolNumberInput
+                      min={0}
+                      max={100}
                       className="tabular-nums"
-                      value={fuelWeightage || ""}
-                      onChange={(e) => setFuelWeightage(Math.min(100, Math.max(0, Number(e.target.value))))}
+                      value={fuelWeightage}
+                      onValueChange={setFuelWeightage}
                     />
-                  </div>
+                  </label>
                   {rateUnit === "km" ? (
-                    <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                    <label className="block">
+                      <span className="mb-1.5 block text-xs font-semibold text-slate-200">
                         Billable Distance (km, for Monthly Impact)
-                      </label>
-                      <Input
-                        type="number"
+                      </span>
+                      <ToolNumberInput
+                        min={0}
                         className="tabular-nums"
-                        value={distanceKm || ""}
-                        onChange={(e) => setDistanceKm(Number(e.target.value))}
+                        value={distanceKm}
+                        onValueChange={setDistanceKm}
                       />
-                    </div>
+                    </label>
                   ) : null}
                 </>
               ) : (
                 <>
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                  <label className="block">
+                    <span className="mb-1.5 block text-xs font-semibold text-slate-200">
                       Billable Distance (km)
-                    </label>
-                    <Input
-                      type="number"
+                    </span>
+                    <ToolNumberInput
+                      min={0}
                       className="tabular-nums"
-                      value={distanceKm || ""}
-                      onChange={(e) => setDistanceKm(Number(e.target.value))}
+                      value={distanceKm}
+                      onValueChange={setDistanceKm}
                     />
-                  </div>
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                  </label>
+                  <label className="block">
+                    <span className="mb-1.5 block text-xs font-semibold text-slate-200">
                       Agreed Mileage (km/L)
-                    </label>
-                    <Input
-                      type="number"
-                      step="0.1"
+                    </span>
+                    <ToolNumberInput
+                      min={0.1}
                       className="tabular-nums"
-                      value={kmpl || ""}
-                      onChange={(e) => setKmpl(Number(e.target.value))}
+                      value={kmpl}
+                      onValueChange={setKmpl}
                     />
-                  </div>
+                  </label>
                 </>
               )}
 
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Trips / Month (Impact)</label>
-                <Input
-                  type="number"
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">Trips / Month (Impact)</span>
+                <ToolNumberInput
                   min={1}
+                  integer
+                  emptyFallback={1}
                   className="tabular-nums"
-                  value={tripsPerMonth || ""}
-                  onChange={(e) => setTripsPerMonth(Number(e.target.value))}
+                  value={tripsPerMonth}
+                  onValueChange={setTripsPerMonth}
                 />
-              </div>
+              </label>
 
               {rateUnit === "mt" && (
-                <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                <label className="block">
+                  <span className="mb-1.5 block text-xs font-semibold text-slate-200">
                     Contract Payload (MT / Trip)
-                  </label>
-                  <Input
-                    type="number"
-                    min={1}
-                    step="0.5"
+                  </span>
+                  <ToolNumberInput
+                    min={0.5}
                     className="tabular-nums"
-                    value={payloadMt || ""}
-                    onChange={(e) => setPayloadMt(Number(e.target.value))}
+                    value={payloadMt}
+                    onValueChange={setPayloadMt}
                   />
-                </div>
+                </label>
               )}
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                <label htmlFor="diesel-deadband" className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Deadband Trigger ({deadbandMode === "inr" ? "±₹/L" : "±%"})
                 </label>
                 <div className="flex items-center gap-2">
-                  <Input
-                    type="number"
-                    step="0.5"
+                  <ToolNumberInput
+                    id="diesel-deadband"
                     min={0}
                     className="min-w-0 flex-1 tabular-nums"
                     value={deadbandValue}
-                    onChange={(e) => setDeadbandValue(Number(e.target.value))}
+                    onValueChange={setDeadbandValue}
                   />
                   <div className="hw-well inline-flex shrink-0 gap-1 rounded-xl p-1">
                     <button
@@ -481,8 +486,8 @@ export default function DieselEscalationCalculator() {
                 </div>
               </div>
 
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Deadband Application</label>
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">Deadband Application</span>
                 <select
                   className="flex h-10 w-full rounded-xl px-3 py-2 text-xs"
                   value={deadbandRule}
@@ -491,10 +496,10 @@ export default function DieselEscalationCalculator() {
                   <option value="full">Full Delta Once Triggered</option>
                   <option value="excess">Excess Above Deadband Only</option>
                 </select>
-              </div>
+              </label>
 
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">IOCL Benchmark City</label>
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">IOCL Benchmark City</span>
                 <Input
                   list="iocl-city-presets"
                   value={ioclCity}
@@ -507,9 +512,9 @@ export default function DieselEscalationCalculator() {
                     <option key={c} value={c} />
                   ))}
                 </datalist>
-              </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Contract Review Cycle</label>
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">Contract Review Cycle</span>
                 <select
                   className="flex h-10 w-full rounded-xl px-3 py-2 text-xs"
                   value={reviewCycle}
@@ -519,7 +524,7 @@ export default function DieselEscalationCalculator() {
                   <option>1st of every month</option>
                   <option>1st of every quarter</option>
                 </select>
-              </div>
+              </label>
             </div>
           </div>
 

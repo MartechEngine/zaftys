@@ -287,7 +287,7 @@ export const tranzfortSoftwareApplicationSchema = {
   offers: {
     "@type": "Offer",
     price: "0",
-    priceCurrency: "INR",
+    priceCurrency: "USD",
     availability: "https://schema.org/InStock",
     description:
       "0% commission forever. Post up to 20 loads a day for free with 2 to 30-day validity. No listing fees, no search fees, and no forced memberships.",
@@ -333,10 +333,10 @@ export const nanCSoftwareSchema = {
     priceCurrency: "USD",
     availability: "https://schema.org/InStock",
     description:
-      "Unlimited free local running NAN-C AI on 4-12GB RAM phones and PCs at $0 token burn inside $0 Solo Domestic & International EXIM TMS. Unlock managed Cloud AI credits and BYOK on Team ($79/$179/mo) and Enterprise.",
+      "Unlimited free local running NAN-C AI on 4–32 GB RAM phones and PCs at $0 token burn inside $0 Solo Domestic & International EXIM TMS. Unlock managed Cloud AI credits and BYOK on Team ($79/$179/mo) and Enterprise.",
   },
   description:
-    "Chat-first Supply Chain & Logistics AI Copilot running locally on 4-12GB RAM devices at $0 token burn inside Free Solo Domestic & EXIM TMS, with MCP tool calling, Cloud AI credits, and BYOK on Team & Enterprise.",
+    "Chat-first Supply Chain & Logistics AI Copilot running locally on 4–32 GB RAM devices at $0 token burn inside Free Solo Domestic & EXIM TMS, with MCP tool calling, Cloud AI credits, and BYOK on Team & Enterprise.",
   provider: organizationRef,
   url: `${BASE}/nan-c`,
   installUrl: "https://app.zaftys.com",

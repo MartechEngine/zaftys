@@ -233,7 +233,10 @@ export function ToolPageLayout({
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_17.5rem] xl:grid-cols-[minmax(0,1fr)_18.5rem] print:block">
             <div className="min-w-0">
               {/* Dark Matte Tactile Skeuomorphic Hardware Unit (Strictly Scoped to the Tool Itself) */}
-              <div className="hw-workbench-canvas hw-tool-housing relative overflow-x-clip rounded-2xl px-5 pb-6 pt-7 sm:px-7 sm:pb-7 sm:pt-8 lg:px-8 lg:pb-8 lg:pt-9 print:overflow-visible print:rounded-none print:border-0 print:bg-white print:p-0 print:shadow-none">
+              <div
+                data-clarity-mask="true"
+                className="hw-workbench-canvas hw-tool-housing relative overflow-x-clip rounded-2xl px-5 pb-6 pt-7 sm:px-7 sm:pb-7 sm:pt-8 lg:px-8 lg:pb-8 lg:pt-9 print:overflow-visible print:rounded-none print:border-0 print:bg-white print:p-0 print:shadow-none"
+              >
                 <span
                   aria-hidden="true"
                   className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-slate-700/70 via-slate-400/60 to-slate-700/70 print:hidden"
@@ -357,8 +360,10 @@ export function ToolPageLayout({
               </section>
 
               <p className="mt-8 text-xs leading-relaxed text-slate-500 print:hidden">
-                <strong className="text-navy">Scope Note:</strong> All calculations and operational templates run locally in your
-                browser without login.{" "}
+                <strong className="text-navy">Scope &amp; Privacy Note:</strong> All calculations and templates run locally in your
+                browser without login. Draft inputs are saved only in your browser&apos;s{" "}
+                <code>localStorage</code> (use Reset to clear anytime) and are masked from session
+                replay and analytics.{" "}
                 {isGlobal
                   ? "Indicative outputs should be verified against carrier tariffs, customs regulations, and commercial contracts."
                   : "Indicative outputs should be verified against your vehicle RC, GSTIN records, and applicable MoRTH/CGST notifications."}
@@ -375,7 +380,7 @@ export function ToolPageLayout({
                   </p>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                     {isGlobal
-                      ? "6 free browser-local EXIM calculators & customs PDF generators."
+                      ? "16 free browser-local EXIM & dispatch calculators and PDF generators."
                       : "$0/mo Solo (Domestic & EXIM) + free local NAN-C AI. Team from $79/mo."}
                   </p>
                   <Link

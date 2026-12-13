@@ -446,10 +446,10 @@ export default function LrBiltyGenerator() {
       slug="lr-bilty-generator"
       name="Free Online LR / Bilty PDF Maker"
       seoTitle="Free Online LR / Bilty Maker PDF India (No Login) | ZAFTYS"
-      seoDescription="Create and print GST-ready Lorry Receipt (LR / Bilty / GR) PDFs online for free without login. 3-copy sets, 2-up A5, company logo, POD box & RCM/FCM toggle."
+      seoDescription="Create and print GST Lorry Receipt (LR/Bilty) PDFs free without login. 3-copy sets, 2-up A5, company logo, POD box & RCM/FCM toggle."
       h1="Free Online LR / Bilty PDF Generator (India)"
       subtitle="Create and print GST Rule 54(3) compliant Lorry Receipts (LR / Bilty / GR) with your custom company logo, multi-item cargo, Indian amount in words, CGST/SGST vs. IGST split, 3-copy or 2-up A5 printing, and POD box, 100% browser-local with zero login."
-      conversionText="Want multi-branch auto LR series, unlimited cloud party ledger, ePOD mobile capture & 1-click GST freight billing? Run Print Studio inside ZAFTYS TMS (₹2,999/mo)."
+      conversionText="Want multi-branch auto LR series, unlimited cloud party ledger, ePOD mobile capture & 1-click GST freight billing? Run Print Studio inside ZAFTYS TMS ($0 Solo · $79/mo Team)."
       conversionCtaLabel="Explore Print Studio"
       conversionCtaTo={paths.documents}
       guideSections={[
@@ -492,7 +492,7 @@ export default function LrBiltyGenerator() {
         {
           question: "How is ZAFTYS Print Studio (TMS) different from this free LR maker?",
           answer:
-            "This free tool is built for quick single-LR printing with browser-local storage. Print Studio inside ZAFTYS TMS (₹2,999/mo for 5 seats) adds multi-branch automatic LR series, unlimited cloud party masters, mobile ePOD photo capture, FASTag/e-Way sync, and 1-click conversion of LRs into GST party freight invoices.",
+            "This free tool is built for quick single-LR printing with browser-local storage. Print Studio inside ZAFTYS TMS ($0 Solo · $79/mo Domestic Team) adds multi-branch automatic LR series, unlimited cloud party masters, mobile ePOD photo capture, FASTag/e-Way sync, and 1-click conversion of LRs into GST party freight invoices.",
         },
       ]}
       relatedLinks={[
@@ -627,39 +627,40 @@ export default function LrBiltyGenerator() {
                 </div>
 
                 <div className="grid gap-3.5 sm:grid-cols-2">
-                  <div className="sm:col-span-2">
-                    <label className="mb-1 block text-xs font-semibold text-slate-200">
+                  <label className="block sm:col-span-2">
+                    <span className="mb-1 block text-xs font-semibold text-slate-200">
                       Transport Company / GTA Name
-                    </label>
+                    </span>
                     <Input
                       value={form.transporterName}
                       onChange={(e) => update("transporterName", e.target.value)}
                     />
-                  </div>
+                  </label>
 
-                  <div>
-                    <label className="mb-1 flex items-center justify-between text-xs font-semibold text-slate-200">
+                  <label className="block">
+                    <span className="mb-1 flex items-center justify-between text-xs font-semibold text-slate-200">
                       <span>Transporter GSTIN</span>
                       {invalidTransporterGstin && (
                         <span className="flex items-center gap-0.5 text-[10px] text-rose-300">
                           <AlertCircle size={11} /> 15-char format
                         </span>
                       )}
-                    </label>
+                    </span>
                     <Input
                       value={form.transporterGstin}
                       maxLength={15}
                       className="font-mono uppercase"
                       onChange={(e) => update("transporterGstin", e.target.value.toUpperCase())}
                     />
-                  </div>
+                  </label>
 
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-200">
+                    <label htmlFor="lr-transporter-pan" className="mb-1 block text-xs font-semibold text-slate-200">
                       PAN (Optional)
                     </label>
                     <div className="flex items-center gap-2">
                       <Input
+                        id="lr-transporter-pan"
                         value={form.transporterPan}
                         maxLength={10}
                         className="font-mono uppercase"
@@ -682,53 +683,55 @@ export default function LrBiltyGenerator() {
                     </div>
                   </div>
 
-                  <div className="sm:col-span-2">
-                    <label className="mb-1 block text-xs font-semibold text-slate-200">
+                  <label className="block sm:col-span-2">
+                    <span className="mb-1 block text-xs font-semibold text-slate-200">
                       Branch / Office Address
-                    </label>
+                    </span>
                     <Input
                       value={form.transporterAddress}
                       onChange={(e) => update("transporterAddress", e.target.value)}
                     />
-                  </div>
+                  </label>
 
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-200">Phone / Mobile</label>
+                  <label className="block">
+                    <span className="mb-1 block text-xs font-semibold text-slate-200">Phone / Mobile</span>
                     <Input
+                      type="tel"
                       value={form.transporterPhone}
                       onChange={(e) => update("transporterPhone", e.target.value)}
                     />
-                  </div>
+                  </label>
 
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-200">Email (Optional)</label>
+                  <label className="block">
+                    <span className="mb-1 block text-xs font-semibold text-slate-200">Email (Optional)</span>
                     <Input
+                      type="email"
                       value={form.transporterEmail}
                       onChange={(e) => update("transporterEmail", e.target.value)}
                     />
-                  </div>
+                  </label>
 
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-200">
+                  <label className="block">
+                    <span className="mb-1 block text-xs font-semibold text-slate-200">
                       Fleet Tagline (Optional)
-                    </label>
+                    </span>
                     <Input
                       placeholder="All India FTL & Container Fleet"
                       value={form.transporterTagline ?? ""}
                       onChange={(e) => update("transporterTagline", e.target.value)}
                     />
-                  </div>
+                  </label>
 
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-200">
+                  <label className="block">
+                    <span className="mb-1 block text-xs font-semibold text-slate-200">
                       Jurisdiction City
-                    </label>
+                    </span>
                     <Input
                       placeholder="e.g. Nagpur"
                       value={form.jurisdictionCity ?? ""}
                       onChange={(e) => update("jurisdictionCity", e.target.value)}
                     />
-                  </div>
+                  </label>
                 </div>
               </div>
             </div>
@@ -745,11 +748,12 @@ export default function LrBiltyGenerator() {
 
                 {/* Horizontal row for LR Number + Next Serial button */}
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-200">
+                  <label htmlFor="lr-number-input" className="mb-1 block text-xs font-semibold text-slate-200">
                     LR / Bilty Number
                   </label>
                   <div className="flex items-center gap-2">
                     <Input
+                      id="lr-number-input"
                       className="font-mono font-semibold"
                       value={form.lrNumber}
                       onChange={(e) => update("lrNumber", e.target.value)}
@@ -765,17 +769,17 @@ export default function LrBiltyGenerator() {
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-200">LR Date</label>
+                  <label className="block">
+                    <span className="mb-1 block text-xs font-semibold text-slate-200">LR Date</span>
                     <Input
                       type="date"
                       value={form.lrDate}
                       onChange={(e) => update("lrDate", e.target.value)}
                     />
-                  </div>
+                  </label>
 
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-200">Print Mode</label>
+                  <label className="block">
+                    <span className="mb-1 block text-xs font-semibold text-slate-200">Print Mode</span>
                     <select
                       className="flex h-10 w-full rounded-xl px-3 py-2 text-xs font-medium"
                       value={form.printLayout}
@@ -787,10 +791,10 @@ export default function LrBiltyGenerator() {
                       <option value="three-copy">3-Copy Set (3 A4 Pages)</option>
                       <option value="two-up">2-Up Half-A4 (2 Copies)</option>
                     </select>
-                  </div>
+                  </label>
 
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-200">Visual Template</label>
+                  <label className="block">
+                    <span className="mb-1 block text-xs font-semibold text-slate-200">Visual Template</span>
                     <select
                       className="flex h-10 w-full rounded-xl px-3 py-2 text-xs font-medium"
                       value={form.template}
@@ -799,12 +803,13 @@ export default function LrBiltyGenerator() {
                       <option value="classic">Classic Indian Bilty (Ink-Saver)</option>
                       <option value="modern">Modern Corporate Navy</option>
                     </select>
-                  </div>
+                  </label>
 
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-200">Copy Label</label>
+                    <label htmlFor="lr-copy-label" className="mb-1 block text-xs font-semibold text-slate-200">Copy Label</label>
                     {form.printLayout === "single" ? (
                       <select
+                        id="lr-copy-label"
                         className="flex h-10 w-full rounded-xl px-3 py-2 text-xs font-medium"
                         value={form.copyLabel}
                         onChange={(e) => update("copyLabel", e.target.value)}

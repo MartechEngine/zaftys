@@ -4,6 +4,7 @@ import { ToolPageLayout } from "@/components/resources/ToolPageLayout";
 import { ToolActionBar } from "@/components/resources/ToolActionBar";
 import { TruckMasterBrowser } from "@/components/resources/TruckMasterBrowser";
 import { Input } from "@/components/ui/input";
+import { ToolNumberInput } from "@/components/tools/ToolNumberInput";
 import {
   calculateAxleGvw,
   morthAxleConfigs,
@@ -294,11 +295,11 @@ export default function AxleLoadGvwCalculator() {
     <ToolPageLayout
       slug="axle-load-gvw-calculator"
       name="India Axle Load & GVW Calculator"
-      seoTitle="India Truck Axle Load & GVW Calculator (MoRTH Rules 2026) | ZAFTYS"
-      seoDescription="Check legal MoRTH GVW limits, axle group caps, net payload after tare, 5% tolerance & Section 194 overload fine risk for 6W to 18W rigid trucks and trailers."
+      seoTitle="India Truck Axle Load & GVW Calculator 2026 | ZAFTYS"
+      seoDescription="Check legal MoRTH GVW limits, axle caps, net payload after tare, 5% tolerance & Sec 194 overload fine risk for 6W to 18W trucks and trailers."
       h1="India Truck Axle Load & GVW Limit Calculator (MoRTH)"
       subtitle="Verify legal MoRTH S.O. 3467(E) GVW caps, per-axle limits, weighbridge slips, 5% tolerance risk, and itemized Section 194(1A) overload penalties for 6W–18W rigid trucks and multi-axle tractor-trailers."
-      conversionText="Track RC fitness, national permits, weighbridge slips, and compliance expiry alerts automatically inside ZAFTYS TMS (₹2,999/mo)."
+      conversionText="Track RC fitness, national permits, weighbridge slips, and compliance expiry alerts automatically inside ZAFTYS TMS ($0 Solo · $79/mo Team)."
       conversionCtaLabel="Explore ZAFTYS TMS"
       conversionCtaTo={paths.technology.tms}
       guideSections={[
@@ -382,10 +383,10 @@ export default function AxleLoadGvwCalculator() {
           <div className="space-y-4">
             <h2 className="font-heading text-lg font-bold text-slate-100">1. Vehicle &amp; Load Inputs</h2>
             <div className="hw-module space-y-4 rounded-2xl p-4 sm:p-5">
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Vehicle / Axle Configuration
-                </label>
+                </span>
                 <select
                   className="flex h-10 w-full rounded-xl px-3 py-2 text-sm"
                   value={configId}
@@ -401,7 +402,7 @@ export default function AxleLoadGvwCalculator() {
                     </optgroup>
                   ))}
                 </select>
-              </div>
+              </label>
 
               {/* Plan vs Weighbridge Reverse-Check Toggle */}
               <div className="hw-well grid grid-cols-2 gap-1.5 rounded-2xl p-1.5">
@@ -447,47 +448,46 @@ export default function AxleLoadGvwCalculator() {
 
               <div className="grid gap-3.5 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                  <label htmlFor="axle-tare-input" className="mb-1.5 block text-xs font-semibold text-slate-200">
                     Unladen / Tare Weight ({massUnit})
                   </label>
-                  <Input
-                    type="number"
-                    step={massUnit === "kg" ? "1" : "0.01"}
+                  <ToolNumberInput
+                    id="axle-tare-input"
                     min={0}
+                    integer={massUnit === "kg"}
                     className="tabular-nums"
-                    value={massInputValue(tareMt, massUnit)}
-                    onChange={(e) => setTareMt(massFromInput(e.target.value, massUnit))}
+                    value={massUnit === "kg" ? Math.round(tareMt * 1000) : tareMt}
+                    onValueChange={(v) => setTareMt(massUnit === "kg" ? v / 1000 : v)}
                   />
                   <p className="mt-1 text-[11px] text-slate-300 tabular-nums">
                     Typical band: {result.config.tareBandLabel}
                   </p>
                 </div>
                 {mode === "plan" ? (
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                  <label className="block">
+                    <span className="mb-1.5 block text-xs font-semibold text-slate-200">
                       Planned Cargo Weight ({massUnit})
-                    </label>
-                    <Input
-                      type="number"
-                      step={massUnit === "kg" ? "1" : "0.01"}
+                    </span>
+                    <ToolNumberInput
                       min={0}
+                      integer={massUnit === "kg"}
                       className="tabular-nums"
-                      value={massInputValue(cargoMt, massUnit)}
-                      onChange={(e) => setCargoMt(massFromInput(e.target.value, massUnit))}
+                      value={massUnit === "kg" ? Math.round(cargoMt * 1000) : cargoMt}
+                      onValueChange={(v) => setCargoMt(massUnit === "kg" ? v / 1000 : v)}
                     />
-                  </div>
+                  </label>
                 ) : (
                   <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                    <label htmlFor="axle-gross-input" className="mb-1.5 block text-xs font-semibold text-slate-200">
                       Weighbridge Gross Weight ({massUnit})
                     </label>
-                    <Input
-                      type="number"
-                      step={massUnit === "kg" ? "1" : "0.01"}
+                    <ToolNumberInput
+                      id="axle-gross-input"
                       min={0}
+                      integer={massUnit === "kg"}
                       className="tabular-nums"
-                      value={massInputValue(grossSlipMt, massUnit)}
-                      onChange={(e) => setGrossSlipMt(massFromInput(e.target.value, massUnit))}
+                      value={massUnit === "kg" ? Math.round(grossSlipMt * 1000) : grossSlipMt}
+                      onValueChange={(v) => setGrossSlipMt(massUnit === "kg" ? v / 1000 : v)}
                     />
                     {grossBelowTare && (
                       <p className="mt-1 text-[11px] font-semibold text-rose-300">
@@ -501,15 +501,15 @@ export default function AxleLoadGvwCalculator() {
 
               <div className={`grid gap-3.5 ${selectedModelLabel ? "sm:grid-cols-2" : ""}`}>
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                  <label htmlFor="axle-rc-override" className="mb-1.5 block text-xs font-semibold text-slate-200">
                     Registered RC GVW Override (MT)
                   </label>
                   <Input
-                    type="number"
-                    step="0.5"
-                    min={1}
+                    id="axle-rc-override"
+                    type="text"
+                    inputMode="decimal"
                     className="tabular-nums"
-                    placeholder={`Default: ${result.morthCeilingMt.toFixed(1)} MT`}
+                    placeholder={`Default RC: ${result.config.gvwMt.toFixed(1)} MT (MoRTH cap ${result.morthCeilingMt.toFixed(1)} MT)`}
                     value={rcGvwOverride}
                     onChange={(e) => setRcGvwOverride(e.target.value)}
                   />

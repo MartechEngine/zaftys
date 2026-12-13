@@ -36,6 +36,7 @@ export const headerNav: readonly HeaderNavEntry[] = [
     hubPath: paths.technology.tms,
     items: [
       { name: "ZAFTYS TMS ($0 Solo · Dom & EXIM)", path: paths.technology.tms },
+      { name: "International EXIM TMS (Ocean & Air)", path: paths.eximTms },
       { name: "TranZfort Marketplace ($0 Free)", path: paths.network.tranzfort },
       { name: "NAN-C (Free Local AI Agent)", path: paths.nanC },
       { name: "Free Tools (No Login)", path: paths.freeTools },
@@ -102,10 +103,12 @@ export const footerColumns = [
     title: "Platform",
     links: [
       { name: "ZAFTYS TMS", path: paths.technology.tms },
+      { name: "International EXIM TMS", path: paths.eximTms },
       { name: "Documents & Print Studio", path: paths.documents },
       { name: "NAN-C", path: paths.nanC },
       { name: "Pricing", path: paths.pricing },
       { name: "Use Cases", path: paths.useCases },
+      { name: "TMS Alternatives India", path: paths.alternatives.tmsIndia },
       { name: "Tracking & Visibility", path: paths.technology.tracking },
       { name: "Fleet Management", path: paths.technology.fleetManagement },
       { name: "Logistics APIs", path: paths.technology.apis },

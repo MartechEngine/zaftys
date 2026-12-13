@@ -13,9 +13,9 @@ export const fleetManagementLeafCopy: IntelligenceLeafCopy = {
   id: "fleet",
   status: "Available",
   seo: {
-    title: "ZAFTYS TMS Fleet Management India | Vehicles and Drivers",
+    title: "Fleet Management Software India: RC & Expenses | ZAFTYS",
     description:
-      "Fleet management in ZAFTYS TMS for India operators: vehicle registry, driver records, document expiry, and maintenance alerts tied to dispatch. Used on ZAFTYS own fleet daily.",
+      "Manage vehicles, driver advances, trip P&L, RC/permit expiry alerts, and maintenance logs inside ZAFTYS TMS with local NAN-C AI.",
   },
   canonical: paths.technology.fleetManagement,
   breadcrumbs: [
@@ -173,9 +173,9 @@ export const trackingLeafCopy: IntelligenceLeafCopy = {
   id: "tracking",
   status: "Available",
   seo: {
-    title: "ZAFTYS TMS Shipment Tracking India | Live Visibility",
+    title: "Live Shipment & Truck Tracking Software | ZAFTYS",
     description:
-      "Live GPS, shipper portal, and digital ePOD in ZAFTYS TMS for contracted India trips. Track freight after departure without chasing WhatsApp status.",
+      "Live GPS, FASTag/ULIP checkpoints, shipper portal, and digital ePOD in ZAFTYS TMS for domestic FTL and global EXIM trips.",
   },
   canonical: paths.technology.tracking,
   breadcrumbs: [
@@ -333,9 +333,9 @@ export const logisticsApisLeafCopy: IntelligenceLeafCopy = {
   id: "apis",
   status: "Available",
   seo: {
-    title: "ZAFTYS TMS Logistics APIs India | ERP Integrations",
+    title: "Logistics APIs & Tally/ERP Integration | ZAFTYS",
     description:
-      "Connect ZAFTYS TMS trip, fleet, and visibility data with ERP and commercial systems in India. Scope confirmed in enterprise onboarding; only implemented endpoints are discussed.",
+      "Connect ZAFTYS TMS trip, fleet, and visibility data with Tally, ERP, and carrier APIs (DCSA v3.0 & IATA ONE Record) cleanly.",
   },
   canonical: paths.technology.apis,
   breadcrumbs: [

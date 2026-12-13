@@ -27,7 +27,7 @@ export const nanCAiKpis: readonly BlogKpi[] = [
     value: "Zero Upload",
     label: "8 Browser-Local Free Tools",
     detail:
-      "All 8 calculators and LR/Bilty PDF Maker in /free-tools run 100% client-side in your browser.",
+      "All 14 India & Global EXIM calculators and PDF makers in /free-tools run 100% client-side in your browser.",
   },
   {
     value: "Hindi + EN",
@@ -97,14 +97,14 @@ export const nanCAiExhibits: Record<string, readonly BlogExhibit[]> = {
       ],
     },
   ],
-  "Local-first proof today: 8 zero-upload browser tools": [
+  "Local-first proof today: 14 zero-upload browser tools": [
     {
       kind: "flow",
       caption: "How ZAFTYS proves local-first privacy before you ever install TMS",
       source: "Client-side browser execution across /free-tools.",
       items: [
         {
-          title: "1. Open any of the 8 tools (/free-tools)",
+          title: "1. Open any of the 14 tools (/free-tools)",
           body: "No login, no OTP gate, and no server-side database storing your party names or freight rates.",
         },
         {

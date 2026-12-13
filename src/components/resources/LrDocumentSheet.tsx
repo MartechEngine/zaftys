@@ -93,11 +93,14 @@ export function LrDocumentSheet({ form, copyBadge, compact = false }: LrDocument
         ? "Consignor"
         : "GTA";
 
+  const hideAmounts = form.hideFreightOnPrint;
+
   const gst = getLrGstMeta({
     mode: form.gstMode,
     subtotal,
     supplyType: form.supplyType,
     gstPayableBy,
+    hideAmounts,
   });
 
   const cgstAmt = Math.round(gst.cgst);
@@ -105,8 +108,10 @@ export function LrDocumentSheet({ form, copyBadge, compact = false }: LrDocument
   const igstAmt = Math.round(gst.igst);
   const isFcm = form.gstMode === "fcm_5" || form.gstMode === "fcm_18";
   const displayGrandTotal = Math.round(subtotal) + (isFcm ? cgstAmt + sgstAmt + igstAmt : 0);
-  const displayBalance = Math.max(0, displayGrandTotal - advance);
-  const balanceWords = advance > 0 && displayBalance > 0;
+  const roundedAdvance = Math.round(advance);
+  const displayBalance =
+    form.freightBasis === "Paid" ? 0 : Math.max(0, displayGrandTotal - roundedAdvance);
+  const balanceWords = form.freightBasis !== "Paid" && roundedAdvance > 0 && displayBalance > 0;
   const totalPackages = form.cargoItems.reduce((sum, r) => sum + (Number(r.packages) || 0), 0);
   const totalActualWt = form.cargoItems.reduce((sum, r) => sum + (Number(r.actualWeight) || 0), 0);
   const totalChargedWt = form.cargoItems.reduce((sum, r) => sum + (Number(r.chargedWeight) || 0), 0);
@@ -114,7 +119,6 @@ export function LrDocumentSheet({ form, copyBadge, compact = false }: LrDocument
 
   const isClassic = form.template === "classic";
   const showPodBox = /driver|pod|consignee/i.test(copyBadge);
-  const hideAmounts = form.hideFreightOnPrint;
 
   return (
     <div
@@ -129,7 +133,9 @@ export function LrDocumentSheet({ form, copyBadge, compact = false }: LrDocument
         className={
           isClassic
             ? "border-b-2 border-navy pb-2.5"
-            : "-mx-4 -mt-4 mb-3 bg-navy px-4 pb-3 pt-2.5 text-white md:-mx-5 md:-mt-5 md:px-5"
+            : compact
+              ? "-mx-3 -mt-3 mb-2.5 bg-navy px-3 pb-2.5 pt-2 text-white"
+              : "-mx-4 -mt-4 mb-3 bg-navy px-4 pb-3 pt-2.5 text-white md:-mx-5 md:-mt-5 md:px-5"
         }
       >
         {/* Row 1: Full-width Document Type + Copy Badge */}

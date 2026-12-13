@@ -69,16 +69,16 @@ function FleetMarqueeSegment({
   interactive: boolean;
   labelled?: boolean;
 }) {
-  const items = [...types, ...types];
   return (
     <ul
       className="flex shrink-0 gap-3 pr-3 md:gap-4 md:pr-4"
       aria-hidden={labelled ? undefined : true}
       aria-label={labelled ? "Suitable fleet types" : undefined}
+      data-nosnippet={labelled ? undefined : ""}
     >
-      {items.map((type, i) => (
+      {types.map((type, i) => (
         <li key={`${interactive ? "a" : "b"}-${type.id}-${type.label}-${i}`} className="shrink-0">
-          <FleetTypeTile type={type} interactive={interactive && i < types.length} />
+          <FleetTypeTile type={type} interactive={interactive} />
         </li>
       ))}
     </ul>

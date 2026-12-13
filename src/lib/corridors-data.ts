@@ -220,9 +220,9 @@ export const corridors: readonly CorridorDef[] = [
     badge: "Gujarat to Vidarbha · Up & Down",
     lead:
       "Owned-fleet up-and-down FTL connecting Hazira, Surat, Silvassa, and Vapi industrial belts with Nagpur, Wardha, and Chandrapur: covering all in-between cities (Dhule, Jalgaon, Akola, Amravati) for steel, coils, chemicals, and machinery.",
-    seoTitle: "Hazira Silvassa Vapi to Nagpur Wardha Chandrapur Freight | ZAFTYS",
+    seoTitle: "Hazira Surat to Nagpur Chandrapur FTL Freight | ZAFTYS",
     seoDescription:
-      "Own-truck up/down FTL from Hazira, Surat, Silvassa & Vapi to Nagpur, Wardha & Chandrapur (all in-between cities covered). Steel, coils, machinery, multi-axle trailers.",
+      "Own-truck up/down FTL from Hazira, Surat, Silvassa & Vapi to Nagpur, Wardha & Chandrapur. Steel, coils, machinery, and multi-axle trailers.",
     footerFeatured: true,
     capacityModel: "own-first",
     capacityNote:
@@ -270,7 +270,7 @@ export const corridors: readonly CorridorDef[] = [
       "Dedicated owned-fleet up-and-down logistics connecting Mumbai and Pune MIDC industrial clusters with Nagpur and Chandrapur: covering all in-between cities (Nashik, Chhatrapati Sambhajinagar, Akola, Amravati, Wardha).",
     seoTitle: "Pune to Nagpur Chandrapur Round-Trip FTL | ZAFTYS",
     seoDescription:
-      "Two-way FTL between Pune and Nagpur or Chandrapur. Automotive and engineering outbounds, Vidarbha returns. Owned fleet lanes with TMS tracking. Request a quote.",
+      "Two-way FTL between Pune and Nagpur or Chandrapur. Automotive and engineering outbounds, Vidarbha returns, and owned-fleet TMS tracking.",
     footerFeatured: true,
     capacityModel: "own-first",
     capacityNote:
@@ -544,9 +544,9 @@ export const corridors: readonly CorridorDef[] = [
     badge: "North–West Corridor · Up & Down",
     lead:
       "Owned-fleet and contract FTL up-and-down corridor connecting Mumbai and Hazira industrial & port belts with Delhi, Noida, and Gurugram (NCR) across NH-48 for steel, engineering, FMCG, and sealed container cargo.",
-    seoTitle: "Mumbai & Hazira to Delhi Noida Gurugram FTL Freight | ZAFTYS",
+    seoTitle: "Mumbai & Hazira to Delhi NCR FTL Freight | ZAFTYS",
     seoDescription:
-      "Own-truck up/down FTL from Mumbai & Hazira to Delhi, Noida & Gurugram (NCR). Multi-axle, 32ft SXL/MXL containers & industrial contract logistics with ZAFTYS TMS.",
+      "Own-truck up/down FTL from Mumbai & Hazira to Delhi, Noida & Gurugram (NCR). Multi-axle, 32ft SXL/MXL containers, and contract logistics.",
     footerFeatured: true,
     capacityModel: "own-first",
     capacityNote:
@@ -717,7 +717,7 @@ export const corridorsHubCopy = {
     },
     {
       title: "National Tech (TMS + TranZfort)",
-      body: "ZAFTYS TMS (₹2,999/mo + NAN-C) and 0%-commission TranZfort serve shippers, fleets, and transport nagars in every state across India.",
+      body: "ZAFTYS TMS ($0 Solo · $79/mo Team + NAN-C) and 0%-commission TranZfort serve shippers, fleets, and transport nagars in every state across India.",
     },
   ],
   indexEyebrow: "Named lanes",

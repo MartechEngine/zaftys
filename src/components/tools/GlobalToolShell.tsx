@@ -12,7 +12,7 @@ import {
 import { paths } from "@/lib/site-paths";
 
 export type GlobalUnitSystem = "metric" | "imperial";
-export type GlobalCurrency = "USD" | "EUR" | "GBP" | "INR";
+export type GlobalCurrency = "USD" | "CAD" | "EUR" | "GBP" | "INR";
 
 type GlobalToolShellProps = {
   slug: string;
@@ -24,6 +24,7 @@ type GlobalToolShellProps = {
   unitSystem: GlobalUnitSystem;
   onUnitSystemChange: (next: GlobalUnitSystem) => void;
   showUnitSystem?: boolean;
+  unitLabels?: { metric: string; imperial: string };
   currency?: GlobalCurrency;
   onCurrencyChange?: (next: GlobalCurrency) => void;
   showCurrency?: boolean;
@@ -36,7 +37,7 @@ type GlobalToolShellProps = {
   children: ReactNode;
 };
 
-const currencies: readonly GlobalCurrency[] = ["USD", "EUR", "GBP", "INR"];
+const currencies: readonly GlobalCurrency[] = ["USD", "CAD", "EUR", "GBP", "INR"];
 
 /**
  * Shared Zone B shell for international EXIM & US/EU tools under /tools/*.
@@ -52,10 +53,11 @@ export function GlobalToolShell({
   unitSystem,
   onUnitSystemChange,
   showUnitSystem = true,
+  unitLabels = { metric: "Metric (cm / kg)", imperial: "Imperial (in / lbs)" },
   currency = "USD",
   onCurrencyChange,
   showCurrency = false,
-  nextStepText = "Explore all 6 browser-local EXIM calculators and zero-watermark export document generators.",
+  nextStepText = "Explore all 16 browser-local EXIM & dispatch calculators and zero-watermark document generators.",
   nextStepCtaLabel = "All Global Tools",
   nextStepTo = paths.freeTools,
   guideSections,
@@ -88,7 +90,7 @@ export function GlobalToolShell({
                   : "text-slate-600 hover:text-navy"
               }`}
             >
-              Metric (cm / kg)
+              {unitLabels.metric}
             </button>
             <button
               type="button"
@@ -100,7 +102,7 @@ export function GlobalToolShell({
                   : "text-slate-600 hover:text-navy"
               }`}
             >
-              Imperial (in / lbs)
+              {unitLabels.imperial}
             </button>
           </div>
         ) : null}
@@ -115,6 +117,7 @@ export function GlobalToolShell({
               <button
                 key={code}
                 type="button"
+                aria-pressed={currency === code}
                 onClick={() => onCurrencyChange(code)}
                 className={`rounded-md px-2 py-1 font-semibold transition-colors ${
                   currency === code

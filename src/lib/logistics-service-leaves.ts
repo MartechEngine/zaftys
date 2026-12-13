@@ -32,7 +32,7 @@ export const logisticsServiceLeaves: Record<LogisticsServiceLeafDef["key"], Logi
     seo: {
       title: "Container Transportation India | Port to Plant | ZAFTYS",
       description:
-        "Container road legs in India: port to factory, factory to port, and inland sealed FTL. Gate timing, labeled overflow, TMS on contracted moves. Request capacity.",
+        "Container road legs in India: port to factory, factory to port, and inland sealed FTL with gate timing, labeled overflow, and TMS tracking.",
     },
     service: logisticsHubCopy.container,
     related: [
@@ -49,7 +49,7 @@ export const logisticsServiceLeaves: Record<LogisticsServiceLeafDef["key"], Logi
     seo: {
       title: "3PL Transportation Services India | FTL | ZAFTYS",
       description:
-        "Full-truckload 3PL in India from ZAFTYS: owned fleet first, labeled partner overflow, GST billing, and TMS on trips we run. Request a quote for your corridor.",
+        "Full-truckload 3PL in India: owned fleet first, labeled partner overflow, GST billing, and ZAFTYS TMS visibility on contracted corridors.",
     },
     service: logisticsHubCopy.threePl,
     related: [
@@ -64,7 +64,7 @@ export const logisticsServiceLeaves: Record<LogisticsServiceLeafDef["key"], Logi
     path: paths.logistics.industrial,
     cta: "quote",
     seo: {
-      title: "Industrial Freight Transport India | Steel Cement Mining | ZAFTYS",
+      title: "Industrial Freight India | Steel & Cement | ZAFTYS",
       description:
         "Industrial FTL for steel, cement, mining, and project cargo in India. Right body class, plant windows, weighbridge awareness. Talk to the desk.",
     },
@@ -100,7 +100,7 @@ export const logisticsServiceLeaves: Record<LogisticsServiceLeafDef["key"], Logi
     seo: {
       title: "Dedicated Fleet India | Assigned Trucks | ZAFTYS",
       description:
-        "Dedicated fleet programs in India: trucks and drivers assigned to your corridors, fixed body class, plant-window dispatch, labeled overflow. Discuss your program.",
+        "Dedicated fleet programs in India: trucks and drivers assigned to your corridors with fixed body classes, plant-window dispatch, and labeled overflow.",
     },
     service: logisticsHubCopy.dedicated,
     related: [

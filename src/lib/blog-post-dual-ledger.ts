@@ -60,7 +60,7 @@ export const dualLedgerSections: readonly BlogSection[] = [
   {
     heading: "Eight-step dual-ledger accounting SOP for transport offices",
     paragraphs: [
-      "Standardize your office workflow with the 8 steps below. Start [ZAFTYS TMS](/zaftys-tms) **free forever for 1 user (+ unlimited local NAN-C AI)** or **₹2,999/mo for 5 seats + Gemini + BYOK** ([/pricing](/pricing)) with 0% per-LR fees, extract handwritten lorry receipts and truck hire challans locally with [NAN-C AI](/nan-c), and source direct, KYC-verified attached trucks on always-free [TranZfort](/network/tranzfort).",
+      "Standardize your office workflow with the 8 steps below. Start [ZAFTYS TMS](/zaftys-tms) **free forever for 1 user (+ unlimited local NAN-C AI)** or **$79/mo Domestic Team ($179/mo EXIM) for 5 seats + Cloud AI + BYOK** ([/pricing](/pricing)) with 0% per-LR fees, extract handwritten lorry receipts and truck hire challans locally with [NAN-C AI](/nan-c), and source direct, KYC-verified attached trucks on always-free [TranZfort](/network/tranzfort).",
     ],
     exhibits: dualLedgerExhibits["Eight-step dual-ledger accounting SOP for transport offices"],
   },

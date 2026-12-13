@@ -40,6 +40,7 @@ const MarketReport = () => {
         title={report.seoTitle}
         description={report.seoDescription}
         canonical={`/reports/${report.slug}`}
+        locale="en_US"
         image={reportShareImage(report)}
         type="article"
         publishedTime={report.publishedAt}

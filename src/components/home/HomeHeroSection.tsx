@@ -48,9 +48,10 @@ export function HomeHeroSection() {
               {hero.badge}
             </p>
             <h1 className="mb-4 break-words font-heading text-3xl font-bold leading-tight sm:mb-6 sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl">
-              {hero.h1.map((line) => (
+              {hero.h1.map((line, index) => (
                 <span key={line} className="block">
                   {line}
+                  {index < hero.h1.length - 1 ? " " : null}
                 </span>
               ))}
             </h1>

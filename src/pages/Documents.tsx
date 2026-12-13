@@ -64,7 +64,7 @@ const capabilities = [
   {
     icon: ScanText,
     title: "NAN-C Bilty & POD OCR",
-    body: "Extract consignor, weight, freight, BL, and POD remarks from phone photos using unlimited free local NAN-C (4–12 GB RAM) on $0 Solo, plus Managed Cloud AI & BYOK on Team ($79/$179/mo).",
+    body: "Extract consignor, weight, freight, BL, and POD remarks from phone photos using unlimited free local NAN-C (4–32 GB RAM) on $0 Solo, plus Managed Cloud AI & BYOK on Team ($79/$179/mo).",
   },
   {
     icon: Monitor,
@@ -326,9 +326,27 @@ export default function Documents() {
                 Try our free LR, GST &amp; e-Way Bill tools
               </h2>
             </div>
-            <Link to={paths.freeTools} className="text-sm font-semibold text-primary hover:underline">
-              View all 8 free tools →
-            </Link>
+            <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
+              <a
+                href="/downloads/zaftys-sample-gst-lr-bilty.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-navy hover:text-primary hover:underline"
+              >
+                Sample GST LR PDF ↓
+              </a>
+              <a
+                href="/downloads/zaftys-sample-commercial-invoice-packing-list.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-navy hover:text-primary hover:underline"
+              >
+                Sample EXIM Invoice PDF ↓
+              </a>
+              <Link to={paths.freeTools} className="text-primary hover:underline">
+                View all 24 free tools →
+              </Link>
+            </div>
           </div>
 
           <div className="grid gap-5 md:grid-cols-3">

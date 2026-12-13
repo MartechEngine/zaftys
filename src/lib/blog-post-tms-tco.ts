@@ -49,11 +49,11 @@ export const tmsTcoSections: readonly BlogSection[] = [
     exhibits: tmsTcoExhibits["3-year TCO math: 15 trucks vs 40 trucks vs 100 trucks"],
   },
   {
-    heading: "ROI check: recovering ₹2,999/month in Week 1",
+    heading: "ROI check: recovering $79/month in Week 1",
     paragraphs: [
-      "Stopping a single unbilled detention, catching one missing diesel slip in your [dual-ledger trip accounting](/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan), or preventing one expired e-Way Bill pays for months of flat-fee Team TMS—and solo desks start at ₹0 forever. Model your trip margins in our [Trip Profit Calculator](/free-tools/trip-profit-calculator) and [Diesel Escalation Calculator](/free-tools/diesel-escalation-calculator).",
+      "Stopping a single unbilled detention, catching one missing diesel slip in your [dual-ledger trip accounting](/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan), or preventing one expired e-Way Bill pays for months of flat-fee Team TMS ($79/mo)—and solo desks start at $0 forever. Model your trip margins in our [Trip Profit Calculator](/free-tools/trip-profit-calculator) and [Diesel Escalation Calculator](/free-tools/diesel-escalation-calculator).",
     ],
-    exhibits: tmsTcoExhibits["ROI check: recovering ₹2,999/month in Week 1"],
+    exhibits: tmsTcoExhibits["ROI check: recovering $79/month in Week 1"],
   },
   {
     heading: "Seven-point TMS pricing audit checklist before signing any annual contract",

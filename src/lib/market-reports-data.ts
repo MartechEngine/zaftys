@@ -78,7 +78,7 @@ export const marketReports: readonly MarketReport[] = [
     title: "Global Logistics Market Size, Share & Forecast 2027-2036",
     seoTitle: "Global Logistics Market Size and Forecast 2027-2036 | ZAFTYS",
     seoDescription:
-      "Global logistics market research report: US$ 4,334.3 BN (2026) to US$ 11,344.7 BN (2036), 10.1% CAGR. Road freight, ocean, air, warehousing, TMS, regions & vendors - unlock PDF with company email.",
+      "Global logistics market report: US$ 4,334.3B (2026) to US$ 11,344.7B (2036), 10.1% CAGR. Road, ocean, air, warehousing, TMS & regional forecasts.",
     publishedAt: "2026-08-13",
     updatedAt: "2026-08-22",
     reportId: "ZAF-LOGISTICS-2027-2036",
@@ -242,9 +242,9 @@ export const marketReports: readonly MarketReport[] = [
   report({
     slug: "digital-freight-matching-market-2027-2036",
     title: "Digital Freight Matching Market Size & Forecast 2027-2036",
-    seoTitle: "Digital Freight Matching Market Size and Forecast 2027-2036 | ZAFTYS",
+    seoTitle: "Digital Freight Matching Market 2027-2036 | ZAFTYS",
     seoDescription:
-      "Digital freight matching (DFM) market report: US$ 81.2 BN (2026) to US$ 1,314.0 BN (2036), 32.1% CAGR. Platform revenue, spot/contract matching, TMS APIs, 22 countries - unlock PDF with company email.",
+      "Digital freight matching market report: US$ 81.2B (2026) to US$ 1,314.0B (2036), 32.1% CAGR. Platform revenue, spot/contract matching & 22 countries.",
     publishedAt: "2026-08-14",
     updatedAt: "2026-08-22",
     reportId: "ZAF-DFM-2027-2036",

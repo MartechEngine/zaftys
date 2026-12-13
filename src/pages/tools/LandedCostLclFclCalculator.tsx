@@ -7,13 +7,14 @@ import {
   type GlobalUnitSystem,
 } from "@/components/tools/GlobalToolShell";
 import { ToolActionBar } from "@/components/resources/ToolActionBar";
-import { Input } from "@/components/ui/input";
+import { ToolNumberInput } from "@/components/tools/ToolNumberInput";
 import { downloadToolSummaryPdf } from "@/lib/tools/tool-pdf";
 import { useToolStorage } from "@/lib/tools/useToolStorage";
 import { paths } from "@/lib/site-paths";
 
 const SYMBOLS: Record<GlobalCurrency, string> = {
   USD: "$",
+  CAD: "CA$",
   EUR: "€",
   GBP: "£",
   INR: "₹",
@@ -110,34 +111,31 @@ const LandedCostLclFclCalculator = () => {
     // Enforce realistic ISO container capacity (20ft <= 28 CBM / 28,200 kg; 40ft <= 65 CBM / 26,700 kg)
     const fits20ft = safeCbm <= 28 && safeWeightKg <= 28200;
     const fits40ft = safeCbm <= 65 && safeWeightKg <= 26700;
+    const fcl20Containers = Math.max(1, Math.ceil(Math.max(safeCbm / 28, safeWeightKg / 28200)));
     const fcl40Containers = Math.max(1, Math.ceil(Math.max(safeCbm / 65, safeWeightKg / 26700)));
-    const effective40ftCost = fits40ft ? safeFcl40 : safeFcl40 * fcl40Containers;
+    const effective20ftCost = safeFcl20 * fcl20Containers;
+    const effective40ftCost = safeFcl40 * fcl40Containers;
 
-    let bestOption: { name: string; cost: number };
-    if (fits20ft) {
-      bestOption =
-        lclFreight <= safeFcl20
-          ? { name: "Ocean LCL", cost: lclFreight }
-          : safeFcl20 <= effective40ftCost
-            ? { name: "20ft FCL", cost: safeFcl20 }
-            : { name: "40ft FCL", cost: effective40ftCost };
-    } else if (fits40ft) {
-      bestOption =
-        lclFreight <= effective40ftCost
-          ? { name: "Ocean LCL", cost: lclFreight }
-          : { name: "40ft FCL", cost: effective40ftCost };
-    } else {
-      bestOption = { name: `${fcl40Containers}× 40ft FCL`, cost: effective40ftCost };
-    }
+    const candidates: { name: string; cost: number }[] = [
+      { name: "Ocean LCL", cost: lclFreight },
+      { name: fcl20Containers === 1 ? "20ft FCL" : `${fcl20Containers}× 20ft FCL`, cost: effective20ftCost },
+      { name: fcl40Containers === 1 ? "40ft FCL" : `${fcl40Containers}× 40ft FCL`, cost: effective40ftCost },
+    ];
+    const bestOption = candidates.reduce((best, cur) => (cur.cost < best.cost ? cur : best), candidates[0]);
 
-    const savingsVsLcl = fits20ft ? lclFreight - safeFcl20 : lclFreight - effective40ftCost;
-    const insuranceCost = 1.1 * (safeFob + bestOption.cost) * (Math.max(0, insurancePct) / 100);
+    const savingsVsLcl = lclFreight - bestOption.cost;
+    const safeInsPct = Math.max(0, Number(insurancePct) || 0);
+    const safeDutyPct = Math.max(0, Number(dutyPct) || 0);
+    const safeVatPct = Math.max(0, Number(vatPct) || 0);
+    const safeUnits = Math.max(0, Number(unitsCount) || 0);
+
+    const insuranceCost = 1.1 * (safeFob + bestOption.cost) * (safeInsPct / 100);
     const cifValue = safeFob + bestOption.cost + insuranceCost;
     const dutyBase = dutyBasis === "fob" ? safeFob : cifValue;
-    const customsDuty = dutyBase * (Math.max(0, dutyPct) / 100);
-    const vatAmount = (cifValue + customsDuty) * (Math.max(0, vatPct) / 100);
+    const customsDuty = dutyBase * (safeDutyPct / 100);
+    const vatAmount = (cifValue + customsDuty) * (safeVatPct / 100);
     const totalLandedCost = cifValue + customsDuty + vatAmount;
-    const costPerUnit = unitsCount > 0 ? totalLandedCost / unitsCount : 0;
+    const costPerUnit = safeUnits > 0 ? totalLandedCost / safeUnits : 0;
 
     return {
       billableWm,
@@ -176,6 +174,8 @@ const LandedCostLclFclCalculator = () => {
       title: `LCL vs FCL & Total Landed Cost (${currency})`,
       subtitle: `${cbm} CBM · ${unitsCount} units · Duty Basis: ${dutyBasis.toUpperCase()}`,
       badge: "ZAFTYS Global Tools",
+      timezone: "UTC",
+      footerUrl: "zaftys.com/tools",
       sections: [
         {
           heading: "Ocean Mode Comparison",
@@ -207,7 +207,7 @@ const LandedCostLclFclCalculator = () => {
     <GlobalToolShell
       slug="landed-cost-lcl-fcl-calculator"
       name="LCL vs FCL Landed Cost Calculator"
-      seoTitle="Free LCL vs. FCL Break-Even & Total Landed Cost Calculator"
+      seoTitle="Free LCL vs FCL Break-Even & Landed Cost Calc | ZAFTYS"
       seoDescription="Compare Ocean LCL vs 20ft/40ft FCL freight costs, find exact CBM break-even, and calculate CIF insurance, customs duty, VAT/GST, and per-unit landed cost."
       h1="LCL vs. FCL Break-Even & Total Landed Cost Calculator"
       subtitle="Find the exact CBM break-even point between Ocean LCL and 20ft/40ft FCL, and model CIF insurance, import duties, VAT/GST, and landed cost per unit."
@@ -249,73 +249,74 @@ const LandedCostLclFclCalculator = () => {
     >
       <div className="space-y-6 text-slate-100">
         <div className="grid gap-3 sm:grid-cols-4">
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">Shipment CBM</label>
-            <Input type="number" min={0} step="0.1" value={cbm} onChange={(e) => setCbm(Number(e.target.value))} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">Gross Weight (kg)</label>
-            <Input type="number" min={0} value={weightKg} onChange={(e) => setWeightKg(Number(e.target.value))} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">Total Units (SKUs)</label>
-            <Input type="number" min={1} value={unitsCount} onChange={(e) => setUnitsCount(Number(e.target.value))} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">Product FOB Value ({sym})</label>
-            <Input type="number" min={0} value={fobValue} onChange={(e) => setFobValue(Number(e.target.value))} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Shipment CBM</span>
+            <ToolNumberInput min={0} value={cbm} onValueChange={setCbm} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Gross Weight (kg)</span>
+            <ToolNumberInput min={0} value={weightKg} onValueChange={setWeightKg} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Total Units (SKUs)</span>
+            <ToolNumberInput min={1} integer emptyFallback={1} value={unitsCount} onValueChange={setUnitsCount} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Product FOB Value ({sym})</span>
+            <ToolNumberInput min={0} value={fobValue} onValueChange={setFobValue} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+          </label>
         </div>
 
         <div className="grid gap-3 rounded-xl border border-white/10 bg-white/5 p-4 sm:grid-cols-4">
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">LCL Rate ({sym}/CBM)</label>
-            <Input type="number" min={0} value={lclRatePerCbm} onChange={(e) => setLclRatePerCbm(Number(e.target.value))} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">LCL Fixed CFS/Doc ({sym})</label>
-            <Input type="number" min={0} value={lclFixedFees} onChange={(e) => setLclFixedFees(Number(e.target.value))} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">20ft FCL All-In ({sym})</label>
-            <Input type="number" min={0} value={fcl20AllIn} onChange={(e) => setFcl20AllIn(Number(e.target.value))} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">40ft FCL All-In ({sym})</label>
-            <Input type="number" min={0} value={fcl40AllIn} onChange={(e) => setFcl40AllIn(Number(e.target.value))} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">Insurance (%)</label>
-            <Input type="number" min={0} step="0.05" value={insurancePct} onChange={(e) => setInsurancePct(Number(e.target.value))} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">Duty Basis</label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">LCL Rate ({sym}/CBM)</span>
+            <ToolNumberInput min={0} value={lclRatePerCbm} onValueChange={setLclRatePerCbm} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">LCL Fixed CFS/Doc ({sym})</span>
+            <ToolNumberInput min={0} value={lclFixedFees} onValueChange={setLclFixedFees} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">20ft FCL All-In ({sym})</span>
+            <ToolNumberInput min={0} value={fcl20AllIn} onValueChange={setFcl20AllIn} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">40ft FCL All-In ({sym})</span>
+            <ToolNumberInput min={0} value={fcl40AllIn} onValueChange={setFcl40AllIn} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Insurance (%)</span>
+            <ToolNumberInput min={0} value={insurancePct} onValueChange={setInsurancePct} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Duty Basis</span>
             <select value={dutyBasis} onChange={(e) => setDutyBasis(e.target.value as "fob" | "cif")} className="h-8 w-full rounded-md border border-white/15 bg-slate-900/70 px-2 text-xs text-white">
               <option value="cif">CIF (EU / UK / India / APAC)</option>
               <option value="fob">FOB (United States CBP)</option>
             </select>
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">Import Duty (%)</label>
-            <Input type="number" min={0} step="0.1" value={dutyPct} onChange={(e) => setDutyPct(Number(e.target.value))} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">VAT / GST (%)</label>
-            <Input type="number" min={0} step="0.1" value={vatPct} onChange={(e) => setVatPct(Number(e.target.value))} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Import Duty (%)</span>
+            <ToolNumberInput min={0} value={dutyPct} onValueChange={setDutyPct} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">VAT / GST (%)</span>
+            <ToolNumberInput min={0} value={vatPct} onValueChange={setVatPct} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+          </label>
         </div>
 
         {/* Results */}
         <div className="rounded-xl border border-sky-400/30 bg-slate-950/75 p-4 sm:p-5 space-y-4">
-          {calc.savingsVsLcl > 0 ? (
+          {calc.savingsVsLcl > 0.01 && calc.bestOption.name !== "Ocean LCL" ? (
             <div className="rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-3.5 py-2.5 text-xs font-semibold text-emerald-200">
-              Switch to {calc.fits20ft ? "20ft FCL" : `${calc.fcl40Containers}× 40ft FCL`}: You save {sym}{round2(calc.savingsVsLcl).toLocaleString()} compared to LCL{calc.fits20ft ? ` (Break-Even is ${round2(calc.breakEvenCbm)} CBM)` : ""}.
+              Recommended: {calc.bestOption.name} — saves {sym}{round2(calc.savingsVsLcl).toLocaleString()} compared to Ocean LCL{calc.fits20ft ? ` (20ft Break-Even is ${round2(calc.breakEvenCbm)} W/M)` : ""}.
             </div>
           ) : (
             <div className="rounded-lg border border-sky-400/30 bg-sky-500/10 px-3.5 py-2.5 text-xs text-sky-200">
+              Recommended: {calc.bestOption.name} ({sym}{round2(calc.bestOption.cost).toLocaleString()}).{" "}
               {calc.fits20ft
-                ? `Ocean LCL is cheaper below ${round2(calc.breakEvenCbm)} CBM. Above ${round2(calc.breakEvenCbm)} CBM, 20ft FCL wins.`
-                : `Shipment exceeds 20ft FCL limits (28 CBM / 28.2t). Recommended: ${calc.bestOption.name}.`}
+                ? `Ocean LCL is cheaper below ${round2(calc.breakEvenCbm)} W/M.`
+                : "Verify multi-container booking rates with your forwarder."}
             </div>
           )}
 

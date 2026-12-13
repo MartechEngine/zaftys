@@ -103,7 +103,10 @@ export function isValidEwayBill(ewb: string): boolean {
 export function incrementLrNumber(lrNo: string): string {
   const trimmed = lrNo.trim();
   const match = trimmed.match(/^(.*?)(\d+)$/);
-  if (!match) return `${trimmed || "LR-2026-"}-001`;
+  if (!match) {
+    const base = (trimmed || "LR-2026").replace(/-+$/, "");
+    return `${base}-001`;
+  }
   const prefix = match[1];
   const digits = match[2];
   const next = String(Number(digits) + 1).padStart(digits.length, "0");
@@ -117,6 +120,7 @@ export function getLrGstMeta(params: {
   subtotal: number;
   supplyType: "intra" | "inter";
   gstPayableBy: "Consignor" | "Consignee" | "GTA";
+  hideAmounts?: boolean;
 }) {
   const subtotal = Math.max(0, params.subtotal);
   if (params.mode === "exempt") {
@@ -134,6 +138,9 @@ export function getLrGstMeta(params: {
 
   if (params.mode === "rcm_5") {
     const rcmTax = subtotal * 0.05;
+    const taxFragment = params.hideAmounts
+      ? ""
+      : ` (₹${Math.round(rcmTax).toLocaleString("en-IN")})`;
     return {
       ratePct: 5,
       gstAmount: 0, // Not added on LR face under RCM
@@ -142,7 +149,7 @@ export function getLrGstMeta(params: {
       sgst: 0,
       igst: 0,
       grandTotal: subtotal,
-      declaration: `GST @ 5% (₹${Math.round(rcmTax).toLocaleString("en-IN")}) is payable by ${params.gstPayableBy} under Reverse Charge Mechanism (RCM) pursuant to Notification No. 13/2017-CT(R). SAC: 996511. No ITC availed by GTA.`,
+      declaration: `GST @ 5%${taxFragment} is payable by ${params.gstPayableBy} under Reverse Charge Mechanism (RCM) pursuant to Notification No. 13/2017-CT(R). SAC: 996511. No ITC availed by GTA.`,
     };
   }
 

@@ -3,9 +3,9 @@ import { COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 
 export const pageSeo = {
   home: {
-    title: "ZAFTYS | 3PL, Freight Brokerage & Global AI TMS (Dom + EXIM)",
+    title: "ZAFTYS | 3PL, Freight Brokerage & Global AI TMS",
     description:
-      "Domestic 3PL, contract logistics, freight brokerage & Global AI TMS. Free $0 Solo Domestic & International EXIM TMS with unlimited local NAN-C AI. Team from $79/mo.",
+      "Domestic 3PL, freight brokerage & Global AI TMS. Start $0 Solo forever (Domestic & EXIM) with unlimited local NAN-C AI. Team plans from $79/mo.",
   },
   logistics: {
     title: "3PL, Contract Logistics & Heavy FTL India | ZAFTYS",
@@ -23,9 +23,9 @@ export const pageSeo = {
       "Owned fleet first, verified partner overflow, and 0%-commission TranZfort matching. Download the TranZfort app on Google Play.",
   },
   technologyHub: {
-    title: "ZAFTYS TMS | Free Domestic & International EXIM AI TMS | ZAFTYS",
+    title: "Free TMS Software India: Bilty, Dispatch & Billing | ZAFTYS",
     description:
-      "Unified Domestic Road & International EXIM AI TMS. $0 Solo forever with unlimited local NAN-C AI. Team plans from $79/mo (Domestic) & $179/mo (EXIM) with BYOK.",
+      "Free transport management software for fleets: LR/bilty, dispatch, e-Way Bill alerts, GST billing, Tally export & local NAN-C AI. Team from $79/mo.",
   },
   intelligenceHub: {
     title: "Logistics Intelligence | Analytics & Market Reports | ZAFTYS",
@@ -43,14 +43,14 @@ export const pageSeo = {
       "Company trucks we operate, plus labeled network classes via TranZfort. Side wall, 32ft container, 40ft flatbed, open body.",
   },
   network: {
-    title: "TranZfort App | Free Truck & Load Marketplace India | ZAFTYS",
+    title: "TranZfort: 0% Commission Load Board App India | ZAFTYS",
     description:
-      "0% commission. Post up to 20 loads a day for free with 2-30 day validity. Find trucks, approve bookings, and chat in Hindi/English on any Android phone.",
+      "Free load board for Indian truckers & shippers. 0% commission on booked loads, 20 free load posts/day (2-30 day validity), chat & booking approvals.",
   },
   technology: {
-    title: "ZAFTYS TMS | Free Domestic & International EXIM AI TMS | ZAFTYS",
+    title: "Free TMS Software India: Bilty, Dispatch & Billing | ZAFTYS",
     description:
-      "Unified Domestic Road & International EXIM AI TMS. $0 Solo forever with unlimited local NAN-C AI. Team plans from $79/mo (Domestic) & $179/mo (EXIM) with BYOK.",
+      "Free transport management software for fleets: LR/bilty, dispatch, e-Way Bill alerts, GST billing, Tally export & local NAN-C AI. Team from $79/mo.",
   },
   industries: {
     title: "Industries We Serve | Cement, Steel, Mining & More | ZAFTYS",
@@ -68,12 +68,12 @@ export const pageSeo = {
       "ZAFTYS Logistics Solutions Pvt Ltd (Badnera, Amravati): operator-built TMS, TranZfort network, and asset-backed 3PL across India.",
   },
   contact: {
-    title: "Contact ZAFTYS | Freight Quote, TMS Demo, Partner | ZAFTYS",
+    title: "Contact Us | Freight Quote, TMS Demo & Partner | ZAFTYS",
     description:
       `WhatsApp or form. Amravati desk covering Mumbai, Pune, Nagpur, Surat, Chandrapur corridors. Phone: ${COMPANY_PHONE_DISPLAY}.`,
   },
   careers: {
-    title: "Careers at ZAFTYS | Fleet, Dispatch, TMS | ZAFTYS",
+    title: "Careers | Fleet, Dispatch & TMS Roles India | ZAFTYS",
     description:
       "Join ZAFTYS in operations, dispatch, fleet, and TMS roles. Commercial freight, marketplace matching, and a desk in Amravati.",
   },
@@ -123,9 +123,9 @@ export const pageSeo = {
       "ZAFTYS Resources hub: open free no-login logistics calculators, operations blogs, and institutional market reports for Indian freight teams.",
   },
   freeTools: {
-    title: "Free Logistics Tools & Calculators: India & Global | ZAFTYS",
+    title: "24 Free Logistics Tools: LR Bilty, e-Way Bill, CBM | ZAFTYS",
     description:
-      "Free logistics tools: LR/Bilty maker, truck load, freight rate and trip profit calculators, CBM & DIM weight, container loading, LCL vs FCL, commercial invoice and packing list generators.",
+      "24 free browser-local tools (no login): LR/Bilty PDF, e-Way Bill, CBM/DIM, load comparison, detention, FSC, rate con, driver pay & factoring.",
   },
   reports: {
     title: "Market Reports | Global Logistics & Digital Freight | ZAFTYS",
@@ -133,24 +133,29 @@ export const pageSeo = {
       "Global logistics market size and forecast 2027-2036, plus digital freight matching revenue. Crawlable HTML briefs; PDF gated.",
   },
   pricing: {
-    title: "Pricing | Free Domestic & International EXIM AI TMS ($0) | ZAFTYS",
+    title: "TMS Pricing: $0 Free Solo & Flat Team Plans | ZAFTYS",
     description:
-      "Free $0 Solo Domestic & International EXIM TMS with unlimited local NAN-C AI. Team 5 seats from $79/mo (Domestic) & $179/mo (EXIM) with BYOK; Enterprise from $399/mo.",
+      "Flat-fee TMS pricing with 0% per-trip commission. Start $0 Solo forever with local NAN-C AI, or scale to 5-seat Domestic ($79) & EXIM ($179) Team.",
   },
   documents: {
-    title: "Trade Docs, Bilty & EXIM Print Studio | Free $0 TMS | ZAFTYS",
+    title: "Trade Docs, Bilty & EXIM Print Studio ($0 TMS) | ZAFTYS",
     description:
-      "Generate branded LR/Bilty, GST invoices, Commercial Invoices & Packing Lists free in $0 Solo ZAFTYS TMS with local NAN-C AI, or use our free browser PDF makers.",
+      "Generate branded LR/Bilty, GST invoices, Commercial Invoices & Packing Lists free in $0 Solo ZAFTYS TMS with local NAN-C AI or browser PDF makers.",
   },
   nanC: {
-    title: "NAN-C | Free Local & Agentic Supply Chain AI Copilot | ZAFTYS",
+    title: "NAN-C: Free Offline AI for Logistics & Bilty OCR | ZAFTYS",
     description:
-      "Chat-first Supply Chain AI Agent running locally on 4-12GB RAM at $0 token burn inside Free Solo Domestic & EXIM TMS. Unlock Cloud AI & BYOK on Team from $79/mo.",
+      "Run local supply chain AI on 4–32 GB RAM devices at $0 token burn inside $0 Solo Domestic & EXIM TMS. Unlock Cloud AI & BYOK on Team from $79/mo.",
   },
   useCases: {
     title: "Transport Software Use Cases India | SME & Fleets | ZAFTYS",
     description:
       "How SME transporters, multi-branch offices, brokers, and bilty desks replace WhatsApp/Excel with ZAFTYS TMS and TranZfort.",
+  },
+  eximTms: {
+    title: "Global EXIM AI TMS: Ocean, Air & Rail ($0 Solo) | ZAFTYS",
+    description:
+      "International EXIM AI TMS with DCSA v3.0 Ocean, IATA ONE Record Air, 3D container loading, Export PDFs & local NAN-C AI. $0 Solo or $179/mo Team.",
   },
 } as const;
 

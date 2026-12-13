@@ -251,11 +251,15 @@ export function SmartAdSlot({
       className,
     );
 
-    const microBadge = (
+    const isPaidCreative =
+      (config.mode === "sponsor" && Boolean(config.sponsor)) ||
+      (config.mode === "adsense" && Boolean(config.adsenseClient && config.adsenseSlot));
+
+    const microBadge = isPaidCreative ? (
       <span className="pointer-events-none absolute right-2 top-2 z-10 rounded bg-navy/75 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-white/95 backdrop-blur-sm">
-        {config.mode === "sponsor" ? "Sponsored" : config.mode === "adsense" ? "Ad" : "ZAFTYS"}
+        {config.mode === "sponsor" && config.sponsor ? "Sponsored" : "Ad"}
       </span>
-    );
+    ) : null;
 
     const sheenOverlay =
       media.kind === "image" ? (
@@ -344,9 +348,18 @@ export function SmartAdSlot({
  * Compactly sized so all 3 cards fit cleanly on screen at the top of `.sticky-rail`.
  */
 export function SidebarAdStack({ className }: { className?: string }) {
+  const hasPaidSidebar = (["sidebar_1", "sidebar_2", "sidebar_3"] as const).some((id) => {
+    const c = adSlotsConfig[id];
+    return (
+      (c.mode === "sponsor" && Boolean(c.sponsor)) ||
+      (c.mode === "adsense" && Boolean(c.adsenseClient && c.adsenseSlot))
+    );
+  });
+
   return (
     <div
-      aria-label="Sponsored sidebar placements"
+      data-nosnippet
+      aria-label={hasPaidSidebar ? "Sponsored sidebar placements" : "ZAFTYS product highlights"}
       className={cn("hidden lg:block space-y-3", className)}
     >
       <SmartAdSlot slotId="sidebar_1" compact />
@@ -580,14 +593,19 @@ export function MobileHorizontalAdCarousel({
     }, 150);
   };
 
-  const hasPaidSponsor = MOBILE_CAROUSEL_SLOTS.some(
-    (id) => adSlotsConfig[id].mode === "sponsor" || adSlotsConfig[id].mode === "adsense",
-  );
+  const hasPaidSponsor = MOBILE_CAROUSEL_SLOTS.some((id) => {
+    const c = adSlotsConfig[id];
+    return (
+      (c.mode === "sponsor" && Boolean(c.sponsor)) ||
+      (c.mode === "adsense" && Boolean(c.adsenseClient && c.adsenseSlot))
+    );
+  });
 
   return (
     <section
       ref={wrapperRef}
-      aria-label={hasPaidSponsor ? "Sponsored highlights carousel" : "ZAFTYS Ecosystem highlights"}
+      data-nosnippet
+      aria-label={hasPaidSponsor ? "Sponsored highlights carousel" : "ZAFTYS product highlights"}
       className={cn(
         "my-7 rounded-2xl border border-navy/15 bg-slate-50/90 p-3.5 shadow-sm",
         visibility === "mobile" && "lg:hidden",
@@ -596,9 +614,11 @@ export function MobileHorizontalAdCarousel({
     >
       <div className="mb-3 flex items-center justify-between px-1">
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-heading font-bold uppercase tracking-widest text-navy/60">
-            {hasPaidSponsor ? "Sponsored" : "ZAFTYS Ecosystem"} · {activeIndex + 1}/{count}
-          </span>
+          {hasPaidSponsor ? (
+            <span className="text-[10px] font-heading font-bold uppercase tracking-widest text-navy/60">
+              Sponsored · {activeIndex + 1}/{count}
+            </span>
+          ) : null}
           <div className="flex items-center gap-1.5" role="tablist" aria-label="Choose highlight slide">
             {MOBILE_CAROUSEL_SLOTS.map((slotId, index) => (
               <button

@@ -32,7 +32,7 @@ export const homeCopy = {
     tms: {
       badge: "$0 Solo Forever · $79/mo Dom · $179/mo EXIM",
       h3: "One chat-first AI Transport OS for Domestic Road and Global EXIM.",
-      lead: "Dispatch domestic trucks, print 3-copy LR/Biltys, plan 3D container loads, track DCSA 3.0 & IATA ONE Record legs, and run unlimited local NAN-C AI on 4–12 GB RAM devices at $0 token burn.",
+      lead: "Dispatch domestic trucks, print 3-copy LR/Biltys, plan 3D container loads, track DCSA 3.0 & IATA ONE Record legs, and run unlimited local NAN-C AI on 4–32 GB RAM devices at $0 token burn.",
       bullets: [
         "$0/mo Solo forever (Domestic & International EXIM) + unlimited free local NAN-C AI",
         "$79/mo Domestic Team & $179/mo International Team (5 seats + Cloud AI + BYOK + BYOC)",
@@ -43,7 +43,7 @@ export const homeCopy = {
   network: {
     eyebrow: "TranZfort · 0% Commission Marketplace",
     h2: "ZAFTYS operates. TranZfort connects at 0% commission.",
-    lead: "Stop losing 10-24% on hidden brokerage margins. Post 20 loads a day for free with 2 to 30-day validity directly on TranZfort with zero hidden fees and zero forced memberships.",
+    lead: "Book commercial loads directly at 0% commission. Post 20 loads a day for free with 2 to 30-day validity directly on TranZfort with zero hidden fees and zero forced memberships.",
     tranzfort: {
       badge: "TranZfort · 0% Commission · Free",
       h3: "20 free loads/day. 2 to 30-day validity. Zero hidden fees.",
@@ -55,8 +55,8 @@ export const homeCopy = {
     h2: "Free calculators and insights from operations",
     lead: "Browser-local Indian logistics tools (no login), plus analytics and market reports built on freight we move.",
     freeTools: {
-      title: "8 Free Logistics Tools",
-      description: "No-login LR/Bilty PDF Maker, 32ft SXL/MXL, Axle GVW, Freight Rate & GTA GST calculators",
+      title: "24 Free Logistics Tools",
+      description: "No-login India & Global EXIM tools: LR/Bilty PDF, e-Way Bill, Axle GVW, CBM/DIM Weight, Commercial Invoice & Packing List",
     },
     intelligence: {
       title: "Logistics Intelligence",

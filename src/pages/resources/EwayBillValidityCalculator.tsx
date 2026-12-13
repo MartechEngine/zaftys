@@ -4,6 +4,7 @@ import { AlertTriangle, ArrowRight, CalendarPlus, CheckCircle2, Clock } from "lu
 import { ToolPageLayout } from "@/components/resources/ToolPageLayout";
 import { ToolActionBar } from "@/components/resources/ToolActionBar";
 import { Input } from "@/components/ui/input";
+import { ToolNumberInput } from "@/components/tools/ToolNumberInput";
 import { calculateEwayBillValidity } from "@/lib/tools/calculators";
 import { getIstDateIso, getIstTimeHm } from "@/lib/tools/ist-date";
 import { downloadToolSummaryPdf } from "@/lib/tools/tool-pdf";
@@ -64,6 +65,7 @@ export default function EwayBillValidityCalculator() {
         generatedDateIso: generatedDate,
         generatedTime,
         expectedTransitHours: expectedHours,
+        nowMs: nowTick > 0 ? Date.now() : undefined,
       }),
     [distanceKm, cargoType, generatedDate, generatedTime, expectedHours, nowTick],
   );
@@ -159,11 +161,11 @@ export default function EwayBillValidityCalculator() {
     <ToolPageLayout
       slug="eway-bill-validity-calculator"
       name="e-Way Bill Validity Calculator (Normal & ODC)"
-      seoTitle="e-Way Bill Validity Calculator India (200 km & 20 km ODC) | ZAFTYS"
+      seoTitle="e-Way Bill Validity Calculator (200 & 20 km ODC) | ZAFTYS"
       seoDescription="Calculate exact GST e-Way Bill expiry date, 8-hour extension window & days under CGST Rule 138(10): 200 km/day normal vs 20 km/day ODC."
       h1="GST e-Way Bill Validity Calculator (Normal 200 km vs ODC 20 km)"
       subtitle="Compute exact e-Way Bill validity days, midnight IST expiry timestamp, 8-hour Part-B extension window, and transit-delay risk under CGST Rule 138(10)."
-      conversionText="Prevent e-Way Bill expiry penalties with automated trip alerts and e-Way/GSP sync inside ZAFTYS TMS (₹2,999/mo)."
+      conversionText="Prevent e-Way Bill expiry penalties with automated trip alerts and e-Way/GSP sync inside ZAFTYS TMS ($0 Solo · $79/mo Team)."
       conversionCtaLabel="Explore ZAFTYS TMS"
       conversionCtaTo={paths.technology.tms}
       guideSections={[
@@ -305,35 +307,37 @@ export default function EwayBillValidityCalculator() {
                 </div>
               </div>
 
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Approximate Pin-to-Pin Distance (km)
-                </label>
-                <Input
-                  type="number"
+                </span>
+                <ToolNumberInput
                   min={1}
+                  max={500000}
+                  emptyFallback={1}
                   className="h-11 tabular-nums"
-                  value={distanceKm || ""}
-                  onChange={(e) => setDistanceKm(Number(e.target.value))}
+                  value={distanceKm}
+                  onValueChange={setDistanceKm}
                 />
-              </div>
+              </label>
 
               <div className="grid gap-3.5 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-200">Generation Date</label>
+                <label className="block">
+                  <span className="mb-1.5 block text-xs font-semibold text-slate-200">Generation Date</span>
                   <Input
                     type="date"
                     className="h-11"
                     value={generatedDate}
                     onChange={(e) => setGeneratedDate(e.target.value)}
                   />
-                </div>
+                </label>
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                  <label htmlFor="ewb-gen-time" className="mb-1.5 block text-xs font-semibold text-slate-200">
                     Generation Time (IST)
                   </label>
                   <div className="flex items-center gap-2">
                     <Input
+                      id="ewb-gen-time"
                       type="time"
                       className="h-11"
                       value={generatedTime}
@@ -350,18 +354,18 @@ export default function EwayBillValidityCalculator() {
                 </div>
               </div>
 
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Expected Transit + Plant Detention Hours (Stress-Test)
-                </label>
-                <Input
-                  type="number"
+                </span>
+                <ToolNumberInput
                   min={0}
+                  max={10000}
                   className="h-11 tabular-nums"
-                  value={expectedHours || ""}
-                  onChange={(e) => setExpectedHours(Number(e.target.value))}
+                  value={expectedHours}
+                  onValueChange={setExpectedHours}
                 />
-              </div>
+              </label>
             </div>
           </div>
 
@@ -380,7 +384,7 @@ export default function EwayBillValidityCalculator() {
                   Total Validity
                 </p>
                 <p className="mt-1 font-heading text-2xl font-bold text-white tabular-nums">
-                  {result.validityDays} Days
+                  {result.validityDays} {result.validityDays === 1 ? "Day" : "Days"}
                 </p>
                 <p className="mt-0.5 text-xs text-slate-300 tabular-nums">
                   ~{result.totalHoursAvailable} hrs from generation
@@ -426,18 +430,10 @@ export default function EwayBillValidityCalculator() {
                   aria-hidden
                 />
               </div>
-              <div className="relative h-8 text-[11px] text-slate-300 tabular-nums">
-                <span className="absolute left-0 top-0 max-w-[34%]">Generated ({generatedTime} IST)</span>
-                <span
-                  className="absolute top-0 whitespace-nowrap text-amber-200"
-                  style={{
-                    left: `${extOpenPct}%`,
-                    transform: extOpenPct > 72 ? "translateX(-100%)" : "translateX(-50%)",
-                  }}
-                >
-                  −8h Ext. Opens
-                </span>
-                <span className="absolute right-0 top-0">11:59 PM Expiry</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300 tabular-nums">
+                <span>Generated ({generatedTime || "14:00"} IST)</span>
+                <span className="text-amber-200">−8h Ext. Window ({result.extensionStartFormatted})</span>
+                <span>11:59 PM Expiry</span>
               </div>
             </div>
 

@@ -51,10 +51,10 @@ export const useCaseList: readonly UseCaseDef[] = [
     shortTitle: "10–50 Truck Fleets",
     seoTitle: "TMS for 10-50 Truck Transporters India | ZAFTYS",
     seoDescription:
-      "Replace WhatsApp and Excel with $0/mo Solo ZAFTYS TMS + unlimited local NAN-C AI (or $79/mo Domestic Team / $179/mo EXIM Team for 5 seats + Cloud AI + BYOK): dispatch board, Print Studio, fleet care, and TranZfort overflow.",
+      "Replace WhatsApp and Excel with $0 Solo ZAFTYS TMS + local NAN-C AI (or $79/mo Dom / $179/mo EXIM Team): dispatch, Print Studio & TranZfort.",
     eyebrow: "Moving Off WhatsApp & Excel",
     summary:
-      "Built for fleet owners and transport offices across hubs like Nagpur, Amravati, Raipur, Pune, and Indore who outgrew spreadsheets but refuse ₹25,000+/mo enterprise ERP bloat.",
+      "Built for fleet owners and transport offices across hubs like Nagpur, Amravati, Raipur, Pune, and Indore who outgrew spreadsheets but refuse bloated legacy enterprise ERP licensing.",
     transformation: "Scattered WhatsApp groups & 45-day billing delays → 1 dispatch board, instant 3-copy LR, and same-week GST billing.",
     hubs: "Nagpur · Amravati · Raipur · Indore · Pune",
     priceAnchor: "$0 Solo · $79/mo Domestic Team",
@@ -68,7 +68,7 @@ export const useCaseList: readonly UseCaseDef[] = [
     solutions: [
       "Start $0/mo forever for 1 user + unlimited local NAN-C AI, or scale to $79/mo Domestic Team (5 seats + Cloud AI + BYOK), zero per-trip commissions",
       "A4 & Thermal 3-copy LR/Bilty Print Studio + public shipment tracking links for shippers",
-      "Fleet compliance expiry alerts, maintenance work orders, and offline NAN-C POD OCR on 4–12GB RAM phones",
+      "Fleet compliance expiry alerts, maintenance work orders, and offline NAN-C POD OCR on 4–32 GB RAM phones",
       "Live One-Push Overflow: push unallocated indents straight from ZAFTYS TMS to 0%-commission TranZfort",
     ],
     workflow: [
@@ -145,7 +145,7 @@ export const useCaseList: readonly UseCaseDef[] = [
     solutions: [
       "Role-based access with branch-scoped LR prefixes, sequential series, and centralized audit logs",
       "Offline-resilient Windows/Mac Desktop App keeps A4/Thermal bilty printing live during Wi-Fi drops",
-      "Add extra branch seats at ₹399/seat/mo and fleet blocks at ₹799/mo (+25 trucks)",
+      "Add extra branch seats at $15/user/mo ($19 EXIM) and live GPS fleet blocks at $25/mo (+25 vehicles)",
       "Unified party ledger, GST 5% RCM / 18% FCM billing, TDS 194C, and Tally export workflow",
     ],
     workflow: [
@@ -205,24 +205,24 @@ export const useCaseList: readonly UseCaseDef[] = [
     shortTitle: "Brokers & Overflow",
     seoTitle: "Brokerage & Overflow Truck Dispatch Software India | ZAFTYS",
     seoDescription:
-      "Pair ZAFTYS TMS with 0%-commission TranZfort (20 free loads/day) via live One-Push Overflow to source verified market trucks and keep 10–24% margin.",
+      "Pair ZAFTYS TMS with 0%-commission TranZfort (20 free loads/day) via live One-Push Overflow to source verified market trucks cleanly.",
     eyebrow: "Live One-Push TMS → TranZfort Overflow",
     summary:
       "Run contracted shipper indents inside ZAFTYS TMS and push peak overflow straight to the 0%-commission TranZfort marketplace in one click, without losing trip visibility or margin.",
-    transformation: "10–24% middleman margin leakage & double data entry → 1-click overflow push to 0%-commission TranZfort with verified truckers.",
+    transformation: "Layered broker commissions & double data entry → 1-click overflow push to 0%-commission TranZfort with verified truckers.",
     hubs: "Pan-India Industrial & Port Corridors",
     priceAnchor: "$0 Solo TMS + $0 TranZfort",
     stackPills: ["One-Push Overflow", "TranZfort (0%)", "20 Free Loads/Day", "VAHAN & FASTag Add-ons"],
     pains: [
       "Unverified trucks from random WhatsApp groups risking fake-truck (farzi gaadi) fraud",
-      "Losing 10–24% to layered broker cuts and forced marketplace memberships",
+      "Losing margin to layered broker cuts and forced marketplace memberships",
       "Re-typing the same load details twice across dispatch sheets and load boards",
       "Zero visibility once an overflow load is handed to an outside market truck",
     ],
     solutions: [
       "Live One-Push Overflow: push open loads directly from ZAFTYS TMS to TranZfort in 1 click",
       "0% commission forever on TranZfort: post up to 20 loads/day free with 2 to 30-day validity",
-      "In-app chat with embedded load cards, KYC/RC review, plus optional VAHAN (₹299) & FASTag (₹499/mo) packs",
+      "In-app chat with embedded load cards, KYC/RC review, plus optional fleet & tracking packs ($15-$35/mo)",
       "Own vs Network labeling, public tracking links, and clean ePOD close-out on every market truck",
     ],
     workflow: [
@@ -233,7 +233,7 @@ export const useCaseList: readonly UseCaseDef[] = [
       },
       {
         stage: "2. Direct Trucker Matching",
-        before: "Layered commission agents take 10–24% margin and send unverified papers.",
+        before: "Layered commission agents cut into freight margins and send unverified papers.",
         after: "Receive direct bids on TranZfort (0% commission) with KYC/RC docs inside in-app chat.",
       },
       {
@@ -249,7 +249,7 @@ export const useCaseList: readonly UseCaseDef[] = [
     ],
     costBreakdown: {
       zaftysLine: "$0 commission on TranZfort (always free) + $0 Solo ZAFTYS TMS (or $79/mo Domestic / $179/mo EXIM Team)",
-      legacyLine: "10–24% brokerage leakage per trip + paid load-board memberships",
+      legacyLine: "Opaque broker commissions per trip + paid load-board memberships",
       highlight: "Saving just 5% margin on two ₹40,000 FTL loads pays for an entire month of ZAFTYS TMS.",
     },
     media: {
@@ -359,7 +359,7 @@ export const useCaseList: readonly UseCaseDef[] = [
     shortTitle: "Industrial Shippers",
     seoTitle: "3PL & Contract Logistics + Shipper Portal India | ZAFTYS",
     seoDescription:
-      "Asset-backed 3PL & contract FTL for cement, steel, mining, and manufacturing plants. Owned fleet first, labeled network overflow, axle discipline, and live TMS ePOD portal.",
+      "Asset-backed 3PL & contract FTL for cement, steel, mining, and manufacturing plants. Owned fleet first, labeled overflow, and live TMS ePOD.",
     eyebrow: "Asset-Backed 3PL + Shipper Portal",
     summary:
       "Built for plant logistics heads and procurement teams in cement, steel, coal/mining, chemicals, and manufacturing who need axle-compliant trucks, gate-window discipline, and live ePOD visibility.",
@@ -433,18 +433,18 @@ export const useCaseList: readonly UseCaseDef[] = [
     iconKey: "route",
     title: "Fleet Owners & Highway Truckers (Return Loads)",
     shortTitle: "Truckers & Return Loads",
-    seoTitle: "Free Return Load App for Truckers India | 0% Commission | TranZfort",
+    seoTitle: "Free Return Load App for Truckers India | ZAFTYS",
     seoDescription:
-      "Stop losing 10-24% to hidden broker cuts. Find direct commercial return loads across India at 0% commission on the TranZfort Android app with Hindi/English voice.",
+      "Find direct commercial FTL return loads across India at 0% commission on TranZfort Android. 20 free loads/day, direct chat & voice read-aloud.",
     eyebrow: "0% Commission · Direct Return Loads",
     summary:
-      "Built for independent truck owners, 2–15 truck operators, and highway drivers tired of paying 10–24% brokerage cuts or running empty return legs after unloading.",
-    transformation: "Empty return kilometres & 10–24% dalal commissions → Direct shipper loads at 0% commission on any mid-range Android phone.",
+      "Built for independent truck owners, 2–15 truck operators, and highway drivers tired of paying brokerage commissions or running empty return legs after unloading.",
+    transformation: "Empty return kilometres & layered broker commissions → Direct shipper loads at 0% commission on any mid-range Android phone.",
     hubs: "All-India National Highways & Transport Nagars",
     priceAnchor: "0% Commission · ₹0 Forever",
     stackPills: ["TranZfort Android (₹0)", "0% Commission", "In-App Chat Load Cards", "Hindi/English Voice TTS"],
     pains: [
-      "Losing 10–24% of hard-earned freight revenue to layered roadside brokers and hidden margins",
+      "Losing hard-earned freight revenue to layered roadside broker commissions",
       "Running empty return kilometres or waiting 2–3 days at transport nagars for a backhaul load",
       "Forced annual app memberships and listing fees just to view shipper phone numbers",
       "Complex English-only apps that lag on mid-range 4GB Android phones on highway networks",
@@ -453,7 +453,7 @@ export const useCaseList: readonly UseCaseDef[] = [
       "Strictly 0% commission forever, zero search fees, zero booking fees, zero forced memberships",
       "Direct shipper & verified supplier loads with route distance, weight, and rate pinned in chat cards",
       "Built for mid-range Android phones with Hindi & English voice read-aloud (TTS) and LR/POD photo upload",
-      "Scale cleanly into ZAFTYS TMS + offline NAN-C (4–12GB RAM) whenever your fleet grows past 10 trucks",
+      "Scale cleanly into ZAFTYS TMS + offline NAN-C (4–32 GB RAM) whenever your fleet grows past 10 trucks",
     ],
     workflow: [
       {
@@ -468,7 +468,7 @@ export const useCaseList: readonly UseCaseDef[] = [
       },
       {
         stage: "3. Direct Booking Approval",
-        before: "Middlemen take 10–24% cut before confirming the trip.",
+        before: "Middlemen deduct broker commissions before confirming the trip.",
         after: "Get direct booking approval with 0% commission: keep 100% of your negotiated rate.",
       },
       {
@@ -478,8 +478,8 @@ export const useCaseList: readonly UseCaseDef[] = [
       },
     ],
     costBreakdown: {
-      zaftysLine: "₹0 forever on TranZfort Android, 0% commission, zero forced memberships",
-      legacyLine: "10–24% broker cut per trip (₹4,000–₹10,000 lost on every single long-haul load)",
+      zaftysLine: "$0 forever on TranZfort Android, 0% commission, zero forced memberships",
+      legacyLine: "Opaque broker commissions deducted on every long-haul trip",
       highlight: "Keep ₹30,000–₹80,000+ extra net profit per truck every year by cutting middleman leakage.",
     },
     media: {
@@ -519,7 +519,7 @@ export const stackComparisonRows = [
     profile: "SME Fleet / Broker Office (10–50 Trucks)",
     recommended: "ZAFTYS TMS + NAN-C + TranZfort",
     price: "$0 Solo · $79/mo Dom · $179/mo EXIM",
-    highlights: "Dispatch board, A4/Thermal Print Studio, live One-Push Overflow, offline NAN-C (4–12GB RAM)",
+    highlights: "Dispatch board, A4/Thermal Print Studio, live One-Push Overflow, offline NAN-C (4–32 GB RAM)",
     ctaLabel: "See TMS Pricing",
     ctaTo: paths.pricing,
   },

@@ -9,6 +9,8 @@ import {
 import { ToolActionBar } from "@/components/resources/ToolActionBar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ToolNumberInput } from "@/components/tools/ToolNumberInput";
+import { sanitizePdfText } from "@/lib/tools/tool-pdf";
 import { useToolStorage } from "@/lib/tools/useToolStorage";
 import { paths } from "@/lib/site-paths";
 
@@ -26,7 +28,7 @@ type InvoiceItem = {
 };
 
 const INCOTERMS = ["EXW", "FCA", "FAS", "FOB", "CFR", "CIF", "CPT", "CIP", "DAP", "DPU", "DDP"] as const;
-const SYMBOLS: Record<GlobalCurrency, string> = { USD: "$", EUR: "€", GBP: "£", INR: "₹" };
+const SYMBOLS: Record<GlobalCurrency, string> = { USD: "$", CAD: "CA$", EUR: "€", GBP: "£", INR: "₹" };
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
 type CommercialInvoiceState = {
@@ -159,7 +161,7 @@ const CommercialInvoiceGenerator = () => {
     doc.text("COMMERCIAL INVOICE", m, 14);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
-    doc.text(`Invoice #: ${invoiceNumber}   |   Date: ${invoiceDate}`, 196, 14, { align: "right" });
+    doc.text(sanitizePdfText(`Invoice #: ${invoiceNumber}   |   Date: ${invoiceDate}`), 196, 14, { align: "right" });
 
     y = 32;
     doc.setTextColor(20, 30, 45);
@@ -170,18 +172,33 @@ const CommercialInvoiceGenerator = () => {
 
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8.5);
-    doc.text(`${exporterName}\n${exporterAddress}\nTax / EORI / IEC: ${exporterTaxId}`, m, y + 5, { maxWidth: 88 });
-    doc.text(`${consigneeName}\n${consigneeAddress}\nTax / EIN / EORI: ${consigneeTaxId}`, 110, y + 5, { maxWidth: 86 });
+    const expLines = doc.splitTextToSize(
+      sanitizePdfText(`${exporterName}\n${exporterAddress}\nTax / EORI / IEC: ${exporterTaxId}`),
+      88,
+    );
+    const conLines = doc.splitTextToSize(
+      sanitizePdfText(`${consigneeName}\n${consigneeAddress}\nTax / EIN / EORI: ${consigneeTaxId}`),
+      86,
+    );
+    doc.text(expLines, m, y + 5);
+    doc.text(conLines, 110, y + 5);
 
-    y += 24;
+    y += Math.max(expLines.length, conLines.length) * 4 + 9;
     doc.setDrawColor(210, 218, 228);
     doc.line(m, y, 196, y);
-    y += 6;
-    doc.text(`PO #: ${poNumber}   |   Incoterms 2020: ${incoterm} ${namedPlace}   |   Reason: ${reasonExport}`, m, y);
     y += 5;
-    doc.text(`Port of Loading: ${portLoading}   |   Port of Discharge: ${portDischarge}   |   Currency: ${currency}`, m, y);
-
-    y += 8;
+    const meta1 = doc.splitTextToSize(
+      sanitizePdfText(`PO #: ${poNumber}  |  Incoterms 2020: ${incoterm} ${namedPlace}  |  Reason: ${reasonExport}`),
+      182,
+    );
+    doc.text(meta1, m, y);
+    y += meta1.length * 4.2 + 1;
+    const meta2 = doc.splitTextToSize(
+      sanitizePdfText(`Port of Loading: ${portLoading}  |  Port of Discharge: ${portDischarge}  |  Currency: ${currency}`),
+      182,
+    );
+    doc.text(meta2, m, y);
+    y += meta2.length * 4.2 + 4;
     const drawInvoiceTableHeader = () => {
       doc.setFillColor(241, 245, 249);
       doc.rect(m, y, 182, 7, "F");
@@ -203,7 +220,7 @@ const CommercialInvoiceGenerator = () => {
       const safeQty = Math.max(0, Number(it.qty) || 0);
       const safePrice = Math.max(0, Number(it.unitPrice) || 0);
       const lineTotal = round2(safeQty * safePrice);
-      const descText = `${it.description}${it.sku ? ` (${it.sku})` : ""}`;
+      const descText = sanitizePdfText(`${it.description}${it.sku ? ` (${it.sku})` : ""}`);
       const descLines = doc.splitTextToSize(descText || "-", 78);
       const rowH = Math.max(7, descLines.length * 4.2 + 2.5);
       if (y + rowH > 268) {
@@ -212,11 +229,11 @@ const CommercialInvoiceGenerator = () => {
         drawInvoiceTableHeader();
       }
       doc.text(descLines, m + 2, y);
-      doc.text(it.hsCode || "-", 98, y);
-      doc.text(it.origin || "-", 120, y);
-      doc.text(`${safeQty} ${it.unit}`, 135, y);
-      doc.text(`${pdfCurr}${round2(safePrice).toFixed(2)}`, 155, y);
-      doc.text(`${pdfCurr}${lineTotal.toFixed(2)}`, 194, y, { align: "right" });
+      doc.text(sanitizePdfText(it.hsCode || "-"), 98, y);
+      doc.text(sanitizePdfText(it.origin || "-"), 120, y);
+      doc.text(sanitizePdfText(`${safeQty} ${it.unit}`), 135, y);
+      doc.text(sanitizePdfText(`${pdfCurr}${round2(safePrice).toFixed(2)}`), 155, y);
+      doc.text(sanitizePdfText(`${pdfCurr}${lineTotal.toFixed(2)}`), 194, y, { align: "right" });
       y += rowH;
     }
 
@@ -250,6 +267,16 @@ const CommercialInvoiceGenerator = () => {
     y += 12;
     doc.text("Authorized Signature & Company Stamp: _______________________________", m, y);
 
+    const totalPages = doc.getNumberOfPages();
+    for (let p = 1; p <= totalPages; p += 1) {
+      doc.setPage(p);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7.5);
+      doc.setTextColor(100, 116, 139);
+      doc.text("Template only -- verify HS codes & customs rules before filing.", m, 288);
+      doc.text(`Page ${p} of ${totalPages}`, 196, 288, { align: "right" });
+    }
+
     const safeFile = (invoiceNumber || "zaftys").replace(/[^A-Za-z0-9_-]/g, "-");
     doc.save(`commercial-invoice-${safeFile}.pdf`);
   };
@@ -281,7 +308,7 @@ const CommercialInvoiceGenerator = () => {
     <GlobalToolShell
       slug="commercial-invoice-generator"
       name="Commercial Invoice Generator"
-      seoTitle="Free Commercial Invoice Generator (Zero-Watermark PDF)"
+      seoTitle="Free Commercial Invoice Generator PDF | ZAFTYS"
       seoDescription="Create customs-ready international Commercial Invoices with HS codes, Incoterms 2020, EORI/EIN/IEC tax IDs, and instant zero-login PDF download."
       h1="Free Commercial Invoice Generator (Customs-Ready PDF)"
       subtitle="Build and download clean, zero-watermark export Commercial Invoices in seconds—then 1-click transfer your line items into a matching Packing List."
@@ -319,53 +346,53 @@ const CommercialInvoiceGenerator = () => {
         <div className="grid gap-4 md:grid-cols-2">
           <div className="space-y-2 rounded-xl border border-white/10 bg-white/5 p-3.5">
             <div className="text-xs font-bold uppercase tracking-wider text-sky-300">Exporter / Shipper</div>
-            <Input value={exporterName} onChange={(e) => setExporterName(e.target.value)} placeholder="Company Name" className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-            <Input value={exporterAddress} onChange={(e) => setExporterAddress(e.target.value)} placeholder="Full Address" className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-            <Input value={exporterTaxId} onChange={(e) => setExporterTaxId(e.target.value)} placeholder="Tax ID / EORI / IEC" className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+            <Input aria-label="Exporter company name" value={exporterName} onChange={(e) => setExporterName(e.target.value)} placeholder="Company Name" className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+            <Input aria-label="Exporter address" value={exporterAddress} onChange={(e) => setExporterAddress(e.target.value)} placeholder="Full Address" className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+            <Input aria-label="Exporter tax ID" value={exporterTaxId} onChange={(e) => setExporterTaxId(e.target.value)} placeholder="Tax ID / EORI / IEC" className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
           </div>
           <div className="space-y-2 rounded-xl border border-white/10 bg-white/5 p-3.5">
             <div className="text-xs font-bold uppercase tracking-wider text-sky-300">Importer / Consignee</div>
-            <Input value={consigneeName} onChange={(e) => setConsigneeName(e.target.value)} placeholder="Company Name" className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-            <Input value={consigneeAddress} onChange={(e) => setConsigneeAddress(e.target.value)} placeholder="Full Address" className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-            <Input value={consigneeTaxId} onChange={(e) => setConsigneeTaxId(e.target.value)} placeholder="EIN / EORI / VAT ID" className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+            <Input aria-label="Consignee company name" value={consigneeName} onChange={(e) => setConsigneeName(e.target.value)} placeholder="Company Name" className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+            <Input aria-label="Consignee address" value={consigneeAddress} onChange={(e) => setConsigneeAddress(e.target.value)} placeholder="Full Address" className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+            <Input aria-label="Consignee tax ID" value={consigneeTaxId} onChange={(e) => setConsigneeTaxId(e.target.value)} placeholder="EIN / EORI / VAT ID" className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">Invoice #</label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Invoice #</span>
             <Input value={invoiceNumber} onChange={(e) => setInvoiceNumber(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">Date</label>
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Date</span>
             <Input type="date" value={invoiceDate} onChange={(e) => setInvoiceDate(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">Incoterms 2020</label>
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Incoterms 2020</span>
             <select value={incoterm} onChange={(e) => setIncoterm(e.target.value)} className="h-8 w-full rounded-md border border-white/15 bg-slate-900/70 px-2 text-xs text-white">
               {INCOTERMS.map((t) => <option key={t} value={t}>{t}</option>)}
             </select>
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">Named Place</label>
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Named Place</span>
             <Input value={namedPlace} onChange={(e) => setNamedPlace(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">PO #</label>
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">PO #</span>
             <Input value={poNumber} onChange={(e) => setPoNumber(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">Port of Loading</label>
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Port of Loading</span>
             <Input value={portLoading} onChange={(e) => setPortLoading(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">Port of Discharge</label>
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Port of Discharge</span>
             <Input value={portDischarge} onChange={(e) => setPortDischarge(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">Reason for Export</label>
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Reason for Export</span>
             <Input value={reasonExport} onChange={(e) => setReasonExport(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
+          </label>
         </div>
 
         {/* Line Items */}
@@ -378,36 +405,36 @@ const CommercialInvoiceGenerator = () => {
           </div>
           {items.map((it) => (
             <div key={it.id} className="grid grid-cols-2 gap-2 rounded-xl border border-white/10 bg-white/5 p-3 sm:grid-cols-12">
-              <div className="sm:col-span-2">
-                <label className="mb-1 block text-[10px] uppercase text-slate-400">SKU / Part #</label>
+              <label className="block sm:col-span-2">
+                <span className="mb-1 block text-[10px] uppercase text-slate-400">SKU / Part #</span>
                 <Input value={it.sku} onChange={(e) => updateItem(it.id, { sku: e.target.value })} placeholder="SKU" className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-              </div>
-              <div className="col-span-2 sm:col-span-3">
-                <label className="mb-1 block text-[10px] uppercase text-slate-400">Description</label>
+              </label>
+              <label className="block col-span-2 sm:col-span-3">
+                <span className="mb-1 block text-[10px] uppercase text-slate-400">Description</span>
                 <Input value={it.description} onChange={(e) => updateItem(it.id, { description: e.target.value })} placeholder="Description" className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-              </div>
-              <div className="sm:col-span-2">
-                <label className="mb-1 block text-[10px] uppercase text-slate-400">HS Code</label>
+              </label>
+              <label className="block sm:col-span-2">
+                <span className="mb-1 block text-[10px] uppercase text-slate-400">HS Code</span>
                 <Input value={it.hsCode} onChange={(e) => updateItem(it.id, { hsCode: e.target.value })} placeholder="HS Code" className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-              </div>
-              <div className="sm:col-span-1">
-                <label className="mb-1 block text-[10px] uppercase text-slate-400">Orig</label>
+              </label>
+              <label className="block sm:col-span-1">
+                <span className="mb-1 block text-[10px] uppercase text-slate-400">Orig</span>
                 <Input value={it.origin} onChange={(e) => updateItem(it.id, { origin: e.target.value })} placeholder="Origin" className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-              </div>
-              <div className="sm:col-span-1">
-                <label className="mb-1 block text-[10px] uppercase text-slate-400">Qty</label>
-                <Input type="number" min={1} value={it.qty} onChange={(e) => updateItem(it.id, { qty: Number(e.target.value) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-              </div>
-              <div className="sm:col-span-1">
-                <label className="mb-1 block text-[10px] uppercase text-slate-400">Unit</label>
+              </label>
+              <label className="block sm:col-span-1">
+                <span className="mb-1 block text-[10px] uppercase text-slate-400">Qty</span>
+                <ToolNumberInput min={1} integer emptyFallback={1} value={it.qty} onValueChange={(v) => updateItem(it.id, { qty: v })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+              </label>
+              <label className="block sm:col-span-1">
+                <span className="mb-1 block text-[10px] uppercase text-slate-400">Unit</span>
                 <Input value={it.unit} onChange={(e) => updateItem(it.id, { unit: e.target.value })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-              </div>
+              </label>
               <div className="flex items-end gap-1.5 sm:col-span-2">
-                <div className="flex-1">
-                  <label className="mb-1 block text-[10px] uppercase text-slate-400">Price ({sym})</label>
-                  <Input type="number" min={0} step="0.01" value={it.unitPrice} onChange={(e) => updateItem(it.id, { unitPrice: Number(e.target.value) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-                </div>
-                <button type="button" aria-label="Remove item" onClick={() => removeItem(it.id)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-slate-400 hover:text-red-300">
+                <label className="block flex-1">
+                  <span className="mb-1 block text-[10px] uppercase text-slate-400">Price ({sym})</span>
+                  <ToolNumberInput min={0} value={it.unitPrice} onValueChange={(v) => updateItem(it.id, { unitPrice: v })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+                </label>
+                <button type="button" aria-label="Remove item" disabled={items.length <= 1} onClick={() => removeItem(it.id)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-slate-400 hover:text-red-300 disabled:opacity-40">
                   <Trash2 size={13} />
                 </button>
               </div>
@@ -416,14 +443,14 @@ const CommercialInvoiceGenerator = () => {
         </div>
 
         <div className="grid gap-3 rounded-xl border border-sky-400/30 bg-slate-950/75 p-4 sm:grid-cols-3">
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">Freight ({sym})</label>
-            <Input type="number" min={0} value={freightCharge} onChange={(e) => setFreightCharge(Number(e.target.value))} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">Insurance ({sym})</label>
-            <Input type="number" min={0} value={insuranceCharge} onChange={(e) => setInsuranceCharge(Number(e.target.value))} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Freight ({sym})</span>
+            <ToolNumberInput min={0} value={freightCharge} onValueChange={setFreightCharge} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Insurance ({sym})</span>
+            <ToolNumberInput min={0} value={insuranceCharge} onValueChange={setInsuranceCharge} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+          </label>
           <div className="rounded-lg border border-sky-400/30 bg-sky-500/15 px-3 py-2">
             <div className="text-[11px] text-sky-200">Invoice Total ({currency})</div>
             <div className="text-xl font-bold text-white">{sym}{round2(totals.grandTotal).toLocaleString()}</div>

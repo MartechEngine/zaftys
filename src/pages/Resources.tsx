@@ -12,20 +12,23 @@ import { breadcrumbSchema, resourcesHubSchema } from "@/lib/schema";
 import { listReports } from "@/lib/market-reports-data";
 import { listPosts } from "@/lib/blog-data";
 import { freeToolsCatalog } from "@/lib/free-tools-catalog";
+import { globalToolsCatalog } from "@/lib/global-tools-catalog";
 import { paths } from "@/lib/site-paths";
 
 const Resources = () => {
   const reportCount = listReports().length;
   const postCount = listPosts().length;
-  const toolCount = freeToolsCatalog.length;
+  const indiaToolCount = freeToolsCatalog.length;
+  const globalToolCount = globalToolsCatalog.filter((t) => t.available).length;
+  const toolCount = indiaToolCount + globalToolCount;
 
   const hubs = [
     {
       icon: Calculator,
       title: "Free Tools",
-      body: `${toolCount} browser-local calculators and makers, LR/Bilty PDF, 32ft load, axle/GVW, diesel escalation, freight rate, e-Way Bill, ODC permit, and trip profit. No login.`,
+      body: `${toolCount} browser-local calculators and PDF generators (${indiaToolCount} India road & GST tools + ${globalToolCount} Global EXIM tools): LR/Bilty maker, 32ft load, axle GVW, e-Way Bill, CBM/DIM weight, commercial invoice, and packing list. Zero login.`,
       to: paths.freeTools,
-      cta: "Browse free tools",
+      cta: `Browse all ${toolCount} free tools`,
       variant: "accent" as const,
     },
     {
@@ -71,17 +74,17 @@ const Resources = () => {
         <CTAGroup className="justify-start sm:justify-start">
           <Button asChild size="lg" variant="accent">
             <Link to={paths.freeTools}>
-              Open Free Tools <ArrowRight className="ml-2" size={18} />
-            </Link>
-          </Button>
-          <Button asChild size="lg" variant="on-dark-outline">
-            <Link to={paths.freeTools}>
-              Global EXIM Tools
+              Open {toolCount} Free Tools <ArrowRight className="ml-2" size={18} />
             </Link>
           </Button>
           <Button asChild size="lg" variant="on-dark-outline">
             <Link to={paths.blog}>
-              Read ops blogs
+              Read {postCount} Ops Blogs
+            </Link>
+          </Button>
+          <Button asChild size="lg" variant="on-dark-outline">
+            <Link to={paths.reports}>
+              Market Reports
             </Link>
           </Button>
         </CTAGroup>
@@ -118,6 +121,31 @@ const Resources = () => {
                 </CardContent>
               </Card>
             ))}
+          </div>
+          <div className="mx-auto mt-12 max-w-6xl rounded-xl border border-border bg-surface p-6 md:p-8">
+            <h2 className="font-heading text-xl font-bold text-navy md:text-2xl">
+              Built directly from live domestic FTL and global EXIM operations
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
+              Every calculator, regulatory guide, and market report in this hub reflects real dispatch workflows run on ZAFTYS TMS and the TranZfort freight network. Use the India tools for GST Lorry Receipt (LR/Bilty) PDFs, CGST Rule 138(10) e-Way Bill validity, MoRTH axle-load limits, diesel escalation formulas, and per-trip truck profitability. Use the Global EXIM tools for air and ocean CBM/DIM chargeable weight, 20ft/40ft/53ft container pallet fit, US NMFC freight class density, LCL vs FCL landed cost break-even, and zero-watermark commercial invoice and export packing list PDFs.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Button asChild size="sm" variant="outline-brand">
+                <Link to={paths.tools.lrBiltyGenerator}>LR / Bilty PDF Maker</Link>
+              </Button>
+              <Button asChild size="sm" variant="outline-brand">
+                <Link to={paths.tools.ewayBillValidityCalculator}>e-Way Bill Calculator</Link>
+              </Button>
+              <Button asChild size="sm" variant="outline-brand">
+                <Link to={paths.globalToolsMap.cbmDimWeightCalculator}>CBM &amp; DIM Calculator</Link>
+              </Button>
+              <Button asChild size="sm" variant="outline-brand">
+                <Link to={paths.globalToolsMap.commercialInvoiceGenerator}>Commercial Invoice PDF</Link>
+              </Button>
+              <Button asChild size="sm" variant="outline-brand">
+                <Link to={paths.pricing}>ZAFTYS TMS Pricing ($0 Solo)</Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>

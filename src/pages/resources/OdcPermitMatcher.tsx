@@ -257,7 +257,7 @@ Check free: https://zaftys.com${paths.tools.odcPermitMatcher}`;
     <ToolPageLayout
       slug="odc-permit-trailer-matcher"
       name="MoRTH ODC Permit & Trailer Matcher"
-      seoTitle="MoRTH ODC Permit, HT-1 to HT-13 & Trailer Matcher India | ZAFTYS"
+      seoTitle="MoRTH ODC Permit & Hydraulic Trailer Matcher | ZAFTYS"
       seoDescription="Check CMVR Rule 93 & GSR 435(E) ODC status, travelling height, flatbed vs lowbed vs hydraulic modular HT-1 to HT-13 class, and MoRTH NH permit fees free."
       h1="MoRTH ODC Permit & Trailer Matcher"
       subtitle="Evaluate CMVR Rule 93 & GSR 435(E) envelopes, compute final travelling height, match hydraulic HT-1 to HT-13 classes, and estimate NH permit fees."
@@ -540,10 +540,14 @@ Check free: https://zaftys.com${paths.tools.odcPermitMatcher}`;
               <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-700/60">
                 <span className="inline-flex items-center gap-1.5 text-slate-300">
                   <Clock size={13} className="text-teal-400" />
-                  ODC e-Way Validity ({distanceKm} km): <strong className="text-white">{result.ewayDaysOdc} days</strong>
+                  {result.needsMorthPortal ? "ODC e-Way Validity (20 km/day)" : "Standard e-Way Validity (200 km/day)"} ({distanceKm} km):{" "}
+                  <strong className="text-white">
+                    {result.needsMorthPortal ? result.ewayDaysOdc : result.ewayDaysNormal}{" "}
+                    {(result.needsMorthPortal ? result.ewayDaysOdc : result.ewayDaysNormal) === 1 ? "day" : "days"}
+                  </strong>
                 </span>
                 <Link
-                  to={`${paths.tools.ewayBillValidityCalculator}?cargoType=odc&distance=${distanceKm}`}
+                  to={`${paths.tools.ewayBillValidityCalculator}?cargoType=${result.needsMorthPortal ? "odc" : "normal"}&distance=${distanceKm}`}
                   className="inline-flex items-center gap-1 font-semibold text-violet-300 hover:text-violet-200 hover:underline"
                 >
                   Open e-Way Bill Clock <ArrowRight size={13} />

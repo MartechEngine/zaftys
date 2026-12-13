@@ -33,6 +33,7 @@ const Technology = () => (
       title={pageSeo.technology.title}
       description={pageSeo.technology.description}
       canonical={paths.technology.tms}
+      image="/images/og/zaftys-tms.png"
       schema={[
         organizationSchema,
         softwareApplicationSchema,

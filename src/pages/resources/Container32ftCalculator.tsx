@@ -4,6 +4,7 @@ import { ArrowRight, Plus, Trash2 } from "lucide-react";
 import { ToolPageLayout } from "@/components/resources/ToolPageLayout";
 import { ToolActionBar } from "@/components/resources/ToolActionBar";
 import { Input } from "@/components/ui/input";
+import { ToolNumberInput } from "@/components/tools/ToolNumberInput";
 import {
   calculateMultiSkuLoad,
   indianContainerTrucks,
@@ -230,7 +231,7 @@ export default function Container32ftCalculator() {
     <ToolPageLayout
       slug="32ft-container-load-calculator"
       name="32ft Container & Truck Load Calculator"
-      seoTitle="32 Ft Container Truck Load & CFT/CBM Calculator (SXL/MXL) | ZAFTYS"
+      seoTitle="32 Ft Container Truck Load Calculator (SXL/MXL) | ZAFTYS"
       seoDescription="Calculate 32ft SXL (7-9T) vs MXL (14-18T) container capacity in CFT, CBM & tons. Multi-SKU, pallet presets, stackability & 14ft to 32ft HQ comparison."
       h1="32ft Container & Truck Load Calculator (SXL vs MXL)"
       subtitle="Add one or multiple carton/pallet SKUs, set stackability limits, and instantly check CFT, CBM, floor footprint, cube-out vs. weigh-out risk, and the best-fit Indian truck from 14ft to 32ft High Cube."
@@ -349,6 +350,7 @@ export default function Container32ftCalculator() {
                     />
                     <div className="flex items-center gap-2">
                       <select
+                        aria-label={`SKU ${index + 1} dimension unit`}
                         className="h-9 rounded-lg px-2.5 text-xs font-semibold"
                         value={item.unit}
                         onChange={(e) => updateItem(item.id, "unit", e.target.value as UnitLength)}
@@ -372,69 +374,64 @@ export default function Container32ftCalculator() {
                   </div>
 
                   <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                    <div>
-                      <label className="text-[11px] font-semibold text-slate-200">
+                    <label className="block">
+                      <span className="text-[11px] font-semibold text-slate-200">
                         Length ({item.unit})
-                      </label>
-                      <Input
-                        type="number"
+                      </span>
+                      <ToolNumberInput
                         min={0}
                         className="mt-1 h-9 text-xs tabular-nums"
-                        value={item.length || ""}
-                        onChange={(e) => updateItem(item.id, "length", Number(e.target.value))}
+                        value={item.length}
+                        onValueChange={(v) => updateItem(item.id, "length", v)}
                       />
-                    </div>
-                    <div>
-                      <label className="text-[11px] font-semibold text-slate-200">
+                    </label>
+                    <label className="block">
+                      <span className="text-[11px] font-semibold text-slate-200">
                         Width ({item.unit})
-                      </label>
-                      <Input
-                        type="number"
+                      </span>
+                      <ToolNumberInput
                         min={0}
                         className="mt-1 h-9 text-xs tabular-nums"
-                        value={item.width || ""}
-                        onChange={(e) => updateItem(item.id, "width", Number(e.target.value))}
+                        value={item.width}
+                        onValueChange={(v) => updateItem(item.id, "width", v)}
                       />
-                    </div>
-                    <div>
-                      <label className="text-[11px] font-semibold text-slate-200">
+                    </label>
+                    <label className="block">
+                      <span className="text-[11px] font-semibold text-slate-200">
                         Height ({item.unit})
-                      </label>
-                      <Input
-                        type="number"
+                      </span>
+                      <ToolNumberInput
                         min={0}
                         className="mt-1 h-9 text-xs tabular-nums"
-                        value={item.height || ""}
-                        onChange={(e) => updateItem(item.id, "height", Number(e.target.value))}
+                        value={item.height}
+                        onValueChange={(v) => updateItem(item.id, "height", v)}
                       />
-                    </div>
-                    <div>
-                      <label className="text-[11px] font-semibold text-slate-200">Wt/Unit (kg)</label>
-                      <Input
-                        type="number"
+                    </label>
+                    <label className="block">
+                      <span className="text-[11px] font-semibold text-slate-200">Wt/Unit (kg)</span>
+                      <ToolNumberInput
                         min={0}
                         className="mt-1 h-9 text-xs tabular-nums"
-                        value={item.weightKgPerUnit || ""}
-                        onChange={(e) =>
-                          updateItem(item.id, "weightKgPerUnit", Number(e.target.value))
-                        }
+                        value={item.weightKgPerUnit}
+                        onValueChange={(v) => updateItem(item.id, "weightKgPerUnit", v)}
                       />
-                    </div>
+                    </label>
                   </div>
 
                   <div className="grid grid-cols-3 gap-2.5">
-                    <div>
-                      <label className="text-[11px] font-semibold text-slate-200">Quantity</label>
-                      <Input
-                        type="number"
+                    <label className="block">
+                      <span className="text-[11px] font-semibold text-slate-200">Quantity</span>
+                      <ToolNumberInput
                         min={1}
+                        integer
+                        emptyFallback={1}
                         className="mt-1 h-9 text-xs tabular-nums"
-                        value={item.qty || ""}
-                        onChange={(e) => updateItem(item.id, "qty", Number(e.target.value))}
+                        value={item.qty}
+                        onValueChange={(v) => updateItem(item.id, "qty", v)}
                       />
-                    </div>
-                    <div>
-                      <label className="text-[11px] font-semibold text-slate-200">Stackable?</label>
+                    </label>
+                    <label className="block">
+                      <span className="text-[11px] font-semibold text-slate-200">Stackable?</span>
                       <select
                         className="mt-1 flex h-9 w-full rounded-xl px-2 text-xs font-medium"
                         value={item.stackable ? "yes" : "no"}
@@ -443,29 +440,28 @@ export default function Container32ftCalculator() {
                         <option value="yes">Yes</option>
                         <option value="no">No (Floor)</option>
                       </select>
-                    </div>
-                    <div>
-                      <label className="text-[11px] font-semibold text-slate-200">Max Layers</label>
-                      <Input
-                        type="number"
+                    </label>
+                    <label className="block">
+                      <span className="text-[11px] font-semibold text-slate-200">Max Layers</span>
+                      <ToolNumberInput
                         min={1}
                         max={12}
+                        integer
+                        emptyFallback={1}
                         disabled={!item.stackable}
                         className="mt-1 h-9 text-xs tabular-nums disabled:opacity-50"
                         value={item.stackable ? item.maxLayers : 1}
-                        onChange={(e) =>
-                          updateItem(item.id, "maxLayers", Math.max(1, Number(e.target.value)))
-                        }
+                        onValueChange={(v) => updateItem(item.id, "maxLayers", v)}
                       />
-                    </div>
+                    </label>
                   </div>
                 </div>
               ))}
             </div>
 
             <div className="hw-module grid gap-3.5 rounded-2xl p-4 sm:grid-cols-2">
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Target Truck Class</label>
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">Target Truck Class</span>
                 <select
                   className="flex h-10 w-full rounded-xl px-3 py-2 text-sm"
                   value={targetTruckId}
@@ -477,21 +473,21 @@ export default function Container32ftCalculator() {
                     </option>
                   ))}
                 </select>
-              </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Packing Efficiency (%)
-                </label>
-                <Input
-                  type="number"
+                </span>
+                <ToolNumberInput
                   min={50}
                   max={100}
+                  integer
+                  emptyFallback={85}
                   className="tabular-nums"
-                  value={efficiency || ""}
-                  onChange={(e) => setEfficiency(Number(e.target.value))}
-                  onBlur={() => setEfficiency(Math.min(100, Math.max(50, efficiency || 85)))}
+                  value={efficiency}
+                  onValueChange={setEfficiency}
                 />
-              </div>
+              </label>
             </div>
           </div>
 

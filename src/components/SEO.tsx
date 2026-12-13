@@ -62,7 +62,7 @@ const SEO = ({
   const robotsContent = robots ?? (noindex ? "noindex, nofollow" : "max-image-preview:large");
   const pageUrl = canonical != null ? absoluteUrl(canonical) : BASE_URL;
   const imageUrl = image.startsWith("http") ? image : `${BASE_URL}${image}`;
-  const showCanonical = canonical != null || (!noindex && !robots);
+  const showCanonical = canonical != null;
   const isDefaultOg = image === DEFAULT_OG_IMAGE || imageUrl.endsWith(DEFAULT_OG_IMAGE);
   const resolvedImageWidth = imageWidth ?? (isDefaultOg ? 1200 : undefined);
   const resolvedImageHeight = imageHeight ?? (isDefaultOg ? 630 : undefined);

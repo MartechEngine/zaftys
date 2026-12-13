@@ -236,7 +236,7 @@ const Contact = () => {
               <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center border border-border bg-white text-primary">
                 <info.icon size={22} />
               </div>
-              <h3 className="mb-2 font-heading text-lg font-bold text-navy">{info.title}</h3>
+              <h2 className="mb-2 font-heading text-lg font-bold text-navy">{info.title}</h2>
               {info.details.map((detail, dIndex) => {
                 if (info.title === "Phone Support") {
                   const tel = detail.replace(/[^+\d]/g, "");

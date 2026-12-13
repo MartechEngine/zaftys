@@ -158,7 +158,7 @@ export const industries: readonly IndustryRecord[] = [
     seoH1: "Mining product transportation - tippers for every mineral lane.",
     seoTitle: "Mining Product Transport India | Tipper",
     seoDescription:
-      "Mining product transport for coal, iron ore, limestone, bauxite, manganese, chrome, overburden, and aggregates. Pit-to-plant tippers, weighbridge discipline, own capacity first.",
+      "Mining transport for coal, iron ore, limestone, bauxite, manganese, chrome, and aggregates. Pit-to-plant tippers with weighbridge discipline.",
     faqs: [
       {
         question: "Is this only coal, or all mining products?",
@@ -317,7 +317,7 @@ export const industries: readonly IndustryRecord[] = [
     seoH1: "Port to city and city to port - container road transport.",
     seoTitle: "Container Transport India | Port to City",
     seoDescription:
-      "Container transportation by road: port to city, city to port, port to factory, and ICD/CFS legs. 32 ft and 40 ft trailers, plant and port windows, own fleet first.",
+      "Container road transport: port to city, port to factory, and ICD/CFS legs. 32ft and 40ft trailers timed to plant and port windows.",
     faqs: [
       {
         question: "Do you move containers port to city and city to port?",
@@ -395,7 +395,7 @@ export const industries: readonly IndustryRecord[] = [
     whatsappPrefill:
       "Hi ZAFTYS, I need a quote for chemical freight.\n\nOrigin (plant):\nDestination:\nProduct / packaging (bulk tanker / drums / packaged):\nTrips per week:\n",
     seoH1: "Chemical freight with tanker class and papers in order.",
-    seoTitle: "Chemical Logistics India | Tanker & Packaged Transport",
+    seoTitle: "Chemical Logistics India | Tanker Transport | ZAFTYS",
     seoDescription:
       "Industrial chemical and bulk liquid transport with tanker or closed-body class, wash and document discipline, own fleet first and labeled network overflow.",
     faqs: [
@@ -476,7 +476,7 @@ export const industries: readonly IndustryRecord[] = [
     seoH1: "Manufacturing FTL timed to production windows.",
     seoTitle: "Manufacturing Logistics India | Plant Window FTL",
     seoDescription:
-      "Inbound, outbound, and inter-plant manufacturing freight timed to shift gates and line schedules. Own fleet first, labeled network overflow, ZAFTYS TMS visibility.",
+      "Inbound, outbound, and inter-plant manufacturing freight timed to shift gates. Own fleet first, labeled network overflow, and TMS visibility.",
     faqs: [
       {
         question: "Do you support multi-plant manufacturing networks?",
@@ -633,7 +633,7 @@ export const industries: readonly IndustryRecord[] = [
     whatsappPrefill:
       "Hi ZAFTYS, I need a quote for industrial logistics.\n\nPlants involved:\nCorridor / lanes:\nCargo mix / body classes:\nContract vs spot split:\n",
     seoH1: "Industrial logistics - one desk across plants.",
-    seoTitle: "Industrial Logistics India | Multi-Plant Freight Programs",
+    seoTitle: "Industrial Logistics India | Multi-Plant FTL | ZAFTYS",
     seoDescription:
       "Multi-plant industrial freight with contract lanes, labeled spot overflow, shutdown windows, and ZAFTYS TMS. Own fleet first across mixed body classes.",
     faqs: [

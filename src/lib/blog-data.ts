@@ -1436,7 +1436,7 @@ export const blogPosts: readonly BlogPost[] = [
         { label: "Quote Trap", value: "Compare landed ₹/MT including detention, unloading & return risk—not base ₹/km alone" },
       ],
       toolCta: { label: "Open Freight Rate & PTKM Calculator", to: "/free-tools/freight-rate-calculator" },
-      secondaryCta: { label: "See ZAFTYS TMS Pricing (₹2,999/mo)", to: "/pricing" },
+      secondaryCta: { label: "See ZAFTYS TMS Pricing ($0 Solo · $79/mo Team)", to: "/pricing" },
     },
     category: "operations",
     tags: [
@@ -1679,7 +1679,7 @@ export const blogPosts: readonly BlogPost[] = [
         heading: "Free Tools, Platform & 2026 Related Guides",
         paragraphs: [
           "Move beyond map-pin GPS by testing browser-local dispatch tools first: generate compliant 3-copy consignment notes in our free [Online LR / Bilty PDF Maker](/free-tools/lr-bilty-generator) and check Part-B transit hours in the [e-Way Bill Validity Calculator](/free-tools/eway-bill-validity-calculator).",
-          "For full plant dispatch control, start [ZAFTYS TMS](/zaftys-tms) free for 1 user (+ unlimited local NAN-C AI) or scale to ₹2,999/month for 5 seats + Gemini + BYOK ([Pricing](/pricing)) with One-Push Overflow to [TranZfort](/network/tranzfort) (always free, 0% commission, 20 loads/day). Pair this guide with [Industrial TMS Control Stack](/blog/industrial-tms-control-stack-india), [TMS Evaluation Guide for Indian Manufacturers](/blog/tms-evaluation-guide-indian-manufacturers), and [TMS Software Pricing India 2026 (3-Year TCO)](/blog/tms-software-pricing-india-2026-3-year-tco-comparison).",
+          "For full plant dispatch control, start [ZAFTYS TMS](/zaftys-tms) free for 1 user (+ unlimited local NAN-C AI) or scale to $79/mo Domestic Team ($179/mo EXIM) for 5 seats + Cloud AI + BYOK ([Pricing](/pricing)) with One-Push Overflow to [TranZfort](/network/tranzfort) (always free, 0% commission, 20 loads/day). Pair this guide with [Industrial TMS Control Stack](/blog/industrial-tms-control-stack-india), [TMS Evaluation Guide for Indian Manufacturers](/blog/tms-evaluation-guide-indian-manufacturers), and [TMS Software Pricing India 2026 (3-Year TCO)](/blog/tms-software-pricing-india-2026-3-year-tco-comparison).",
         ],
       },
     ],
@@ -1890,7 +1890,7 @@ export const blogPosts: readonly BlogPost[] = [
         heading: "Free Tools, Fleet & 2026 Related Guides",
         paragraphs: [
           "Before staging a coil-well or flatbed trailer at the mill weighbridge, verify tandem/tridem axle group limits in our [India Axle Load & GVW Limit Calculator](/free-tools/axle-load-gvw-calculator) and benchmark dedicated flatbed lane economics in the [Truck Freight Rate & PTKM Calculator](/free-tools/freight-rate-calculator).",
-          "Charter coil-well flatbeds on [ZAFTYS Fleet](/fleet), contract primary steel-mill lanes via [ZAFTYS Contract Logistics](/logistics/contract-logistics), or manage mill dispatch and weighbridge slips in [ZAFTYS TMS](/zaftys-tms) (₹2,999/mo flat; see [Pricing](/pricing)). See also [India Axle Load Norms & GVW Limits](/blog/india-axle-load-gvw-limits-heavy-freight) and [ODC Trailer Selection: Flatbed, Semi-Low-Bed & Low-Bed](/blog/odc-trailer-selection-flatbed-semi-low-bed-low-bed-hydraulic-india).",
+          "Charter coil-well flatbeds on [ZAFTYS Fleet](/fleet), contract primary steel-mill lanes via [ZAFTYS Contract Logistics](/logistics/contract-logistics), or manage mill dispatch and weighbridge slips in [ZAFTYS TMS](/zaftys-tms) ($0 Solo forever or $79/mo Domestic Team; see [Pricing](/pricing)). See also [India Axle Load Norms & GVW Limits](/blog/india-axle-load-gvw-limits-heavy-freight) and [ODC Trailer Selection: Flatbed, Semi-Low-Bed & Low-Bed](/blog/odc-trailer-selection-flatbed-semi-low-bed-low-bed-hydraulic-india).",
         ],
       },
     ],
@@ -2075,7 +2075,7 @@ export const blogPosts: readonly BlogPost[] = [
         heading: "Free Tools, Fleet & 2026 Related Guides",
         paragraphs: [
           "Quantify how packing-plant gate queues erode corridor margins using our [Truck Trip Profit & Margin Calculator](/free-tools/trip-profit-calculator), and check fly-ash bulker or tipper gross weight caps in the [India Axle Load & GVW Limit Calculator](/free-tools/axle-load-gvw-calculator).",
-          "Deploy dedicated cement and bulk fleets through [ZAFTYS Contract Logistics](/logistics/contract-logistics) and enforce 5-stage yard TAT timestamps inside [ZAFTYS TMS](/zaftys-tms) (₹2,999/mo for 5 seats; see [Pricing](/pricing)). Read our companion guides on [Plant Detention & Turnaround Time (TAT)](/blog/plant-detention-tat-yard-gate-india) and [5 Hidden Cost Leaks in Heavy Industrial Freight](/blog/5-hidden-cost-leaks-heavy-industrial-freight-tms-3pl-guide).",
+          "Deploy dedicated cement and bulk fleets through [ZAFTYS Contract Logistics](/logistics/contract-logistics) and enforce 5-stage yard TAT timestamps inside [ZAFTYS TMS](/zaftys-tms) ($79/mo for 5 seats; see [Pricing](/pricing)). Read our companion guides on [Plant Detention & Turnaround Time (TAT)](/blog/plant-detention-tat-yard-gate-india) and [5 Hidden Cost Leaks in Heavy Industrial Freight](/blog/5-hidden-cost-leaks-heavy-industrial-freight-tms-3pl-guide).",
         ],
       },
     ],
@@ -2261,7 +2261,7 @@ export const blogPosts: readonly BlogPost[] = [
         heading: "Free Tools, Fleet & 2026 Related Guides",
         paragraphs: [
           "Before confirming a vehicle at the loading bay, match cargo CFT/CBM to vehicle body in the [32ft Container & Truck Load Calculator](/free-tools/32ft-container-load-calculator) and confirm legal net payload in the [India Axle Load & GVW Limit Calculator](/free-tools/axle-load-gvw-calculator).",
-          "Access LCVs to multi-axle trailers on [ZAFTYS Fleet](/fleet), schedule factory dispatch windows in [ZAFTYS TMS](/zaftys-tms) (flat ₹2,999/mo; see [Pricing](/pricing)), and source verified overflow capacity at 0% commission on [TranZfort](/network/tranzfort). Related 2026 guides: [32-Foot Container Trucks: SXL vs MXL](/blog/32-feet-container-truck-dimensions-payload-sxl-mxl-guide) and [Transporter Indent Management & OTIF](/blog/transporter-indent-management-otif-india-placement-sla-guide).",
+          "Access LCVs to multi-axle trailers on [ZAFTYS Fleet](/fleet), schedule factory dispatch windows in [ZAFTYS TMS](/zaftys-tms) ($0 Solo forever or $79/mo Domestic Team; see [Pricing](/pricing)), and source verified overflow capacity at 0% commission on [TranZfort](/network/tranzfort). Related 2026 guides: [32-Foot Container Trucks: SXL vs MXL](/blog/32-feet-container-truck-dimensions-payload-sxl-mxl-guide) and [Transporter Indent Management & OTIF](/blog/transporter-indent-management-otif-india-placement-sla-guide).",
         ],
       },
     ],
@@ -2504,7 +2504,7 @@ export const blogPosts: readonly BlogPost[] = [
         paragraphs: [
           "Walk the gate of a steel rolling mill in Chhattisgarh, a cement grinding unit in Rajasthan, a chemical complex in Gujarat, or an FMCG hub near Chakan or Bhiwandi. The picture repeats. A line of 16-wheeler and 18-wheeler trailers sits on the state highway. Drivers sleep in cabs waiting for loading slips. Security scribbles vehicle numbers into a paper register. Dispatch clerks drown in physical LRs.",
           "You can spend crores on SAP or Oracle inside the four walls and still lose the shipment the moment finished goods leave the warehouse bay. ERP knows the sales order. The highway does not. That gap is the TMS job, and it starts before the truck is even allowed through the barrier.",
-          "Without a working plant TMS, the unmanaged bottleneck is a chain. Trucks queue on the road and generate detention. Manual security logs sit on paper. Gross and tare weigh wait in a second queue, with a real tamper risk if a clerk can type a number. Delayed paper L₹and physical PODs then start the finance fight weeks later. None of that is a 'visibility' problem. It is a stage problem.",
+          "Without a working plant TMS, the unmanaged bottleneck is a chain. Trucks queue on the road and generate detention. Manual security logs sit on paper. Gross and tare weigh wait in a second queue, with a real tamper risk if a clerk can type a number. Delayed paper LRs and physical PODs then start the finance fight weeks later. None of that is a 'visibility' problem. It is a stage problem.",
         ],
       },
       {
@@ -2513,7 +2513,7 @@ export const blogPosts: readonly BlogPost[] = [
           "When logistics teams run daily FTL on phone and WhatsApp, four expensive failures show up again and again. They are not software bugs. They are process holes a TMS either closes or ignores.",
           "Uncontrolled plant detention: drivers arrive unannounced, fill the bays in the peak window, and leave the same bays idle at night. Unplanned queueing becomes a detention claim from the transporter. You pay for hours that never produced a loaded truck. Timed slots and a gate that can refuse an early arrival are operational, not decorative.",
           "Spot vehicle visibility blackout: NITI Aayog's Transforming Trucking in India work is widely cited for the structure of the market. A large majority of freight capacity sits with small owner-operators, many with fewer than five goods vehicles. When internal fleet is full and you hire through a local broker, the hardwired GPS box you specified in the IT RFP is not on that truck. If the TMS cannot see that vehicle, your control tower is a dedicated-fleet toy.",
-          "Working capital locked in paper PODs: transporters mail physical L₹to head office on a monthly cycle. One missing stamp or a lost sheet can halt customer invoicing for 45 to 60 days. That is not a courier problem. It is a proof-of-delivery design problem.",
+          "Working capital locked in paper PODs: transporters mail physical LRs to head office on a monthly cycle. One missing stamp or a lost sheet can halt customer invoicing for 45 to 60 days. That is not a courier problem. It is a proof-of-delivery design problem.",
           "e-Way Bill expiry fines: highway checking posts do impound cargo when validity lapses. Dispatch that cannot see remaining distance and time against the GST portal window will miss the extension. A TMS that cannot alert on e-Way Bill clock is not ready for India, no matter how pretty the North American lane board looks.",
         ],
         exhibits: tmsEvalExhibits["What informal coordination actually costs"],
@@ -2628,7 +2628,7 @@ export const blogPosts: readonly BlogPost[] = [
         heading: "Free Tools, Platform Pricing & 2026 Related Guides",
         paragraphs: [
           "Benchmark software ROI against your fleet's per-tonne-km baseline in the [Truck Freight Rate & PTKM Calculator](/free-tools/freight-rate-calculator) before scoring vendor RFPs.",
-          "Compare legacy per-trip SaaS against [ZAFTYS TMS](/zaftys-tms) — free forever for 1 user (+ unlimited local [NAN-C AI](/nan-c)) or ₹2,999/month for 5 seats + Gemini + BYOK (0% per-trip fees, One-Push Overflow to always-free [TranZfort](/network/tranzfort); see [Pricing](/pricing)). Read [TMS Software Pricing India 2026 (3-Year TCO)](/blog/tms-software-pricing-india-2026-3-year-tco-comparison) and [Offline Local AI vs Cloud APIs (NAN-C)](/blog/offline-local-ai-indian-logistics-bilty-ocr-rate-privacy-nan-c).",
+          "Compare legacy per-trip SaaS against [ZAFTYS TMS](/zaftys-tms) — free forever for 1 user (+ unlimited local [NAN-C AI](/nan-c)) or $79/mo Domestic Team ($179/mo EXIM) for 5 seats + Cloud AI + BYOK (0% per-trip fees, One-Push Overflow to always-free [TranZfort](/network/tranzfort); see [Pricing](/pricing)). Read [TMS Software Pricing India 2026 (3-Year TCO)](/blog/tms-software-pricing-india-2026-3-year-tco-comparison) and [Offline Local AI vs Cloud APIs (NAN-C)](/blog/offline-local-ai-indian-logistics-bilty-ocr-rate-privacy-nan-c).",
         ],
       },
     ],
@@ -2639,7 +2639,7 @@ export const blogPosts: readonly BlogPost[] = [
     title: "Understanding India's Axle Load Norms and GVW Limits: How Heavy Freight Shippers Avoid Penalties and Plant Delays",
     seoTitle: "India Axle Load & GVW Chart (18.5T–55T MoRTH 2026) | ZAFTYS",
     seoDescription:
-      "MoRTH GVW & axle load limit table (6W 18.5T, 10W 28T, 12W 35T, 14W 42T, 16W 47.5T, 6-axle 55T), net payload after tare & Sec 194 fines + free GVW calculator.",
+      "MoRTH GVW & axle load table (6W 18.5T, 10W 28T, 12W 35T, 14W 42T, 16W 47.5T, 6-axle 55T), net payload after tare & Sec 194 fines + free calculator.",
     quickAnswer: {
       eyebrow: "60-Second MoRTH Chart",
       headline: "India Truck Legal GVW & Section 194 Overload Rules",
@@ -3200,7 +3200,7 @@ export const blogPosts: readonly BlogPost[] = [
           "To cut plant detention, stop treating truck turnaround time as one end-to-end number. Break plant TAT into five stages you can timestamp and manage. If a stage has no stamp, it will always win the blame argument in the cabin.",
           "Stage 1 is gate entry and security. Manual plants burn half an hour checking papers by hand. Disciplined plants clear identity, slot window, and e-Way Bill status before the barrier opens. FASTag or QR readers help where hardware is installed. They are not magic on every Indian gate. Ask what is live in the demo.",
           "Stage 2 is tare. Typed empty weights create queues and override risk. Capture from the indicator. Stage 3 is bay or dock loading. This is usually the longest stage. Body-type matching, packing readiness, and real bay assignment matter more than a motivational LED slide.",
-          "Stage 4 is gross weigh with net and GVW checks. Stage 5 is documents and exit. If drivers still walk to a cabin for paper L₹after loading, you have not finished the job. The table below is a workshop shape. Your bay labour and cargo type will move the middle stage. Steel crane time is not FMCG dock time.",
+          "Stage 4 is gross weigh with net and GVW checks. Stage 5 is documents and exit. If drivers still walk to a cabin for paper LRs after loading, you have not finished the job. The table below is a workshop shape. Your bay labour and cargo type will move the middle stage. Steel crane time is not FMCG dock time.",
         ],
         exhibits: plantTatExhibits["Five stages of plant turnaround time (TAT)"],
       },
@@ -3320,7 +3320,7 @@ export const blogPosts: readonly BlogPost[] = [
         heading: "Free Tools, Yard Control & 2026 Related Guides",
         paragraphs: [
           "Calculate how daily truck detention erodes corridor margins using our [Truck Trip Profit & Margin Calculator](/free-tools/trip-profit-calculator).",
-          "Automate 5-stage yard TAT timestamps inside [ZAFTYS TMS](/zaftys-tms) (flat ₹2,999/mo; see [Pricing](/pricing)) with offline [NAN-C AI](/nan-c) gate/weighbridge OCR, or enforce SLA-backed yard turnaround via [ZAFTYS Contract Logistics](/logistics/contract-logistics). Related 2026 guides: [5 Hidden Cost Leaks in Heavy Industrial Freight](/blog/5-hidden-cost-leaks-heavy-industrial-freight-tms-3pl-guide) and [Dual-Ledger Transport Accounting](/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan).",
+          "Automate 5-stage yard TAT timestamps inside [ZAFTYS TMS](/zaftys-tms) ($0 Solo forever or $79/mo Domestic Team; see [Pricing](/pricing)) with offline [NAN-C AI](/nan-c) gate/weighbridge OCR, or enforce SLA-backed yard turnaround via [ZAFTYS Contract Logistics](/logistics/contract-logistics). Related 2026 guides: [5 Hidden Cost Leaks in Heavy Industrial Freight](/blog/5-hidden-cost-leaks-heavy-industrial-freight-tms-3pl-guide) and [Dual-Ledger Transport Accounting](/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan).",
         ],
       },
     ],
@@ -3551,7 +3551,7 @@ export const blogPosts: readonly BlogPost[] = [
       {
         heading: "What good billing programs tend to show",
         paragraphs: [
-          "When manufacturers replace paper L₹with trusted ePOD and three-way match, finance metrics move in a directional way. Billing cycles fall from multi-week paper paths toward a few days. e-Way Bill expiry events become rarer when alerts are real. Rate and weight overpays drop. Unverified detention claims shrink when free-time clocks use gate stamps. AP exception clear time moves toward hours when reason codes and evidence packs travel with the bill.",
+          "When manufacturers replace paper LRs with trusted ePOD and three-way match, finance metrics move in a directional way. Billing cycles fall from multi-week paper paths toward a few days. e-Way Bill expiry events become rarer when alerts are real. Rate and weight overpays drop. Unverified detention claims shrink when free-time clocks use gate stamps. AP exception clear time moves toward hours when reason codes and evidence packs travel with the bill.",
           "These are planning bands, not a promise of zero GST penalties or 100% error elimination forever. Measure your last 90 days first. Then decide whether the program is working on cycle time, exception mix, and portal discipline, not on a single vanity percentage.",
         ],
         exhibits: epodBillingExhibits["What good billing programs tend to show"],
@@ -3581,7 +3581,7 @@ export const blogPosts: readonly BlogPost[] = [
         heading: "Free Tools, Billing Automation & 2026 Related Guides",
         paragraphs: [
           "Generate print-ready 3-copy consignment notes in our free [Online LR / Bilty PDF Maker](/free-tools/lr-bilty-generator) and check Part-B transit days before dispatch in the [e-Way Bill Validity Calculator](/free-tools/eway-bill-validity-calculator).",
-          "Run 3-way match (PO, LR/ePOD, FASTag/IRN) in [ZAFTYS TMS](/zaftys-tms) (₹2,999/mo flat; see [Pricing](/pricing)) with local [NAN-C AI](/nan-c) Bilty and POD OCR. Read our 2026 companion guides: [e-Way Bill Validity & Extension (20 km vs 200 km, 180-Day Rule)](/blog/eway-bill-validity-extension-odc-20km-180-day-rule-india), [Lorry Receipt (LR / Bilty) Compliance & Rule 54(3)](/blog/lorry-receipt-bilty-format-carriage-by-road-act-gst-rule-54-3), and [Commercial FASTag KYV & ULIP Tracking](/blog/commercial-fastag-kyv-blacklist-ulip-sim-gps-truck-tracking-2026).",
+          "Run 3-way match (PO, LR/ePOD, FASTag/IRN) in [ZAFTYS TMS](/zaftys-tms) ($0 Solo forever or $79/mo Domestic Team; see [Pricing](/pricing)) with local [NAN-C AI](/nan-c) Bilty and POD OCR. Read our 2026 companion guides: [e-Way Bill Validity & Extension (20 km vs 200 km, 180-Day Rule)](/blog/eway-bill-validity-extension-odc-20km-180-day-rule-india), [Lorry Receipt (LR / Bilty) Compliance & Rule 54(3)](/blog/lorry-receipt-bilty-format-carriage-by-road-act-gst-rule-54-3), and [Commercial FASTag KYV & ULIP Tracking](/blog/commercial-fastag-kyv-blacklist-ulip-sim-gps-truck-tracking-2026).",
         ],
       },
     ],
@@ -3857,7 +3857,7 @@ export const blogPosts: readonly BlogPost[] = [
             heading: "How to run the maturity review",
             paragraphs: [
               "Bring plant, port liaison, procurement, and finance into one room. For each domain, demand the evidence pack in the tiles: weighbridge near-misses, a sample milestone trail, empty-return percent, and median days from unload to approved invoice. If the pack is missing, the domain is still Partial at best.",
-              "Do not average the five domains into one vanity label. A Controlled settlement path on paper L₹still means Manual cash. A Controlled map with no GVW lock still means Manual payload risk. Rank the weakest Controlled gap that blocks the next build dependency.",
+              "Do not average the five domains into one vanity label. A Controlled settlement path on paper LRs still means Manual cash. A Controlled map with no GVW lock still means Manual payload risk. Rank the weakest Controlled gap that blocks the next build dependency.",
             ],
           },
         ],
@@ -4150,7 +4150,7 @@ export const blogPosts: readonly BlogPost[] = [
             heading: "e-Way Bill Part B before gate-out",
             paragraphs: [
               "Do not start movement on Part A alone when an e-Way Bill is required. Put the real vehicle number before gate-out so the distance clock makes sense. If yard wait burns validity, alert early. Software may extend only inside the legal window (within about eight hours of expiry) and only for allowed reasons. Unlimited auto-extend is a compliance risk, not a feature.",
-              "Multi-drop work needs child L₹and separate e-Way Bills per consignee while one registration moves the set. Child weights must still sum to the one certified net. If they do not, you invented a second inventory. Use the multi-drop flow below with dispatch before you automate splits.",
+              "Multi-drop work needs child LRs and separate e-Way Bills per consignee while one registration moves the set. Child weights must still sum to the one certified net. If they do not, you invented a second inventory. Use the multi-drop flow below with dispatch before you automate splits.",
             ],
           },
           {
@@ -4217,7 +4217,7 @@ export const blogPosts: readonly BlogPost[] = [
             heading: "How to run the review",
             paragraphs: [
               "Bring plant, dispatch, procurement, and finance into one room. For each area demand evidence: gate wait chart, scale near-miss log, sample vehicle-update timing, days to delivery proof, exception age in accounts payable. No pack means Half-digital at best.",
-              "Do not average the five areas into one happy label. Clean payment on paper L₹is still Manual cash. Clean maps with no weight lock are still Manual payload risk.",
+              "Do not average the five areas into one happy label. Clean payment on paper LRs is still Manual cash. Clean maps with no weight lock are still Manual payload risk.",
             ],
           },
         ],
@@ -4251,7 +4251,7 @@ export const blogPosts: readonly BlogPost[] = [
         heading: "Free Tools, Print Studio & 2026 Related Guides",
         paragraphs: [
           "Test the document and compliance layer immediately with our [Online LR / Bilty PDF Maker](/free-tools/lr-bilty-generator) and [e-Way Bill Validity Calculator](/free-tools/eway-bill-validity-calculator).",
-          "Implement the full Gate-to-Pay control stack in [ZAFTYS TMS](/zaftys-tms) — free forever for 1 user (+ unlimited local [NAN-C AI](/nan-c)) or ₹2,999/month for 5 seats + Gemini + BYOK ([Pricing](/pricing)), including the A4/3-inch Thermal [Documents Studio](/documents). Pair this architecture with [Dual-Ledger Transport Accounting](/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan) and [TMS Software Pricing India 2026 (3-Year TCO)](/blog/tms-software-pricing-india-2026-3-year-tco-comparison).",
+          "Implement the full Gate-to-Pay control stack in [ZAFTYS TMS](/zaftys-tms) — free forever for 1 user (+ unlimited local [NAN-C AI](/nan-c)) or $79/mo Domestic Team ($179/mo EXIM) for 5 seats + Cloud AI + BYOK ([Pricing](/pricing)), including the A4/3-inch Thermal [Documents Studio](/documents). Pair this architecture with [Dual-Ledger Transport Accounting](/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan) and [TMS Software Pricing India 2026 (3-Year TCO)](/blog/tms-software-pricing-india-2026-3-year-tco-comparison).",
         ],
       },
     ],
@@ -4271,7 +4271,7 @@ export const blogPosts: readonly BlogPost[] = [
         { label: "2. Paper POD & Billing Lag", value: "45–60 day working-capital lockup from lost physical biltys/LRs" },
         { label: "3. Spot Surge & Variance", value: "Unbenchmarked spot quotes & manual freight-bill overcharges" },
       ],
-      toolCta: { label: "See ZAFTYS TMS Pricing (₹2,999/mo)", to: "/pricing" },
+      toolCta: { label: "See ZAFTYS TMS Pricing ($0 Solo · $79/mo Team)", to: "/pricing" },
       secondaryCta: { label: "Explore ZAFTYS TMS", to: "/zaftys-tms" },
     },
     category: "technology",
@@ -4371,7 +4371,7 @@ export const blogPosts: readonly BlogPost[] = [
       {
         question: "How does digital ePOD replace physical paper Lorry Receipts (LR)?",
         answer:
-          "Traditional physical paper L₹take 30 to 60 days to return by courier from remote mining or construction sites to corporate accounts desks, delaying invoice clearance. Digital ePOD allows drivers or receivers to capture a high-resolution photo of the signed LR, validated by GPS geofencing (within 50 meters of the delivery site) and receiver OTP, uploading certified proof within 2 hours of delivery.",
+          "Traditional physical paper LRs take 30 to 60 days to return by courier from remote mining or construction sites to corporate accounts desks, delaying invoice clearance. Digital ePOD allows drivers or receivers to capture a high-resolution photo of the signed LR, validated by GPS geofencing (within 50 meters of the delivery site) and receiver OTP, uploading certified proof within 2 hours of delivery.",
       },
       {
         question: "What is the 80/20 capacity allocation model for industrial shippers?",
@@ -4647,7 +4647,7 @@ export const blogPosts: readonly BlogPost[] = [
         heading: "Free Tools, AI Audit & 2026 Related Guides",
         paragraphs: [
           "Audit plant detention and deadhead leakage in the [Truck Trip Profit & Margin Calculator](/free-tools/trip-profit-calculator) and prevent weighbridge overload fines in the [India Axle Load & GVW Limit Calculator](/free-tools/axle-load-gvw-calculator).",
-          "Plug these 5 cost leaks with [ZAFTYS Contract Logistics](/logistics/contract-logistics) and [ZAFTYS TMS](/zaftys-tms) (₹2,999/mo flat; [Pricing](/pricing)), backed by offline [NAN-C AI](/nan-c) to catch weighbridge and shortage variances at the gate. Read [Dual-Ledger Transport Accounting](/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan) and [TMS Software Pricing India 2026](/blog/tms-software-pricing-india-2026-3-year-tco-comparison).",
+          "Plug these 5 cost leaks with [ZAFTYS Contract Logistics](/logistics/contract-logistics) and [ZAFTYS TMS](/zaftys-tms) ($0 Solo forever or $79/mo Domestic Team; [Pricing](/pricing)), backed by offline [NAN-C AI](/nan-c) to catch weighbridge and shortage variances at the gate. Read [Dual-Ledger Transport Accounting](/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan) and [TMS Software Pricing India 2026](/blog/tms-software-pricing-india-2026-3-year-tco-comparison).",
         ],
       },
     ],
@@ -4951,7 +4951,7 @@ export const blogPosts: readonly BlogPost[] = [
         { label: "GNSS Satellite Tolling", value: "Written in 2024 rules, no national commercial rollout date yet" },
       ],
       toolCta: { label: "Estimate Trip Cost + Toll Free", to: "/free-tools/freight-rate-calculator" },
-      secondaryCta: { label: "See FASTag TMS Add-On (₹499/mo)", to: "/pricing" },
+      secondaryCta: { label: "See ZAFTYS TMS Tracking & Pricing", to: "/pricing" },
     },
     category: "operations",
     tags: ["FASTag", "MLFF", "Barrier-Free Tolling", "GNSS Tolling", "Toll Reconciliation", "Freight Audit", "Industrial FTL", "India"],
@@ -5181,7 +5181,7 @@ export const blogPosts: readonly BlogPost[] = [
         afterHeading: "The 180-day invoice wall, 360-day cap, and Ship-To GSTIN status",
         eyebrow: "Zero missed midnight expiries",
         title: "Automate T-8h e-Way Bill alerts in ZAFTYS TMS",
-        body: "Track every active Part-B expiry, 8-hour extension window, and cumulative 360-day ceiling alongside LR and ePOD records — free for 1 user or ₹2,999/mo for 5 seats.",
+        body: "Track every active Part-B expiry, 8-hour extension window, and cumulative 360-day ceiling alongside LR and ePOD records — free on $0 Solo or $79/mo Domestic Team (5 seats).",
         cta: { label: "Explore ZAFTYS TMS", to: "/zaftys-tms" },
       },
     ],
@@ -5354,7 +5354,7 @@ export const blogPosts: readonly BlogPost[] = [
         afterHeading: "Three-copy circulation & transitioning from carbon books to A4 / thermal",
         eyebrow: "Issuing 20+ bilties a day?",
         title: "Upgrade to ZAFTYS TMS Print Studio (A4 & 3\"/4\" Thermal)",
-        body: "Auto-number LRs, recall saved party GSTINs, print 3\"/4\" thermal or A4 3-copy sets, and convert PODs straight into GST Freight Bills for ₹2,999/mo.",
+        body: "Auto-number LRs, recall saved party GSTINs, print 3\"/4\" thermal or A4 3-copy sets, and convert PODs straight into GST Freight Bills ($0 Solo or $79/mo Domestic Team).",
         cta: { label: "Explore TMS Print Studio", to: "/documents" },
       },
     ],
@@ -5464,7 +5464,7 @@ export const blogPosts: readonly BlogPost[] = [
         afterHeading: "Why Excel & generic accounting apps break at 50+ trips/month",
         eyebrow: "Keep Tally for CA audits, TMS for trips",
         title: "Link LRs, Hire Challans, Diesel Slips & ePOD in ZAFTYS TMS",
-        body: "Free forever for 1 user (+ unlimited local NAN-C AI), or ₹2,999/mo for 5 seats + Gemini + BYOK with 0% per-LR fees and clean Tally Connector export.",
+        body: "Free forever for 1 user (+ unlimited local NAN-C AI), or $79/mo Domestic Team ($179/mo EXIM) for 5 seats + Cloud AI + BYOK with 0% per-LR fees and clean Tally Connector export.",
         cta: { label: "Explore ZAFTYS TMS", to: "/zaftys-tms" },
       },
     ],
@@ -5538,7 +5538,7 @@ export const blogPosts: readonly BlogPost[] = [
     title: "Transport Management Software Pricing in India (2026): Why Per-Vehicle & Per-Trip SaaS Traps Bleed Mid-Sized Fleets (3-Year TCO Math)",
     seoTitle: "TMS Software Cost India 2026: 3-Year TCO Comparison | ZAFTYS",
     seoDescription:
-      "Compare 2026 Indian TMS pricing: ₹150-₹800/truck/mo SaaS, per-LR fees & ₹3.5L-₹20L+ ERPs vs Free 1-User TMS (+ Local AI) and ₹2,999/mo Team across 3-year TCO.",
+      "Compare 2026 Indian TMS pricing: ₹150-₹800/truck SaaS, per-LR fees & ERPs vs $0 Solo TMS (+ Local AI) and $79/mo Domestic Team across 3-year TCO.",
     quickAnswer: {
       eyebrow: "60-Second TMS TCO",
       headline: "Per-Vehicle SaaS vs Flat Org Pricing (36-Month Math)",
@@ -5546,7 +5546,7 @@ export const blogPosts: readonly BlogPost[] = [
         { label: "Per-Vehicle SaaS", value: "₹150-₹800/truck/mo = ₹5.76L over 3 yrs for 40 trucks (@ ₹400/mo)" },
         { label: "Enterprise / Custom SQL", value: "₹3.5L-₹20L+/yr SaaS or ₹12L-₹35L custom SQL build" },
         { label: "Hidden Cost Traps", value: "Attached truck fees, AIS-140 hardware lock-in, NIC/WhatsApp markups" },
-        { label: "ZAFTYS TMS Plans", value: "₹0 Solo (1 user + unlimited local NAN-C) · ₹2,999/mo Team (5 seats + Gemini + BYOK)" },
+        { label: "ZAFTYS TMS Plans", value: "$0 Solo (1 user + unlimited local NAN-C) · $79/mo Dom & $179/mo EXIM Team (5 seats + Cloud AI + BYOK)" },
       ],
       toolCta: { label: "Calculate ROI in Trip Profit Tool", to: "/free-tools/trip-profit-calculator" },
       secondaryCta: { label: "See Full ZAFTYS Pricing", to: "/pricing" },
@@ -5557,9 +5557,9 @@ export const blogPosts: readonly BlogPost[] = [
     updatedAt: "2026-12-03",
     author: "ZAFTYS Operations & Supply Chain Research",
     template: "deep-research",
-    subtitle: "Per-vehicle SaaS vs Per-LR fees vs Custom SQL vs Free 1-User & ₹2,999/mo Team TMS - 36-month TCO",
+    subtitle: "Per-vehicle SaaS vs Per-LR fees vs Custom SQL vs Free $0 Solo & $79/mo Team TMS - 36-month TCO",
     summary:
-      "An honest 3-year Total Cost of Ownership (TCO) teardown of Indian TMS pricing models in 2026—exposing per-vehicle attached-truck traps, per-LR fees, and hardware lock-ins vs Free 1-User TMS (+ Unlimited Local AI) and flat ₹2,999/mo Team pricing.",
+      "An honest 3-year Total Cost of Ownership (TCO) teardown of Indian TMS pricing models in 2026—exposing per-vehicle attached-truck traps, per-LR fees, and hardware lock-ins vs Free 1-User TMS (+ Unlimited Local AI) and flat $79/mo Team pricing.",
     readMinutes: 20,
     heroImage: "/images/blog/tms-pricing-tco-india.jpg",
     heroAspectRatio: "16/9",
@@ -5573,8 +5573,8 @@ export const blogPosts: readonly BlogPost[] = [
       {
         afterHeading: "3-year TCO math: 15 trucks vs 40 trucks vs 100 trucks",
         eyebrow: "Transparent flat org pricing",
-        title: "Start ZAFTYS TMS Free (1 User + Local AI) or ₹2,999/mo Team",
-        body: "0% per-trip fee, desktop + web + mobile apps, NAN-C local AI baseline, and optional VAHAN (₹299) / FASTag Sync (₹499/mo) packs.",
+        title: "Start ZAFTYS TMS Free ($0 Solo + Local AI) or $79/mo Team",
+        body: "0% per-trip fee, desktop + web + mobile apps, NAN-C local AI baseline, and optional modular scale & tracking packs ($15-$35/mo).",
         cta: { label: "View Transparent Pricing", to: "/pricing" },
       },
     ],
@@ -5659,7 +5659,7 @@ export const blogPosts: readonly BlogPost[] = [
         { label: "4-Way Tracking Stack", value: "VAHAN/SARATHI + ULIP FASTag pings + Driver SIM consent + AIS-140 GPS" },
       ],
       toolCta: { label: "Benchmark Toll + Rate Free", to: "/free-tools/freight-rate-calculator" },
-      secondaryCta: { label: "See VAHAN (₹299) & FASTag Sync (₹499)", to: "/zaftys-tms/tracking" },
+      secondaryCta: { label: "See ZAFTYS TMS VAHAN & FASTag Tracking", to: "/zaftys-tms/tracking" },
     },
     category: "operations",
     tags: ["Commercial FASTag", "FASTag KYV 2026", "ULIP API", "VAHAN SARATHI", "1.25x UPI Penalty", "Truck Tracking", "India"],
@@ -5683,7 +5683,7 @@ export const blogPosts: readonly BlogPost[] = [
       {
         afterHeading: "Four real ways to track market trucks in India: GPS vs SIM vs ULIP FASTag vs VAHAN",
         eyebrow: "No forced GPS hardware lock-in",
-        title: "Activate VAHAN (₹299) & FASTag Sync (₹499/mo) in ZAFTYS TMS",
+        title: "Activate VAHAN & FASTag Tracking in ZAFTYS TMS ($0 Solo / $79 Team)",
         body: "Verify truck fitness and driver licences pre-dispatch and track highway toll crossings alongside SIM/GPS milestones.",
         cta: { label: "Explore TMS Tracking", to: "/zaftys-tms/tracking" },
       },
@@ -5701,7 +5701,7 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "chargeable-weight-vs-actual-weight-air-courier-lcl-formulas",
     title: "Chargeable Weight vs. Actual Weight: Air, Courier & Ocean LCL Formulas (With Worked Examples)",
-    seoTitle: "Chargeable vs Actual Weight: Air, Courier & LCL Formulas",
+    seoTitle: "Chargeable vs Actual Weight: Air & LCL | ZAFTYS",
     seoDescription: "Exact dimensional weight formulas for IATA Air (÷6000 / ÷166), Express Courier (÷5000 / ÷139), and Ocean LCL W/M (1 CBM = 1,000 kg) with worked examples.",
     category: "operations",
     locale: "en_US",
@@ -5755,7 +5755,7 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "commercial-invoice-packing-list-customs-hold-mistakes-guide",
     title: "Commercial Invoice & Packing List Mistakes That Trigger Customs Holds (With Free PDF Generators)",
-    seoTitle: "Commercial Invoice & Packing List Mistakes | Customs Holds",
+    seoTitle: "Commercial Invoice & Packing List Mistakes | ZAFTYS",
     seoDescription: "Avoid costly customs holds: the 8 most common Commercial Invoice and Packing List errors (HS codes, Incoterms, weight mismatches) + free PDF generators.",
     category: "operations",
     locale: "en_US",
@@ -5809,7 +5809,7 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "demurrage-vs-detention-vs-per-diem-free-time-dispute-guide",
     title: "Demurrage vs. Detention vs. Per Diem: Free-Time Rules, Port Storage Slabs & How to Dispute Charges",
-    seoTitle: "Demurrage vs Detention vs Per Diem: Free Time Dispute Guide",
+    seoTitle: "Demurrage vs Detention vs Per Diem Guide | ZAFTYS",
     seoDescription: "Exact difference between ocean demurrage, detention, and per diem, typical port free-time slabs (dry vs reefer), FMC billing rules, and dispute steps.",
     category: "operations",
     locale: "en_US",
@@ -5863,7 +5863,7 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "eur-epal-vs-gma-48x40-vs-iso-pallet-dimensions-container-fit",
     title: "EUR/EPAL vs. GMA 48×40 vs. ISO Pallets: Exact Dimensions, Max Weight & Container Fit Rules",
-    seoTitle: "EUR EPAL vs GMA 48x40 vs ISO Pallet Dimensions & Fit",
+    seoTitle: "EUR EPAL vs GMA 48x40 vs ISO Pallets | ZAFTYS",
     seoDescription: "Exact dimensions, tare weights, dynamic load limits, and 20ft/40ft/53ft container fit counts for EUR/EPAL (1200x800), US GMA (48x40 in), and ISO pallets.",
     category: "operations",
     locale: "en_US",
@@ -5971,8 +5971,8 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "lcl-vs-fcl-shipping-cbm-break-even-destination-fees-guide",
     title: "LCL vs. FCL Shipping: The Exact CBM Break-Even Formula + Hidden Destination Fees Explained",
-    seoTitle: "LCL vs FCL Shipping Break-Even Formula & Destination Fees",
-    seoDescription: "Learn the exact CBM break-even formula between Ocean LCL and 20ft FCL, why hidden destination CFS/THC/DO fees erase cheap per-CBM quotes, and landed cost math.",
+    seoTitle: "LCL vs FCL Break-Even Formula & Fees | ZAFTYS",
+    seoDescription: "Exact CBM break-even formula between Ocean LCL and 20ft FCL, why destination CFS/THC/DO fees erase cheap per-CBM quotes, and landed cost math.",
     category: "operations",
     locale: "en_US",
     tags: ["LCL vs FCL", "Ocean Freight", "CBM Break-Even", "Landed Cost", "CFS Fees"],
@@ -6027,7 +6027,7 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "ltl-accessorial-fees-liftgate-limited-access-tonu-detention-guide",
     title: "LTL Accessorial Fees Complete Guide: Liftgate, Limited Access, TONU, Detention & Inside Delivery",
-    seoTitle: "LTL Accessorial Fees Guide: Liftgate, TONU & Detention",
+    seoTitle: "LTL Accessorial Fees: Liftgate & TONU | ZAFTYS",
     seoDescription: "Complete US & Canada LTL accessorial surcharge guide: Liftgate, Residential, Limited Access, Inside Delivery, Appointment, Detention, Reclass, and TONU.",
     category: "operations",
     locale: "en_US",
@@ -6083,8 +6083,8 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "nmfc-freight-class-density-chart-ltl-reclassification-guide",
     title: "NMFC Freight Class & Density Chart (2026–2027): How LTL Reclassification Fees Work & How to Avoid Them",
-    seoTitle: "NMFC Freight Class Density Chart 2026 | Avoid LTL Reclass",
-    seoDescription: "Updated NMFC Docket 2025-1 13-tier density scale (Classes 50–400), PCF formula, non-stackable 96-inch rule, overlength fees, and how to avoid LTL reclass bills.",
+    seoTitle: "NMFC Freight Class Density Chart 2026 | ZAFTYS",
+    seoDescription: "Updated NMFC Docket 2025-1 13-tier density scale (Classes 50-400), PCF formula, 96-inch non-stackable rule, overlength fees, and reclass defense.",
     category: "operations",
     locale: "en_US",
     tags: ["NMFC", "Freight Class", "LTL", "Density", "PCF", "US Trucking", "Reclassification"],
@@ -6139,7 +6139,7 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "ocean-freight-surcharges-decoded-gri-baf-caf-pss-thc-guide",
     title: "Ocean Freight Surcharges Decoded: GRI, BAF, CAF, PSS, EBS, LSS & THC (2026–2027 Guide)",
-    seoTitle: "Ocean Freight Surcharges Decoded: GRI, BAF, CAF, PSS & THC",
+    seoTitle: "Ocean Freight Surcharges: GRI, BAF & THC | ZAFTYS",
     seoDescription: "Complete breakdown of ocean shipping surcharges—GRI, BAF, CAF, PSS, EBS, LSS, THC, and ISPS—how carriers calculate them, and which ones you can negotiate.",
     category: "operations",
     locale: "en_US",
@@ -6195,7 +6195,7 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "shipping-container-dimensions-20ft-40ft-hc-53ft-dry-van-guide",
     title: "20ft vs. 40ft vs. 40ft High Cube vs. 53ft Dry Van: Exact Internal Dimensions, Door Openings & Pallet Capacity",
-    seoTitle: "20ft vs 40ft vs 40ft HC vs 53ft Dry Van Dimensions & Pallets",
+    seoTitle: "20ft, 40ft HC & 53ft Container Dimensions | ZAFTYS",
     seoDescription: "Exact internal L×W×H, door opening widths, max payload weights, and EUR vs GMA 48x40 pallet capacities for 20ft, 40ft, 40ft HC, and 53ft Dry Van trailers.",
     category: "operations",
     locale: "en_US",

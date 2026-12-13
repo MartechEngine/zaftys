@@ -1033,10 +1033,32 @@ All colors MUST be HSL.
   .hw-card,
   .hw-module,
   .hw-well,
-  .hw-lcd-panel {
+  .hw-lcd-panel,
+  .hw-meter-orange,
+  .hw-meter-sky,
+  .hw-meter-indigo,
+  .hw-meter-teal,
+  .hw-meter-violet,
+  .hw-meter-amber,
+  .hw-meter-rose,
+  .hw-meter-emerald {
     background: #ffffff !important;
+    background-image: none !important;
     box-shadow: none !important;
     border-color: #cbd5e1 !important;
+  }
+
+  /* Ensure dark-chassis text & inputs print dark-on-white cleanly across all 24 tools */
+  .hw-workbench-canvas :not(.lr-print-page):not(.lr-print-page *) {
+    color: #0f172a !important;
+  }
+  .hw-workbench-canvas input,
+  .hw-workbench-canvas select,
+  .hw-workbench-canvas textarea {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #94a3b8 !important;
+    box-shadow: none !important;
   }
 }
 

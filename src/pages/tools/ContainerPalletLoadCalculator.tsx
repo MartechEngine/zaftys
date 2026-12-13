@@ -6,7 +6,7 @@ import {
   type GlobalUnitSystem,
 } from "@/components/tools/GlobalToolShell";
 import { ToolActionBar } from "@/components/resources/ToolActionBar";
-import { Input } from "@/components/ui/input";
+import { ToolNumberInput } from "@/components/tools/ToolNumberInput";
 import { downloadToolSummaryPdf } from "@/lib/tools/tool-pdf";
 import { useToolStorage } from "@/lib/tools/useToolStorage";
 import { paths } from "@/lib/site-paths";
@@ -17,6 +17,8 @@ type ContainerSpec = {
   lengthCm: number;
   widthCm: number;
   heightCm: number;
+  doorWidthCm: number;
+  doorHeightCm: number;
   maxCbm: number;
   maxPayloadKg: number;
   floorEur: number;
@@ -33,11 +35,11 @@ type PalletSpec = {
 };
 
 const CONTAINERS: readonly ContainerSpec[] = [
-  { id: "20dv", name: "20ft Standard Dry", lengthCm: 590, widthCm: 235, heightCm: 239, maxCbm: 33.2, maxPayloadKg: 28200, floorEur: 11, floorGma: 10 },
-  { id: "40dv", name: "40ft Standard Dry", lengthCm: 1203, widthCm: 235, heightCm: 239, maxCbm: 67.7, maxPayloadKg: 26700, floorEur: 24, floorGma: 20 },
-  { id: "40hc", name: "40ft High Cube", lengthCm: 1203, widthCm: 235, heightCm: 269, maxCbm: 76.3, maxPayloadKg: 26500, floorEur: 24, floorGma: 20 },
-  { id: "45hc", name: "45ft High Cube", lengthCm: 1355, widthCm: 235, heightCm: 269, maxCbm: 86.0, maxPayloadKg: 27600, floorEur: 27, floorGma: 22 },
-  { id: "53dv", name: "53ft US Dry Van", lengthCm: 1600, widthCm: 254, heightCm: 279, maxCbm: 113.6, maxPayloadKg: 20412, floorEur: 33, floorGma: 26 },
+  { id: "20dv", name: "20ft Standard Dry", lengthCm: 590, widthCm: 235, heightCm: 239, doorWidthCm: 234, doorHeightCm: 228, maxCbm: 33.2, maxPayloadKg: 28200, floorEur: 11, floorGma: 10 },
+  { id: "40dv", name: "40ft Standard Dry", lengthCm: 1203, widthCm: 235, heightCm: 239, doorWidthCm: 234, doorHeightCm: 228, maxCbm: 67.7, maxPayloadKg: 26700, floorEur: 24, floorGma: 20 },
+  { id: "40hc", name: "40ft High Cube", lengthCm: 1203, widthCm: 235, heightCm: 269, doorWidthCm: 234, doorHeightCm: 258, maxCbm: 76.3, maxPayloadKg: 26500, floorEur: 24, floorGma: 20 },
+  { id: "45hc", name: "45ft High Cube", lengthCm: 1355, widthCm: 235, heightCm: 269, doorWidthCm: 234, doorHeightCm: 258, maxCbm: 86.0, maxPayloadKg: 27600, floorEur: 27, floorGma: 22 },
+  { id: "53dv", name: "53ft US Dry Van", lengthCm: 1600, widthCm: 254, heightCm: 279, doorWidthCm: 249, doorHeightCm: 274, maxCbm: 113.6, maxPayloadKg: 20412, floorEur: 33, floorGma: 26 },
 ];
 
 const PALLETS: readonly PalletSpec[] = [
@@ -187,9 +189,10 @@ const ContainerPalletLoadCalculator = () => {
       };
     }
 
-    // Stage 1: Boxes -> Pallet
+    // Stage 1: Boxes -> Pallet (cap usable pallet height by container door opening too)
     const palletGrid = best2DGrid(pallet.lengthCm, pallet.widthCm, lCm, wCm, allowRotate);
-    const usableH = Math.max(0, Math.min(maxPalHCm, container.heightCm) - pallet.baseHeightCm);
+    const maxClearH = Math.min(maxPalHCm, container.doorHeightCm);
+    const usableH = Math.max(0, maxClearH - pallet.baseHeightCm);
     const layersPerPallet = Math.max(0, Math.floor(usableH / hCm));
     const boxesPerPallet = palletGrid.count * layersPerPallet;
     const actualPalletHeightCm = pallet.baseHeightCm + layersPerPallet * hCm;
@@ -246,10 +249,12 @@ const ContainerPalletLoadCalculator = () => {
   const summaryText = [
     `ZAFTYS Container & Pallet Load Plan — ${container.name}`,
     `Pallet Mode: ${pallet.name} | Stack Tiers: ${calc.stackTiers}`,
-    `Loaded Cartons: ${calc.loadedBoxes} / ${boxQty} (Max Capacity: ${calc.maxBoxes})`,
+    `Loaded Cartons: ${calc.loadedBoxes} / ${Math.max(1, boxQty)} (Max Capacity: ${calc.maxBoxes})`,
     !calc.isFloorLoaded ? `Pallets Used: ${calc.unitsNeeded} / ${calc.maxUnits} max` : "",
     `Cargo Volume: ${round2(calc.totalBoxCbm)} CBM (${round1(calc.volPct)}% of ${container.maxCbm} CBM)`,
     `Gross Weight (incl. pallets): ${Math.round(calc.totalWtKg)} kg (${round1(calc.wtPct)}% of ${container.maxPayloadKg} kg)`,
+    calc.overweight ? "WARNING: Exceeds container max payload weight." : "",
+    calc.overflowBoxes > 0 ? `WARNING: ${calc.overflowBoxes} carton(s) overflow — additional container required.` : "",
   ]
     .filter(Boolean)
     .join("\n");
@@ -260,6 +265,8 @@ const ContainerPalletLoadCalculator = () => {
       title: `Container & Pallet Load Plan (${container.name})`,
       subtitle: `${pallet.name} · ${calc.stackTiers} tier(s)`,
       badge: "ZAFTYS Global Tools",
+      timezone: "UTC",
+      footerUrl: "zaftys.com/tools",
       sections: [
         {
           heading: "Equipment & Cargo Summary",
@@ -267,7 +274,7 @@ const ContainerPalletLoadCalculator = () => {
             ["Container", `${container.name} (${container.lengthCm}×${container.widthCm}×${container.heightCm} cm)`],
             ["Pallet Standard", pallet.name],
             ["Carton Size", `${boxL}×${boxW}×${boxH} ${unitSystem === "metric" ? "cm" : "in"} (${boxWt} ${unitSystem === "metric" ? "kg" : "lbs"})`],
-            ["Cartons Loaded", `${calc.loadedBoxes} of ${boxQty} requested (Max: ${calc.maxBoxes})`],
+            ["Cartons Loaded", `${calc.loadedBoxes} of ${Math.max(1, boxQty)} requested (Max: ${calc.maxBoxes})`],
             ...(calc.isFloorLoaded ? [] : [["Pallets Used", `${calc.unitsNeeded} of ${calc.maxUnits} max (${calc.boxesPerPallet} cartons/pallet)`] as [string, string]]),
             ["Volume Utilization", `${round2(calc.totalBoxCbm)} CBM (${round1(calc.volPct)}%)`],
             ["Payload Utilization", `${Math.round(calc.totalWtKg)} kg (${round1(calc.wtPct)}% of ${container.maxPayloadKg} kg)`],
@@ -278,6 +285,9 @@ const ContainerPalletLoadCalculator = () => {
         calc.overweight
           ? "WARNING: Estimated gross weight exceeds container max payload. Reduce cartons or split across containers."
           : "Gross weight is within standard container CSC / highway payload limits.",
+        ...(calc.overflowBoxes > 0
+          ? [`WARNING: ${calc.overflowBoxes} carton(s) do not fit in a single ${container.name} — split across multiple containers.`]
+          : []),
       ],
     });
   };
@@ -286,7 +296,7 @@ const ContainerPalletLoadCalculator = () => {
     <GlobalToolShell
       slug="container-pallet-load-calculator"
       name="Container & Pallet Load Calculator"
-      seoTitle="Free 20ft, 40ft, 53ft Container & Pallet Load Calculator"
+      seoTitle="Free 20ft, 40ft & 53ft Container Load Calculator | ZAFTYS"
       seoDescription="Calculate how many cartons fit on EUR, GMA 48x40, or ISO pallets and inside 20ft, 40ft, 40ft HC, and 53ft Dry Van containers with payload checks."
       h1="Container & Pallet Load Calculator (20ft, 40ft, 40ft HC & 53ft)"
       subtitle="Optimize carton-to-pallet stacking and container floor utilization across EUR, GMA 48×40, and ISO pallets with instant cube-out vs. weight-out alerts."
@@ -374,40 +384,40 @@ const ContainerPalletLoadCalculator = () => {
 
         {/* Carton Inputs */}
         <div className="grid grid-cols-2 gap-3 rounded-xl border border-white/10 bg-white/5 p-4 sm:grid-cols-6">
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">
               Box L ({unitSystem === "metric" ? "cm" : "in"})
-            </label>
-            <Input type="number" min={0.1} step="any" value={boxL} onChange={(e) => setBoxL(Number(e.target.value))} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">
+            </span>
+            <ToolNumberInput min={0.1} value={boxL} onValueChange={setBoxL} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">
               Box W ({unitSystem === "metric" ? "cm" : "in"})
-            </label>
-            <Input type="number" min={0.1} step="any" value={boxW} onChange={(e) => setBoxW(Number(e.target.value))} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">
+            </span>
+            <ToolNumberInput min={0.1} value={boxW} onValueChange={setBoxW} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">
               Box H ({unitSystem === "metric" ? "cm" : "in"})
-            </label>
-            <Input type="number" min={0.1} step="any" value={boxH} onChange={(e) => setBoxH(Number(e.target.value))} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">
+            </span>
+            <ToolNumberInput min={0.1} value={boxH} onValueChange={setBoxH} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">
               Wt ({unitSystem === "metric" ? "kg" : "lbs"})
-            </label>
-            <Input type="number" min={0} step="any" value={boxWt} onChange={(e) => setBoxWt(Number(e.target.value))} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">Qty (Cartons)</label>
-            <Input type="number" min={1} value={boxQty} onChange={(e) => setBoxQty(Number(e.target.value))} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-          </div>
-          <div>
-            <label className="mb-1 block text-[10px] uppercase text-slate-400">
+            </span>
+            <ToolNumberInput min={0} value={boxWt} onValueChange={setBoxWt} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Qty (Cartons)</span>
+            <ToolNumberInput min={1} integer emptyFallback={1} value={boxQty} onValueChange={setBoxQty} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">
               Max Pallet H ({unitSystem === "metric" ? "cm" : "in"})
-            </label>
-            <Input type="number" min={8} step="any" disabled={calc.isFloorLoaded} value={maxPalletHeight} onChange={(e) => setMaxPalletHeight(Number(e.target.value))} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white disabled:opacity-40" />
-          </div>
+            </span>
+            <ToolNumberInput min={8} disabled={calc.isFloorLoaded} value={maxPalletHeight} onValueChange={setMaxPalletHeight} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white disabled:opacity-40" />
+          </label>
           <div className="col-span-2 flex flex-wrap items-center gap-4 pt-1 sm:col-span-6">
             <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-300">
               <input type="checkbox" checked={allowRotate} onChange={(e) => setAllowRotate(e.target.checked)} className="h-3.5 w-3.5" />

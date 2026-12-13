@@ -34,6 +34,16 @@ const FreightClassDensityCalculator = lazy(() => import("./pages/tools/FreightCl
 const LandedCostLclFclCalculator = lazy(() => import("./pages/tools/LandedCostLclFclCalculator"));
 const CommercialInvoiceGenerator = lazy(() => import("./pages/tools/CommercialInvoiceGenerator"));
 const PackingListGenerator = lazy(() => import("./pages/tools/PackingListGenerator"));
+const LoadComparisonCalculator = lazy(() => import("./pages/tools/LoadComparisonCalculator"));
+const DetentionLayoverCalculator = lazy(() => import("./pages/tools/DetentionLayoverCalculator"));
+const FuelSurchargeCalculator = lazy(() => import("./pages/tools/FuelSurchargeCalculator"));
+const RateConfirmationGenerator = lazy(() => import("./pages/tools/RateConfirmationGenerator"));
+const BrokerCarrierVerification = lazy(() => import("./pages/tools/BrokerCarrierVerification"));
+const PodInvoiceChecklist = lazy(() => import("./pages/tools/PodInvoiceChecklist"));
+const DispatchFeeCalculator = lazy(() => import("./pages/tools/DispatchFeeCalculator"));
+const DriverPaySettlementCalculator = lazy(() => import("./pages/tools/DriverPaySettlementCalculator"));
+const FreightFactoringCalculator = lazy(() => import("./pages/tools/FreightFactoringCalculator"));
+const WeeklyDispatchPlanner = lazy(() => import("./pages/tools/WeeklyDispatchPlanner"));
 const MarketReports = lazy(() => import("./pages/MarketReports"));
 const MarketReport = lazy(() => import("./pages/MarketReport"));
 const ReportPdfReader = lazy(() => import("./pages/ReportPdfReader"));
@@ -45,6 +55,8 @@ const Login = lazy(() => import("./pages/Login"));
 const LoginActivate = lazy(() => import("./pages/LoginActivate"));
 const Pricing = lazy(() => import("./pages/Pricing"));
 const Documents = lazy(() => import("./pages/Documents"));
+const EximTms = lazy(() => import("./pages/EximTms"));
+const ComparePage = lazy(() => import("./pages/ComparePage"));
 const NanC = lazy(() => import("./pages/NanC"));
 const UseCases = lazy(() => import("./pages/UseCases"));
 const LrBiltyGenerator = lazy(() => import("./pages/resources/LrBiltyGenerator"));
@@ -131,7 +143,9 @@ const ScrollToTop = () => {
   useEffect(() => {
     captureUtmFromLocation();
     initAnalytics();
-    const page = `${pathname}${search}`;
+    // Strip query params on free-tool routes so user-entered rates/cargo never leak to analytics or visit logs.
+    const isToolRoute = pathname.startsWith("/free-tools") || pathname.startsWith("/tools");
+    const page = isToolRoute ? pathname : `${pathname}${search}`;
     trackPageview(page, document.title);
     logVisit(page);
   }, [pathname, search]);
@@ -201,11 +215,17 @@ const AppShell = () => {
         <Route path={paths.technology.tracking} element={<LazyPage><TrackingVisibility /></LazyPage>} />
         <Route path={paths.technology.apis} element={<LazyPage><LogisticsApis /></LazyPage>} />
         <Route path={paths.documents} element={<LazyPage><Documents /></LazyPage>} />
+        <Route path={paths.eximTms} element={<LazyPage><EximTms /></LazyPage>} />
         <Route path={paths.nanC} element={<LazyPage><NanC /></LazyPage>} />
         <Route path="/nancy-ai" element={<Navigate to={paths.nanC} replace />} />
         <Route path={paths.pricing} element={<LazyPage><Pricing /></LazyPage>} />
         <Route path={paths.useCases} element={<LazyPage><UseCases /></LazyPage>} />
         <Route path={`${paths.useCases}/:slug`} element={<LazyPage><UseCases /></LazyPage>} />
+        <Route path={paths.alternatives.tmsIndia} element={<LazyPage><ComparePage /></LazyPage>} />
+        <Route path={paths.compare.vsSuperProcure} element={<LazyPage><ComparePage /></LazyPage>} />
+        <Route path={paths.compare.vsShipsy} element={<LazyPage><ComparePage /></LazyPage>} />
+        <Route path={paths.compare.vsTally} element={<LazyPage><ComparePage /></LazyPage>} />
+        <Route path={paths.compare.tranzfortVsBlackbuck} element={<LazyPage><ComparePage /></LazyPage>} />
 
         {/* Intelligence */}
         <Route path={paths.intelligence.hub} element={<LazyPage><IntelligenceHub /></LazyPage>} />
@@ -264,6 +284,46 @@ const AppShell = () => {
         <Route
           path={paths.globalToolsMap.packingListGenerator}
           element={<LazyPage><PackingListGenerator /></LazyPage>}
+        />
+        <Route
+          path={paths.globalToolsMap.loadComparisonCalculator}
+          element={<LazyPage><LoadComparisonCalculator /></LazyPage>}
+        />
+        <Route
+          path={paths.globalToolsMap.detentionLayoverCalculator}
+          element={<LazyPage><DetentionLayoverCalculator /></LazyPage>}
+        />
+        <Route
+          path={paths.globalToolsMap.fuelSurchargeCalculator}
+          element={<LazyPage><FuelSurchargeCalculator /></LazyPage>}
+        />
+        <Route
+          path={paths.globalToolsMap.rateConfirmationGenerator}
+          element={<LazyPage><RateConfirmationGenerator /></LazyPage>}
+        />
+        <Route
+          path={paths.globalToolsMap.brokerCarrierVerification}
+          element={<LazyPage><BrokerCarrierVerification /></LazyPage>}
+        />
+        <Route
+          path={paths.globalToolsMap.podInvoiceChecklist}
+          element={<LazyPage><PodInvoiceChecklist /></LazyPage>}
+        />
+        <Route
+          path={paths.globalToolsMap.dispatchFeeCalculator}
+          element={<LazyPage><DispatchFeeCalculator /></LazyPage>}
+        />
+        <Route
+          path={paths.globalToolsMap.driverPaySettlementCalculator}
+          element={<LazyPage><DriverPaySettlementCalculator /></LazyPage>}
+        />
+        <Route
+          path={paths.globalToolsMap.freightFactoringCalculator}
+          element={<LazyPage><FreightFactoringCalculator /></LazyPage>}
+        />
+        <Route
+          path={paths.globalToolsMap.weeklyDispatchPlanner}
+          element={<LazyPage><WeeklyDispatchPlanner /></LazyPage>}
         />
         {/* Zone B Free No-Login Tools under /free-tools/* */}
         <Route path={paths.tools.lrBiltyGenerator} element={<LazyPage><LrBiltyGenerator /></LazyPage>} />

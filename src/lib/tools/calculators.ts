@@ -149,22 +149,40 @@ export function calculateMultiSkuLoad(params: {
     const usableFloor = t.floorSqFt * eff;
     const volumeFillPct = usableCft > 0 ? (totalCft / usableCft) * 100 : 0;
 
-    // Height-aware floor footprint: cap stack layers to what physically fits under t.heightFt
+    // Height-aware 2D floor footprint: cap stack layers to what physically fits under t.heightFt
+    // and account for 2D grid fit across the deck width so wide non-nestable cargo isn't over-packed.
     let truckFloorSqFt = 0;
     let lengthExceeds = false;
     let widthExceeds = false;
     let doorExceeds = false;
     for (const it of parsedItems) {
+      if (it.qty <= 0) continue;
       const maxFitLayers = it.hFt > 0 ? Math.max(1, Math.floor(t.heightFt / it.hFt)) : 1;
       const effectiveLayers = Math.min(it.layers, maxFitLayers);
-      truckFloorSqFt += it.lFt * it.wFt * Math.ceil(it.qty / effectiveLayers);
+      const floorUnits = Math.ceil(it.qty / effectiveLayers);
 
-      if (it.qty <= 0) continue;
       const alongFt = Math.max(it.lFt, it.wFt);
       const acrossFt = Math.min(it.lFt, it.wFt);
       if (alongFt > t.lengthFt + 0.01) lengthExceeds = true;
       if (acrossFt > t.widthFt + 0.01) widthExceeds = true;
       if (acrossFt > door.doorWidthFt + 0.01 || it.hFt > door.doorHeightFt + 0.01) doorExceeds = true;
+
+      // Best 2D grid count per truck for this SKU (with 90-degree floor rotation)
+      const grid1 =
+        it.lFt > 0 && it.wFt > 0
+          ? Math.floor((t.lengthFt + 0.01) / it.lFt) * Math.floor((t.widthFt + 0.01) / it.wFt)
+          : 0;
+      const grid2 =
+        it.lFt > 0 && it.wFt > 0
+          ? Math.floor((t.lengthFt + 0.01) / it.wFt) * Math.floor((t.widthFt + 0.01) / it.lFt)
+          : 0;
+      const maxPerDeck2D = Math.max(grid1, grid2);
+      const rawAreaSqFt = it.lFt * it.wFt * floorUnits;
+      // When 2D grid fits cleanly on the deck, measure fill against the 2D grid capacity (no double-penalty with eff);
+      // when 2D grid doesn't fit (0), fall back to raw area scaled by usableFloor.
+      const gridEquivalentSqFt =
+        maxPerDeck2D > 0 ? (floorUnits / maxPerDeck2D) * usableFloor : rawAreaSqFt;
+      truckFloorSqFt += maxPerDeck2D > 0 ? gridEquivalentSqFt : rawAreaSqFt;
     }
 
     const floorFillPct = usableFloor > 0 ? (truckFloorSqFt / usableFloor) * 100 : 0;
@@ -178,7 +196,7 @@ export function calculateMultiSkuLoad(params: {
     if (lengthExceeds || widthExceeds) {
       verdict = "Dim Exceeds";
     } else if (heightExceeds) {
-      verdict = trucksNeeded > 1 ? "Multi-Truck" : "Height Exceeds";
+      verdict = "Height Exceeds";
     } else if (doorExceeds) {
       verdict = "Door Exceeds";
     } else if (trucksNeeded > 1) {
@@ -646,8 +664,9 @@ export function calculateAxleGvw(params: {
   }
 
   // Section 194(1A) MV Act (2019 amendment): ₹20,000 minimum + ₹2,000 per excess tonne
+  // Epsilon guard avoids IEEE-754 drift (e.g., 29.2 - 28.2 = 1.0000000000000036 charging 2 MT)
   const baseFineInr = excessMt > 0.001 ? 20000 : 0;
-  const excessFineInr = excessMt > 0.001 ? Math.ceil(excessMt) * 2000 : 0;
+  const excessFineInr = excessMt > 0.001 ? Math.ceil(Math.max(0, excessMt - 1e-9)) * 2000 : 0;
   const sec194FineInr = baseFineInr + excessFineInr;
 
   // Recommend smallest legal vehicle (sorted by GVW ascending, respecting RC derates & user tare)
@@ -701,10 +720,14 @@ export function calculateDieselEscalation(params: {
   payloadMt?: number;
   ioclCity?: string;
   reviewCycle?: string;
+  allowNegativeAdjustment?: boolean;
+  capPct?: number;
+  floorPct?: number;
 }) {
   const rateUnit = params.rateUnit ?? "trip";
   const deadbandMode = params.deadbandMode ?? "inr";
   const deadbandRule = params.deadbandRule ?? "full";
+  const allowNegative = params.allowNegativeAdjustment ?? true;
   const tripsPerMonth = Math.max(1, params.tripsPerMonth ?? 1);
   const payloadMt = Math.max(0.5, params.payloadMt ?? 16);
   const ioclCity = params.ioclCity?.trim() || "Origin City (IOCL Retail)";
@@ -718,7 +741,10 @@ export function calculateDieselEscalation(params: {
       ? (params.baseDiesel * Math.max(0, params.deadbandValue)) / 100
       : Math.max(0, params.deadbandValue);
 
-  const triggered = Math.abs(dieselDelta) >= thresholdInr && thresholdInr >= 0;
+  const triggered =
+    Math.abs(dieselDelta) >= thresholdInr &&
+    thresholdInr >= 0 &&
+    (allowNegative || dieselDelta >= 0);
   const effectiveDieselDelta = !triggered
     ? 0
     : deadbandRule === "excess"
@@ -742,9 +768,17 @@ export function calculateDieselEscalation(params: {
       }
       deltaPct = params.baseRate > 0 ? (deltaInr / params.baseRate) * 100 : 0;
     }
+    if (typeof params.capPct === "number" && params.capPct > 0 && deltaPct > params.capPct) {
+      deltaPct = params.capPct;
+      deltaInr = params.baseRate * (deltaPct / 100);
+    }
+    if (typeof params.floorPct === "number" && params.floorPct < 0 && deltaPct < params.floorPct) {
+      deltaPct = params.floorPct;
+      deltaInr = params.baseRate * (deltaPct / 100);
+    }
   }
 
-  const revisedRate = params.baseRate + deltaInr;
+  const revisedRate = Math.max(0, params.baseRate + deltaInr);
   const perTripDeltaInr =
     rateUnit === "km"
       ? deltaInr * params.distanceKm
@@ -764,23 +798,24 @@ export function calculateDieselEscalation(params: {
         ? "Fuel Escalation (+)"
         : "Freight Negative Adjustment (−)";
 
+  const safeDeadbandVal = Math.max(0, params.deadbandValue);
   const unitLabel = rateUnit === "trip" ? "/trip" : rateUnit === "km" ? "/km" : "/MT";
   const deadbandLabel =
     deadbandMode === "pct"
-      ? `±${params.deadbandValue.toFixed(1)}%`
-      : `±₹${params.deadbandValue.toFixed(2)}/L`;
+      ? `±${safeDeadbandVal.toFixed(1)}%`
+      : `±₹${safeDeadbandVal.toFixed(2)}/L`;
 
   const deltaTermText =
     deadbandRule === "excess"
-      ? "((|Current Diesel − Base Diesel| − Deadband) × sign)"
+      ? "the diesel movement exceeding the deadband"
       : "(Current Diesel − Base Diesel)";
 
   const kmplFormulaText =
     rateUnit === "km"
-      ? `(${deltaTermText} ÷ ${params.kmpl})`
+      ? `(${deltaTermText} ÷ ${params.kmpl} km/L)`
       : rateUnit === "mt"
-        ? `(((${params.distanceKm} km ÷ ${params.kmpl}) × ${deltaTermText}) ÷ ${payloadMt} MT)`
-        : `((${params.distanceKm} km ÷ ${params.kmpl}) × ${deltaTermText})`;
+        ? `(((${params.distanceKm} km ÷ ${params.kmpl} km/L) × ${deltaTermText}) ÷ ${payloadMt} MT)`
+        : `((${params.distanceKm} km ÷ ${params.kmpl} km/L) × ${deltaTermText})`;
 
   const clauseText =
     params.method === "weightage"
@@ -790,12 +825,13 @@ export function calculateDieselEscalation(params: {
   // Sensitivity ladder (-6, -4, -2, 0, +2, +4, +6 INR/L)
   const sensitivitySteps = [-6, -4, -2, 0, 2, 4, 6].map((step) => {
     const simDiesel = Math.max(40, params.baseDiesel + step);
-    const simTriggered = Math.abs(step) >= thresholdInr;
+    const actualStep = simDiesel - params.baseDiesel;
+    const simTriggered = Math.abs(actualStep) >= thresholdInr;
     const simEff = !simTriggered
       ? 0
       : deadbandRule === "excess"
-        ? Math.sign(step) * Math.max(0, Math.abs(step) - thresholdInr)
-        : step;
+        ? Math.sign(actualStep) * Math.max(0, Math.abs(actualStep) - thresholdInr)
+        : actualStep;
     let simDelta = 0;
     if (simTriggered && params.baseDiesel > 0) {
       if (params.method === "weightage") {
@@ -813,7 +849,7 @@ export function calculateDieselEscalation(params: {
       step,
       dieselPrice: simDiesel,
       deltaInr: simDelta,
-      revisedRate: params.baseRate + simDelta,
+      revisedRate: Math.max(0, params.baseRate + simDelta),
     };
   });
 
@@ -887,12 +923,12 @@ export function calculateFreightRate(params: {
   const fixedCost = Math.max(1, params.tripDays) * Math.max(0, params.fixedPerDayInr);
   const tollAndCrew = Math.max(0, params.tollInr) + Math.max(0, params.driverAndMiscInr);
   const directCost = dieselCost + tollAndCrew + fixedCost;
-  const emptyReturnBuffer = directCost * (Math.max(0, params.emptyReturnPct) / 100);
+  const emptyReturnBuffer = directCost * (Math.min(100, Math.max(0, params.emptyReturnPct)) / 100);
   const totalBaseCost = directCost + emptyReturnBuffer;
   const marginPctClamped = Math.min(80, Math.max(0, params.marginPct));
   const midQuote = marginPctClamped > 0 ? totalBaseCost / (1 - marginPctClamped / 100) : totalBaseCost;
   const marginInr = midQuote - totalBaseCost;
-  const lowQuote = midQuote * 0.94;
+  const lowQuote = Math.max(totalBaseCost, midQuote * 0.94);
   const highQuote = midQuote * 1.07;
   const ratePerKm = midQuote / distance;
   const ratePerMt = params.payloadMt > 0 ? midQuote / params.payloadMt : 0;
@@ -945,8 +981,9 @@ export function calculateEwayBillValidity(params: {
   generatedDateIso: string; // YYYY-MM-DD
   generatedTime?: string; // HH:MM (24h IST)
   expectedTransitHours?: number;
+  nowMs?: number;
 }) {
-  const distance = Math.max(1, params.distanceKm);
+  const distance = Math.min(500000, Math.max(1, Number.isFinite(params.distanceKm) ? params.distanceKm : 1));
   const kmPerDay = params.cargoType === "odc" ? 20 : 200;
   const validityDays = Math.max(1, Math.ceil(distance / kmPerDay));
 
@@ -961,12 +998,18 @@ export function calculateEwayBillValidity(params: {
   const extStart = new Date(expiry.getTime() - 8 * 60 * 60 * 1000);
   const extEnd = new Date(expiry.getTime() + 8 * 60 * 60 * 1000);
 
-  const now = new Date();
+  const now = params.nowMs !== undefined ? new Date(params.nowMs) : new Date();
   const msLeft = expiry.getTime() - now.getTime();
-  let liveStatus: "Active" | "Extension Window Open" | "Expired" = "Active";
+  let liveStatus:
+    | "Active"
+    | "Extension Window Open"
+    | "Expired (8h Grace — File Part-B)"
+    | "Expired" = "Active";
   if (now.getTime() > extEnd.getTime()) {
     liveStatus = "Expired";
-  } else if (now.getTime() >= extStart.getTime() && now.getTime() <= extEnd.getTime()) {
+  } else if (now.getTime() > expiry.getTime() && now.getTime() <= extEnd.getTime()) {
+    liveStatus = "Expired (8h Grace — File Part-B)";
+  } else if (now.getTime() >= extStart.getTime() && now.getTime() <= expiry.getTime()) {
     liveStatus = "Extension Window Open";
   }
 
@@ -975,6 +1018,8 @@ export function calculateEwayBillValidity(params: {
     typeof params.expectedTransitHours === "number" && params.expectedTransitHours > 0
       ? params.expectedTransitHours > totalHoursAvailable
       : false;
+  const rawHours = Math.round(msLeft / (1000 * 60 * 60));
+  const hoursRemaining = Object.is(rawHours, -0) ? (msLeft < 0 ? -1 : 0) : rawHours;
 
   return {
     kmPerDay,
@@ -986,7 +1031,7 @@ export function calculateEwayBillValidity(params: {
     extensionStartFormatted: formatIstDateTime(extStart),
     extensionEndFormatted: formatIstDateTime(extEnd),
     totalHoursAvailable: Math.round(totalHoursAvailable),
-    hoursRemaining: Math.round(msLeft / (1000 * 60 * 60)),
+    hoursRemaining,
     liveStatus,
     delayRisk,
   };
@@ -1156,7 +1201,7 @@ export function calculateOdcPermitAndTrailer(params: {
   let requiredAxleLines15T = 0;
 
   if (!isOwcOrdinary && !overLength && !overWidth && !overHeight && deck.id !== "hydraulic_modular") {
-    if (heightM + 1.5 <= allowedHeightM && lengthM <= 12.2 && weightMt <= 34) {
+    if (heightM + 1.5 <= allowedHeightM && lengthM <= 12.2 && weightMt <= 41) {
       recommendedTrailer =
         weightMt <= 18.5
           ? "3-Axle 10W / 2-Axle 40ft Flatbed (S.O. 3467(E))"
@@ -1168,16 +1213,18 @@ export function calculateOdcPermitAndTrailer(params: {
     } else {
       recommendedTrailer = "Modular Hydraulic Trailer (MoRTH ODC Permit Required)";
     }
-  } else if (overHeight && canFitSemiLowbed) {
+  } else if (overHeight && canFitSemiLowbed && deck.id !== "hydraulic_modular") {
     recommendedTrailer = "Switch to Semi-Lowbed 3-Axle Trailer (0.95 m deck — avoids hydraulic ODC)";
-  } else if (overHeight && canFitLowbed) {
+  } else if (overHeight && canFitLowbed && deck.id !== "hydraulic_modular") {
     recommendedTrailer = "Switch to Lowbed / Drop-Deck 3-Axle Trailer (0.55 m deck — avoids hydraulic ODC)";
   } else {
     recommendedTrailer = "Modular Hydraulic Trailer + 3-Axle Ballast Puller";
   }
 
-  // Match MoRTH HT-1 to HT-13 if ODC/OWC or hydraulic modular selected
-  const needsMorthPortal = isOdc || isOwcOrdinary || recommendedTrailer.includes("Modular");
+  // Match MoRTH HT-1 to HT-13 if ODC/OWC or hydraulic modular required (not when switching to lower ordinary deck avoids ODC)
+  const avoidedByLowerDeck =
+    overHeight && !overLength && !overWidth && !isOwcOrdinary && deck.id !== "hydraulic_modular" && (canFitSemiLowbed || canFitLowbed);
+  const needsMorthPortal = !avoidedByLowerDeck && (isOdc || isOwcOrdinary || recommendedTrailer.includes("Modular"));
   if (needsMorthPortal) {
     // Estimate modular tare: ~2.1 MT per axle row; solve iteratively for rows
     const estRows = Math.max(4, Math.ceil(weightMt / 15.8));

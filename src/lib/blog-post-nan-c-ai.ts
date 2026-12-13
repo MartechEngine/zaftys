@@ -21,7 +21,7 @@ export const nanCAiFaqs: readonly BlogFaq[] = [
   {
     question: "How can I test ZAFTYS's zero-upload local approach right now?",
     answer:
-      "All 8 tools in /free-tools (including the LR / Bilty PDF Maker and Trip Profit Calculator) run 100% locally in your browser with zero login and zero server upload.",
+      "All 14 tools in /free-tools (including the LR / Bilty PDF Maker and Trip Profit Calculator) run 100% locally in your browser with zero login and zero server upload.",
   },
 ];
 
@@ -48,10 +48,10 @@ export const nanCAiSections: readonly BlogSection[] = [
     ],
   },
   {
-    heading: "Local-first proof today: 8 zero-upload browser tools",
+    heading: "Local-first proof today: 14 zero-upload browser tools",
     paragraphs: [
-      "You do not have to take local-first privacy on faith. Try our [Free Online LR / Bilty PDF Maker](/free-tools/lr-bilty-generator), [Trip Profit Calculator](/free-tools/trip-profit-calculator), or any of the 8 tools in [/free-tools](/free-tools) - every calculation and PDF export happens strictly inside your browser.",
+      "You do not have to take local-first privacy on faith. Try our [Free Online LR / Bilty PDF Maker](/free-tools/lr-bilty-generator), [Trip Profit Calculator](/free-tools/trip-profit-calculator), or any of the 14 India & Global EXIM tools in [/free-tools](/free-tools) - every calculation and PDF export happens strictly inside your browser.",
     ],
-    exhibits: nanCAiExhibits["Local-first proof today: 8 zero-upload browser tools"],
+    exhibits: nanCAiExhibits["Local-first proof today: 14 zero-upload browser tools"],
   },
 ];

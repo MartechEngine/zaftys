@@ -18,19 +18,22 @@
    - Registered legal entity: **`ZAFTYS LOGISTICS SOLUTIONS PVT LTD`** (`ZAFTYS Logistics Solutions Pvt Ltd` in `legalEntity.name`, `schema.org` `legalName`, footer operated-by line, `/about` entity card, and `/privacy`, `/terms`, `/cookies`, `/legal-notice`).
    - Keep `"ZAFTYS Logistics"` only inside `schema.org` `alternateName` for legacy search resolution. Never use `®` until trademark registration is granted.
 4. **Never Break Indexed Blog Slugs:**
-   - Keep all 27 live `/blog/:slug` URLs unchanged. Optimize titles, meta, quick-answer boxes, visuals, and interlinks in place.
+   - Keep all 47 live `/blog/:slug` URLs unchanged. Optimize titles, meta, quick-answer boxes, visuals, and interlinks in place.
 5. **Zero Unverified Claims / Zero Fabricated Metrics (`zaftys-intelligence-methodology.md` & `product-visuals-and-positioning-review-dec-26.md`):**
    - Never invent fleet counts, client counts, testimonials, logos, TAMs, or CA/legal reviewer credentials.
    - Never silently blend **Own Fleet** with **TranZfort Network** supply.
-   - **Agentic & Product Boundary Truth Locks:**
-     - **Agentic = Nancy AI inside ZAFTYS TMS** (approvals + OCR). TranZfort voice is **read-aloud TTS only**, NOT an LLM.
-     - **Shipped on TranZfort:** Post/find loads, booking request → approve/reject, **in-app chat with embedded load card**, trip stages, photo proofs.
-     - **Roadmap (NEVER claim live):** Natural-language "chat to post load", unified single login (SSO) across TMS + TranZfort, and self-serve TMS → TranZfort overflow publish.
-     - **Separate Products:** ZAFTYS TMS is **NOT** inside the TranZfort Play Store app; always frame them as **paired products** until SSO ships.
+   - **Pricing & Hardware Locks (Locked 2026-12-13):**
+     - **100% USD (`$`) monthly pricing only** across all TMS/SaaS copy, charts, banners, and JSON-LD (`$0` Solo, `$79/mo` Domestic Team, `$179/mo` EXIM Team, `$399/mo` Dom Enterprise, `$649/mo` EXIM Enterprise; TranZfort `$0` Always Free / 0% commission). Never mix `₹` SaaS pricing on the site.
+     - **Local NAN-C AI target hardware:** **`4–32 GB RAM`** (canonical across all copy, SEO, and schema; never `4–12 GB`).
+   - **Agentic & Product Boundary Truth Locks (Updated 2026-12-13):**
+     - **Agentic = NAN-C AI inside ZAFTYS TMS** (`app.zaftys.com`, approvals + OCR). Former name `"Nancy"` redirects via `/nancy-ai` → `/nan-c`. TranZfort voice is **read-aloud TTS only**, NOT an LLM.
+     - **Live Today:** `app.zaftys.com` (ZAFTYS TMS), One-Push TMS → TranZfort overflow, TranZfort Supplier login on `app.zaftys.com`, and TranZfort Play Store app (post/find loads, booking request → approve/reject, **in-app chat with embedded load card**, trip stages, photo proofs).
+     - **Roadmap (NEVER claim live):** Natural-language "chat to post load" and public Hugging Face open logistics model download (`Coming Soon`).
+     - **Separate Apps:** ZAFTYS TMS is **NOT** inside the TranZfort Play Store app; frame them as **paired products** sharing verified Supplier login on `app.zaftys.com`.
    - **Motion Asset Rules:** Prefer short silent WebM/MP4 loops (~180–400 KB) over heavy GIFs, always with a static WebP `poster` and `prefers-reduced-motion` fallback.
 6. **Strict Zone A / Zone B Ad Isolation (`adsense-and-sponsor-monetization.md`):**
-   - **Zone A** (`/`, `/zaftys-tms*`, `/documents`, `/nancy-ai`, `/pricing`, `/network*`, `/use-cases*`, `/industries*`, `/logistics*`, `/fleet`, `/about`, `/contact`, `/partner`, `/careers`, `/security`, `/login`, legal) = **100% AD-FREE**.
-   - **Zone B** (`/resources*`, `/blog*`, `/reports*`) = manual `<SmartAdSlot />` only. Never enable Google Auto-Ads.
+   - **Zone A** (`/`, `/zaftys-tms*`, `/documents`, `/nan-c`, `/pricing`, `/network*`, `/use-cases*`, `/industries*`, `/logistics*`, `/fleet`, `/about`, `/contact`, `/partner`, `/careers`, `/security`, `/login`, legal) = **100% AD-FREE**.
+   - **Zone B** (`/resources*`, `/free-tools*`, `/tools/*`, `/blog*`, `/reports*`) = manual `<SmartAdSlot />` only (never above calculators on tool pages). Never enable Google Auto-Ads.
 
 ---
 

@@ -7,6 +7,7 @@ import {
 } from "@/components/tools/GlobalToolShell";
 import { ToolActionBar } from "@/components/resources/ToolActionBar";
 import { Input } from "@/components/ui/input";
+import { ToolNumberInput } from "@/components/tools/ToolNumberInput";
 import { downloadToolSummaryPdf } from "@/lib/tools/tool-pdf";
 import { useToolStorage } from "@/lib/tools/useToolStorage";
 import { paths } from "@/lib/site-paths";
@@ -241,10 +242,10 @@ const FreightClassDensityCalculator = () => {
 
   const handleDownloadPdf = async () => {
     const unitRows: [string, string][] = calc.lines.map((line) => {
-      const l = shown(inToDisplay(line.lIn, unitSystem));
-      const w = shown(inToDisplay(line.wIn, unitSystem));
-      const h = shown(inToDisplay(line.hIn, unitSystem));
-      const wt = shown(lbToDisplay(line.wtLbsPer, unitSystem));
+      const l = round2(inToDisplay(line.lIn, unitSystem));
+      const w = round2(inToDisplay(line.wIn, unitSystem));
+      const h = round2(inToDisplay(line.hIn, unitSystem));
+      const wt = round2(lbToDisplay(line.wtLbsPer, unitSystem));
       const billed = line.effectiveHIn !== line.hIn ? ` | billed H ${round2(line.effectiveHIn)} in` : "";
       const density =
         line.pcf !== null && line.freightClass
@@ -261,6 +262,8 @@ const FreightClassDensityCalculator = () => {
       title: "US NMFC Freight Class & Density Report",
       subtitle: `Docket 2025-1 (13-Tier Scale) · ${nonStackable ? "Non-Stackable (96 in rule)" : "Standard Stackable"}`,
       badge: "ZAFTYS Global Tools",
+      timezone: "UTC",
+      footerUrl: "zaftys.com/tools",
       sections: [
         {
           heading: "Classification Result",
@@ -296,7 +299,7 @@ const FreightClassDensityCalculator = () => {
     <GlobalToolShell
       slug="freight-class-density-calculator"
       name="NMFC Freight Class Calculator"
-      seoTitle="Free US NMFC Freight Class & Density (PCF) Calculator (2026)"
+      seoTitle="Free US NMFC Freight Class & Density Calculator | ZAFTYS"
       seoDescription="Calculate LTL shipment density in PCF (lbs/cu ft) and map to the official NMFC Docket 2025-1 13-tier freight class chart (50 to 400) with reclass alerts."
       h1="US NMFC Freight Class & Density (PCF) Calculator"
       subtitle="Compute exact LTL shipment density (lbs/ft³) and map to the updated 13-tier NMFC freight class scale (Classes 50 - 400) with reclassification risk alerts."
@@ -346,32 +349,32 @@ const FreightClassDensityCalculator = () => {
         <div className="space-y-2.5">
           {units.map((u) => (
             <div key={u.id} className="grid grid-cols-2 gap-2 rounded-xl border border-white/10 bg-white/5 p-3 sm:grid-cols-12">
-              <div className="col-span-2 sm:col-span-3">
-                <label className="mb-1 block text-[10px] uppercase text-slate-400">Label</label>
+              <label className="block col-span-2 sm:col-span-3">
+                <span className="mb-1 block text-[10px] uppercase text-slate-400">Label</span>
                 <Input value={u.label} onChange={(e) => updateUnit(u.id, { label: e.target.value })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-              </div>
-              <div className="sm:col-span-1">
-                <label className="mb-1 block text-[10px] uppercase text-slate-400">Qty</label>
-                <Input type="number" min={1} value={u.qty} onChange={(e) => updateUnit(u.id, { qty: parseInput(e.target.value) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-              </div>
-              <div className="sm:col-span-2">
-                <label className="mb-1 block text-[10px] uppercase text-slate-400">L ({dimUnit})</label>
-                <Input type="number" min={0} step="any" value={shown(inToDisplay(u.length, unitSystem))} onChange={(e) => updateUnit(u.id, { length: displayToIn(parseInput(e.target.value), unitSystem) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-              </div>
-              <div className="sm:col-span-2">
-                <label className="mb-1 block text-[10px] uppercase text-slate-400">W ({dimUnit})</label>
-                <Input type="number" min={0} step="any" value={shown(inToDisplay(u.width, unitSystem))} onChange={(e) => updateUnit(u.id, { width: displayToIn(parseInput(e.target.value), unitSystem) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-              </div>
-              <div className="sm:col-span-2">
-                <label className="mb-1 block text-[10px] uppercase text-slate-400">H ({dimUnit})</label>
-                <Input type="number" min={0} step="any" value={shown(inToDisplay(u.height, unitSystem))} onChange={(e) => updateUnit(u.id, { height: displayToIn(parseInput(e.target.value), unitSystem) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-              </div>
+              </label>
+              <label className="block sm:col-span-1">
+                <span className="mb-1 block text-[10px] uppercase text-slate-400">Qty</span>
+                <ToolNumberInput min={1} integer emptyFallback={1} value={u.qty} onValueChange={(v) => updateUnit(u.id, { qty: v })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+              </label>
+              <label className="block sm:col-span-2">
+                <span className="mb-1 block text-[10px] uppercase text-slate-400">L ({dimUnit})</span>
+                <ToolNumberInput min={0} value={round2(inToDisplay(u.length, unitSystem))} onValueChange={(v) => updateUnit(u.id, { length: displayToIn(v, unitSystem) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+              </label>
+              <label className="block sm:col-span-2">
+                <span className="mb-1 block text-[10px] uppercase text-slate-400">W ({dimUnit})</span>
+                <ToolNumberInput min={0} value={round2(inToDisplay(u.width, unitSystem))} onValueChange={(v) => updateUnit(u.id, { width: displayToIn(v, unitSystem) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+              </label>
+              <label className="block sm:col-span-2">
+                <span className="mb-1 block text-[10px] uppercase text-slate-400">H ({dimUnit})</span>
+                <ToolNumberInput min={0} value={round2(inToDisplay(u.height, unitSystem))} onValueChange={(v) => updateUnit(u.id, { height: displayToIn(v, unitSystem) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+              </label>
               <div className="flex items-end gap-1.5 sm:col-span-2">
-                <div className="flex-1">
-                  <label className="mb-1 block text-[10px] uppercase text-slate-400">Wt ({wtUnit})</label>
-                  <Input type="number" min={0} step="any" value={shown(lbToDisplay(u.weightPerUnit, unitSystem))} onChange={(e) => updateUnit(u.id, { weightPerUnit: displayToLb(parseInput(e.target.value), unitSystem) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-                </div>
-                <button type="button" aria-label="Remove unit" onClick={() => removeUnit(u.id)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-slate-400 hover:border-red-400/40 hover:text-red-300">
+                <label className="block flex-1">
+                  <span className="mb-1 block text-[10px] uppercase text-slate-400">Wt ({wtUnit})</span>
+                  <ToolNumberInput min={0} value={round2(lbToDisplay(u.weightPerUnit, unitSystem))} onValueChange={(v) => updateUnit(u.id, { weightPerUnit: displayToLb(v, unitSystem) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+                </label>
+                <button type="button" aria-label="Remove unit" disabled={units.length <= 1} onClick={() => removeUnit(u.id)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-slate-400 hover:border-red-400/40 hover:text-red-300 disabled:opacity-40">
                   <Trash2 size={13} />
                 </button>
               </div>

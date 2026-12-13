@@ -35,6 +35,7 @@ const MarketReports = () => {
         title={pageSeo.reports.title}
         description={pageSeo.reports.description}
         canonical="/reports"
+        locale="en_US"
         schema={[
           reportsCollectionSchema,
           breadcrumbSchema([
@@ -238,7 +239,7 @@ const MarketReports = () => {
                   </span>
                   <div>
                     <p className="font-heading text-sm font-bold text-navy group-hover:text-primary transition-colors">
-                      8 Free Freight Calculators
+                      24 Free Freight Calculators
                     </p>
                     <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                       No-login LR/Bilty PDF maker, 32ft container load planner, GVW axle, diesel &amp; ODC permit calculators.

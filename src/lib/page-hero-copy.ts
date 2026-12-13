@@ -38,7 +38,7 @@ export const pageHeroCopy = {
   network: {
     badge: "TranZfort · 0% Commission Marketplace",
     h1: "The Zero-Commission Marketplace for Bharat's Shippers & Truckers.",
-    lead: "Stop losing 10-24% on hidden brokerage margins. Post 20 loads a day for free directly to the TranZfort network with 2 to 30-day validity, zero hidden fees, and zero forced memberships.",
+    lead: "Book commercial loads directly at 0% commission. Post 20 loads a day for free directly to the TranZfort network with 2 to 30-day validity, zero hidden fees, and zero forced memberships.",
   },
   technology: {
     badge: "ZAFTYS AI TMS · Domestic Road & International EXIM · $0 Solo",

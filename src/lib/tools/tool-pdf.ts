@@ -18,16 +18,47 @@ export type ToolPdfPayload = {
 };
 
 /**
- * jsPDF built-in Helvetica uses WinAnsiEncoding and garbles Unicode symbols like ₹, −, →.
+ * Formats signed currency cleanly as `-$50.00` or `-₹1,111` (never `$-50` or `₹-1,111`).
+ */
+export function formatSignedCurrency(
+  amount: number,
+  symbol: string,
+  options?: { decimals?: number; showPlus?: boolean; locale?: string },
+): string {
+  const safe = Number.isFinite(amount) ? amount : 0;
+  const decimals = options?.decimals ?? 2;
+  const locale = options?.locale ?? "en-US";
+  const sign = safe < -1e-9 ? "-" : options?.showPlus && safe > 1e-9 ? "+" : "";
+  const abs = Math.abs(safe);
+  const formatted = abs.toLocaleString(locale, {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
+  return `${sign}${symbol}${formatted}`;
+}
+
+/**
+ * jsPDF built-in Helvetica uses WinAnsiEncoding and garbles Unicode symbols like ₹, −, →, Δ, \u202F.
+ * Sanitizes common operational symbols and strips unsupported non-Latin codepoints so jsPDF
+ * never falls back to broken UTF-16BE mojibake.
  */
 export function sanitizePdfText(input: string): string {
   return (input ?? "")
+    .replace(/₹\/([A-Za-z]+)/g, "Rs./$1")
     .replace(/₹\s?/g, "Rs. ")
+    .replace(/[\u202F\u00A0]/g, " ")
+    .replace(/\u0394/g, "Delta ")
     .replace(/\u2212/g, "-")
     .replace(/\u2192/g, "->")
     .replace(/\u2014/g, "--")
     .replace(/\u2013/g, "-")
-    .replace(/\u2022/g, "*");
+    .replace(/\u2022/g, "*")
+    .replace(/\u2265/g, ">=")
+    .replace(/\u2264/g, "<=")
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    // Keep printable ASCII + WinAnsi Latin-1 supplement (U+00A0-U+00FF) + Euro (U+20AC)
+    .replace(/[^\x20-\x7E\xA0-\xFF\u20AC]/g, "");
 }
 
 /**
@@ -43,27 +74,37 @@ export async function downloadToolSummaryPdf(payload: ToolPdfPayload): Promise<v
   const footerBase = payload.footerUrl ?? "zaftys.com/free-tools";
   let y = 14;
 
-  // Header band
+  // Header band (dynamic height for wrapped title/subtitle, zero badge/timestamp collision)
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(13);
+  const titleLines = doc.splitTextToSize(sanitizePdfText(payload.title), contentWidth).slice(0, 2);
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8.6);
+  const subLines = doc.splitTextToSize(sanitizePdfText(payload.subtitle), contentWidth).slice(0, 2);
+
+  const headerHeight = 16 + titleLines.length * 5.2 + subLines.length * 4.2;
   doc.setFillColor(13, 30, 58); // ZAFTYS navy
-  doc.rect(0, 0, pageWidth, 30, "F");
+  doc.rect(0, 0, pageWidth, headerHeight, "F");
 
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(13.5);
-  const titleLines = doc.splitTextToSize(sanitizePdfText(payload.title), contentWidth);
-  doc.text(titleLines[0] ?? "", margin, 11.5);
+  doc.setFontSize(13);
+  doc.text(titleLines, margin, 10.5);
 
+  const subY = 10.5 + titleLines.length * 5.2;
   doc.setFont("helvetica", "normal");
-  doc.setFontSize(8.8);
+  doc.setFontSize(8.6);
   doc.setTextColor(203, 213, 225);
-  const subLines = doc.splitTextToSize(sanitizePdfText(payload.subtitle), contentWidth);
-  doc.text(subLines[0] ?? "", margin, 18);
+  doc.text(subLines, margin, subY);
 
+  const metaY = headerHeight - 3.5;
   if (payload.badge) {
     doc.setFont("helvetica", "bold");
-    doc.setFontSize(8.5);
+    doc.setFontSize(8.2);
     doc.setTextColor(251, 191, 36);
-    doc.text(sanitizePdfText(payload.badge), margin, 24.5);
+    const badgeLines = doc.splitTextToSize(sanitizePdfText(payload.badge), contentWidth - 54);
+    doc.text(badgeLines[0] ?? "", margin, metaY);
   }
 
   const stamp =
@@ -72,11 +113,11 @@ export async function downloadToolSummaryPdf(payload: ToolPdfPayload): Promise<v
       : `${getIstDateIso()} ${getIstTimeHm()} IST`;
 
   doc.setFont("helvetica", "normal");
-  doc.setFontSize(8);
+  doc.setFontSize(7.8);
   doc.setTextColor(203, 213, 225);
-  doc.text(`Generated: ${stamp}`, pageWidth - margin, 24.5, { align: "right" });
+  doc.text(`Generated: ${stamp}`, pageWidth - margin, metaY, { align: "right" });
 
-  y = 37;
+  y = headerHeight + 7;
 
   const ensureSpace = (neededMm: number) => {
     if (y + neededMm > 274) {
@@ -86,14 +127,19 @@ export async function downloadToolSummaryPdf(payload: ToolPdfPayload): Promise<v
   };
 
   for (const section of payload.sections) {
-    ensureSpace(16);
-    doc.setFillColor(241, 245, 249);
-    doc.rect(margin, y, contentWidth, 7, "F");
     doc.setFont("helvetica", "bold");
-    doc.setFontSize(9.5);
+    doc.setFontSize(9.2);
+    const headingLines = doc.splitTextToSize(
+      sanitizePdfText(section.heading).toUpperCase(),
+      contentWidth - 5,
+    );
+    const headingH = Math.max(7, headingLines.length * 4.4 + 2.6);
+    ensureSpace(headingH + 10);
+    doc.setFillColor(241, 245, 249);
+    doc.rect(margin, y, contentWidth, headingH, "F");
     doc.setTextColor(15, 23, 42);
-    doc.text(sanitizePdfText(section.heading).toUpperCase(), margin + 2.5, y + 4.8);
-    y += 9;
+    doc.text(headingLines, margin + 2.5, y + 4.8);
+    y += headingH + 2;
 
     for (const [label, value] of section.rows) {
       const cleanLabel = sanitizePdfText(label || "-");
@@ -153,6 +199,9 @@ export async function downloadToolSummaryPdf(payload: ToolPdfPayload): Promise<v
     doc.text(`Page ${p} of ${totalPages}`, pageWidth - margin, 288, { align: "right" });
   }
 
-  const safeName = payload.filename.endsWith(".pdf") ? payload.filename : `${payload.filename}.pdf`;
-  doc.save(safeName);
+  const baseFile = (payload.filename || "zaftys-summary.pdf")
+    .replace(/\.pdf$/i, "")
+    .replace(/[^a-zA-Z0-9._-]+/g, "-")
+    .replace(/^-+|-+$/g, "") || "zaftys-summary";
+  doc.save(`${baseFile}.pdf`);
 }

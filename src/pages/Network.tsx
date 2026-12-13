@@ -139,6 +139,7 @@ const NetworkPage = () => {
         title={pageSeo.network.title}
         description={pageSeo.network.description}
         canonical={paths.network.tranzfort}
+        image="/images/og/tranzfort.png"
         schema={[
           organizationSchema,
           tranzfortSoftwareApplicationSchema,

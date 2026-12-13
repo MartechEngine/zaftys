@@ -13,6 +13,7 @@ import { ToolPageLayout } from "@/components/resources/ToolPageLayout";
 import { ToolActionBar } from "@/components/resources/ToolActionBar";
 import { TruckMasterBrowser } from "@/components/resources/TruckMasterBrowser";
 import { Input } from "@/components/ui/input";
+import { ToolNumberInput } from "@/components/tools/ToolNumberInput";
 import {
   calculateFreightRate,
   freightRatePresets,
@@ -244,7 +245,7 @@ export default function FreightRateCalculator() {
     <ToolPageLayout
       slug="freight-rate-calculator"
       name="Truck Freight Rate & PTKM Calculator"
-      seoTitle="Truck Freight Rate per km & PTKM Calculator India (2026) | ZAFTYS"
+      seoTitle="Truck Freight Rate per km Calculator India | ZAFTYS"
       seoDescription="Estimate Indian FTL truck transport cost per km, per ton (₹/MT) & PTKM from diesel, mileage, toll, driver batta, EMI and empty return factor."
       h1="India Truck Freight Rate per km & PTKM Calculator (2026)"
       subtitle="Build a transparent full-truckload (FTL) cost stack with auto-synced FASTag toll & cycle days, compare incoming broker quotes against cost-build reality, and benchmark ₹/km, ₹/MT, and PTKM."
@@ -263,7 +264,7 @@ export default function FreightRateCalculator() {
           heading: "Worked Example: 750 km Lane on a 32ft MXL (16 MT)",
           paragraphs: [
             "For a 750 km trip on a 32ft MXL (3.6 km/L mileage, ₹95.20/L diesel), direct diesel spend is ~₹19,833. Adding ~₹3,375 FASTag toll, ₹3,500 driver batta/misc, and 3 days of fixed standing cost (₹13,800) yields ₹40,508 direct trip cost.",
-            "Adding a 15% backhaul/empty-return buffer (₹6,076) and 10% operator margin brings the benchmark mid-quote to ~₹51,243 (~₹68.3/km, ~₹3,203/MT, or ~₹4.27 PTKM). Note: this is a cost-build benchmark, not a binding spot tariff.",
+            "Adding a 15% backhaul/empty-return buffer (₹6,076) yields ₹46,585 total cost; applying a 10% gross operator margin (Cost ÷ 0.90) brings the benchmark mid-quote to ~₹51,761 (~₹69.0/km, ~₹3,235/MT, or ~₹4.31 PTKM). Note: this is a cost-build benchmark, not a binding spot tariff.",
           ],
         },
       ]}
@@ -377,8 +378,8 @@ export default function FreightRateCalculator() {
           <div className="space-y-4">
             <h2 className="font-heading text-lg font-bold text-slate-100">1. Trip &amp; Vehicle Cost Inputs</h2>
             <div className="hw-module grid gap-3.5 rounded-2xl p-4 sm:grid-cols-2 sm:p-5">
-              <div className="sm:col-span-2">
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Truck Class Preset</label>
+              <label className="block sm:col-span-2">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">Truck Class Preset</span>
                 <select
                   className="flex h-10 w-full rounded-xl px-3 py-2 text-sm"
                   value={presetId}
@@ -390,59 +391,57 @@ export default function FreightRateCalculator() {
                     </option>
                   ))}
                 </select>
-              </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">One-Way Distance (km)</label>
-                <Input
-                  type="number"
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">One-Way Distance (km)</span>
+                <ToolNumberInput
                   min={1}
+                  emptyFallback={1}
                   className="tabular-nums"
-                  value={distanceKm || ""}
-                  onChange={(e) => handleDistanceChange(Number(e.target.value))}
+                  value={distanceKm}
+                  onValueChange={handleDistanceChange}
                 />
-              </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Payable Payload (MT)</label>
-                <Input
-                  type="number"
-                  step="0.5"
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">Payable Payload (MT)</span>
+                <ToolNumberInput
+                  min={0.1}
                   className="tabular-nums"
-                  value={payloadMt || ""}
-                  onChange={(e) => setPayloadMt(Number(e.target.value))}
+                  value={payloadMt}
+                  onValueChange={setPayloadMt}
                 />
-              </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Diesel Price (₹/L)</label>
-                <Input
-                  type="number"
-                  step="0.1"
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">Diesel Price (₹/L)</span>
+                <ToolNumberInput
+                  min={0}
                   className="tabular-nums"
-                  value={dieselPrice || ""}
-                  onChange={(e) => setDieselPrice(Number(e.target.value))}
+                  value={dieselPrice}
+                  onValueChange={setDieselPrice}
                 />
-              </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Truck Mileage (km/L)</label>
-                <Input
-                  type="number"
-                  step="0.1"
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">Truck Mileage (km/L)</span>
+                <ToolNumberInput
+                  min={0.5}
                   className="tabular-nums"
-                  value={kmpl || ""}
-                  onChange={(e) => setKmpl(Number(e.target.value))}
+                  value={kmpl}
+                  onValueChange={setKmpl}
                 />
-              </div>
+              </label>
               <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                <label htmlFor="fr-fastag-toll" className="mb-1.5 block text-xs font-semibold text-slate-200">
                   FASTag Toll (₹)
                 </label>
                 <div className="flex items-center gap-2">
-                  <Input
-                    type="number"
+                  <ToolNumberInput
+                    id="fr-fastag-toll"
+                    min={0}
                     className="min-w-0 flex-1 tabular-nums"
                     value={tollInr}
-                    onChange={(e) => {
+                    onValueChange={(v) => {
                       setTollAuto(false);
-                      setTollInr(Number(e.target.value));
+                      setTollInr(v);
                     }}
                   />
                   {!tollAuto && (
@@ -459,28 +458,30 @@ export default function FreightRateCalculator() {
                   )}
                 </div>
               </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Driver Batta &amp; Misc (₹)</label>
-                <Input
-                  type="number"
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">Driver Batta &amp; Misc (₹)</span>
+                <ToolNumberInput
+                  min={0}
                   className="tabular-nums"
                   value={driverAndMisc}
-                  onChange={(e) => setDriverAndMisc(Number(e.target.value))}
+                  onValueChange={setDriverAndMisc}
                 />
-              </div>
+              </label>
               <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+                <label htmlFor="fr-trip-days" className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Trip Cycle Days (incl. TAT)
                 </label>
                 <div className="flex items-center gap-2">
-                  <Input
-                    type="number"
+                  <ToolNumberInput
+                    id="fr-trip-days"
                     min={1}
+                    integer
+                    emptyFallback={1}
                     className="min-w-0 flex-1 tabular-nums"
-                    value={tripDays || ""}
-                    onChange={(e) => {
+                    value={tripDays}
+                    onValueChange={(v) => {
                       setDaysAuto(false);
-                      setTripDays(Number(e.target.value));
+                      setTripDays(v);
                     }}
                   />
                   {!daysAuto && (
@@ -497,51 +498,50 @@ export default function FreightRateCalculator() {
                   )}
                 </div>
               </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Standing Fixed Cost / Day (₹)
-                </label>
-                <Input
-                  type="number"
+                </span>
+                <ToolNumberInput
+                  min={0}
                   className="tabular-nums"
                   value={fixedPerDay}
-                  onChange={(e) => setFixedPerDay(Number(e.target.value))}
+                  onValueChange={setFixedPerDay}
                 />
-              </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Empty Return Risk (%)</label>
-                <Input
-                  type="number"
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">Empty Return Risk (%)</span>
+                <ToolNumberInput
                   min={0}
                   max={100}
                   className="tabular-nums"
                   value={emptyReturnPct}
-                  onChange={(e) => setEmptyReturnPct(Number(e.target.value))}
+                  onValueChange={setEmptyReturnPct}
                 />
-              </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">Target Margin (%)</label>
-                <Input
-                  type="number"
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">Target Margin (%)</span>
+                <ToolNumberInput
                   min={0}
-                  max={40}
+                  max={80}
                   className="tabular-nums"
                   value={marginPct}
-                  onChange={(e) => setMarginPct(Number(e.target.value))}
+                  onValueChange={setMarginPct}
                 />
-              </div>
-              <div className="sm:col-span-2">
-                <label className="mb-1.5 block text-xs font-semibold text-slate-200">
+              </label>
+              <label className="block sm:col-span-2">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">
                   Compare Incoming Quote (₹, Optional Reality Check)
-                </label>
+                </span>
                 <Input
-                  type="number"
+                  type="text"
+                  inputMode="decimal"
                   className="tabular-nums"
                   placeholder="e.g. 54000 - check if quote is fair or below cost"
                   value={compareQuote}
                   onChange={(e) => setCompareQuote(e.target.value)}
                 />
-              </div>
+              </label>
             </div>
           </div>
 

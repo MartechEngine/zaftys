@@ -50,7 +50,7 @@ export const fastagKyvUlipSections: readonly BlogSection[] = [
   {
     heading: "How businesses onboard onto ULIP (goulip.in) for VAHAN, SARATHI & FASTag",
     paragraphs: [
-      "Operated by NICDC Logistics Data Services Ltd. (NLDSL), [ULIP (goulip.in)](https://www.goulip.in/) provides federated access to VAHAN, SARATHI, and FASTag APIs through a 5-step compliance workflow. Mid-sized fleets that do not want months of NDA and IP-whitelisting engineering can activate **VAHAN Pack (₹299)** and **FASTag Sync (₹499/mo)** directly inside [ZAFTYS TMS Tracking](/zaftys-tms/tracking) ([/zaftys-tms/apis](/zaftys-tms/apis), [/pricing](/pricing)), or book pre-verified capacity on [TranZfort](/network/tranzfort).",
+      "Operated by NICDC Logistics Data Services Ltd. (NLDSL), [ULIP (goulip.in)](https://www.goulip.in/) provides federated access to VAHAN, SARATHI, and FASTag APIs through a 5-step compliance workflow. Mid-sized fleets that do not want months of NDA and IP-whitelisting engineering can run **VAHAN & FASTag compliance tracking** directly inside [ZAFTYS TMS Tracking](/zaftys-tms/tracking) ($0 Solo / $79/mo Domestic Team; [/zaftys-tms/apis](/zaftys-tms/apis), [/pricing](/pricing)), or book pre-verified capacity on [TranZfort](/network/tranzfort).",
     ],
     exhibits: fastagKyvUlipExhibits["How businesses onboard onto ULIP (goulip.in) for VAHAN, SARATHI & FASTag"],
   },

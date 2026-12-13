@@ -80,9 +80,9 @@ export const analyticsLeafCopy: IntelligenceLeafCopy = {
   id: "analytics",
   status: "Available",
   seo: {
-    title: "ZAFTYS Analytics India | Operations Transportation Data",
+    title: "Freight & Fleet Operations Analytics India | ZAFTYS",
     description:
-      "Operations analytics for India corridors from trips ZAFTYS runs: lane reliability, owned vs network performance, cost against trip records, and ePOD close-out. Built on ZAFTYS TMS.",
+      "Operations analytics for India corridors from live ZAFTYS trips: lane reliability, own vs network performance, cost records, and ePOD close-out.",
   },
   canonical: paths.intelligence.analytics,
   breadcrumbs: [homeCrumb, intelCrumb, { name: "Analytics", path: paths.intelligence.analytics }],
@@ -389,7 +389,7 @@ export const marketIntelligenceLeafCopy: IntelligenceLeafCopy = {
   seo: {
     title: "Logistics Market Intelligence Reports India | ZAFTYS",
     description:
-      "Institutional logistics market reports and digital freight matching research from ZAFTYS Analytics for India freight desks. Preview online, unlock PDFs with company email.",
+      "Institutional logistics market reports and digital freight matching research from ZAFTYS Analytics. Preview online or unlock PDFs with work email.",
   },
   canonical: paths.intelligence.marketIntelligence,
   breadcrumbs: [

@@ -44,6 +44,7 @@ export default function NanC() {
         title={pageSeo.nanC.title}
         description={pageSeo.nanC.description}
         canonical={paths.nanC}
+        image="/images/og/nan-c.png"
         schema={[
           nanCSoftwareSchema,
           faqSchema(nanCFaqs),
