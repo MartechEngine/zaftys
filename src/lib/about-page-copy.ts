@@ -15,7 +15,7 @@ export const aboutPageCopy = {
     h2: "Who ZAFTYS is",
     brand: "ZAFTYS is the public brand for our Transport OS, TranZfort network, and industrial freight desk.",
     legal:
-      "Operated by ZAFTYS Logistics Solutions Pvt Ltd (GST-compliant operations).",
+      "Operated by ZAFTYS Logistics Solutions Pvt Ltd (incorporated in 2026; GST-compliant operations).",
     hq: "Headquartered in Old Town, Badnera, Amravati, Maharashtra 444701.",
     scope:
       "Operator-built Transport OS (ZAFTYS TMS, Documents & Print Studio, NAN-C), TranZfort network, and asset-backed 3PL & contract logistics across Western, Central, Eastern, and Southern India corridors.",

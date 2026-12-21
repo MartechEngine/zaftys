@@ -196,9 +196,9 @@ export function ToolPageLayout({
             </div>
           </div>
 
-          {/* Light Silver & Navy 8-Tool Horizontal Switcher */}
+          {/* Light Silver & Navy Horizontal Tool Switcher */}
           <div className="mt-6">
-            <div
+            <nav
               aria-label="Switch between free logistics tools"
               className="flex items-center gap-1.5 overflow-x-auto no-scrollbar rounded-xl border border-border bg-surface p-1.5"
             >
@@ -222,7 +222,7 @@ export function ToolPageLayout({
                   </Link>
                 );
               })}
-            </div>
+            </nav>
             {toolbarExtra ? <div className="mt-3">{toolbarExtra}</div> : null}
           </div>
         </div>
@@ -292,8 +292,8 @@ export function ToolPageLayout({
                     <section key={sec.heading}>
                       <h2 className="font-heading text-xl font-bold text-navy">{sec.heading}</h2>
                       <div className="mt-2.5 space-y-3 text-sm leading-relaxed text-slate-600">
-                        {sec.paragraphs.map((p) => (
-                          <p key={p.slice(0, 40)}>{p}</p>
+                        {sec.paragraphs.map((p, pIdx) => (
+                          <p key={`${sec.heading}-${pIdx}`}>{p}</p>
                         ))}
                       </div>
                     </section>
@@ -380,7 +380,7 @@ export function ToolPageLayout({
                   </p>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                     {isGlobal
-                      ? "16 free browser-local EXIM & dispatch calculators and PDF generators."
+                      ? `${catalog.length} free browser-local EXIM & dispatch calculators and PDF generators.`
                       : "$0/mo Solo (Domestic & EXIM) + free local NAN-C AI. Team from $79/mo."}
                   </p>
                   <Link

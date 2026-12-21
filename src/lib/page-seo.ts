@@ -23,9 +23,9 @@ export const pageSeo = {
       "Owned fleet first, verified partner overflow, and 0%-commission TranZfort matching. Download the TranZfort app on Google Play.",
   },
   technologyHub: {
-    title: "Free TMS Software India: Bilty, Dispatch & Billing | ZAFTYS",
+    title: "Transport Software, Fleet, Tracking & APIs | ZAFTYS",
     description:
-      "Free transport management software for fleets: LR/bilty, dispatch, e-Way Bill alerts, GST billing, Tally export & local NAN-C AI. Team from $79/mo.",
+      "Explore the ZAFTYS transport technology stack: ZAFTYS TMS, fleet compliance, live tracking & ePOD, ERP/Tally APIs, and local NAN-C AI.",
   },
   intelligenceHub: {
     title: "Logistics Intelligence | Analytics & Market Reports | ZAFTYS",
@@ -78,7 +78,7 @@ export const pageSeo = {
       "Join ZAFTYS in operations, dispatch, fleet, and TMS roles. Commercial freight, marketplace matching, and a desk in Amravati.",
   },
   login: {
-    title: "Login | ZAFTYS TMS | ZAFTYS",
+    title: "Login | ZAFTYS TMS",
     description:
       "Sign in to ZAFTYS AI TMS (app.zaftys.com). Verified accounts only: approve via WhatsApp, or verify as a Supplier on TranZfort (Google Play) and use the same login.",
   },

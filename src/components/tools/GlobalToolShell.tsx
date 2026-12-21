@@ -57,7 +57,7 @@ export function GlobalToolShell({
   currency = "USD",
   onCurrencyChange,
   showCurrency = false,
-  nextStepText = "Explore all 16 browser-local EXIM & dispatch calculators and zero-watermark document generators.",
+  nextStepText = `Explore all ${liveGlobalTools.length} browser-local EXIM & dispatch calculators and zero-watermark document generators.`,
   nextStepCtaLabel = "All Global Tools",
   nextStepTo = paths.freeTools,
   guideSections,
@@ -108,26 +108,29 @@ export function GlobalToolShell({
         ) : null}
 
         {showCurrency && onCurrencyChange ? (
-          <div
-            role="group"
-            aria-label="Display currency"
-            className="inline-flex rounded-lg border border-border bg-white p-0.5"
-          >
-            {currencies.map((code) => (
-              <button
-                key={code}
-                type="button"
-                aria-pressed={currency === code}
-                onClick={() => onCurrencyChange(code)}
-                className={`rounded-md px-2 py-1 font-semibold transition-colors ${
-                  currency === code
-                    ? "bg-sky-700 text-white"
-                    : "text-slate-600 hover:text-navy"
-                }`}
-              >
-                {code}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center gap-2">
+            <div
+              role="group"
+              aria-label="Display currency (symbol only, no FX conversion)"
+              className="inline-flex rounded-lg border border-border bg-white p-0.5"
+            >
+              {currencies.map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  aria-pressed={currency === code}
+                  onClick={() => onCurrencyChange(code)}
+                  className={`rounded-md px-2 py-1 font-semibold transition-colors ${
+                    currency === code
+                      ? "bg-sky-700 text-white"
+                      : "text-slate-600 hover:text-navy"
+                  }`}
+                >
+                  {code}
+                </button>
+              ))}
+            </div>
+            <span className="text-[11px] text-slate-500">Symbol only (no FX conversion)</span>
           </div>
         ) : null}
       </div>

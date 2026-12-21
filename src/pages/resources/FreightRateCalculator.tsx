@@ -186,7 +186,10 @@ export default function FreightRateCalculator() {
         fixedPerDayInr: fixedPerDay,
         emptyReturnPct,
         marginPct,
-        compareQuoteInr: Number(compareQuote) || undefined,
+        compareQuoteInr: (() => {
+          const parsed = Number(compareQuote.replace(/[₹,\s]/g, ""));
+          return Number.isFinite(parsed) && parsed > 0 ? parsed : undefined;
+        })(),
       }),
     [
       distanceKm,

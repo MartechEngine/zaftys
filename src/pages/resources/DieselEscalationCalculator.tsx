@@ -277,17 +277,17 @@ export default function DieselEscalationCalculator() {
                     heading: "Contract & Pump Inputs",
                     rows: [
                       ["Base Freight Rate", `₹${baseRate.toLocaleString("en-IN")} / ${rateUnit}`],
-                      ["Base -> Current Diesel", `₹${baseDiesel.toFixed(2)}/L -> ₹${currentDiesel.toFixed(2)}/L (${result.dieselDelta >= 0 ? "+" : ""}₹${result.dieselDelta.toFixed(2)}/L)`],
+                      ["Base -> Current Diesel", `₹${baseDiesel.toFixed(2)}/L -> ₹${currentDiesel.toFixed(2)}/L (${result.dieselDelta >= 0 ? "+" : "-"}₹${Math.abs(result.dieselDelta).toFixed(2)}/L)`],
                       ["Deadband & Rule", `${deadbandValue} ${deadbandMode === "inr" ? "₹/L" : "%"} (${deadbandRule === "excess" ? "Excess only" : "Full delta"})`],
-                      ["Revised Freight Rate", `₹${rateUnit === "km" ? fmtRate(result.revisedRate) : result.revisedRate.toLocaleString("en-IN", { maximumFractionDigits: 2 })} / ${rateUnit} (${result.deltaInr >= 0 ? "+" : ""}₹${fmtRate(result.deltaInr)})`],
-                      ["Monthly / Annual Impact", `${result.monthlyDeltaInr >= 0 ? "+" : ""}₹${Math.round(result.monthlyDeltaInr).toLocaleString("en-IN")}/mo · ${result.annualDeltaInr >= 0 ? "+" : ""}₹${Math.round(result.annualDeltaInr).toLocaleString("en-IN")}/yr`],
+                      ["Revised Freight Rate", `₹${rateUnit === "km" ? fmtRate(result.revisedRate) : result.revisedRate.toLocaleString("en-IN", { maximumFractionDigits: 2 })} / ${rateUnit} (${result.deltaInr >= 0 ? "+" : "-"}₹${fmtRate(Math.abs(result.deltaInr))})`],
+                      ["Monthly / Annual Impact", `${fmtSignedInr(result.monthlyDeltaInr)}/mo · ${fmtSignedInr(result.annualDeltaInr)}/yr`],
                     ],
                   },
                   {
                     heading: "±₹6/L Sensitivity Rate Ladder",
                     rows: result.sensitivitySteps.map((s) => [
                       `${s.step >= 0 ? "+" : ""}${s.step} ₹/L (Pump ₹${s.dieselPrice.toFixed(2)}/L)`,
-                      `₹${rateUnit === "km" ? fmtRate(s.revisedRate) : s.revisedRate.toLocaleString("en-IN", { maximumFractionDigits: 2 })} / ${rateUnit} (${s.deltaInr >= 0 ? "+" : ""}₹${fmtRate(s.deltaInr)})`,
+                      `₹${rateUnit === "km" ? fmtRate(s.revisedRate) : s.revisedRate.toLocaleString("en-IN", { maximumFractionDigits: 2 })} / ${rateUnit} (${s.deltaInr >= 0 ? "+" : "-"}₹${fmtRate(Math.abs(s.deltaInr))})`,
                     ]),
                   },
                 ],
@@ -572,12 +572,12 @@ export default function DieselEscalationCalculator() {
                         : "text-white"
                   }`}
                 >
-                  {result.deltaInr >= 0 ? "+" : ""}₹{fmtRate(result.deltaInr)}
+                  {result.deltaInr >= 0 ? "+" : "-"}₹{fmtRate(Math.abs(result.deltaInr))}
                 </p>
                 <p className="mt-0.5 text-xs text-slate-300 tabular-nums">
                   {result.deltaPct >= 0 ? "+" : ""}
-                  {result.deltaPct.toFixed(2)}% (Diesel {result.dieselDelta >= 0 ? "+" : ""}₹
-                  {result.dieselDelta.toFixed(2)}/L)
+                  {result.deltaPct.toFixed(2)}% (Diesel {result.dieselDelta >= 0 ? "+" : "-"}₹
+                  {Math.abs(result.dieselDelta).toFixed(2)}/L)
                 </p>
               </div>
             </div>
@@ -588,8 +588,7 @@ export default function DieselEscalationCalculator() {
                   Monthly Impact ({tripsPerMonth} trips)
                 </p>
                 <p className="mt-1 font-heading text-base font-bold tabular-nums">
-                  {result.monthlyDeltaInr >= 0 ? "+" : ""}₹
-                  {Math.round(result.monthlyDeltaInr).toLocaleString("en-IN")}
+                  {fmtSignedInr(result.monthlyDeltaInr)}
                 </p>
               </div>
               <div>
@@ -597,8 +596,7 @@ export default function DieselEscalationCalculator() {
                   Annualized Impact
                 </p>
                 <p className="mt-1 font-heading text-base font-bold tabular-nums">
-                  {result.annualDeltaInr >= 0 ? "+" : ""}₹
-                  {Math.round(result.annualDeltaInr).toLocaleString("en-IN")}
+                  {fmtSignedInr(result.annualDeltaInr)}
                 </p>
               </div>
             </div>
@@ -672,7 +670,7 @@ export default function DieselEscalationCalculator() {
                             : "text-slate-200"
                       }`}
                     >
-                      {row.deltaInr >= 0 ? "+" : ""}₹{fmtRate(row.deltaInr)}
+                      {row.deltaInr >= 0 ? "+" : "-"}₹{fmtRate(Math.abs(row.deltaInr))}
                     </td>
                     <td className="px-3 py-2 text-right font-bold text-white">
                       ₹{fmtRate(row.revisedRate)}

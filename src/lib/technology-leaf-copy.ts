@@ -175,7 +175,7 @@ export const trackingLeafCopy: IntelligenceLeafCopy = {
   seo: {
     title: "Live Shipment & Truck Tracking Software | ZAFTYS",
     description:
-      "Live GPS, FASTag/ULIP checkpoints, shipper portal, and digital ePOD in ZAFTYS TMS for domestic FTL and global EXIM trips.",
+      "Live GPS, trip-stage milestones, shipper portal, and digital ePOD in ZAFTYS TMS for domestic FTL and global EXIM trips.",
   },
   canonical: paths.technology.tracking,
   breadcrumbs: [

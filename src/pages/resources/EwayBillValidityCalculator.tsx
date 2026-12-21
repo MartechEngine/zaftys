@@ -181,6 +181,7 @@ export default function EwayBillValidityCalculator() {
           paragraphs: [
             "For a 650 km regular FTL dispatch, divide 650 by 200 = 3.25 → rounded up to 4 validity days. If generated on 5 Dec 2026 at 2:00 PM IST, Day 1 begins at midnight of 5–6 Dec and the e-Way Bill expires at 11:59 PM IST on 9 Dec 2026. The 8-hour Part-B extension window opens at 3:59 PM IST on 9 Dec and closes at 7:59 AM IST on 10 Dec.",
             "For a 410 km ODC hydraulic-trailer move, divide 410 by 20 = 20.5 → rounded up to 21 validity days.",
+            "Last verified: December 2026 against CGST Rule 138(10) and GSTN portal limits (4,000 km max single-bill distance, 180-day base document limit, and 360-day cumulative extension cap effective 1 January 2025).",
           ],
         },
       ]}
@@ -309,16 +310,19 @@ export default function EwayBillValidityCalculator() {
 
               <label className="block">
                 <span className="mb-1.5 block text-xs font-semibold text-slate-200">
-                  Approximate Pin-to-Pin Distance (km)
+                  Approximate Pin-to-Pin Distance (km, max 4,000 km on NIC portal)
                 </span>
                 <ToolNumberInput
                   min={1}
-                  max={500000}
+                  max={4000}
                   emptyFallback={1}
                   className="h-11 tabular-nums"
                   value={distanceKm}
                   onValueChange={setDistanceKm}
                 />
+                <span className="mt-1 block text-[11px] text-slate-400">
+                  Since 1 Jan 2025, GSTN blocks e-Way Bills on documents &gt;180 days old and caps cumulative extensions at 360 days from original generation.
+                </span>
               </label>
 
               <div className="grid gap-3.5 sm:grid-cols-2">

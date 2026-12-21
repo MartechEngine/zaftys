@@ -101,13 +101,14 @@ export default function DriverPaySettlementCalculator() {
     if (next === state.unitSystem) return;
     const distFactor = next === "metric" ? MI_TO_KM : 1 / MI_TO_KM;
     const rateFactor = 1 / distFactor;
+    const round4 = (n: number) => Math.round(n * 10000) / 10000;
     setState((p) => ({
       ...p,
       unitSystem: next,
       loadedMiles: Math.round(p.loadedMiles * distFactor),
       emptyMiles: Math.round(p.emptyMiles * distFactor),
-      loadedRatePerMile: round2(p.loadedRatePerMile * rateFactor),
-      emptyRatePerMile: round2(p.emptyRatePerMile * rateFactor),
+      loadedRatePerMile: round4(p.loadedRatePerMile * rateFactor),
+      emptyRatePerMile: round4(p.emptyRatePerMile * rateFactor),
     }));
   };
 

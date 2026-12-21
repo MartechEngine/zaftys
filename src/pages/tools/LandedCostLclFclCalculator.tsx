@@ -106,13 +106,15 @@ const LandedCostLclFclCalculator = () => {
 
     const billableWm = Math.max(safeCbm, safeWeightKg / 1000);
     const lclFreight = billableWm * safeLclRate + safeLclFixed;
-    const breakEvenCbm = safeLclRate > 0 ? Math.max(0, (safeFcl20 - safeLclFixed) / safeLclRate) : 0;
+    const minSingleFcl = Math.min(safeFcl20, safeFcl40);
+    const breakEvenCbm =
+      safeLclRate > 0 ? Math.max(0, (minSingleFcl - safeLclFixed) / safeLclRate) : 0;
 
-    // Enforce realistic ISO container capacity (20ft <= 28 CBM / 28,200 kg; 40ft <= 65 CBM / 26,700 kg)
+    // Enforce realistic ISO container usable capacity (20ft <= 28 CBM / 28,200 kg; 40ft DV <= 58 CBM / 26,700 kg)
     const fits20ft = safeCbm <= 28 && safeWeightKg <= 28200;
-    const fits40ft = safeCbm <= 65 && safeWeightKg <= 26700;
+    const fits40ft = safeCbm <= 58 && safeWeightKg <= 26700;
     const fcl20Containers = Math.max(1, Math.ceil(Math.max(safeCbm / 28, safeWeightKg / 28200)));
-    const fcl40Containers = Math.max(1, Math.ceil(Math.max(safeCbm / 65, safeWeightKg / 26700)));
+    const fcl40Containers = Math.max(1, Math.ceil(Math.max(safeCbm / 58, safeWeightKg / 26700)));
     const effective20ftCost = safeFcl20 * fcl20Containers;
     const effective40ftCost = safeFcl40 * fcl40Containers;
 
@@ -124,13 +126,17 @@ const LandedCostLclFclCalculator = () => {
     const bestOption = candidates.reduce((best, cur) => (cur.cost < best.cost ? cur : best), candidates[0]);
 
     const savingsVsLcl = lclFreight - bestOption.cost;
-    const safeInsPct = Math.max(0, Number(insurancePct) || 0);
-    const safeDutyPct = Math.max(0, Number(dutyPct) || 0);
-    const safeVatPct = Math.max(0, Number(vatPct) || 0);
+    const safeInsPct = Math.min(25, Math.max(0, Number(insurancePct) || 0));
+    const safeDutyPct = Math.min(100, Math.max(0, Number(dutyPct) || 0));
+    const safeVatPct = Math.min(100, Math.max(0, Number(vatPct) || 0));
     const safeUnits = Math.max(0, Number(unitsCount) || 0);
 
-    const insuranceCost = 1.1 * (safeFob + bestOption.cost) * (safeInsPct / 100);
-    const cifValue = safeFob + bestOption.cost + insuranceCost;
+    // Exact circular Incoterms 2020 110% CIF marine insurance formula: CIF = (C + F) / (1 - 1.1*r)
+    const r = safeInsPct / 100;
+    const cfrValue = safeFob + bestOption.cost;
+    const insDenom = 1 - 1.1 * r;
+    const insuranceCost = insDenom > 0.05 ? (cfrValue * 1.1 * r) / insDenom : cfrValue * 1.1 * r;
+    const cifValue = cfrValue + insuranceCost;
     const dutyBase = dutyBasis === "fob" ? safeFob : cifValue;
     const customsDuty = dutyBase * (safeDutyPct / 100);
     const vatAmount = (cifValue + customsDuty) * (safeVatPct / 100);
@@ -142,6 +148,9 @@ const LandedCostLclFclCalculator = () => {
       lclFreight,
       breakEvenCbm,
       fits20ft,
+      fits40ft,
+      fcl20Containers,
+      effective20ftCost,
       effective40ftCost,
       fcl40Containers,
       bestOption,
@@ -162,8 +171,8 @@ const LandedCostLclFclCalculator = () => {
   const summaryText = [
     `ZAFTYS LCL vs FCL & Landed Cost Summary (${currency})`,
     `Cargo: ${cbm} CBM | ${weightKg} kg (${round2(calc.billableWm)} W/M) | ${unitsCount} units`,
-    `LCL Total: ${sym}${round2(calc.lclFreight)} | 20ft FCL: ${sym}${round2(fcl20AllIn)} | 40ft FCL: ${sym}${round2(fcl40AllIn)}`,
-    `Break-Even Point: ${round2(calc.breakEvenCbm)} CBM | Recommended: ${calc.bestOption.name}`,
+    `LCL Total: ${sym}${round2(calc.lclFreight)} | ${calc.fcl20Containers > 1 ? `${calc.fcl20Containers}× ` : ""}20ft FCL: ${sym}${round2(calc.effective20ftCost)} | ${calc.fcl40Containers > 1 ? `${calc.fcl40Containers}× ` : ""}40ft FCL: ${sym}${round2(calc.effective40ftCost)}`,
+    `Break-Even Point: ${round2(calc.breakEvenCbm)} W/M | Recommended: ${calc.bestOption.name}`,
     `CIF Value: ${sym}${round2(calc.cifValue)} | Duty (${dutyBasis.toUpperCase()}): ${sym}${round2(calc.customsDuty)} | VAT/GST: ${sym}${round2(calc.vatAmount)}`,
     `Total Landed Cost: ${sym}${round2(calc.totalLandedCost)} (${sym}${round2(calc.costPerUnit)} / unit)`,
   ].join("\n");
@@ -181,9 +190,9 @@ const LandedCostLclFclCalculator = () => {
           heading: "Ocean Mode Comparison",
           rows: [
             ["Ocean LCL (W/M + Fixed CFS)", `${sym}${round2(calc.lclFreight).toLocaleString()}`],
-            ["20ft FCL All-In", `${sym}${round2(fcl20AllIn).toLocaleString()}`],
-            ["40ft FCL All-In", `${sym}${round2(fcl40AllIn).toLocaleString()}`],
-            ["Break-Even Volume", `${round2(calc.breakEvenCbm)} CBM`],
+            [calc.fcl20Containers > 1 ? `20ft FCL All-In (${calc.fcl20Containers} containers)` : "20ft FCL All-In", `${sym}${round2(calc.effective20ftCost).toLocaleString()}`],
+            [calc.fcl40Containers > 1 ? `40ft FCL All-In (${calc.fcl40Containers} containers)` : "40ft FCL All-In", `${sym}${round2(calc.effective40ftCost).toLocaleString()}`],
+            ["Break-Even Volume", `${round2(calc.breakEvenCbm)} W/M`],
             ["Recommended Mode", calc.bestOption.name],
           ],
         },
@@ -320,16 +329,25 @@ const LandedCostLclFclCalculator = () => {
             </div>
           )}
 
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <div className="rounded-lg border border-white/10 bg-white/5 p-3">
               <div className="text-[11px] text-slate-400">Ocean LCL Total</div>
               <div className="mt-1 text-xl font-bold text-white">{sym}{round2(calc.lclFreight).toLocaleString()}</div>
               <div className="text-xs text-slate-400">{round2(calc.billableWm)} W/M billed</div>
             </div>
             <div className="rounded-lg border border-white/10 bg-white/5 p-3">
-              <div className="text-[11px] text-slate-400">20ft FCL All-In</div>
-              <div className="mt-1 text-xl font-bold text-white">{sym}{round2(fcl20AllIn).toLocaleString()}</div>
-              <div className="text-xs text-slate-400">Break-even: {round2(calc.breakEvenCbm)} CBM</div>
+              <div className="text-[11px] text-slate-400">
+                {calc.fcl20Containers > 1 ? `${calc.fcl20Containers}× 20ft FCL All-In` : "20ft FCL All-In"}
+              </div>
+              <div className="mt-1 text-xl font-bold text-white">{sym}{round2(calc.effective20ftCost).toLocaleString()}</div>
+              <div className="text-xs text-slate-400">Break-even: {round2(calc.breakEvenCbm)} W/M</div>
+            </div>
+            <div className="rounded-lg border border-white/10 bg-white/5 p-3">
+              <div className="text-[11px] text-slate-400">
+                {calc.fcl40Containers > 1 ? `${calc.fcl40Containers}× 40ft FCL All-In` : "40ft FCL All-In"}
+              </div>
+              <div className="mt-1 text-xl font-bold text-white">{sym}{round2(calc.effective40ftCost).toLocaleString()}</div>
+              <div className="text-xs text-slate-400">58 CBM / 26.7t usable</div>
             </div>
             <div className="rounded-lg border border-sky-400/40 bg-sky-500/15 p-3">
               <div className="text-[11px] font-semibold text-sky-200">Total Landed Cost</div>

@@ -95,7 +95,8 @@ const guideSections: readonly ToolGuideSection[] = [
     heading: "MoRTH HT-1 to HT-13 Modular Trailer Classes & Permit Fees",
     paragraphs: [
       "MoRTH's 27 October 2025 ODC/OWC circular structures hydraulic modular combinations from HT-1 (4 axle rows, 72 MT) up to HT-13 (16+16 girder, 576 MT) at a statutory maximum of 18 MT per axle row (excluding the ~25 MT 3-axle ballast puller). HT-1 to HT-3 can clear automatically on payment if the route passes the bridge screen, whereas HT-4 to HT-13 undergo a 7-day Regional Office bridge review.",
-      "National Highway permission fees on www.morth-owc.nic.in are billed per 50 km slab (or part thereof): ₹1,200/50 km (HT-1 to HT-3), ₹2,400/50 km (HT-4 to HT-6), ₹3,600/50 km (HT-7 to HT-11), and ₹4,800/50 km (HT-12 to HT-13). State highways, utility wire shutdowns, railway spans, and police escorts require separate state clearances.",
+      "National Highway permission fees on www.morth-owc.nic.in are billed per 50 km slab (or part thereof): ₹1,200/50 km (HT-1 to HT-3), ₹2,400/50 km (HT-4 to HT-6), ₹3,600/50 km (HT-7 to HT-9), and ₹4,800/50 km (HT-10 to HT-13). State highways, utility wire shutdowns, railway spans, and police escorts require separate state clearances.",
+      "Last verified: December 2026 against CMVR Rule 93, GSR 414(E), GSR 435(E), and the MoRTH 27 October 2025 ODC/OWC circular.",
     ],
   },
 ];

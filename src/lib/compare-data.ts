@@ -90,7 +90,7 @@ export const comparePages: readonly ComparePageData[] = [
       {
         question: "Can we test ZAFTYS tools before migrating our whole transport office?",
         answer:
-          "Yes. All 14 India & Global EXIM calculators and PDF makers on /free-tools run 100% in your browser with zero login, and $0 Solo lets a single operator run live dispatch and Print Studio before scaling to a 5-seat Team.",
+          "Yes. All 24 India & Global EXIM calculators and PDF makers on /free-tools run 100% in your browser with zero login, and $0 Solo lets a single operator run live dispatch and Print Studio before scaling to a 5-seat Team.",
       },
     ],
     relatedLinks: [

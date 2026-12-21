@@ -17,7 +17,7 @@ const NotFound = () => {
         <h1 className="text-9xl font-heading font-bold text-accent mb-4 opacity-20 animate-pulse">404</h1>
         <h2 className="text-4xl font-bold mb-6 relative z-10 -mt-16">This page is not here.</h2>
         <p className="text-xl text-gray-300 mb-8 max-w-md mx-auto">
-          Try home, services, or contact. ZAFTYS TMS and TranZfort are also a click away.
+          Try home, logistics, or contact. ZAFTYS TMS and TranZfort are also a click away.
         </p>
         <CTAGroup>
           <Button asChild size="lg" variant="accent">

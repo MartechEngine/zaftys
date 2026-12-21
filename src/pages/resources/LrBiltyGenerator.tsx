@@ -371,9 +371,22 @@ export default function LrBiltyGenerator() {
       supplyType: form.supplyType,
       gstPayableBy: form.gstMode === "rcm_5" ? form.billingParty : "GTA",
     });
-    const totalWt = form.cargoItems.reduce((s, r) => s + (Number(r.chargedWeight) || 0), 0);
-    const balance = Math.max(0, gst.grandTotal - advance);
-    return { subtotal, gst, totalWt, balance, advance };
+    const totalWt = form.cargoItems.reduce((s, r) => s + Math.max(0, Number(r.chargedWeight) || 0), 0);
+    // Align grand total and balance rounding with LrDocumentSheet (sum rounded tax components).
+    const isFcm = form.gstMode === "fcm_5" || form.gstMode === "fcm_18";
+    const displayGrandTotal =
+      Math.round(subtotal) +
+      (isFcm ? Math.round(gst.cgst) + Math.round(gst.sgst) + Math.round(gst.igst) : 0);
+    const roundedAdvance = Math.round(advance);
+    const balance =
+      form.freightBasis === "Paid" ? 0 : Math.max(0, displayGrandTotal - roundedAdvance);
+    return {
+      subtotal,
+      gst: { ...gst, grandTotal: displayGrandTotal },
+      totalWt,
+      balance,
+      advance: roundedAdvance,
+    };
   }, [form]);
 
   const summaryText = useMemo(() => {
@@ -465,6 +478,7 @@ export default function LrBiltyGenerator() {
           paragraphs: [
             "Suppose a transporter dispatches 4 HR Steel Coils (24.5 MT actual / 25.0 MT charged) from Nagpur to Pune (Chakan) on truck MH-27-BX-4821 at ₹52,000 basic freight plus ₹1,500 hamali and ₹200 bilty charges (₹53,700 subtotal), with ₹15,000 advance paid to the driver. Under 5% Reverse Charge Mechanism (RCM), ₹0 GST is added on the LR face and the consignee pays 5% GST (₹2,685) directly via RCM.",
             "If the GTA has elected 18% Forward Charge (Annexure V filed) and both parties are in Maharashtra (state code 27), the LR splits 9% CGST (₹4,833) + 9% SGST (₹4,833) = ₹9,666 for a ₹63,366 gross total. Printing a clean 3-copy set (Consignor, Consignee, and Driver/POD copy with unloading acknowledgement box) prevents the 45-day billing lag caused by illegible handwritten biltys.",
+            "Last verified: December 2026 against CGST Rule 54(3), SAC 996511, and Notification No. 15/2025-CT(R) (effective 22 September 2025: 5% RCM, 5% FCM without ITC, or 18% FCM with ITC).",
           ],
         },
       ]}

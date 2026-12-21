@@ -4,10 +4,16 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * Browser-local persistence hook for zero-login free tools.
  * Debounces writes (250ms) and avoids re-persisting immediately after clear().
  */
-export function useToolStorage<T>(storageKey: string, initialValue: T) {
+export function useToolStorage<T>(
+  storageKey: string,
+  initialValue: T,
+  sanitize?: (raw: unknown) => T,
+) {
   const initialRef = useRef(initialValue);
   initialRef.current = initialValue;
   const skipNextPersistRef = useRef(false);
+  const latestValueRef = useRef<T>(initialValue);
+  const dirtyRef = useRef(false);
 
   const [value, setValue] = useState<T>(() => {
     if (typeof window === "undefined") return initialValue;
@@ -15,6 +21,7 @@ export function useToolStorage<T>(storageKey: string, initialValue: T) {
       const raw = window.localStorage.getItem(storageKey);
       if (!raw) return initialValue;
       const parsed = JSON.parse(raw) as unknown;
+      if (sanitize) return sanitize(parsed);
       if (typeof initialValue === "object" && initialValue !== null && !Array.isArray(initialValue)) {
         if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
           return initialValue;
@@ -46,24 +53,50 @@ export function useToolStorage<T>(storageKey: string, initialValue: T) {
     }
   });
 
+  latestValueRef.current = value;
+
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (skipNextPersistRef.current) {
       skipNextPersistRef.current = false;
+      dirtyRef.current = false;
       return;
     }
+    dirtyRef.current = true;
     const timer = window.setTimeout(() => {
       try {
         window.localStorage.setItem(storageKey, JSON.stringify(value));
+        dirtyRef.current = false;
       } catch {
         // Ignore storage quota or private-mode errors
       }
     }, 250);
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.clearTimeout(timer);
+    };
   }, [storageKey, value]);
 
+  // Flush any pending debounced write on unmount / page hide so fast navigation doesn't lose edits.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const flush = () => {
+      if (!dirtyRef.current || skipNextPersistRef.current) return;
+      try {
+        window.localStorage.setItem(storageKey, JSON.stringify(latestValueRef.current));
+        dirtyRef.current = false;
+      } catch {
+        // Ignore
+      }
+    };
+    window.addEventListener("pagehide", flush);
+    return () => {
+      window.removeEventListener("pagehide", flush);
+      flush();
+    };
+  }, [storageKey]);
+
   const clear = useCallback(() => {
-    skipNextPersistRef.current = true;
+    dirtyRef.current = false;
     if (typeof window !== "undefined") {
       try {
         window.localStorage.removeItem(storageKey);
@@ -71,7 +104,14 @@ export function useToolStorage<T>(storageKey: string, initialValue: T) {
         // Ignore
       }
     }
-    setValue(initialRef.current);
+    setValue((prev) => {
+      if (Object.is(prev, initialRef.current)) {
+        skipNextPersistRef.current = false;
+        return prev;
+      }
+      skipNextPersistRef.current = true;
+      return initialRef.current;
+    });
   }, [storageKey]);
 
   return [value, setValue, clear] as const;

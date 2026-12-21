@@ -315,7 +315,7 @@ export default function WeeklyDispatchPlanner() {
                   </button>
                 ) : null}
               </div>
-              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-7">
+              <div className="grid gap-2.5 sm:grid-cols-3 xl:grid-cols-7">
                 <label className="text-xs font-semibold text-slate-300">
                   Days
                   <Input
@@ -380,8 +380,8 @@ export default function WeeklyDispatchPlanner() {
               {formatSignedCurrency(calc.totalRevenue, sym, { decimals: 0 })}
             </div>
             <div className="text-xs text-slate-300">
-              All-in {formatSignedCurrency(calc.allInRpm, sym)}/{distUnit} · Net{" "}
-              {formatSignedCurrency(calc.profitPerMile, sym)}/{distUnit}
+              All-in {formatSignedCurrency(calc.allInRpm, sym)}/{distUnit} · Loaded{" "}
+              {formatSignedCurrency(calc.totalLoadedMiles > 0 ? calc.totalRevenue / calc.totalLoadedMiles : 0, sym)}/{distUnit}
             </div>
           </div>
           <div className="hw-meter-indigo rounded-xl p-4">
@@ -389,7 +389,10 @@ export default function WeeklyDispatchPlanner() {
             <div className="mt-1 text-2xl font-black text-white">
               {calc.totalMiles.toLocaleString()} {distUnit}
             </div>
-            <div className="text-xs text-slate-300">Deadhead: {round2(calc.deadheadPct)}%</div>
+            <div className="text-xs text-slate-300">
+              Deadhead: {round2(calc.deadheadPct)}% · Margin:{" "}
+              {calc.totalRevenue > 0 ? `${round2((calc.netProfit / calc.totalRevenue) * 100)}%` : "0%"}
+            </div>
           </div>
           <div className="hw-meter-amber rounded-xl p-4">
             <div className="text-xs font-semibold uppercase text-slate-400">Total Weekly Costs</div>
@@ -397,7 +400,8 @@ export default function WeeklyDispatchPlanner() {
               {formatSignedCurrency(calc.totalCosts, sym, { decimals: 0 })}
             </div>
             <div className="text-[11px] leading-snug text-slate-300">
-              Fuel/Exp {formatSignedCurrency(calc.totalDirectExpenses, sym, { decimals: 0 })} + Driver{" "}
+              CPM {formatSignedCurrency(calc.totalMiles > 0 ? calc.totalCosts / calc.totalMiles : 0, sym)}/{distUnit} · Fuel/Exp{" "}
+              {formatSignedCurrency(calc.totalDirectExpenses, sym, { decimals: 0 })} + Driver{" "}
               {formatSignedCurrency(calc.driverPay, sym, { decimals: 0 })} + Fees{" "}
               {formatSignedCurrency(calc.feeCost, sym, { decimals: 0 })} + Fixed{" "}
               {formatSignedCurrency(calc.fixedOverhead, sym, { decimals: 0 })}

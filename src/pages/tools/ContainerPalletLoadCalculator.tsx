@@ -23,6 +23,7 @@ type ContainerSpec = {
   maxPayloadKg: number;
   floorEur: number;
   floorGma: number;
+  floorIso: number;
 };
 
 type PalletSpec = {
@@ -35,11 +36,11 @@ type PalletSpec = {
 };
 
 const CONTAINERS: readonly ContainerSpec[] = [
-  { id: "20dv", name: "20ft Standard Dry", lengthCm: 590, widthCm: 235, heightCm: 239, doorWidthCm: 234, doorHeightCm: 228, maxCbm: 33.2, maxPayloadKg: 28200, floorEur: 11, floorGma: 10 },
-  { id: "40dv", name: "40ft Standard Dry", lengthCm: 1203, widthCm: 235, heightCm: 239, doorWidthCm: 234, doorHeightCm: 228, maxCbm: 67.7, maxPayloadKg: 26700, floorEur: 24, floorGma: 20 },
-  { id: "40hc", name: "40ft High Cube", lengthCm: 1203, widthCm: 235, heightCm: 269, doorWidthCm: 234, doorHeightCm: 258, maxCbm: 76.3, maxPayloadKg: 26500, floorEur: 24, floorGma: 20 },
-  { id: "45hc", name: "45ft High Cube", lengthCm: 1355, widthCm: 235, heightCm: 269, doorWidthCm: 234, doorHeightCm: 258, maxCbm: 86.0, maxPayloadKg: 27600, floorEur: 27, floorGma: 22 },
-  { id: "53dv", name: "53ft US Dry Van", lengthCm: 1600, widthCm: 254, heightCm: 279, doorWidthCm: 249, doorHeightCm: 274, maxCbm: 113.6, maxPayloadKg: 20412, floorEur: 33, floorGma: 26 },
+  { id: "20dv", name: "20ft Standard Dry", lengthCm: 590, widthCm: 235, heightCm: 239, doorWidthCm: 234, doorHeightCm: 228, maxCbm: 33.2, maxPayloadKg: 28200, floorEur: 11, floorGma: 10, floorIso: 10 },
+  { id: "40dv", name: "40ft Standard Dry", lengthCm: 1203, widthCm: 235, heightCm: 239, doorWidthCm: 234, doorHeightCm: 228, maxCbm: 67.7, maxPayloadKg: 26700, floorEur: 24, floorGma: 20, floorIso: 21 },
+  { id: "40hc", name: "40ft High Cube", lengthCm: 1203, widthCm: 235, heightCm: 269, doorWidthCm: 234, doorHeightCm: 258, maxCbm: 76.3, maxPayloadKg: 26500, floorEur: 24, floorGma: 20, floorIso: 21 },
+  { id: "45hc", name: "45ft High Cube", lengthCm: 1355, widthCm: 235, heightCm: 269, doorWidthCm: 234, doorHeightCm: 258, maxCbm: 86.0, maxPayloadKg: 27600, floorEur: 27, floorGma: 22, floorIso: 24 },
+  { id: "53dv", name: "53ft US Dry Van", lengthCm: 1600, widthCm: 254, heightCm: 279, doorWidthCm: 249, doorHeightCm: 274, maxCbm: 113.6, maxPayloadKg: 20412, floorEur: 33, floorGma: 26, floorIso: 32 },
 ];
 
 const PALLETS: readonly PalletSpec[] = [
@@ -199,15 +200,25 @@ const ContainerPalletLoadCalculator = () => {
 
     // Stage 2: Pallets -> Container
     const cGrid = best2DGrid(container.lengthCm, container.widthCm, pallet.lengthCm, pallet.widthCm, true);
+    // Use verified standard / pinwheel floor counts; avoid 0 mm clearance over-packing on 53dv.
     const standardFloorPallets =
       pallet.id === "eur"
-        ? Math.max(cGrid.count, container.floorEur)
+        ? container.id === "53dv"
+          ? container.floorEur
+          : Math.max(cGrid.count, container.floorEur)
         : pallet.id === "gma"
-          ? Math.max(cGrid.count, container.floorGma)
-          : cGrid.count;
+          ? container.id === "53dv"
+            ? container.floorGma
+            : Math.max(cGrid.count, container.floorGma)
+          : pallet.id === "iso"
+            ? Math.max(cGrid.count, container.floorIso)
+            : cGrid.count;
 
     const canDoubleStack =
-      doubleStack && actualPalletHeightCm > 0 && actualPalletHeightCm * 2 <= container.heightCm;
+      doubleStack &&
+      actualPalletHeightCm > 0 &&
+      actualPalletHeightCm * 2 + 5 <= container.heightCm &&
+      actualPalletHeightCm * 2 <= container.doorHeightCm;
     const stackTiers = canDoubleStack ? 2 : 1;
     const maxPallets = standardFloorPallets * stackTiers;
     const maxBoxes = boxesPerPallet * maxPallets;
@@ -460,6 +471,16 @@ const ContainerPalletLoadCalculator = () => {
               <div className="text-xs text-slate-400">{Math.round(calc.totalWtKg).toLocaleString()} / {container.maxPayloadKg.toLocaleString()} kg</div>
             </div>
           </div>
+          {calc.overweight ? (
+            <div className="rounded-lg border border-red-400/50 bg-red-500/15 px-3.5 py-2.5 text-xs font-semibold text-red-200">
+              OVERWEIGHT: Gross load ({Math.round(calc.totalWtKg).toLocaleString()} kg) exceeds {container.name} max payload ({container.maxPayloadKg.toLocaleString()} kg). Reduce cartons or split across containers.
+            </div>
+          ) : null}
+          {!calc.isFloorLoaded && calc.boxesPerPallet === 0 ? (
+            <div className="rounded-lg border border-amber-400/40 bg-amber-500/15 px-3.5 py-2.5 text-xs font-semibold text-amber-200">
+              Carton height exceeds usable pallet height (max pallet height minus pallet base). Increase max pallet height or check carton dimensions.
+            </div>
+          ) : null}
 
           {/* Visual Floor Plan Grid */}
           <div className="rounded-lg border border-white/10 bg-slate-900/80 p-3">

@@ -169,7 +169,9 @@ const CbmDimWeightCalculator = () => {
       const wCm = Math.max(0, Number(r.width) || 0);
       const hCm = Math.max(0, Number(r.height) || 0);
       const wtKg = Math.max(0, Number(r.weightPerUnit) || 0);
-      const hChargeCm = !stackable && hCm > 0 ? Math.max(hCm, NON_STACK_SLOT_HEIGHT_CM) : hCm;
+      const applyNonStackHeight =
+        !stackable && hCm > 0 && (mode === "ocean_lcl" || mode === "air");
+      const hChargeCm = applyNonStackHeight ? Math.max(hCm, NON_STACK_SLOT_HEIGHT_CM) : hCm;
       if (hChargeCm !== hCm) slotHeightApplied = true;
 
       physicalCm3 += lCm * wCm * hCm * qty;

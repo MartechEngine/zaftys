@@ -679,7 +679,7 @@ export const indianTrucksMasterList: readonly TruckMasterEntry[] = [
     tareMinMt: 14.5,
     tareMaxMt: 16.0,
     bodySummary: "Electric Prime Mover (Verify RC)",
-    morthConfigId: "tr-5a-49",
+    morthConfigId: "tr-6a",
     freightPresetId: "40ft",
   },
   {

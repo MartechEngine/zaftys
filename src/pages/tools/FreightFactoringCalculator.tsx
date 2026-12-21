@@ -272,14 +272,14 @@ export default function FreightFactoringCalculator() {
           </label>
         </div>
 
-        {overHundredPct ? (
+        {overHundredPct || calc.factFee + calc.reserveHeld >= state.invoiceAmount || calc.qpFee >= state.invoiceAmount ? (
           <div className="flex items-center gap-2 rounded-xl border border-rose-500/45 bg-rose-950/50 px-4 py-3 text-xs text-rose-200">
             <AlertTriangle size={15} className="text-rose-400" />
-            Factoring Fee % + Reserve Holdback % exceeds 100%. Adjust percentages to see immediate advance.
+            Fees and/or reserve holdback meet or exceed the invoice amount, leaving $0 immediate advance. Adjust fees or wire charges.
           </div>
         ) : null}
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-3">
           <div className="hw-meter-amber rounded-xl p-4 space-y-2">
             <div className="text-xs font-bold uppercase text-amber-300">
               {state.factoringMode === "non_recourse" ? "Non-Recourse Factoring" : "Recourse Factoring"}
@@ -298,7 +298,10 @@ export default function FreightFactoringCalculator() {
                 <strong className="text-emerald-300">{formatSignedCurrency(calc.totalReceivedAfterReserve, sym)}</strong>
               </div>
               <div>
-                True APR (on advance): <strong className="text-amber-300">{round2(calc.factoringEffectiveApr)}%</strong>
+                Effective APR (simple, 365-day):{" "}
+                <strong className="text-amber-300">
+                  {calc.immediateAdvance > 0 ? `${round2(calc.factoringEffectiveApr)}%` : "N/A"}
+                </strong>
               </div>
               <div>
                 Annual factoring cost:{" "}
@@ -318,11 +321,38 @@ export default function FreightFactoringCalculator() {
                 Fee: <strong className="text-white">{formatSignedCurrency(calc.qpFee, sym)}</strong> · No reserve holdback
               </div>
               <div>
-                True APR (est. 2-day payout): <strong className="text-sky-300">{round2(calc.quickPayEffectiveApr)}%</strong>
+                Effective APR (simple, est. 2-day payout):{" "}
+                <strong className="text-sky-300">
+                  {calc.qpNetReceived > 0 && state.standardNetDays > 2
+                    ? `${round2(calc.quickPayEffectiveApr)}%`
+                    : "N/A"}
+                </strong>
               </div>
               <div>
                 Annual QuickPay cost:{" "}
                 <strong className="text-white">{formatSignedCurrency(calc.annualQuickPayCost, sym, { decimals: 0 })}/yr</strong>
+              </div>
+            </div>
+          </div>
+
+          <div className="hw-meter-emerald rounded-xl p-4 space-y-2">
+            <div className="text-xs font-bold uppercase text-emerald-300">
+              Wait Standard Net {state.standardNetDays}
+            </div>
+            <div className="text-2xl font-black text-white">
+              {formatSignedCurrency(state.invoiceAmount, sym)}
+              <span className="text-xs font-medium text-slate-400"> full payout</span>
+            </div>
+            <div className="text-xs text-slate-300 space-y-1">
+              <div>
+                Fee: <strong className="text-emerald-300">{formatSignedCurrency(0, sym)}</strong> · No reserve holdback
+              </div>
+              <div>
+                Effective APR: <strong className="text-emerald-300">0%</strong> ({state.standardNetDays}-day wait)
+              </div>
+              <div>
+                Annual financing cost:{" "}
+                <strong className="text-white">{formatSignedCurrency(0, sym, { decimals: 0 })}/yr</strong>
               </div>
             </div>
           </div>

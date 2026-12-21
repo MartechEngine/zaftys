@@ -149,7 +149,7 @@ export function getLrGstMeta(params: {
       sgst: 0,
       igst: 0,
       grandTotal: subtotal,
-      declaration: `GST @ 5%${taxFragment} is payable by ${params.gstPayableBy} under Reverse Charge Mechanism (RCM) pursuant to Notification No. 13/2017-CT(R). SAC: 996511. No ITC availed by GTA.`,
+      declaration: `GST @ 5%${taxFragment} is payable by ${params.gstPayableBy} (verify recipient GSTIN on invoice) under Reverse Charge Mechanism (RCM) pursuant to Notification No. 13/2017-CT(R). SAC: 996511. No ITC availed by GTA.`,
     };
   }
 
@@ -168,7 +168,7 @@ export function getLrGstMeta(params: {
     grandTotal: subtotal + gstAmount,
     declaration:
       params.mode === "fcm_18"
-        ? "GTA has opted to pay GST @ 18% under Forward Charge Mechanism (Annexure V filed) with full Input Tax Credit. SAC: 996511."
-        : "GTA has opted to pay GST @ 5% under Forward Charge Mechanism (Annexure V filed) without availing Input Tax Credit. SAC: 996511.",
+        ? "Annexure III: I/We have taken registration under the CGST Act, 2017 and have exercised the option to pay tax on GTA services @ 18% under Forward Charge (with ITC) for the relevant financial year (Annexure V filed). SAC: 996511."
+        : "Annexure III: I/We have taken registration under the CGST Act, 2017 and have exercised the option to pay tax on GTA services @ 5% under Forward Charge (without ITC) for the relevant financial year (Annexure V filed). SAC: 996511.",
   };
 }

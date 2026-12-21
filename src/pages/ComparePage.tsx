@@ -168,6 +168,9 @@ const ComparePage = () => {
               </CardContent>
             </Card>
           </div>
+          <p className="mt-6 text-center text-xs text-muted-foreground">
+            Comparison reflects general pricing and product models as of December 2026, not vendor-specific quotes. Verify current pricing, features, and contract terms directly with each provider.
+          </p>
         </div>
       </section>
 

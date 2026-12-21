@@ -49,20 +49,33 @@ export function ToolNumberInput({
     return v;
   };
 
+  const draftParsed = draft.trim() === "" ? NaN : Number(draft);
+  const isOutOfBounds =
+    focused &&
+    Number.isFinite(draftParsed) &&
+    ((typeof min === "number" && draftParsed < min) ||
+      (typeof max === "number" && draftParsed > max));
+  const clampedTitle = isOutOfBounds
+    ? `Will clamp to ${clampValue(draftParsed)} (range${min !== undefined ? ` min ${min}` : ""}${max !== undefined ? ` max ${max}` : ""})`
+    : rest.title;
+
   return (
     <Input
       {...rest}
       type="text"
       inputMode={integer ? "numeric" : "decimal"}
       value={focused ? draft : formatProp(value)}
-      className={className}
+      aria-invalid={isOutOfBounds || rest["aria-invalid"]}
+      title={clampedTitle}
+      className={`${className}${isOutOfBounds ? " ring-1 ring-amber-400/80" : ""}`}
       onFocus={(e) => {
         setFocused(true);
         setDraft(formatProp(value));
         onFocus?.(e);
       }}
       onChange={(e) => {
-        const raw = e.target.value;
+        // Strip thousands commas so pasted values like "1,500" or "54,000" work smoothly
+        const raw = e.target.value.replace(/,/g, "");
         // Allow empty, minus sign (if min allows), digits, and single decimal point
         const allowNeg = typeof min !== "number" || min < 0;
         const pattern = integer

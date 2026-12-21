@@ -114,11 +114,11 @@ const PackingListGenerator = () => {
                 pkgType: "Carton",
                 description: it.description,
                 qty: Math.max(1, it.qty),
-                netWt: 15,
-                grossWt: 16.5,
-                length: 60,
-                width: 40,
-                height: 40,
+                netWt: 0,
+                grossWt: 0,
+                length: 0,
+                width: 0,
+                height: 0,
               }))
             : prev.rows,
       }));
@@ -228,8 +228,8 @@ const PackingListGenerator = () => {
       doc.text("Pkg #", m + 2, y + 4.8);
       doc.text("Description", 36, y + 4.8);
       doc.text("Qty", 102, y + 4.8);
-      doc.text("Net (kg)", 118, y + 4.8);
-      doc.text("Gross (kg)", 138, y + 4.8);
+      doc.text("Tot Net (kg)", 118, y + 4.8);
+      doc.text("Tot Gross (kg)", 138, y + 4.8);
       doc.text(`Dims (${dimUnit})`, 160, y + 4.8);
       doc.text("CBM", 194, y + 4.8, { align: "right" });
       y += 10;
@@ -246,20 +246,22 @@ const PackingListGenerator = () => {
       const grossKg = Math.max(0, unitSystem === "metric" ? r.grossWt : r.grossWt * KG_PER_LB) * qty;
       const rowCbm = (lCm * wCm * hCm * qty) / 1_000_000;
 
+      const pkgLines = doc.splitTextToSize(sanitizePdfText(r.pkgRange || "-"), 19);
       const descLines = doc.splitTextToSize(sanitizePdfText(`${r.description} (${r.pkgType})`), 62);
-      const rowH = Math.max(7, descLines.length * 4.2 + 2.5);
+      const dimsLines = doc.splitTextToSize(`${round2(r.length)}x${round2(r.width)}x${round2(r.height)}`, 22);
+      const rowH = Math.max(7, Math.max(pkgLines.length, descLines.length, dimsLines.length) * 4.2 + 2.5);
       if (y + rowH > 268) {
         doc.addPage();
         y = 18;
         drawPlHeader();
       }
 
-      doc.text(sanitizePdfText(r.pkgRange || "-"), m + 2, y);
+      doc.text(pkgLines, m + 2, y);
       doc.text(descLines, 36, y);
       doc.text(String(qty), 102, y);
       doc.text(round2(netKg).toFixed(2), 118, y);
       doc.text(round2(grossKg).toFixed(2), 138, y);
-      doc.text(`${round2(r.length)}x${round2(r.width)}x${round2(r.height)}`, 160, y);
+      doc.text(dimsLines, 160, y);
       doc.text(round3(rowCbm).toFixed(3), 194, y, { align: "right" });
       y += rowH;
     }
@@ -270,12 +272,12 @@ const PackingListGenerator = () => {
     }
     y += 6;
     doc.setFont("helvetica", "bold");
-    doc.text(
+    const totalsLines = doc.splitTextToSize(
       `TOTALS: ${totals.totalPkgs} Packages  |  Net: ${round2(totals.totalNetKg)} kg  |  Gross: ${round2(totals.totalGrossKg)} kg  |  Volume: ${round3(totals.totalCbm)} CBM`,
-      m,
-      y,
+      182,
     );
-    y += 12;
+    doc.text(totalsLines, m, y);
+    y += Math.max(12, totalsLines.length * 4.5 + 8);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
     doc.text("Authorized Signature & Company Stamp: _______________________________", m, y);

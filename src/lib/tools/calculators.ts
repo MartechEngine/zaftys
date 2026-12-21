@@ -39,11 +39,11 @@ export type TruckDeckSpec = {
 };
 
 export const indianContainerTrucks: readonly TruckDeckSpec[] = [
-  { id: "14ft", label: "14 ft Eicher / Closed", lengthFt: 14, widthFt: 6.5, heightFt: 6.5, dimsFt: "14 × 6.5 × 6.5 ft", grossCft: 591, floorSqFt: 91, typicalPayloadMt: 4, freightPresetId: "14ft" },
+  { id: "14ft", label: "14 ft Eicher / Closed", lengthFt: 14, widthFt: 6.5, heightFt: 6.5, dimsFt: "14 × 6.5 × 6.5 ft", grossCft: 591.5, floorSqFt: 91, typicalPayloadMt: 4, freightPresetId: "14ft" },
   { id: "17ft", label: "17 ft Closed Container", lengthFt: 17, widthFt: 7, heightFt: 7, dimsFt: "17 × 7 × 7 ft", grossCft: 833, floorSqFt: 119, typicalPayloadMt: 5.5, freightPresetId: "17ft" },
   { id: "19ft", label: "19 ft Closed Container", lengthFt: 19, widthFt: 7, heightFt: 7, dimsFt: "19 × 7 × 7 ft", grossCft: 931, floorSqFt: 133, typicalPayloadMt: 7, freightPresetId: "19ft" },
   { id: "20ft", label: "20 ft Container Truck", lengthFt: 20, widthFt: 7.5, heightFt: 7.5, dimsFt: "20 × 7.5 × 7.5 ft", grossCft: 1125, floorSqFt: 150, typicalPayloadMt: 7.5, freightPresetId: "19ft" },
-  { id: "22ft", label: "22 ft Container Truck", lengthFt: 22, widthFt: 7.5, heightFt: 7.5, dimsFt: "22 × 7.5 × 7.5 ft", grossCft: 1237, floorSqFt: 165, typicalPayloadMt: 8, freightPresetId: "22ft" },
+  { id: "22ft", label: "22 ft Container Truck", lengthFt: 22, widthFt: 7.5, heightFt: 7.5, dimsFt: "22 × 7.5 × 7.5 ft", grossCft: 1237.5, floorSqFt: 165, typicalPayloadMt: 8, freightPresetId: "22ft" },
   { id: "24ft", label: "24 ft Container Truck", lengthFt: 24, widthFt: 8, heightFt: 8, dimsFt: "24 × 8 × 8 ft", grossCft: 1536, floorSqFt: 192, typicalPayloadMt: 8.5, freightPresetId: "22ft" },
   { id: "32ft-sxl", label: "32 ft SXL (Single Axle)", lengthFt: 32, widthFt: 8, heightFt: 8, dimsFt: "32 × 8 × 8 ft", grossCft: 2048, floorSqFt: 256, typicalPayloadMt: 8.5, freightPresetId: "32ft-sxl" },
   { id: "32ft-mxl", label: "32 ft MXL (Multi-Axle)", lengthFt: 32, widthFt: 8, heightFt: 8, dimsFt: "32 × 8 × 8 ft", grossCft: 2048, floorSqFt: 256, typicalPayloadMt: 16, freightPresetId: "32ft-mxl" },
@@ -167,14 +167,17 @@ export function calculateMultiSkuLoad(params: {
       if (acrossFt > t.widthFt + 0.01) widthExceeds = true;
       if (acrossFt > door.doorWidthFt + 0.01 || it.hFt > door.doorHeightFt + 0.01) doorExceeds = true;
 
-      // Best 2D grid count per truck for this SKU (with 90-degree floor rotation)
+      // Best 2D grid count per truck for this SKU (with 90-degree floor rotation).
+      // Loose cartons (across <= 2.5 ft) load through the door individually and fill internal box width;
+      // wide unitized pallets/IBCs (across > 2.5 ft) are constrained by clear rear door width.
+      const clearWidthFt = acrossFt > 2.5 ? Math.min(t.widthFt, door.doorWidthFt) : t.widthFt;
       const grid1 =
         it.lFt > 0 && it.wFt > 0
-          ? Math.floor((t.lengthFt + 0.01) / it.lFt) * Math.floor((t.widthFt + 0.01) / it.wFt)
+          ? Math.floor((t.lengthFt + 0.01) / it.lFt) * Math.floor((clearWidthFt + 0.01) / it.wFt)
           : 0;
       const grid2 =
         it.lFt > 0 && it.wFt > 0
-          ? Math.floor((t.lengthFt + 0.01) / it.wFt) * Math.floor((t.widthFt + 0.01) / it.lFt)
+          ? Math.floor((t.lengthFt + 0.01) / it.wFt) * Math.floor((clearWidthFt + 0.01) / it.lFt)
           : 0;
       const maxPerDeck2D = Math.max(grid1, grid2);
       const rawAreaSqFt = it.lFt * it.wFt * floorUnits;
@@ -423,11 +426,11 @@ export const morthAxleConfigs: readonly AxleConfigSpec[] = [
     gvwMt: 19.0,
     morthStatutoryCapMt: 19.0,
     typicalTareMt: 6.8,
-    tareBandLabel: "6.2-7.4 MT (Rated 7.5T Front + 11.5T Rear)",
+    tareBandLabel: "6.2-7.4 MT (Rated 7.0T Front + 11.5T Rear)",
     pneumaticBonusMt: 1,
     axleGroups: [
-      { label: "Front Steer", wheels: 2, capMt: 7.5 },
-      { label: "Rear Single", wheels: 4, capMt: 11.5 },
+      { label: "Front Steer", wheels: 2, capMt: 7.0 },
+      { label: "Rear Single", wheels: 4, capMt: 12.0 },
     ],
   },
   {
@@ -521,8 +524,8 @@ export const morthAxleConfigs: readonly AxleConfigSpec[] = [
     tareBandLabel: "9.5-10.5 MT (Tractor ~6T + 1-Axle Trailer ~4T)",
     pneumaticBonusMt: 1,
     axleGroups: [
-      { label: "Tractor Steer", wheels: 2, capMt: 7.5 },
-      { label: "Tractor Drive", wheels: 4, capMt: 11.5 },
+      { label: "Tractor Steer", wheels: 2, capMt: 7.0 },
+      { label: "Tractor Drive", wheels: 4, capMt: 12.0 },
       { label: "Trailer Single", wheels: 4, capMt: 11.5 },
     ],
   },
@@ -553,8 +556,8 @@ export const morthAxleConfigs: readonly AxleConfigSpec[] = [
     tareBandLabel: "11.8-12.8 MT (4x2 Tractor + Wide-Spread 2-Axle)",
     pneumaticBonusMt: 1,
     axleGroups: [
-      { label: "Tractor Steer", wheels: 2, capMt: 7.5 },
-      { label: "Tractor Drive", wheels: 4, capMt: 11.5 },
+      { label: "Tractor Steer", wheels: 2, capMt: 7.0 },
+      { label: "Tractor Drive", wheels: 4, capMt: 12.0 },
       { label: "Trailer 2 Spaced", wheels: 8, capMt: 23.0 },
     ],
   },
@@ -601,8 +604,8 @@ export const morthAxleConfigs: readonly AxleConfigSpec[] = [
     tareBandLabel: "13.8-14.8 MT (6x4 Tractor + 2 Spaced Trailer Axles)",
     pneumaticBonusMt: 1,
     axleGroups: [
-      { label: "Tractor Steer", wheels: 2, capMt: 7.5 },
-      { label: "Tractor Tandem", wheels: 8, capMt: 21.0 },
+      { label: "Tractor Steer", wheels: 2, capMt: 7.0 },
+      { label: "Tractor Tandem", wheels: 8, capMt: 21.5 },
       { label: "Trailer 2 Spaced", wheels: 8, capMt: 23.0 },
     ],
   },
@@ -663,10 +666,11 @@ export function calculateAxleGvw(params: {
     status = "Overloaded (Sec 194 Fine Exposure)";
   }
 
-  // Section 194(1A) MV Act (2019 amendment): ₹20,000 minimum + ₹2,000 per excess tonne
+  // Section 194(1) MV Act (2019 amendment): ₹20,000 minimum + ₹2,000 per excess tonne
   // Epsilon guard avoids IEEE-754 drift (e.g., 29.2 - 28.2 = 1.0000000000000036 charging 2 MT)
   const baseFineInr = excessMt > 0.001 ? 20000 : 0;
-  const excessFineInr = excessMt > 0.001 ? Math.ceil(Math.max(0, excessMt - 1e-9)) * 2000 : 0;
+  const excessTonnesBilled = excessMt > 0.001 ? Math.ceil(Math.max(0, excessMt - 1e-9)) : 0;
+  const excessFineInr = excessTonnesBilled * 2000;
   const sec194FineInr = baseFineInr + excessFineInr;
 
   // Recommend smallest legal vehicle (sorted by GVW ascending, respecting RC derates & user tare)
@@ -694,6 +698,7 @@ export function calculateAxleGvw(params: {
     toleranceCapMt,
     status,
     baseFineInr,
+    excessTonnesBilled,
     excessFineInr,
     sec194FineInr,
     legalUpgrade,
@@ -742,7 +747,7 @@ export function calculateDieselEscalation(params: {
       : Math.max(0, params.deadbandValue);
 
   const triggered =
-    Math.abs(dieselDelta) >= thresholdInr &&
+    Math.abs(dieselDelta) + 1e-9 >= thresholdInr &&
     thresholdInr >= 0 &&
     (allowNegative || dieselDelta >= 0);
   const effectiveDieselDelta = !triggered
@@ -778,7 +783,12 @@ export function calculateDieselEscalation(params: {
     }
   }
 
-  const revisedRate = Math.max(0, params.baseRate + deltaInr);
+  const rawRevisedRate = params.baseRate + deltaInr;
+  const revisedRate = Math.max(0, rawRevisedRate);
+  if (rawRevisedRate < 0 && params.baseRate > 0) {
+    deltaInr = revisedRate - params.baseRate;
+    deltaPct = (deltaInr / params.baseRate) * 100;
+  }
   const perTripDeltaInr =
     rateUnit === "km"
       ? deltaInr * params.distanceKm
@@ -826,7 +836,7 @@ export function calculateDieselEscalation(params: {
   const sensitivitySteps = [-6, -4, -2, 0, 2, 4, 6].map((step) => {
     const simDiesel = Math.max(40, params.baseDiesel + step);
     const actualStep = simDiesel - params.baseDiesel;
-    const simTriggered = Math.abs(actualStep) >= thresholdInr;
+    const simTriggered = Math.abs(actualStep) + 1e-9 >= thresholdInr;
     const simEff = !simTriggered
       ? 0
       : deadbandRule === "excess"
@@ -983,9 +993,12 @@ export function calculateEwayBillValidity(params: {
   expectedTransitHours?: number;
   nowMs?: number;
 }) {
-  const distance = Math.min(500000, Math.max(1, Number.isFinite(params.distanceKm) ? params.distanceKm : 1));
+  const rawDistance = Number.isFinite(params.distanceKm) ? params.distanceKm : 1;
+  const exceedsNicDistanceCap = rawDistance > 4000;
+  const distance = Math.min(4000, Math.max(1, rawDistance));
   const kmPerDay = params.cargoType === "odc" ? 20 : 200;
   const validityDays = Math.max(1, Math.ceil(distance / kmPerDay));
+  const exceeds360DayCap = validityDays > 360;
 
   const dateStr = params.generatedDateIso || getIstDateIso();
   const timeStr = params.generatedTime || "14:00";
@@ -1034,6 +1047,8 @@ export function calculateEwayBillValidity(params: {
     hoursRemaining,
     liveStatus,
     delayRisk,
+    exceedsNicDistanceCap,
+    exceeds360DayCap,
   };
 }
 
@@ -1147,8 +1162,8 @@ export const morthHtClasses: readonly MorthHtClassSpec[] = [
   { code: "HT-7", axleRows: 16, rowLabel: "16 axle rows", maxGvwWithoutPullerMt: 288, feePer50KmInr: 3600, roReviewRequired: true, configNote: "Modular train (16 rows · 7-day RO bridge check)" },
   { code: "HT-8", axleRows: 18, rowLabel: "18 axle rows", maxGvwWithoutPullerMt: 324, feePer50KmInr: 3600, roReviewRequired: true, configNote: "Modular train (18 rows · 7-day RO bridge check)" },
   { code: "HT-9", axleRows: 20, rowLabel: "20 axle rows", maxGvwWithoutPullerMt: 360, feePer50KmInr: 3600, roReviewRequired: true, configNote: "Modular train (20 rows · 7-day RO bridge check)" },
-  { code: "HT-10", axleRows: 16, rowLabel: "8+8 bolster", maxGvwWithoutPullerMt: 288, feePer50KmInr: 3600, roReviewRequired: true, configNote: "Paired 8+8 modules with turn-table bolster" },
-  { code: "HT-11", axleRows: 20, rowLabel: "10+10 bolster", maxGvwWithoutPullerMt: 360, feePer50KmInr: 3600, roReviewRequired: true, configNote: "Paired 10+10 modules with turn-table bolster" },
+  { code: "HT-10", axleRows: 16, rowLabel: "8+8 bolster", maxGvwWithoutPullerMt: 288, feePer50KmInr: 4800, roReviewRequired: true, configNote: "Paired 8+8 modules with turn-table bolster" },
+  { code: "HT-11", axleRows: 20, rowLabel: "10+10 bolster", maxGvwWithoutPullerMt: 360, feePer50KmInr: 4800, roReviewRequired: true, configNote: "Paired 10+10 modules with turn-table bolster" },
   { code: "HT-12", axleRows: 28, rowLabel: "14+14 girder", maxGvwWithoutPullerMt: 504, feePer50KmInr: 4800, roReviewRequired: true, configNote: "14+14 girder bridge (refused on non-simply-supported spans)" },
   { code: "HT-13", axleRows: 32, rowLabel: "16+16 girder", maxGvwWithoutPullerMt: 576, feePer50KmInr: 4800, roReviewRequired: true, configNote: "16+16 girder bridge (refused on non-simply-supported spans)" },
 ];
@@ -1191,9 +1206,9 @@ export function calculateOdcPermitAndTrailer(params: {
   const ordinaryGrossMt = weightMt + deck.typicalTareMt;
   const isOwcOrdinary = ordinaryGrossMt > deck.maxLegalGcwMt;
 
-  // Recommend best trailer type (evaluate lower-deck options before escalating to Hydraulic Modular)
-  const canFitLowbed = heightM + 0.55 <= allowedHeightM && weightMt <= 38.5 && !overLength && !overWidth;
-  const canFitSemiLowbed = heightM + 0.95 <= allowedHeightM && weightMt <= 40 && !overLength && !overWidth;
+  // Recommend best trailer type (evaluate lower-deck options independently of selected rigid deck limits)
+  const canFitLowbed = heightM + 0.55 <= allowedHeightM && weightMt <= 38.5 && lengthM <= 18.75 && widthM <= allowedWidthM;
+  const canFitSemiLowbed = heightM + 0.95 <= allowedHeightM && weightMt <= 40 && lengthM <= 18.75 && widthM <= allowedWidthM;
   let recommendedTrailer = "";
   let recommendedHt: MorthHtClassSpec | null = null;
   let estimatedTrailerGrossMt = ordinaryGrossMt;
@@ -1239,6 +1254,8 @@ export function calculateOdcPermitAndTrailer(params: {
           ht.axleRows >= requiredAxleLines18T && ht.maxGvwWithoutPullerMt >= estimatedTrailerGrossMt,
       ) ?? morthHtClasses[morthHtClasses.length - 1];
   }
+  const exceedsHt13 =
+    needsMorthPortal && (estimatedTrailerGrossMt > 576 || requiredAxleLines18T > 32);
 
   const slabs50Km = Math.ceil(distanceKm / 50);
   const feePer50KmInr = recommendedHt ? recommendedHt.feePer50KmInr : 0;
@@ -1279,6 +1296,7 @@ export function calculateOdcPermitAndTrailer(params: {
     totalNhPermitFeeInr,
     ewayDaysOdc,
     ewayDaysNormal,
+    exceedsHt13,
   };
 }
 

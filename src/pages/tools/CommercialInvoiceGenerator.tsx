@@ -127,8 +127,11 @@ const CommercialInvoiceGenerator = () => {
   const sym = SYMBOLS[currency];
 
   const totals = useMemo(() => {
-    const subtotal = items.reduce((s, it) => s + Math.max(0, it.qty) * Math.max(0, it.unitPrice), 0);
-    const grandTotal = subtotal + Math.max(0, freightCharge) + Math.max(0, insuranceCharge);
+    // Sum rounded line totals so displayed/PDF lines always equal Goods Subtotal exactly.
+    const subtotal = round2(
+      items.reduce((s, it) => s + round2(Math.max(0, Number(it.qty) || 0) * Math.max(0, Number(it.unitPrice) || 0)), 0),
+    );
+    const grandTotal = round2(subtotal + Math.max(0, Number(freightCharge) || 0) + Math.max(0, Number(insuranceCharge) || 0));
     return { subtotal, grandTotal };
   }, [items, freightCharge, insuranceCharge]);
 
@@ -221,23 +224,27 @@ const CommercialInvoiceGenerator = () => {
       const safePrice = Math.max(0, Number(it.unitPrice) || 0);
       const lineTotal = round2(safeQty * safePrice);
       const descText = sanitizePdfText(`${it.description}${it.sku ? ` (${it.sku})` : ""}`);
-      const descLines = doc.splitTextToSize(descText || "-", 78);
-      const rowH = Math.max(7, descLines.length * 4.2 + 2.5);
+      const descLines = doc.splitTextToSize(descText || "-", 76);
+      const hsLines = doc.splitTextToSize(sanitizePdfText(it.hsCode || "-"), 20);
+      const originLines = doc.splitTextToSize(sanitizePdfText(it.origin || "-"), 14);
+      const qtyLines = doc.splitTextToSize(sanitizePdfText(`${safeQty} ${it.unit}`), 18);
+      const maxLines = Math.max(descLines.length, hsLines.length, originLines.length, qtyLines.length);
+      const rowH = Math.max(7, maxLines * 4.2 + 2.5);
       if (y + rowH > 268) {
         doc.addPage();
         y = 18;
         drawInvoiceTableHeader();
       }
       doc.text(descLines, m + 2, y);
-      doc.text(sanitizePdfText(it.hsCode || "-"), 98, y);
-      doc.text(sanitizePdfText(it.origin || "-"), 120, y);
-      doc.text(sanitizePdfText(`${safeQty} ${it.unit}`), 135, y);
-      doc.text(sanitizePdfText(`${pdfCurr}${round2(safePrice).toFixed(2)}`), 155, y);
+      doc.text(hsLines, 98, y);
+      doc.text(originLines, 120, y);
+      doc.text(qtyLines, 135, y);
+      doc.text(sanitizePdfText(`${pdfCurr}${round2(safePrice).toFixed(2)}`), 173, y, { align: "right" });
       doc.text(sanitizePdfText(`${pdfCurr}${lineTotal.toFixed(2)}`), 194, y, { align: "right" });
       y += rowH;
     }
 
-    if (y + 42 > 280) {
+    if (y + 58 > 274) {
       doc.addPage();
       y = 18;
     }
@@ -423,7 +430,7 @@ const CommercialInvoiceGenerator = () => {
               </label>
               <label className="block sm:col-span-1">
                 <span className="mb-1 block text-[10px] uppercase text-slate-400">Qty</span>
-                <ToolNumberInput min={1} integer emptyFallback={1} value={it.qty} onValueChange={(v) => updateItem(it.id, { qty: v })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+                <ToolNumberInput min={0.01} emptyFallback={1} value={it.qty} onValueChange={(v) => updateItem(it.id, { qty: v })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
               </label>
               <label className="block sm:col-span-1">
                 <span className="mb-1 block text-[10px] uppercase text-slate-400">Unit</span>

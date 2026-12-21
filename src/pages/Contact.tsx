@@ -554,7 +554,7 @@ const Contact = () => {
                       <Clock size={18} className="text-accent" /> What are your operating hours?
                     </h4>
                     <p className="text-muted-foreground">
-                      Our office is open Mon-Sat, 9 AM to 6 PM. However, our operations and dispatch teams work 24/7 to ensure your shipments keep moving.
+                      Our Amravati desk is open Mon–Sat, 9:00 AM to 6:00 PM IST. Active contracted shipments have 24/7 dispatch coordination through your assigned desk contact.
                     </p>
                   </div>
                   <div className="border border-border bg-white p-6">
@@ -562,7 +562,7 @@ const Contact = () => {
                       <MessageSquare size={18} className="text-accent" /> How quickly can I get a quote?
                     </h4>
                     <p className="text-muted-foreground">
-                      For standard FTL corridors, we typically respond during business hours. Specialized or project cargo may need more time for a proper assessment.
+                      For standard FTL corridors, we aim to respond within business hours (same or next business day, Mon–Sat IST). Specialized, multi-axle, or project cargo may require additional route and vehicle checks.
                     </p>
                   </div>
                 </div>
@@ -574,7 +574,7 @@ const Contact = () => {
                 </div>
                 <h3 className="text-xl font-heading font-bold mb-2">Need Urgent Support?</h3>
                 <p className="text-gray-300 mb-6">
-                  Existing clients can reach our priority dispatch desk directly.
+                  Existing clients with active shipments can reach our dispatch desk directly on WhatsApp or call +91-927-092-3581.
                 </p>
                 <WhatsAppButton label="WhatsApp Priority Line" className="w-full" placement="contact-priority" />
               </div>

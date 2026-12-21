@@ -149,9 +149,9 @@ export function evaluateLoadOffer(
     // Exact linear solution when increasing linehaul to hit target profit P:
     // (L + nonLinehaul) - cpmCost - extra - combinedAllRevFee*(L + nonLinehaul) - combinedLinehaulFee*L = P
     const neededLinehaulFor = (targetP: number) =>
-      (targetP + cpmCost + extra - nonLinehaul * (1 - combinedAllRevFee)) / denom;
-    breakEvenRevenue = Math.max(0, neededLinehaulFor(0) + nonLinehaul);
-    targetRevenue = Math.max(0, neededLinehaulFor(Math.max(0, profile.targetProfit)) + nonLinehaul);
+      Math.max(0, (targetP + cpmCost + extra - nonLinehaul * (1 - combinedAllRevFee)) / denom);
+    breakEvenRevenue = neededLinehaulFor(0) + nonLinehaul;
+    targetRevenue = neededLinehaulFor(Math.max(0, profile.targetProfit)) + nonLinehaul;
   }
 
   return {
@@ -204,8 +204,22 @@ export function calculateDetentionEvent(params: {
   rounding: BillingRounding;
   maxCap?: number;
 }) {
-  const startMs = Date.parse(params.startIso);
-  const endMs = Date.parse(params.endIso);
+  const parseWallClockMs = (iso: string): number => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(iso.trim());
+    if (m) {
+      return Date.UTC(
+        Number(m[1]),
+        Number(m[2]) - 1,
+        Number(m[3]),
+        Number(m[4]),
+        Number(m[5]),
+        Number(m[6] ?? 0),
+      );
+    }
+    return Date.parse(iso);
+  };
+  const startMs = parseWallClockMs(params.startIso);
+  const endMs = parseWallClockMs(params.endIso);
   if (Number.isNaN(startMs) || Number.isNaN(endMs) || endMs < startMs) {
     return {
       valid: false,
@@ -386,7 +400,7 @@ export function auditInvoicePacket(params: {
   if (params.agreedAccessorials > 0 && !params.hasAccessorialReceipts) {
     warnings.push("Accessorials billed without supporting lumper / detention / scale receipts.");
   }
-  if (Math.abs(variance) > 0.01) {
+  if (Math.round(billed * 100) !== Math.round(agreedTotal * 100)) {
     const sign = variance > 0 ? "+" : "-";
     warnings.push(
       `Invoice total differs from agreed rate by ${sign}${sym}${Math.abs(variance).toFixed(2)}.`,
@@ -394,7 +408,9 @@ export function auditInvoicePacket(params: {
   }
 
   const dueDateIso = calculateInvoiceDueDate(params.deliveryDateIso, params.netPaymentDays);
-  if (params.deliveryDateIso && !dueDateIso) {
+  if (!params.deliveryDateIso) {
+    warnings.push("Delivery / POD date is blank — payment due date cannot be computed.");
+  } else if (!dueDateIso) {
     warnings.push("Delivery / POD date is invalid.");
   }
   const readyToSubmit = warnings.length === 0;
@@ -424,9 +440,10 @@ export function calculateDispatchFeeRoi(params: {
   ownerHoursSavedPerWeek: number;
   ownerHourlyValue: number;
 }) {
+  const WEEKS_PER_MONTH = 52 / 12;
   const trucks = Math.max(1, Math.floor(params.trucks));
   const weeklyGross = Math.max(0, params.weeklyGrossPerTruck) * trucks;
-  const monthlyGross = weeklyGross * 4.3333;
+  const monthlyGross = weeklyGross * WEEKS_PER_MONTH;
 
   const pctRate = Math.max(0, params.pctFeeRate) / 100;
   const upliftRate = Math.max(0, params.expectedRateUpliftPct) / 100;
@@ -435,7 +452,7 @@ export function calculateDispatchFeeRoi(params: {
 
   const pctWeeklyCost = liftedWeeklyGross * pctRate;
   const flatWeeklyCost = Math.max(0, params.flatWeeklyFeePerTruck) * trucks;
-  const inHouseWeeklyCost = Math.max(0, params.inHouseMonthlySalary) / 4.3333;
+  const inHouseWeeklyCost = Math.max(0, params.inHouseMonthlySalary) / WEEKS_PER_MONTH;
 
   const timeValueWeekly =
     Math.max(0, params.ownerHoursSavedPerWeek) * Math.max(0, params.ownerHourlyValue);
@@ -452,9 +469,9 @@ export function calculateDispatchFeeRoi(params: {
     monthlyGross,
     upliftGrossWeekly,
     pctWeeklyCost,
-    pctMonthlyCost: pctWeeklyCost * 4.3333,
+    pctMonthlyCost: pctWeeklyCost * WEEKS_PER_MONTH,
     flatWeeklyCost,
-    flatMonthlyCost: flatWeeklyCost * 4.3333,
+    flatMonthlyCost: flatWeeklyCost * WEEKS_PER_MONTH,
     inHouseWeeklyCost,
     inHouseMonthlyCost: Math.max(0, params.inHouseMonthlySalary),
     timeValueWeekly,

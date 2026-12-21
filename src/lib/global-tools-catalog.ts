@@ -49,7 +49,7 @@ export const globalToolsCatalog: readonly GlobalToolCard[] = [
   },
   {
     icon: Container,
-    title: "3D / Visual Container & Pallet Load Calculator",
+    title: "Visual Container & Pallet Load Calculator",
     shortTitle: "Container & Pallet",
     badge: "20ft · 40ft · 53ft",
     category: "Calculators",

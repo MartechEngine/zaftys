@@ -182,11 +182,21 @@ export default function FuelSurchargeCalculator() {
       subtitle="Calculate trip fuel surcharges across US MPG, Imperial MPG, km/L, and L/100km using your actual contract method—100% browser-local."
       unitSystem={state.unitSystem}
       onUnitSystemChange={(u) =>
-        setState((p) => ({
-          ...p,
-          unitSystem: u,
-          fuelUnit: u === "metric" ? "km_l" : "us_mpg",
-        }))
+        setState((p) => {
+          if (u === p.unitSystem) return p;
+          const nextFuelUnit = u === "metric" ? "km_l" : "us_mpg";
+          const kmPerL = normalizeFuelEconomyToKmPerLitre(p.fuelEconomy, p.fuelUnit);
+          const nextEcon =
+            nextFuelUnit === "km_l"
+              ? kmPerL
+              : kmPerL / 0.425143707;
+          return {
+            ...p,
+            unitSystem: u,
+            fuelUnit: nextFuelUnit,
+            fuelEconomy: nextEcon > 0 ? Number(nextEcon.toFixed(2)) : p.fuelEconomy,
+          };
+        })
       }
       unitLabels={{ metric: "Metric (km / L)", imperial: "Imperial (mi / gal)" }}
       currency={state.currency}
@@ -242,11 +252,22 @@ export default function FuelSurchargeCalculator() {
                 value={state.fuelUnit}
                 onChange={(e) => {
                   const fuelUnit = e.target.value as FuelUnit;
-                  setState((p) => ({
-                    ...p,
-                    fuelUnit,
-                    unitSystem: fuelUnit === "km_l" || fuelUnit === "l_100km" ? "metric" : "imperial",
-                  }));
+                  setState((p) => {
+                    const kmPerL = normalizeFuelEconomyToKmPerLitre(p.fuelEconomy, p.fuelUnit);
+                    let nextEcon = p.fuelEconomy;
+                    if (kmPerL > 0) {
+                      if (fuelUnit === "km_l") nextEcon = kmPerL;
+                      else if (fuelUnit === "us_mpg") nextEcon = kmPerL / 0.425143707;
+                      else if (fuelUnit === "imp_mpg") nextEcon = kmPerL / 0.35400619;
+                      else nextEcon = 100 / kmPerL;
+                    }
+                    return {
+                      ...p,
+                      fuelUnit,
+                      fuelEconomy: Number(nextEcon.toFixed(2)),
+                      unitSystem: fuelUnit === "km_l" || fuelUnit === "l_100km" ? "metric" : "imperial",
+                    };
+                  });
                 }}
                 className="h-8 rounded-md px-2 text-xs"
               >

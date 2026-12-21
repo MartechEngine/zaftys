@@ -125,8 +125,8 @@ const LoginActivate = () => {
                 Verified Workspace Provisioning
               </h1>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-navy/75">
-                Every ZAFTYS TMS organisation gets an isolated workspace with 5 team seats, Print
-                Studio LR/Bilty templates, party ledger, and GST freight billing.
+                Every ZAFTYS TMS organisation gets an isolated workspace (1 user on $0 Solo, 5
+                seats on Team) with Print Studio LR/Bilty templates, party ledger, and GST freight billing.
               </p>
 
               <ol className="mt-6 space-y-3 text-xs text-navy/80">

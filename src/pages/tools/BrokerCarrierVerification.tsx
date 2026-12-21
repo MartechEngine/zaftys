@@ -37,8 +37,8 @@ const OFFICIAL_REGISTRIES: Record<
     name: "FMCSA SAFER Company Snapshot (Official US DOT)",
     url: "https://safer.fmcsa.dot.gov/CompanySnapshot.aspx",
     guidance:
-      "Confirm Operating Status = AUTHORIZED FOR PROPERTY, Out-of-Service date = None, and call the phone number listed directly on SAFER—not only the number in an email signature.",
-    insuranceLabel: "Valid cargo & auto liability COI (or active BMC-84 / BMC-85 broker bond) verified",
+      "Check Operating Status = AUTHORIZED FOR PROPERTY & Out-of-Service = None on SAFER, then verify active BIPD/BMC-91/91X insurance or $75k BMC-84/85 broker bond on FMCSA Licensing & Insurance (https://li-public.fmcsa.dot.gov). Call the phone listed directly on SAFER—not only an email signature.",
+    insuranceLabel: "Active BIPD liability (BMC-91/91X) or $75k BMC-84/85 broker bond + BOC-3 verified on FMCSA L&I",
   },
   Canada: {
     name: "Transport Canada / Provincial Carrier Safety Portal",
@@ -55,10 +55,10 @@ const OFFICIAL_REGISTRIES: Record<
     insuranceLabel: "Valid Goods-in-Transit / CMR & public liability cover verified with insurer",
   },
   EU: {
-    name: "European Commission Road Transport & National Registers (ERRU)",
-    url: "https://transport.ec.europa.eu/transport-modes/road_en",
+    name: "EU National Haulage Registers & VIES VAT Check",
+    url: "https://ec.europa.eu/taxation_customs/vies/",
     guidance:
-      "Check the EU Community Licence number against the member state's national road haulage register, confirm valid VAT ID via VIES, and verify CMR liability cover.",
+      "ERRU is an enforcement-only backend network (not publicly searchable). Verify the EU Community Licence with the member state's national road haulage register, validate VAT ID on EU VIES (linked above), and confirm CMR liability cover.",
     insuranceLabel: "Valid CMR liability & cargo insurance verified (plus VAT ID on VIES)",
   },
 };
@@ -115,7 +115,7 @@ export default function BrokerCarrierVerification() {
     if (state.remittanceChangedRecently) {
       redFlags.push("Recent bank / factoring / remittance change flagged — verify by independent callback before releasing payment or load.");
     }
-    if (usesFreeWebmail) {
+    if (usesFreeWebmail && !state.checkedCallbackOnOfficialNumber) {
       redFlags.push(`Contact uses free webmail (${emailDomain}) — double-check identity via the official registry phone number.`);
     }
 

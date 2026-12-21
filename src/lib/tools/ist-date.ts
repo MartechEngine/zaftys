@@ -30,8 +30,19 @@ export function getIstTimeHm(date: Date = new Date()): string {
   return `${hh === "24" ? "00" : hh}:${mm}`;
 }
 
+export function isValidCalendarDateIso(dateIso: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateIso)) return false;
+  const [y, m, d] = dateIso.split("-").map(Number);
+  const check = new Date(Date.UTC(y, m - 1, d));
+  return (
+    check.getUTCFullYear() === y &&
+    check.getUTCMonth() === m - 1 &&
+    check.getUTCDate() === d
+  );
+}
+
 export function parseIstDateTime(dateIso: string, timeHm = "00:00"): Date {
-  const safeDate = /^\d{4}-\d{2}-\d{2}$/.test(dateIso) ? dateIso : getIstDateIso();
+  const safeDate = isValidCalendarDateIso(dateIso) ? dateIso : getIstDateIso();
   const safeTime = /^\d{2}:\d{2}$/.test(timeHm) ? timeHm : "00:00";
   const parsed = new Date(`${safeDate}T${safeTime}:00+05:30`);
   return Number.isNaN(parsed.getTime()) ? new Date() : parsed;

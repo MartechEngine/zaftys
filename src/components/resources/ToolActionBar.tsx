@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Check, Copy, FileDown, Loader2, MessageCircle, RotateCcw } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { useToast } from "@/hooks/use-toast";
@@ -40,13 +40,27 @@ export function ToolActionBar({
   const [copied, setCopied] = useState(false);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [confirmBlank, setConfirmBlank] = useState(false);
+  const timersRef = useRef<number[]>([]);
+
+  useEffect(() => {
+    const timers = timersRef.current;
+    return () => {
+      timers.forEach((id) => window.clearTimeout(id));
+    };
+  }, []);
+
+  const schedule = (fn: () => void, ms: number) => {
+    const id = window.setTimeout(fn, ms);
+    timersRef.current.push(id);
+  };
 
   const handleDownloadPdf = async () => {
     if (!onDownloadPdf || downloadingPdf) return;
-    trackEvent("tool_pdf_download", { tool_slug: toolSlug });
     setDownloadingPdf(true);
     try {
       await onDownloadPdf();
+      trackEvent("tool_pdf_download", { tool_slug: toolSlug });
       toast({ title: "PDF downloaded", description: "Your summary PDF has been saved." });
     } catch {
       toast({
@@ -65,7 +79,7 @@ export function ToolActionBar({
       await navigator.clipboard.writeText(summaryText);
       setCopied(true);
       toast({ title: "Copied to clipboard", description: "Summary ready to paste or share." });
-      setTimeout(() => setCopied(false), 2000);
+      schedule(() => setCopied(false), 2000);
     } catch {
       toast({
         title: "Clipboard blocked",
@@ -81,10 +95,22 @@ export function ToolActionBar({
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
+  const handleClearBlank = () => {
+    if (!confirmBlank) {
+      setConfirmBlank(true);
+      schedule(() => setConfirmBlank(false), 3000);
+      return;
+    }
+    setConfirmBlank(false);
+    trackEvent("tool_calculate_click", { tool_slug: toolSlug, action: "clear_blank" });
+    onClearBlank?.();
+    toast({ title: "Cleared to blank form", description: "Sample data removed." });
+  };
+
   const handleReset = () => {
     if (!confirmReset) {
       setConfirmReset(true);
-      setTimeout(() => setConfirmReset(false), 3000);
+      schedule(() => setConfirmReset(false), 3000);
       return;
     }
     setConfirmReset(false);
@@ -134,13 +160,12 @@ export function ToolActionBar({
       {onClearBlank && (
         <button
           type="button"
-          onClick={() => {
-            onClearBlank();
-            toast({ title: "Cleared to blank form", description: "Sample data removed." });
-          }}
-          className="hw-key inline-flex min-h-[38px] items-center whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-medium text-slate-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+          onClick={handleClearBlank}
+          className={`hw-key inline-flex min-h-[38px] items-center whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 ${
+            confirmBlank ? "text-amber-300 ring-1 ring-amber-400/50" : "text-slate-200 hover:text-white"
+          }`}
         >
-          {clearBlankLabel}
+          {confirmBlank ? "Confirm Clear?" : clearBlankLabel}
         </button>
       )}
       {onReset && (

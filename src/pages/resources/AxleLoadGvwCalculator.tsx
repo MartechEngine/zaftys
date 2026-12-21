@@ -232,7 +232,7 @@ export default function AxleLoadGvwCalculator() {
     `Tare: ${tareMt} MT | Cargo: ${effectiveCargoMt.toFixed(2)} MT | Gross: ${result.grossLoadedMt.toFixed(2)} MT`,
     `Status: ${result.status}`,
     result.excessMt > 0
-      ? `Excess: ${result.excessMt.toFixed(2)} MT | Sec 194(1A) Fine Exposure: ₹${result.sec194FineInr.toLocaleString("en-IN")} + offloading`
+      ? `Excess: ${result.excessMt.toFixed(2)} MT | Sec 194(1) Fine Exposure: ₹${result.sec194FineInr.toLocaleString("en-IN")} + offloading`
       : `Legal Headroom Remaining: ${result.remainingHeadroomMt.toFixed(2)} MT`,
     result.legalUpgrade ? `Suggested Legal Upgrade: ${result.legalUpgrade.label} (${result.legalUpgrade.gvwMt} MT GVW)` : "",
     `Check free: https://zaftys.com${paths.tools.axleLoadCalculator}`,
@@ -251,7 +251,7 @@ export default function AxleLoadGvwCalculator() {
     downloadToolSummaryPdf({
       filename: `ZAFTYS-Axle-GVW-Report-${result.config.id}.pdf`,
       title: "MoRTH Axle Load & RTO Fine Risk Report",
-      subtitle: "MoRTH S.O. 3467(E) & Motor Vehicles Act Section 194(1A)",
+      subtitle: "MoRTH S.O. 3467(E) & Motor Vehicles Act Section 194(1)",
       badge: result.status,
       sections: [
         {
@@ -273,9 +273,11 @@ export default function AxleLoadGvwCalculator() {
               `${(result.excessMt > 0.001 ? result.excessMt : result.remainingHeadroomMt).toFixed(2)} MT`,
             ],
             [
-              "Estimated Sec 194(1A) Fine",
+              "Estimated Sec 194(1) Fine",
               result.sec194FineInr > 0
-                ? `₹${result.sec194FineInr.toLocaleString("en-IN")} (₹20,000 base + ₹2,000 × ${Math.ceil(result.excessMt)} MT)`
+                ? isTolerance
+                  ? `₹0 (within 5% tol.) / ₹${result.sec194FineInr.toLocaleString("en-IN")} strict (₹20,000 base + ₹2,000 × ${result.excessTonnesBilled} MT)`
+                  : `₹${result.sec194FineInr.toLocaleString("en-IN")} (₹20,000 base + ₹2,000 × ${result.excessTonnesBilled} MT)`
                 : "₹0 (Compliant)",
             ],
             [
@@ -286,7 +288,7 @@ export default function AxleLoadGvwCalculator() {
         },
       ],
       notes: [
-        "Even when total GVW is legal, individual axle-group caps (7.5T steer, 11.5T single rear, 21T tandem, 27T tridem) must be respected—especially for dense steel coils.",
+        "Even when total GVW is legal, individual axle-group caps (7.0T steer per S.O. 3881(E), 11.5T single rear, 21T tandem, 27T tridem) must be respected—especially for dense steel coils.",
         "Vehicle RC book endorsed GVW/GCW always overrides generic MoRTH statutory ceilings.",
       ],
     });
@@ -298,7 +300,7 @@ export default function AxleLoadGvwCalculator() {
       seoTitle="India Truck Axle Load & GVW Calculator 2026 | ZAFTYS"
       seoDescription="Check legal MoRTH GVW limits, axle caps, net payload after tare, 5% tolerance & Sec 194 overload fine risk for 6W to 18W trucks and trailers."
       h1="India Truck Axle Load & GVW Limit Calculator (MoRTH)"
-      subtitle="Verify legal MoRTH S.O. 3467(E) GVW caps, per-axle limits, weighbridge slips, 5% tolerance risk, and itemized Section 194(1A) overload penalties for 6W–18W rigid trucks and multi-axle tractor-trailers."
+      subtitle="Verify legal MoRTH S.O. 3467(E) GVW caps, per-axle limits, weighbridge slips, 5% tolerance risk, and itemized Section 194(1) overload penalties for 6W–18W rigid trucks and multi-axle tractor-trailers."
       conversionText="Track RC fitness, national permits, weighbridge slips, and compliance expiry alerts automatically inside ZAFTYS TMS ($0 Solo · $79/mo Team)."
       conversionCtaLabel="Explore ZAFTYS TMS"
       conversionCtaTo={paths.technology.tms}
@@ -311,10 +313,11 @@ export default function AxleLoadGvwCalculator() {
           ],
         },
         {
-          heading: "Section 194(1A) Overload Penalty Formula (Worked Example)",
+          heading: "Section 194(1) Overload Penalty Formula (Worked Example)",
           paragraphs: [
-            "Under Section 194(1A) of the amended Motor Vehicles Act, driving an overloaded goods vehicle attracts a minimum statutory fine of ₹20,000 plus ₹2,000 for every excess tonne (or part thereof), along with mandatory offloading of excess cargo at the owner's cost. Refusal to stop for weighing attracts ₹40,000 under Section 194(1B).",
+            "Under Section 194(1) of the amended Motor Vehicles Act, driving an overloaded goods vehicle attracts a minimum statutory fine of ₹20,000 plus ₹2,000 for every excess tonne (or part thereof), along with mandatory offloading of excess cargo at the owner's cost. Refusal to stop for weighing attracts ₹40,000 under Section 194(2). (Section 194(1A) separately covers protruding/oversized loads.)",
             "Example: A 10-wheeler Taurus (28.0 MT GVW) with 9.5 MT tare weight has 18.5 MT net legal payload. Loading 21.0 MT of cargo brings gross weight to 30.5 MT (2.5 MT excess), exposing the transporter to ₹20,000 + (3 × ₹2,000) = ₹26,000 in statutory fines plus detention and offloading risk, whereas switching to a 12-wheeler (35 MT GVW) makes the 21.0 MT load 100% legal.",
+            "Last verified: December 2026 against MoRTH S.O. 3467(E), S.O. 3881(E), and Motor Vehicles Act, 1988 (2019 amendment) Sections 194(1) & 194(2).",
           ],
         },
       ]}
@@ -337,7 +340,7 @@ export default function AxleLoadGvwCalculator() {
         {
           question: "What is the penalty for refusing a highway weighbridge check?",
           answer:
-            "Under Section 194(1B) of the Motor Vehicles Act (2019 amendment), refusing to stop and submit a vehicle for weighing carries a flat statutory fine of ₹40,000.",
+            "Under Section 194(2) of the Motor Vehicles Act (2019 amendment), refusing to stop and submit a vehicle for weighing carries a flat statutory fine of ₹40,000.",
         },
         {
           question: "How does pneumatic suspension affect MoRTH axle limits?",
@@ -629,12 +632,12 @@ export default function AxleLoadGvwCalculator() {
                 <strong className="text-white">{result.toleranceCapMt.toFixed(2)} MT</strong>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-slate-200">Sec 194(1A) Base Statutory Fine</span>
+                <span className="text-slate-200">Sec 194(1) Base Statutory Fine</span>
                 <strong className="text-white">₹{result.baseFineInr.toLocaleString("en-IN")}</strong>
               </div>
               <div className="flex justify-between gap-2">
                 <span className="text-slate-200">
-                  Excess Tonnage Fine (₹2,000 × {Math.ceil(result.excessMt)} MT)
+                  Excess Tonnage Fine (₹2,000 × {result.excessTonnesBilled} MT)
                 </span>
                 <strong className="text-white">₹{result.excessFineInr.toLocaleString("en-IN")}</strong>
               </div>

@@ -215,6 +215,7 @@ const FreeTools = () => {
                 onClick={() => {
                   setQuery("");
                   setSelectedCategory("All");
+                  setSelectedMarket("All");
                 }}
               >
                 Reset filters

@@ -27,7 +27,7 @@ export function formatSignedCurrency(
 ): string {
   const safe = Number.isFinite(amount) ? amount : 0;
   const decimals = options?.decimals ?? 2;
-  const locale = options?.locale ?? "en-US";
+  const locale = options?.locale ?? (symbol.trim() === "₹" ? "en-IN" : "en-US");
   const sign = safe < -1e-9 ? "-" : options?.showPlus && safe > 1e-9 ? "+" : "";
   const abs = Math.abs(safe);
   const formatted = abs.toLocaleString(locale, {
@@ -38,12 +38,27 @@ export function formatSignedCurrency(
 }
 
 /**
+ * Returns true if any character in `input` would be stripped by `sanitizePdfText`
+ * (non-Latin scripts or extended Latin outside WinAnsi/Latin-1).
+ */
+export function hasUnsupportedPdfChars(input: string): boolean {
+  if (!input) return false;
+  const normalized = input
+    .replace(/₹\/([A-Za-z]+)/g, "Rs./$1")
+    .replace(/₹\s?/g, "Rs. ")
+    .replace(/[\u202F\u00A0]/g, " ")
+    .replace(/[\u0394\u2212\u2192\u2014\u2013\u2022\u2265\u2264\u2018\u2019\u201C\u201D]/g, "");
+  return /[^\r\n\x20-\x7E\xA0-\xFF\u20AC]/.test(normalized);
+}
+
+/**
  * jsPDF built-in Helvetica uses WinAnsiEncoding and garbles Unicode symbols like ₹, −, →, Δ, \u202F.
- * Sanitizes common operational symbols and strips unsupported non-Latin codepoints so jsPDF
- * never falls back to broken UTF-16BE mojibake.
+ * Sanitizes common operational symbols, preserves line breaks (`\n`), and strips unsupported
+ * non-Latin codepoints so jsPDF never falls back to broken UTF-16BE mojibake.
  */
 export function sanitizePdfText(input: string): string {
   return (input ?? "")
+    .replace(/\r\n?/g, "\n")
     .replace(/₹\/([A-Za-z]+)/g, "Rs./$1")
     .replace(/₹\s?/g, "Rs. ")
     .replace(/[\u202F\u00A0]/g, " ")
@@ -57,8 +72,8 @@ export function sanitizePdfText(input: string): string {
     .replace(/\u2264/g, "<=")
     .replace(/[\u2018\u2019]/g, "'")
     .replace(/[\u201C\u201D]/g, '"')
-    // Keep printable ASCII + WinAnsi Latin-1 supplement (U+00A0-U+00FF) + Euro (U+20AC)
-    .replace(/[^\x20-\x7E\xA0-\xFF\u20AC]/g, "");
+    // Keep newlines, printable ASCII, WinAnsi Latin-1 supplement (U+00A0-U+00FF), and Euro (U+20AC)
+    .replace(/[^\n\x20-\x7E\xA0-\xFF\u20AC]/g, "");
 }
 
 /**
@@ -144,7 +159,11 @@ export async function downloadToolSummaryPdf(payload: ToolPdfPayload): Promise<v
     for (const [label, value] of section.rows) {
       const cleanLabel = sanitizePdfText(label || "-");
       const cleanValue = sanitizePdfText(value || "-");
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.8);
       const labelLines = doc.splitTextToSize(cleanLabel, contentWidth * 0.38);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8.8);
       const valLines = doc.splitTextToSize(cleanValue, contentWidth * 0.56);
       const linesCount = Math.max(labelLines.length, valLines.length);
       const rowHeight = Math.max(6.2, linesCount * 4.4 + 2);
@@ -156,6 +175,7 @@ export async function downloadToolSummaryPdf(payload: ToolPdfPayload): Promise<v
       doc.text(labelLines, margin + 2, y + 4);
 
       doc.setFont("helvetica", "bold");
+      doc.setFontSize(8.8);
       doc.setTextColor(15, 23, 42);
       doc.text(valLines, margin + contentWidth * 0.42, y + 4);
 

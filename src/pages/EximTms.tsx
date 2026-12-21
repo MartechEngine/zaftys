@@ -121,7 +121,7 @@ const eximFaqs = [
   {
     question: "How do global teams activate an EXIM TMS workspace?",
     answer:
-      "Contact ZAFTYS via Email (info@zaftys.com) or WhatsApp for quick workspace verification and activation on app.zaftys.com. You can also test our 6 zero-login Global EXIM calculators and PDF generators immediately without an account.",
+      "Contact ZAFTYS via Email (info@zaftys.com) or WhatsApp for quick workspace verification and activation on app.zaftys.com. You can also test our 16 zero-login Global EXIM & dispatch calculators and PDF generators immediately without an account.",
   },
 ] as const;
 
@@ -151,10 +151,10 @@ const EximTms = () => {
       <section className="bg-navy pb-16 pt-28 text-white md:pb-20 md:pt-32">
         <div className="container mx-auto container-padding max-w-6xl">
           <Badge variant="outline" className="mb-4 border-cyan/40 bg-cyan/10 text-cyan">
-            International EXIM AI TMS · Ocean, Air, Rail &amp; Road · 100% USD
+            International EXIM AI TMS · Ocean, Air, Rail &amp; Road
           </Badge>
           <h1 className="max-w-4xl font-heading text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
-            Global EXIM AI TMS. $0 Solo Forever. Zero Per-Shipment Tax.
+            Global EXIM AI TMS. $0 Solo Forever. Zero Per-Shipment Fees.
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-gray-200 md:text-xl">
             Run Ocean FCL/LCL, Air Freight, Rail Intermodal, and Domestic Road legs on one chat-first

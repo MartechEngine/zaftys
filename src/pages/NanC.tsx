@@ -205,9 +205,7 @@ export default function NanC() {
             Open logistics model: Coming Soon
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-navy/80">
-            {PRODUCT_COPY.nanC.openModel} {PRODUCT_COPY.nanC.hardware} NAN-C is the public name of this
-            initiative; "Nancy" refers to the former name of the conversational assistant and
-            /nancy-ai redirects here.
+            {PRODUCT_COPY.nanC.openModel} {PRODUCT_COPY.nanC.hardware}
           </p>
           <ul className="mt-4 grid gap-2 text-sm text-navy/80 sm:grid-cols-2">
             {[

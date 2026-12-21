@@ -229,9 +229,9 @@ export default function TripProfitCalculator() {
     `Truck Trip Profit & Monthly P&L (ZAFTYS)`,
     `Mode: ${includeReturn ? "Round-Trip (Headhaul + Return)" : "One-Way Trip"} | Distance: ${result.totalDistanceKm} km`,
     `Gross Revenue: ₹${Math.round(result.totalRevenue).toLocaleString("en-IN")} | Total Expense: ₹${Math.round(result.totalExpense).toLocaleString("en-IN")}`,
-    `Net Profit: ₹${Math.round(result.netProfit).toLocaleString("en-IN")} (${result.marginPct.toFixed(1)}% margin · ${result.healthVerdict})`,
+    `Net Profit: ${result.netProfit < 0 ? "-" : ""}₹${Math.abs(Math.round(result.netProfit)).toLocaleString("en-IN")} (${result.marginPct.toFixed(1)}% margin · ${result.healthVerdict})`,
     `Breakeven Rate: ₹${result.breakevenPerKm.toFixed(1)}/km vs Earned ₹${result.revenuePerKm.toFixed(1)}/km`,
-    `Monthly Profit (${tripsPerMonth} trips/mo): ₹${Math.round(result.monthlyNetProfit).toLocaleString("en-IN")}/mo`,
+    `Monthly Profit (${tripsPerMonth} trips/mo): ${result.monthlyNetProfit < 0 ? "-" : ""}₹${Math.abs(Math.round(result.monthlyNetProfit)).toLocaleString("en-IN")}/mo`,
     result.totalCommission > 0
       ? `Broker Commission Leakage: ₹${Math.round(result.annualCommissionLeakage).toLocaleString("en-IN")}/year`
       : "",
@@ -518,6 +518,7 @@ export default function TripProfitCalculator() {
                   <ToolNumberInput
                     id="tp-broker-comm"
                     min={0}
+                    max={commMode === "pct" ? 100 : undefined}
                     className="min-w-0 flex-1 tabular-nums"
                     value={commissionVal}
                     onValueChange={setCommissionVal}
@@ -525,10 +526,12 @@ export default function TripProfitCalculator() {
                   <div className="hw-well inline-flex shrink-0 gap-1 rounded-xl p-1">
                     <button
                       type="button"
+                      aria-pressed={commMode === "inr"}
                       onClick={() => {
                         if (commMode !== "inr") {
                           setCommMode("inr");
                           setCommissionVal(Math.round((revenue * Math.max(0, commissionVal)) / 100));
+                          setReturnCommission(Math.round((returnRevenue * Math.max(0, returnCommission)) / 100));
                         }
                       }}
                       className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all ${
@@ -539,11 +542,17 @@ export default function TripProfitCalculator() {
                     </button>
                     <button
                       type="button"
+                      aria-pressed={commMode === "pct"}
                       onClick={() => {
                         if (commMode !== "pct") {
                           setCommMode("pct");
                           setCommissionVal(
-                            revenue > 0 ? Number(((commissionVal / revenue) * 100).toFixed(1)) : 6,
+                            revenue > 0 ? Math.min(100, Number(((commissionVal / revenue) * 100).toFixed(1))) : 6,
+                          );
+                          setReturnCommission(
+                            returnRevenue > 0
+                              ? Math.min(100, Number(((returnCommission / returnRevenue) * 100).toFixed(1)))
+                              : 6,
                           );
                         }
                       }}
@@ -565,6 +574,7 @@ export default function TripProfitCalculator() {
                     </span>
                     <ToolNumberInput
                       min={0}
+                      max={commMode === "pct" ? 100 : undefined}
                       className="tabular-nums"
                       value={returnCommission}
                       onValueChange={setReturnCommission}
@@ -665,7 +675,7 @@ export default function TripProfitCalculator() {
                   Net Trip Profit
                 </p>
                 <p className="mt-1 font-heading text-2xl font-bold tabular-nums">
-                  ₹{Math.round(result.netProfit).toLocaleString("en-IN")}
+                  {result.netProfit < 0 ? "-" : ""}₹{Math.abs(Math.round(result.netProfit)).toLocaleString("en-IN")}
                 </p>
                 <p className="mt-0.5 text-xs text-slate-300 tabular-nums">
                   Margin: {result.marginPct.toFixed(1)}%
@@ -711,7 +721,7 @@ export default function TripProfitCalculator() {
                     result.monthlyNetProfit >= 0 ? "text-emerald-200" : "text-rose-200"
                   }`}
                 >
-                  ₹{Math.round(result.monthlyNetProfit).toLocaleString("en-IN")}/mo
+                  {result.monthlyNetProfit < 0 ? "-" : ""}₹{Math.abs(Math.round(result.monthlyNetProfit)).toLocaleString("en-IN")}/mo
                 </p>
               </div>
               <div className="hw-meter-amber rounded-2xl p-4">
@@ -759,10 +769,19 @@ export default function TripProfitCalculator() {
 
             {result.totalCommission > 0 && (
               <div className="hw-meter-amber rounded-2xl p-4 text-xs leading-relaxed text-amber-100 tabular-nums">
-                <strong className="text-white">Broker Commission Impact:</strong> Paying ₹
-                {Math.round(result.totalCommission).toLocaleString("en-IN")} in broker commission consumed{" "}
-                <strong className="text-white">{result.commissionShareOfProfit.toFixed(1)}%</strong> of your potential trip profit (₹
-                {Math.round(result.profitWithoutCommission).toLocaleString("en-IN")} without commission), or{" "}
+                <strong className="text-white">Broker Commission Impact:</strong>{" "}
+                {result.profitWithoutCommission > 0 ? (
+                  <>
+                    Paying ₹{Math.round(result.totalCommission).toLocaleString("en-IN")} in broker commission consumed{" "}
+                    <strong className="text-white">{result.commissionShareOfProfit.toFixed(1)}%</strong> of your potential trip profit (₹
+                    {Math.round(result.profitWithoutCommission).toLocaleString("en-IN")} without commission), or{" "}
+                  </>
+                ) : (
+                  <>
+                    Paying ₹{Math.round(result.totalCommission).toLocaleString("en-IN")} in broker commission deepened your trip loss (
+                    {result.profitWithoutCommission < 0 ? "-" : ""}₹{Math.abs(Math.round(result.profitWithoutCommission)).toLocaleString("en-IN")} before commission), or{" "}
+                  </>
+                )}
                 <strong className="text-white">₹{Math.round(result.annualCommissionLeakage).toLocaleString("en-IN")}/year</strong>{" "}
                 per truck at {tripsPerMonth} trips/month.
               </div>

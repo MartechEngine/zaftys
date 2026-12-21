@@ -136,7 +136,9 @@ export default function RateConfirmationGenerator() {
     }
     const pMs = Date.parse(state.pickupWindow);
     const dMs = Date.parse(state.deliveryWindow);
-    if (!Number.isNaN(pMs) && !Number.isNaN(dMs) && dMs < pMs) {
+    if (!state.pickupWindow.trim() || !state.deliveryWindow.trim()) {
+      warnings.push("Pickup and delivery appointment dates/times are required.");
+    } else if (!Number.isNaN(pMs) && !Number.isNaN(dMs) && dMs < pMs) {
       warnings.push("Delivery appointment is earlier than pickup appointment.");
     }
     if (totalRate <= 0) {
@@ -259,6 +261,7 @@ export default function RateConfirmationGenerator() {
         },
       ],
       notes: [
+        "No Double-Brokering: Carrier may not re-broker, co-broker, or assign this load to another carrier without Broker's prior written consent. Subject to the parties' executed Master Broker-Carrier Agreement (BCA).",
         "Operational template only — not legal advice. Both parties should verify alignment with their Broker-Carrier Agreement before signing.",
       ],
     });

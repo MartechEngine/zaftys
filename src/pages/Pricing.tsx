@@ -111,10 +111,10 @@ const domesticTiers: readonly TierDef[] = [
   },
   {
     id: "enterprise",
-    badge: "Multi-Branch & 3PLs · Starts 25 Seats",
+    badge: "Multi-Branch & 3PLs · Starts at 25 Seats",
     name: "Domestic Enterprise",
     price: "$399",
-    unit: "/ month · or Custom",
+    unit: "/ month (from)",
     subtitle:
       "High-volume fleets, 3PLs, and industrial shippers needing Dock & Yard (YMS), ERP connectors, and Autonomous NAN-C.",
     quotas: [
@@ -133,7 +133,7 @@ const domesticTiers: readonly TierDef[] = [
     ],
     whatsappLabel: "WhatsApp Enterprise ($399/mo)",
     whatsappMessage: WHATSAPP_TMS_ENTERPRISE_MESSAGE,
-    emailSubject: "ZAFTYS Domestic TMS Enterprise ($399/mo or Custom)",
+    emailSubject: "ZAFTYS Domestic TMS Enterprise (From $399/mo)",
     emailBody:
       "Hi ZAFTYS Team,\n\nI want to activate or scope ZAFTYS Domestic TMS Enterprise ($399/mo or custom).\n\nName:\nCompany:\nBranches / Fleet size:\nRequired ERP / API integrations:\n",
     secondaryLink: { label: "Explore ERP & Logistics APIs →", to: paths.technology.apis },
@@ -204,10 +204,10 @@ const internationalTiers: readonly TierDef[] = [
   },
   {
     id: "enterprise",
-    badge: "Global 3PLs & Enterprises · Starts 25 Seats",
+    badge: "Global 3PLs & Enterprises · Starts at 25 Seats",
     name: "International Enterprise",
     price: "$649",
-    unit: "/ month · or Custom",
+    unit: "/ month (from)",
     subtitle:
       "Global multimodal control tower with Autonomous NAN-C AgentFleet, SAP/Oracle/NetSuite connectors & External MCP Server.",
     quotas: [
@@ -226,7 +226,7 @@ const internationalTiers: readonly TierDef[] = [
     ],
     whatsappLabel: "WhatsApp EXIM Enterprise ($649)",
     whatsappMessage: WHATSAPP_TMS_ENTERPRISE_MESSAGE,
-    emailSubject: "ZAFTYS International EXIM Enterprise ($649/mo or Custom)",
+    emailSubject: "ZAFTYS International EXIM Enterprise (From $649/mo)",
     emailBody:
       "Hi ZAFTYS Team,\n\nI want to activate or scope ZAFTYS International EXIM Enterprise ($649/mo or custom).\n\nName:\nCompany:\nCountries / Branches:\nRequired ERP / Customs / API integrations:\n",
     secondaryLink: { label: "Explore Logistics APIs & MCP →", to: paths.technology.apis },
@@ -268,6 +268,11 @@ const pricingFaqs = [
     question: "Are there any per-trip or per-shipment commissions?",
     answer:
       "Zero. Whether you run Domestic FTL/PTL or International Ocean/Air/Rail EXIM, ZAFTYS charges 0% per-trip and 0% per-shipment commissions across every tier. TranZfort (our India load & truck marketplace) is also always free at $0 and 0% commission forever.",
+  },
+  {
+    question: "How are Indian customers billed? Do I get a GST invoice?",
+    answer:
+      "Plan rates are published in USD per month so Domestic and International tiers stay consistent. For Indian businesses, applicable GST, invoicing currency, and accepted payment methods are confirmed with your team during workspace activation before any charge is issued. Monthly plans can be adjusted on the next billing cycle.",
   },
 ] as const;
 
@@ -314,7 +319,10 @@ export default function Pricing() {
           </p>
 
           {/* Section anchors (both regions are always visible below; no hidden tabs) */}
-          <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-white/15 bg-white/5 p-1.5">
+          <p className="mt-7 text-xs font-semibold uppercase tracking-wider text-gray-300">
+            Choose your track
+          </p>
+          <div className="mt-2 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-white/15 bg-white/5 p-1.5">
             <a
               href="#domestic-pricing"
               className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-sm"
