@@ -287,9 +287,9 @@ export function MarketReportLayout({ report }: MarketReportLayoutProps) {
       <div className="border-b border-border/60 bg-surface/60 py-4 md:py-5">
         <div className="container mx-auto container-padding">
           <div className="mx-auto hidden max-w-5xl lg:block">
-            <SmartAdSlot slotId="post_answer" className="my-0" />
+            <SmartAdSlot slotId="post_answer" context="reports" className="my-0" />
           </div>
-          <MobileHorizontalAdCarousel className="my-0" />
+          <MobileHorizontalAdCarousel context="reports" className="my-0" />
         </div>
       </div>
 
@@ -389,7 +389,7 @@ export function MarketReportLayout({ report }: MarketReportLayoutProps) {
 
           {/* In-flow mid-report horizontal ad */}
           <div className="my-10 hidden lg:block">
-            <SmartAdSlot slotId="mid_card" className="my-0" />
+            <SmartAdSlot slotId="mid_card" context="reports" className="my-0" />
           </div>
 
           <Tabs defaultValue="overview" className="w-full">
@@ -538,7 +538,7 @@ export function MarketReportLayout({ report }: MarketReportLayoutProps) {
 
             <aside className="hidden xl:block">
               <StickyAdFirstRail>
-                <SidebarAdStack />
+                <SidebarAdStack context="reports" />
               </StickyAdFirstRail>
             </aside>
           </div>

@@ -4,4 +4,26 @@ Disallow: /login
 Disallow: /api/
 Disallow: /reports/*/read
 
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://zaftys.com/sitemap_index.xml
 Sitemap: https://zaftys.com/sitemap.xml

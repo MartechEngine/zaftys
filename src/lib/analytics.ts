@@ -143,7 +143,7 @@ export function initAnalytics(): void {
     loadVendors();
   };
 
-  // GA may already be in <head> via vite inject — ensure stub only; do not skip Clarity load.
+  // GA may already be in <head> via vite inject, ensure stub only; do not skip Clarity load.
   if (gaMeasurementId() && window.__ZAFTS_GA_ID__) {
     ensureGtag();
   }

@@ -25,6 +25,7 @@ DirectorySlash Off
   RewriteRule ^sitemap(?:_index|-[a-z]+)?\.xml$ - [L]
   RewriteRule ^sitemap\.php$ - [L]
   RewriteRule ^robots\.txt$ - [L]
+  RewriteRule ^llms(?:-full)?\.txt$ - [L]
   RewriteRule ^ads\.txt$ - [L]
   RewriteRule ^og-image\.png$ - [L]
   RewriteRule ^favicon\.ico$ - [L]

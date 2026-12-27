@@ -37,7 +37,7 @@ const OFFICIAL_REGISTRIES: Record<
     name: "FMCSA SAFER Company Snapshot (Official US DOT)",
     url: "https://safer.fmcsa.dot.gov/CompanySnapshot.aspx",
     guidance:
-      "Check Operating Status = AUTHORIZED FOR PROPERTY & Out-of-Service = None on SAFER, then verify active BIPD/BMC-91/91X insurance or $75k BMC-84/85 broker bond on FMCSA Licensing & Insurance (https://li-public.fmcsa.dot.gov). Call the phone listed directly on SAFER—not only an email signature.",
+      "Check Operating Status = AUTHORIZED FOR PROPERTY & Out-of-Service = None on SAFER, then verify active BIPD/BMC-91/91X insurance or $75k BMC-84/85 broker bond on FMCSA Licensing & Insurance (https://li-public.fmcsa.dot.gov). Call the phone listed directly on SAFER, not only an email signature.",
     insuranceLabel: "Active BIPD liability (BMC-91/91X) or $75k BMC-84/85 broker bond + BOC-3 verified on FMCSA L&I",
   },
   Canada: {
@@ -113,10 +113,10 @@ export default function BrokerCarrierVerification() {
 
     const redFlags: string[] = [];
     if (state.remittanceChangedRecently) {
-      redFlags.push("Recent bank / factoring / remittance change flagged — verify by independent callback before releasing payment or load.");
+      redFlags.push("Recent bank / factoring / remittance change flagged, verify by independent callback before releasing payment or load.");
     }
     if (usesFreeWebmail && !state.checkedCallbackOnOfficialNumber) {
-      redFlags.push(`Contact uses free webmail (${emailDomain}) — double-check identity via the official registry phone number.`);
+      redFlags.push(`Contact uses free webmail (${emailDomain}), double-check identity via the official registry phone number.`);
     }
 
     const pendingChecks: string[] = [];
@@ -131,7 +131,7 @@ export default function BrokerCarrierVerification() {
 
     const status =
       redFlags.length > 0
-        ? "Red Flag — Hold Dispatch & Verify"
+        ? "Red Flag, Hold Dispatch & Verify"
         : pendingChecks.length === 0
           ? "Manual Review Checklist Complete"
           : "Verification In Progress";
@@ -143,12 +143,12 @@ export default function BrokerCarrierVerification() {
     `ZAFTYS Broker & Carrier Verification Log`,
     `Status: ${audit.status}`,
     `Region: ${state.region} | Role: ${state.counterpartyRole}`,
-    `Entity: ${state.legalName || "—"} | Authority/ID: ${state.authorityNumber || "—"}`,
-    `Contact: ${state.contactEmail || "—"} | ${state.contactPhone || "—"}`,
+    `Entity: ${state.legalName || "-"} | Authority/ID: ${state.authorityNumber || "-"}`,
+    `Contact: ${state.contactEmail || "-"} | ${state.contactPhone || "-"}`,
     `Official Registry Checked: ${registry.name}`,
     `Red Flags: ${audit.redFlags.length ? audit.redFlags.join(" ; ") : "None flagged"}`,
     `Pending Checks: ${audit.pendingChecks.length ? audit.pendingChecks.join(" ; ") : "All required fields & 5 checks complete"}`,
-    `Note: Manual compliance checklist only — ZAFTYS does not issue live authority or credit ratings.`,
+    `Note: Manual compliance checklist only, ZAFTYS does not issue live authority or credit ratings.`,
   ].join("\n");
 
   const handleDownloadPdf = async () => {
@@ -165,10 +165,10 @@ export default function BrokerCarrierVerification() {
           rows: [
             ["Region", state.region],
             ["Role", state.counterpartyRole],
-            ["Legal Name", state.legalName || "—"],
-            ["USDOT / MC / Operator ID", state.authorityNumber || "—"],
-            ["Contact Email", state.contactEmail || "—"],
-            ["Contact Phone", state.contactPhone || "—"],
+            ["Legal Name", state.legalName || "-"],
+            ["USDOT / MC / Operator ID", state.authorityNumber || "-"],
+            ["Contact Email", state.contactEmail || "-"],
+            ["Contact Phone", state.contactPhone || "-"],
           ],
         },
         {
@@ -189,7 +189,7 @@ export default function BrokerCarrierVerification() {
           rows: [
             ["Audit Status", audit.status],
             ["Active Red Flags", audit.redFlags.length ? audit.redFlags.join(" | ") : "None"],
-            ["Notes", state.reviewerNotes || "—"],
+            ["Notes", state.reviewerNotes || "-"],
             ["Audit Timestamp (UTC)", new Date().toISOString()],
           ],
         },
@@ -230,7 +230,7 @@ export default function BrokerCarrierVerification() {
         },
         {
           question: "Why does it flag free webmail domains like Gmail?",
-          answer: "Many legitimate small owner-operators use Gmail, so it is not an automatic disqualification—but it means you should always verify identity by calling the phone number listed on the official government registry.",
+          answer: "Many legitimate small owner-operators use Gmail, so it is not an automatic disqualification, but it means you should always verify identity by calling the phone number listed on the official government registry.",
         },
       ]}
       relatedLinks={[

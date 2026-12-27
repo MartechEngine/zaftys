@@ -72,8 +72,12 @@ export const fleetManagementLeafCopy: IntelligenceLeafCopy = {
         body: "Insurance, fitness, and permit windows surfaced before the gate rejects the truck.",
       },
       {
-        title: "Maintenance scheduling",
-        body: "Service reminders tied to the fleet you actually run, not a generic calendar silo.",
+        title: "Maintenance & tyre CPK",
+        body: "Service reminders, tyre lifecycle cost-per-km (CPK), and breakdown logs tied directly to the fleet you operate.",
+      },
+      {
+        title: "Free Driver Hiring desk",
+        body: "Post commercial driver vacancies from TMS (/network/jobs) directly to verified drivers signing up free on TranZfort with no truck or RC required.",
       },
       {
         title: "Dispatch linkage",
@@ -88,7 +92,7 @@ export const fleetManagementLeafCopy: IntelligenceLeafCopy = {
   visual: {
     eyebrow: "Product",
     h2: "Dispatch and fleet on the same stack",
-    lead: "The Amravati desk assigns from records that live next to the trip lifecycle at app.zaftys.com.",
+    lead: "The dispatch desk assigns from records that live next to the trip lifecycle at app.zaftys.com.",
     primary: {
       src: "/images/tms/2026-dispatch-board.webp",
       alt: "ZAFTYS TMS Dispatch board with backlog and vehicle assignment",
@@ -240,6 +244,10 @@ export const trackingLeafCopy: IntelligenceLeafCopy = {
         body: "Delay and deviation surfaced for dispatch and customer teams from the operational spine.",
       },
       {
+        title: "Journey replay & shift handoff",
+        body: "Review historical route timelines, gate dwell, and structured shift handoff notes across 24/7 dispatch desks.",
+      },
+      {
         title: "Driver mobile updates",
         body: "Status and delivery capture on the road so the desk is not rebuilding the story from memory.",
       },
@@ -248,7 +256,7 @@ export const trackingLeafCopy: IntelligenceLeafCopy = {
   visual: {
     eyebrow: "Product",
     h2: "Live Map and Shipments",
-    lead: "The same screens the Amravati desk uses on contracted moves at app.zaftys.com.",
+    lead: "The same screens our central dispatch desk uses on contracted moves at app.zaftys.com.",
     primary: {
       src: "/images/tms/2026-live-map.webp",
       alt: "ZAFTYS TMS Live Map with real-time GPS tracking",
@@ -381,7 +389,11 @@ export const logisticsApisLeafCopy: IntelligenceLeafCopy = {
     items: [
       {
         title: "Trip data for downstream systems",
-        body: "Operational records available for integration where your commercial stack needs the movement.",
+        body: "322 RBAC-guarded API endpoints and HMAC-signed webhooks connecting trips, fleets, and documents to your ERP/WMS.",
+      },
+      {
+        title: "Tally & ERP loopback sync",
+        body: "Export clean GST, GSTR-2B, TDS 194C/393, and double-entry ledger batches straight into Tally Prime, Zoho Books, Odoo, SAP B1, and NetSuite.",
       },
       {
         title: "Status events where supported",

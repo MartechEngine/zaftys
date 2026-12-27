@@ -52,7 +52,7 @@ export const logisticsHubCopy = {
       "Owned fleet first on corridors we run every week; verified TranZfort partners when surge exceeds what we own that day - always labeled",
       "Dispatch, trip status, and close-out on ZAFTYS TMS for contracted movements",
       "GST-compliant invoicing on trips contracted through ZAFTYS - not informal cash settlement",
-      "One Amravati desk for indent, allotment follow-through, and delivery documentation",
+      "One central dispatch desk for indent, allotment follow-through, and delivery documentation",
     ],
     outcomes: [
       "A named operator on the trip, not a middleman who stops answering after booking",

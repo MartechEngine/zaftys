@@ -20,7 +20,7 @@ export const intelligenceHubCopy = {
     eyebrow: "What it is",
     h2: "A decision layer for industrial freight desks",
     lead:
-      "Peers sell control towers, lane benchmarking, and predictive ETAs. We build the same class of tools around data from ZAFTYS TMS and the Amravati desk, so analytics match plant windows, GST trips, and Own vs Network labeling.",
+      "Peers sell control towers, lane benchmarking, and predictive ETAs. We build the same class of tools around data from ZAFTYS TMS and our central dispatch desk, so analytics match plant windows, GST trips, and Own vs Network labeling.",
     pillars: [
       {
         title: "Operations analytics",
@@ -85,7 +85,7 @@ export const intelligenceHubCopy = {
         "Shipment list and status aligned to the trip lifecycle",
         "Live map for active contracted moves",
         "Exception queues instead of scattered WhatsApp threads",
-        "Same system the Amravati desk uses on company trips",
+        "Same system our central dispatch desk uses on company trips",
       ],
       image: "/images/tms/2026-shipments-lifecycle.webp",
       imageAlt: "ZAFTYS TMS Shipments screen with live load status",
@@ -120,7 +120,7 @@ export const intelligenceHubCopy = {
         "Ops-informed framing, not generic SEO summaries",
         "Also linked from blog deep research on plant TAT, ePOD, and FTL",
       ],
-      image: "/images/reports/global-logistics-market-2027-2036-preview.png",
+      image: "/images/reports/global-logistics-market-2027-2036-preview.webp",
       imageAlt: "ZAFTYS Analytics market report cover preview",
       cta: { label: "Browse market reports", path: paths.reports },
       secondaryCta: { label: "Market intelligence page", path: paths.intelligence.marketIntelligence },

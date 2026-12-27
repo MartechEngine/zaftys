@@ -391,7 +391,7 @@ export function auditInvoicePacket(params: {
 
   const warnings: string[] = [];
   if (agreedTotal <= 0 && billed <= 0) {
-    warnings.push("Agreed rate and billed invoice total are both zero — enter invoice amounts.");
+    warnings.push("Agreed rate and billed invoice total are both zero, enter invoice amounts.");
   }
   if (!params.hasLoadReference) warnings.push("Missing load / PO reference number on packet.");
   if (!params.hasRateCon) warnings.push("Signed Rate Confirmation is missing.");
@@ -409,7 +409,7 @@ export function auditInvoicePacket(params: {
 
   const dueDateIso = calculateInvoiceDueDate(params.deliveryDateIso, params.netPaymentDays);
   if (!params.deliveryDateIso) {
-    warnings.push("Delivery / POD date is blank — payment due date cannot be computed.");
+    warnings.push("Delivery / POD date is blank, payment due date cannot be computed.");
   } else if (!dueDateIso) {
     warnings.push("Delivery / POD date is invalid.");
   }

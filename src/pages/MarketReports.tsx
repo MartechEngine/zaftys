@@ -77,9 +77,9 @@ const MarketReports = () => {
       <div className="border-b border-border/60 bg-surface/60 py-4 md:py-5">
         <div className="container mx-auto container-padding">
           <div className="mx-auto hidden max-w-5xl lg:block">
-            <SmartAdSlot slotId="post_answer" className="my-0" />
+            <SmartAdSlot slotId="post_answer" context="reports" className="my-0" />
           </div>
-          <MobileHorizontalAdCarousel className="my-0" />
+          <MobileHorizontalAdCarousel context="reports" className="my-0" />
         </div>
       </div>
 
@@ -196,7 +196,7 @@ const MarketReports = () => {
                             </Link>
                           </Button>
                           <Button asChild variant="outline-brand">
-                            <Link to={`/reports/${report.slug}/read`}>
+                            <Link to={`/reports/${report.slug}/read`} rel="nofollow">
                               <BookOpen className="mr-2" size={15} /> Read PDF online
                             </Link>
                           </Button>
@@ -209,7 +209,7 @@ const MarketReports = () => {
 
               {/* In-flow mid horizontal ad banner */}
               <div className="mt-10 hidden lg:block">
-                <SmartAdSlot slotId="mid_card" className="my-0" />
+                <SmartAdSlot slotId="mid_card" context="reports" className="my-0" />
               </div>
 
               {/* Cross-navigation utility strip */}
@@ -267,7 +267,7 @@ const MarketReports = () => {
 
             <aside className="hidden xl:block">
               <StickyAdFirstRail>
-                <SidebarAdStack />
+                <SidebarAdStack context="reports" />
               </StickyAdFirstRail>
             </aside>
           </div>

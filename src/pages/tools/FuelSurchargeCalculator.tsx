@@ -179,7 +179,7 @@ export default function FuelSurchargeCalculator() {
       seoTitle="Free Trucking Fuel Surcharge (FSC) Calculator | ZAFTYS"
       seoDescription="Calculate contract fuel surcharges (FSC) by price delta per mile/km, table band, or percentage with dated diesel benchmark disclosure."
       h1="Contract Fuel Surcharge (FSC) Calculator"
-      subtitle="Calculate trip fuel surcharges across US MPG, Imperial MPG, km/L, and L/100km using your actual contract method—100% browser-local."
+      subtitle="Calculate trip fuel surcharges across US MPG, Imperial MPG, km/L, and L/100km using your actual contract method, 100% browser-local."
       unitSystem={state.unitSystem}
       onUnitSystemChange={(u) =>
         setState((p) => {

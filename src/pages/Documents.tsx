@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import SEO from "@/components/SEO";
+import { PageHero } from "@/components/PageHero";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,6 +22,7 @@ import { WHATSAPP_TMS_FREE_VERIFY_MESSAGE } from "@/lib/constants";
 import { pageSeo } from "@/lib/page-seo";
 import { paths } from "@/lib/site-paths";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import heroResources from "@/assets/hero-resources.webp";
 
 const documentLifecycle = [
   {
@@ -143,56 +145,64 @@ export default function Documents() {
         ]}
       />
 
-      {/* Hero */}
-      <section className="bg-navy pt-32 pb-16 text-white md:pt-40 md:pb-24">
-        <div className="container mx-auto container-padding max-w-6xl">
-          <div className="grid items-center gap-10 lg:grid-cols-2">
-            <div>
-              <Badge variant="outline" className="mb-4 border-cyan/40 text-cyan">
-                Documents &amp; Trade Print Studio · Included in $0 Solo TMS
-              </Badge>
-              <h1 className="font-heading text-3xl font-bold leading-tight md:text-5xl">
-                A4, Thermal &amp; 3-Copy Bilty / LR software tied directly to your trips.
-              </h1>
-              <p className="mt-5 text-base leading-relaxed text-slate-300 md:text-lg">
-                Stop losing 30–45 days chasing paper PODs or re-typing handwritten biltys into GST invoices. Issue branded branch-wise LRs inside ZAFTYS TMS with NAN-C POD OCR, or create an instant printable PDF free without logging in.
-              </p>
+      <PageHero
+        badge="Documents & Trade Print Studio · Included in $0 Solo"
+        title="A4, Thermal & 3-Copy Bilty / LR software tied directly to your trips."
+        description="Stop losing 30 to 45 days chasing paper PODs or re-typing handwritten biltys into GST invoices. Issue branded branch-wise LRs inside ZAFTYS TMS with NAN-C POD OCR, or create an instant printable PDF free without logging in."
+        imageSrc={heroResources}
+        imageAlt="ZAFTYS Documents and LR/Bilty Print Studio logistics operations"
+      >
+        <div className="flex flex-wrap gap-3">
+          <Button asChild variant="accent" size="lg" className="font-semibold">
+            <Link to={paths.tools.lrBiltyGenerator}>
+              Try Free LR / Bilty Maker <ArrowRight size={16} className="ml-2" />
+            </Link>
+          </Button>
+          <WhatsAppButton
+            label="WhatsApp to Verify Print Studio"
+            message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
+            placement="documents-hero"
+            intent="tms_free_verify"
+            className="font-semibold"
+          />
+        </div>
+      </PageHero>
 
-              <div className="mt-5 flex flex-wrap gap-2">
-                {["A4 · 2-Up A5 · Thermal", "Branch LR Series", "CGST Rule 54 · 5% RCM / 18% FCM", "NAN-C POD OCR"].map(
-                  (chip) => (
-                    <span
-                      key={chip}
-                      className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-semibold text-white/90"
-                    >
-                      {chip}
-                    </span>
-                  ),
-                )}
-              </div>
+      <div className="border-b border-border bg-white py-3.5">
+        <div className="container mx-auto container-padding flex max-w-6xl flex-wrap gap-2">
+          {["A4 · 2-Up A5 · Thermal", "Branch LR Series", "CGST Rule 54 · 5% RCM / 18% FCM", "NAN-C POD OCR"].map(
+            (chip) => (
+              <span
+                key={chip}
+                className="rounded-md border border-border bg-slate-50 px-2.5 py-1 text-xs font-semibold text-navy"
+              >
+                {chip}
+              </span>
+            ),
+          )}
+        </div>
+      </div>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button asChild variant="accent" size="lg" className="font-semibold">
-                  <Link to={paths.tools.lrBiltyGenerator}>
-                    Try Free LR / Bilty Maker (No Login) <ArrowRight size={16} className="ml-2" />
-                  </Link>
-                </Button>
-                <WhatsAppButton
-                  label="WhatsApp to Verify Print Studio (Free 1-User)"
-                  message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
-                  placement="documents-hero"
-                  intent="tms_free_verify"
-                  className="font-semibold"
-                />
-              </div>
-            </div>
-            <IntelligenceProductShot
-              src="/images/tms/2026-print-studio.webp"
-              videoSrc="/media/tms-print-studio.webm"
-              alt="ZAFTYS Print Studio live LR preview with templates and branding controls"
-              caption="Print Studio · live A4/Thermal LR & Bilty preview in ZAFTYS TMS"
-            />
+      {/* Live Print Studio Walkthrough */}
+      <section className="section-padding border-b border-border bg-slate-50">
+        <div className="container mx-auto container-padding max-w-5xl">
+          <div className="mb-8 text-center">
+            <p className="text-xs font-bold uppercase tracking-widest text-primary">
+              Inside ZAFTYS TMS
+            </p>
+            <h2 className="mt-2 font-heading text-2xl font-bold text-navy md:text-3xl">
+              Live Print Studio Preview: Templates, Branding &amp; 3-Copy LRs
+            </h2>
+            <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+              Preview branded Consignor, Consignee, Driver/POD, and Office copies across A4, 2-up A5, thermal 80mm, and dot-matrix formats before printing.
+            </p>
           </div>
+          <IntelligenceProductShot
+            src="/images/tms/2026-print-studio.webp"
+            videoSrc="/media/tms-print-studio.webm"
+            alt="ZAFTYS Print Studio live LR preview with templates and branding controls"
+            caption="Print Studio · live A4/Thermal LR & Bilty preview in ZAFTYS TMS"
+          />
         </div>
       </section>
 
@@ -250,6 +260,39 @@ export default function Documents() {
             ))}
           </div>
 
+          <div className="mt-10 rounded-2xl border border-border bg-white p-6 shadow-sm">
+            <p className="text-xs font-bold uppercase tracking-widest text-primary">
+              Verified Print Engine Specification
+            </p>
+            <h2 className="mt-1 font-heading text-xl font-bold text-navy">
+              5 Domestic Document Kinds × 7 Paper Sizes (+ Offline Doc-Series Leasing)
+            </h2>
+            <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
+              What formats and compliance rules does ZAFTYS Print Studio support? Generate 5 domestic kinds (LR, Bilty, Broker Slip, Memo, Challan) plus EXIM Commercial Invoices and Packing Lists across 7 paper sizes in 1 to 4 labeled copies, with 3 zero-AGPL templates (Classic, Modern, Compact), 4 color accents, and offline branch doc-series leasing.
+            </p>
+            <div className="mt-5 grid gap-4 md:grid-cols-2">
+              <div className="rounded-xl border border-border bg-surface/60 p-4">
+                <h3 className="font-heading text-sm font-bold text-navy">Document Kinds</h3>
+                <ul className="mt-2 flex flex-wrap gap-2 text-xs font-medium text-navy/85">
+                  {["Lorry Receipt (LR)", "Bilty", "Broker Slip", "Memo", "Challan", "Commercial Invoice", "Packing List"].map((d) => (
+                    <li key={d} className="rounded-md border border-border bg-white px-2.5 py-1">{d}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-xl border border-border bg-surface/60 p-4">
+                <h3 className="font-heading text-sm font-bold text-navy">Supported Paper Sizes (7)</h3>
+                <ul className="mt-2 flex flex-wrap gap-2 text-xs font-medium text-navy/85">
+                  {["A5 Landscape", "A5 Portrait", "A4 Portrait", "A4 2-Up (Cut Line)", "US Letter", "80mm Thermal", "Dot-Matrix A5"].map((s) => (
+                    <li key={s} className="rounded-md border border-border bg-white px-2.5 py-1">{s}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <p className="mt-4 text-xs text-muted-foreground">
+              Tax &amp; OCR rigor: Integer-paise GTA GST (SAC 996511, RCM 5% / FCM 5·12·18%, GSTR-1 Table 4/8 CSV), TDS § 194C / 194C(6) / 206AA, and 3-stage &ldquo;No LLM Math&rdquo; NAN-C OCR with Null Escape Hatch on blurry scans. Windows Desktop App (Tauri v2) keeps printing live offline.
+            </p>
+          </div>
+
           <div className="mt-12 overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
             <div className="overflow-x-auto p-6">
               <h2 className="mb-4 font-heading text-xl font-bold text-navy">
@@ -269,8 +312,8 @@ export default function Documents() {
                     ["Print Formats", "3-Copy A4, 2-Up Half-A4 PDF & PNG", "A4, 2-Up A5 & Thermal + custom company templates"],
                     ["Branch LR Number Series", "Local browser +1 increment", "Automated branch-wise sequential series & audit log"],
                     ["Offline Counter Printing", "Browser-local", "Offline-resilient Windows/Mac Desktop App"],
-                    ["Party Ledger, ePOD & GST Billing", "—", "1-click LR-to-Invoice, 5% RCM / 18% FCM & Tally export"],
-                    ["NAN-C Bilty / BL / POD OCR", "—", "Unlimited free local NAN-C ($0 Solo) + Managed Cloud AI & BYOK on Team"],
+                    ["Party Ledger, ePOD & GST Billing", ", ", "1-click LR-to-Invoice, 5% RCM / 18% FCM & Tally export"],
+                    ["NAN-C Bilty / BL / POD OCR", ", ", "Unlimited free local NAN-C ($0 Solo) + Managed Cloud AI & BYOK on Team"],
                   ].map(([cap, freeVal, tmsVal]) => (
                     <tr key={cap}>
                       <td className="py-3 pr-4 font-medium text-navy">{cap}</td>
@@ -399,7 +442,7 @@ export default function Documents() {
             Ready to retire handwritten bilty books?
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-gray-300 md:text-base">
-            Book a 15-minute live Print Studio demo with our Amravati desk, or print your first digital LR free right now.
+            Book a 15-minute live Print Studio demo with our pan-India dispatch desk, or print your first digital LR free right now.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Button asChild variant="accent" size="lg" className="font-semibold">

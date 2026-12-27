@@ -318,7 +318,7 @@ const LandedCostLclFclCalculator = () => {
         <div className="rounded-xl border border-sky-400/30 bg-slate-950/75 p-4 sm:p-5 space-y-4">
           {calc.savingsVsLcl > 0.01 && calc.bestOption.name !== "Ocean LCL" ? (
             <div className="rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-3.5 py-2.5 text-xs font-semibold text-emerald-200">
-              Recommended: {calc.bestOption.name} — saves {sym}{round2(calc.savingsVsLcl).toLocaleString()} compared to Ocean LCL{calc.fits20ft ? ` (20ft Break-Even is ${round2(calc.breakEvenCbm)} W/M)` : ""}.
+              Recommended: {calc.bestOption.name}, saves {sym}{round2(calc.savingsVsLcl).toLocaleString()} compared to Ocean LCL{calc.fits20ft ? ` (20ft Break-Even is ${round2(calc.breakEvenCbm)} W/M)` : ""}.
             </div>
           ) : (
             <div className="rounded-lg border border-sky-400/30 bg-sky-500/10 px-3.5 py-2.5 text-xs text-sky-200">

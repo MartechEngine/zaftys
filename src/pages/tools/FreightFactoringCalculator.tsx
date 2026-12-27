@@ -152,7 +152,7 @@ export default function FreightFactoringCalculator() {
         },
         {
           question: "Why calculate Effective APR on the immediate advance?",
-          answer: "Because you do not get to use the fee or the held reserve on day one—dividing the fee by actual cash advanced reflects the true financing cost.",
+          answer: "Because you do not get to use the fee or the held reserve on day one, dividing the fee by actual cash advanced reflects the true financing cost.",
         },
       ]}
       relatedLinks={[
@@ -373,7 +373,7 @@ export default function FreightFactoringCalculator() {
         </div>
 
         <p className="text-xs text-slate-400">
-          Illustrative financing comparison only — check contracts for monthly volume minimums, aging tiers, and chargeback rules.
+          Illustrative financing comparison only, check contracts for monthly volume minimums, aging tiers, and chargeback rules.
         </p>
 
         <ToolActionBar

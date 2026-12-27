@@ -34,10 +34,12 @@ import { subscribeNewsletter } from "@/lib/newsletter";
 import { SUBSCRIBERS_EMAIL } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
-type BlogFilter = "all" | "deep-research" | BlogCategory;
+type BlogFilter = "all" | "india" | "global" | "deep-research" | BlogCategory;
 
 const categoryFilters: Array<{ key: BlogFilter; label: string }> = [
   { key: "all", label: "All" },
+  { key: "india", label: "India Domestic" },
+  { key: "global", label: "Global EXIM & US" },
   { key: "deep-research", label: "Deep research" },
   { key: "operations", label: "Operations" },
   { key: "industries", label: "Industries" },
@@ -46,6 +48,10 @@ const categoryFilters: Array<{ key: BlogFilter; label: string }> = [
 
 function isDeepResearch(post: BlogPost): boolean {
   return post.template === "deep-research";
+}
+
+function isGlobalPost(post: BlogPost): boolean {
+  return post.locale === "en_US";
 }
 
 const Blog = () => {
@@ -57,6 +63,8 @@ const Blog = () => {
 
   const filtered = useMemo(() => {
     if (filter === "all") return posts;
+    if (filter === "india") return posts.filter((p) => !isGlobalPost(p));
+    if (filter === "global") return posts.filter(isGlobalPost);
     if (filter === "deep-research") return posts.filter(isDeepResearch);
     return posts.filter((p) => p.category === filter);
   }, [filter, posts]);

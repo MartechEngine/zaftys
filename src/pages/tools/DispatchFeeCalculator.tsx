@@ -131,7 +131,7 @@ export default function DispatchFeeCalculator() {
         {
           heading: "When Percentage Dispatch Stops Making Sense",
           paragraphs: [
-            "A 7%–10% dispatch fee feels small on a single truck, but scales directly with gross revenue—not profit. Once a fleet reaches 2–4 active trucks, a flat weekly fee or an in-house dispatcher using a flat-fee TMS often costs thousands less per year.",
+            "A 7%–10% dispatch fee feels small on a single truck, but scales directly with gross revenue, not profit. Once a fleet reaches 2–4 active trucks, a flat weekly fee or an in-house dispatcher using a flat-fee TMS often costs thousands less per year.",
             "The break-even rate uplift formula (fee % / (1 − fee %)) shows the exact percentage increase in freight rates a percentage dispatcher must negotiate just for you to break even on their fee.",
           ],
         },

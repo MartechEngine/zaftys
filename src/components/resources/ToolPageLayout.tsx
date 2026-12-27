@@ -15,6 +15,7 @@ import { trackEvent } from "@/lib/analytics";
 import { freeToolsCatalog } from "@/lib/free-tools-catalog";
 import { defaultToolTheme, toolThemeBySlug } from "@/lib/tools/tool-themes";
 import { paths } from "@/lib/site-paths";
+import type { AdContext } from "@/lib/ad-slots-config";
 
 export type ToolGuideSection = {
   heading: string;
@@ -116,6 +117,11 @@ export function ToolPageLayout({
     steps: guideSections,
   });
   const isGlobal = locale === "en_US";
+  const adContext: AdContext = isGlobal
+    ? "global_exim"
+    : /lr-bilty|gst|tds|eway|invoice|packing|challan|rcm/.test(slug.toLowerCase())
+      ? "compliance_docs"
+      : "default";
 
   return (
     <div className="min-h-screen bg-surface pt-20 md:pt-24 print:min-h-0 print:bg-white print:pt-0">
@@ -252,33 +258,66 @@ export function ToolPageLayout({
                 {children}
               </div>
 
-              {/* Clean Zaftys Navy Conversion Deck (Light Page Chrome) */}
-              <div className="mt-7 flex flex-col justify-between gap-4 rounded-2xl border border-[#1d345c] bg-gradient-to-r from-[#0d1e3a] to-[#1a335e] p-5 text-white shadow-md md:flex-row md:items-center md:p-6 print:hidden">
-                <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/20 text-accent-light">
-                    <Sparkles size={18} />
+              {/* Clean Zaftys Navy 4-Pillar Conversion Deck (Light Page Chrome) */}
+              <div className="mt-7 rounded-2xl border border-[#1d345c] bg-gradient-to-r from-[#0d1e3a] to-[#1a335e] p-5 text-white shadow-md md:p-6 print:hidden">
+                <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+                  <div className="flex items-start gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/20 text-accent-light">
+                      <Sparkles size={18} />
+                    </div>
+                    <p className="text-sm leading-relaxed text-slate-100">{conversionText}</p>
                   </div>
-                  <p className="text-sm leading-relaxed text-slate-100">{conversionText}</p>
+                  <Button asChild variant="accent" className="w-full sm:w-auto">
+                    <Link
+                      to={conversionCtaTo}
+                      onClick={() =>
+                        trackEvent("tool_result_cta_click", {
+                          tool_slug: slug,
+                          cta_target: conversionCtaTo,
+                        })
+                      }
+                      className="shrink-0"
+                    >
+                      {conversionCtaLabel} <ArrowRight size={15} className="ml-1.5" />
+                    </Link>
+                  </Button>
                 </div>
-                <Button asChild variant="accent" className="w-full sm:w-auto">
+                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/15 pt-3.5 text-xs text-slate-200">
+                  <span className="font-bold uppercase tracking-wider text-accent-light">Explore ZAFTYS:</span>
                   <Link
-                    to={conversionCtaTo}
-                    onClick={() =>
-                      trackEvent("tool_result_cta_click", {
-                        tool_slug: slug,
-                        cta_target: conversionCtaTo,
-                      })
-                    }
-                    className="shrink-0"
+                    to={paths.technology.tms}
+                    className="font-semibold text-white/90 hover:text-white hover:underline"
+                    onClick={() => trackEvent("tool_result_cta_click", { tool_slug: slug, cta_target: paths.technology.tms })}
                   >
-                    {conversionCtaLabel} <ArrowRight size={15} className="ml-1.5" />
+                    ZAFTYS TMS ($0 Solo)
                   </Link>
-                </Button>
+                  <Link
+                    to={paths.nanC}
+                    className="font-semibold text-white/90 hover:text-white hover:underline"
+                    onClick={() => trackEvent("tool_result_cta_click", { tool_slug: slug, cta_target: paths.nanC })}
+                  >
+                    NAN-C Local AI
+                  </Link>
+                  <Link
+                    to={paths.network.tranzfort}
+                    className="font-semibold text-white/90 hover:text-white hover:underline"
+                    onClick={() => trackEvent("tool_result_cta_click", { tool_slug: slug, cta_target: paths.network.tranzfort })}
+                  >
+                    TranZfort (0% Loads &amp; Driver Hiring)
+                  </Link>
+                  <Link
+                    to={paths.logistics.corridors}
+                    className="font-semibold text-white/90 hover:text-white hover:underline"
+                    onClick={() => trackEvent("tool_result_cta_click", { tool_slug: slug, cta_target: paths.logistics.corridors })}
+                  >
+                    40 Pan-India Corridors
+                  </Link>
+                </div>
               </div>
 
               {/* Zone B Slot 1 (Laptop & Desktop lg+): After-value leaderboard */}
               <div className="hidden lg:flex lg:justify-center print:hidden">
-                <SmartAdSlot slotId="post_answer" />
+                <SmartAdSlot slotId="post_answer" context={adContext} />
               </div>
 
               {/* Formula, Statutory Basis & Worked Indian Example (Light Editorial Card) */}
@@ -303,10 +342,10 @@ export function ToolPageLayout({
 
               {/* Zone B Slot 2: Laptop/Desktop mid-card; Mobile horizontal widget */}
               <div className="hidden lg:flex lg:justify-center print:hidden">
-                <SmartAdSlot slotId="mid_card" />
+                <SmartAdSlot slotId="mid_card" context={adContext} />
               </div>
               <div className="print:hidden">
-                <MobileHorizontalAdCarousel />
+                <MobileHorizontalAdCarousel context={adContext} />
               </div>
 
               {/* FAQ Section (Light Editorial Card) */}
@@ -373,7 +412,7 @@ export function ToolPageLayout({
             {/* Laptop & Desktop sticky sidebar (full-height grid track so .sticky-rail stays pinned) */}
             <aside className="hidden lg:block print:hidden">
               <StickyAdFirstRail>
-                <SidebarAdStack />
+                <SidebarAdStack context={adContext} />
                 <div className="rounded-xl border border-border bg-white px-4 py-4 shadow-sm">
                   <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500">
                     {isGlobal ? "Global EXIM Suite" : "Automate in TMS"}

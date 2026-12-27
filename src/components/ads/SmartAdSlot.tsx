@@ -1,12 +1,18 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { adSlotsConfig, type AdSlotId } from "@/lib/ad-slots-config";
+import {
+  adSlotsConfig,
+  getContextualHouseCreative,
+  type AdContext,
+  type AdSlotId,
+} from "@/lib/ad-slots-config";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 type SmartAdSlotProps = {
   slotId: AdSlotId;
+  context?: AdContext;
   className?: string;
   compact?: boolean;
   /** True on cloned infinite-loop carousel slides so crawlers/screen readers skip duplicates. */
@@ -48,6 +54,7 @@ const videoPhaseBySlot: Record<
  */
 export function SmartAdSlot({
   slotId,
+  context = "default",
   className,
   compact = false,
   decorative = false,
@@ -77,7 +84,10 @@ export function SmartAdSlot({
   }, []);
 
   const config = adSlotsConfig[slotId];
-  const creative = config.mode === "sponsor" && config.sponsor ? config.sponsor : config.house;
+  const creative =
+    config.mode === "sponsor" && config.sponsor
+      ? config.sponsor
+      : getContextualHouseCreative(slotId, context);
   const sidebar = isSidebarSlot(slotId) || compact;
   const useCardOnly = isSidebarSlot(slotId) && !className?.includes("min-h-[215px]");
   const useCardAspectVideo = useCardOnly || !isSmUp;
@@ -204,7 +214,7 @@ export function SmartAdSlot({
     const activePosterSrc = useCardAspectVideo ? media.posterCardSrc : media.posterWideSrc;
 
     const mediaNode =
-      media.kind === "video" ? (
+      media.kind === "video" && !decorative ? (
         <video
           ref={videoRef}
           key={activeVideoSrc}
@@ -217,6 +227,16 @@ export function SmartAdSlot({
           playsInline
           preload="none"
           aria-label={media.alt}
+          className="block h-full w-full object-cover"
+        />
+      ) : media.kind === "video" && decorative ? (
+        <img
+          src={activePosterSrc ?? media.cardSrc}
+          alt=""
+          width={useCardAspectVideo ? 720 : 1456}
+          height={useCardAspectVideo ? 540 : 200}
+          loading="lazy"
+          decoding="async"
           className="block h-full w-full object-cover"
         />
       ) : useCardOnly ? (
@@ -300,8 +320,63 @@ export function SmartAdSlot({
     );
   }
 
-  // Fallback clickable card when image/video asset is not yet added (no separate CTA button)
-  const fallbackContent = (
+  // Context-aware product card with crisp real UI screenshot (zero looping trucker video)
+  const isHorizontalContext = !sidebar && Boolean(creative.previewImg);
+  const fallbackContent = creative.previewImg ? (
+    isHorizontalContext ? (
+      <div className="grid items-center gap-4 sm:grid-cols-[minmax(0,1fr)_220px]">
+        <div className="space-y-1.5">
+          <span className="inline-block rounded border border-border bg-surface px-2 py-0.5 text-[10px] font-heading font-bold uppercase tracking-wider text-primary">
+            {label}
+          </span>
+          <h3 className="font-heading text-sm font-bold leading-snug text-navy md:text-base">
+            {creative.headline}
+          </h3>
+          <p className="text-xs leading-relaxed text-navy/75">{creative.body}</p>
+          <span className="inline-block pt-0.5 text-xs font-semibold text-primary">
+            {creative.ctaLabel} &rarr;
+          </span>
+        </div>
+        <div className="hidden overflow-hidden rounded-lg border border-border bg-slate-950 sm:block">
+          <img
+            src={creative.previewImg}
+            alt={creative.previewAlt ?? creative.headline}
+            width={640}
+            height={400}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[16/10] w-full bg-[#0c1220] object-contain"
+          />
+        </div>
+      </div>
+    ) : (
+      <div className="space-y-2.5">
+        <div className="overflow-hidden rounded-lg border border-border bg-slate-950">
+          <img
+            src={creative.previewImg}
+            alt={creative.previewAlt ?? creative.headline}
+            width={640}
+            height={400}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[16/10] w-full bg-[#0c1220] object-contain"
+          />
+        </div>
+        <div className="space-y-1">
+          <span className="inline-block rounded border border-border bg-surface px-2 py-0.5 text-[10px] font-heading font-bold uppercase tracking-wider text-primary">
+            {label}
+          </span>
+          <h3 className="font-heading text-sm font-bold leading-snug text-navy">
+            {creative.headline}
+          </h3>
+          <p className="text-xs leading-relaxed text-navy/75">{creative.body}</p>
+          <span className="inline-block pt-0.5 text-xs font-semibold text-primary">
+            {creative.ctaLabel} &rarr;
+          </span>
+        </div>
+      </div>
+    )
+  ) : (
     <div className="space-y-1.5">
       <span className="inline-block rounded border border-border bg-surface px-2 py-0.5 text-[10px] font-heading font-bold uppercase tracking-wider text-navy/75">
         {label}
@@ -347,7 +422,13 @@ export function SmartAdSlot({
  * 3-card vertical sidebar ad stack (Desktop xl+ only).
  * Compactly sized so all 3 cards fit cleanly on screen at the top of `.sticky-rail`.
  */
-export function SidebarAdStack({ className }: { className?: string }) {
+export function SidebarAdStack({
+  className,
+  context = "default",
+}: {
+  className?: string;
+  context?: AdContext;
+}) {
   const hasPaidSidebar = (["sidebar_1", "sidebar_2", "sidebar_3"] as const).some((id) => {
     const c = adSlotsConfig[id];
     return (
@@ -362,9 +443,9 @@ export function SidebarAdStack({ className }: { className?: string }) {
       aria-label={hasPaidSidebar ? "Sponsored sidebar placements" : "ZAFTYS product highlights"}
       className={cn("hidden lg:block space-y-3", className)}
     >
-      <SmartAdSlot slotId="sidebar_1" compact />
-      <SmartAdSlot slotId="sidebar_2" compact />
-      <SmartAdSlot slotId="sidebar_3" compact />
+      <SmartAdSlot slotId="sidebar_1" context={context} compact />
+      <SmartAdSlot slotId="sidebar_2" context={context} compact />
+      <SmartAdSlot slotId="sidebar_3" context={context} compact />
     </div>
   );
 }
@@ -439,9 +520,11 @@ const MOBILE_LOOP_SLIDES: readonly { key: string; slotId: AdSlotId }[] = [
 export function MobileHorizontalAdCarousel({
   className,
   visibility = "mobile",
+  context = "default",
 }: {
   className?: string;
   visibility?: "mobile" | "always";
+  context?: AdContext;
 }) {
   const count = MOBILE_CAROUSEL_SLOTS.length;
   const wrapperRef = useRef<HTMLElement>(null);
@@ -684,6 +767,7 @@ export function MobileHorizontalAdCarousel({
             >
               <SmartAdSlot
                 slotId={slotId}
+                context={context}
                 compact
                 decorative={isClone}
                 className="h-full min-h-[215px] sm:min-h-0"

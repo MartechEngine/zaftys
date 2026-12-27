@@ -303,7 +303,7 @@ const PackingListGenerator = () => {
       seoTitle="Free Export Packing List Generator PDF | ZAFTYS"
       seoDescription="Generate customs-ready Export Packing Lists with auto-calculated CBM, net & gross weights, shipping marks, and 1-click import from your Commercial Invoice."
       h1="Free Export Packing List Generator (Auto CBM & PDF)"
-      subtitle="Build clean customs Packing Lists with automatic row-by-row CBM and net/gross weight totals—100% browser-local with zero watermarks."
+      subtitle="Build clean customs Packing Lists with automatic row-by-row CBM and net/gross weight totals, 100% browser-local with zero watermarks."
       unitSystem={unitSystem}
       onUnitSystemChange={handleUnitChange}
       guideSections={[
@@ -438,7 +438,7 @@ const PackingListGenerator = () => {
                 </div>
                 {invalidWeight ? (
                   <p className="text-[11px] font-semibold text-amber-300">
-                    Warning: Gross weight ({r.grossWt}) is less than Net weight ({r.netWt}) — customs/SOLAS VGM will reject this.
+                    Warning: Gross weight ({r.grossWt}) is less than Net weight ({r.netWt}), customs/SOLAS VGM will reject this.
                   </p>
                 ) : null}
               </div>

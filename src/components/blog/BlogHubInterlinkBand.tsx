@@ -14,7 +14,7 @@ type InterlinkSet = {
  */
 const INTERLINK_BY_SLUG: Record<string, InterlinkSet> = {
   "32-feet-container-truck-dimensions-payload-sxl-mxl-guide": {
-    hub: { label: "TranZfort Free Load Board (₹0)", to: paths.network.tranzfort },
+    hub: { label: "TranZfort Free Load Board ($0)", to: paths.network.tranzfort },
     tool: { label: "32ft Container Load & CFT Calculator", to: paths.tools.container32ftCalculator },
     corridor: { label: "Pune ↔ Nagpur / Chandrapur Corridor", to: "/logistics/corridors/pune-nagpur-chandrapur" },
   },
@@ -69,7 +69,7 @@ const INTERLINK_BY_SLUG: Record<string, InterlinkSet> = {
     corridor: { label: "Mumbai ↔ Delhi-NCR Corridor", to: "/logistics/corridors/mumbai-hazira-delhi-ncr" },
   },
   "online-truck-load-marketplaces-india-freight-apps-guide": {
-    hub: { label: "TranZfort Free Load Board (₹0)", to: paths.network.tranzfort },
+    hub: { label: "TranZfort Free Load Board ($0)", to: paths.network.tranzfort },
     tool: { label: "Truck Trip Profit Calculator", to: paths.tools.tripProfitCalculator },
     corridor: { label: "Mundra Port EXIM Corridor", to: "/logistics/corridors/mundra-port-exim" },
   },
@@ -247,6 +247,56 @@ const INTERLINK_BY_SLUG: Record<string, InterlinkSet> = {
     hub: { label: "ZAFTYS Fleet Tracking & ULIP Visibility", to: paths.technology.tracking },
     tool: { label: "e-Way Bill Validity & Extension Calculator", to: paths.tools.ewayBillValidityCalculator },
     corridor: { label: "JNPT / Nhava Sheva Container Corridor", to: "/logistics/corridors/jnpt-nhava-sheva-container" },
+  },
+  "excel-tally-transport-management-vs-free-ai-tms": {
+    hub: { label: "ZAFTYS TMS vs Tally", to: paths.compare.vsTally },
+    tool: { label: "Free Online LR / Bilty PDF Maker", to: paths.tools.lrBiltyGenerator },
+    corridor: { label: "ZAFTYS TMS Pricing", to: paths.pricing },
+  },
+  "freight-broker-vs-forwarder-vs-3pl-nvocc-cha-guide": {
+    hub: { label: "International EXIM TMS", to: paths.eximTms },
+    tool: { label: "LCL vs FCL Landed Cost Calculator", to: paths.globalToolsMap.landedCostLclFclCalculator },
+    corridor: { label: "Mundra Port EXIM Corridor", to: "/logistics/corridors/mundra-port-exim" },
+  },
+  "dcsa-3-iata-one-record-byoc-tracking-exim-tms": {
+    hub: { label: "International EXIM TMS (BYOC)", to: paths.eximTms },
+    tool: { label: "CBM & DIM Weight Calculator", to: paths.globalToolsMap.cbmDimWeightCalculator },
+    corridor: { label: "JNPT / Nhava Sheva Container Haulage", to: "/logistics/corridors/jnpt-nhava-sheva-container" },
+  },
+  "3d-container-loading-stuffing-plan-cbm-weight-balance": {
+    hub: { label: "International EXIM TMS", to: paths.eximTms },
+    tool: { label: "Container & Pallet Load Calculator", to: paths.globalToolsMap.containerPalletLoadCalculator },
+    corridor: { label: "32ft Container & Truck Load Calculator", to: paths.tools.container32ftCalculator },
+  },
+  "return-load-corridors-india-khali-gaadi-backhaul-guide": {
+    hub: { label: "TranZfort 0% Loads & Hiring", to: paths.network.tranzfort },
+    tool: { label: "Truck Trip Profit & Breakeven Calculator", to: paths.tools.tripProfitCalculator },
+    corridor: { label: "Bellary ↔ Mumbai Heavy Corridor", to: "/logistics/corridors/bellary-mumbai" },
+  },
+  "whatsapp-truck-load-groups-vs-load-apps-india": {
+    hub: { label: "TranZfort vs BlackBuck & Vahak", to: paths.compare.tranzfortVsBlackbuck },
+    tool: { label: "Truck Trip Profit Calculator", to: paths.tools.tripProfitCalculator },
+    corridor: { label: "TranZfort Free Load Board ($0)", to: paths.network.tranzfort },
+  },
+  "indian-transport-document-pack-loading-slip-challan-pod": {
+    hub: { label: "Documents & Print Studio", to: paths.documents },
+    tool: { label: "Free Online LR / Bilty PDF Maker", to: paths.tools.lrBiltyGenerator },
+    corridor: { label: "Surat / Hazira ↔ Nagpur Corridor", to: "/logistics/corridors/surat-hazira-nagpur-chandrapur" },
+  },
+  "bill-of-lading-vs-sea-waybill-telex-release-hawb-mawb": {
+    hub: { label: "International EXIM TMS", to: paths.eximTms },
+    tool: { label: "Commercial Invoice PDF Generator", to: paths.globalToolsMap.commercialInvoiceGenerator },
+    corridor: { label: "Packing List PDF Generator", to: paths.globalToolsMap.packingListGenerator },
+  },
+  "import-landed-cost-calculator-formula-bcd-sws-igst-fob": {
+    hub: { label: "International EXIM TMS", to: paths.eximTms },
+    tool: { label: "LCL vs FCL Landed Cost Calculator", to: paths.globalToolsMap.landedCostLclFclCalculator },
+    corridor: { label: "Mundra Port EXIM Corridor", to: "/logistics/corridors/mundra-port-exim" },
+  },
+  "how-to-start-transport-brokerage-business-india": {
+    hub: { label: "TranZfort 0% Loads & Driver Hiring", to: paths.network.tranzfort },
+    tool: { label: "Truck Freight Rate & PTKM Calculator", to: paths.tools.freightRateCalculator },
+    corridor: { label: "ZAFTYS TMS ($0 Solo)", to: paths.technology.tms },
   },
 };
 

@@ -40,15 +40,19 @@ export function AgentChatMediaPair({
             loop
             playsInline
             poster="/images/tms/2026-agent-chat-desktop.webp"
+            width={1280}
+            height={800}
             aria-label="ZAFTYS TMS agentic chat on desktop answering what needs attention"
-            className="block aspect-[16/10] w-full object-cover object-top motion-reduce:hidden"
+            className="block h-auto w-full bg-[#0c1220] object-contain motion-reduce:hidden"
           >
             <source src="/media/agent-chat-desktop.webm" type="video/webm" />
           </video>
           <img
             src="/images/tms/2026-agent-chat-desktop.webp"
             alt="ZAFTYS TMS agentic chat on desktop"
-            className="hidden aspect-[16/10] w-full object-cover object-top motion-reduce:block"
+            width={1280}
+            height={800}
+            className="hidden h-auto w-full bg-[#0c1220] object-contain motion-reduce:block"
             loading="lazy"
             decoding="async"
           />
@@ -68,15 +72,19 @@ export function AgentChatMediaPair({
                 loop
                 playsInline
                 poster="/images/tms/2026-agent-chat-mobile.webp"
+                width={360}
+                height={780}
                 aria-label="ZAFTYS TMS agentic chat on mobile vertical layout"
-                className="block aspect-[9/16] w-full object-cover object-top motion-reduce:hidden"
+                className="block h-auto w-full bg-[#0c1220] object-contain motion-reduce:hidden"
               >
                 <source src="/media/agent-chat-mobile.webm" type="video/webm" />
               </video>
               <img
                 src="/images/tms/2026-agent-chat-mobile.webp"
                 alt="ZAFTYS TMS agentic chat on mobile"
-                className="hidden aspect-[9/16] w-full object-cover object-top motion-reduce:block"
+                width={360}
+                height={780}
+                className="hidden h-auto w-full bg-[#0c1220] object-contain motion-reduce:block"
                 loading="lazy"
                 decoding="async"
               />

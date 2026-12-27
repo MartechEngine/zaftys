@@ -11,7 +11,7 @@ export const tmsTcoFaqs: readonly BlogFaq[] = [
   {
     question: "What is the 3-year TCO of a flat-fee TMS vs per-vehicle SaaS?",
     answer:
-      "Per-vehicle SaaS and legacy enterprise TMS suites charge punitive per-truck or per-container fees that compound rapidly over 36 months. ZAFTYS TMS is $0/mo forever for Solo (1 user + unlimited local NAN-C AI), $79/mo for 5-seat Domestic Team, and $179/mo for 5-seat International EXIM Team — with 0% per-shipment commissions.",
+      "Per-vehicle SaaS and legacy enterprise TMS suites charge punitive per-truck or per-container fees that compound rapidly over 36 months. ZAFTYS TMS is $0/mo forever for Solo (1 user + unlimited local NAN-C AI), $79/mo for 5-seat Domestic Team, and $179/mo for 5-seat International EXIM Team, with 0% per-shipment commissions.",
   },
   {
     question: "What hidden fees should I watch out for in Indian TMS quotes?",
@@ -43,7 +43,7 @@ export const tmsTcoSections: readonly BlogSection[] = [
   {
     heading: "3-year TCO math: 15 trucks vs 40 trucks vs 100 trucks",
     paragraphs: [
-      "Over 36 months, per-vehicle and per-trip multipliers compound rapidly. On ZAFTYS TMS ([/pricing](/pricing)), Solo is **$0/mo forever** (with unlimited local NAN-C AI), Domestic Team is **$79/mo** (5 seats + Cloud AI + BYOK), and International EXIM Team is **$179/mo** (5 seats + Multi-Leg + BYOC + BYOK)—eliminating per-shipment commissions.",
+      "Over 36 months, per-vehicle and per-trip multipliers compound rapidly. On ZAFTYS TMS ([/pricing](/pricing)), Solo is **$0/mo forever** (with unlimited local NAN-C AI), Domestic Team is **$79/mo** (5 seats + Cloud AI + BYOK), and International EXIM Team is **$179/mo** (5 seats + Multi-Leg + BYOC + BYOK), eliminating per-shipment commissions.",
       "Even better, pairing [ZAFTYS TMS](/zaftys-tms) with [TranZfort](/network/tranzfort) (**₹0 / 0% commission**) ensures your load sourcing never carries hidden marketplace markups.",
     ],
     exhibits: tmsTcoExhibits["3-year TCO math: 15 trucks vs 40 trucks vs 100 trucks"],
@@ -51,7 +51,7 @@ export const tmsTcoSections: readonly BlogSection[] = [
   {
     heading: "ROI check: recovering $79/month in Week 1",
     paragraphs: [
-      "Stopping a single unbilled detention, catching one missing diesel slip in your [dual-ledger trip accounting](/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan), or preventing one expired e-Way Bill pays for months of flat-fee Team TMS ($79/mo)—and solo desks start at $0 forever. Model your trip margins in our [Trip Profit Calculator](/free-tools/trip-profit-calculator) and [Diesel Escalation Calculator](/free-tools/diesel-escalation-calculator).",
+      "Stopping a single unbilled detention, catching one missing diesel slip in your [dual-ledger trip accounting](/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan), or preventing one expired e-Way Bill pays for months of flat-fee Team TMS ($79/mo), and solo desks start at $0 forever. Model your trip margins in our [Trip Profit Calculator](/free-tools/trip-profit-calculator) and [Diesel Escalation Calculator](/free-tools/diesel-escalation-calculator).",
     ],
     exhibits: tmsTcoExhibits["ROI check: recovering $79/month in Week 1"],
   },

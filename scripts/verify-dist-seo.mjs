@@ -45,7 +45,7 @@ const spotChecks = [
     "home",
     fs.readFileSync(path.join(DIST, "index.html"), "utf8"),
     [
-      "ZAFTYS | 3PL, Freight Brokerage &amp; Global AI TMS",
+      "ZAFTYS | 3PL Freight, AI TMS, 0% TranZfort &amp; NAN-C AI",
       'og:site_name" content="ZAFTYS"',
       'name="robots" content="max-image-preview:large"',
       "application/ld+json",

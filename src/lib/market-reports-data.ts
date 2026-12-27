@@ -84,7 +84,7 @@ export const marketReports: readonly MarketReport[] = [
     reportId: "ZAF-LOGISTICS-2027-2036",
     subtitle:
       "Institutional market intelligence on transportation, warehousing, and related logistics services - by mode, application, technology, end user, and geography. Historical 2017-2026; forecast 2027-2036.",
-    coverImage: "/images/reports/global-logistics-market-2027-2036-preview.png?v=2",
+    coverImage: "/images/reports/global-logistics-market-2027-2036-preview.webp?v=3",
     pdfPath: "/files/market-reports/global-logistics-market-2027-2036.pdf",
     pageCount: 238,
     summary:

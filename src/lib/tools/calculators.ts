@@ -1016,12 +1016,12 @@ export function calculateEwayBillValidity(params: {
   let liveStatus:
     | "Active"
     | "Extension Window Open"
-    | "Expired (8h Grace — File Part-B)"
+    | "Expired (8h Grace, File Part-B)"
     | "Expired" = "Active";
   if (now.getTime() > extEnd.getTime()) {
     liveStatus = "Expired";
   } else if (now.getTime() > expiry.getTime() && now.getTime() <= extEnd.getTime()) {
-    liveStatus = "Expired (8h Grace — File Part-B)";
+    liveStatus = "Expired (8h Grace, File Part-B)";
   } else if (now.getTime() >= extStart.getTime() && now.getTime() <= expiry.getTime()) {
     liveStatus = "Extension Window Open";
   }
@@ -1229,9 +1229,9 @@ export function calculateOdcPermitAndTrailer(params: {
       recommendedTrailer = "Modular Hydraulic Trailer (MoRTH ODC Permit Required)";
     }
   } else if (overHeight && canFitSemiLowbed && deck.id !== "hydraulic_modular") {
-    recommendedTrailer = "Switch to Semi-Lowbed 3-Axle Trailer (0.95 m deck — avoids hydraulic ODC)";
+    recommendedTrailer = "Switch to Semi-Lowbed 3-Axle Trailer (0.95 m deck, avoids hydraulic ODC)";
   } else if (overHeight && canFitLowbed && deck.id !== "hydraulic_modular") {
-    recommendedTrailer = "Switch to Lowbed / Drop-Deck 3-Axle Trailer (0.55 m deck — avoids hydraulic ODC)";
+    recommendedTrailer = "Switch to Lowbed / Drop-Deck 3-Axle Trailer (0.55 m deck, avoids hydraulic ODC)";
   } else {
     recommendedTrailer = "Modular Hydraulic Trailer + 3-Axle Ballast Puller";
   }

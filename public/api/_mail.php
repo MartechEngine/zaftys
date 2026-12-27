@@ -12,14 +12,20 @@ function zaftys_smtp_read($fp): string
     return $resp;
 }
 
-function zaftys_smtp_cmd($fp, ?string $cmd, int $expect): bool
+function zaftys_smtp_cmd($fp, ?string $cmd, int $expect, string $stage = ''): bool
 {
     if ($cmd !== null) {
         fwrite($fp, $cmd . "\r\n");
     }
     $resp = zaftys_smtp_read($fp);
     $code = (int) substr($resp, 0, 3);
-    return $code === $expect;
+    if ($code !== $expect) {
+        $safeStage = $stage !== '' ? $stage : 'smtp';
+        $safeResp = trim(preg_replace('/\s+/', ' ', substr($resp, 0, 200)) ?? '');
+        error_log("zaftys_smtp_send failed at {$safeStage}: expected {$expect}, got {$code} ({$safeResp})");
+        return false;
+    }
+    return true;
 }
 
 /**
@@ -42,67 +48,77 @@ function zaftys_smtp_send(
     $fromName = (string) zaftys_secret('smtp_from_name', 'ZAFTYS Website');
 
     if ($host === '' || $user === '' || $pass === '' || $pass === 'CHANGE_ME') {
+        error_log('zaftys_smtp_send failed: missing SMTP configuration (host/user/pass)');
         return false;
     }
 
     $remote = ($enc === 'ssl' ? 'ssl://' : '') . $host . ':' . $port;
     $fp = @stream_socket_client($remote, $errno, $errstr, 20, STREAM_CLIENT_CONNECT);
     if (!$fp) {
+        error_log("zaftys_smtp_send failed to connect to {$remote}: [{$errno}] {$errstr}");
         return false;
     }
     stream_set_timeout($fp, 20);
 
-    if (!zaftys_smtp_cmd($fp, null, 220)) {
+    if (!zaftys_smtp_cmd($fp, null, 220, 'banner')) {
         fclose($fp);
         return false;
     }
-    if (!zaftys_smtp_cmd($fp, 'EHLO zaftys.com', 250)) {
+    if (!zaftys_smtp_cmd($fp, 'EHLO zaftys.com', 250, 'ehlo')) {
         fclose($fp);
         return false;
     }
 
     if ($enc === 'tls') {
-        if (!zaftys_smtp_cmd($fp, 'STARTTLS', 220)) {
+        if (!zaftys_smtp_cmd($fp, 'STARTTLS', 220, 'starttls')) {
             fclose($fp);
             return false;
         }
         if (!stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) {
+            error_log('zaftys_smtp_send failed: STARTTLS crypto handshake failed');
             fclose($fp);
             return false;
         }
-        if (!zaftys_smtp_cmd($fp, 'EHLO zaftys.com', 250)) {
+        if (!zaftys_smtp_cmd($fp, 'EHLO zaftys.com', 250, 'ehlo-tls')) {
             fclose($fp);
             return false;
         }
     }
 
-    if (!zaftys_smtp_cmd($fp, 'AUTH LOGIN', 334)) {
+    if (!zaftys_smtp_cmd($fp, 'AUTH LOGIN', 334, 'auth-login')) {
         fclose($fp);
         return false;
     }
-    if (!zaftys_smtp_cmd($fp, base64_encode($user), 334)) {
+    if (!zaftys_smtp_cmd($fp, base64_encode($user), 334, 'auth-user')) {
         fclose($fp);
         return false;
     }
-    if (!zaftys_smtp_cmd($fp, base64_encode($pass), 235)) {
+    if (!zaftys_smtp_cmd($fp, base64_encode($pass), 235, 'auth-pass')) {
         fclose($fp);
         return false;
     }
-    if (!zaftys_smtp_cmd($fp, 'MAIL FROM:<' . $from . '>', 250)) {
+    if (!zaftys_smtp_cmd($fp, 'MAIL FROM:<' . $from . '>', 250, 'mail-from')) {
         fclose($fp);
         return false;
     }
-    if (!zaftys_smtp_cmd($fp, 'RCPT TO:<' . $to . '>', 250)) {
+    if (!zaftys_smtp_cmd($fp, 'RCPT TO:<' . $to . '>', 250, 'rcpt-to')) {
         fclose($fp);
         return false;
     }
-    if (!zaftys_smtp_cmd($fp, 'DATA', 354)) {
+    if (!zaftys_smtp_cmd($fp, 'DATA', 354, 'data')) {
         fclose($fp);
         return false;
     }
 
+    $msgDomain = 'zaftys.com';
+    $atPos = strrpos($from, '@');
+    if ($atPos !== false && $atPos < strlen($from) - 1) {
+        $msgDomain = substr($from, $atPos + 1);
+    }
     $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
     $headers = [
+        'Date: ' . gmdate('D, d M Y H:i:s +0000'),
+        'Message-ID: <' . bin2hex(random_bytes(16)) . '@' . $msgDomain . '>',
         'From: ' . $fromName . ' <' . $from . '>',
         'To: ' . $to,
         'Subject: ' . $encodedSubject,
@@ -139,8 +155,8 @@ function zaftys_smtp_send(
     }
     fwrite($fp, $payload . "\r\n");
 
-    $ok = zaftys_smtp_cmd($fp, null, 250);
-    zaftys_smtp_cmd($fp, 'QUIT', 221);
+    $ok = zaftys_smtp_cmd($fp, null, 250, 'end-data');
+    zaftys_smtp_cmd($fp, 'QUIT', 221, 'quit');
     fclose($fp);
     return $ok;
 }

@@ -11,6 +11,15 @@ const aspectClasses = {
   square: "aspect-square",
 } as const;
 
+const defaultAspectDims: Record<keyof typeof aspectClasses, { width: number; height: number }> = {
+  "4/3": { width: 1200, height: 900 },
+  "3/2": { width: 1200, height: 800 },
+  "16/10": { width: 1280, height: 800 },
+  "2/1": { width: 1200, height: 600 },
+  "16/9": { width: 1280, height: 720 },
+  square: { width: 800, height: 800 },
+};
+
 export type ImageAspectRatio = keyof typeof aspectClasses;
 
 type ResponsiveImageProps = {
@@ -50,6 +59,9 @@ const ResponsiveImage = ({
   }, [src, priority]);
 
   const fitClass = objectFit === "cover" ? "object-cover" : "object-contain";
+  const resolvedDims = defaultAspectDims[aspectRatio];
+  const imgWidth = width ?? resolvedDims.width;
+  const imgHeight = height ?? resolvedDims.height;
 
   return (
     <div
@@ -74,8 +86,8 @@ const ResponsiveImage = ({
           ref={imgRef}
           src={src}
           alt={alt}
-          width={width}
-          height={height}
+          width={imgWidth}
+          height={imgHeight}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
           {...(priority ? { fetchPriority: "high" as const } : {})}

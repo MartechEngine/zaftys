@@ -78,6 +78,10 @@ export const transporterNetworkLeafCopy: IntelligenceLeafCopy = {
         body: "Distinct from owned fleet in desk language, TMS views, and commercial conversations.",
       },
       {
+        title: "Free Driver Hiring integration",
+        body: "Post driver jobs free from ZAFTYS TMS (/network/jobs). Commercial drivers apply free on TranZfort without needing a truck or RC.",
+      },
+      {
         title: "TranZfort access",
         body: "Digital load posting and discovery for partners and shippers on the marketplace.",
       },

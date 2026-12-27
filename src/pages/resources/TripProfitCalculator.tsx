@@ -244,7 +244,7 @@ export default function TripProfitCalculator() {
     <ToolPageLayout
       slug="trip-profit-calculator"
       name="Truck Trip Profit & Running Cost Calculator"
-      seoTitle="Truck Trip Profit & Running Cost Calculator | ZAFTYS"
+      seoTitle="Free Truck Trip Profit & P&L Calculator | ZAFTYS"
       seoDescription="Calculate net truck profit per trip, monthly truck P&L, margin %, and breakeven ₹/km after diesel, FASTag toll, driver batta, broker commission & EMI."
       h1="Truck Trip Profit & Monthly Running Cost Calculator (Fleet Owners)"
       subtitle="Compute your real net profit per trip, monthly truck P&L, round-trip breakeven ₹/km, and exact annual profit lost to broker commissions and plant detention."
@@ -365,7 +365,7 @@ export default function TripProfitCalculator() {
                   },
                 ],
                 notes: [
-                  "Indicative operational P&L only — excludes GST, TDS, income tax, and depreciation adjustments. Verify against actual trip vouchers.",
+                  "Indicative operational P&L only, excludes GST, TDS, income tax, and depreciation adjustments. Verify against actual trip vouchers.",
                 ],
               })
             }

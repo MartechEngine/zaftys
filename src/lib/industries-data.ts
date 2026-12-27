@@ -137,7 +137,7 @@ export const industries: readonly IndustryRecord[] = [
     howZaftysHelps: [
       "One mining desk for the product mix - coal, ore, limestone, bauxite, overburden, and aggregates - not a separate story for each mineral.",
       "Own 30T / 35T open-body and tipper capacity where we run the lane; labeled network tippers when the site needs more wheels that shift.",
-      "Weighbridge, gate pass, and shift-handover language on the same Amravati desk - structured LR and trip close-out per product.",
+      "Weighbridge, gate pass, and shift-handover language on the same dispatch desk - structured LR and trip close-out per product.",
       "Contract capacity for recurring mine-to-plant, quarry-to-works, or stockyard-to-mill lanes so peak weeks are planned, not scrambled.",
       "TMS visibility on contracted trips so the plant or mill sees status without chasing drivers.",
     ],
@@ -235,9 +235,9 @@ export const industries: readonly IndustryRecord[] = [
     whatsappPrefill:
       "Hi ZAFTYS, I need a quote for steel / coil freight.\n\nOrigin (mill / stockyard / port):\nDestination:\nCargo (coils / plates / TMT / billets / structurals):\nWeight / pieces:\n",
     seoH1: "Steel coil transportation with flatbed discipline.",
-    seoTitle: "Steel Coil Transport India | Flatbed",
+    seoTitle: "Steel Coil Transport India: 40ft Flatbeds & FTL",
     seoDescription:
-      "Steel coil, plate, TMT, and structural transport on flatbed and side-wall trailers. Mill windows, weighbridge and axle discipline, own fleet first.",
+      "Dedicated 40ft coil trailers, flatbeds & multi-axle FTL for HR/CR steel coils, plates & TMT across Dolvi, Hazira, Bellary & Odisha. Request a quote.",
     faqs: [
       {
         question: "Do you specialize in steel coil transportation?",
@@ -294,7 +294,7 @@ export const industries: readonly IndustryRecord[] = [
       "Empty trailer wait and unclear POD leave importers and exporters without one accountable road desk.",
     ],
     howZaftysHelps: [
-      "Road execution between port, CFS/ICD, factory, warehouse, and city markets on one Amravati desk.",
+      "Road execution between port, CFS/ICD, factory, warehouse, and city markets on one central dispatch desk.",
       "Own 32 ft container SXL / MXL where we run the lane; 40 ft and surge chassis via labeled network when needed.",
       "Dispatch planned around plant slots and port / CFS windows - gate-in language before the trailer is sent.",
       "Contract or dedicated container programs on repeat port - plant corridors so Monday is not a spot scramble.",
@@ -455,7 +455,7 @@ export const industries: readonly IndustryRecord[] = [
     howZaftysHelps: [
       "Dedicated and contract FTL on repeat supplier-to-plant and plant-to-DC corridors with shift-window language.",
       "Own open and closed body where the SKU fits; labeled TranZfort overflow for peak and model-change weeks.",
-      "One Amravati desk across plants so indents are not a new broker hunt per site.",
+      "One central dispatch desk across plants so indents are not a new broker hunt per site.",
       "TMS trip status, documentation, and ePOD so production and logistics share one record.",
       "Honest split: manufacturing pages sell production windows - heavy tipper / coil / bulker verticals stay on their own desks.",
     ],

@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import {
   Check,
   Cpu,
+  Download,
   Globe2,
   Mail,
   ShieldCheck,
@@ -11,6 +12,7 @@ import {
   Users,
 } from "lucide-react";
 import SEO from "@/components/SEO";
+import { PageHero } from "@/components/PageHero";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,6 +21,7 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { TranZfortAppCta } from "@/components/TranZfortAppCta";
 import { pageSeo } from "@/lib/page-seo";
 import { paths } from "@/lib/site-paths";
+import heroTechnology from "@/assets/hero-technology.webp";
 import { breadcrumbSchema, faqSchema, pricingSoftwareSchema } from "@/lib/schema";
 import { trackEvent } from "@/lib/analytics";
 import {
@@ -27,6 +30,7 @@ import {
   WHATSAPP_TMS_FREE_VERIFY_MESSAGE,
   WHATSAPP_TMS_TEAM_MESSAGE,
   mailtoCompany,
+  externalLinks,
 } from "@/lib/constants";
 
 
@@ -305,43 +309,43 @@ export default function Pricing() {
         ]}
       />
 
-      {/* Hero */}
-      <section className="bg-navy pt-32 pb-16 text-white md:pt-40 md:pb-20">
-        <div className="container mx-auto container-padding max-w-5xl text-center">
-          <Badge variant="outline" className="mb-4 border-cyan/40 text-cyan">
-            Domestic Road &amp; International EXIM · $0 Solo Forever · 0% Commission
-          </Badge>
-          <h1 className="font-heading text-3xl font-bold leading-tight md:text-5xl">
-            Free Domestic &amp; International AI TMS. Flat Monthly Pricing.
-          </h1>
-          <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-gray-300 md:text-lg">
-            Start free forever on Domestic Road or International EXIM Solo ($0/mo) with unlimited free local running NAN-C AI. Scale to 5-seat Team plans with Managed Cloud AI, BYOK &amp; BYOC from $79/mo (Domestic) or $179/mo (International), with zero per-shipment commissions.
-          </p>
-
-          {/* Section anchors (both regions are always visible below; no hidden tabs) */}
-          <p className="mt-7 text-xs font-semibold uppercase tracking-wider text-gray-300">
-            Choose your track
-          </p>
-          <div className="mt-2 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-white/15 bg-white/5 p-1.5">
-            <a
-              href="#domestic-pricing"
-              className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-sm"
-            >
-              <Truck size={16} /> Domestic TMS (Road &amp; Fleet)
+      <PageHero
+        badge="Domestic Road & EXIM · $0 Solo Forever · 0% Commission"
+        title="Free Domestic & International AI TMS. Flat Monthly Pricing."
+        description="Start free forever on Domestic Road or International EXIM Solo ($0/mo) with unlimited local NAN-C AI. Scale to 5-seat Team plans with Cloud AI, BYOK & BYOC from $79/mo (Domestic) or $179/mo (International)."
+        imageSrc={heroTechnology}
+        imageAlt="ZAFTYS TMS and NAN-C AI logistics software pricing"
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <Button asChild variant="accent" size="lg" className="font-semibold">
+            <a href="#domestic-pricing">
+              <Truck className="mr-2" size={16} /> Domestic TMS Plans
             </a>
-            <a
-              href="#international-pricing"
-              className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-gray-200 hover:text-white"
-            >
-              <Globe2 size={16} /> International TMS (EXIM + Road)
+          </Button>
+          <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
+            <a href="#international-pricing">
+              <Globe2 className="mr-2" size={16} /> International EXIM Plans
             </a>
-          </div>
+          </Button>
+          <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
+            <a
+              href={externalLinks.tmsDesktopWin}
+              download
+              onClick={() => trackEvent("cta_desktop_download", { placement: "pricing-hero", os: "windows" })}
+            >
+              <Download className="mr-2" size={16} /> Windows (.exe)
+            </a>
+          </Button>
+        </div>
+      </PageHero>
 
-          <p className="mt-4 text-xs text-gray-300">
+      <div className="border-b border-border bg-white py-3">
+        <div className="container mx-auto container-padding max-w-6xl">
+          <p className="text-xs text-muted-foreground">
             Both Domestic and International plans are billed monthly in USD; applicable taxes (GST/VAT) and billing terms are confirmed at activation. Contact ZAFTYS via Email or WhatsApp to verify and activate your workspace.
           </p>
         </div>
-      </section>
+      </div>
 
       {/* 3-Tier Plan Cards */}
       <section className="section-padding bg-slate-50">
@@ -604,6 +608,43 @@ export default function Pricing() {
               <p className="mt-1 text-sm leading-relaxed text-navy/80">
                 Only active live-GPS vehicles count toward fleet caps, passive vehicle directories are unlimited. All monthly trip/shipment quotas include a 10% grace buffer with NAN-C alerts at 80% and 100%, so operations never stop mid-dispatch. Local NAN-C AI stays unlimited at $0 token burn across every tier.
               </p>
+            </div>
+          </div>
+
+          {/* Enterprise NAN-C Core On-Premise Licensing + PoV */}
+          <div className="mt-10 grid items-center gap-8 rounded-2xl bg-navy p-8 text-white lg:grid-cols-[1.15fr_0.85fr]">
+            <div>
+              <Badge variant="outline" className="mb-3 border-silver/40 text-silver">
+                Enterprise · Air-Gapped On-Premise
+              </Badge>
+              <h3 className="font-heading text-2xl font-bold md:text-3xl">
+                NAN-C Core On-Premise Node License &amp; Schema-Validation PoV
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                Built for 3PLs, forwarders, and enterprises requiring zero outbound cloud API traffic. Annual site/node licensing (USD) replaces volatile per-token bills, paired with a one-time onboarding fee and a Continuous Constraint-Tuning SLA (hot-swappable schema updates with 100% regression gate and instant rollback).
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button asChild variant="accent" size="lg">
+                  <Link to={`${paths.contact}?intent=pov`}>Book a Schema-Validation PoV</Link>
+                </Button>
+                <Button asChild variant="on-dark-outline" size="lg">
+                  <Link to={paths.nanC}>Explore 3-Tier NAN-C</Link>
+                </Button>
+              </div>
+              <p className="mt-4 text-xs text-slate-300">
+                TranZfort stays always free ($0, 0.00% DB-locked commission) for 20 loads/day and free commercial driver hiring.
+              </p>
+            </div>
+            <div className="overflow-hidden rounded-xl border border-white/15 bg-black/20">
+              <img
+                src="/images/tms/2026-command-center.webp"
+                alt="ZAFTYS TMS Command Center running with USD flat-fee tiers and local NAN-C AI"
+                width={1280}
+                height={720}
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-full object-cover"
+              />
             </div>
           </div>
         </div>

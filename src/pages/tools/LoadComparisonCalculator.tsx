@@ -196,7 +196,7 @@ export default function LoadComparisonCalculator() {
       timezone: "UTC",
       footerUrl: "zaftys.com/free-tools",
       sections: ranked.map((r, idx) => ({
-        heading: `#${idx + 1} ${r.offer.label} (${r.offer.broker || "Broker"}) — ${r.offer.origin || "Origin"} to ${r.offer.destination || "Dest"}`,
+        heading: `#${idx + 1} ${r.offer.label} (${r.offer.broker || "Broker"}), ${r.offer.origin || "Origin"} to ${r.offer.destination || "Dest"}`,
         rows: [
           ["Total Revenue (Linehaul + FSC + Accessorials)", formatSignedCurrency(r.totalRevenue, sym)],
           [`Total Attributable Distance (${distUnit})`, `${r.totalMiles} ${distUnit} (${round2(r.deadheadPct)}% empty)`],
@@ -428,7 +428,7 @@ export default function LoadComparisonCalculator() {
                     <span>
                       Target Counter:{" "}
                       <strong className="text-sky-300">
-                        {r.targetRevenue !== null ? formatSignedCurrency(r.targetRevenue, sym) : "—"}
+                        {r.targetRevenue !== null ? formatSignedCurrency(r.targetRevenue, sym) : "-"}
                       </strong>
                     </span>
                     {offers.length > 2 ? (
@@ -558,7 +558,7 @@ export default function LoadComparisonCalculator() {
                   <span>Empty: <strong className="text-white">{round2(r.deadheadPct)}%</strong></span>
                   <span>Loaded Rate: <strong className="text-white">{formatSignedCurrency(r.loadedRpm, sym)}/{distUnit}</strong></span>
                   <span>Profit/Day: <strong className="text-white">{formatSignedCurrency(r.profitPerDay, sym)}</strong></span>
-                  <span>Break-Even Rev: <strong className="text-white">{r.breakEvenRevenue !== null ? formatSignedCurrency(r.breakEvenRevenue, sym) : "—"}</strong></span>
+                  <span>Break-Even Rev: <strong className="text-white">{r.breakEvenRevenue !== null ? formatSignedCurrency(r.breakEvenRevenue, sym) : "-"}</strong></span>
                 </div>
               </div>
             );

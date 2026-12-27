@@ -23,7 +23,7 @@ import {
   relatedPosts,
   sectionAnchor,
 } from "@/lib/blog-data";
-import { midArticleInsertAfterIndex } from "@/lib/ad-slots-config";
+import { midArticleInsertAfterIndex, resolveAdContextForPost } from "@/lib/ad-slots-config";
 import { splitMarkdownLinks } from "@/lib/markdown-links";
 import { paths } from "@/lib/site-paths";
 
@@ -111,7 +111,7 @@ function defaultMidCtaForPost(post: BlogPost): {
   return {
     eyebrow: "ZAFTYS Freight Desk · Own + Labeled Network",
     title: "Need axle-compliant capacity on this lane?",
-    body: "Share origin, destination, cargo, and weekly volume. Our Amravati desk places owned fleet first and labeled verified partners for peak overflow, with GST billing and live TMS visibility.",
+    body: "Share origin, destination, cargo, and weekly volume. Our pan-India dispatch desk places owned fleet first and labeled verified partners for peak overflow, with GST billing and live TMS visibility.",
     cta: post.cta,
   };
 }
@@ -229,7 +229,7 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
               ) : null}
 
               <div className="hidden xl:flex xl:justify-center">
-                <SmartAdSlot slotId="post_answer" />
+                <SmartAdSlot slotId="post_answer" context={resolveAdContextForPost(post)} />
               </div>
 
               {toc.length > 3 ? (
@@ -246,9 +246,6 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                   </ol>
                 </nav>
               ) : null}
-
-              {/* Mobile-only single 3-slide horizontal auto-scrolling ad widget right below Chapters/TOC (once per page) */}
-              <MobileHorizontalAdCarousel className="mb-8 mt-0" />
 
               <div className="space-y-12">
                 {post.sections.map((section, sectionIndex) => (
@@ -294,10 +291,13 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                         <MidArticleCta post={post} />
                       ) : null}
                     </section>
+                    {sectionIndex === 0 ? (
+                      <MobileHorizontalAdCarousel context={resolveAdContextForPost(post)} className="mb-2 mt-8" />
+                    ) : null}
                     {/* Desktop mid-article unit */}
                     {midAfterIndex === sectionIndex ? (
                       <div className="hidden w-full xl:block">
-                        <SmartAdSlot slotId="mid_card" />
+                        <SmartAdSlot slotId="mid_card" context={resolveAdContextForPost(post)} />
                       </div>
                     ) : null}
                   </div>
@@ -323,6 +323,33 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                   ))}
                 </div>
               </div>
+
+              <aside
+                id="about-this-guide"
+                className="mt-10 scroll-mt-28 rounded-xl border border-navy/10 bg-surface px-5 py-6 md:px-8"
+                aria-label="About this guide"
+              >
+                <p className="text-[10px] font-heading font-bold uppercase tracking-widest text-primary">
+                  Methodology
+                </p>
+                <h2 className="mb-2 font-heading text-lg font-bold normal-case tracking-normal text-navy">
+                  About this guide
+                </h2>
+                <p className="max-w-3xl text-sm leading-relaxed text-navy/75">
+                  Prepared by {post.author} for commercial logistics operators. Educational research
+                  and operational guidance only, not legal, tax, engineering, or professional advice.
+                  Verify primary statutory sources and counsel before operational use. Corrections:{" "}
+                  <a href="mailto:info@zaftys.com" className="font-semibold text-primary hover:underline">
+                    info@zaftys.com
+                  </a>
+                  .
+                </p>
+                {post.reviewNote ? (
+                  <p className="mt-3 max-w-3xl text-sm leading-relaxed text-navy/70">
+                    {post.reviewNote}
+                  </p>
+                ) : null}
+              </aside>
 
               {related.length > 0 ? (
                 <div className="mt-16 border-t border-border pt-10">
@@ -395,7 +422,7 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
 
             <aside className="hidden xl:block">
               <StickyAdFirstRail>
-                <SidebarAdStack />
+                <SidebarAdStack context={resolveAdContextForPost(post)} />
                 <nav aria-label="On this page" className="rounded-xl border border-border bg-[#F8FAFC] p-4">
                   <p className="text-[10px] font-heading font-bold tracking-widest text-navy/50">On this page</p>
                   <ol className="mt-3 space-y-1.5">

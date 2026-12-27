@@ -288,7 +288,7 @@ export default function AxleLoadGvwCalculator() {
         },
       ],
       notes: [
-        "Even when total GVW is legal, individual axle-group caps (7.0T steer per S.O. 3881(E), 11.5T single rear, 21T tandem, 27T tridem) must be respected—especially for dense steel coils.",
+        "Even when total GVW is legal, individual axle-group caps (7.0T steer per S.O. 3881(E), 11.5T single rear, 21T tandem, 27T tridem) must be respected, especially for dense steel coils.",
         "Vehicle RC book endorsed GVW/GCW always overrides generic MoRTH statutory ceilings.",
       ],
     });
@@ -297,7 +297,7 @@ export default function AxleLoadGvwCalculator() {
     <ToolPageLayout
       slug="axle-load-gvw-calculator"
       name="India Axle Load & GVW Calculator"
-      seoTitle="India Truck Axle Load & GVW Calculator 2026 | ZAFTYS"
+      seoTitle="Free Axle Load & GVW Calculator (6W–55T) | ZAFTYS"
       seoDescription="Check legal MoRTH GVW limits, axle caps, net payload after tare, 5% tolerance & Sec 194 overload fine risk for 6W to 18W trucks and trailers."
       h1="India Truck Axle Load & GVW Limit Calculator (MoRTH)"
       subtitle="Verify legal MoRTH S.O. 3467(E) GVW caps, per-axle limits, weighbridge slips, 5% tolerance risk, and itemized Section 194(1) overload penalties for 6W–18W rigid trucks and multi-axle tractor-trailers."

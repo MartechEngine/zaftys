@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import {
   Mail,
   Phone,
-  MapPin,
   Linkedin,
   Facebook,
   Instagram,
@@ -21,7 +20,6 @@ import {
   externalLinks,
   footerSocialLinks,
   whatsappUrl,
-  companyAddress,
   legalEntity,
   brandEntity,
   COMPANY_EMAIL,
@@ -67,7 +65,7 @@ const Footer = () => {
       } else {
         throw new Error(result.error || "Subscription failed");
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Error",
         description: "Could not subscribe you right now. Please try again later.",
@@ -86,175 +84,154 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="border-t border-white/5 bg-navy font-sans text-white">
-      <div className="container mx-auto container-padding pt-16 pb-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-end mb-16 border-b border-white/10 pb-12">
-          <div>
+    <footer className="border-t border-white/10 bg-navy font-sans text-white">
+      <div className="container mx-auto container-padding py-12 lg:py-14">
+        {/* Main 5-column balanced layout: Brand Anchor (4) + 4 clean link columns (2 each) */}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4 lg:pr-6">
             <img
               src={logoFooter}
               alt="ZAFTYS"
               width={280}
               height={86}
-              className="mb-6 h-14 w-auto"
+              className="mb-4 h-11 w-auto"
               decoding="async"
             />
-            <p className="text-gray-400 max-w-md text-lg leading-relaxed">
-              Technology-enabled transportation and logistics. Owned fleet, contract logistics, verified partner network, and ZAFTYS TMS from Amravati, Maharashtra.
+            <p className="max-w-sm text-sm leading-relaxed text-gray-300">
+              Pan-India 3PL &amp; owned fleet across major industrial and port corridors, powered by our 150-screen AI TMS, 0% TranZfort marketplace, and NAN-C AI.
             </p>
-            <a
-              href={externalLinks.tranzfort}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent("cta_tranzfort", { placement: "footer", intent: "website" })}
-              className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent-light transition-colors hover:text-white"
-            >
-              Explore TranZfort marketplace <ArrowRight size={14} />
-            </a>
+
+            {/* Compact direct contact links */}
+            <div className="mt-5 flex flex-col gap-2.5 text-sm">
+              <a
+                href={`tel:${COMPANY_PHONE_TEL}`}
+                className="inline-flex w-fit items-center gap-2.5 text-gray-300 transition-colors hover:text-white"
+                onClick={() => trackEvent("cta_call", { placement: "footer" })}
+              >
+                <Phone className="shrink-0 text-accent" size={15} />
+                <span>{COMPANY_PHONE_DISPLAY}</span>
+              </a>
+              <a
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-fit items-center gap-2.5 text-gray-300 transition-colors hover:text-[#25D366]"
+                onClick={() => trackEvent("cta_whatsapp", { placement: "footer" })}
+              >
+                <MessageCircle className="shrink-0 text-[#25D366]" size={15} />
+                <span>WhatsApp Dispatch Desk</span>
+              </a>
+              <a
+                href={`mailto:${COMPANY_EMAIL}`}
+                className="inline-flex w-fit items-center gap-2.5 text-gray-300 transition-colors hover:text-white"
+                onClick={() => trackEvent("cta_mailto", { placement: "footer" })}
+              >
+                <Mail className="shrink-0 text-accent" size={15} />
+                <span>{COMPANY_EMAIL}</span>
+              </a>
+            </div>
+
+            {/* Social icons + Google Play badge cleanly anchored with brand */}
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <div className="flex items-center gap-2" aria-label="ZAFTYS on social media">
+                {footerSocialLinks.map((item) => {
+                  const Icon = socialIcons[item.id];
+                  return (
+                    <a
+                      key={item.id}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-300 transition-colors hover:border-accent hover:bg-accent hover:text-white"
+                      aria-label={item.label}
+                      onClick={() => trackEvent("cta_social", { placement: `footer-${item.id}` })}
+                    >
+                      <Icon size={16} />
+                    </a>
+                  );
+                })}
+              </div>
+              <TranZfortPlayBadge placement="footer-social" />
+            </div>
           </div>
-          <div>
-            <h3 className="text-xl font-heading font-bold mb-4">Stay updated</h3>
-            <p className="text-gray-400 mb-4">Occasional operational notes and company updates. No spam.</p>
-            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
-              <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-              <Input
-                type="email"
-                placeholder="Enter your email address"
-                className="bg-white/5 border-white/10 text-white placeholder:text-gray-500 h-12"
-                value={email}
-                onChange={handleChange}
-                required
-              />
-              <Button type="submit" variant="accent" className="h-12 px-8 shrink-0" disabled={isSubmitting}>
-                {isSubmitting ? "Subscribing..." : "Subscribe"}
-              </Button>
-            </form>
-            <p className="text-gray-300 text-xs mt-3">
-              Unsubscribe anytime at {SUBSCRIBERS_EMAIL}.
-            </p>
+
+          {/* 4 Balanced Link Columns */}
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8 lg:gap-6">
+            {footerColumns.map((column) => (
+              <div key={column.title}>
+                <h4 className="mb-4 font-heading text-xs font-bold uppercase tracking-widest text-white">
+                  {column.title}
+                </h4>
+                <ul className="space-y-2.5 text-sm">
+                  {column.links.map((link) => (
+                    <li key={link.path}>
+                      <Link
+                        to={link.path}
+                        className="text-gray-300 transition-colors hover:text-accent"
+                      >
+                        {link.name}
+                      </Link>
+                    </li>
+                  ))}
+                  {column.title === "Network" ? (
+                    <li>
+                      <a
+                        href={externalLinks.tranzfort}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-accent-light transition-colors hover:text-white"
+                        onClick={() =>
+                          trackEvent("cta_tranzfort", { placement: "footer-links", intent: "website" })
+                        }
+                      >
+                        tranzfort.com <ArrowRight size={12} />
+                      </a>
+                    </li>
+                  ) : null}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-8 gap-10 mb-12">
-          <div className="lg:col-span-1">
-            <h4 className="text-lg font-bold text-white mb-6 font-heading uppercase tracking-wider">Contact</h4>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3 text-gray-400">
-                <MapPin className="mt-1 text-accent shrink-0" size={18} />
-                <span>
-                  {companyAddress.line1}
-                  <br />
-                  {companyAddress.line2}
-                  <br />
-                  {companyAddress.line3}
-                </span>
-              </li>
-              <li>
-                <a
-                  href={`tel:${COMPANY_PHONE_TEL}`}
-                  className="flex items-center gap-3 text-gray-400 hover:text-accent transition-colors"
-                  onClick={() => trackEvent("cta_call", { placement: "footer" })}
-                >
-                  <Phone className="text-accent shrink-0" size={18} />
-                  <span>{COMPANY_PHONE_DISPLAY}</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={whatsappUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-gray-400 hover:text-[#25D366] transition-colors"
-                  onClick={() => trackEvent("cta_whatsapp", { placement: "footer" })}
-                >
-                  <MessageCircle className="text-[#25D366] shrink-0" size={18} />
-                  <span>WhatsApp us</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${COMPANY_EMAIL}`}
-                  className="flex items-center gap-3 text-gray-400 hover:text-accent transition-colors"
-                  onClick={() => trackEvent("cta_mailto", { placement: "footer" })}
-                >
-                  <Mail className="text-accent shrink-0" size={18} />
-                  <span>{COMPANY_EMAIL}</span>
-                </a>
-              </li>
-            </ul>
+        {/* Slim Newsletter Strip */}
+        <div className="mt-10 flex flex-col gap-4 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-4 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h3 className="font-heading text-sm font-bold text-white">
+              Freight &amp; TMS updates, zero spam.
+            </h3>
+            <p className="text-xs text-gray-400">
+              Occasional lane insights and product releases. Unsubscribe anytime at {SUBSCRIBERS_EMAIL}.
+            </p>
           </div>
-
-          {footerColumns.map((column, index) => (
-            <div key={column.title}>
-              <h4 className="text-lg font-bold text-white mb-6 font-heading uppercase tracking-wider">{column.title}</h4>
-              <ul className="space-y-3">
-                {column.links.map((link) => (
-                  <li key={link.path}>
-                    <Link to={link.path} className="text-gray-400 hover:text-accent transition-colors">
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-                {column.title === "Network" ? (
-                  <li>
-                    <a
-                      href={externalLinks.tranzfort}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-gray-400 hover:text-accent transition-colors"
-                      onClick={() =>
-                        trackEvent("cta_tranzfort", { placement: "footer-links", intent: "website" })
-                      }
-                    >
-                      tranzfort.com
-                    </a>
-                  </li>
-                ) : null}
-              </ul>
-              {index === footerColumns.length - 1 ? (
-                <div className="mt-6 space-y-4">
-                  <div className="flex flex-wrap items-center gap-2" aria-label="ZAFTYS on social media">
-                    {footerSocialLinks.map((item) => {
-                      const Icon = socialIcons[item.id];
-                      return (
-                        <a
-                          key={item.id}
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 text-gray-400 transition-all duration-300 hover:bg-accent hover:text-white"
-                          aria-label={item.label}
-                          onClick={() =>
-                            trackEvent("cta_social", { placement: `footer-${item.id}` })
-                          }
-                        >
-                          <Icon size={20} />
-                        </a>
-                      );
-                    })}
-                  </div>
-                  <div>
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-300">
-                      TranZfort app
-                    </p>
-                    <TranZfortPlayBadge placement="footer-social" />
-                  </div>
-                </div>
-              ) : null}
-            </div>
-          ))}
+          <form onSubmit={handleSubmit} className="flex w-full max-w-md flex-col gap-2 sm:flex-row">
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+            <Input
+              type="email"
+              placeholder="Enter your work email"
+              className="h-10 border-white/15 bg-white/5 text-sm text-white placeholder:text-gray-400"
+              value={email}
+              onChange={handleChange}
+              required
+            />
+            <Button type="submit" variant="accent" size="sm" className="h-10 shrink-0 px-5" disabled={isSubmitting}>
+              {isSubmitting ? "Joining..." : "Subscribe"}
+            </Button>
+          </form>
         </div>
       </div>
 
-      <div className="border-t border-white/5 bg-black/20">
-        <div className="container mx-auto container-padding py-6">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-gray-300">
+      {/* Clean Single-Line Legal Bar (keeps Registered HQ valid for NAP without dominating Column 1) */}
+      <div className="border-t border-white/10 bg-black/25">
+        <div className="container mx-auto container-padding py-5">
+          <div className="flex flex-col items-start justify-between gap-3 text-xs text-gray-400 md:flex-row md:items-center">
+            <p>
               © {new Date().getFullYear()} {brandEntity.brandName}. Operated by {legalEntity.name}.{" "}
-              {legalEntity.credentialsLong}. All rights reserved.
+              {legalEntity.credentialsLong}. Registered HQ: Old Town, Badnera, Amravati 444701, Maharashtra.
             </p>
-            <div className="flex flex-wrap gap-6 text-sm text-gray-300">
+            <div className="flex flex-wrap gap-5 shrink-0">
               {legal.map((item) => (
-                <Link key={item.name} to={item.path} className="hover:text-white transition-colors">
+                <Link key={item.name} to={item.path} className="transition-colors hover:text-white">
                   {item.name}
                 </Link>
               ))}

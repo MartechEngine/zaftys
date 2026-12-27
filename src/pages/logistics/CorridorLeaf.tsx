@@ -1,11 +1,11 @@
 import { Link, Navigate, useParams } from "react-router-dom";
-import { ArrowRight, Clock, Container, MapPin, Radio, Truck } from "lucide-react";
+import { ArrowRight, Clock, Container, HelpCircle, MapPin, Radio, Route, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 import { PageHero } from "@/components/PageHero";
 import { CTAGroup } from "@/components/CTAGroup";
 import { HeroEmailButton } from "@/components/HeroEmailButton";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { LaneQuoteForm } from "@/components/logistics/LaneQuoteForm";
 import {
   corridorBreadcrumbs,
   corridorQuote,
@@ -19,9 +19,32 @@ import { whatsappUrl } from "@/lib/constants";
 import {
   breadcrumbSchema,
   corridorServiceSchema,
+  faqPageSchema,
   organizationSchema,
 } from "@/lib/schema";
-import heroServices from "@/assets/hero-services.webp";
+
+function corridorHeroImage(corridor: CorridorDef): string {
+  const cat = corridor.category;
+  if (cat === "ports") return "/images/corridors/corridor-ports.webp";
+  if (cat === "steel") return "/images/corridors/corridor-steel.webp";
+  if (cat === "mining") return "/images/corridors/corridor-mining.webp";
+  if (cat === "agri") return "/images/corridors/corridor-agri.webp";
+  if (cat === "trunks") return "/images/corridors/corridor-trunks.webp";
+  const slug = corridor.slug.toLowerCase();
+  if (/port|jnpt|mundra|haldia|hazira|dahej|kandla|pipavav|chennai|vizag|paradip/.test(slug)) {
+    return "/images/corridors/corridor-ports.webp";
+  }
+  if (/steel|bellary|raipur|durg|jalna|jamshedpur|bokaro/.test(slug)) {
+    return "/images/corridors/corridor-steel.webp";
+  }
+  if (/coal|ore|mining|cement|chandrapur/.test(slug)) {
+    return "/images/corridors/corridor-mining.webp";
+  }
+  if (/agri|onion|grain|rice|chilli|basmati|nashik|marathwada/.test(slug)) {
+    return "/images/corridors/corridor-agri.webp";
+  }
+  return "/images/corridors/corridor-trunks.webp";
+}
 
 function capacityLabel(model: CorridorDef["capacityModel"]): string {
   if (model === "own-first") return "Owned fleet first";
@@ -34,6 +57,23 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
     .map((slug) => getCorridor(slug))
     .filter((c): c is CorridorDef => Boolean(c));
   const waHref = whatsappUrl(corridorWhatsAppMessage(corridor));
+  const faqs =
+    corridor.faqs && corridor.faqs.length > 0
+      ? corridor.faqs
+      : [
+          {
+            q: `How does ZAFTYS operate ${corridor.shortName} freight capacity?`,
+            a: corridor.capacityNote,
+          },
+          {
+            q: `What is the typical transit time on ${corridor.shortName}?`,
+            a: corridor.transit,
+          },
+          {
+            q: `Which truck classes and cargo types run on ${corridor.shortName}?`,
+            a: `Common fleet specs include ${corridor.fleet.slice(0, 3).join(", ")}. Typical cargo covers ${corridor.cargo.slice(0, 3).join(", ")}.`,
+          },
+        ];
 
   return (
     <div className="min-h-screen bg-background font-sans">
@@ -45,14 +85,16 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
           organizationSchema,
           breadcrumbSchema(corridorBreadcrumbs(corridor)),
           corridorServiceSchema(corridor),
+          faqPageSchema(faqs.map((f) => ({ question: f.q, answer: f.a }))),
         ]}
       />
 
       <PageHero
+        size="compact"
         badge={corridor.badge}
         title={corridor.h1}
         description={corridor.lead}
-        imageSrc={heroServices}
+        imageSrc={corridorHeroImage(corridor)}
         imageAlt={`${corridor.title} industrial FTL corridor - ZAFTYS`}
         prepend={
           <Link
@@ -126,6 +168,43 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
                 </li>
               ))}
             </ul>
+            {(corridor.highways || (corridor.loadingPoints && corridor.loadingPoints.length > 0) || corridor.ptlNote) ? (
+              <div className="mt-6 grid gap-4 md:grid-cols-2">
+                {corridor.loadingPoints && corridor.loadingPoints.length > 0 ? (
+                  <div className="border border-border bg-white p-5">
+                    <div className="mb-2 flex items-center gap-2 text-primary">
+                      <MapPin size={17} />
+                      <h3 className="font-heading text-base font-bold text-navy">Primary loading points</h3>
+                    </div>
+                    <ul className="list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
+                      {corridor.loadingPoints.map((pt) => (
+                        <li key={pt}>{pt}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                <div className="flex flex-col gap-4">
+                  {corridor.highways ? (
+                    <div className="border border-border bg-white p-5">
+                      <div className="mb-2 flex items-center gap-2 text-primary">
+                        <Route size={17} />
+                        <h3 className="font-heading text-base font-bold text-navy">Key highways &amp; feeders</h3>
+                      </div>
+                      <p className="text-sm text-muted-foreground">{corridor.highways}</p>
+                    </div>
+                  ) : null}
+                  {corridor.ptlNote ? (
+                    <div className="border border-border bg-white p-5">
+                      <div className="mb-2 flex items-center gap-2 text-primary">
+                        <Truck size={17} />
+                        <h3 className="font-heading text-base font-bold text-navy">FTL &amp; Part-Load (PTL) availability</h3>
+                      </div>
+                      <p className="text-sm text-muted-foreground">{corridor.ptlNote}</p>
+                    </div>
+                  ) : null}
+                </div>
+              </div>
+            ) : null}
           </div>
         </div>
       </section>
@@ -284,13 +363,50 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
         </section>
       ) : null}
 
+      {faqs.length > 0 ? (
+        <section aria-labelledby="corridor-faq-heading" className="border-b border-border bg-surface">
+          <div className="container mx-auto container-padding py-12 md:py-16">
+            <div className="mx-auto mb-8 max-w-3xl text-center">
+              <p className="mb-2 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-primary">
+                <HelpCircle size={14} /> Corridor FAQs
+              </p>
+              <h2 id="corridor-faq-heading" className="font-heading text-2xl font-bold text-navy md:text-3xl">
+                Frequently asked questions
+              </h2>
+            </div>
+            <div className="mx-auto max-w-4xl space-y-3">
+              {faqs.map((faq) => (
+                <details
+                  key={faq.q}
+                  className="group rounded-xl border border-border bg-white p-5 open:shadow-sm"
+                >
+                  <summary className="cursor-pointer list-none font-heading text-base font-bold text-navy marker:content-none">
+                    {faq.q}
+                  </summary>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <LaneQuoteForm
+        id="corridor-lane-quote"
+        heading={`Get a Quote for ${corridor.shortName}`}
+        subheading="Pre-filled with this corridor's hubs. Send your truck class and tonnage directly on WhatsApp or email."
+        defaultOrigin={corridor.origins[0] ?? ""}
+        defaultDestination={corridor.destinations[0] ?? ""}
+        placement={`corridor-leaf-${corridor.slug}`}
+      />
+
       <section aria-labelledby="corridor-final-cta" className="final-cta-band">
         <div className="container mx-auto container-padding text-center">
           <h2 id="corridor-final-cta" className="mb-4 text-3xl font-heading font-bold md:text-4xl">
             Ready to indent this corridor?
           </h2>
           <p className="mx-auto mb-8 max-w-xl text-lg text-gray-300">
-            Same Amravati desk on WhatsApp or email. We confirm Own vs Network before allotment.
+            Pan-India dispatch desk on WhatsApp or email. We confirm Owned Fleet vs TranZfort Network before allotment.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Button asChild size="lg" variant="accent">

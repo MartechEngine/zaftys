@@ -132,18 +132,18 @@ export default function PodInvoiceChecklist() {
   };
 
   const summaryText = [
-    `ZAFTYS POD & Freight Invoice Packet Audit — ${state.invoiceNumber || "Draft"} (Load: ${state.loadId || "—"})`,
-    `Status: ${audit.readyToSubmit ? "READY TO SUBMIT" : "HOLD — MISSING ITEMS / VARIANCE"}`,
+    `ZAFTYS POD & Freight Invoice Packet Audit, ${state.invoiceNumber || "Draft"} (Load: ${state.loadId || "-"})`,
+    `Status: ${audit.readyToSubmit ? "READY TO SUBMIT" : "HOLD, MISSING ITEMS / VARIANCE"}`,
     `Agreed Total: ${formatSignedCurrency(audit.agreedTotal, sym)} | Billed Total: ${formatSignedCurrency(audit.billed, sym)} | Variance: ${formatSignedCurrency(audit.variance, sym, { showPlus: true })}`,
-    `Delivery Date: ${state.deliveryDateIso || "—"} | Net ${state.netPaymentDays} Due Date: ${audit.dueDateIso || "—"}`,
-    `Issues: ${audit.warnings.length ? audit.warnings.join(" ; ") : "None — packet complete"}`,
+    `Delivery Date: ${state.deliveryDateIso || "-"} | Net ${state.netPaymentDays} Due Date: ${audit.dueDateIso || "-"}`,
+    `Issues: ${audit.warnings.length ? audit.warnings.join(" ; ") : "None, packet complete"}`,
   ].join("\n");
 
   const handleDownloadPdf = async () => {
     await downloadToolSummaryPdf({
       filename: `zaftys-invoice-packet-${state.invoiceNumber || "cover"}.pdf`,
-      title: `Freight Invoice Packet Cover Sheet — ${state.invoiceNumber || "Draft"}`,
-      subtitle: `Load: ${state.loadId || "—"} · Status: ${audit.readyToSubmit ? "Ready to Submit" : "Attention Needed"}`,
+      title: `Freight Invoice Packet Cover Sheet, ${state.invoiceNumber || "Draft"}`,
+      subtitle: `Load: ${state.loadId || "-"} · Status: ${audit.readyToSubmit ? "Ready to Submit" : "Attention Needed"}`,
       badge: "ZAFTYS Billing Packet Cover",
       timezone: "UTC",
       footerUrl: "zaftys.com/free-tools",
@@ -151,12 +151,12 @@ export default function PodInvoiceChecklist() {
         {
           heading: "Billing Summary",
           rows: [
-            ["Invoice #", state.invoiceNumber || "—"],
-            ["Load / PO Reference", state.loadId || "—"],
-            ["Broker / Bill-To", state.brokerName || "—"],
-            ["Carrier / Payee", state.carrierName || "—"],
-            ["Delivery Date", state.deliveryDateIso || "—"],
-            ["Payment Terms & Due Date", `Net ${state.netPaymentDays} days · Due ${audit.dueDateIso || "—"}`],
+            ["Invoice #", state.invoiceNumber || "-"],
+            ["Load / PO Reference", state.loadId || "-"],
+            ["Broker / Bill-To", state.brokerName || "-"],
+            ["Carrier / Payee", state.carrierName || "-"],
+            ["Delivery Date", state.deliveryDateIso || "-"],
+            ["Payment Terms & Due Date", `Net ${state.netPaymentDays} days · Due ${audit.dueDateIso || "-"}`],
           ],
         },
         {
@@ -227,7 +227,7 @@ export default function PodInvoiceChecklist() {
         },
         {
           question: "Does this upload my invoice or POD documents?",
-          answer: "No. This is a 100% browser-local reconciliation checklist and cover-sheet generator—no files or rates leave your device.",
+          answer: "No. This is a 100% browser-local reconciliation checklist and cover-sheet generator, no files or rates leave your device.",
         },
       ]}
       relatedLinks={[
@@ -409,7 +409,7 @@ export default function PodInvoiceChecklist() {
               Estimated Due Date (Net {state.netPaymentDays})
             </div>
             <div className="mt-1 text-2xl font-black text-white">
-              {audit.dueDateIso || "—"}
+              {audit.dueDateIso || "-"}
             </div>
           </div>
         </div>
@@ -417,12 +417,12 @@ export default function PodInvoiceChecklist() {
         {audit.readyToSubmit ? (
           <div className="flex items-center gap-2 rounded-xl border border-emerald-500/45 bg-emerald-950/45 px-4 py-3 text-sm font-semibold text-emerald-200">
             <CheckCircle2 size={17} className="text-emerald-400" />
-            Ready to Submit — all required documents are ticked and invoice total matches agreed rate.
+            Ready to Submit, all required documents are ticked and invoice total matches agreed rate.
           </div>
         ) : (
           <div className="rounded-xl border border-amber-500/45 bg-amber-950/45 p-4 text-xs text-amber-200 space-y-1.5">
             <div className="flex items-center gap-2 text-sm font-bold text-amber-300">
-              <AlertTriangle size={16} /> Hold Billing — Fix Before Submitting
+              <AlertTriangle size={16} /> Hold Billing, Fix Before Submitting
             </div>
             <ul className="list-disc pl-5 space-y-1">
               {audit.warnings.map((w) => (

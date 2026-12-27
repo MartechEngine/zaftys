@@ -41,7 +41,7 @@ const Contact = () => {
     name: "",
     phone: "",
     email: "",
-    interest: initialIntent === "demo" ? "demo" : initialIntent === "quote" ? "quote" : "",
+    interest: initialIntent === "demo" || initialIntent === "pov" ? "demo" : initialIntent === "quote" ? "quote" : "",
     city: "",
     pin: "",
     role: "",
@@ -73,7 +73,7 @@ const Contact = () => {
     setFormData((prev) => ({
       ...prev,
       interest:
-        intent === "demo" ? "demo" : intent === "quote" ? "quote" : prev.interest,
+        intent === "demo" || intent === "pov" ? "demo" : intent === "quote" ? "quote" : prev.interest,
       priorityPain:
         surface === "desktop"
           ? "Desktop App & Local Print"
@@ -278,7 +278,7 @@ const Contact = () => {
                 id="contact-corridors-heading"
                 className="mb-3 font-heading text-2xl font-bold text-navy md:text-3xl"
               >
-                Named industrial corridors from the Amravati desk
+                Major Industrial Hubs &amp; Pan-India Corridors
               </h2>
               <p className="text-muted-foreground">
                 Surat and Hazira to Nagpur and Chandrapur, Pune round-trips, Mumbai long-haul,
@@ -554,7 +554,7 @@ const Contact = () => {
                       <Clock size={18} className="text-accent" /> What are your operating hours?
                     </h4>
                     <p className="text-muted-foreground">
-                      Our Amravati desk is open Mon–Sat, 9:00 AM to 6:00 PM IST. Active contracted shipments have 24/7 dispatch coordination through your assigned desk contact.
+                      Our pan-India dispatch desk is open Mon–Sat, 9:00 AM to 6:00 PM IST. Active contracted shipments have 24/7 dispatch coordination through your assigned desk contact.
                     </p>
                   </div>
                   <div className="border border-border bg-white p-6">

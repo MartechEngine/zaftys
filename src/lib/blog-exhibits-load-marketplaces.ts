@@ -330,7 +330,7 @@ export const loadMarketplaceExhibits: Record<string, readonly BlogExhibit[]> = {
       columns: 2,
       items: [
         {
-          src: "/images/blog/tranzfort-walkthrough/01-trucker-home-find.png",
+          src: "/images/blog/tranzfort-walkthrough/01-trucker-home-find.webp",
           alt: "TranZfort Android trucker dashboard with Find loads button and origin destination city fields",
           caption: "1. Trucker home / Find Loads",
         },

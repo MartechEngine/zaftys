@@ -266,7 +266,7 @@ export function TruckMasterBrowser({
       {showTrailerCatalogue && (category === "all" || category === "tractor_trailer") && (
         <div className="hw-well rounded-xl p-3.5">
           <p className="mb-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-200">
-            Trailer-Only Tare Reference (ARAI AIS-113 — Add Tractor Tare ~6–7.5 MT)
+            Trailer-Only Tare Reference (ARAI AIS-113, Add Tractor Tare ~6–7.5 MT)
           </p>
           <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3 text-[11px]">
             {indianTrailerBodyCatalogue.map((tr) => (

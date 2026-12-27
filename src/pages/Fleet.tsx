@@ -402,6 +402,56 @@ const Fleet = () => {
         </div>
       </section>
 
+      {/* Fleet Operating Stack: ZAFTYS TMS + Free Driver Hiring + 40 Corridors */}
+      <section className="border-t border-border bg-white py-12 md:py-14">
+        <div className="container mx-auto container-padding max-w-6xl">
+          <div className="grid gap-4 md:grid-cols-3">
+            <div className="rounded-xl border border-border bg-surface p-5">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-primary">
+                ZAFTYS TMS ($0 Solo)
+              </p>
+              <h3 className="mt-1 font-heading text-base font-bold text-navy">
+                Tyre CPK, Maintenance &amp; Live Trip P&amp;L
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                Every owned truck runs on ZAFTYS TMS for tyre lifecycle tracking, scheduled maintenance, fuel audits, digital LR/POD, and driver advances.
+              </p>
+              <Link to={paths.technology.tms} className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline">
+                Explore ZAFTYS TMS <ArrowRight size={13} />
+              </Link>
+            </div>
+            <div className="rounded-xl border border-border bg-surface p-5">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-accent">
+                Free Driver Hiring
+              </p>
+              <h3 className="mt-1 font-heading text-base font-bold text-navy">
+                Need Verified Commercial Drivers?
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                Post driver requirements free from ZAFTYS TMS (`/network/jobs`). Drivers sign up 100% free on TranZfort with no truck or RC required.
+              </p>
+              <Link to={`${paths.network.tranzfort}#driver-hiring`} className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline">
+                Free Driver Hiring <ArrowRight size={13} />
+              </Link>
+            </div>
+            <div className="rounded-xl border border-border bg-surface p-5">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-emerald-700">
+                Pan-India Coverage
+              </p>
+              <h3 className="mt-1 font-heading text-base font-bold text-navy">
+                22 Dedicated Ports, Steel, Mining &amp; Agri Corridors
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                Owned fleet first across 7 core states plus verified 0% commission TranZfort capacity across all 14 major ports and 6 Maharashtra divisions.
+              </p>
+              <Link to={paths.logistics.corridors} className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline">
+                Browse All Corridors <ArrowRight size={13} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="final-cta-band text-center">
         <div className="container mx-auto container-padding">
           <h2 className="mb-4 font-heading text-3xl font-bold md:text-4xl">{copy.finalCta.h2}</h2>

@@ -13,13 +13,13 @@ export default function HomeReportsTeasers({ embedded = false }: HomeReportsTeas
   const reports = latestReports(embedded ? 4 : 6);
   if (reports.length === 0) return null;
 
-  const unit =
-    reports.length === 1 ? reports : [...reports, ...reports, ...reports];
-  const track = reports.length === 1 ? reports : [...unit, ...unit];
+  const useMarquee = reports.length > 4;
+  const unit = useMarquee ? [...reports, ...reports, ...reports] : reports;
+  const track = useMarquee ? [...unit, ...unit] : reports;
 
   const gradientFrom = embedded ? "from-white" : "from-muted/30";
 
-  const carousel = (
+  const carousel = useMarquee ? (
     <div className="relative overflow-hidden">
         <div
           className={`pointer-events-none absolute inset-y-0 left-0 z-10 w-8 sm:w-16 bg-gradient-to-r ${gradientFrom} to-transparent`}
@@ -33,8 +33,7 @@ export default function HomeReportsTeasers({ embedded = false }: HomeReportsTeas
         <div
           className={cn(
             "flex w-max gap-5 px-5 sm:px-8 lg:px-12 xl:px-16",
-            reports.length > 1 &&
-              "animate-scroll-ltr hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] motion-reduce:animate-none",
+            "animate-scroll-ltr hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] motion-reduce:animate-none",
           )}
           aria-label="Latest research reports"
         >
@@ -53,6 +52,8 @@ export default function HomeReportsTeasers({ embedded = false }: HomeReportsTeas
                     <img
                       src={report.coverImage}
                       alt=""
+                      width={256}
+                      height={144}
                       className="h-full w-full object-contain"
                       loading="lazy"
                       decoding="async"
@@ -67,6 +68,39 @@ export default function HomeReportsTeasers({ embedded = false }: HomeReportsTeas
           })}
         </div>
       </div>
+  ) : (
+    <div
+      className={cn(
+        "grid gap-5",
+        reports.length === 1 ? "grid-cols-1 max-w-md" : "grid-cols-1 sm:grid-cols-2",
+      )}
+      aria-label="Latest research reports"
+    >
+      {reports.map((report) => (
+        <Link
+          key={report.slug}
+          to={`/reports/${report.slug}`}
+          className="group flex flex-col border border-border bg-white shadow-sm hover:shadow-md transition-shadow overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <div className="flex h-44 items-center justify-center bg-navy">
+            {report.coverImage ? (
+              <img
+                src={report.coverImage}
+                alt={report.title}
+                width={384}
+                height={176}
+                className="h-full w-full object-contain"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : null}
+          </div>
+          <p className="px-4 py-3 text-sm font-heading font-semibold text-navy leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+            {report.title}
+          </p>
+        </Link>
+      ))}
+    </div>
   );
 
   if (embedded) {

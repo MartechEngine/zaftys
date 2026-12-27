@@ -107,7 +107,7 @@ export function LogisticsServiceLeaf({ leaf }: Props) {
             Ready to move this freight?
           </h2>
           <p className="mx-auto mb-8 max-w-xl text-lg text-gray-300">
-            Same Amravati desk on WhatsApp or email - owned capacity first, labeled overflow when you need it.
+            Our pan-India dispatch desk on WhatsApp or email - owned capacity first, labeled overflow when you need it.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <LogisticsServiceCtas

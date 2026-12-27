@@ -6,11 +6,88 @@ import { PageHero } from "@/components/PageHero";
 import { HeroEmailButton } from "@/components/HeroEmailButton";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { CTAGroup } from "@/components/CTAGroup";
+import { LaneQuoteForm } from "@/components/logistics/LaneQuoteForm";
 import { heroMailSubjects } from "@/lib/hero-ctas";
 import NotFound from "@/pages/NotFound";
 import { getIndustryBySlug, getRelatedIndustries } from "@/lib/industries-data";
+import { corridorUrl, getCorridor } from "@/lib/corridors-data";
 import { breadcrumbSchema, faqPageSchema } from "@/lib/schema";
 import { paths, industryPath } from "@/lib/site-paths";
+
+const INDUSTRY_CORRIDOR_MAP: Record<string, { truckClass: string; slugs: string[] }> = {
+  "steel-metals": {
+    truckClass: "40ft Flatbed / Coil Trailer (FTL)",
+    slugs: [
+      "odisha-kalinganagar-angul-rourkela-steel",
+      "dolvi-kalamboli-taloja-steel-coils",
+      "bellary-mumbai",
+      "raipur-durg-nagpur-chandrapur",
+    ],
+  },
+  "coal-mining": {
+    truckClass: "10W to 18W Open Body Truck (FTL)",
+    slugs: [
+      "chandrapur-wani-korba-coal-belt",
+      "keonjhar-barbil-hospet-iron-ore",
+      "visakhapatnam-paradip-port",
+      "raipur-durg-nagpur-chandrapur",
+    ],
+  },
+  cement: {
+    truckClass: "10W to 18W Open Body Truck (FTL)",
+    slugs: [
+      "chandrapur-wani-korba-coal-belt",
+      "raipur-durg-nagpur-chandrapur",
+      "pune-nagpur-chandrapur",
+      "ahmedabad-morbi-rajkot-tiles-auto",
+    ],
+  },
+  "container-transport": {
+    truckClass: "20ft / 40ft EXIM Container (FTL)",
+    slugs: [
+      "mundra-port-exim",
+      "jnpt-nhava-sheva-container",
+      "kandla-pipavav-port",
+      "chennai-ennore-kattupalli-port",
+    ],
+  },
+  chemicals: {
+    truckClass: "32ft MXL / SXL Container (FTL)",
+    slugs: [
+      "hazira-dahej-port",
+      "surat-hazira-nagpur-chandrapur",
+      "haldia-surat-mumbai",
+      "kandla-pipavav-port",
+    ],
+  },
+  manufacturing: {
+    truckClass: "32ft MXL / SXL Container (FTL)",
+    slugs: [
+      "pune-nagpur-chandrapur",
+      "mumbai-hazira-delhi-ncr",
+      "ahmedabad-morbi-rajkot-tiles-auto",
+      "western-maharashtra-kolhapur-sangli-solapur",
+    ],
+  },
+  fmcg: {
+    truckClass: "32ft MXL / SXL Container (FTL)",
+    slugs: [
+      "marathwada-latur-gondia-grain-rice-agri",
+      "nashik-lasalgaon-onion-grapes",
+      "mumbai-hazira-delhi-ncr",
+      "south-india-hyderabad-bengaluru-chennai",
+    ],
+  },
+  "industrial-logistics": {
+    truckClass: "40ft Flatbed / Coil Trailer (FTL)",
+    slugs: [
+      "hazira-dahej-port",
+      "visakhapatnam-paradip-port",
+      "pune-nagpur-chandrapur",
+      "mumbai-kolkata-raipur",
+    ],
+  },
+};
 
 const IndustryDetail = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -21,6 +98,10 @@ const IndustryDetail = () => {
   }
 
   const related = getRelatedIndustries(industry);
+  const corridorConfig = INDUSTRY_CORRIDOR_MAP[industry.slug];
+  const mappedCorridors = (corridorConfig?.slugs ?? [])
+    .map((s) => getCorridor(s))
+    .filter((c): c is NonNullable<typeof c> => Boolean(c));
 
   const schema = [
     breadcrumbSchema([
@@ -45,12 +126,12 @@ const IndustryDetail = () => {
       />
 
       <PageHero
+        size="compact"
         badge={industry.title}
         title={industry.seoH1}
         description={industry.description}
         imageSrc={industry.image}
         imageAlt={`${industry.title} freight by ZAFTYS`}
-        className="min-h-[380px] pt-28 pb-14 md:min-h-[420px]"
         prepend={
           <Link
             to={paths.industries}
@@ -151,6 +232,8 @@ const IndustryDetail = () => {
                   <img
                     src={industry.image}
                     alt=""
+                    width={400}
+                    height={300}
                     className="absolute inset-0 h-full w-full object-cover"
                     loading="lazy"
                     decoding="async"
@@ -204,11 +287,48 @@ const IndustryDetail = () => {
                       <Link to={paths.fleet} className="font-semibold text-primary hover:underline">
                         Fleet
                       </Link>
+                      <Link to={paths.logistics.corridors} className="font-semibold text-primary hover:underline">
+                        All 40 corridors
+                      </Link>
                     </div>
                   </div>
                 </div>
               </div>
             </section>
+
+            {/* Live Dedicated Corridors for this Industry */}
+            {mappedCorridors.length > 0 ? (
+              <section className="border border-border bg-white p-5 md:p-6">
+                <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 className="font-heading text-lg font-bold text-navy">
+                    Top {industry.title} corridors &amp; loading belts
+                  </h2>
+                  <Link
+                    to={paths.logistics.corridors}
+                    className="text-xs font-semibold text-primary hover:underline"
+                  >
+                    View all 40 corridors
+                  </Link>
+                </div>
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  {mappedCorridors.map((c) => (
+                    <Link
+                      key={c.slug}
+                      to={corridorUrl(c.slug)}
+                      className="group flex items-center justify-between gap-3 rounded-lg border border-border bg-surface px-3.5 py-2.5 transition-colors hover:border-primary/40 hover:bg-white"
+                    >
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-bold text-navy group-hover:text-primary">
+                          {c.shortName}
+                        </p>
+                        <p className="truncate text-[11px] text-muted-foreground">{c.badge}</p>
+                      </div>
+                      <ArrowRight size={14} className="shrink-0 text-primary" />
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            ) : null}
 
             {/* FAQ compact */}
             <section className="border border-border bg-white p-5 md:p-6">
@@ -324,6 +444,14 @@ const IndustryDetail = () => {
           </aside>
         </div>
       </div>
+
+      <LaneQuoteForm
+        id="industry-lane-quote"
+        heading={`Get a Quote for ${industry.title} Freight`}
+        subheading="Tell us your origin, destination, truck class, and tonnage. Send directly to our pan-India dispatch desk on WhatsApp or email."
+        defaultTruckClass={corridorConfig?.truckClass ?? "32ft MXL / SXL Container (FTL)"}
+        placement={`industry-${industry.slug}`}
+      />
 
       <section className="final-cta-band">
         <div className="container mx-auto container-padding">

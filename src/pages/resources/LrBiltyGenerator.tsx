@@ -555,7 +555,7 @@ export default function LrBiltyGenerator() {
           <div className="hw-meter-orange rounded-2xl px-3.5 py-2.5">
             <p className="text-[11px] font-bold uppercase tracking-wider text-slate-300">LR Number</p>
             <p className="mt-0.5 truncate font-mono text-sm font-bold text-white tabular-nums">
-              {form.lrNumber || "—"}
+              {form.lrNumber || "-"}
             </p>
           </div>
           <div className="hw-meter-sky rounded-2xl px-3.5 py-2.5">
@@ -863,7 +863,7 @@ export default function LrBiltyGenerator() {
                           Company Logo (Browser-Local Only)
                         </p>
                         <p className="text-[11px] text-slate-300">
-                          PNG/JPG resized locally — stays on your device.
+                          PNG/JPG resized locally, stays on your device.
                         </p>
                       </div>
                       <div className="flex flex-wrap items-center gap-2">

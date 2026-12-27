@@ -231,7 +231,7 @@ export default function Container32ftCalculator() {
     <ToolPageLayout
       slug="32ft-container-load-calculator"
       name="32ft Container & Truck Load Calculator"
-      seoTitle="32 Ft Container Truck Load Calculator (SXL/MXL) | ZAFTYS"
+      seoTitle="Free 32ft Container Load Calculator (SXL/MXL) | ZAFTYS"
       seoDescription="Calculate 32ft SXL (7-9T) vs MXL (14-18T) container capacity in CFT, CBM & tons. Multi-SKU, pallet presets, stackability & 14ft to 32ft HQ comparison."
       h1="32ft Container & Truck Load Calculator (SXL vs MXL)"
       subtitle="Add one or multiple carton/pallet SKUs, set stackability limits, and instantly check CFT, CBM, floor footprint, cube-out vs. weigh-out risk, and the best-fit Indian truck from 14ft to 32ft High Cube."

@@ -4,8 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Truck, Users, Code, TrendingUp, Heart, Trophy, ArrowRight, Briefcase, Loader2 } from "lucide-react";
+import { Users, TrendingUp, Heart, Trophy, ArrowRight, Briefcase, Loader2 } from "lucide-react";
 import SEO from "@/components/SEO";
 import { PageHero } from "@/components/PageHero";
 import heroCareers from "@/assets/hero-careers.webp";
@@ -19,18 +18,25 @@ import { pageSeo } from "@/lib/page-seo";
 import { breadcrumbSchema } from "@/lib/schema";
 import { pageHeroCopy } from "@/lib/page-hero-copy";
 
+const INITIAL_FORM = {
+  name: "",
+  phone: "",
+  email: "",
+  city: "",
+  role: "General Application",
+  resumeUrl: "",
+  note: "",
+  website: "",
+};
+
 const Careers = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    role: "General Application",
-    resumeUrl: "",
-    website: "",
-  });
+  const [formData, setFormData] = useState(INITIAL_FORM);
 
-  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+  ) => {
     const { id, value } = e.target;
     setFormData((prev) => ({ ...prev, [id]: value }));
   };
@@ -48,33 +54,31 @@ const Careers = () => {
         body: JSON.stringify(formData),
       });
 
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
+      let result: { success?: boolean; error?: string } = {};
+      try {
+        result = await response.json();
+      } catch {
+        result = {};
       }
 
-      const result = await response.json();
-
-      if (result.success) {
-        trackEvent("form_careers_success", { placement: "careers-form", role: formData.role });
-        toast({
-          title: "Application Submitted",
-          description: "Our HR team will review your profile and get in touch.",
-        });
-        setFormData({
-          name: "",
-          email: "",
-          role: "General Application",
-          resumeUrl: "",
-          website: "",
-        });
-        (e.currentTarget as HTMLFormElement).reset();
-      } else {
-        throw new Error(result.error || "Failed to submit application");
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || `HTTP ${response.status}`);
       }
-    } catch (error) {
+
+      trackEvent("form_careers_success", { placement: "careers-form", role: formData.role });
       toast({
-        title: "Error",
-        description: "Something went wrong. Please try again later.",
+        title: "Application Submitted",
+        description: "Our HR team will review your profile and reach out shortly.",
+      });
+      setFormData(INITIAL_FORM);
+    } catch (err) {
+      const msg =
+        err instanceof Error && err.message && !err.message.startsWith("HTTP ")
+          ? err.message
+          : "Could not send your application right now. Please email info@zaftys.com or WhatsApp us.";
+      toast({
+        title: "Submission Failed",
+        description: msg,
         variant: "destructive",
       });
     } finally {
@@ -84,25 +88,52 @@ const Careers = () => {
 
   const positions = [
     {
-      title: "Senior Fleet Driver",
+      title: "Logistics & Supply Chain Executive",
       type: "Full-time",
-      location: "Multiple Locations",
-      requirements: "Valid commercial license, 5+ years experience, GPS proficiency.",
-      perks: ["Performance bonuses", "Health insurance", "Paid leave"],
+      location: "Pan-India / Hybrid",
+      requirements:
+        "Manage FTL/container dispatches, lane planning, carrier coordination, and POD/GST close-outs across industrial corridors.",
+      perks: ["Performance incentives", "Growth track", "TMS training"],
     },
     {
-      title: "Logistics Coordinator",
+      title: "Dispatch & Operations Coordinator",
       type: "Full-time",
-      location: "Amravati (HQ)",
-      requirements: "Experience with TMS/ERP systems, strong communication skills.",
-      perks: ["Career progression", "Tech training", "Competitive salary"],
+      location: "Amravati (HQ) / Hybrid",
+      requirements:
+        "Handle daily truck indents, weighbridge checks, e-Way Bill validity, and live trip tracking with plants and transporters.",
+      perks: ["Shift stability", "Operations training", "Performance bonus"],
     },
     {
-      title: "Backend Developer (TMS)",
-      type: "Remote / Hybrid",
-      location: "Remote / Amravati",
-      requirements: "Node.js, React, PostgreSQL experience. Logistics domain knowledge is a plus.",
-      perks: ["Flexible hours", "Innovation budget", "Latest tech stack"],
+      title: "Business Development Manager (3PL & Enterprise)",
+      type: "Full-time",
+      location: "Mumbai / Pune / Remote",
+      requirements:
+        "Acquire manufacturing, steel, mining, cement, and EXIM accounts for contracted FTL/3PL lanes and ZAFTYS TMS.",
+      perks: ["Uncapped commission", "Field allowance", "Leadership path"],
+    },
+    {
+      title: "Sales Executive (TMS & Freight Solutions)",
+      type: "Full-time",
+      location: "Remote / Hybrid",
+      requirements:
+        "Drive demos and onboarding for transport offices, brokers, and SME fleets adopting ZAFTYS TMS and TranZfort.",
+      perks: ["Incentive structure", "Flexible work", "Direct founder access"],
+    },
+    {
+      title: "Marketing Intern (Paid Internship)",
+      type: "Paid Internship",
+      location: "Remote",
+      requirements:
+        "Work on B2B logistics content, LinkedIn/social campaigns, SEO research, email outreach, and growth experiments.",
+      perks: ["Monthly stipend", "Certificate & LOR", "PPO opportunity"],
+    },
+    {
+      title: "Supply Chain & BD Intern (Paid Internship)",
+      type: "Paid Internship",
+      location: "Remote / Hybrid",
+      requirements:
+        "Support lane pricing research, shipper lead generation, transporter onboarding, and live logistics operations.",
+      perks: ["Monthly stipend", "Real ops exposure", "PPO opportunity"],
     },
   ];
 
@@ -143,16 +174,35 @@ const Careers = () => {
           <div className="max-w-4xl mx-auto text-center mb-16">
             <h2 className="text-3xl font-heading font-bold mb-6 text-navy">More than a job title.</h2>
             <p className="text-lg text-muted-foreground">
-              Whether you are behind the wheel, on the dispatch floor, or building ZAFTYS TMS, the work is real trips: commercial freight, marketplace matching, and a desk in Amravati.
+              Work on real industrial freight, supply chain growth, and pan-India B2B sales across major ports, manufacturing hubs, and transport networks.
             </p>
+          </div>
+
+          <div className="mb-12 rounded-2xl border-2 border-emerald-600/30 bg-emerald-50/60 p-6 md:flex md:items-center md:justify-between md:gap-6">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
+                Commercial Truck Drivers · 100% Free
+              </p>
+              <h3 className="mt-1 font-heading text-xl font-bold text-navy">
+                Looking for a Truck Driver Job? Apply Free on TranZfort.
+              </h3>
+              <p className="mt-1.5 max-w-2xl text-sm text-navy/80">
+                No truck or RC verification required. Create a 10-second Driver Card, optionally upload a private DL photo, and apply free to verified fleets across India.
+              </p>
+            </div>
+            <Button asChild size="lg" variant="accent" className="mt-4 shrink-0 md:mt-0">
+              <a href="/network/tranzfort#driver-hiring">
+                Explore Free Driver Jobs <ArrowRight className="ml-2" size={16} />
+              </a>
+            </Button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
               { icon: Heart, title: "Wellness", desc: "Health and safety support appropriate to role. Details during hiring." },
-              { icon: TrendingUp, title: "Growth", desc: "Clear paths to develop skills in operations, coordination, and technology." },
-              { icon: Trophy, title: "Rewards", desc: "Performance and safety recognition where applicable, structured through HR policy." },
-              { icon: Users, title: "Culture", desc: "A supportive environment rooted in operational discipline and family values." },
+              { icon: TrendingUp, title: "Growth", desc: "Clear paths in supply chain operations, BD, sales, and growth marketing." },
+              { icon: Trophy, title: "Rewards", desc: "Performance incentives, paid internship stipends, and recognition." },
+              { icon: Users, title: "Culture", desc: "A supportive team rooted in ownership, speed, and operational discipline." },
             ].map((item, index) => (
               <Card
                 key={index}
@@ -176,17 +226,26 @@ const Careers = () => {
         <div className="container mx-auto container-padding">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-heading font-bold mb-4 text-navy">Current openings</h2>
+            <p className="mx-auto max-w-2xl text-sm text-muted-foreground">
+              Open roles across logistics operations, business development, B2B sales, and paid internships in marketing and supply chain.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-            {positions.map((job, index) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            {positions.map((job) => (
               <Card
-                key={index}
+                key={job.title}
                 className="flex h-full flex-col border border-border bg-white shadow-sm transition-[box-shadow,border-color] duration-200 hover:border-primary/35 hover:shadow-md"
               >
-                <CardContent className="p-8 flex flex-col h-full">
+                <CardContent className="p-7 flex flex-col h-full">
                   <div className="mb-4">
-                    <span className="text-xs font-bold uppercase tracking-wider text-accent bg-accent/10 px-2 py-1 rounded">
+                    <span
+                      className={`text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded ${
+                        job.type === "Paid Internship"
+                          ? "bg-emerald-600/10 text-emerald-700"
+                          : "bg-accent/10 text-accent"
+                      }`}
+                    >
                       {job.type}
                     </span>
                   </div>
@@ -197,12 +256,12 @@ const Careers = () => {
                   <p className="text-muted-foreground text-sm mb-6 flex-grow">
                     {job.requirements}
                   </p>
-                  
+
                   <div className="space-y-2 mb-6 pt-4 border-t border-border">
                     <p className="text-xs font-semibold text-navy">Perks:</p>
                     <div className="flex flex-wrap gap-2">
-                      {job.perks.map((perk, pIndex) => (
-                        <span key={pIndex} className="text-xs bg-secondary text-secondary-foreground px-2 py-1 rounded">
+                      {job.perks.map((perk) => (
+                        <span key={perk} className="text-xs bg-secondary text-secondary-foreground px-2 py-1 rounded">
                           {perk}
                         </span>
                       ))}
@@ -232,17 +291,17 @@ const Careers = () => {
         <div className="container mx-auto container-padding">
           <div className="max-w-2xl mx-auto">
             <div className="text-center mb-10">
-              <h2 className="text-3xl font-heading font-bold mb-4">Don't see your role?</h2>
+              <h2 className="text-3xl font-heading font-bold mb-4">Apply to ZAFTYS</h2>
               <p className="text-gray-300">
-                We're always looking for talent. Send us your details and we'll keep you on file.
+                Select a role or submit a general application. Resume link is optional if you add a short note.
               </p>
             </div>
 
             <Card className="bg-white/5 border-white/10">
               <CardContent className="p-8">
-                <form className="space-y-6" onSubmit={handleSubmit}>
+                <form className="space-y-5" onSubmit={handleSubmit}>
                   {/* Honeypot field - hidden from real users */}
-                  <div className="hidden">
+                  <div className="hidden" aria-hidden="true">
                     <input
                       type="text"
                       id="website"
@@ -253,32 +312,57 @@ const Careers = () => {
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div className="space-y-2">
-                      <Label htmlFor="name" className="text-gray-200">Full Name</Label>
+                      <Label htmlFor="name" className="text-gray-200">Full Name *</Label>
                       <Input
                         id="name"
-                        placeholder="Jane Doe"
-                        className="bg-white/10 border-white/20 text-white placeholder:text-gray-500"
+                        placeholder="Your full name"
+                        className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
                         value={formData.name}
                         onChange={handleChange}
                         required
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="email" className="text-gray-200">Email</Label>
+                      <Label htmlFor="phone" className="text-gray-200">Phone / WhatsApp *</Label>
                       <Input
-                        id="email"
-                        type="email"
-                        placeholder="jane@example.com"
-                        className="bg-white/10 border-white/20 text-white placeholder:text-gray-500"
-                        value={formData.email}
+                        id="phone"
+                        type="tel"
+                        placeholder="+91 98XXXXXXXX"
+                        className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+                        value={formData.phone}
                         onChange={handleChange}
                         required
                       />
                     </div>
                   </div>
-                  
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div className="space-y-2">
+                      <Label htmlFor="email" className="text-gray-200">Email *</Label>
+                      <Input
+                        id="email"
+                        type="email"
+                        placeholder="you@example.com"
+                        className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+                        value={formData.email}
+                        onChange={handleChange}
+                        required
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="city" className="text-gray-200">Current City</Label>
+                      <Input
+                        id="city"
+                        placeholder="e.g. Mumbai, Pune, Delhi"
+                        className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+                        value={formData.city}
+                        onChange={handleChange}
+                      />
+                    </div>
+                  </div>
+
                   <div className="space-y-2">
                     <Label htmlFor="role" className="text-gray-200">Role</Label>
                     <select
@@ -290,22 +374,37 @@ const Careers = () => {
                       <option value="General Application">General Application</option>
                       {positions.map((pos) => (
                         <option key={pos.title} value={pos.title}>
-                          {pos.title}
+                          {pos.title} ({pos.type})
                         </option>
                       ))}
                     </select>
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="resumeUrl" className="text-gray-200">Resume / LinkedIn / Portfolio URL</Label>
+                    <Label htmlFor="resumeUrl" className="text-gray-200">
+                      Resume / LinkedIn URL <span className="text-gray-400 font-normal">(optional)</span>
+                    </Label>
                     <Input
                       id="resumeUrl"
                       type="url"
-                      placeholder="https://linkedin.com/in/your-profile or Google Drive resume link"
+                      placeholder="https://linkedin.com/in/your-profile or Google Drive link"
                       className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
                       value={formData.resumeUrl}
                       onChange={handleChange}
-                      required
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="note" className="text-gray-200">
+                      Brief Experience / Why ZAFTYS? <span className="text-gray-400 font-normal">(optional)</span>
+                    </Label>
+                    <Textarea
+                      id="note"
+                      rows={3}
+                      placeholder="Share your background, availability, or internship goals."
+                      className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+                      value={formData.note}
+                      onChange={handleChange}
                     />
                   </div>
 
@@ -313,7 +412,7 @@ const Careers = () => {
                     {isSubmitting ? (
                       <>Submitting... <Loader2 className="ml-2 h-4 w-4 animate-spin" /></>
                     ) : (
-                      "Submit General Application"
+                      "Submit Application"
                     )}
                   </Button>
                 </form>

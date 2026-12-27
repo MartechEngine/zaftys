@@ -14,6 +14,8 @@ export type AdSlotId =
 
 export type AdSlotMode = "house" | "sponsor" | "adsense";
 
+export type AdContext = "default" | "global_exim" | "compliance_docs" | "reports";
+
 export type AdMediaAsset = {
   /** Use "image" for static WebP/PNG/JPG, animated WebP, or GIF; "video" for silent WebM/MP4 loops. */
   kind: "image" | "video";
@@ -37,6 +39,12 @@ export type SponsorCreative = {
   /** Customizable campaign divert URL (internal route or external URL with UTMs). */
   href: string;
   external?: boolean;
+  /**
+   * Optional real product UI screenshot shown on context-aware cards
+   * (Global EXIM, Compliance/Docs, Market Reports) instead of repeating trucker videos.
+   */
+  previewImg?: string;
+  previewAlt?: string;
   /**
    * Optional full-bleed clickable visual banner (image / animated WebP / GIF / silent video).
    * When set, SmartAdSlot renders ONLY the clickable media asset (no text card or CTA button).
@@ -90,7 +98,7 @@ const sidebarCard2: AdSlotConfig = {
       kind: "video",
       wideSrc: "/images/banners/tranzfort-supplier-wide.mp4",
       cardSrc: "/images/banners/tranzfort-supplier-card.mp4",
-      posterWideSrc: "/images/banners/tranzfort-supplier-wide.png",
+      posterWideSrc: "/images/banners/tranzfort-supplier-wide.webp",
       posterCardSrc: "/images/banners/tranzfort-supplier-card.jpg",
       alt: "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission",
     },
@@ -113,7 +121,7 @@ const sidebarCard3: AdSlotConfig = {
       kind: "video",
       wideSrc: "/images/banners/tranzfort-trucker-wide.mp4",
       cardSrc: "/images/banners/tranzfort-trucker-card.mp4",
-      posterWideSrc: "/images/banners/tranzfort-trucker-wide.png",
+      posterWideSrc: "/images/banners/tranzfort-trucker-wide.webp",
       posterCardSrc: "/images/banners/tranzfort-trucker-card.jpg",
       alt: "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission",
     },
@@ -160,7 +168,7 @@ export const adSlotsConfig: Record<AdSlotId, AdSlotConfig> = {
         kind: "video",
         wideSrc: "/images/banners/tranzfort-trucker-wide.mp4",
         cardSrc: "/images/banners/tranzfort-trucker-card.mp4",
-        posterWideSrc: "/images/banners/tranzfort-trucker-wide.png",
+        posterWideSrc: "/images/banners/tranzfort-trucker-wide.webp",
         posterCardSrc: "/images/banners/tranzfort-trucker-card.jpg",
         alt: "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission",
       },
@@ -171,6 +179,198 @@ export const adSlotsConfig: Record<AdSlotId, AdSlotConfig> = {
   sidebar_2: sidebarCard2,
   sidebar_3: sidebarCard3,
 };
+
+/**
+ * Context-aware house creatives so Global EXIM blogs, GST/TDS/document compliance guides,
+ * and institutional Market Reports show relevant real product UI screenshots instead of
+ * repeating domestic TranZfort trucker videos.
+ */
+const contextualHouseCreatives: Record<
+  Exclude<AdContext, "default">,
+  Partial<Record<AdSlotId, SponsorCreative>>
+> = {
+  global_exim: {
+    post_answer: {
+      id: "ctx-exim-tms-wide",
+      badge: "ZAFTYS EXIM TMS",
+      headline: "Multi-Leg Ocean, Air & Rail EXIM TMS ($0 Solo Forever)",
+      body: "BYOC DCSA v3.0 & IATA ONE Record tracking at $0 markup, 3D container load planner, demurrage clocks, and local NAN-C doc parsing.",
+      ctaLabel: "Explore EXIM TMS",
+      href: "/exim-tms?utm_source=zoneb_exim&utm_campaign=exim_tms",
+      previewImg: "/images/exim/exim-overview.webp",
+      previewAlt: "ZAFTYS TMS International EXIM & Customs overview screen",
+    },
+    mid_card: {
+      id: "ctx-exim-nanc-mid",
+      badge: "NAN-C Local AI",
+      headline: "Parse Commercial Invoices, Packing Lists & MBL/HBL Offline",
+      body: "Zero data egress. Deterministic validators check weights, totals, and HS codes with grammar-constrained JSON output.",
+      ctaLabel: "Explore NAN-C",
+      href: "/nan-c?utm_source=zoneb_exim&utm_campaign=nan_c",
+      previewImg: "/images/tms/2026-nan-c-approve.webp",
+      previewAlt: "NAN-C AI approval guardrail screen inside ZAFTYS TMS",
+    },
+    sidebar_1: {
+      id: "ctx-exim-s1",
+      badge: "ZAFTYS EXIM TMS",
+      headline: "EXIM AI TMS: $0 Solo · $179/mo Team",
+      body: "Multi-leg Ocean, Air & Rail shipments, BYOC carrier APIs, 3D load planner & free trade data mirror.",
+      ctaLabel: "Explore EXIM TMS",
+      href: "/exim-tms?utm_source=zoneb_exim_rail&utm_campaign=exim_tms",
+      previewImg: "/images/exim/exim-containers-dd.webp",
+      previewAlt: "ZAFTYS TMS Containers, D&D Clocks & ISO 6346 validator screen",
+    },
+    sidebar_2: {
+      id: "ctx-exim-s2",
+      badge: "NAN-C · On-Prem AI",
+      headline: "Zero-GPU Local AI for Trade Docs & ERP",
+      body: "100% valid JSON payloads, sub-200ms execution, zero outbound API calls, and Schema-Validation PoV.",
+      ctaLabel: "Explore NAN-C",
+      href: "/nan-c?utm_source=zoneb_exim_rail&utm_campaign=nan_c",
+      previewImg: "/images/tms/2026-nan-c-approve.webp",
+      previewAlt: "NAN-C local AI approval workflow",
+    },
+    sidebar_3: {
+      id: "ctx-exim-s3",
+      badge: "Pricing · USD",
+      headline: "Start $0 Solo Forever. Flat Team Tiers.",
+      body: "No per-container or per-shipment markups. Windows desktop app included free.",
+      ctaLabel: "See USD Pricing",
+      href: "/pricing?utm_source=zoneb_exim_rail&utm_campaign=pricing",
+      previewImg: "/images/tms/2026-shipments-lifecycle.webp",
+      previewAlt: "ZAFTYS TMS shipment lifecycle screen",
+    },
+  },
+  compliance_docs: {
+    post_answer: {
+      id: "ctx-docs-studio-wide",
+      badge: "Print Studio",
+      headline: "3-Copy LR/Bilty, Challan & GST Invoice Print Studio ($0 Solo)",
+      body: "5 document types across 7 paper sizes (A4, A5, 80mm thermal, dot-matrix) with GST RCM, TDS 194C/393 rules, and offline doc-series leasing.",
+      ctaLabel: "Explore Print Studio",
+      href: "/documents?utm_source=zoneb_docs&utm_campaign=print_studio",
+      previewImg: "/images/tms/2026-print-studio.webp",
+      previewAlt: "ZAFTYS Print Studio LR and Bilty layout screenshot",
+    },
+    mid_card: {
+      id: "ctx-docs-gst-mid",
+      badge: "Billing & Audit",
+      headline: "Immutable Double-Entry Freight Ledger + Tally Sync",
+      body: "Verify base freight, GST checksums, e-Way Bill validity, and 3-way weighbridge variances without manual re-typing.",
+      ctaLabel: "Explore ZAFTYS TMS",
+      href: "/zaftys-tms?utm_source=zoneb_docs&utm_campaign=zaftys_tms",
+      previewImg: "/images/tms/2026-billing-gst.webp",
+      previewAlt: "ZAFTYS TMS GST billing and audit screen",
+    },
+    sidebar_1: {
+      id: "ctx-docs-s1",
+      badge: "Print Studio",
+      headline: "LR/Bilty & GST Docs (5 Types × 7 Sizes)",
+      body: "Print A4, A5, 80mm thermal & dot-matrix copies with offline number-series leasing.",
+      ctaLabel: "Explore Print Studio",
+      href: "/documents?utm_source=zoneb_docs_rail&utm_campaign=print_studio",
+      previewImg: "/images/tms/2026-print-studio.webp",
+      previewAlt: "ZAFTYS Print Studio screenshot",
+    },
+    sidebar_2: {
+      id: "ctx-docs-s2",
+      badge: "NAN-C OCR",
+      headline: "Local Bilty & Invoice OCR (No LLM Math)",
+      body: "Extract messy carrier PDFs on-device while deterministic code checks GST & totals.",
+      ctaLabel: "Explore NAN-C",
+      href: "/nan-c?utm_source=zoneb_docs_rail&utm_campaign=nan_c",
+      previewImg: "/images/tms/2026-nan-c-approve.webp",
+      previewAlt: "NAN-C approval guardrails screenshot",
+    },
+    sidebar_3: {
+      id: "ctx-docs-s3",
+      badge: "GST & Tally Sync",
+      headline: "Dual-Ledger Khata & Tally Prime Export",
+      body: "Stop silent edits with SHA-256 rate freeze, TDS 194C/393 checks, and clean GST exports.",
+      ctaLabel: "See TMS Pricing",
+      href: "/pricing?utm_source=zoneb_docs_rail&utm_campaign=pricing",
+      previewImg: "/images/tms/2026-billing-gst.webp",
+      previewAlt: "ZAFTYS TMS GST billing screen",
+    },
+  },
+  reports: {
+    post_answer: {
+      id: "ctx-rep-tms-wide",
+      badge: "ZAFTYS Transport OS",
+      headline: "150-Screen Domestic & EXIM AI TMS Built on an Immutable Truth Spine",
+      body: "322 fail-closed RBAC APIs, 82 Postgres tables (FORCE RLS), YMS QR gate control, 3-way freight audit, and Scope 1-3 ESG reporting.",
+      ctaLabel: "Explore ZAFTYS TMS",
+      href: "/zaftys-tms?utm_source=zoneb_reports&utm_campaign=zaftys_tms",
+      previewImg: "/images/tms/2026-command-center.webp",
+      previewAlt: "ZAFTYS TMS command center screenshot",
+    },
+    mid_card: {
+      id: "ctx-rep-nanc-mid",
+      badge: "Enterprise AI",
+      headline: "Book a NAN-C Core Schema-Validation PoV (Zero Data Egress)",
+      body: "Benchmark our proprietary 3-tier logistics AI against your anonymized LRs, invoices, and ERP schemas locally before signing an annual node license.",
+      ctaLabel: "Explore NAN-C",
+      href: "/nan-c?utm_source=zoneb_reports&utm_campaign=nan_c",
+      previewImg: "/images/tms/2026-nan-c-approve.webp",
+      previewAlt: "NAN-C governance and approval screen",
+    },
+    sidebar_1: {
+      id: "ctx-rep-s1",
+      badge: "ZAFTYS TMS",
+      headline: "150-Screen AI Transport OS ($0 Solo)",
+      body: "Domestic FTL/PTL + multi-leg EXIM, Tally sync, YMS QR gate & 7 zero-login portals.",
+      ctaLabel: "Explore TMS",
+      href: "/zaftys-tms?utm_source=zoneb_reports_rail&utm_campaign=zaftys_tms",
+      previewImg: "/images/tms/2026-command-center.webp",
+      previewAlt: "ZAFTYS TMS command center",
+    },
+    sidebar_2: {
+      id: "ctx-rep-s2",
+      badge: "NAN-C Core",
+      headline: "Air-Gapped On-Premise Logistics AI",
+      body: "Zero-GPU local inference, 100% schema-valid JSON, and sub-1s kill-switch.",
+      ctaLabel: "Book PoV",
+      href: "/nan-c?utm_source=zoneb_reports_rail&utm_campaign=nan_c",
+      previewImg: "/images/tms/2026-nan-c-approve.webp",
+      previewAlt: "NAN-C approval screen",
+    },
+    sidebar_3: {
+      id: "ctx-rep-s3",
+      badge: "TranZfort · 0%",
+      headline: "0% Commission Loads & Free Driver Hiring",
+      body: "DB-locked 0.00% commission freight marketplace connected natively to ZAFTYS TMS.",
+      ctaLabel: "Explore TranZfort",
+      href: "/network/tranzfort?utm_source=zoneb_reports_rail&utm_campaign=tranzfort",
+      previewImg: "/images/tms/2026-fleet-hub.webp",
+      previewAlt: "ZAFTYS fleet and TranZfort network hub",
+    },
+  },
+};
+
+export function getContextualHouseCreative(
+  slotId: AdSlotId,
+  context: AdContext = "default",
+): SponsorCreative {
+  if (context === "default") return adSlotsConfig[slotId].house;
+  const resolvedKey: AdSlotId = slotId === "sidebar" ? "sidebar_1" : slotId;
+  return contextualHouseCreatives[context][resolvedKey] ?? adSlotsConfig[slotId].house;
+}
+
+export function resolveAdContextForPost(post: {
+  slug: string;
+  locale?: string;
+}): AdContext {
+  if (post.locale === "en_US") return "global_exim";
+  const s = post.slug.toLowerCase();
+  if (
+    /gst|tds|rcm|bilty|lorry-receipt|eway-bill|e-way-bill|dual-ledger|epod|invoice|tms-software-pricing|offline-local-ai/.test(
+      s,
+    )
+  ) {
+    return "compliance_docs";
+  }
+  return "default";
+}
 
 /**
  * Returns the 0-based section index after which to insert the in-flow `mid_card` slot.

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 import { PageHero } from "@/components/PageHero";
@@ -13,7 +13,8 @@ import {
 import { AgenticSurfacesBand } from "@/components/AgenticSurfacesBand";
 import { AgentChatMediaPair } from "@/components/AgentChatMediaPair";
 import { paths } from "@/lib/site-paths";
-import { WHATSAPP_TMS_FREE_VERIFY_MESSAGE, mailtoCompany } from "@/lib/constants";
+import { externalLinks, WHATSAPP_TMS_FREE_VERIFY_MESSAGE, mailtoCompany } from "@/lib/constants";
+import { trackEvent } from "@/lib/analytics";
 import { pageSeo } from "@/lib/page-seo";
 import { pageHeroAlts } from "@/lib/page-heroes";
 import { technologyHubCopy } from "@/lib/technology-hub-copy";
@@ -70,8 +71,17 @@ const Technology = () => (
           </a>
         </Button>
         <Button asChild size="lg" variant="on-dark-outline">
+          <a
+            href={externalLinks.tmsDesktopWin}
+            download
+            onClick={() => trackEvent("cta_desktop_download", { placement: "tms-hero", os: "windows" })}
+          >
+            <Download className="mr-2" size={18} /> Download for Windows
+          </a>
+        </Button>
+        <Button asChild size="lg" variant="on-dark-outline">
           <Link to={paths.pricing}>
-            See Dom ($0/$79) &amp; EXIM ($0/$179) Pricing
+            See Pricing
           </Link>
         </Button>
       </CTAGroup>
@@ -80,28 +90,88 @@ const Technology = () => (
         <Link to={paths.login} className="font-semibold text-white underline hover:text-accent-light">
           app.zaftys.com →
         </Link>
-        ).
+        ). Compare against{" "}
+        <Link to={paths.compare.superprocure} className="font-semibold text-white underline hover:text-accent-light">
+          SuperProcure
+        </Link>{" "}
+        or meet{" "}
+        <Link to={paths.about} className="font-semibold text-white underline hover:text-accent-light">
+          ZAFTYS
+        </Link>
+        .
       </p>
     </PageHero>
+
+    <section className="border-t border-border bg-white py-6">
+      <div className="mx-auto w-full max-w-[90rem] px-5 md:px-10 lg:px-14">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {c.scaleStrip.map((item) => (
+            <div key={item.label} className="rounded-lg border border-border bg-surface/60 px-3 py-3 text-center">
+              <p className="font-heading text-xl font-bold text-navy md:text-2xl">{item.value}</p>
+              <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                {item.label}
+              </p>
+            </div>
+          ))}
+        </div>
+        <div className="mx-auto mt-6 max-w-5xl overflow-hidden rounded-2xl border border-border bg-[#060d18] shadow-md">
+          <video
+            src="/media/zaftys-tms-ad-banner.mp4"
+            poster="/images/banners/zaftys-tms-ad-banner-poster.webp"
+            width={1280}
+            height={720}
+            className="block aspect-video h-auto w-full"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            aria-label="ZAFTYS TMS 2026 product tour: Command Center, Dispatch Board, Print Studio, and NAN-C approvals"
+          />
+        </div>
+      </div>
+    </section>
 
     <section className="border-t border-border bg-navy py-8 text-white">
       <div className="mx-auto flex w-full max-w-[90rem] flex-col items-start justify-between gap-4 px-5 md:flex-row md:items-center md:px-10 lg:px-14">
         <div className="max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-widest text-accent">
-            Live Integration · Zero Double Data Entry
+            Live Bridge · Loads + Driver Hiring · Zero Double Entry
           </p>
           <h2 className="mt-1 font-heading text-xl font-bold md:text-2xl">
-            One-Push Overflow: Push open TMS loads to the free TranZfort marketplace in one click.
+            1-Push TranZfort Overflow &amp; Driver Hiring Desk (/network/jobs).
           </h2>
           <p className="mt-1.5 text-sm text-gray-300">
-            Don't do data entry twice. When your own fleet is booked out, publish any open indent from ZAFTYS TMS straight to TranZfort (0% commission) while keeping LR, ePOD, and GST billing unified.
+            Push open indents straight to 0.00%-commission TranZfort Super Loads, and post driver vacancies with private DL review and 1-click &ldquo;+ Add to TMS Fleet&rdquo; onboarding.
           </p>
         </div>
         <Button asChild variant="on-dark-outline" size="lg">
           <Link to={paths.network.tranzfort} className="shrink-0">
-            Explore TranZfort (0%) <ArrowRight className="ml-2" size={16} />
+            Explore TranZfort &amp; Hiring <ArrowRight className="ml-2" size={16} />
           </Link>
         </Button>
+      </div>
+    </section>
+
+    <section className="border-t border-border bg-surface py-12 md:py-16">
+      <div className="mx-auto w-full max-w-[90rem] px-5 md:px-10 lg:px-14">
+        <div className="max-w-4xl">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">
+            {c.truthSpine.eyebrow}
+          </p>
+          <h2 className="font-heading text-2xl font-bold text-navy md:text-4xl">
+            {c.truthSpine.h2}
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-navy/85">{c.truthSpine.answer}</p>
+        </div>
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {c.truthSpine.pillars.map((p) => (
+            <article key={p.title} className="rounded-xl border border-border bg-white p-6">
+              <h3 className="font-heading text-lg font-bold text-navy">{p.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
 
@@ -236,6 +306,31 @@ const Technology = () => (
               </article>
             );
           })}
+        </div>
+      </div>
+    </section>
+
+    <section className="border-t border-border bg-white px-5 py-12 md:px-8 md:py-14">
+      <div className="mx-auto max-w-7xl">
+        <div className="mx-auto mb-8 max-w-2xl text-center">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">
+            Zero App Install Required
+          </p>
+          <h2 className="font-heading text-2xl font-bold text-navy md:text-3xl">
+            7 Zero-Login Public Token Portals
+          </h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Share scoped, expiring links directly with shippers, drivers, gate guards, and carriers, no login or app download needed.
+          </p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
+          {c.publicPortals.map((portal) => (
+            <div key={portal.path} className="rounded-xl border border-border bg-surface/60 p-4">
+              <p className="font-heading text-xs font-bold text-navy">{portal.name}</p>
+              <p className="mt-1 font-mono text-[10px] text-primary">{portal.path}</p>
+              <p className="mt-1.5 text-xs leading-snug text-muted-foreground">{portal.desc}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

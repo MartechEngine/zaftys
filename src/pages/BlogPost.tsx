@@ -21,7 +21,7 @@ const BlogPost = () => {
       { name: "Blog", path: "/blog" },
       { name: post.title, path: `/blog/${post.slug}` },
     ]),
-    blogPostingSchema(post),
+    blogPostingSchema({ ...post, locale: post.locale }),
     faqPageSchema(post.faqs),
   ];
 

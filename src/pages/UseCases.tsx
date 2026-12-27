@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import SEO from "@/components/SEO";
+import { PageHero } from "@/components/PageHero";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -23,6 +24,7 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { TranZfortAppCta } from "@/components/TranZfortAppCta";
 import { pageSeo } from "@/lib/page-seo";
 import { paths, getUseCasePath } from "@/lib/site-paths";
+import heroFleet from "@/assets/hero-fleet.webp";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 import NotFound from "@/pages/NotFound";
 import {
@@ -78,70 +80,64 @@ export default function UseCases() {
           ]}
         />
 
-        {/* Hero */}
-        <section className="bg-navy pt-32 pb-16 text-white md:pt-40 md:pb-24">
-          <div className="container mx-auto container-padding max-w-5xl">
+        <PageHero
+          size="compact"
+          badge={`${active.eyebrow} · ${active.priceAnchor}`}
+          title={active.title}
+          description={active.summary}
+          imageSrc={
+            active.slug.includes("exim")
+              ? "/images/corridors/corridor-ports.webp"
+              : active.slug.includes("steel") || active.slug.includes("plant")
+                ? "/images/corridors/corridor-steel.webp"
+                : active.slug.includes("trucker") || active.slug.includes("return")
+                  ? "/images/corridors/corridor-trunks.webp"
+                  : heroFleet
+          }
+          imageAlt={`${active.title} logistics operations`}
+          prepend={
             <Link
               to={paths.useCases}
-              className="mb-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-silver hover:text-white"
+              className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-300 transition-colors hover:text-white"
             >
               <ArrowLeft size={14} /> All 6 Use Cases
             </Link>
+          }
+        >
+          <div className="flex flex-wrap gap-3">
+            <Button asChild variant="accent" size="lg" className="font-semibold">
+              <Link to={active.primaryCta.to}>
+                {active.primaryCta.label} <ArrowRight size={16} className="ml-2" />
+              </Link>
+            </Button>
+            <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
+              <Link to={active.secondaryCta.to}>
+                {active.secondaryCta.label}
+              </Link>
+            </Button>
+            <WhatsAppButton label="WhatsApp Desk" placement={`use-case-${active.slug}`} />
+          </div>
+        </PageHero>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Badge variant="outline" className="border-cyan/40 text-cyan">
-                {active.eyebrow}
-              </Badge>
-              <Badge className="bg-accent/20 text-accent hover:bg-accent/20">
-                {active.priceAnchor}
-              </Badge>
-            </div>
-
-            <div className="mt-4 flex items-start gap-4">
-              <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-accent sm:flex">
-                <ActiveIcon size={24} />
-              </div>
-              <h1 className="font-heading text-3xl font-bold leading-tight md:text-5xl">
-                {active.title}
-              </h1>
-            </div>
-
-            <p className="mt-5 max-w-3xl text-base leading-relaxed text-gray-300 md:text-lg">
-              {active.summary}
-            </p>
-
-            <div className="mt-5 flex flex-wrap items-center gap-2 text-xs text-silver">
+        <div className="border-b border-border bg-white py-3.5">
+          <div className="container mx-auto container-padding flex max-w-6xl flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
               <MapPin size={14} className="text-accent" />
-              <span className="font-semibold uppercase tracking-wider">Key Hubs:</span>
+              <span className="font-semibold uppercase tracking-wider text-navy">Key Hubs:</span>
               <span>{active.hubs}</span>
             </div>
-
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2">
               {active.stackPills.map((pill) => (
                 <span
                   key={pill}
-                  className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-semibold text-white/90"
+                  className="rounded-md border border-border bg-slate-50 px-2.5 py-1 text-xs font-semibold text-navy"
                 >
                   {pill}
                 </span>
               ))}
             </div>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild variant="accent" size="lg" className="font-semibold">
-                <Link to={active.primaryCta.to}>
-                  {active.primaryCta.label} <ArrowRight size={16} className="ml-2" />
-                </Link>
-              </Button>
-              <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
-                <Link to={active.secondaryCta.to}>
-                  {active.secondaryCta.label}
-                </Link>
-              </Button>
-              <WhatsAppButton label="WhatsApp Desk" placement={`use-case-${active.slug}`} />
-            </div>
           </div>
-        </section>
+        </div>
 
         {/* 4-Stage Day-in-the-Life: Before vs With ZAFTYS */}
         <section className="section-padding border-b border-border bg-white">
@@ -378,50 +374,45 @@ export default function UseCases() {
         ]}
       />
 
-      {/* Hub Hero with Dual CTAs & 6 Role Quick-Jump Pills */}
-      <section className="bg-navy pt-32 pb-16 text-white md:pt-40 md:pb-24">
-        <div className="container mx-auto container-padding max-w-5xl text-center">
-          <Badge variant="outline" className="mb-4 border-cyan/40 text-cyan">
-            ZAFTYS Transport OS · 6 Operational Playbooks
-          </Badge>
-          <h1 className="font-heading text-3xl font-bold leading-tight md:text-5xl">
-            Built for how Indian transport offices, fleets, and plants actually run.
-          </h1>
-          <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-gray-300 md:text-lg">
-            Whether you run domestic road fleets, multi-branch transport offices, brokered overflow lanes, or international Ocean/Air/Rail EXIM: start $0/mo Solo with unlimited local NAN-C AI, scale to Team ($79/mo Dom · $179/mo EXIM), and pair with 3PL & TranZfort.
-          </p>
-
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button asChild variant="accent" size="lg" className="font-semibold">
-              <Link to={`${paths.contact}?intent=demo`}>
-                Book 15-Min Live Demo <ArrowRight size={16} className="ml-2" />
-              </Link>
-            </Button>
-            <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
-              <Link to={paths.pricing}>
-                See $0 Solo &amp; Team Pricing
-              </Link>
-            </Button>
-            <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
-              <Link to={paths.freeTools}>
-                Try 24 Free Tools
-              </Link>
-            </Button>
-          </div>
-
-          <div className="mt-8 flex flex-wrap justify-center gap-2">
-            {useCaseList.map((u) => (
-              <Link
-                key={u.slug}
-                to={getUseCasePath(u.slug)}
-                className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-gray-200 transition-colors hover:border-accent hover:text-white"
-              >
-                {u.shortTitle}
-              </Link>
-            ))}
-          </div>
+      <PageHero
+        badge="ZAFTYS Transport OS · 6 Operational Playbooks"
+        title="Built for how transport offices, fleets, and plants actually run."
+        description="Run domestic road fleets, multi-branch transport offices, brokered overflow lanes, or international EXIM on $0/mo Solo with local NAN-C AI, or scale to Team ($79/mo Dom · $179/mo EXIM)."
+        imageSrc={heroFleet}
+        imageAlt="Commercial freight fleet operations managed with ZAFTYS Transport OS"
+      >
+        <div className="flex flex-wrap gap-3">
+          <Button asChild variant="accent" size="lg" className="font-semibold">
+            <Link to={`${paths.contact}?intent=demo`}>
+              Book 15-Min Live Demo <ArrowRight size={16} className="ml-2" />
+            </Link>
+          </Button>
+          <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
+            <Link to={paths.pricing}>
+              See $0 Solo &amp; Team Pricing
+            </Link>
+          </Button>
+          <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
+            <Link to={paths.freeTools}>
+              Try 24 Free Tools
+            </Link>
+          </Button>
         </div>
-      </section>
+      </PageHero>
+
+      <div className="border-b border-border bg-white py-3.5">
+        <div className="container mx-auto container-padding flex max-w-6xl flex-wrap gap-2">
+          {useCaseList.map((u) => (
+            <Link
+              key={u.slug}
+              to={getUseCasePath(u.slug)}
+              className="rounded-full border border-border bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-navy transition-colors hover:border-accent hover:text-primary"
+            >
+              {u.shortTitle}
+            </Link>
+          ))}
+        </div>
+      </div>
 
       {/* Rich 6-Card Persona Grid */}
       <section className="section-padding bg-slate-50">

@@ -114,7 +114,7 @@ export const tmsTcoExhibits: Record<string, readonly BlogExhibit[]> = {
       items: [
         {
           title: "1 Unbilled Plant Detention",
-          body: "Recovering two ₹3,500 detention days pays for an entire month of the 5-seat Domestic Team TMS ($79/mo)—while solo users pay $0 forever.",
+          body: "Recovering two ₹3,500 detention days pays for an entire month of the 5-seat Domestic Team TMS ($79/mo), while solo users pay $0 forever.",
         },
         {
           title: "1 Prevented Sec 129 EWB Fine",

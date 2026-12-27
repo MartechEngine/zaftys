@@ -89,7 +89,7 @@ export const analyticsLeafCopy: IntelligenceLeafCopy = {
   hero: {
     badge: "ZAFTYS Analytics · Available",
     h1: "Operations analytics from trips you can defend.",
-    lead: "Corridor reliability, Own vs Network score, cost against trip records, and exception close-out from the same Command Center stack the Amravati desk uses.",
+    lead: "Corridor reliability, Own vs Network score, cost against trip records, and exception close-out from the same Command Center stack our central dispatch desk uses.",
     imageAlt: "ZAFTYS Analytics on TMS operational data",
     primaryCtaLabel: "Explore ZAFTYS Analytics",
     secondaryCta: { label: "See ZAFTYS TMS", path: paths.technology.tms },
@@ -465,7 +465,7 @@ export const marketIntelligenceLeafCopy: IntelligenceLeafCopy = {
     h2: "Market report preview and gated PDF",
     lead: "Open the report surface, review the preview, unlock the full PDF with a company email.",
     primary: {
-      src: "/images/reports/global-logistics-market-2027-2036-preview.png",
+      src: "/images/reports/global-logistics-market-2027-2036-preview.webp",
       alt: "ZAFTYS Analytics market report cover preview",
       caption: "Market report cover · unlock full PDF with company email",
     },

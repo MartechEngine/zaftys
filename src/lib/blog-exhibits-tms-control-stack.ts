@@ -1,4 +1,4 @@
-/** Deep-research exhibits: Industrial TMS control stack — image diagrams + light supporting charts. */
+/** Deep-research exhibits: Industrial TMS control stack, image diagrams + light supporting charts. */
 import { zaftysViz } from "@/lib/blog-exhibits-tms-eval";
 import type { BlogExhibit, BlogKpi } from "@/lib/blog-data";
 

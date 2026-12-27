@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Mail, Scale, ShieldCheck } from "lucide-react";
 import SEO from "@/components/SEO";
 import NotFound from "@/pages/NotFound";
+import { PageHero } from "@/components/PageHero";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -45,49 +46,64 @@ const ComparePage = () => {
         ]}
       />
 
-      {/* Hero */}
-      <section className="bg-navy pb-14 pt-28 text-white md:pb-18 md:pt-32">
-        <div className="container mx-auto container-padding max-w-5xl">
-          <Badge variant="outline" className="mb-4 border-cyan/40 bg-cyan/10 text-cyan">
-            {data.badge}
-          </Badge>
-          <h1 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            {data.h1}
-          </h1>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-gray-200 md:text-lg">
-            {data.lead}
-          </p>
-          <div className="mt-7">
-            <CTAGroup className="justify-start sm:justify-start">
-              <WhatsAppButton
-                label="WhatsApp for $0 Solo TMS"
-                message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
-                placement={`compare_${data.slug}_wa`}
-                intent="tms_free_verify"
-              />
-              <Button asChild size="lg" variant="accent">
-                <Link to={paths.pricing}>
-                  Compare USD Pricing <ArrowRight className="ml-2" size={17} />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="on-dark-outline">
-                <a
-                  href={mailtoCompany(
-                    `TMS Comparison Inquiry (${data.slug})`,
-                    `Hi ZAFTYS Team,\n\nI was reviewing ${data.h1} and want to compare ZAFTYS TMS for our operations.\n\nCompany:\nFleet size / Monthly trips:\nTrack (Domestic / International EXIM):\n`,
-                  )}
-                >
-                  <Mail className="mr-2" size={16} /> Email Desk
-                </a>
-              </Button>
-            </CTAGroup>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        size="compact"
+        badge={data.badge}
+        title={data.h1}
+        description={data.lead}
+        imageSrc="/images/corridors/corridor-trunks.webp"
+        imageAlt="Modern container freight trucks on a multi-lane national expressway"
+      >
+        <CTAGroup className="justify-start sm:justify-start">
+          <WhatsAppButton
+            label="WhatsApp for $0 Solo TMS"
+            message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
+            placement={`compare_${data.slug}_wa`}
+            intent="tms_free_verify"
+          />
+          <Button asChild size="lg" variant="accent">
+            <Link to={paths.pricing}>
+              Compare USD Pricing <ArrowRight className="ml-2" size={17} />
+            </Link>
+          </Button>
+          <Button asChild size="lg" variant="on-dark-outline">
+            <a
+              href={mailtoCompany(
+                `TMS Comparison Inquiry (${data.slug})`,
+                `Hi ZAFTYS Team,\n\nI was reviewing ${data.h1} and want to compare ZAFTYS TMS for our operations.\n\nCompany:\nFleet size / Monthly trips:\nTrack (Domestic / International EXIM):\n`,
+              )}
+            >
+              <Mail className="mr-2" size={16} /> Email Desk
+            </a>
+          </Button>
+        </CTAGroup>
+      </PageHero>
 
       {/* Comparison Matrix */}
       <section className="section-padding bg-white">
         <div className="container mx-auto container-padding max-w-5xl">
+          <div className="mb-8 grid items-center gap-6 rounded-xl border border-border bg-surface/60 p-5 md:grid-cols-[1.2fr_0.8fr]">
+            <div>
+              <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary">
+                <Scale size={15} /> Live Product Proof
+              </div>
+              <p className="text-sm leading-relaxed text-navy/85">
+                ZAFTYS pairs <strong>150 live TMS screens</strong>, <strong>322 fail-closed RBAC APIs</strong>, an immutable SHA-256 ledger, <strong>46 NAN-C AI tools</strong>, and <strong>0.00% DB-locked TranZfort loads &amp; free driver hiring</strong>.
+              </p>
+            </div>
+            <div className="overflow-hidden rounded-lg border border-border bg-white">
+              <img
+                src="/images/tms/2026-command-center.webp"
+                alt="ZAFTYS TMS Command Center screenshot used in side-by-side comparison"
+                width={1280}
+                height={720}
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-full object-cover"
+              />
+            </div>
+          </div>
+
           <div className="mb-8 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary">
             <Scale size={15} /> Architecture &amp; Pricing Model Comparison
           </div>

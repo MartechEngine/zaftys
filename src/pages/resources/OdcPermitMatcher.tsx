@@ -88,7 +88,7 @@ const guideSections: readonly ToolGuideSection[] = [
     heading: "CMVR Rule 93, GSR 414(E) & GSR 435(E) Dimension Envelope",
     paragraphs: [
       "Under Central Motor Vehicles Rules (CMVR) Rule 93 as amended by GSR 414(E) (June 2020) and GSR 435(E) (June 2021), an ordinary rigid N2/N3 truck is capped at 12.0 m length, 2.6 m width, and 4.0 m overall height, while a tractor-trailer combination is capped at 18.75 m length, 2.6 m width, and 4.0 m height (4.52 m for closed/ISO containers).",
-      "For an indivisible load, CMVR permits up to 4.75 m overall height (including trailer deck height) and up to 200 mm (0.2 m) lateral projection on each side (up to 3.0 m total width with prescribed lamps/flags). Anything beyond these limits—or exceeding 55 MT GCW on an ordinary 6-axle semi-trailer under S.O. 3467(E)—requires a MoRTH ODC/OWC portal permit.",
+      "For an indivisible load, CMVR permits up to 4.75 m overall height (including trailer deck height) and up to 200 mm (0.2 m) lateral projection on each side (up to 3.0 m total width with prescribed lamps/flags). Anything beyond these limits, or exceeding 55 MT GCW on an ordinary 6-axle semi-trailer under S.O. 3467(E), requires a MoRTH ODC/OWC portal permit.",
     ],
   },
   {
@@ -115,7 +115,7 @@ const faqs: readonly ToolFaqItem[] = [
   {
     question: "How many hydraulic axle lines do I need for a 100T+ load?",
     answer:
-      "MoRTH's 27 October 2025 circular caps each hydraulic axle row at 18 MT. Divide (Cargo Weight + Estimated Modular Tare) by 18 MT and round up—or divide by 15 MT if any bridge on the route has a lower axle restriction.",
+      "MoRTH's 27 October 2025 circular caps each hydraulic axle row at 18 MT. Divide (Cargo Weight + Estimated Modular Tare) by 18 MT and round up, or divide by 15 MT if any bridge on the route has a lower axle restriction.",
   },
   {
     question: "How long is an e-Way Bill valid for ODC cargo?",
@@ -526,7 +526,7 @@ Check free: https://zaftys.com${paths.tools.odcPermitMatcher}`;
                     </li>
                   </>
                 ) : (
-                  <li>• Standard S.O. 3467(E) combination — verify RC GVW &amp; axle caps before dispatch.</li>
+                  <li>• Standard S.O. 3467(E) combination, verify RC GVW &amp; axle caps before dispatch.</li>
                 )}
                 {result.overHeight475 && (
                   <li className="text-amber-300">

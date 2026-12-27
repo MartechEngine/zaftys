@@ -113,10 +113,10 @@ export default function DetentionLayoverCalculator() {
     if (!pickup.valid) warnings.push("Pickup release time is earlier than pickup arrival/start time.");
     if (!delivery.valid) warnings.push("Delivery release time is earlier than delivery arrival/start time.");
     if (state.includeTonu && (pickup.charge > 0 || delivery.charge > 0 || layoverTotal > 0)) {
-      warnings.push("TONU (cancelled load) is checked alongside detention/layover — brokers rarely pay TONU and delivery detention on the same load.");
+      warnings.push("TONU (cancelled load) is checked alongside detention/layover, brokers rarely pay TONU and delivery detention on the same load.");
     }
-    if (!state.hasSignedInOut) warnings.push("Signed BOL in/out timestamps are missing — brokers commonly deny detention without signed times.");
-    if (!state.hasGateReceipt) warnings.push("Gate receipt / ELD geofence log is unchecked — attach GPS/ELD proof to prevent disputes.");
+    if (!state.hasSignedInOut) warnings.push("Signed BOL in/out timestamps are missing, brokers commonly deny detention without signed times.");
+    if (!state.hasGateReceipt) warnings.push("Gate receipt / ELD geofence log is unchecked, attach GPS/ELD proof to prevent disputes.");
     if (!state.hasCheckCallLog) warnings.push("Proactive check-call / broker notice before free time expired is unchecked.");
 
     return { pickup, delivery, layoverTotal, tonuTotal, grandTotal, warnings };
@@ -134,7 +134,7 @@ export default function DetentionLayoverCalculator() {
     await downloadToolSummaryPdf({
       filename: `zaftys-detention-claim-${state.loadRef || "summary"}.pdf`,
       title: `Detention, Layover & TONU Claim Summary`,
-      subtitle: `Load: ${state.loadRef || "—"} · Facility: ${state.facilityName || "—"} · Rate: ${formatSignedCurrency(Math.max(0, state.hourlyRate), sym)}/hr`,
+      subtitle: `Load: ${state.loadRef || ", "} · Facility: ${state.facilityName || ", "} · Rate: ${formatSignedCurrency(Math.max(0, state.hourlyRate), sym)}/hr`,
       badge: "ZAFTYS Dispatch Claim Packet",
       timezone: "UTC",
       footerUrl: "zaftys.com/free-tools",

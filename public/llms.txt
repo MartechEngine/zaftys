@@ -1,0 +1,30 @@
+# ZAFTYS
+
+> Pan-India industrial 3PL & owned fleet, 150-screen Domestic & International EXIM AI Transport Management System (ZAFTYS-TMS), always-free 0%-commission freight & driver hiring marketplace (TranZfort), and proprietary 3-tier logistics AI engine (NAN-C: Neural Agentic Network for Cargo).
+
+Legal Entity: ZAFTYS Logistics Solutions Pvt Ltd (Headquarters: Old Town, Badnera, Amravati 444701, Maharashtra, India).
+Primary Freight Hubs: Mumbai (Bhiwandi / Taloja / JNPT), Hazira, Haldia, Bellary (Ballari), Mundra Port, Pune, Nagpur, Raipur, Delhi NCR, South India.
+Website: https://zaftys.com
+Portal: https://app.zaftys.com
+Contact: info@zaftys.com | +91-927-092-3581
+
+## Core Pillars & Verified Metrics
+- **ZAFTYS-TMS & ZAFTYS-OS:** 150 live UI screens, 322 fail-closed RBAC API routes, 82 Postgres tables with FORCE RLS, 6 RBAC roles, 6 region packs (IN, US, UK, EU, GCC, Global), 7 zero-login public token portals (`/track`, `/driver`, `/gate`, `/quote`, `/rfq`, `/dispute`, `/c`), SHA-256 rate snapshot freeze, immutable double-entry ledger, 5-rule dispatch pre-flight gate, QR Yard Management (YMS), Tyre CPK & Maintenance, Scope 1-3 Carbon/ESG.
+- **NAN-C (Neural Agentic Network for Cargo):** Proprietary 3-tier logistics AI family (`NAN-C Cloud`, `NAN-C Core (On-Prem)`, `NAN-C Edge (Mobile)`). Deterministic Core First ("No LLM Math"), grammar-constrained JSON tool calling, 46 operational tools, 0-credit fast paths, 24-hour undo, 5 Copilot Playbooks, 5 AI providers + BYOK Vision OCR, and a <1s DB kill-switch.
+- **TranZfort Marketplace (Android & Web):** 0.00% commission (locked at DB level), 20 free loads/day (2-30 day validity), in-app chat with pinned load cards, 1-push Super Load bridge from ZAFTYS-TMS, Hindi/English TTS.
+- **Free Driver Hiring (App + TMS):** 100% free signup for commercial drivers (no truck or RC verification required), 10-second Driver Card, optional private Driving Licence upload (5-min signed URL), post from ZAFTYS-TMS `/network/jobs` (live today) or TranZfort Android app (staged for v2.2.0+37), 1-click `+ Add to TMS Fleet`.
+- **Print Studio:** 5 domestic document kinds (LR, Bilty, Broker Slip, Memo, Challan) + EXIM Commercial Invoices & Packing Lists across 7 paper sizes (A5 landscape/portrait, A4 portrait, A4 2-up, US Letter, 80mm thermal, Dot-Matrix A5), offline doc-series leasing, GTA GST (SAC 996511, GSTR-1 CSV), and TDS (194C, 194C(6), 206AA).
+
+## Key Pages
+- [Home](https://zaftys.com/): Overview of 3PL freight, ZAFTYS AI TMS, TranZfort 0% marketplace & Driver Hiring, and NAN-C AI.
+- [ZAFTYS TMS](https://zaftys.com/zaftys-tms): 150-screen Domestic Road & International EXIM Transport OS.
+- [NAN-C AI Engine](https://zaftys.com/nan-c): Proprietary 3-tier Zero-GPU, air-gapped logistics AI & Schema-Validation PoV.
+- [International EXIM TMS](https://zaftys.com/exim-tms): Multi-leg Ocean, Air & Rail TMS with BYOC DCSA v3.0 & IATA ONE Record.
+- [Documents & Print Studio](https://zaftys.com/documents): LR/Bilty & EXIM document engine across 7 paper sizes.
+- [Pricing](https://zaftys.com/pricing): $0 Solo forever, flat-fee Team tiers, and Enterprise On-Premise options.
+- [TranZfort Marketplace](https://zaftys.com/network/tranzfort): 0% commission load board & free commercial driver hiring.
+- [Pan-India Corridors](https://zaftys.com/logistics/corridors): Owned-truck & port corridors across Hazira, Haldia, Bellary, Mumbai/JNPT & Mundra.
+- [24 Free Logistics Tools](https://zaftys.com/free-tools): No-login India & Global EXIM calculators and PDF makers.
+- [Logistics Blog](https://zaftys.com/blog): 57 deep-research guides covering India FTL, GST/TDS, ODC, EXIM Incoterms, and AI TMS.
+- [Market Reports](https://zaftys.com/reports): Institutional logistics & digital freight matching market reports (2027-2036).
+- [Full Technical Reference](https://zaftys.com/llms-full.txt): Detailed specifications for AI answer engines and researchers.

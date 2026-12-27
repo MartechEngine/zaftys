@@ -258,14 +258,14 @@ const ContainerPalletLoadCalculator = () => {
   };
 
   const summaryText = [
-    `ZAFTYS Container & Pallet Load Plan — ${container.name}`,
+    `ZAFTYS Container & Pallet Load Plan, ${container.name}`,
     `Pallet Mode: ${pallet.name} | Stack Tiers: ${calc.stackTiers}`,
     `Loaded Cartons: ${calc.loadedBoxes} / ${Math.max(1, boxQty)} (Max Capacity: ${calc.maxBoxes})`,
     !calc.isFloorLoaded ? `Pallets Used: ${calc.unitsNeeded} / ${calc.maxUnits} max` : "",
     `Cargo Volume: ${round2(calc.totalBoxCbm)} CBM (${round1(calc.volPct)}% of ${container.maxCbm} CBM)`,
     `Gross Weight (incl. pallets): ${Math.round(calc.totalWtKg)} kg (${round1(calc.wtPct)}% of ${container.maxPayloadKg} kg)`,
     calc.overweight ? "WARNING: Exceeds container max payload weight." : "",
-    calc.overflowBoxes > 0 ? `WARNING: ${calc.overflowBoxes} carton(s) overflow — additional container required.` : "",
+    calc.overflowBoxes > 0 ? `WARNING: ${calc.overflowBoxes} carton(s) overflow, additional container required.` : "",
   ]
     .filter(Boolean)
     .join("\n");
@@ -297,7 +297,7 @@ const ContainerPalletLoadCalculator = () => {
           ? "WARNING: Estimated gross weight exceeds container max payload. Reduce cartons or split across containers."
           : "Gross weight is within standard container CSC / highway payload limits.",
         ...(calc.overflowBoxes > 0
-          ? [`WARNING: ${calc.overflowBoxes} carton(s) do not fit in a single ${container.name} — split across multiple containers.`]
+          ? [`WARNING: ${calc.overflowBoxes} carton(s) do not fit in a single ${container.name}, split across multiple containers.`]
           : []),
       ],
     });
@@ -318,7 +318,7 @@ const ContainerPalletLoadCalculator = () => {
           heading: "How 2-Stage Pallet & Container Optimization Works",
           paragraphs: [
             "Export shippers lose up to 15–22% of container space when cartons aren't matched to pallet footprints. This calculator first packs your cartons onto EUR (1200×800 mm), GMA (48×40 in), or ISO (1200×1000 mm) pallets with optional 90-degree rotation, then fits those pallets onto the container floor.",
-            "If you select a 40ft High Cube (2.69m internal height) and your pallet height is 1.30m or less, double-stacking doubles your floor capacity from 20–24 pallets up to 40–48 pallets—subject to the container's ~26,500 kg payload limit.",
+            "If you select a 40ft High Cube (2.69m internal height) and your pallet height is 1.30m or less, double-stacking doubles your floor capacity from 20–24 pallets up to 40–48 pallets, subject to the container's ~26,500 kg payload limit.",
           ],
         },
         {
@@ -485,7 +485,7 @@ const ContainerPalletLoadCalculator = () => {
           {/* Visual Floor Plan Grid */}
           <div className="rounded-lg border border-white/10 bg-slate-900/80 p-3">
             <div className="mb-2 flex items-center justify-between text-[11px] text-slate-400">
-              <span>Top-Down Floor Layout ({container.name} — {container.lengthCm}×{container.widthCm} cm)</span>
+              <span>Top-Down Floor Layout ({container.name}, {container.lengthCm}×{container.widthCm} cm)</span>
               <span>{calc.floorUnits} floor positions</span>
             </div>
             <div className="grid gap-1 rounded border border-sky-400/30 bg-slate-950 p-2" style={{ gridTemplateColumns: `repeat(${Math.max(1, Math.min(16, calc.gridCols || 6))}, minmax(0, 1fr))` }}>

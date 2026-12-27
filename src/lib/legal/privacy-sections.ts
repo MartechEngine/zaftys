@@ -137,8 +137,28 @@ export const privacySections: LegalSection[] = [
     ],
   },
   {
+    id: "driver-hiring-dl",
+    title: "11. Driver Hiring & Private Driving Licence (DL) Privacy",
+    blocks: [
+      {
+        type: "p",
+        text: "Commercial drivers applying for jobs on TranZfort may sign up free without a truck or RC. Optional Driving Licence (DL) photos and Driver Card details are collected strictly for employer verification and hiring coordination. Private DL photos are stored securely with restricted access and are only shared with verified prospective employers when a driver explicitly applies to a job listing.",
+      },
+    ],
+  },
+  {
+    id: "nanc-sovereignty",
+    title: "12. NAN-C Local AI & Air-Gapped Data Sovereignty",
+    blocks: [
+      {
+        type: "p",
+        text: "When operating NAN-C Edge (Mobile) or NAN-C Core (On-Prem), freight documents, rate cards, manifests, bills of lading, and structured tool-calling payloads are processed locally on your device or on-premise infrastructure with zero outbound third-party AI API traffic. Cloud reasoning via NAN-C Cloud or customer Bring-Your-Own-Key (BYOK) providers is strictly opt-in and governed by tenant-level RBAC and PostgreSQL FORCE RLS isolation.",
+      },
+    ],
+  },
+  {
     id: "cookies",
-    title: "11. Cookies",
+    title: "13. Cookies",
     blocks: [
       {
         type: "p",
@@ -148,7 +168,7 @@ export const privacySections: LegalSection[] = [
   },
   {
     id: "changes-contact",
-    title: "12. Changes and privacy contact",
+    title: "14. Changes and privacy contact",
     blocks: [
       {
         type: "p",

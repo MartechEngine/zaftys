@@ -162,6 +162,8 @@ export const externalLinks = {
   tranzfortAlt: "https://tranzfort.com",
   /** Google Play listing for the TranZfort Android app. */
   tranzfortPlayStore: "https://play.google.com/store/apps/details?id=com.tranzfort.app",
+  /** Single-click Windows desktop installer (place built .exe in public/downloads/ or swap to GitHub Release URL). */
+  tmsDesktopWin: "/downloads/ZAFTYS-TMS-Setup.exe",
   app: "https://app.zaftys.com",
   linkedin: "https://www.linkedin.com/company/zaftys",
   facebook: "https://www.facebook.com/zaftys",

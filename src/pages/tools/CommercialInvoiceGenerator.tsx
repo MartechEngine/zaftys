@@ -318,7 +318,7 @@ const CommercialInvoiceGenerator = () => {
       seoTitle="Free Commercial Invoice Generator PDF | ZAFTYS"
       seoDescription="Create customs-ready international Commercial Invoices with HS codes, Incoterms 2020, EORI/EIN/IEC tax IDs, and instant zero-login PDF download."
       h1="Free Commercial Invoice Generator (Customs-Ready PDF)"
-      subtitle="Build and download clean, zero-watermark export Commercial Invoices in seconds—then 1-click transfer your line items into a matching Packing List."
+      subtitle="Build and download clean, zero-watermark export Commercial Invoices in seconds, then 1-click transfer your line items into a matching Packing List."
       unitSystem={unitSystem}
       onUnitSystemChange={setUnitSystem}
       showUnitSystem={false}
@@ -340,7 +340,7 @@ const CommercialInvoiceGenerator = () => {
         },
         {
           question: "Can I auto-create a matching Packing List?",
-          answer: "Yes—click 'Generate Matching Packing List' below to transfer your exporter, consignee, invoice reference, and line items directly into our Packing List Generator.",
+          answer: "Yes, click 'Generate Matching Packing List' below to transfer your exporter, consignee, invoice reference, and line items directly into our Packing List Generator.",
         },
       ]}
       relatedLinks={[

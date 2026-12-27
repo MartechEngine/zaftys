@@ -148,7 +148,10 @@ if ($utmSource !== '' || $utmCampaign !== '') {
     $alert .= "UTM: {$utmSource} / {$utmMedium} / {$utmCampaign}\n";
 }
 $alert .= zaftys_email_client_meta();
-zaftys_smtp_send($to, 'Report unlock + subscribe: ' . $reportSlug, $alert);
+$leadSent = zaftys_smtp_send($to, 'Report unlock + subscribe: ' . $reportSlug, $alert, $email);
+if (!$leadSent) {
+    error_log("zaftys report-lead email failed to {$to} for {$reportSlug}");
+}
 
 echo json_encode([
     'success' => true,

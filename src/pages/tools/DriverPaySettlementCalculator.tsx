@@ -131,7 +131,7 @@ export default function DriverPaySettlementCalculator() {
         : "FLAT RATE PER LOAD";
 
   const summaryText = [
-    `ZAFTYS Weekly Driver Settlement — ${state.driverName || "Driver"} (${state.settlementPeriod || "Current Period"})`,
+    `ZAFTYS Weekly Driver Settlement, ${state.driverName || "Driver"} (${state.settlementPeriod || "Current Period"})`,
     `Pay Model: ${payModelLabel} (${basePayDetail}) | Base Pay: ${formatSignedCurrency(calc.basePay, sym)}`,
     `Additions (Detention/Layover/Bonus): +${formatSignedCurrency(calc.additions, sym)} | Gross Pay: ${formatSignedCurrency(calc.grossPay, sym)}`,
     `Deductions: -${formatSignedCurrency(calc.totalDeductions, sym)}`,
@@ -139,7 +139,7 @@ export default function DriverPaySettlementCalculator() {
     ...(calc.effectivePayPerMile !== null
       ? [`Effective Gross Pay / ${distUnit}: ${formatSignedCurrency(calc.effectivePayPerMile, sym)}`]
       : []),
-    `Note: Operational settlement only — excludes statutory W-2/1099 payroll tax withholdings.`,
+    `Note: Operational settlement only, excludes statutory W-2/1099 payroll tax withholdings.`,
   ].join("\n");
 
   const handleDownloadPdf = async () => {
@@ -195,7 +195,7 @@ export default function DriverPaySettlementCalculator() {
       seoTitle="Driver Pay & Weekly Settlement Calculator | ZAFTYS"
       seoDescription="Calculate truck driver pay per mile, percentage of gross, or flat rate with detention, deductions, and zero-watermark PDF settlement sheets. No login."
       h1="Driver Pay & Weekly Settlement Calculator"
-      subtitle="Build transparent weekly driver settlement statements across per-mile/km, percentage of gross, or flat-per-load pay models—100% browser-local."
+      subtitle="Build transparent weekly driver settlement statements across per-mile/km, percentage of gross, or flat-per-load pay models, 100% browser-local."
       unitSystem={state.unitSystem}
       onUnitSystemChange={handleUnitChange}
       showUnitSystem={state.payModel === "per_mile"}
@@ -211,7 +211,7 @@ export default function DriverPaySettlementCalculator() {
           heading: "Preventing Settlement Disputes Every Friday",
           paragraphs: [
             "Driver turnover spikes when weekly pay statements lump base pay, detention, stop pay, and deductions into one unexplained number. Breaking out loaded vs empty miles (or exact % of gross) alongside itemized additions and deductions builds trust immediately.",
-            "This calculator computes operational settlement statements only—confirm payroll tax withholdings (W-2 vs 1099 / local statutory deductions) with your accountant or payroll provider.",
+            "This calculator computes operational settlement statements only, confirm payroll tax withholdings (W-2 vs 1099 / local statutory deductions) with your accountant or payroll provider.",
           ],
         },
       ]}
@@ -466,7 +466,7 @@ export default function DriverPaySettlementCalculator() {
         </div>
 
         <p className="text-xs text-slate-400">
-          Operational settlement statement only — excludes statutory W-2 payroll tax withholdings or 1099 self-employment taxes.
+          Operational settlement statement only, excludes statutory W-2 payroll tax withholdings or 1099 self-employment taxes.
         </p>
 
         <ToolActionBar

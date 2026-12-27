@@ -107,7 +107,7 @@ const BLANK_STATE: RateConState = {
   specialInstructions: "",
 };
 
-const fmtDt = (iso: string) => (iso ? iso.replace("T", " ") : "—");
+const fmtDt = (iso: string) => (iso ? iso.replace("T", " ") : "-");
 
 export default function RateConfirmationGenerator() {
   const [state, setState, clearState] = useToolStorage<RateConState>(
@@ -142,10 +142,10 @@ export default function RateConfirmationGenerator() {
       warnings.push("Delivery appointment is earlier than pickup appointment.");
     }
     if (totalRate <= 0) {
-      warnings.push("Total agreed rate is zero — enter linehaul or all-in rate.");
+      warnings.push("Total agreed rate is zero, enter linehaul or all-in rate.");
     }
     if (!state.detentionTerms.trim() || !state.tonuTerms.trim()) {
-      warnings.push("Detention or TONU terms are blank — leaving them blank causes billing disputes.");
+      warnings.push("Detention or TONU terms are blank, leaving them blank causes billing disputes.");
     }
 
     return { linehaul, fsc, acc, totalRate, warnings };
@@ -188,26 +188,26 @@ export default function RateConfirmationGenerator() {
       fuelSurcharge: calc.fsc,
       accessorials: calc.acc,
     });
-    setHandoffNotice("Saved to browser draft — open POD & Invoice Packet Checker below to import.");
+    setHandoffNotice("Saved to browser draft, open POD & Invoice Packet Checker below to import.");
   };
 
   const summaryText = [
-    `RATE CONFIRMATION SUMMARY — ${state.loadId || "Draft"} (PO: ${state.poNumber || "N/A"})`,
-    `Broker/Shipper: ${state.brokerName || "—"} (${state.brokerMcDot || "—"})`,
-    `Carrier: ${state.carrierName || "—"} (${state.carrierMcDot || "—"})`,
-    `Equipment & Cargo: ${state.equipment || "—"} | ${state.commodity || "—"} (${state.weightText || "—"})`,
-    `Pickup: ${state.pickupLocation || "—"} @ ${fmtDt(state.pickupWindow)}`,
-    `Delivery: ${state.deliveryLocation || "—"} @ ${fmtDt(state.deliveryWindow)}`,
+    `RATE CONFIRMATION SUMMARY, ${state.loadId || "Draft"} (PO: ${state.poNumber || "N/A"})`,
+    `Broker/Shipper: ${state.brokerName || "-"} (${state.brokerMcDot || "-"})`,
+    `Carrier: ${state.carrierName || "-"} (${state.carrierMcDot || "-"})`,
+    `Equipment & Cargo: ${state.equipment || "-"} | ${state.commodity || "-"} (${state.weightText || "-"})`,
+    `Pickup: ${state.pickupLocation || "-"} @ ${fmtDt(state.pickupWindow)}`,
+    `Delivery: ${state.deliveryLocation || "-"} @ ${fmtDt(state.deliveryWindow)}`,
     `Agreed Rate (${state.currency}): Linehaul ${formatSignedCurrency(calc.linehaul, sym)} + FSC ${formatSignedCurrency(calc.fsc, sym)} + Accessorials ${formatSignedCurrency(calc.acc, sym)} = ${formatSignedCurrency(calc.totalRate, sym)}`,
-    `Terms: ${state.paymentTerms || "—"} | Detention: ${state.detentionTerms || "—"} | TONU: ${state.tonuTerms || "—"}`,
-    `Disclaimer: Operational template only — not legal advice. Verify contract terms before dispatch.`,
+    `Terms: ${state.paymentTerms || "-"} | Detention: ${state.detentionTerms || "-"} | TONU: ${state.tonuTerms || "-"}`,
+    `Disclaimer: Operational template only, not legal advice. Verify contract terms before dispatch.`,
   ].join("\n");
 
   const handleDownloadPdf = async () => {
     await downloadToolSummaryPdf({
       filename: `zaftys-rate-confirmation-${state.loadId || "draft"}.pdf`,
-      title: `Freight Rate Confirmation — ${state.loadId || "Draft"}`,
-      subtitle: `PO: ${state.poNumber || "—"} · Equipment: ${state.equipment || "—"} · Total: ${formatSignedCurrency(calc.totalRate, sym)} (${state.currency})`,
+      title: `Freight Rate Confirmation, ${state.loadId || "Draft"}`,
+      subtitle: `PO: ${state.poNumber || "-"} · Equipment: ${state.equipment || "-"} · Total: ${formatSignedCurrency(calc.totalRate, sym)} (${state.currency})`,
       badge: "ZAFTYS Rate Confirmation Template",
       timezone: "UTC",
       footerUrl: "zaftys.com/free-tools",
@@ -215,19 +215,19 @@ export default function RateConfirmationGenerator() {
         {
           heading: "Parties & Authority",
           rows: [
-            ["Broker / Shipper", `${state.brokerName || "—"} (${state.brokerMcDot || "—"})`],
-            ["Broker Contact", state.brokerContact || "—"],
-            ["Carrier", `${state.carrierName || "—"} (${state.carrierMcDot || "—"})`],
-            ["Carrier Dispatch", state.dispatcherContact || "—"],
+            ["Broker / Shipper", `${state.brokerName || "-"} (${state.brokerMcDot || "-"})`],
+            ["Broker Contact", state.brokerContact || "-"],
+            ["Carrier", `${state.carrierName || "-"} (${state.carrierMcDot || "-"})`],
+            ["Carrier Dispatch", state.dispatcherContact || "-"],
           ],
         },
         {
           heading: "Stops & Freight Details",
           rows: [
-            ["Pickup Location & Window", `${state.pickupLocation || "—"} · ${fmtDt(state.pickupWindow)}`],
-            ["Delivery Location & Window", `${state.deliveryLocation || "—"} · ${fmtDt(state.deliveryWindow)}`],
-            ["Equipment", state.equipment || "—"],
-            ["Commodity & Weight", `${state.commodity || "—"} (${state.weightText || "—"})`],
+            ["Pickup Location & Window", `${state.pickupLocation || "-"} · ${fmtDt(state.pickupWindow)}`],
+            ["Delivery Location & Window", `${state.deliveryLocation || "-"} · ${fmtDt(state.deliveryWindow)}`],
+            ["Equipment", state.equipment || "-"],
+            ["Commodity & Weight", `${state.commodity || "-"} (${state.weightText || "-"})`],
           ],
         },
         {
@@ -237,17 +237,17 @@ export default function RateConfirmationGenerator() {
             ["Fuel Surcharge (FSC)", formatSignedCurrency(calc.fsc, sym)],
             ["Confirmed Accessorials", formatSignedCurrency(calc.acc, sym)],
             ["Total Agreed Rate", formatSignedCurrency(calc.totalRate, sym)],
-            ["Payment Terms", state.paymentTerms || "—"],
+            ["Payment Terms", state.paymentTerms || "-"],
           ],
         },
         {
           heading: "Accessorial Policy & Instructions",
           rows: [
-            ["Detention Policy", state.detentionTerms || "—"],
-            ["Layover Policy", state.layoverTerms || "—"],
-            ["TONU Policy", state.tonuTerms || "—"],
-            ["Accessorial Notes", state.accessorialNotes || "—"],
-            ["Special Instructions", state.specialInstructions || "—"],
+            ["Detention Policy", state.detentionTerms || "-"],
+            ["Layover Policy", state.layoverTerms || "-"],
+            ["TONU Policy", state.tonuTerms || "-"],
+            ["Accessorial Notes", state.accessorialNotes || "-"],
+            ["Special Instructions", state.specialInstructions || "-"],
           ],
         },
         {
@@ -262,7 +262,7 @@ export default function RateConfirmationGenerator() {
       ],
       notes: [
         "No Double-Brokering: Carrier may not re-broker, co-broker, or assign this load to another carrier without Broker's prior written consent. Subject to the parties' executed Master Broker-Carrier Agreement (BCA).",
-        "Operational template only — not legal advice. Both parties should verify alignment with their Broker-Carrier Agreement before signing.",
+        "Operational template only, not legal advice. Both parties should verify alignment with their Broker-Carrier Agreement before signing.",
       ],
     });
   };
@@ -607,7 +607,7 @@ export default function RateConfirmationGenerator() {
 
         <div className="flex items-center gap-2 text-xs text-slate-300">
           <FileCheck2 size={14} className="text-slate-400" />
-          Template only — not legal advice. Confirm alignment with your Broker-Carrier Agreement before signing.
+          Template only, not legal advice. Confirm alignment with your Broker-Carrier Agreement before signing.
         </div>
 
         <ToolActionBar

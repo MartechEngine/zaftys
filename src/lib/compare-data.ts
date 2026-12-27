@@ -1,5 +1,5 @@
 /**
- * Bottom-of-funnel Comparison & Alternatives data (Zone A — 100% ad-free).
+ * Bottom-of-funnel Comparison & Alternatives data (Zone A, 100% ad-free).
  * Compares pricing models & operational architecture honestly without unverified competitor claims.
  * All ZAFTYS prices locked to 100% USD ($0 Solo / $79 Dom / $179 EXIM Team / $399-$649 Enterprise).
  */
@@ -237,7 +237,7 @@ export const comparePages: readonly ComparePageData[] = [
     badge: "Transport Accounting · TMS + Tally Connector",
     seoTitle: "Tally vs Dedicated Transport Bilty & TMS Software | ZAFTYS",
     seoDescription:
-      "Why Tally alone struggles with LR/Bilty printing, attached truck-hire challans & POD holds—and how $0 Solo ZAFTYS TMS pairs cleanly with Tally.",
+      "Why Tally alone struggles with LR/Bilty printing, attached truck-hire challans & POD holds, and how $0 Solo ZAFTYS TMS pairs cleanly with Tally.",
     h1: "ZAFTYS TMS vs Tally-Only Transport Billing: Run Dispatch in TMS, Books in Tally",
     lead:
       "Tally is the gold standard for statutory Indian accounting, but it was never built to manage daily truck indents, 3-copy LR/Bilty counters, attached truck-owner hire challans, or POD-gated balance holds. Use ZAFTYS TMS for operations and export clean vouchers to Tally.",
@@ -248,7 +248,7 @@ export const comparePages: readonly ComparePageData[] = [
       "Teams that want to keep their CA on Tally while eliminating manual re-typing via Tally Connector exports",
     ],
     bestForAlternative: [
-      "Final statutory GST returns, balance sheets, audit trails, and CA compliance—which is why ZAFTYS exports to Tally rather than asking you to replace it",
+      "Final statutory GST returns, balance sheets, audit trails, and CA compliance, which is why ZAFTYS exports to Tally rather than asking you to replace it",
     ],
     rows: [
       {
@@ -304,7 +304,7 @@ export const comparePages: readonly ComparePageData[] = [
       "Compare 0%-commission TranZfort (20 free loads/day, 2-30 day validity, TMS One-Push) against paid load boards and commission marketplaces in India.",
     h1: "TranZfort vs BlackBuck & Vahak: 0% Commission Load Board Comparison",
     lead:
-      "TranZfort is built as a permanently 0%-commission freight marketplace for Indian truck owners, fleet operators, and industrial shippers—with 20 free load posts/day (2–30 day validity), in-app chat with embedded load cards, and live One-Push Overflow from ZAFTYS TMS.",
+      "TranZfort is built as a permanently 0%-commission freight marketplace for Indian truck owners, fleet operators, and industrial shippers, with 20 free load posts/day (2–30 day validity), in-app chat with embedded load cards, and live One-Push Overflow from ZAFTYS TMS.",
     alternativeName: "Commission / Paid-Membership Load Boards",
     bestForZaftys: [
       "Fleet owners and highway truckers who want direct shipper FTL & return loads at strictly 0% commission with no forced paid memberships",
@@ -350,7 +350,7 @@ export const comparePages: readonly ComparePageData[] = [
       {
         question: "Is ZAFTYS TMS inside the TranZfort Play Store app?",
         answer:
-          "No—TranZfort (Android load marketplace) and ZAFTYS TMS (app.zaftys.com full dispatch, bilty & accounting OS) are paired products. Verified TranZfort Suppliers can sign in to app.zaftys.com using the same verified credentials.",
+          "No, TranZfort (Android load marketplace) and ZAFTYS TMS (app.zaftys.com full dispatch, bilty & accounting OS) are paired products. Verified TranZfort Suppliers can sign in to app.zaftys.com using the same verified credentials.",
       },
     ],
     relatedLinks: [

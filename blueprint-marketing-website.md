@@ -1,0 +1,5880 @@
+# ZAFTYS Marketing Website — Complete Microscopic Blueprint (`zaftys.com`)
+
+> **Snapshot Date:** 2026-12-26  
+> **Source of Truth:** Extracted directly from all **163 prerendered HTML routes** in `dist/` + live config files (`src/lib/nav-config.ts`, `src/components/Footer.tsx`, `src/index.css`, `src/lib/ad-slots-config.ts`).  
+> **Coverage Rule:** Zero skipped routes, zero assumed copy. Every non-blog route (106 pages) includes **all SEO metadata, UI/UX layout structure, every `H1`–`H4` verbatim in DOM order, every CTA/link/button, and every image/video with why it is used.** For `/blog/*` (57 posts), **titles, metadata, template, hero image, and flags only** (no full article body).
+
+---
+
+## Table of Contents
+1. [Verified Site Inventory & Design System](#1-verified-site-inventory--design-system)
+2. [Global Shell: Header, Footer, WhatsApp FAB & Zone B Ad Architecture](#2-global-shell-header-footer-whatsapp-fab--zone-b-ad-architecture)
+3. [Complete 151-Route Directory](#3-complete-151-route-directory)
+4. [Page-by-Page Microscopic Blueprint (All 106 Non-Blog Pages)](#4-page-by-page-microscopic-blueprint-all-106-non-blog-pages)
+5. [All 57 Blog Posts — Titles, Templates, Metadata & Hero Images](#5-all-57-blog-posts--titles-templates-metadata--hero-images)
+
+---
+
+## 1. Verified Site Inventory & Design System
+
+| Metric | Count / Value |
+| --- | --- |
+| Total prerendered routes (`dist/`) | **163** |
+| Non-blog pages documented microscopically | **106** |
+| Blog posts documented (titles + metadata only) | **57** |
+| Blog templates | `deep-research`: **47** · `basics`: **10** |
+| Core Stack | Vite 5 + React 18 + TypeScript + Tailwind CSS + `react-helmet-async` + Playwright prerender |
+| Hosting / Routing | Hostinger Apache (`public/.htaccess`, slash-free canonical URLs, 301 legacy redirects) |
+| Primary Domain | `https://zaftys.com` (apex host, HTTPS enforced, `www` → apex 301) |
+| Legal Entity | `ZAFTYS Logistics Solutions Pvt Ltd` (public bare brand: `ZAFTYS`) |
+| Analytics Stack | GA4 (`G-C60VD30CK4` via `VITE_GA_MEASUREMENT_ID`) + Microsoft Clarity + custom PHP visit log |
+
+### Visual Design System (`src/index.css`)
+- **Palette (Brand System — Deep Navy + Metallic Silver + Signature Orange):**
+  - `--primary` / `--navy`: `hsl(218, 62%, 14%)` (deep navy anchor)
+  - `--primary-light`: `hsl(216, 54%, 25%)` (royal steel navy hover/links)
+  - `--secondary`: `hsl(215, 18%, 42%)` (brushed steel grey)
+  - `--silver`: `hsl(215, 16%, 74%)` · `--surface`: `hsl(216, 24%, 96%)` (alternating cool platinum bands)
+  - `--accent`: `hsl(21, 90%, 40%)` (signature ZAFTYS orange, WCAG AA >= 5.0:1 vs white) · `--accent-light`: `hsl(25, 100%, 63%)`
+  - `--whatsapp`: `hsl(145, 76%, 29%)` (semantic WhatsApp CTA fill)
+  - `--success`: `hsl(152, 69%, 36%)` · `--yellow`: `hsl(38, 92%, 50%)` · `--destructive`: `hsl(0, 78%, 52%)`
+- **Gradients:** `--gradient-hero`, `--gradient-primary`, `--gradient-navy-orange`, `--gradient-accent`, `--gradient-card`
+- **Radius & Shadows:** `--radius: 0.625rem`, crisp executive shadows (`--shadow-soft`, `--shadow-medium`, `--shadow-large`, `--shadow-accent`)
+- **Print Mode:** `@media print` isolates A4/Half-A4 LR/Bilty sheets and hides chrome with `print:hidden`
+
+---
+
+## 2. Global Shell: Header, Footer, WhatsApp FAB & Zone B Ad Architecture
+
+### 2.1 Header Navigation (`src/lib/nav-config.ts` & `src/components/Navigation.tsx`)
+- **Left:** ZAFTYS logo → `/`
+- **Primary Menu (4 top-level entries):**
+  1. **Tech Stack ▾** (hub: `/zaftys-tms`)
+     - ZAFTYS TMS ($0 Solo · Dom & EXIM) → `/zaftys-tms`
+     - International EXIM TMS (Ocean & Air) → `/exim-tms`
+     - TranZfort Marketplace ($0 Free) → `/network/tranzfort`
+     - NAN-C (Free Local AI Agent) → `/nan-c`
+     - Free Tools (No Login) → `/free-tools`
+     - Documents & Print Studio → `/documents`
+     - Use Cases → `/use-cases`
+  2. **Freight Operations ▾** (hub: `/logistics`)
+     - Corridors → `/logistics/corridors`
+     - Fleet → `/fleet`
+     - 3PL Services → `/logistics`
+     - Industries → `/industries`
+     - Become a Partner → `/partner`
+  3. **Pricing** → `/pricing`
+  4. **Resources ▾** (hub: `/resources`)
+     - Operations Blog → `/blog`
+     - Market Reports → `/reports`
+     - Resources Hub → `/resources`
+- **Right Actions:** `Login` (`/login`) + `Book Demo` (`/contact?intent=demo`)
+- **Auth Pages Exception:** `/login` and `/login/activate` hide global Header, Footer, Skip-link, and WhatsApp FAB.
+
+### 2.2 Global Footer (`src/components/Footer.tsx`)
+- **Top Band (2-column):** Logo + company positioning blurb + `Explore TranZfort marketplace →` (`https://www.tranzfort.com/`) | **Stay updated** newsletter signup form (with hidden honeypot `website` field → Hostinger PHP).
+- **Middle Grid (8 columns on `2xl`):**
+  - **Contact:** Amravati address, `tel:` link, WhatsApp link, `mailto:info@zaftys.com`
+  - **Logistics:** Transportation, 3PL Transportation, Contract Logistics, Dedicated Fleet, Industrial Freight, Container Transportation, Our Fleet
+  - **Routes & Corridors:** All corridors + all 7 live corridor leaves
+  - **Platform:** ZAFTYS TMS, International EXIM TMS, Documents & Print Studio, NAN-C, Pricing, Use Cases, TMS Alternatives India, Tracking & Visibility, Fleet Management, Logistics APIs, Login
+  - **Network:** Network, TranZfort, Transporter Network, Truck Capacity, `tranzfort.com`
+  - **Intelligence:** ZAFTYS Analytics, Freight Rate Intelligence, Market Intelligence, Supply Chain AI
+  - **Company:** About, Industries, Contact, Careers, Become a Partner
+  - **Resources:** Resources Hub, Free Tools (No Login), LR / Bilty PDF Maker, 32ft Load Calculator, Axle & GVW Calculator, Blog, Market Reports + Social Icons (LinkedIn, Facebook, Instagram, YouTube) + TranZfort Google Play Badge
+- **Bottom Bar:** Legal links (`/terms`, `/privacy`, `/cookies`, `/legal-notice`) + copyright.
+- **Floating Action Button:** `WhatsAppFab` pinned bottom-right across all non-auth routes.
+
+### 2.3 Zone A vs. Zone B Monetization & Ad Architecture (`src/lib/ad-slots-config.ts`)
+- **Zone A (100% Ad-Free):** Home, TMS, EXIM TMS, NAN-C, Documents, Pricing, Use Cases, Compare/Alternatives, Logistics, Corridors, Fleet, Network, Intelligence, Industries, Company, Legal.
+- **Zone B (House / Sponsor / AdSense Slots):** `/blog/*`, `/free-tools/*`, `/resources`, `/reports/*`.
+  - **Slots:** `post_answer` (wide banner after Quick Answer), `mid_card` (in-flow wide banner after 2nd section), `sidebar_1` (ZAFTYS TMS card), `sidebar_2` (TranZfort Suppliers looping video card), `sidebar_3` (TranZfort Truckers looping video card), and `MobileHorizontalAdCarousel` (mobile-only 3-slide auto-scroll carousel).
+  - **Default mode:** `"house"` until `VITE_ADSENSE_CLIENT` or paid direct sponsor is configured.
+
+---
+
+## 3. Complete 151-Route Directory
+
+- **01. Home** (1): `/`
+- **02. Platform, SaaS, NAN-C & Commercial** (20): `/alternatives/tms-software-india`, `/compare/tranzfort-vs-blackbuck-vahak`, `/compare/zaftys-vs-shipsy`, `/compare/zaftys-vs-superprocure`, `/compare/zaftys-vs-tally-for-transport`, `/documents`, `/exim-tms`, `/nan-c`, `/pricing`, `/use-cases`, `/use-cases/bilty-billing-operations`, `/use-cases/brokerage-overflow-network`, `/use-cases/industrial-shippers`, `/use-cases/multi-branch-dispatch`, `/use-cases/return-load-truckers`, `/use-cases/sme-transporters`, `/zaftys-tms`, `/zaftys-tms/apis`, `/zaftys-tms/fleet-management`, `/zaftys-tms/tracking`
+- **03. Logistics Services, Fleet & Corridors** (30): `/fleet`, `/logistics`, `/logistics/3pl-transportation`, `/logistics/container-transportation`, `/logistics/contract-logistics`, `/logistics/corridors`, `/logistics/corridors/ahmedabad-morbi-rajkot-tiles-auto`, `/logistics/corridors/bellary-mumbai`, `/logistics/corridors/chandrapur-wani-korba-coal-belt`, `/logistics/corridors/chennai-ennore-kattupalli-port`, `/logistics/corridors/dolvi-kalamboli-taloja-steel-coils`, `/logistics/corridors/haldia-surat-mumbai`, `/logistics/corridors/hazira-dahej-port`, `/logistics/corridors/jnpt-nhava-sheva-container`, `/logistics/corridors/kandla-pipavav-port`, `/logistics/corridors/keonjhar-barbil-hospet-iron-ore`, `/logistics/corridors/marathwada-latur-gondia-grain-rice-agri`, `/logistics/corridors/mumbai-hazira-delhi-ncr`, `/logistics/corridors/mumbai-kolkata-raipur`, `/logistics/corridors/mundra-port-exim`, `/logistics/corridors/nashik-lasalgaon-onion-grapes`, `/logistics/corridors/odisha-kalinganagar-angul-rourkela-steel`, `/logistics/corridors/pune-nagpur-chandrapur`, `/logistics/corridors/raipur-durg-nagpur-chandrapur`, `/logistics/corridors/south-india-hyderabad-bengaluru-chennai`, `/logistics/corridors/surat-hazira-nagpur-chandrapur`, `/logistics/corridors/visakhapatnam-paradip-port`, `/logistics/corridors/western-maharashtra-kolhapur-sangli-solapur`, `/logistics/dedicated-fleet`, `/logistics/industrial-freight`
+- **04. Network & TranZfort Marketplace** (4): `/network`, `/network/transporter-network`, `/network/tranzfort`, `/network/truck-capacity`
+- **05. Logistics Intelligence** (4): `/intelligence`, `/intelligence/analytics`, `/intelligence/freight-rates`, `/intelligence/market-intelligence`
+- **06. Industries** (9): `/industries`, `/industries/cement`, `/industries/chemicals`, `/industries/coal-mining`, `/industries/container-transport`, `/industries/fmcg`, `/industries/industrial-logistics`, `/industries/manufacturing`, `/industries/steel-metals`
+- **07. Company & Conversion** (4): `/about`, `/careers`, `/contact`, `/partner`
+- **08. Resources Hub, Reports & Blog Index** (5): `/blog`, `/reports`, `/reports/digital-freight-matching-market-2027-2036`, `/reports/global-logistics-market-2027-2036`, `/resources`
+- **09. Free Tools Hub & Calculators** (25): `/free-tools`, `/free-tools/32ft-container-load-calculator`, `/free-tools/axle-load-gvw-calculator`, `/free-tools/broker-carrier-verification`, `/free-tools/cbm-dim-weight-calculator`, `/free-tools/commercial-invoice-generator`, `/free-tools/container-pallet-load-calculator`, `/free-tools/detention-layover-calculator`, `/free-tools/diesel-escalation-calculator`, `/free-tools/dispatch-fee-calculator`, `/free-tools/driver-pay-settlement-calculator`, `/free-tools/eway-bill-validity-calculator`, `/free-tools/freight-class-density-calculator`, `/free-tools/freight-factoring-calculator`, `/free-tools/freight-rate-calculator`, `/free-tools/fuel-surcharge-calculator`, `/free-tools/landed-cost-lcl-fcl-calculator`, `/free-tools/load-comparison-calculator`, `/free-tools/lr-bilty-generator`, `/free-tools/odc-permit-trailer-matcher`, `/free-tools/packing-list-generator`, `/free-tools/pod-invoice-checklist`, `/free-tools/rate-confirmation-generator`, `/free-tools/trip-profit-calculator`, `/free-tools/weekly-dispatch-planner`
+- **10. Legal & Policy** (4): `/cookies`, `/legal-notice`, `/privacy`, `/terms`
+- **11. Blog Posts (Titles Only)** (57): see Section 5.
+
+---
+
+## 4. Page-by-Page Microscopic Blueprint (All 106 Non-Blog Pages)
+
+### 01. Home (1 pages)
+
+#### `/`
+- **SEO Title:** ZAFTYS \| 3PL Freight, AI TMS, 0% TranZfort & NAN-C AI
+- **Meta Description:** Pan-India 3PL & owned fleet, 150-screen Domestic & EXIM AI TMS, 0% TranZfort loads & free driver hiring, and air-gapped NAN-C AI. Start $0 Solo today.
+- **Canonical:** `https://zaftys.com/` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `WebSite`, `LocalBusiness`, `Service`
+- **UI/UX & Layout:** 8 `<section>` bands · 6 `<article>` blocks
+- **Headings (Exact DOM Order — 16 total):**
+  - `H1`: Real Freight. Best-in-Class AI TMS. Zero Commissions.
+  - `H2`: We move industrial freight across pan-India corridors.
+  - `H3`: Owned fleet
+  - `H3`: Contract logistics
+  - `H3`: Network capacity
+  - `H2`: One 150-Screen Transport OS Built on an Immutable Truth Spine.
+  - `H3`: Best-in-class AI Transport OS + Proprietary 3-Tier NAN-C.
+  - `H2`: 0% Commission Loads & Free Commercial Driver Hiring.
+  - `H3`: 20 free loads/day + 10-second Driver Card (no truck or RC required).
+  - `H2`: Industries we haul for
+  - `H3`: Cement & Construction
+  - `H3`: Mining Products
+  - `H3`: Steel & Metals
+  - `H3`: Manufacturing
+  - `H2`: Free calculators and insights from operations
+  - `H2`: Move freight, deploy ZAFTYS TMS, or book a NAN-C Schema PoV.
+- **CTAs, Links & Interactive Buttons (25 unique in `<main>`):**
+  - **[WhatsApp]** WhatsApp for $0 AI TMS → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20want%20to%20verify%20and%20activate%20my%20Free%20Solo%20ZAFTYS%20AI%20TMS%20(%240%2Fmo%20with%20unlimited%20free%20local%20NAN-C%20AI).%0A%0AName%3A%0ACompany%3A%0ACountry%20%2F%20City%3A%0ATrack%20(Domestic%20Road%20TMS%20%2F%20International%20EXIM%20TMS)%3A%0AWork%20Email%3A%0A`
+  - **[Email]** Email to Activate → `mailto:info@zaftys.com?subject=Verify+%26+Activate+ZAFTYS+AI+TMS+%28%240+Solo+%2F+Team%29&body=Hi+ZAFTYS+Team%2C%0A%0APlease+verify+and+activate+my+ZAFTYS+AI+TMS+account.%0A%0AName%3A%0ACompany%3A%0ATrack+%28Domestic+TMS+%2F+International+EXIM+TMS%29%3A%0APlan+%28Solo+%240+%2F+Team+%2F+Enterprise%29%3A%0A`
+  - **[External]** Download TranZfort (Play Store) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** Domestic ($0 / $79) & International EXIM ($0 / $179) Pricing → `/pricing`
+  - **[Internal]** Unlimited Free Local NAN-C AI → `/nan-c`
+  - **[Internal]** Free Global EXIM & India Tools → `/free-tools`
+  - **[Internal]** 01 Owned fleet Company trucks from LCV through ODC on corridors we run every week. Learn more → `/fleet`
+  - **[Internal]** 02 Contract logistics Dedicated programs for recurring plant, mill, and DC freight with SLA management. Learn  → `/logistics/contract-logistics`
+  - **[Internal]** 03 Network capacity Verified partners and TranZfort when surge exceeds owned fleet. Always labeled clearly. Le → `/network`
+  - **[Email]** Request Transportation → `mailto:info@zaftys.com?subject=Freight+quote+request&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+to+request+transportation+capacity.%0A%0AFrom%3A%0ATo%3A%0ALoad+type%3A%0ATimeline%3A%0A%0A`
+  - **[Internal]** How we operate → `/logistics`
+  - **[WhatsApp]** WhatsApp to Verify $0 AI TMS → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20want%20to%20verify%20and%20activate%20my%20Free%20Solo%20ZAFTYS%20AI%20TMS%20(%240%2Fmo%20with%20unlimited%20free%20local%20NAN-C%20AI).%0A%0AName%3A%0ACompany%3A%0ACountry%20%2F%20City%3A%0ATrack%20(Domestic%20Road%20TMS%20%2F%20International%20EXIM%20TMS)%3A%0AWork%20Email%3A%0A`
+  - **[Email]** Email to Activate → `mailto:info@zaftys.com?subject=Verify+%26+Activate+ZAFTYS+AI+TMS&body=Hi+ZAFTYS+Team%2C%0A%0APlease+verify+and+activate+my+ZAFTYS+AI+TMS+account.%0A%0ATrack+%28Domestic+%2F+International+EXIM%29%3A%0APlan+%28Solo+%240+%2F+Team+%2F+Enterprise%29%3A%0ACompany%3A%0A`
+  - **[Internal]** Compare Dom & EXIM Pricing → `/pricing`
+  - **[External]** Download TranZfort on Google Play → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** Explore TranZfort (0%) → `/network/tranzfort`
+  - **[Internal]** Cement & Construction → `/industries/cement`
+  - **[Internal]** Mining Products → `/industries/coal-mining`
+  - **[Internal]** Steel & Metals → `/industries/steel-metals`
+  - **[Internal]** Manufacturing → `/industries/manufacturing`
+  - **[Internal]** All industries → `/industries`
+  - **[Internal]** 24 Free Logistics Tools No-login India & Global EXIM tools: LR/Bilty PDF, e-Way Bill, Axle GVW, CBM/DIM Weight → `/free-tools`
+  - **[Internal]** Logistics Intelligence Analytics, freight rates, market intelligence, and operational benchmarks → `/intelligence`
+  - **[Internal]** Market Reports Institutional research from ZAFTYS Analytics → `/reports`
+  - **[Internal]** View Dom & EXIM Pricing → `/pricing`
+- **Images & Media (5 unique in `<main>`):**
+  - **`<img>`** `/images/lcp/hero-home-960.jpg` (`1280×720`) — *Alt:* "ZAFTYS commercial trucks, global EXIM containers, and AI transport management platform" — *Why:* Primary above-the-fold hero visual establishing brand scale (freight trucks, EXIM containers, AI TMS).
+  - **`<img>`** `/images/marketing/industry-cement.webp?v=2` (`1200×900`) — *Alt:* "Cement & Construction transport by ZAFTYS" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/marketing/industry-coal-mining.webp?v=2` (`1200×900`) — *Alt:* "Mining Products transport by ZAFTYS" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/marketing/industry-steel-metals.webp?v=2` (`1200×900`) — *Alt:* "Steel & Metals transport by ZAFTYS" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/marketing/industry-manufacturing.webp?v=2` (`1200×900`) — *Alt:* "Manufacturing transport by ZAFTYS" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+
+---
+
+### 02. Platform, SaaS, NAN-C & Commercial (20 pages)
+
+#### `/alternatives/tms-software-india`
+- **SEO Title:** TMS Software Alternatives India (2026 Guide) \| ZAFTYS
+- **Meta Description:** Compare flat-fee $0 Solo & $79/mo ZAFTYS TMS against enterprise TMS suites, per-truck SaaS, and Tally spreadsheets across 3-year TCO and local AI.
+- **Canonical:** `https://zaftys.com/alternatives/tms-software-india` | **OG Locale:** `en_IN` | **OG Image:** `/images/og/pricing.png`
+- **Schema `@type`s:** `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 4 `<section>` bands · 1 data table(s) · 2 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 5 total):**
+  - `H1`: TMS Software Alternatives in India: Flat-Fee AI TMS vs Legacy Models
+  - `H2`: Choose ZAFTYS when...
+  - `H2`: Choose Legacy Per-Truck / Enterprise TMS when...
+  - `H2`: Frequently Asked Questions
+  - `H3`: Continue comparing & testing
+- **CTAs, Links & Interactive Buttons (8 unique in `<main>`):**
+  - **[WhatsApp]** WhatsApp for $0 Solo TMS → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20want%20to%20verify%20and%20activate%20my%20Free%20Solo%20ZAFTYS%20AI%20TMS%20(%240%2Fmo%20with%20unlimited%20free%20local%20NAN-C%20AI).%0A%0AName%3A%0ACompany%3A%0ACountry%20%2F%20City%3A%0ATrack%20(Domestic%20Road%20TMS%20%2F%20International%20EXIM%20TMS)%3A%0AWork%20Email%3A%0A`
+  - **[Internal]** Compare USD Pricing → `/pricing`
+  - **[Email]** Email Desk → `mailto:info@zaftys.com?subject=TMS+Comparison+Inquiry+%28tms-software-india%29&body=Hi+ZAFTYS+Team%2C%0A%0AI+was+reviewing+TMS+Software+Alternatives+in+India%3A+Flat-Fee+AI+TMS+vs+Legacy+Models+and+want+to+compare+ZAFTYS+TMS+for+our+operations.%0A%0ACompany%3A%0AFleet+size+%2F+Monthly+trips%3A%0ATrack+%28Domestic+%2F+International+EXIM%29%3A%0A`
+  - **[Internal]** ZAFTYS vs SuperProcure → `/compare/zaftys-vs-superprocure`
+  - **[Internal]** ZAFTYS vs Shipsy → `/compare/zaftys-vs-shipsy`
+  - **[Internal]** ZAFTYS vs Tally for Transport → `/compare/zaftys-vs-tally-for-transport`
+  - **[Internal]** TranZfort vs BlackBuck & Vahak → `/compare/tranzfort-vs-blackbuck-vahak`
+  - **[Internal]** 3-Year TMS TCO Teardown (2026) → `/blog/tms-software-pricing-india-2026-3-year-tco-comparison`
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/tms/2026-command-center.webp` (`1280×720`) — *Alt:* "ZAFTYS TMS Command Center screenshot used in side-by-side comparison" — *Why:* Real product proof screenshot of ZAFTYS TMS Command Center KPIs and live exception queue.
+
+#### `/compare/tranzfort-vs-blackbuck-vahak`
+- **SEO Title:** TranZfort vs BlackBuck & Vahak: 0% Load Board \| ZAFTYS
+- **Meta Description:** Compare 0%-commission TranZfort (20 free loads/day, 2-30 day validity, TMS One-Push) against paid load boards and commission marketplaces in India.
+- **Canonical:** `https://zaftys.com/compare/tranzfort-vs-blackbuck-vahak` | **OG Locale:** `en_IN` | **OG Image:** `/images/og/pricing.png`
+- **Schema `@type`s:** `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 4 `<section>` bands · 1 data table(s) · 2 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 5 total):**
+  - `H1`: TranZfort vs BlackBuck & Vahak: 0% Commission Load Board Comparison
+  - `H2`: Choose ZAFTYS when...
+  - `H2`: Choose Commission / Paid-Membership Load Boards when...
+  - `H2`: Frequently Asked Questions
+  - `H3`: Continue comparing & testing
+- **CTAs, Links & Interactive Buttons (6 unique in `<main>`):**
+  - **[WhatsApp]** WhatsApp for $0 Solo TMS → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20want%20to%20verify%20and%20activate%20my%20Free%20Solo%20ZAFTYS%20AI%20TMS%20(%240%2Fmo%20with%20unlimited%20free%20local%20NAN-C%20AI).%0A%0AName%3A%0ACompany%3A%0ACountry%20%2F%20City%3A%0ATrack%20(Domestic%20Road%20TMS%20%2F%20International%20EXIM%20TMS)%3A%0AWork%20Email%3A%0A`
+  - **[Internal]** Compare USD Pricing → `/pricing`
+  - **[Email]** Email Desk → `mailto:info@zaftys.com?subject=TMS+Comparison+Inquiry+%28tranzfort-vs-blackbuck-vahak%29&body=Hi+ZAFTYS+Team%2C%0A%0AI+was+reviewing+TranZfort+vs+BlackBuck+%26+Vahak%3A+0%25+Commission+Load+Board+Comparison+and+want+to+compare+ZAFTYS+TMS+for+our+operations.%0A%0ACompany%3A%0AFleet+size+%2F+Monthly+trips%3A%0ATrack+%28Domestic+%2F+International+EXIM%29%3A%0A`
+  - **[Internal]** Explore TranZfort Marketplace → `/network/tranzfort`
+  - **[Internal]** Return Load App for Truckers → `/use-cases/return-load-truckers`
+  - **[Internal]** All TMS Software Alternatives India → `/alternatives/tms-software-india`
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/tms/2026-command-center.webp` (`1280×720`) — *Alt:* "ZAFTYS TMS Command Center screenshot used in side-by-side comparison" — *Why:* Real product proof screenshot of ZAFTYS TMS Command Center KPIs and live exception queue.
+
+#### `/compare/zaftys-vs-shipsy`
+- **SEO Title:** Shipsy Alternative: Flat-Fee Dom & EXIM AI TMS \| ZAFTYS
+- **Meta Description:** Compare ZAFTYS ($0 Solo, $79 Dom / $179 EXIM Team, BYOC DCSA/ONE Record & local NAN-C AI) vs enterprise logistics platforms like Shipsy.
+- **Canonical:** `https://zaftys.com/compare/zaftys-vs-shipsy` | **OG Locale:** `en_IN` | **OG Image:** `/images/og/pricing.png`
+- **Schema `@type`s:** `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 4 `<section>` bands · 1 data table(s) · 2 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 5 total):**
+  - `H1`: ZAFTYS vs Shipsy: Flat-Fee Domestic & EXIM AI TMS vs Enterprise Suite
+  - `H2`: Choose ZAFTYS when...
+  - `H2`: Choose Shipsy (Enterprise Logistics SaaS) when...
+  - `H2`: Frequently Asked Questions
+  - `H3`: Continue comparing & testing
+- **CTAs, Links & Interactive Buttons (6 unique in `<main>`):**
+  - **[WhatsApp]** WhatsApp for $0 Solo TMS → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20want%20to%20verify%20and%20activate%20my%20Free%20Solo%20ZAFTYS%20AI%20TMS%20(%240%2Fmo%20with%20unlimited%20free%20local%20NAN-C%20AI).%0A%0AName%3A%0ACompany%3A%0ACountry%20%2F%20City%3A%0ATrack%20(Domestic%20Road%20TMS%20%2F%20International%20EXIM%20TMS)%3A%0AWork%20Email%3A%0A`
+  - **[Internal]** Compare USD Pricing → `/pricing`
+  - **[Email]** Email Desk → `mailto:info@zaftys.com?subject=TMS+Comparison+Inquiry+%28zaftys-vs-shipsy%29&body=Hi+ZAFTYS+Team%2C%0A%0AI+was+reviewing+ZAFTYS+vs+Shipsy%3A+Flat-Fee+Domestic+%26+EXIM+AI+TMS+vs+Enterprise+Suite+and+want+to+compare+ZAFTYS+TMS+for+our+operations.%0A%0ACompany%3A%0AFleet+size+%2F+Monthly+trips%3A%0ATrack+%28Domestic+%2F+International+EXIM%29%3A%0A`
+  - **[Internal]** Explore International EXIM TMS → `/exim-tms`
+  - **[Internal]** All TMS Software Alternatives India → `/alternatives/tms-software-india`
+  - **[Internal]** ZAFTYS Pricing ($0 Solo · $79/$179) → `/pricing`
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/tms/2026-command-center.webp` (`1280×720`) — *Alt:* "ZAFTYS TMS Command Center screenshot used in side-by-side comparison" — *Why:* Real product proof screenshot of ZAFTYS TMS Command Center KPIs and live exception queue.
+
+#### `/compare/zaftys-vs-superprocure`
+- **SEO Title:** SuperProcure Alternative: Flat-Fee AI TMS India \| ZAFTYS
+- **Meta Description:** Compare ZAFTYS TMS ($0 Solo, $79/mo Team) vs enterprise freight procurement platforms like SuperProcure on pricing, Bilty Print Studio, and local AI.
+- **Canonical:** `https://zaftys.com/compare/zaftys-vs-superprocure` | **OG Locale:** `en_IN` | **OG Image:** `/images/og/pricing.png`
+- **Schema `@type`s:** `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 4 `<section>` bands · 1 data table(s) · 2 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 5 total):**
+  - `H1`: ZAFTYS TMS vs SuperProcure: Operator-Built TMS vs Enterprise Procurement
+  - `H2`: Choose ZAFTYS when...
+  - `H2`: Choose SuperProcure (Enterprise Shipper Procurement) when...
+  - `H2`: Frequently Asked Questions
+  - `H3`: Continue comparing & testing
+- **CTAs, Links & Interactive Buttons (6 unique in `<main>`):**
+  - **[WhatsApp]** WhatsApp for $0 Solo TMS → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20want%20to%20verify%20and%20activate%20my%20Free%20Solo%20ZAFTYS%20AI%20TMS%20(%240%2Fmo%20with%20unlimited%20free%20local%20NAN-C%20AI).%0A%0AName%3A%0ACompany%3A%0ACountry%20%2F%20City%3A%0ATrack%20(Domestic%20Road%20TMS%20%2F%20International%20EXIM%20TMS)%3A%0AWork%20Email%3A%0A`
+  - **[Internal]** Compare USD Pricing → `/pricing`
+  - **[Email]** Email Desk → `mailto:info@zaftys.com?subject=TMS+Comparison+Inquiry+%28zaftys-vs-superprocure%29&body=Hi+ZAFTYS+Team%2C%0A%0AI+was+reviewing+ZAFTYS+TMS+vs+SuperProcure%3A+Operator-Built+TMS+vs+Enterprise+Procurement+and+want+to+compare+ZAFTYS+TMS+for+our+operations.%0A%0ACompany%3A%0AFleet+size+%2F+Monthly+trips%3A%0ATrack+%28Domestic+%2F+International+EXIM%29%3A%0A`
+  - **[Internal]** All TMS Software Alternatives India → `/alternatives/tms-software-india`
+  - **[Internal]** ZAFTYS vs Shipsy → `/compare/zaftys-vs-shipsy`
+  - **[Internal]** ZAFTYS Pricing ($0 Solo · $79/$179) → `/pricing`
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/tms/2026-command-center.webp` (`1280×720`) — *Alt:* "ZAFTYS TMS Command Center screenshot used in side-by-side comparison" — *Why:* Real product proof screenshot of ZAFTYS TMS Command Center KPIs and live exception queue.
+
+#### `/compare/zaftys-vs-tally-for-transport`
+- **SEO Title:** Tally vs Dedicated Transport Bilty & TMS Software \| ZAFTYS
+- **Meta Description:** Why Tally alone struggles with LR/Bilty printing, attached truck-hire challans & POD holds, and how $0 Solo ZAFTYS TMS pairs cleanly with Tally.
+- **Canonical:** `https://zaftys.com/compare/zaftys-vs-tally-for-transport` | **OG Locale:** `en_IN` | **OG Image:** `/images/og/pricing.png`
+- **Schema `@type`s:** `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 4 `<section>` bands · 1 data table(s) · 2 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 5 total):**
+  - `H1`: ZAFTYS TMS vs Tally-Only Transport Billing: Run Dispatch in TMS, Books in Tally
+  - `H2`: Choose ZAFTYS when...
+  - `H2`: Choose Tally + Excel / WhatsApp Only when...
+  - `H2`: Frequently Asked Questions
+  - `H3`: Continue comparing & testing
+- **CTAs, Links & Interactive Buttons (6 unique in `<main>`):**
+  - **[WhatsApp]** WhatsApp for $0 Solo TMS → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20want%20to%20verify%20and%20activate%20my%20Free%20Solo%20ZAFTYS%20AI%20TMS%20(%240%2Fmo%20with%20unlimited%20free%20local%20NAN-C%20AI).%0A%0AName%3A%0ACompany%3A%0ACountry%20%2F%20City%3A%0ATrack%20(Domestic%20Road%20TMS%20%2F%20International%20EXIM%20TMS)%3A%0AWork%20Email%3A%0A`
+  - **[Internal]** Compare USD Pricing → `/pricing`
+  - **[Email]** Email Desk → `mailto:info@zaftys.com?subject=TMS+Comparison+Inquiry+%28zaftys-vs-tally-for-transport%29&body=Hi+ZAFTYS+Team%2C%0A%0AI+was+reviewing+ZAFTYS+TMS+vs+Tally-Only+Transport+Billing%3A+Run+Dispatch+in+TMS%2C+Books+in+Tally+and+want+to+compare+ZAFTYS+TMS+for+our+operations.%0A%0ACompany%3A%0AFleet+size+%2F+Monthly+trips%3A%0ATrack+%28Domestic+%2F+International+EXIM%29%3A%0A`
+  - **[Internal]** Dual-Ledger Transport Accounting Guide → `/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan`
+  - **[Internal]** Free Online LR / Bilty PDF Maker → `/free-tools/lr-bilty-generator`
+  - **[Internal]** Bilty & Billing Operations Use Case → `/use-cases/bilty-billing-operations`
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/tms/2026-command-center.webp` (`1280×720`) — *Alt:* "ZAFTYS TMS Command Center screenshot used in side-by-side comparison" — *Why:* Real product proof screenshot of ZAFTYS TMS Command Center KPIs and live exception queue.
+
+#### `/documents`
+- **SEO Title:** LR Bilty & Trade Docs Print Studio (5 Types) \| ZAFTYS
+- **Meta Description:** Print 3-copy LR, Bilty, Broker Slip, Memo, Challan & EXIM docs across 7 paper sizes (A4, A5, 80mm thermal, dot-matrix) with GST/TDS & offline leasing.
+- **Canonical:** `https://zaftys.com/documents` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 6 `<section>` bands · 4 `<article>` blocks · 1 data table(s)
+- **Headings (Exact DOM Order — 28 total):**
+  - `H1`: A4, Thermal & 3-Copy Bilty / LR software tied directly to your trips.
+  - `H2`: From booking counter to paid GST invoice on one record
+  - `H3`: Auto-Issue 3-Copy LR
+  - `H3`: Built-In GST & e-Way
+  - `H3`: NAN-C ePOD Extraction
+  - `H3`: 1-Click Freight Invoice
+  - `H2`: Everything your dispatch & accounts desk needs in Print Studio
+  - `H3`: A4, 2-Up A5 & Thermal Ready
+  - `H3`: Branch-Wise Series & Branding
+  - `H3`: GST 5% RCM / 18% FCM & TDS
+  - `H3`: NAN-C Bilty & POD OCR
+  - `H3`: Offline Counter Printing
+  - `H3`: Trip-to-Invoice Audit Trail
+  - `H2`: 5 Domestic Document Kinds × 7 Paper Sizes (+ Offline Doc-Series Leasing)
+  - `H3`: Document Kinds
+  - `H3`: Supported Paper Sizes (7)
+  - `H2`: Free No-Login LR Maker vs. Print Studio inside ZAFTYS TMS
+  - `H2`: Try our free LR, GST & e-Way Bill tools
+  - `H3`: Free Online LR / Bilty PDF & PNG Maker
+  - `H3`: GTA GST 5% RCM vs 18% FCM Guide
+  - `H3`: e-Way Bill Validity Calculator
+  - `H2`: Frequently Asked Questions
+  - `H3`: Can I print my own LR number series and company logo on digital bilty software?
+  - `H3`: Does Print Studio work with Thermal printers and during Transport Nagar Wi-Fi drops?
+  - `H3`: What is the difference between Bilty, Lorry Receipt (LR), and Consignment Note?
+  - `H3`: Can I generate an LR PDF right now without creating an account?
+  - `H3`: How much does Print Studio cost?
+  - `H2`: Ready to retire handwritten bilty books?
+- **CTAs, Links & Interactive Buttons (13 unique in `<main>`):**
+  - **[Internal]** Try Free LR / Bilty Maker (No Login) → `/free-tools/lr-bilty-generator`
+  - **[WhatsApp]** WhatsApp to Verify Print Studio (Free 1-User) → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20want%20to%20verify%20and%20activate%20my%20Free%20Solo%20ZAFTYS%20AI%20TMS%20(%240%2Fmo%20with%20unlimited%20free%20local%20NAN-C%20AI).%0A%0AName%3A%0ACompany%3A%0ACountry%20%2F%20City%3A%0ATrack%20(Domestic%20Road%20TMS%20%2F%20International%20EXIM%20TMS)%3A%0AWork%20Email%3A%0A`
+  - **[Internal]** Generate Free LR PDF → `/free-tools/lr-bilty-generator`
+  - **[Internal]** See $0 Solo & Team Pricing → `/pricing`
+  - **[Internal]** Sample GST LR PDF ↓ → `/downloads/zaftys-sample-gst-lr-bilty.pdf`
+  - **[Internal]** Sample EXIM Invoice PDF ↓ → `/downloads/zaftys-sample-commercial-invoice-packing-list.pdf`
+  - **[Internal]** View all 24 free tools → → `/free-tools`
+  - **[Internal]** Zero Login · Instant PDF Free Online LR / Bilty PDF & PNG Maker Generate branded 3-copy A4 or 2-up Half-A4 Lor → `/free-tools/lr-bilty-generator`
+  - **[Internal]** Tax & ITC GTA GST 5% RCM vs 18% FCM Guide Verify CGST+SGST vs IGST splits and compare all 3 Indian GTA tax reg → `/blog/gst-on-gta-rcm-forward-charge-consignment-note-rules-guide`
+  - **[Internal]** Compliance e-Way Bill Validity Calculator Check exact legal validity (200 km/day normal, 20 km/day ODC) and 8- → `/free-tools/eway-bill-validity-calculator`
+  - **[Internal]** Book Print Studio Demo → `/contact?intent=demo&topic=print-studio`
+  - **[Internal]** Try Free LR Maker → `/free-tools/lr-bilty-generator`
+  - **[WhatsApp]** WhatsApp Desk → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/tms/2026-print-studio.webp` (`1280×853`) — *Alt:* "ZAFTYS Print Studio live LR preview with templates and branding controls" — *Why:* Real product proof screenshot of A4/Thermal LR & Bilty Print Studio document templates.
+
+#### `/exim-tms`
+- **SEO Title:** EXIM AI TMS: Ocean, Air, BYOC DCSA & 3D Load \| ZAFTYS
+- **Meta Description:** Multi-leg Ocean, Air & Rail EXIM TMS: BYOC DCSA v3.0 & IATA ONE Record ($0 markup), demurrage clocks, 3D container load, HS/sanctions AI & local docs.
+- **Canonical:** `https://zaftys.com/exim-tms` | **OG Locale:** `en_US` | **OG Image:** `/images/og/exim-tms.png`
+- **Schema `@type`s:** `SoftwareApplication`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 6 `<section>` bands · 4 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 35 total):**
+  - `H1`: Global EXIM AI TMS. $0 Solo Forever. Zero Per-Shipment Fees.
+  - `H2`: 4 Live EXIM NAN-C Tools + Master Consoles + 6 Region Packs
+  - `H3`: Container D&D Check
+  - `H3`: Sanctions Screening
+  - `H3`: HS / HTS Tariff Lookup
+  - `H3`: EXIM Watchdogs
+  - `H2`: Built for exporters, importers, and freight forwarders
+  - `H3`: Parent Shipment → Multi-Leg Graph
+  - `H3`: DCSA v3.0 Ocean & BYOC Carrier APIs
+  - `H3`: IATA ONE Record Air & Rail Intermodal
+  - `H3`: 3D Container & Pallet Load Planning
+  - `H3`: EXIM Trade Document Print Studio
+  - `H3`: Local NAN-C AI (4–32 GB RAM) + BYOK
+  - `H2`: International EXIM TMS Plans
+  - `H3`: International EXIM Solo
+  - `H3`: International EXIM Team
+  - `H3`: International EXIM Enterprise
+  - `H2`: 16 Free Browser-Local Global EXIM & Dispatch Tools (Zero Login)
+  - `H3`: Universal CBM, Chargeable & DIM Weight Calculator
+  - `H3`: Visual Container & Pallet Load Calculator
+  - `H3`: US NMFC Freight Class & Density Calculator
+  - `H3`: LCL vs. FCL Break-Even & Landed Cost Calculator
+  - `H3`: Free Commercial Invoice Generator (PDF)
+  - `H3`: Free Packing List Generator (PDF)
+  - `H3`: Load Comparison & Best Load Picker
+  - `H3`: Detention, Layover & TONU Calculator
+  - `H3`: Contract Fuel Surcharge (FSC) Calculator
+  - `H3`: Free Rate Confirmation Generator (PDF)
+  - `H3`: Broker & Carrier Verification Checklist
+  - `H3`: POD & Freight Invoice Packet Checker
+  - `H3`: Dispatch Fee & ROI Calculator
+  - `H3`: Driver Pay & Weekly Settlement Calculator
+  - `H3`: Freight Factoring Cost & Cashflow Calculator
+  - `H3`: Weekly Truck Dispatch & Revenue Planner
+  - `H2`: International EXIM TMS FAQ
+- **CTAs, Links & Interactive Buttons (25 unique in `<main>`):**
+  - **[Email]** Email to Activate EXIM TMS → `mailto:info@zaftys.com?subject=Activate+ZAFTYS+International+EXIM+AI+TMS+%28%240+Solo+%2F+%24179+Team%29&body=Hi+ZAFTYS+Team%2C%0A%0APlease+verify+and+activate+my+International+EXIM+AI+TMS+workspace.%0A%0AName%3A%0ACompany%3A%0ACountry%3A%0APlan+%28EXIM+Solo+%240+%2F+EXIM+Team+%24179+%2F+Enterprise+%24649%29%3A%0APrimary+modes+%28Ocean+%2F+Air+%2F+Rail+%2F+Road%29%3A%0A`
+  - **[WhatsApp]** WhatsApp Onboarding → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20want%20to%20verify%20and%20activate%20my%20Free%20Solo%20ZAFTYS%20AI%20TMS%20(%240%2Fmo%20with%20unlimited%20free%20local%20NAN-C%20AI).%0A%0AName%3A%0ACompany%3A%0ACountry%20%2F%20City%3A%0ATrack%20(Domestic%20Road%20TMS%20%2F%20International%20EXIM%20TMS)%3A%0AWork%20Email%3A%0A`
+  - **[External]** Sign in at app.zaftys.com → `https://app.zaftys.com`
+  - **[Internal]** Compare Full USD Pricing ($0 / $179 / $649) → `/pricing`
+  - **[Internal]** Book NAN-C Schema-Validation PoV → `/contact?intent=pov`
+  - **[Internal]** Sample Commercial Invoice PDF → `/downloads/zaftys-sample-commercial-invoice-packing-list.pdf`
+  - **[Internal]** See Full Plan Details → `/pricing#international-pricing`
+  - **[Internal]** Browse All 24 Free Tools → `/free-tools`
+  - **[Internal]** Universal CBM, Chargeable & DIM Weight Calculator Multi-box CBM, cubic feet (CFT), Air (÷6000/166), Courier (÷ → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Visual Container & Pallet Load Calculator Fit cartons onto EUR, GMA 48×40, or ISO pallets and into 20ft, 40ft  → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** US NMFC Freight Class & Density Calculator Calculate PCF density and map to the official 13-tier NMFC freight  → `/free-tools/freight-class-density-calculator`
+  - **[Internal]** LCL vs. FCL Break-Even & Landed Cost Calculator Compare LCL W/M + destination CFS fees against 20ft/40ft FCL,  → `/free-tools/landed-cost-lcl-fcl-calculator`
+  - **[Internal]** Free Commercial Invoice Generator (PDF) Create customs-ready Commercial Invoices with HS codes, Incoterms 2020 → `/free-tools/commercial-invoice-generator`
+  - **[Internal]** Free Packing List Generator (PDF) Generate export Packing Lists with auto-calculated CBM, net/gross weights, a → `/free-tools/packing-list-generator`
+  - **[Internal]** Load Comparison & Best Load Picker Compare up to 5 freight offers side-by-side by true all-in RPM, deadhead %, → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Detention, Layover & TONU Calculator Calculate pickup/delivery detention with free time, grace periods, roundi → `/free-tools/detention-layover-calculator`
+  - **[Internal]** Contract Fuel Surcharge (FSC) Calculator Compute per-mile, percentage, or banded diesel fuel surcharges using  → `/free-tools/fuel-surcharge-calculator`
+  - **[Internal]** Free Rate Confirmation Generator (PDF) Create structured broker-carrier Rate Confirmations with stops, linehau → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** Broker & Carrier Verification Checklist Audit carrier/broker authority, insurance, domain, and remittance safe → `/free-tools/broker-carrier-verification`
+  - **[Internal]** POD & Freight Invoice Packet Checker Verify Rate Con, BOL, signed POD, accessorial receipts, rate variance, an → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** Dispatch Fee & ROI Calculator Compare percentage dispatch fees, flat weekly rates, and in-house dispatch costs → `/free-tools/dispatch-fee-calculator`
+  - **[Internal]** Driver Pay & Weekly Settlement Calculator Calculate driver gross pay, detention/layover additions, advances, d → `/free-tools/driver-pay-settlement-calculator`
+  - **[Internal]** Freight Factoring Cost & Cashflow Calculator Compare factoring fees, reserve holdbacks, and wire charges again → `/free-tools/freight-factoring-calculator`
+  - **[Internal]** Weekly Truck Dispatch & Revenue Planner Plan a truck's weekly load sequence, deadhead %, all-in RPM, fixed ove → `/free-tools/weekly-dispatch-planner`
+  - **[Internal]** Explore Domestic India TMS → → `/zaftys-tms`
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/tms/2026-live-map.webp` (`1280×720`) — *Alt:* "ZAFTYS International EXIM TMS live multi-leg visibility map" — *Why:* Real product proof screenshot of live GPS tracking map for contracted trips.
+
+#### `/nan-c`
+- **SEO Title:** NAN-C: Zero-GPU Air-Gapped Logistics AI Engine \| ZAFTYS
+- **Meta Description:** Proprietary 3-tier logistics AI (Cloud, Core On-Prem, Edge Mobile). 100% valid JSON, No LLM Math, 46 tools, <1s kill-switch & Schema-Validation PoV.
+- **Canonical:** `https://zaftys.com/nan-c` | **OG Locale:** `en_IN` | **OG Image:** `/images/og/nan-c.png`
+- **Schema `@type`s:** `SoftwareApplication`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 13 `<section>` bands · 3 data table(s)
+- **Headings (Exact DOM Order — 40 total):**
+  - `H1`: Zero-GPU Logistics AI. 100% Valid Payloads. Zero Data Egress.
+  - `H2`: What is NAN-C (Neural Agentic Network for Cargo)?
+  - `H2`: Generalist Cloud LLMs vs. NAN-C Logistics AI Engine
+  - `H2`: Large to Small: One Domain-Native AI Family
+  - `H2`: Chat-First Dispatch, Exception Triage & Slip Review
+  - `H2`: Run the entire TMS from chat on desktop control rooms or mobile field ops
+  - `H2`: The 3-Stage “No LLM Math” Document Pipeline
+  - `H3`: Local OCR & Layout Extraction
+  - `H3`: Grammar-Constrained Structuring
+  - `H3`: Deterministic Validators (Zero LLM Math)
+  - `H3`: 8 Deterministic Post-Extraction Checks Run on Every Document
+  - `H2`: 5 Built-In Copilot Playbooks That Protect Margin
+  - `H3`: Detention Charge Draft
+  - `H3`: Loss-Making Bid Flag
+  - `H3`: TranZfort 0% Overflow
+  - `H3`: Morning Compliance Brief
+  - `H3`: 3-Way Dispute Draft
+  - `H3`: Shipments & Bulk Dispatch
+  - `H3`: Print Studio & OCR
+  - `H3`: Trip P&L, Khata & Billing
+  - `H3`: TranZfort 0% Bridge
+  - `H3`: Fleet, Vendors & Maintenance
+  - `H3`: Global EXIM AI Tools
+  - `H2`: 4-Tier Fail-Safe Governance, Undo & Instant Kill-Switch
+  - `H3`: FORCE RLS Isolation
+  - `H3`: 24-Hour Undo Log
+  - `H3`: < 1s DB Kill-Switch
+  - `H3`: 5 Providers + Vision OCR
+  - `H2`: NAN-C Edge (Mobile): 100% Free Inside TranZfort
+  - `H2`: Air-Gapped Node License & Constraint-Tuning SLA
+  - `H2`: Book a Schema-Validation PoV, Not a Chatbot Demo
+  - `H2`: NAN-C Technical & Commercial FAQ
+  - `H3`: What is NAN-C (Neural Agentic Network for Cargo)?
+  - `H3`: How does NAN-C prevent AI math hallucinations on taxes, rates, and 3D loads?
+  - `H3`: Is local NAN-C AI included in $0 Solo Domestic and International TMS?
+  - `H3`: What is a Schema-Validation PoV for enterprise buyers?
+  - `H3`: Which AI providers does NAN-C support for BYOK and cloud escalation?
+  - `H3`: What are 0-credit fast paths inside ZAFTYS TMS?
+  - `H3`: Can ops teams reverse a mistake made through NAN-C chat?
+  - `H3`: What does the Continuous Constraint-Tuning SLA cover?
+- **CTAs, Links & Interactive Buttons (8 unique in `<main>`):**
+  - **[Internal]** Book a Schema-Validation PoV → `/contact?intent=pov`
+  - **[WhatsApp]** Activate in $0 Solo TMS → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20want%20to%20verify%20and%20activate%20ZAFTYS%20AI%20TMS%20with%20NAN-C%20Local%20%26%20Agentic%20AI.%0A%0AName%3A%0ACompany%3A%0ATrack%20(Domestic%20TMS%20%2F%20International%20EXIM%20TMS)%3A%0APlan%20(Solo%20%240%20Local%20AI%20%2F%20Team%20%2479%20or%20%24179%20%2F%20Enterprise%20%24399%20or%20%24649)%3A%0ADevice%20(Windows%20%2F%20Mac%20%2F%20Android)%3A%0A`
+  - **[Internal]** Download Desktop (Win) → `/downloads/ZAFTYS-TMS-Setup.exe`
+  - **[Internal]** Pricing & On-Prem Licensing → `/pricing`
+  - **[Email]** info@zaftys.com → `mailto:info@zaftys.com?subject=NAN-C+Enterprise+PoV+%2F+Activation&body=Hi+ZAFTYS+Team%2C%0A%0AI%27d+like+to+discuss+NAN-C+%28On-Premise+Schema-Validation+PoV+or+TMS+activation%29.%0A%0ACompany%3A%0AUse+case%3A%0A`
+  - **[Internal]** Explore TranZfort & Free Driver Hiring → `/network/tranzfort`
+  - **[Internal]** Book Schema-Validation PoV → `/contact?intent=pov`
+  - **[Internal]** See TMS + BYOK Plans → `/pricing`
+- **Images & Media (2 unique in `<main>`):**
+  - **`<img>`** `/images/tms/2026-agent-chat-desktop.webp` (`1280×853`) — *Alt:* "NAN-C agentic chat on desktop triaging exception shipments" — *Why:* Product proof visual of NAN-C agentic chat running on desktop with exception triage.
+  - **`<img>`** `/images/tms/2026-agent-chat-mobile.webp` (`unspecified`) — *Alt:* "ZAFTYS TMS agentic chat on mobile" — *Why:* Product proof visual of NAN-C agentic chat running on mobile for highway/field ops.
+
+#### `/pricing`
+- **SEO Title:** TMS & NAN-C Pricing: $0 Solo, Team & On-Prem \| ZAFTYS
+- **Meta Description:** Transparent flat-fee TMS pricing with 0% commission: $0 Solo forever, flat 5-seat Domestic & EXIM Teams, plus Air-Gapped NAN-C Core On-Premise PoV.
+- **Canonical:** `https://zaftys.com/pricing` | **OG Locale:** `en_IN` | **OG Image:** `/images/og/pricing.png`
+- **Schema `@type`s:** `SoftwareApplication`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 5 `<section>` bands · 8 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 21 total):**
+  - `H1`: Free Domestic & International AI TMS. Flat Monthly Pricing.
+  - `H2`: Domestic TMS Plans: Start at $0/mo Forever
+  - `H3`: Domestic Solo
+  - `H3`: Domestic Team
+  - `H3`: Domestic Enterprise
+  - `H2`: International EXIM TMS Plans: Start at $0/mo Forever
+  - `H3`: International Solo
+  - `H3`: International Team
+  - `H3`: International Enterprise
+  - `H3`: TranZfort Network: Always Free Liquidity for Shippers & Truckers
+  - `H2`: Unified Modular Add-Ons (Domestic & International)
+  - `H3`: Team & Fleet Scale
+  - `H3`: Volume & Cloud AI Packs
+  - `H3`: Global Pay-As-You-Go Wallet
+  - `H3`: Soft-Cap Grace Buffer & Zero-Commission Guarantee
+  - `H3`: NAN-C Core On-Premise Node License & Schema-Validation PoV
+  - `H2`: One Agentic TMS. Cloud SaaS, Desktop App & Mobile.
+  - `H3`: Online Cloud SaaS
+  - `H3`: Downloadable Desktop App
+  - `H3`: TranZfort Android Marketplace
+  - `H2`: Pricing, Quotas & Activation FAQ
+- **CTAs, Links & Interactive Buttons (28 unique in `<main>`):**
+  - **[Anchor]** Domestic TMS (Road & Fleet) → `#domestic-pricing`
+  - **[Anchor]** International TMS (EXIM + Road) → `#international-pricing`
+  - **[Internal]** Download Windows Desktop (.exe) → `/downloads/ZAFTYS-TMS-Setup.exe`
+  - **[WhatsApp]** WhatsApp to Verify Solo ($0) → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20want%20to%20verify%20and%20activate%20my%20Free%20Solo%20ZAFTYS%20AI%20TMS%20(%240%2Fmo%20with%20unlimited%20free%20local%20NAN-C%20AI).%0A%0AName%3A%0ACompany%3A%0ACountry%20%2F%20City%3A%0ATrack%20(Domestic%20Road%20TMS%20%2F%20International%20EXIM%20TMS)%3A%0AWork%20Email%3A%0A`
+  - **[Email]** Email info@zaftys.com to Verify → `mailto:info@zaftys.com?subject=Verify+%26+Activate+ZAFTYS+Domestic+TMS+Solo+%28%240%2Fmo%29&body=Hi+ZAFTYS+Team%2C%0A%0APlease+verify+and+activate+my+Free+Domestic+TMS+Solo+%28%240%2Fmo%29+account.%0A%0AName%3A%0ACompany%3A%0ACity+%2F+Country%3A%0AWork+Email%3A%0A`
+  - **[Internal]** See how local NAN-C AI works → → `/nan-c`
+  - **[WhatsApp]** WhatsApp for Domestic Team ($79) → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20want%20to%20verify%20and%20activate%20ZAFTYS%20AI%20TMS%20Team%20(5%20seats%20%2B%20Local%20NAN-C%20%2B%20Cloud%20AI%20%2B%20BYOK).%0A%0AName%3A%0ACompany%3A%0ACountry%20%2F%20City%3A%0ATrack%20(Domestic%20Team%20%2479%2Fmo%20%2F%20International%20EXIM%20Team%20%24179%2Fmo)%3A%0AFleet%20%2F%20Monthly%20shipments%3A%0A`
+  - **[Email]** Email info@zaftys.com to Verify → `mailto:info@zaftys.com?subject=Activate+ZAFTYS+Domestic+TMS+Team+%28%2479%2Fmo+%C2%B7+5+Seats%29&body=Hi+ZAFTYS+Team%2C%0A%0AI+want+to+verify+and+activate+ZAFTYS+Domestic+TMS+Team+%28%2479%2Fmo+%C2%B7+5+seats%29.%0A%0AName%3A%0ACompany%3A%0ACity+%2F+Country%3A%0AFleet+size+%2F+Monthly+trips%3A%0A`
+  - **[Internal]** Explore full ZAFTYS TMS capabilities → → `/zaftys-tms`
+  - **[WhatsApp]** WhatsApp Enterprise ($399/mo) → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20want%20to%20activate%20ZAFTYS%20AI%20TMS%20Enterprise%20(25%2B%20seats%20%2B%20YMS%20%2B%20ERP%20APIs%20%2B%20Autonomous%20NAN-C).%0A%0AName%3A%0ACompany%3A%0ACountry%20%2F%20Branches%3A%0ATrack%20(Domestic%20%24399%2Fmo%20%2F%20International%20EXIM%20%24649%2Fmo%20%2F%20Custom)%3A%0ARequired%20integrations%20(ERP%20%2F%20Tally%20%2F%20SAP%20%2F%20Oracle%20%2F%20APIs)%3A%0A`
+  - **[Email]** Email info@zaftys.com to Verify → `mailto:info@zaftys.com?subject=ZAFTYS+Domestic+TMS+Enterprise+%28From+%24399%2Fmo%29&body=Hi+ZAFTYS+Team%2C%0A%0AI+want+to+activate+or+scope+ZAFTYS+Domestic+TMS+Enterprise+%28%24399%2Fmo+or+custom%29.%0A%0AName%3A%0ACompany%3A%0ABranches+%2F+Fleet+size%3A%0ARequired+ERP+%2F+API+integrations%3A%0A`
+  - **[Internal]** Explore ERP & Logistics APIs → → `/zaftys-tms/apis`
+  - **[WhatsApp]** WhatsApp to Verify EXIM Solo ($0) → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20want%20to%20verify%20and%20activate%20my%20Free%20Solo%20ZAFTYS%20AI%20TMS%20(%240%2Fmo%20with%20unlimited%20free%20local%20NAN-C%20AI).%0A%0AName%3A%0ACompany%3A%0ACountry%20%2F%20City%3A%0ATrack%20(Domestic%20Road%20TMS%20%2F%20International%20EXIM%20TMS)%3A%0AWork%20Email%3A%0A`
+  - **[Email]** Email info@zaftys.com to Verify → `mailto:info@zaftys.com?subject=Verify+%26+Activate+ZAFTYS+International+EXIM+TMS+Solo+%28%240%2Fmo%29&body=Hi+ZAFTYS+Team%2C%0A%0APlease+verify+and+activate+my+Free+International+EXIM+TMS+Solo+%28%240%2Fmo%29+account.%0A%0AName%3A%0ACompany%3A%0ACountry+%2F+City%3A%0APrimary+lanes+%28Ocean+%2F+Air+%2F+Rail%29%3A%0AWork+Email%3A%0A`
+  - **[Internal]** Try 16 Free Browser EXIM & Dispatch Tools → → `/free-tools`
+  - **[WhatsApp]** WhatsApp for EXIM Team ($179) → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20want%20to%20verify%20and%20activate%20ZAFTYS%20AI%20TMS%20Team%20(5%20seats%20%2B%20Local%20NAN-C%20%2B%20Cloud%20AI%20%2B%20BYOK).%0A%0AName%3A%0ACompany%3A%0ACountry%20%2F%20City%3A%0ATrack%20(Domestic%20Team%20%2479%2Fmo%20%2F%20International%20EXIM%20Team%20%24179%2Fmo)%3A%0AFleet%20%2F%20Monthly%20shipments%3A%0A`
+  - **[Email]** Email info@zaftys.com to Verify → `mailto:info@zaftys.com?subject=Activate+ZAFTYS+International+EXIM+TMS+Team+%28%24179%2Fmo+%C2%B7+5+Seats%29&body=Hi+ZAFTYS+Team%2C%0A%0AI+want+to+verify+and+activate+ZAFTYS+International+EXIM+TMS+Team+%28%24179%2Fmo+%C2%B7+5+seats%29.%0A%0AName%3A%0ACompany%3A%0ACountry+%2F+City%3A%0AMonthly+EXIM+%2B+Domestic+shipments%3A%0A`
+  - **[Internal]** Explore Multimodal EXIM TMS → → `/zaftys-tms`
+  - **[WhatsApp]** WhatsApp EXIM Enterprise ($649) → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20want%20to%20activate%20ZAFTYS%20AI%20TMS%20Enterprise%20(25%2B%20seats%20%2B%20YMS%20%2B%20ERP%20APIs%20%2B%20Autonomous%20NAN-C).%0A%0AName%3A%0ACompany%3A%0ACountry%20%2F%20Branches%3A%0ATrack%20(Domestic%20%24399%2Fmo%20%2F%20International%20EXIM%20%24649%2Fmo%20%2F%20Custom)%3A%0ARequired%20integrations%20(ERP%20%2F%20Tally%20%2F%20SAP%20%2F%20Oracle%20%2F%20APIs)%3A%0A`
+  - **[Email]** Email info@zaftys.com to Verify → `mailto:info@zaftys.com?subject=ZAFTYS+International+EXIM+Enterprise+%28From+%24649%2Fmo%29&body=Hi+ZAFTYS+Team%2C%0A%0AI+want+to+activate+or+scope+ZAFTYS+International+EXIM+Enterprise+%28%24649%2Fmo+or+custom%29.%0A%0AName%3A%0ACompany%3A%0ACountries+%2F+Branches%3A%0ARequired+ERP+%2F+Customs+%2F+API+integrations%3A%0A`
+  - **[Internal]** Explore Logistics APIs & MCP → → `/zaftys-tms/apis`
+  - **[External]** Download TranZfort on Google Play → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** Learn how TranZfort works → → `/network/tranzfort`
+  - **[Internal]** Book a Schema-Validation PoV → `/contact?intent=pov`
+  - **[Internal]** Explore 3-Tier NAN-C → `/nan-c`
+  - **[Internal]** Open Portal Login → `/login`
+  - **[Internal]** Request Desktop Installer → `/contact?intent=demo&surface=desktop`
+  - **[External]** Get TranZfort on Google Play → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/tms/2026-command-center.webp` (`1280×720`) — *Alt:* "ZAFTYS TMS Command Center running with USD flat-fee tiers and local NAN-C AI" — *Why:* Real product proof screenshot of ZAFTYS TMS Command Center KPIs and live exception queue.
+
+#### `/use-cases`
+- **SEO Title:** Transport Software Use Cases India \| SME & Fleets \| ZAFTYS
+- **Meta Description:** How SME transporters, multi-branch offices, brokers, and bilty desks replace WhatsApp/Excel with ZAFTYS TMS and TranZfort.
+- **Canonical:** `https://zaftys.com/use-cases` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `BreadcrumbList`
+- **UI/UX & Layout:** 5 `<section>` bands · 1 data table(s)
+- **Headings (Exact DOM Order — 11 total):**
+  - `H1`: Built for how Indian transport offices, fleets, and plants actually run.
+  - `H2`: 6 workflows powered by one Transport OS
+  - `H3`: 10–50 Truck SME Transporters
+  - `H3`: Multi-Branch Transport Offices
+  - `H3`: Freight Brokers & Market-Truck Execution
+  - `H3`: Bilty-Heavy & Billing-Intensive Operations
+  - `H3`: Industrial Shippers & Plant Dispatch Heads
+  - `H3`: Fleet Owners & Highway Truckers (Return Loads)
+  - `H2`: Which ZAFTYS setup fits your operation?
+  - `H2`: Test the workflow free before booking a demo
+  - `H2`: Not sure which setup fits your desk?
+- **CTAs, Links & Interactive Buttons (32 unique in `<main>`):**
+  - **[Internal]** Book 15-Min Live Demo → `/contact?intent=demo`
+  - **[Internal]** See $0 Solo & Team Pricing → `/pricing`
+  - **[Internal]** Try 24 Free Tools → `/free-tools`
+  - **[Internal]** 10–50 Truck Fleets → `/use-cases/sme-transporters`
+  - **[Internal]** Multi-Branch Offices → `/use-cases/multi-branch-dispatch`
+  - **[Internal]** Brokers & Overflow → `/use-cases/brokerage-overflow-network`
+  - **[Internal]** Bilty & GST Billing → `/use-cases/bilty-billing-operations`
+  - **[Internal]** Industrial Shippers → `/use-cases/industrial-shippers`
+  - **[Internal]** Truckers & Return Loads → `/use-cases/return-load-truckers`
+  - **[Internal]** Read Full Playbook → `/use-cases/sme-transporters`
+  - **[Internal]** See $0 Solo & Team Pricing → → `/pricing`
+  - **[Internal]** Read Full Playbook → `/use-cases/multi-branch-dispatch`
+  - **[Internal]** Book Multi-Branch Demo → → `/contact?intent=demo&useCase=multi-branch`
+  - **[Internal]** Read Full Playbook → `/use-cases/brokerage-overflow-network`
+  - **[Internal]** Explore TranZfort (0% Commission) → → `/network/tranzfort`
+  - **[Internal]** Read Full Playbook → `/use-cases/bilty-billing-operations`
+  - **[Internal]** Try Free LR / Bilty Maker → → `/free-tools/lr-bilty-generator`
+  - **[Internal]** Read Full Playbook → `/use-cases/industrial-shippers`
+  - **[Internal]** Explore 3PL & Freight Desk → → `/logistics`
+  - **[Internal]** Read Full Playbook → `/use-cases/return-load-truckers`
+  - **[Internal]** Explore TranZfort → `/network/tranzfort`
+  - **[Internal]** See TMS Pricing → `/pricing`
+  - **[Internal]** Book Branch Demo → `/contact?intent=demo&useCase=multi-branch`
+  - **[Internal]** Explore Freight Desk → `/logistics`
+  - **[Internal]** Explore all 24 free tools → → `/free-tools`
+  - **[Internal]** Documents Free Online LR / Bilty PDF Maker Open Free Tool → `/free-tools/lr-bilty-generator`
+  - **[Internal]** Pricing Freight Rate & PTKM Calculator Open Free Tool → `/free-tools/freight-rate-calculator`
+  - **[Internal]** Compliance India Axle Load & GVW Checker Open Free Tool → `/free-tools/axle-load-gvw-calculator`
+  - **[Internal]** ODC MoRTH ODC & Trailer Matcher Open Free Tool → `/free-tools/odc-permit-trailer-matcher`
+  - **[Internal]** Book 15-Min Walkthrough → `/contact?intent=demo`
+  - **[WhatsApp]** WhatsApp Our Desk → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[External]** Download TranZfort Free → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/tms/2026-command-center.webp` (`1280×720`) — *Alt:* "ZAFTYS TMS Command Center powering all 6 operational playbooks" — *Why:* Real product proof screenshot of ZAFTYS TMS Command Center KPIs and live exception queue.
+
+#### `/use-cases/bilty-billing-operations`
+- **SEO Title:** Bilty & Freight Billing Automation Software India \| ZAFTYS
+- **Meta Description:** Automate A4/Thermal 3-copy LR/Bilty printing, ePOD capture, NAN-C OCR, GST 5% RCM vs 18% FCM rules, and TDS 194C freight billing in ZAFTYS Print Studio.
+- **Canonical:** `https://zaftys.com/use-cases/bilty-billing-operations` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 6 `<section>` bands
+- **Headings (Exact DOM Order — 20 total):**
+  - `H1`: Bilty-Heavy & Billing-Intensive Operations
+  - `H2`: How daily operations change with ZAFTYS
+  - `H3`: 1. Instant 3-Copy LR Print
+  - `H3`: 2. Statutory GST Compliance
+  - `H3`: 3. NAN-C POD Extraction
+  - `H3`: 4. 1-Click Party Invoice
+  - `H3`: Operational Bottlenecks Today
+  - `H3`: How ZAFTYS Solves It
+  - `H2`: Free tools built for this workflow
+  - `H3`: Free Online LR / Bilty PDF Maker
+  - `H3`: GTA GST 5% RCM vs 18% FCM Guide
+  - `H3`: Diesel Escalation Calculator
+  - `H2`: Frequently Asked Questions
+  - `H3`: Can I test ZAFTYS bilty formatting before moving to the Team plan?
+  - `H3`: Does Print Studio support Thermal printers as well as A4 laser printers?
+  - `H2`: Explore Other Transport Use Cases
+  - `H3`: Industrial Shippers & Plant Dispatch Heads
+  - `H3`: Fleet Owners & Highway Truckers (Return Loads)
+  - `H3`: 10–50 Truck SME Transporters
+  - `H2`: Ready to upgrade this workflow?
+- **CTAs, Links & Interactive Buttons (12 unique in `<main>`):**
+  - **[Internal]** All 6 Use Cases → `/use-cases`
+  - **[Internal]** Try Free LR / Bilty Maker → `/free-tools/lr-bilty-generator`
+  - **[Internal]** Explore Print Studio → `/documents`
+  - **[WhatsApp]** WhatsApp Desk → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Internal]** Open all 24 free tools → → `/free-tools`
+  - **[Internal]** Free Online LR / Bilty PDF Maker Generate branded 3-copy LR PDF & PNG with zero login. Launch Free Tool → `/free-tools/lr-bilty-generator`
+  - **[Internal]** GTA GST 5% RCM vs 18% FCM Guide Compare tax outflow and ITC eligibility side by side. Launch Free Tool → `/blog/gst-on-gta-rcm-forward-charge-consignment-note-rules-guide`
+  - **[Internal]** Diesel Escalation Calculator Compute exact contract fuel adjustment lines for invoices. Launch Free Tool → `/free-tools/diesel-escalation-calculator`
+  - **[Internal]** Contract / Per-Trip FTL + Free Shipper Visibility Industrial Shippers & Plant Dispatch Heads View Playbook → `/use-cases/industrial-shippers`
+  - **[Internal]** 0% Commission · ₹0 Forever Fleet Owners & Highway Truckers (Return Loads) View Playbook → `/use-cases/return-load-truckers`
+  - **[Internal]** $0 Solo · $79/mo Domestic Team 10–50 Truck SME Transporters View Playbook → `/use-cases/sme-transporters`
+  - **[WhatsApp]** Chat on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/tms/2026-billing-gst.webp` (`1280×853`) — *Alt:* "Bilty-Heavy & Billing-Intensive Operations product walkthrough from ZAFTYS" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+
+#### `/use-cases/brokerage-overflow-network`
+- **SEO Title:** Brokerage & Overflow Truck Dispatch Software India \| ZAFTYS
+- **Meta Description:** Pair ZAFTYS TMS with 0%-commission TranZfort (20 free loads/day) via live One-Push Overflow to source verified market trucks cleanly.
+- **Canonical:** `https://zaftys.com/use-cases/brokerage-overflow-network` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 6 `<section>` bands
+- **Headings (Exact DOM Order — 20 total):**
+  - `H1`: Freight Brokers & Market-Truck Execution
+  - `H2`: How daily operations change with ZAFTYS
+  - `H3`: 1. Contract Indent Lands
+  - `H3`: 2. Direct Trucker Matching
+  - `H3`: 3. Booking & LR Issuance
+  - `H3`: 4. ePOD & Settlement
+  - `H3`: Operational Bottlenecks Today
+  - `H3`: How ZAFTYS Solves It
+  - `H2`: Free tools built for this workflow
+  - `H3`: Freight Rate & PTKM Calculator
+  - `H3`: 32ft SXL / MXL Load Calculator
+  - `H3`: e-Way Bill Validity Calculator
+  - `H2`: Frequently Asked Questions
+  - `H3`: Is TranZfort really 0% commission for overflow loads?
+  - `H3`: Do I have to re-enter my TMS load into TranZfort manually?
+  - `H2`: Explore Other Transport Use Cases
+  - `H3`: Bilty-Heavy & Billing-Intensive Operations
+  - `H3`: Industrial Shippers & Plant Dispatch Heads
+  - `H3`: Fleet Owners & Highway Truckers (Return Loads)
+  - `H2`: Ready to upgrade this workflow?
+- **CTAs, Links & Interactive Buttons (12 unique in `<main>`):**
+  - **[Internal]** All 6 Use Cases → `/use-cases`
+  - **[Internal]** Explore TranZfort (0% Commission) → `/network/tranzfort`
+  - **[Internal]** See ZAFTYS TMS + One-Push → `/zaftys-tms`
+  - **[WhatsApp]** WhatsApp Desk → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Internal]** Open all 24 free tools → → `/free-tools`
+  - **[Internal]** Freight Rate & PTKM Calculator Reality-check market truck quotes against diesel + toll floors. Launch Free Too → `/free-tools/freight-rate-calculator`
+  - **[Internal]** 32ft SXL / MXL Load Calculator Match the right container chassis before posting overflow. Launch Free Tool → `/free-tools/32ft-container-load-calculator`
+  - **[Internal]** e-Way Bill Validity Calculator Check legal transit clock & 8-hr extension windows. Launch Free Tool → `/free-tools/eway-bill-validity-calculator`
+  - **[Internal]** $0 Solo Print Studio · $79/mo Team Bilty-Heavy & Billing-Intensive Operations View Playbook → `/use-cases/bilty-billing-operations`
+  - **[Internal]** Contract / Per-Trip FTL + Free Shipper Visibility Industrial Shippers & Plant Dispatch Heads View Playbook → `/use-cases/industrial-shippers`
+  - **[Internal]** 0% Commission · ₹0 Forever Fleet Owners & Highway Truckers (Return Loads) View Playbook → `/use-cases/return-load-truckers`
+  - **[WhatsApp]** Chat on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/tms/2026-fleet-hub.webp` (`1280×853`) — *Alt:* "Freight Brokers & Market-Truck Execution product walkthrough from ZAFTYS" — *Why:* Real product proof screenshot of Fleet/Network capacity and integration context.
+
+#### `/use-cases/industrial-shippers`
+- **SEO Title:** 3PL & Contract Logistics + Shipper Portal India \| ZAFTYS
+- **Meta Description:** Asset-backed 3PL & contract FTL for cement, steel, mining, and manufacturing plants. Owned fleet first, labeled overflow, and live TMS ePOD.
+- **Canonical:** `https://zaftys.com/use-cases/industrial-shippers` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 6 `<section>` bands
+- **Headings (Exact DOM Order — 20 total):**
+  - `H1`: Industrial Shippers & Plant Dispatch Heads
+  - `H2`: How daily operations change with ZAFTYS
+  - `H3`: 1. Contract or Spot Indent
+  - `H3`: 2. Axle & Gate Compliance
+  - `H3`: 3. Live Portal Visibility
+  - `H3`: 4. Clean ePOD & GST Close-Out
+  - `H3`: Operational Bottlenecks Today
+  - `H3`: How ZAFTYS Solves It
+  - `H2`: Free tools built for this workflow
+  - `H3`: India Axle Load & GVW Checker
+  - `H3`: 32ft Container Load & CFT Calculator
+  - `H3`: Diesel Escalation Calculator
+  - `H2`: Frequently Asked Questions
+  - `H3`: How do I know if my plant load is running on a ZAFTYS owned truck or a partner truck?
+  - `H3`: Which industrial corridors does the ZAFTYS Freight Desk cover?
+  - `H2`: Explore Other Transport Use Cases
+  - `H3`: Fleet Owners & Highway Truckers (Return Loads)
+  - `H3`: 10–50 Truck SME Transporters
+  - `H3`: Multi-Branch Transport Offices
+  - `H2`: Ready to upgrade this workflow?
+- **CTAs, Links & Interactive Buttons (12 unique in `<main>`):**
+  - **[Internal]** All 6 Use Cases → `/use-cases`
+  - **[Internal]** Explore 3PL & Freight Desk → `/logistics`
+  - **[Internal]** View Active Corridors → `/logistics/corridors`
+  - **[WhatsApp]** WhatsApp Desk → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Internal]** Open all 24 free tools → → `/free-tools`
+  - **[Internal]** India Axle Load & GVW Checker Verify MoRTH legal payload limits across 44 Indian truck models. Launch Free Too → `/free-tools/axle-load-gvw-calculator`
+  - **[Internal]** 32ft Container Load & CFT Calculator Size SXL vs MXL vs HQ containers before indenting. Launch Free Tool → `/free-tools/32ft-container-load-calculator`
+  - **[Internal]** Diesel Escalation Calculator Audit monthly contract fuel surcharge clauses cleanly. Launch Free Tool → `/free-tools/diesel-escalation-calculator`
+  - **[Internal]** 0% Commission · ₹0 Forever Fleet Owners & Highway Truckers (Return Loads) View Playbook → `/use-cases/return-load-truckers`
+  - **[Internal]** $0 Solo · $79/mo Domestic Team 10–50 Truck SME Transporters View Playbook → `/use-cases/sme-transporters`
+  - **[Internal]** $79/mo Team + $15/extra seat Multi-Branch Transport Offices View Playbook → `/use-cases/multi-branch-dispatch`
+  - **[WhatsApp]** Chat on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/tms/2026-live-map.webp` (`1280×853`) — *Alt:* "Industrial Shippers & Plant Dispatch Heads product walkthrough from ZAFTYS" — *Why:* Real product proof screenshot of live GPS tracking map for contracted trips.
+
+#### `/use-cases/multi-branch-dispatch`
+- **SEO Title:** Multi-Branch Transport Dispatch Software India \| ZAFTYS
+- **Meta Description:** Coordinate branch-wise LR number series, role-based dispatch boards, and centralized party billing across Pune, Bhiwandi, Ahmedabad, and Surat hubs.
+- **Canonical:** `https://zaftys.com/use-cases/multi-branch-dispatch` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 6 `<section>` bands
+- **Headings (Exact DOM Order — 20 total):**
+  - `H1`: Multi-Branch Transport Offices
+  - `H2`: How daily operations change with ZAFTYS
+  - `H3`: 1. Branch Indent Intake
+  - `H3`: 2. Branch-Scoped Bilty Print
+  - `H3`: 3. Exception & Detention Escalation
+  - `H3`: 4. Centralized HQ Billing
+  - `H3`: Operational Bottlenecks Today
+  - `H3`: How ZAFTYS Solves It
+  - `H2`: Free tools built for this workflow
+  - `H3`: GTA GST 5% RCM vs 18% FCM Guide
+  - `H3`: Diesel Escalation Clause Calculator
+  - `H3`: Free Online LR / Bilty Maker
+  - `H2`: Frequently Asked Questions
+  - `H3`: Can each branch have its own LR prefix while HQ sees all billing?
+  - `H3`: What happens if internet drops at our Bhiwandi or Chakan booking counter?
+  - `H2`: Explore Other Transport Use Cases
+  - `H3`: Freight Brokers & Market-Truck Execution
+  - `H3`: Bilty-Heavy & Billing-Intensive Operations
+  - `H3`: Industrial Shippers & Plant Dispatch Heads
+  - `H2`: Ready to upgrade this workflow?
+- **CTAs, Links & Interactive Buttons (12 unique in `<main>`):**
+  - **[Internal]** All 6 Use Cases → `/use-cases`
+  - **[Internal]** Book Multi-Branch Demo → `/contact?intent=demo&useCase=multi-branch`
+  - **[Internal]** Compare Pricing → `/pricing`
+  - **[WhatsApp]** WhatsApp Desk → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Internal]** Open all 24 free tools → → `/free-tools`
+  - **[Internal]** GTA GST 5% RCM vs 18% FCM Guide Verify inter-state IGST vs intra-state CGST/SGST rules. Launch Free Tool → `/blog/gst-on-gta-rcm-forward-charge-consignment-note-rules-guide`
+  - **[Internal]** Diesel Escalation Clause Calculator Standardize fuel surcharge adjustments across branches. Launch Free Tool → `/free-tools/diesel-escalation-calculator`
+  - **[Internal]** Free Online LR / Bilty Maker Preview 3-copy branch LR formatting instantly. Launch Free Tool → `/free-tools/lr-bilty-generator`
+  - **[Internal]** $0 Solo TMS + $0 TranZfort Freight Brokers & Market-Truck Execution View Playbook → `/use-cases/brokerage-overflow-network`
+  - **[Internal]** $0 Solo Print Studio · $79/mo Team Bilty-Heavy & Billing-Intensive Operations View Playbook → `/use-cases/bilty-billing-operations`
+  - **[Internal]** Contract / Per-Trip FTL + Free Shipper Visibility Industrial Shippers & Plant Dispatch Heads View Playbook → `/use-cases/industrial-shippers`
+  - **[WhatsApp]** Chat on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/tms/2026-shipments-lifecycle.webp` (`1280×853`) — *Alt:* "Multi-Branch Transport Offices product walkthrough from ZAFTYS" — *Why:* Real product proof screenshot showing live multi-stage trip status tracking.
+
+#### `/use-cases/return-load-truckers`
+- **SEO Title:** Free Return Load App for Truckers India \| ZAFTYS
+- **Meta Description:** Find direct commercial FTL return loads across India at 0% commission on TranZfort Android. 20 free loads/day, direct chat & voice read-aloud.
+- **Canonical:** `https://zaftys.com/use-cases/return-load-truckers` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 6 `<section>` bands
+- **Headings (Exact DOM Order — 20 total):**
+  - `H1`: Fleet Owners & Highway Truckers (Return Loads)
+  - `H2`: How daily operations change with ZAFTYS
+  - `H3`: 1. Browse Direct Loads Free
+  - `H3`: 2. Chat with Embedded Load Card
+  - `H3`: 3. Direct Booking Approval
+  - `H3`: 4. Trip Proof & Next Backhaul
+  - `H3`: Operational Bottlenecks Today
+  - `H3`: How ZAFTYS Solves It
+  - `H2`: Free tools built for this workflow
+  - `H3`: Truck Trip Profit Calculator
+  - `H3`: Freight Rate & PTKM Calculator
+  - `H3`: Axle Load & GVW Checker
+  - `H2`: Frequently Asked Questions
+  - `H3`: Do truckers pay any commission or membership fee on TranZfort?
+  - `H3`: Does TranZfort work in Hindi on everyday Android phones?
+  - `H2`: Explore Other Transport Use Cases
+  - `H3`: 10–50 Truck SME Transporters
+  - `H3`: Multi-Branch Transport Offices
+  - `H3`: Freight Brokers & Market-Truck Execution
+  - `H2`: Ready to upgrade this workflow?
+- **CTAs, Links & Interactive Buttons (12 unique in `<main>`):**
+  - **[Internal]** All 6 Use Cases → `/use-cases`
+  - **[Internal]** Explore TranZfort (0% Commission) → `/network/tranzfort`
+  - **[Internal]** Calculate Trip Profit Free → `/free-tools/trip-profit-calculator`
+  - **[WhatsApp]** WhatsApp Desk → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Internal]** Open all 24 free tools → → `/free-tools`
+  - **[Internal]** Truck Trip Profit Calculator Calculate net profit per trip after diesel, toll & driver bhatta. Launch Free Too → `/free-tools/trip-profit-calculator`
+  - **[Internal]** Freight Rate & PTKM Calculator Know your minimum break-even rate before accepting a load. Launch Free Tool → `/free-tools/freight-rate-calculator`
+  - **[Internal]** Axle Load & GVW Checker Avoid highway overload fines by checking exact legal tonnage. Launch Free Tool → `/free-tools/axle-load-gvw-calculator`
+  - **[Internal]** $0 Solo · $79/mo Domestic Team 10–50 Truck SME Transporters View Playbook → `/use-cases/sme-transporters`
+  - **[Internal]** $79/mo Team + $15/extra seat Multi-Branch Transport Offices View Playbook → `/use-cases/multi-branch-dispatch`
+  - **[Internal]** $0 Solo TMS + $0 TranZfort Freight Brokers & Market-Truck Execution View Playbook → `/use-cases/brokerage-overflow-network`
+  - **[WhatsApp]** Chat on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/blog/tranzfort-walkthrough/06-in-app-chat.png` (`1280×853`) — *Alt:* "Fleet Owners & Highway Truckers (Return Loads) product walkthrough from ZAFTYS" — *Why:* Real TranZfort Android app walkthrough screenshot proving end-to-end load posting, chat, or booking UI.
+
+#### `/use-cases/sme-transporters`
+- **SEO Title:** TMS for 10-50 Truck Transporters India \| ZAFTYS
+- **Meta Description:** Replace WhatsApp and Excel with $0 Solo ZAFTYS TMS + local NAN-C AI (or $79/mo Dom / $179/mo EXIM Team): dispatch, Print Studio & TranZfort.
+- **Canonical:** `https://zaftys.com/use-cases/sme-transporters` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 6 `<section>` bands
+- **Headings (Exact DOM Order — 20 total):**
+  - `H1`: 10–50 Truck SME Transporters
+  - `H2`: How daily operations change with ZAFTYS
+  - `H3`: 1. Indent & Allotment
+  - `H3`: 2. LR / Bilty & Gate Exit
+  - `H3`: 3. Highway Transit
+  - `H3`: 4. POD & GST Billing
+  - `H3`: Operational Bottlenecks Today
+  - `H3`: How ZAFTYS Solves It
+  - `H2`: Free tools built for this workflow
+  - `H3`: Freight Rate & PTKM Calculator
+  - `H3`: Trip Profit & P&L Calculator
+  - `H3`: Free Online LR / Bilty Maker
+  - `H2`: Frequently Asked Questions
+  - `H3`: Do I need an IT team to move my 15–40 truck office off WhatsApp and Excel?
+  - `H3`: Are there any per-truck or per-trip fees as my fleet grows?
+  - `H2`: Explore Other Transport Use Cases
+  - `H3`: Multi-Branch Transport Offices
+  - `H3`: Freight Brokers & Market-Truck Execution
+  - `H3`: Bilty-Heavy & Billing-Intensive Operations
+  - `H2`: Ready to upgrade this workflow?
+- **CTAs, Links & Interactive Buttons (12 unique in `<main>`):**
+  - **[Internal]** All 6 Use Cases → `/use-cases`
+  - **[Internal]** See $0 Solo & Team Pricing → `/pricing`
+  - **[Internal]** Book 15-Min Live Demo → `/contact?intent=demo&useCase=sme-transporters`
+  - **[WhatsApp]** WhatsApp Desk → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Internal]** Open all 24 free tools → → `/free-tools`
+  - **[Internal]** Freight Rate & PTKM Calculator Benchmark per-trip diesel, toll & margin before quoting. Launch Free Tool → `/free-tools/freight-rate-calculator`
+  - **[Internal]** Trip Profit & P&L Calculator Check net monthly profit per truck with empty return %. Launch Free Tool → `/free-tools/trip-profit-calculator`
+  - **[Internal]** Free Online LR / Bilty Maker Generate a 3-copy printable LR PDF with zero login. Launch Free Tool → `/free-tools/lr-bilty-generator`
+  - **[Internal]** $79/mo Team + $15/extra seat Multi-Branch Transport Offices View Playbook → `/use-cases/multi-branch-dispatch`
+  - **[Internal]** $0 Solo TMS + $0 TranZfort Freight Brokers & Market-Truck Execution View Playbook → `/use-cases/brokerage-overflow-network`
+  - **[Internal]** $0 Solo Print Studio · $79/mo Team Bilty-Heavy & Billing-Intensive Operations View Playbook → `/use-cases/bilty-billing-operations`
+  - **[WhatsApp]** Chat on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/tms/2026-dispatch-board.webp` (`1280×853`) — *Alt:* "10–50 Truck SME Transporters product walkthrough from ZAFTYS" — *Why:* Real product proof screenshot of ZAFTYS TMS Dispatch board with own-fleet & TranZfort overflow actions.
+
+#### `/zaftys-tms`
+- **SEO Title:** AI TMS Software: Dispatch, Bilty, YMS & EXIM \| ZAFTYS
+- **Meta Description:** 150-screen Transport OS for Domestic Road & EXIM: Print Studio, SHA-256 rate freeze, immutable GST/TDS ledger, YMS QR gate, Tally sync & 46 NAN-C tools.
+- **Canonical:** `https://zaftys.com/zaftys-tms` | **OG Locale:** `en_IN` | **OG Image:** `/images/og/zaftys-tms.png`
+- **Schema `@type`s:** `Organization`, `SoftwareApplication`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 17 `<section>` bands · 18 `<article>` blocks
+- **Headings (Exact DOM Order — 48 total):**
+  - `H1`: The 150-Screen AI Transport OS Built on an Immutable Truth Spine.
+  - `H2`: 1-Push TranZfort Overflow & Driver Hiring Desk (/network/jobs).
+  - `H2`: What makes ZAFTYS-TMS different from legacy transport software?
+  - `H3`: SHA-256 Rate Snapshot Freeze
+  - `H3`: Immutable Double-Entry Ledger
+  - `H3`: 5-Rule Dispatch Pre-Flight Gate
+  - `H2`: Built for real freight desks across India & global EXIM lanes
+  - `H3`: USD Flat Pricing · $0 Solo
+  - `H3`: Unified Domestic + EXIM Spine
+  - `H3`: Proprietary 3-Tier NAN-C AI
+  - `H3`: 6 Roles · 6 Region Packs
+  - `H2`: From indent to immutable ledger without leaving the trip
+  - `H2`: Dispatch, visibility, fleet, and APIs on one spine
+  - `H3`: Command Center, Dispatch & Keyboard Velocity
+  - `H3`: Yard (YMS), Hub, Cross-Dock & Reverse Logistics
+  - `H3`: Print Studio: 5 Doc Kinds × 7 Paper Sizes
+  - `H3`: Financial Core: GTA GST, TDS, Khata & Tally
+  - `H3`: Fleet, Tyre CPK & Preventive Maintenance
+  - `H3`: TranZfort 0% Bridge & Driver Hiring Desk
+  - `H3`: EXIM Multi-Leg, Visibility Tower & Carbon/ESG
+  - `H3`: Logistics APIs, Webhooks & Enterprise Security
+  - `H2`: 7 Zero-Login Public Token Portals
+  - `H2`: Shippers, fleets, forwarders & IT leaders on one stack
+  - `H3`: Shippers & industrial plants
+  - `H3`: Fleet, 3PL & transport offices
+  - `H3`: EXIM forwarders & IT teams
+  - `H2`: Live today at app.zaftys.com
+  - `H2`: Dispatch, Print Studio & NAN-C in Action
+  - `H2`: Chat-first TMS on desktop and mobile
+  - `H2`: One Agentic TMS. Cloud SaaS, Desktop App & Mobile.
+  - `H3`: Online Cloud SaaS
+  - `H3`: Downloadable Desktop App
+  - `H3`: TranZfort Android Marketplace
+  - `H2`: TMS FAQs
+  - `H3`: Is ZAFTYS-TMS a live production platform?
+  - `H3`: What is the ZAFTYS-OS Truth Spine?
+  - `H3`: How many operational tools does NAN-C execute inside ZAFTYS-TMS?
+  - `H3`: Do customers, drivers, or gate guards need to install an app?
+  - `H3`: Can we keep our accounting in Tally while running dispatch in ZAFTYS-TMS?
+  - `H3`: Can we hire commercial drivers directly from ZAFTYS-TMS?
+  - `H3`: Does ZAFTYS-TMS support International EXIM shipments?
+  - `H3`: How is ZAFTYS-TMS priced?
+  - `H2`: Explore the full 4-pillar ZAFTYS platform
+  - `H3`: NAN-C AI Engine
+  - `H3`: TranZfort (0% + Hiring)
+  - `H3`: Print Studio & Docs
+  - `H3`: International EXIM TMS
+  - `H2`: Activate your workspace or book a live walkthrough
+- **CTAs, Links & Interactive Buttons (28 unique in `<main>`):**
+  - **[WhatsApp]** WhatsApp to Verify $0 AI TMS → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20want%20to%20verify%20and%20activate%20my%20Free%20Solo%20ZAFTYS%20AI%20TMS%20(%240%2Fmo%20with%20unlimited%20free%20local%20NAN-C%20AI).%0A%0AName%3A%0ACompany%3A%0ACountry%20%2F%20City%3A%0ATrack%20(Domestic%20Road%20TMS%20%2F%20International%20EXIM%20TMS)%3A%0AWork%20Email%3A%0A`
+  - **[Email]** Email to Activate → `mailto:info@zaftys.com?subject=Verify+%26+Activate+ZAFTYS+AI+TMS+%28%240+Solo+%2F+Team%29&body=Hi+ZAFTYS+Team%2C%0A%0APlease+verify+and+activate+my+ZAFTYS+AI+TMS+account.%0A%0ATrack+%28Domestic+TMS+%2F+International+EXIM+TMS%29%3A%0APlan+%28Solo+%240+%2F+Team+%2479+or+%24179+%2F+Enterprise%29%3A%0ACompany%3A%0A`
+  - **[Internal]** Download for Windows → `/downloads/ZAFTYS-TMS-Setup.exe`
+  - **[Internal]** See Pricing → `/pricing`
+  - **[Internal]** app.zaftys.com → → `/login`
+  - **[Internal]** SuperProcure → `/zaftys-tms`
+  - **[Internal]** ZAFTYS → `/about`
+  - **[Internal]** Explore TranZfort & Hiring → `/network/tranzfort`
+  - **[Internal]** Sign in / Request access → `/login`
+  - **[Internal]** View Pricing ($0 Solo · $79/$179 Team) → `/pricing`
+  - **[Internal]** Contract Logistics & YMS → `/logistics/contract-logistics`
+  - **[Internal]** Explore Print Studio → `/documents`
+  - **[Internal]** ZAFTYS vs Tally-Only → `/compare/zaftys-vs-tally-for-transport`
+  - **[Internal]** Fleet Management → `/zaftys-tms/fleet-management`
+  - **[Internal]** Tracking & Visibility → `/zaftys-tms/tracking`
+  - **[Internal]** International EXIM TMS → `/exim-tms`
+  - **[Internal]** Logistics APIs & Security → `/zaftys-tms/apis`
+  - **[Internal]** Login at app.zaftys.com → `/login`
+  - **[Internal]** Book a demo → `/contact?intent=demo`
+  - **[Internal]** Open Portal Login → `/login`
+  - **[Internal]** Request Desktop Installer → `/contact?intent=demo&surface=desktop`
+  - **[External]** Get TranZfort on Google Play → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** NAN-C AI Engine 3-tier Zero-GPU logistics AI, 46 tools & Schema-Validation PoV Open → `/nan-c`
+  - **[Internal]** TranZfort (0% + Hiring) 20 free loads/day & free commercial driver hiring Open → `/network/tranzfort`
+  - **[Internal]** Print Studio & Docs 5 doc kinds × 7 paper sizes with offline leasing Open → `/documents`
+  - **[Internal]** International EXIM TMS BYOC DCSA 3.0, ONE Record & 3D container loading Open → `/exim-tms`
+  - **[WhatsApp]** WhatsApp to Verify Free AI TMS → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20want%20to%20verify%20and%20activate%20my%20Free%20Solo%20ZAFTYS%20AI%20TMS%20(%240%2Fmo%20with%20unlimited%20free%20local%20NAN-C%20AI).%0A%0AName%3A%0ACompany%3A%0ACountry%20%2F%20City%3A%0ATrack%20(Domestic%20Road%20TMS%20%2F%20International%20EXIM%20TMS)%3A%0AWork%20Email%3A%0A`
+  - **[External]** Verify via TranZfort (Play Store) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+- **Images & Media (9 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-technology-Bo6MqMNt.webp` (`1920×1080`) — *Alt:* "ZAFTYS TMS dispatch and tracking for shippers and fleet operators" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+  - **`<img>`** `/images/tms/2026-command-center.webp` (`1280×853`) — *Alt:* "ZAFTYS TMS Command Center with operational KPIs" — *Why:* Real product proof screenshot of ZAFTYS TMS Command Center KPIs and live exception queue.
+  - **`<img>`** `/images/tms/2026-dispatch-board.webp` (`1280×853`) — *Alt:* "ZAFTYS TMS Dispatch board for yard and hub coordination" — *Why:* Real product proof screenshot of ZAFTYS TMS Dispatch board with own-fleet & TranZfort overflow actions.
+  - **`<img>`** `/images/tms/2026-print-studio.webp` (`1280×853`) — *Alt:* "ZAFTYS Print Studio generating branded LR and Bilty templates" — *Why:* Real product proof screenshot of A4/Thermal LR & Bilty Print Studio document templates.
+  - **`<img>`** `/images/tms/2026-shipments-lifecycle.webp` (`1280×853`) — *Alt:* "ZAFTYS TMS Shipments lifecycle tied to billing and Khata" — *Why:* Real product proof screenshot showing live multi-stage trip status tracking.
+  - **`<img>`** `/images/tms/2026-fleet-hub.webp` (`1280×853`) — *Alt:* "ZAFTYS TMS Fleet and network hub management" — *Why:* Real product proof screenshot of Fleet/Network capacity and integration context.
+  - **`<img>`** `/images/tms/2026-live-map.webp` (`1280×853`) — *Alt:* "ZAFTYS TMS Live Map with real-time GPS tracking" — *Why:* Real product proof screenshot of live GPS tracking map for contracted trips.
+  - **`<img>`** `/images/tms/2026-agent-chat-desktop.webp` (`1280×853`) — *Alt:* "ZAFTYS TMS agentic chat listing exception shipments that need attention" — *Why:* Product proof visual of NAN-C agentic chat running on desktop with exception triage.
+  - **`<img>`** `/images/tms/2026-agent-chat-mobile.webp` (`unspecified`) — *Alt:* "ZAFTYS TMS agentic chat on mobile" — *Why:* Product proof visual of NAN-C agentic chat running on mobile for highway/field ops.
+
+#### `/zaftys-tms/apis`
+- **SEO Title:** Logistics APIs & Tally/ERP Integration \| ZAFTYS
+- **Meta Description:** Connect ZAFTYS TMS trip, fleet, and visibility data with Tally, ERP, and carrier APIs (DCSA v3.0 & IATA ONE Record) cleanly.
+- **Canonical:** `https://zaftys.com/zaftys-tms/apis` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`
+- **UI/UX & Layout:** 9 `<section>` bands · 13 `<article>` blocks
+- **Headings (Exact DOM Order — 26 total):**
+  - `H1`: Connect transportation data to your systems.
+  - `H2`: ERP cannot invent a trip the TMS never held
+  - `H3`: Generic API brochures
+  - `H3`: Manual rekey into ERP
+  - `H3`: Unscoped onboarding
+  - `H2`: APIs around real dispatch workflows
+  - `H3`: Trip data for downstream systems
+  - `H3`: Tally & ERP loopback sync
+  - `H3`: Status events where supported
+  - `H3`: Fleet and document context
+  - `H3`: Enterprise onboarding
+  - `H3`: Honest endpoint boundaries
+  - `H3`: Same internal platform
+  - `H2`: Operational data from the TMS spine
+  - `H2`: IT and ops leads connecting commercial systems
+  - `H3`: IT and integration leads
+  - `H3`: Shipper technology teams
+  - `H3`: Fleet operator systems owners
+  - `H2`: Scope first. Then endpoints.
+  - `H2`: Available under scoped enterprise onboarding
+  - `H2`: Continue in the Platform
+  - `H3`: ZAFTYS TMS
+  - `H3`: Tracking and visibility
+  - `H3`: Fleet management
+  - `H3`: ZAFTYS Analytics
+  - `H2`: Scope the integration against trips you actually run
+- **CTAs, Links & Interactive Buttons (7 unique in `<main>`):**
+  - **[Email]** Discuss API onboarding → `mailto:info@zaftys.com?subject=ZAFTYS+TMS+API+integration+inquiry&body=Hi+ZAFTYS%2C%0A%0AI+want+to+discuss+logistics+API+integration+with+ZAFTYS+TMS.%0A%0ACompany%3A%0ARole%3A%0ASystems+to+connect+%28ERP+%2F+WMS+%2F+other%29%3A%0AUse+cases%3A%0A%0A`
+  - **[Internal]** Open ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** ZAFTYS TMS Full platform landing Open → `/zaftys-tms`
+  - **[Internal]** Tracking and visibility Live map and ePOD Open → `/zaftys-tms/tracking`
+  - **[Internal]** Fleet management Vehicles and documents Open → `/zaftys-tms/fleet-management`
+  - **[Internal]** ZAFTYS Analytics KPIs on the same trip spine Open → `/intelligence/analytics`
+  - **[Internal]** Back to ZAFTYS TMS → `/zaftys-tms`
+- **Images & Media (3 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-technology-Bo6MqMNt.webp` (`1920×1080`) — *Alt:* "ZAFTYS TMS network and integrations context" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+  - **`<img>`** `/images/tms/2026-fleet-hub.webp` (`1280×853`) — *Alt:* "ZAFTYS TMS network view for capacity and partner context" — *Why:* Real product proof screenshot of Fleet/Network capacity and integration context.
+  - **`<img>`** `/images/tms/2026-shipments-lifecycle.webp` (`1280×853`) — *Alt:* "ZAFTYS TMS Shipments screen as source for trip data integrations" — *Why:* Real product proof screenshot showing live multi-stage trip status tracking.
+
+#### `/zaftys-tms/fleet-management`
+- **SEO Title:** Fleet Management Software India: RC & Expenses \| ZAFTYS
+- **Meta Description:** Manage vehicles, driver advances, trip P&L, RC/permit expiry alerts, and maintenance logs inside ZAFTYS TMS with local NAN-C AI.
+- **Canonical:** `https://zaftys.com/zaftys-tms/fleet-management` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`
+- **UI/UX & Layout:** 9 `<section>` bands · 13 `<article>` blocks
+- **Headings (Exact DOM Order — 26 total):**
+  - `H1`: Fleet records that survive the weighbridge and the audit.
+  - `H2`: Dispatch cannot run on scattered vehicle files
+  - `H3`: Papers separate from trips
+  - `H3`: Driver history without the movement
+  - `H3`: Maintenance after the breakdown
+  - `H2`: Fleet management inside ZAFTYS TMS
+  - `H3`: Vehicle registry
+  - `H3`: Driver records
+  - `H3`: Document expiry alerts
+  - `H3`: Maintenance & tyre CPK
+  - `H3`: Free Driver Hiring desk
+  - `H3`: Dispatch linkage
+  - `H3`: Own fleet first
+  - `H2`: Dispatch and fleet on the same stack
+  - `H2`: Operators who own the truck and the paperwork
+  - `H3`: Fleet and 3PL operators
+  - `H3`: Transport managers
+  - `H3`: Compliance and audit leads
+  - `H2`: Fleet only helps if dispatch reads the same record
+  - `H2`: Available inside ZAFTYS TMS
+  - `H2`: Continue in the Platform
+  - `H3`: ZAFTYS TMS
+  - `H3`: Tracking and visibility
+  - `H3`: Logistics APIs
+  - `H3`: Our Fleet
+  - `H2`: Put fleet records where dispatch already works
+- **CTAs, Links & Interactive Buttons (7 unique in `<main>`):**
+  - **[Email]** Book a TMS demo → `mailto:info@zaftys.com?subject=ZAFTYS+TMS+fleet+management+demo&body=Hi+ZAFTYS%2C%0A%0AI+want+a+demo+of+fleet+management+in+ZAFTYS+TMS.%0A%0ACompany%3A%0ARole%3A%0AFleet+size+%2F+body+classes%3A%0A%0A`
+  - **[Internal]** Open ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** ZAFTYS TMS Full platform landing Open → `/zaftys-tms`
+  - **[Internal]** Tracking and visibility Live map and ePOD Open → `/zaftys-tms/tracking`
+  - **[Internal]** Logistics APIs Connect ERP and commercial systems Open → `/zaftys-tms/apis`
+  - **[Internal]** Our Fleet Own vs Network body classes Open → `/fleet`
+  - **[Internal]** Back to ZAFTYS TMS → `/zaftys-tms`
+- **Images & Media (3 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-technology-Bo6MqMNt.webp` (`1920×1080`) — *Alt:* "ZAFTYS TMS fleet and dispatch assignment screens" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+  - **`<img>`** `/images/tms/2026-dispatch-board.webp` (`1280×853`) — *Alt:* "ZAFTYS TMS Dispatch board with backlog and vehicle assignment" — *Why:* Real product proof screenshot of ZAFTYS TMS Dispatch board with own-fleet & TranZfort overflow actions.
+  - **`<img>`** `/images/tms/2026-command-center.webp` (`1280×853`) — *Alt:* "ZAFTYS TMS Command Center with operational KPIs" — *Why:* Real product proof screenshot of ZAFTYS TMS Command Center KPIs and live exception queue.
+
+#### `/zaftys-tms/tracking`
+- **SEO Title:** Live Shipment & Truck Tracking Software \| ZAFTYS
+- **Meta Description:** Live GPS, trip-stage milestones, shipper portal, and digital ePOD in ZAFTYS TMS for domestic FTL and global EXIM trips.
+- **Canonical:** `https://zaftys.com/zaftys-tms/tracking` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`
+- **UI/UX & Layout:** 9 `<section>` bands · 13 `<article>` blocks
+- **Headings (Exact DOM Order — 26 total):**
+  - `H1`: Visibility after the truck leaves the origin.
+  - `H2`: WhatsApp photos are not a control tower
+  - `H3`: Status by chat thread
+  - `H3`: Shipper blind after allotment
+  - `H3`: POD that never closes billing
+  - `H2`: Tracking built into the trip lifecycle
+  - `H3`: Live GPS on contracted trips
+  - `H3`: Shipments list and status
+  - `H3`: Shipper portal
+  - `H3`: Digital ePOD
+  - `H3`: Exception visibility
+  - `H3`: Journey replay & shift handoff
+  - `H3`: Driver mobile updates
+  - `H2`: Live Map and Shipments
+  - `H2`: Desks and shippers who share one trip truth
+  - `H3`: Shippers and manufacturers
+  - `H3`: Dispatch and control towers
+  - `H3`: Billing and documentation teams
+  - `H2`: Tracking only holds on trips in the TMS
+  - `H2`: Available on contracted trips in ZAFTYS TMS
+  - `H2`: Continue in the Platform
+  - `H3`: ZAFTYS TMS
+  - `H3`: Fleet management
+  - `H3`: ZAFTYS Analytics
+  - `H3`: Logistics APIs
+  - `H2`: Give the shipper a portal, not another WhatsApp group
+- **CTAs, Links & Interactive Buttons (7 unique in `<main>`):**
+  - **[Email]** Book a TMS demo → `mailto:info@zaftys.com?subject=ZAFTYS+TMS+tracking+and+visibility+demo&body=Hi+ZAFTYS%2C%0A%0AI+want+a+demo+of+tracking+and+visibility+in+ZAFTYS+TMS.%0A%0ACompany%3A%0ARole%3A%0ACorridors+%2F+shipper+portal+needs%3A%0A%0A`
+  - **[Internal]** Open ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** ZAFTYS TMS Full platform landing Open → `/zaftys-tms`
+  - **[Internal]** Fleet management Vehicles, drivers, documents Open → `/zaftys-tms/fleet-management`
+  - **[Internal]** ZAFTYS Analytics Corridor KPIs on the same spine Open → `/intelligence/analytics`
+  - **[Internal]** Logistics APIs Push status into your systems Open → `/zaftys-tms/apis`
+  - **[Internal]** Back to ZAFTYS TMS → `/zaftys-tms`
+- **Images & Media (3 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-technology-Bo6MqMNt.webp` (`1920×1080`) — *Alt:* "ZAFTYS TMS live map and shipments tracking" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+  - **`<img>`** `/images/tms/2026-live-map.webp` (`1280×853`) — *Alt:* "ZAFTYS TMS Live Map with real-time GPS tracking" — *Why:* Real product proof screenshot of live GPS tracking map for contracted trips.
+  - **`<img>`** `/images/tms/2026-shipments-lifecycle.webp` (`1280×853`) — *Alt:* "ZAFTYS TMS Shipments screen listing live loads and trip status" — *Why:* Real product proof screenshot showing live multi-stage trip status tracking.
+
+---
+
+### 03. Logistics Services, Fleet & Corridors (30 pages)
+
+#### `/fleet`
+- **SEO Title:** Own & Network Fleet \| Commercial Truck Types India \| ZAFTYS
+- **Meta Description:** Company trucks we operate, plus labeled network classes via TranZfort. Side wall, 32ft container, 40ft flatbed, open body.
+- **Canonical:** `https://zaftys.com/fleet` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `BreadcrumbList`
+- **UI/UX & Layout:** 6 `<section>` bands · 17 `<article>` blocks
+- **Headings (Exact DOM Order — 17 total):**
+  - `H1`: Own fleet. Network fleet. Same desk.
+  - `H2`: Company trucks we operate
+  - `H3`: Cargo → own-fleet asset
+  - `H3`: How we run own fleet
+  - `H4`: Dispatch readiness
+  - `H4`: Maintenance discipline
+  - `H4`: Site safety
+  - `H4`: TMS on contracted trips
+  - `H2`: All commercial types via verified partners
+  - `H3`: Full type coverage
+  - `H3`: Labeled on the trip
+  - `H3`: Same commercial desk
+  - `H3`: Network catalog - all types
+  - `H3`: Tyre CPK, Maintenance & Live Trip P&L
+  - `H3`: Need Verified Commercial Drivers?
+  - `H3`: 22 Dedicated Ports, Steel, Mining & Agri Corridors
+  - `H2`: Need capacity on a lane?
+- **CTAs, Links & Interactive Buttons (24 unique in `<main>`):**
+  - **[Email]** Check Fleet Availability → `mailto:info@zaftys.com?subject=Fleet+availability+inquiry&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+to+check+fleet+availability.%0A%0ARoute+%2F+corridor%3A%0ALoad+type%3A%0ADates%3A%0A%0A`
+  - **[Internal]** Transportation → `/logistics`
+  - **[Anchor]** 01 · Own Own Fleet Company-operated trucks → `#own-fleet`
+  - **[Anchor]** 02 · Network Network Fleet All commercial types · labeled → `#network-fleet`
+  - **[Anchor]** Side wall trailer → `#side-wall-trailer`
+  - **[Anchor]** 32 ft container → `#container-32`
+  - **[Anchor]** 40 ft flat bed trailer → `#flatbed-40`
+  - **[Anchor]** 30T / 35T open body → `#open-body-30-35`
+  - **[Internal]** Explore ZAFTYS TMS → `/zaftys-tms`
+  - **[Anchor]** LCV → `#lcv`
+  - **[Anchor]** Open truck → `#open_truck`
+  - **[Anchor]** Trailer → `#trailer`
+  - **[Anchor]** Container → `#container`
+  - **[Anchor]** Bulker → `#bulker`
+  - **[Anchor]** Tanker → `#tanker`
+  - **[Anchor]** Tipper → `#tipper`
+  - **[Anchor]** Reefer → `#reefer`
+  - **[Anchor]** Parcel → `#parcel`
+  - **[Anchor]** ODC → `#odc`
+  - **[Internal]** About TranZfort → `/network/tranzfort`
+  - **[Internal]** Network hub → `/network`
+  - **[Internal]** Free Driver Hiring → `/network/tranzfort#driver-hiring`
+  - **[Internal]** Browse All Corridors → `/logistics/corridors`
+  - **[WhatsApp]** Chat on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+- **Images & Media (8 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-fleet-BqQW9Kiy.webp` (`1920×1080`) — *Alt:* "ZAFTYS company-operated commercial trucks on an Indian corridor" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+  - **`<img>`** `/images/services/trucks/side-wall-trailer.png` (`1200×800`) — *Alt:* "ZAFTYS side wall trailer - company-operated own fleet" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/services/trucks/container.jpg` (`1200×800`) — *Alt:* "Container and box-body truck for sealed, palletized freight" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/services/trucks/flatbed.jpg` (`1200×800`) — *Alt:* "Flatbed and trailer for steel, machinery, and heavy industrial cargo" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/services/trucks/open-body.jpg` (`1200×800`) — *Alt:* "Open-body freight truck for bulk solids and industrial corridor haulage" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/services/home/transportation.jpg` (`1280×800`) — *Alt:* "Light commercial vehicles for regional distribution freight" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/services/trucks/tanker.jpg` (`1280×800`) — *Alt:* "Pneumatic bulker truck for cement, fly ash, lime, and powder" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/services/trucks/tipper.jpg` (`1280×800`) — *Alt:* "Tipper dumper truck at a construction and mining site" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+
+#### `/logistics`
+- **SEO Title:** Pan-India 3PL, Contract Logistics & Heavy FTL \| ZAFTYS
+- **Meta Description:** Owned fleet & labeled network across Hazira, Haldia, Bellary, Mumbai/JNPT & Mundra. SLA contract freight, QR YMS gates, 3-way audit & Scope 1-3 ESG.
+- **Canonical:** `https://zaftys.com/logistics` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `LocalBusiness`, `Service`, `BreadcrumbList`
+- **UI/UX & Layout:** 10 `<section>` bands
+- **Headings (Exact DOM Order — 9 total):**
+  - `H1`: Reliable transportation capacity for demanding freight.
+  - `H2`: Transportation services built for plant reality.
+  - `H2`: Container Transportation
+  - `H2`: 3PL Transportation
+  - `H2`: Industrial Freight
+  - `H2`: Contract Logistics
+  - `H2`: Dedicated Fleet
+  - `H2`: Built for heavy industrial freight.
+  - `H2`: Ready to move your freight?
+- **CTAs, Links & Interactive Buttons (23 unique in `<main>`):**
+  - **[Email]** Request Transportation → `mailto:info@zaftys.com?subject=Freight+quote+request&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+to+request+transportation+capacity.%0A%0AFrom%3A%0ATo%3A%0ALoad+type%3A%0ATimeline%3A%0A%0A`
+  - **[WhatsApp]** Chat on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Internal]** Our Fleet → `/fleet`
+  - **[Internal]** 01 Container Transportation Port - factory - market road legs → `/logistics/container-transportation`
+  - **[Internal]** 02 3PL Transportation FTL execution with trip ownership → `/logistics/3pl-transportation`
+  - **[Internal]** 03 Industrial Freight Plant windows and axle reality → `/logistics/industrial-freight`
+  - **[Internal]** 04 Contract Logistics Reserved capacity under SLA → `/logistics/contract-logistics`
+  - **[Internal]** 05 Dedicated Fleet Assigned trucks on your program → `/logistics/dedicated-fleet`
+  - **[Internal]** Own fleet → `/fleet#own-fleet`
+  - **[Internal]** Contract programs → `/logistics/contract-logistics`
+  - **[Internal]** Network fleet → `/fleet#network-fleet`
+  - **[Internal]** Routes & Corridors → `/logistics/corridors`
+  - **[Internal]** Full service page → `/logistics/container-transportation`
+  - **[Internal]** Full service page → `/logistics/3pl-transportation`
+  - **[Internal]** Full service page → `/logistics/industrial-freight`
+  - **[Internal]** Full service page → `/logistics/contract-logistics`
+  - **[Internal]** Full service page → `/logistics/dedicated-fleet`
+  - **[Internal]** View all industries → `/industries`
+  - **[Internal]** Cement & Construction → `/industries/cement`
+  - **[Internal]** Mining Products → `/industries/coal-mining`
+  - **[Internal]** Steel & Metals → `/industries/steel-metals`
+  - **[Internal]** Manufacturing → `/industries/manufacturing`
+  - **[Email]** Request Transportation → `mailto:info@zaftys.com?subject=Freight+quote+request&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+to+request+transportation+capacity.%0A%0A`
+- **Images & Media (10 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "ZAFTYS logistics and transportation services" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+  - **`<img>`** `/images/blog/container-trucking-logistics-india.jpg` (`unspecified`) — *Alt:* "Container trailer moving sealed freight on a port corridor" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/services/home/transportation.jpg` (`unspecified`) — *Alt:* "Heavy truck moving industrial freight on an Indian corridor" — *Why:* Operational fleet/cargo visual reinforcing physical logistics execution capability.
+  - **`<img>`** `/images/blog/steel-coil-transport-basics.jpg` (`unspecified`) — *Alt:* "Steel coil and industrial freight loaded for plant movement" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/planning-industrial-shipments.jpg` (`unspecified`) — *Alt:* "Industrial plant freight planning and recurring lane dispatch" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/spot-market-vs-dedicated-fleet-india.jpg` (`unspecified`) — *Alt:* "Dedicated fleet trucks assigned to a recurring freight program" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/marketing/industry-cement.webp?v=2` (`1280×720`) — *Alt:* "Cement & Construction transport by ZAFTYS" — *Why:* Operational fleet/cargo visual reinforcing physical logistics execution capability.
+  - **`<img>`** `/images/marketing/industry-coal-mining.webp?v=2` (`1280×720`) — *Alt:* "Mining Products transport by ZAFTYS" — *Why:* Operational fleet/cargo visual reinforcing physical logistics execution capability.
+  - **`<img>`** `/images/marketing/industry-steel-metals.webp?v=2` (`1280×720`) — *Alt:* "Steel & Metals transport by ZAFTYS" — *Why:* Operational fleet/cargo visual reinforcing physical logistics execution capability.
+  - **`<img>`** `/images/marketing/industry-manufacturing.webp?v=2` (`1280×720`) — *Alt:* "Manufacturing transport by ZAFTYS" — *Why:* Operational fleet/cargo visual reinforcing physical logistics execution capability.
+
+#### `/logistics/3pl-transportation`
+- **SEO Title:** 3PL Transportation Services India \| FTL \| ZAFTYS
+- **Meta Description:** Full-truckload 3PL in India: owned fleet first, labeled partner overflow, GST billing, and ZAFTYS TMS visibility on contracted corridors.
+- **Canonical:** `https://zaftys.com/logistics/3pl-transportation` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`
+- **UI/UX & Layout:** 3 `<section>` bands · 7 `<article>` blocks
+- **Headings (Exact DOM Order — 7 total):**
+  - `H1`: Full-truckload execution - not a booking that vanishes after allotment.
+  - `H2`: Who this is for
+  - `H2`: What you get
+  - `H2`: How we run it
+  - `H2`: Body classes for this service
+  - `H2`: Related services
+  - `H2`: Ready to move this freight?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Email]** Request Transportation → `mailto:info@zaftys.com?subject=Freight+quote+request&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+to+request+transportation+capacity.%0A%0AFrom%3A%0ATo%3A%0ALoad+type%3A%0ATimeline%3A%0A%0A`
+  - **[WhatsApp]** Chat on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Internal]** All logistics → `/logistics`
+  - **[Internal]** See Our Fleet → `/fleet`
+  - **[Internal]** See full fleet catalog → `/fleet`
+  - **[Internal]** LCV 4W-6W · 0.75-7T · regional → `/fleet#lcv`
+  - **[Internal]** Open / high-side 6W-18W · bags, steel, coal → `/fleet#open_truck`
+  - **[Internal]** Container 32 ft SXL / MXL · sealed FTL → `/fleet#container`
+  - **[Internal]** Trailer / flatbed 12W-22W · 20-48T line-haul → `/fleet#trailer`
+  - **[Internal]** Container 20-24 ft Lighter sealed · ~7T → `/fleet#container`
+  - **[Internal]** Contract Logistics → `/logistics/contract-logistics`
+  - **[Internal]** Industrial Freight → `/logistics/industrial-freight`
+  - **[Internal]** Our Fleet → `/fleet`
+  - **[Internal]** TranZfort → `/network/tranzfort`
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/services/home/transportation.jpg` (`1920×1080`) — *Alt:* "Heavy truck moving industrial freight on an Indian corridor" — *Why:* Operational fleet/cargo visual reinforcing physical logistics execution capability.
+
+#### `/logistics/container-transportation`
+- **SEO Title:** Container Transportation India \| Port to Plant \| ZAFTYS
+- **Meta Description:** Container road legs in India: port to factory, factory to port, and inland sealed FTL with gate timing, labeled overflow, and TMS tracking.
+- **Canonical:** `https://zaftys.com/logistics/container-transportation` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`
+- **UI/UX & Layout:** 3 `<section>` bands · 7 `<article>` blocks
+- **Headings (Exact DOM Order — 7 total):**
+  - `H1`: Port to factory, factory to port, port to market - sealed freight on corridors we run.
+  - `H2`: Who this is for
+  - `H2`: What you get
+  - `H2`: How we run it
+  - `H2`: Body classes for this service
+  - `H2`: Related services
+  - `H2`: Ready to move this freight?
+- **CTAs, Links & Interactive Buttons (13 unique in `<main>`):**
+  - **[Email]** Request Container Capacity → `mailto:info@zaftys.com?subject=Container+transportation+inquiry&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+to+request+container+transportation+capacity.%0A%0AOrigin%3A%0ADestination%3A%0AContainer+type%3A%0ATimeline%3A%0A%0A`
+  - **[WhatsApp]** Chat on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Internal]** All logistics → `/logistics`
+  - **[Internal]** Port & Container Road → `/industries/container-transport`
+  - **[Internal]** See full fleet catalog → `/fleet`
+  - **[Internal]** 20-24 ft Local / regional sealed · ~7T → `/fleet#container`
+  - **[Internal]** 32 ft SXL / MXL Domestic FTL backbone → `/fleet#container`
+  - **[Internal]** 40 / 40 HC EXIM ISO · port - plant → `/fleet#container`
+  - **[Internal]** Skeletal / trailer ISO chassis · CFS - factory → `/fleet#trailer`
+  - **[Internal]** LCV closed Short sealed feeder → `/fleet#lcv`
+  - **[Internal]** 3PL Transportation → `/logistics/3pl-transportation`
+  - **[Internal]** Industrial Freight → `/logistics/industrial-freight`
+  - **[Internal]** Our Fleet → `/fleet`
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/blog/container-trucking-logistics-india.jpg` (`1920×1080`) — *Alt:* "Container trailer moving sealed freight on a port corridor" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+
+#### `/logistics/contract-logistics`
+- **SEO Title:** Contract Logistics India \| Reserved FTL Capacity \| ZAFTYS
+- **Meta Description:** Contract logistics in India with reserved FTL capacity, SLA tracking, plant-window dispatch, and TMS visibility. Discuss a capacity program for your lanes.
+- **Canonical:** `https://zaftys.com/logistics/contract-logistics` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`
+- **UI/UX & Layout:** 4 `<section>` bands · 7 `<article>` blocks
+- **Headings (Exact DOM Order — 12 total):**
+  - `H1`: Recurring lanes need reserved capacity - not a fresh hunt every Monday.
+  - `H2`: Who this is for
+  - `H2`: What you get
+  - `H2`: How we run it
+  - `H2`: Body classes for this service
+  - `H2`: Related services
+  - `H2`: Ready to move this freight?
+  - `H2`: Backed by ZAFTYS-OS: SLA, Yard Control, 3-Way Audit & ESG
+  - `H3`: Enterprise SLA Management
+  - `H3`: QR Yard & Dock Control (YMS)
+  - `H3`: 3-Way Freight Audit & Rate Lock
+  - `H3`: Scope 1–3 Carbon / ESG
+- **CTAs, Links & Interactive Buttons (12 unique in `<main>`):**
+  - **[Email]** Discuss Your Contract Requirement → `mailto:info@zaftys.com?subject=Contract+logistics+inquiry&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+to+discuss+a+contract+logistics+requirement.%0A%0ACompany%3A%0ACorridor+%2F+lanes%3A%0AVolume%3A%0ATimeline%3A%0A%0A`
+  - **[Internal]** All logistics → `/logistics`
+  - **[Internal]** Dedicated Fleet → `/logistics/dedicated-fleet`
+  - **[Internal]** See full fleet catalog → `/fleet`
+  - **[Internal]** Open / high-side Plant - market bags & solids → `/fleet#open_truck`
+  - **[Internal]** Trailer / flatbed Steel, long product, bulk → `/fleet#trailer`
+  - **[Internal]** Container 32 ft Sealed DC / OEM lanes → `/fleet#container`
+  - **[Internal]** Tipper Aggregates, mining, sand → `/fleet#tipper`
+  - **[Internal]** Bulker Cement, fly ash powder → `/fleet#bulker`
+  - **[Internal]** 3PL Transportation → `/logistics/3pl-transportation`
+  - **[Internal]** Our Fleet → `/fleet`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/blog/planning-industrial-shipments.jpg` (`1920×1080`) — *Alt:* "Industrial plant freight planning and recurring lane dispatch" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+
+#### `/logistics/corridors`
+- **SEO Title:** India FTL Corridors: Hazira, Bellary & Mundra \| ZAFTYS
+- **Meta Description:** Pan-India owned-truck & port corridors across Hazira, Haldia, Bellary, Mumbai/JNPT, Mundra, Nagpur & NCR. Direct lane quotes with zero-login tracking.
+- **Canonical:** `https://zaftys.com/logistics/corridors` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `Service`, `CollectionPage`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 9 `<section>` bands · 22 `<article>` blocks · 1 tablist(s) · Interactive form/calculator (7 inputs/selects) · 5 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 57 total):**
+  - `H1`: Pan-India Transport OS. Owned Fleet Across 7 Core States.
+  - `H2`: ZAFTYS TMS ($0 Solo · $79/mo Team) & TranZfort (0% Commission)
+  - `H2`: Own Trucks Across 7 Core States + All-India Port Containers
+  - `H2`: All Major Indian Ports, Entire Maharashtra & Industrial Hubs
+  - `H3`: Mundra Port & CFS
+  - `H3`: JNPT / Nhava Sheva & Navi Mumbai CFS
+  - `H3`: Hazira & Dahej Port Cluster
+  - `H3`: Deendayal Port (Kandla)
+  - `H3`: Pipavav Port
+  - `H3`: Chennai, Kamarajar (Ennore) & Kattupalli
+  - `H3`: Visakhapatnam (Vizag) & Gangavaram Port
+  - `H3`: Krishnapatnam Port
+  - `H3`: Kolkata & Haldia Dock Complex
+  - `H3`: Paradip Port
+  - `H3`: Cochin Port & Vallarpadam ICTT
+  - `H3`: New Mangalore Port
+  - `H3`: V.O. Chidambaranar (Tuticorin) Port
+  - `H3`: Dhamra & Kakinada Ports
+  - `H2`: Get an Instant Pan-India Lane Quote
+  - `H2`: High-Value Pan-India Express Highways
+  - `H3`: Delhi NCR ↔ Bengaluru & Chennai
+  - `H3`: Ahmedabad / Vadodara / Rajkot ↔ Delhi NCR & Ludhiana
+  - `H3`: Baddi / Chandigarh / Ludhiana ↔ Mumbai, Pune & Ahmedabad
+  - `H3`: Chennai / Hosur / Coimbatore ↔ Pune, Mumbai & Surat
+  - `H3`: Hyderabad & Visakhapatnam ↔ Bengaluru, Chennai & Mumbai
+  - `H3`: Indore / Pithampur / Bhopal ↔ Mumbai, Pune & Delhi NCR
+  - `H3`: Jamshedpur / Rourkela / Bhubaneswar / Paradeep ↔ Kolkata, Delhi & Mumbai
+  - `H3`: Morbi & Kishangarh / Jaipur ↔ Pan-India (South, East & West)
+  - `H3`: Shipping on any Indian corridor today?
+  - `H2`: 22 Dedicated Pan-India Corridor & Loading Belt Pages
+  - `H3`: Hazira, Surat, Silvassa & Vapi ↔ Nagpur, Wardha & Chandrapur
+  - `H3`: Mumbai & Pune ↔ Nagpur & Chandrapur (Up & Down)
+  - `H3`: Mumbai to Kolkata & Raipur Long-Haul
+  - `H3`: Haldia Port to Surat & Mumbai
+  - `H3`: JNPT / Nhava Sheva Port Haulage
+  - `H3`: Mundra Port Dedicated Trailer & EXIM
+  - `H3`: South India Corridors
+  - `H3`: Mumbai & Hazira ↔ Delhi, Noida & Gurugram (NCR)
+  - `H3`: Raipur & Durg ↔ Nagpur & Chandrapur (Up & Down)
+  - `H3`: Bellary (Ballari) ↔ Mumbai & Pune (Up & Down)
+  - `H3`: Deendayal (Kandla) & Pipavav Port to North, West & Central India
+  - `H3`: Hazira & Dahej Port Cluster to Mumbai, Pune, NCR & Central India
+  - `H3`: Chennai, Kamarajar (Ennore) & Kattupalli Port FTL & Container Freight
+  - `H3`: Visakhapatnam (Vizag) & Paradip Port Bulk, Steel & Container Freight
+  - `H3`: Kalinganagar, Angul & Rourkela Steel Coil & Heavy Flatbed Corridor
+  - `H3`: Dolvi (Raigad), Kalamboli & Taloja Steel Coil & Industrial Corridor
+  - `H3`: Chandrapur, Wani, Korba & Singareni Coal Mining Belt Freight
+  - `H3`: Keonjhar, Barbil, Hospet & Bailadila Iron Ore & Mineral Belt Freight
+  - `H3`: Nashik, Lasalgaon, Pimpalgaon & Jalgaon Onion, Grapes & Banana Freight
+  - `H3`: Western Maharashtra Sugar, Turmeric, Pomegranate, Dairy & Foundry Freight
+  - `H3`: Marathwada & Vidarbha Grain, Dal, Rice, Oranges & Vashi APMC Freight
+  - `H3`: Morbi Ceramic Tiles, Rajkot Foundry & Ahmedabad Auto Pan-India Freight
+  - `H2`: 7 owned-fleet states, major hubs & pan-India reach
+  - `H3`: Key Cities & Ports
+  - `H3`: Core States
+  - `H2`: Frequently Asked Questions
+  - `H2`: Need capacity on one of these corridors?
+- **CTAs, Links & Interactive Buttons (52 unique in `<main>`):**
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0A`
+  - **[WhatsApp]** Chat on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Internal]** Explore ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Explore TranZfort (0%) → `/network/tranzfort`
+  - **[Internal]** Corridor guide → `/logistics/corridors/mundra-port-exim`
+  - **[Internal]** Corridor guide → `/logistics/corridors/jnpt-nhava-sheva-container`
+  - **[Internal]** Corridor guide → `/logistics/corridors/hazira-dahej-port`
+  - **[Internal]** Corridor guide → `/logistics/corridors/kandla-pipavav-port`
+  - **[Internal]** Corridor guide → `/logistics/corridors/chennai-ennore-kattupalli-port`
+  - **[Internal]** Corridor guide → `/logistics/corridors/visakhapatnam-paradip-port`
+  - **[Internal]** Corridor guide → `/logistics/corridors/mumbai-kolkata-raipur`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[External]** Post a Free Load → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** Gujarat to Vidarbha · Up & Down Hazira, Surat, Silvassa & Vapi ↔ Nagpur, Wardha & Chandrapur Owned-fleet up-an → `/logistics/corridors/surat-hazira-nagpur-chandrapur`
+  - **[Internal]** Own Fleet · Up & Down Mumbai & Pune ↔ Nagpur & Chandrapur (Up & Down) Dedicated owned-fleet up-and-down logist → `/logistics/corridors/pune-nagpur-chandrapur`
+  - **[Internal]** East-West corridors Mumbai to Kolkata & Raipur Long-Haul East-West national highway freight for heavy commodit → `/logistics/corridors/mumbai-kolkata-raipur`
+  - **[Internal]** Port evacuation westbound Haldia Port to Surat & Mumbai Port evacuation, industrial chemicals, steel, and cros → `/logistics/corridors/haldia-surat-mumbai`
+  - **[Internal]** EXIM container road JNPT / Nhava Sheva Port Haulage EXIM container drayage, factory-to-port export logistics,  → `/logistics/corridors/jnpt-nhava-sheva-container`
+  - **[Internal]** Gujarat port corridors Mundra Port Dedicated Trailer & EXIM High-capacity trailer freight, heavy machinery, an → `/logistics/corridors/mundra-port-exim`
+  - **[Internal]** Central / West to South South India Corridors Interstate manufacturing dispatches connecting Central and Weste → `/logistics/corridors/south-india-hyderabad-bengaluru-chennai`
+  - **[Internal]** North–West Corridor · Up & Down Mumbai & Hazira ↔ Delhi, Noida & Gurugram (NCR) Owned-fleet and contract FTL u → `/logistics/corridors/mumbai-hazira-delhi-ncr`
+  - **[Internal]** Chhattisgarh ↔ Vidarbha · Own Fleet Raipur & Durg ↔ Nagpur & Chandrapur (Up & Down) High-frequency owned-fleet → `/logistics/corridors/raipur-durg-nagpur-chandrapur`
+  - **[Internal]** Karnataka ↔ Maharashtra · Own Fleet Bellary (Ballari) ↔ Mumbai & Pune (Up & Down) Owned-fleet up-and-down heav → `/logistics/corridors/bellary-mumbai`
+  - **[Internal]** West Coast Ports · Bulk & EXIM Deendayal (Kandla) & Pipavav Port to North, West & Central India Full truck loa → `/logistics/corridors/kandla-pipavav-port`
+  - **[Internal]** Gujarat Industrial Ports · Own Fleet Hazira & Dahej Port Cluster to Mumbai, Pune, NCR & Central India Owned-fl → `/logistics/corridors/hazira-dahej-port`
+  - **[Internal]** South Coast Ports · Auto & EXIM Chennai, Kamarajar (Ennore) & Kattupalli Port FTL & Container Freight Full tru → `/logistics/corridors/chennai-ennore-kattupalli-port`
+  - **[Internal]** East Coast Deep-Water Ports Visakhapatnam (Vizag) & Paradip Port Bulk, Steel & Container Freight Heavy multi-a → `/logistics/corridors/visakhapatnam-paradip-port`
+  - **[Internal]** India's Steel Bowl · Heavy FTL Kalinganagar, Angul & Rourkela Steel Coil & Heavy Flatbed Corridor Dedicated 40 → `/logistics/corridors/odisha-kalinganagar-angul-rourkela-steel`
+  - **[Internal]** Maharashtra Steel Hub · Own Fleet Dolvi (Raigad), Kalamboli & Taloja Steel Coil & Industrial Corridor Owned-fl → `/logistics/corridors/dolvi-kalamboli-taloja-steel-coils`
+  - **[Internal]** Central & South Coal Belt · Own Fleet Chandrapur, Wani, Korba & Singareni Coal Mining Belt Freight Owned-fleet → `/logistics/corridors/chandrapur-wani-korba-coal-belt`
+  - **[Internal]** India's Iron Ore Belts · Heavy Bulk Keonjhar, Barbil, Hospet & Bailadila Iron Ore & Mineral Belt Freight Heavy → `/logistics/corridors/keonjhar-barbil-hospet-iron-ore`
+  - **[Internal]** North Maharashtra Agri & MIDC · Own Fleet Nashik, Lasalgaon, Pimpalgaon & Jalgaon Onion, Grapes & Banana Freig → `/logistics/corridors/nashik-lasalgaon-onion-grapes`
+  - **[Internal]** Western Maharashtra · Own Fleet Western Maharashtra Sugar, Turmeric, Pomegranate, Dairy & Foundry Freight Owne → `/logistics/corridors/western-maharashtra-kolhapur-sangli-solapur`
+  - **[Internal]** Marathwada, Vidarbha & Vashi APMC · Own Fleet Marathwada & Vidarbha Grain, Dal, Rice, Oranges & Vashi APMC Fre → `/logistics/corridors/marathwada-latur-gondia-grain-rice-agri`
+  - **[Internal]** Gujarat High-Volume FTL & PTL Hub Morbi Ceramic Tiles, Rajkot Foundry & Ahmedabad Auto Pan-India Freight High- → `/logistics/corridors/ahmedabad-morbi-rajkot-tiles-auto`
+  - **[WhatsApp]** WhatsApp the desk → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Get a Lane Quote → *(button)*
+  - **[Button]** All Indian Ports (14) → *(button)*
+  - **[Button]** Entire Maharashtra (6) → *(button)*
+  - **[Button]** Big & Medium Hubs (22) → *(button)*
+  - **[Button]** Own-Truck Corridors (8) → *(button)*
+  - **[Button]** Quote this port → *(button)*
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+  - **[Button]** Or quote managed 3PL → *(button)*
+  - **[Button]** All (22) → *(button)*
+  - **[Button]** Ports & EXIM → *(button)*
+  - **[Button]** Steel Coils → *(button)*
+  - **[Button]** Iron Ore & Coal → *(button)*
+  - **[Button]** Maharashtra Agri & MIDCs → *(button)*
+  - **[Button]** National Trunks → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "ZAFTYS heavy freight trucks on national industrial corridors across India" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/corridors/ahmedabad-morbi-rajkot-tiles-auto`
+- **SEO Title:** Morbi Tiles, Rajkot & Ahmedabad FTL Freight \| ZAFTYS
+- **Meta Description:** Daily FTL trucks & flatbeds from Morbi ceramic tiles, Rajkot foundry & Ahmedabad/Sanand to Mumbai, Bengaluru, Hyderabad, Delhi NCR & Kolkata.
+- **Canonical:** `https://zaftys.com/logistics/corridors/ahmedabad-morbi-rajkot-tiles-auto` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`, `FAQPage`
+- **UI/UX & Layout:** 9 `<section>` bands · 4 `<article>` blocks · Interactive form/calculator (6 inputs/selects) · 3 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 19 total):**
+  - `H1`: Morbi tiles, Rajkot foundry and Ahmedabad pan-India freight.
+  - `H2`: Origins, destinations, and named lanes
+  - `H3`: Origins / hubs
+  - `H3`: Destinations
+  - `H3`: Primary loading points
+  - `H3`: Key highways & feeders
+  - `H3`: FTL & Part-Load (PTL) availability
+  - `H2`: Transit, dispatch, cargo, and fleet
+  - `H3`: Transit timelines
+  - `H3`: Dispatch schedule
+  - `H3`: Supported cargo
+  - `H3`: Fleet specifications
+  - `H2`: Digital dispatch and tracking
+  - `H3`: Indent Morbi, Rajkot & Ahmedabad with ZAFTYS
+  - `H3`: Need immediate capacity on Morbi, Rajkot & Ahmedabad?
+  - `H2`: Other lanes on this desk
+  - `H2`: Frequently asked questions
+  - `H2`: Get a Quote for Morbi, Rajkot & Ahmedabad
+  - `H2`: Ready to indent this corridor?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** All routes & corridors → `/logistics/corridors`
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote%3A+Morbi%2C+Rajkot+%26+Ahmedabad&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0ACorridor%3A+Morbi+Ceramic+Tiles%2C+Rajkot+Foundry+%26+Ahmedabad+Auto+Pan-India+Freight%0A`
+  - **[WhatsApp]** WhatsApp this lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Morbi%20Ceramic%20Tiles%2C%20Rajkot%20Foundry%20%26%20Ahmedabad%20Auto%20Pan-India%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact → `/contact`
+  - **[WhatsApp]** WhatsApp This Lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Morbi%20Ceramic%20Tiles%2C%20Rajkot%20Foundry%20%26%20Ahmedabad%20Auto%20Pan-India%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** Kandla & Pipavav Port → `/logistics/corridors/kandla-pipavav-port`
+  - **[Internal]** Mundra Port EXIM → `/logistics/corridors/mundra-port-exim`
+  - **[Internal]** Mumbai / Hazira ↔ Delhi NCR → `/logistics/corridors/mumbai-hazira-delhi-ncr`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Morbi%20Ceramic%20Tiles%2C%20Rajkot%20Foundry%20%26%20Ahmedabad%20Auto%20Pan-India%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "Morbi Ceramic Tiles, Rajkot Foundry & Ahmedabad Auto Pan-India Freight industrial FTL corridor - ZAFTYS" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/corridors/bellary-mumbai`
+- **SEO Title:** Bellary to Mumbai Up & Down Steel & FTL Freight \| ZAFTYS
+- **Meta Description:** Own-truck up/down FTL between Bellary (Ballari) and Mumbai/Pune. Steel coils, HR/CR plates, billets & multi-axle trailers with ZAFTYS TMS live tracking.
+- **Canonical:** `https://zaftys.com/logistics/corridors/bellary-mumbai` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`, `FAQPage`
+- **UI/UX & Layout:** 9 `<section>` bands · 4 `<article>` blocks · Interactive form/calculator (6 inputs/selects) · 3 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 16 total):**
+  - `H1`: Bellary to Mumbai up-and-down heavy freight corridor.
+  - `H2`: Origins, destinations, and named lanes
+  - `H3`: Origins / hubs
+  - `H3`: Destinations
+  - `H2`: Transit, dispatch, cargo, and fleet
+  - `H3`: Transit timelines
+  - `H3`: Dispatch schedule
+  - `H3`: Supported cargo
+  - `H3`: Fleet specifications
+  - `H2`: Digital dispatch and tracking
+  - `H3`: Indent Bellary ↔ Mumbai with ZAFTYS
+  - `H3`: Need immediate capacity on Bellary ↔ Mumbai?
+  - `H2`: Other lanes on this desk
+  - `H2`: Frequently asked questions
+  - `H2`: Get a Quote for Bellary ↔ Mumbai
+  - `H2`: Ready to indent this corridor?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** All routes & corridors → `/logistics/corridors`
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote%3A+Bellary+%E2%86%94+Mumbai&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0ACorridor%3A+Bellary+%28Ballari%29+%E2%86%94+Mumbai+%26+Pune+%28Up+%26+Down%29%0A`
+  - **[WhatsApp]** WhatsApp this lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Bellary%20(Ballari)%20%E2%86%94%20Mumbai%20%26%20Pune%20(Up%20%26%20Down).%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact → `/contact`
+  - **[WhatsApp]** WhatsApp This Lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Bellary%20(Ballari)%20%E2%86%94%20Mumbai%20%26%20Pune%20(Up%20%26%20Down).%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** Mumbai / Pune ↔ Nagpur → `/logistics/corridors/pune-nagpur-chandrapur`
+  - **[Internal]** JNPT / Nhava Sheva → `/logistics/corridors/jnpt-nhava-sheva-container`
+  - **[Internal]** South Corridors → `/logistics/corridors/south-india-hyderabad-bengaluru-chennai`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Bellary%20(Ballari)%20%E2%86%94%20Mumbai%20%26%20Pune%20(Up%20%26%20Down).%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "Bellary (Ballari) ↔ Mumbai & Pune (Up & Down) industrial FTL corridor - ZAFTYS" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/corridors/chandrapur-wani-korba-coal-belt`
+- **SEO Title:** Chandrapur, Wani & Korba Coal FTL Freight \| ZAFTYS
+- **Meta Description:** Own-fleet first 12W to 18W bulk trucks from Chandrapur, Wani, Korba & Singareni coalfields to Maharashtra, Gujarat, MP & Telangana plants.
+- **Canonical:** `https://zaftys.com/logistics/corridors/chandrapur-wani-korba-coal-belt` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`, `FAQPage`
+- **UI/UX & Layout:** 9 `<section>` bands · 4 `<article>` blocks · Interactive form/calculator (6 inputs/selects) · 3 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 19 total):**
+  - `H1`: Chandrapur, Wani, Korba and Singareni coal and bulk freight.
+  - `H2`: Origins, destinations, and named lanes
+  - `H3`: Origins / hubs
+  - `H3`: Destinations
+  - `H3`: Primary loading points
+  - `H3`: Key highways & feeders
+  - `H3`: FTL & Part-Load (PTL) availability
+  - `H2`: Transit, dispatch, cargo, and fleet
+  - `H3`: Transit timelines
+  - `H3`: Dispatch schedule
+  - `H3`: Supported cargo
+  - `H3`: Fleet specifications
+  - `H2`: Digital dispatch and tracking
+  - `H3`: Indent Chandrapur, Wani & Korba Coal with ZAFTYS
+  - `H3`: Need immediate capacity on Chandrapur, Wani & Korba Coal?
+  - `H2`: Other lanes on this desk
+  - `H2`: Frequently asked questions
+  - `H2`: Get a Quote for Chandrapur, Wani & Korba Coal
+  - `H2`: Ready to indent this corridor?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** All routes & corridors → `/logistics/corridors`
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote%3A+Chandrapur%2C+Wani+%26+Korba+Coal&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0ACorridor%3A+Chandrapur%2C+Wani%2C+Korba+%26+Singareni+Coal+Mining+Belt+Freight%0A`
+  - **[WhatsApp]** WhatsApp this lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Chandrapur%2C%20Wani%2C%20Korba%20%26%20Singareni%20Coal%20Mining%20Belt%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact → `/contact`
+  - **[WhatsApp]** WhatsApp This Lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Chandrapur%2C%20Wani%2C%20Korba%20%26%20Singareni%20Coal%20Mining%20Belt%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** Raipur / Durg ↔ Nagpur → `/logistics/corridors/raipur-durg-nagpur-chandrapur`
+  - **[Internal]** Keonjhar, Barbil & Hospet Iron Ore → `/logistics/corridors/keonjhar-barbil-hospet-iron-ore`
+  - **[Internal]** Mumbai / Pune ↔ Nagpur → `/logistics/corridors/pune-nagpur-chandrapur`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Chandrapur%2C%20Wani%2C%20Korba%20%26%20Singareni%20Coal%20Mining%20Belt%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "Chandrapur, Wani, Korba & Singareni Coal Mining Belt Freight industrial FTL corridor - ZAFTYS" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/corridors/chennai-ennore-kattupalli-port`
+- **SEO Title:** Chennai, Ennore & Kattupalli Port Freight \| ZAFTYS
+- **Meta Description:** EXIM container trailers and FTL trucks from Chennai, Ennore & Kattupalli Ports to Sriperumbudur, Bengaluru, Hosur, Coimbatore & Pune.
+- **Canonical:** `https://zaftys.com/logistics/corridors/chennai-ennore-kattupalli-port` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`, `FAQPage`
+- **UI/UX & Layout:** 9 `<section>` bands · 4 `<article>` blocks · Interactive form/calculator (6 inputs/selects) · 3 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 19 total):**
+  - `H1`: Chennai, Ennore and Kattupalli Port container and industrial freight.
+  - `H2`: Origins, destinations, and named lanes
+  - `H3`: Origins / hubs
+  - `H3`: Destinations
+  - `H3`: Primary loading points
+  - `H3`: Key highways & feeders
+  - `H3`: FTL & Part-Load (PTL) availability
+  - `H2`: Transit, dispatch, cargo, and fleet
+  - `H3`: Transit timelines
+  - `H3`: Dispatch schedule
+  - `H3`: Supported cargo
+  - `H3`: Fleet specifications
+  - `H2`: Digital dispatch and tracking
+  - `H3`: Indent Chennai, Ennore & Kattupalli with ZAFTYS
+  - `H3`: Need immediate capacity on Chennai, Ennore & Kattupalli?
+  - `H2`: Other lanes on this desk
+  - `H2`: Frequently asked questions
+  - `H2`: Get a Quote for Chennai, Ennore & Kattupalli
+  - `H2`: Ready to indent this corridor?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** All routes & corridors → `/logistics/corridors`
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote%3A+Chennai%2C+Ennore+%26+Kattupalli&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0ACorridor%3A+Chennai%2C+Kamarajar+%28Ennore%29+%26+Kattupalli+Port+FTL+%26+Container+Freight%0A`
+  - **[WhatsApp]** WhatsApp this lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Chennai%2C%20Kamarajar%20(Ennore)%20%26%20Kattupalli%20Port%20FTL%20%26%20Container%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact → `/contact`
+  - **[WhatsApp]** WhatsApp This Lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Chennai%2C%20Kamarajar%20(Ennore)%20%26%20Kattupalli%20Port%20FTL%20%26%20Container%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** South Corridors → `/logistics/corridors/south-india-hyderabad-bengaluru-chennai`
+  - **[Internal]** Vizag & Paradip Port → `/logistics/corridors/visakhapatnam-paradip-port`
+  - **[Internal]** Bellary ↔ Mumbai → `/logistics/corridors/bellary-mumbai`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Chennai%2C%20Kamarajar%20(Ennore)%20%26%20Kattupalli%20Port%20FTL%20%26%20Container%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "Chennai, Kamarajar (Ennore) & Kattupalli Port FTL & Container Freight industrial FTL corridor - ZAFTYS" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/corridors/dolvi-kalamboli-taloja-steel-coils`
+- **SEO Title:** Dolvi, Kalamboli & Taloja Steel Coil Freight \| ZAFTYS
+- **Meta Description:** Own-fleet first flatbeds & coil trailers from Dolvi (Raigad), Kalamboli Steel Market & Taloja to Pune, Nashik, Gujarat, Bengaluru & Nagpur.
+- **Canonical:** `https://zaftys.com/logistics/corridors/dolvi-kalamboli-taloja-steel-coils` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`, `FAQPage`
+- **UI/UX & Layout:** 9 `<section>` bands · 4 `<article>` blocks · Interactive form/calculator (6 inputs/selects) · 3 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 19 total):**
+  - `H1`: Dolvi, Kalamboli and Taloja steel coil and heavy freight corridor.
+  - `H2`: Origins, destinations, and named lanes
+  - `H3`: Origins / hubs
+  - `H3`: Destinations
+  - `H3`: Primary loading points
+  - `H3`: Key highways & feeders
+  - `H3`: FTL & Part-Load (PTL) availability
+  - `H2`: Transit, dispatch, cargo, and fleet
+  - `H3`: Transit timelines
+  - `H3`: Dispatch schedule
+  - `H3`: Supported cargo
+  - `H3`: Fleet specifications
+  - `H2`: Digital dispatch and tracking
+  - `H3`: Indent Dolvi, Kalamboli & Taloja Steel with ZAFTYS
+  - `H3`: Need immediate capacity on Dolvi, Kalamboli & Taloja Steel?
+  - `H2`: Other lanes on this desk
+  - `H2`: Frequently asked questions
+  - `H2`: Get a Quote for Dolvi, Kalamboli & Taloja Steel
+  - `H2`: Ready to indent this corridor?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** All routes & corridors → `/logistics/corridors`
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote%3A+Dolvi%2C+Kalamboli+%26+Taloja+Steel&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0ACorridor%3A+Dolvi+%28Raigad%29%2C+Kalamboli+%26+Taloja+Steel+Coil+%26+Industrial+Corridor%0A`
+  - **[WhatsApp]** WhatsApp this lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Dolvi%20(Raigad)%2C%20Kalamboli%20%26%20Taloja%20Steel%20Coil%20%26%20Industrial%20Corridor.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact → `/contact`
+  - **[WhatsApp]** WhatsApp This Lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Dolvi%20(Raigad)%2C%20Kalamboli%20%26%20Taloja%20Steel%20Coil%20%26%20Industrial%20Corridor.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** Bellary ↔ Mumbai → `/logistics/corridors/bellary-mumbai`
+  - **[Internal]** Mumbai / Pune ↔ Nagpur → `/logistics/corridors/pune-nagpur-chandrapur`
+  - **[Internal]** Hazira & Dahej Port → `/logistics/corridors/hazira-dahej-port`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Dolvi%20(Raigad)%2C%20Kalamboli%20%26%20Taloja%20Steel%20Coil%20%26%20Industrial%20Corridor.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "Dolvi (Raigad), Kalamboli & Taloja Steel Coil & Industrial Corridor industrial FTL corridor - ZAFTYS" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/corridors/haldia-surat-mumbai`
+- **SEO Title:** Haldia to Surat Mumbai Port Freight \| ZAFTYS
+- **Meta Description:** Haldia port evacuation to Surat and Mumbai. Industrial FTL, steel and chemicals, long-haul owned fleet lanes. Request capacity from ZAFTYS.
+- **Canonical:** `https://zaftys.com/logistics/corridors/haldia-surat-mumbai` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`, `FAQPage`
+- **UI/UX & Layout:** 9 `<section>` bands · 4 `<article>` blocks · Interactive form/calculator (6 inputs/selects) · 3 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 16 total):**
+  - `H1`: Haldia to Surat and Mumbai industrial freight.
+  - `H2`: Origins, destinations, and named lanes
+  - `H3`: Origins / hubs
+  - `H3`: Destinations
+  - `H2`: Transit, dispatch, cargo, and fleet
+  - `H3`: Transit timelines
+  - `H3`: Dispatch schedule
+  - `H3`: Supported cargo
+  - `H3`: Fleet specifications
+  - `H2`: Digital dispatch and tracking
+  - `H3`: Indent Haldia-Surat / Mumbai with ZAFTYS
+  - `H3`: Need immediate capacity on Haldia-Surat / Mumbai?
+  - `H2`: Other lanes on this desk
+  - `H2`: Frequently asked questions
+  - `H2`: Get a Quote for Haldia-Surat / Mumbai
+  - `H2`: Ready to indent this corridor?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** All routes & corridors → `/logistics/corridors`
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote%3A+Haldia-Surat+%2F+Mumbai&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0ACorridor%3A+Haldia+Port+to+Surat+%26+Mumbai%0A`
+  - **[WhatsApp]** WhatsApp this lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Haldia%20Port%20to%20Surat%20%26%20Mumbai.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact → `/contact`
+  - **[WhatsApp]** WhatsApp This Lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Haldia%20Port%20to%20Surat%20%26%20Mumbai.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** Mumbai-Kolkata / Raipur → `/logistics/corridors/mumbai-kolkata-raipur`
+  - **[Internal]** Hazira / Silvassa / Vapi ↔ Nagpur → `/logistics/corridors/surat-hazira-nagpur-chandrapur`
+  - **[Internal]** JNPT / Nhava Sheva → `/logistics/corridors/jnpt-nhava-sheva-container`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Haldia%20Port%20to%20Surat%20%26%20Mumbai.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "Haldia Port to Surat & Mumbai industrial FTL corridor - ZAFTYS" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/corridors/hazira-dahej-port`
+- **SEO Title:** Hazira & Dahej Port FTL Trailers & Coils \| ZAFTYS
+- **Meta Description:** Own-fleet first FTL trailers from Hazira & Dahej Port for steel coils, chemicals, polymers & ODC to Mumbai, Pune, NCR & Nagpur.
+- **Canonical:** `https://zaftys.com/logistics/corridors/hazira-dahej-port` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`, `FAQPage`
+- **UI/UX & Layout:** 9 `<section>` bands · 4 `<article>` blocks · Interactive form/calculator (6 inputs/selects) · 3 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 19 total):**
+  - `H1`: Hazira and Dahej Port steel coil, chemical and project cargo freight.
+  - `H2`: Origins, destinations, and named lanes
+  - `H3`: Origins / hubs
+  - `H3`: Destinations
+  - `H3`: Primary loading points
+  - `H3`: Key highways & feeders
+  - `H3`: FTL & Part-Load (PTL) availability
+  - `H2`: Transit, dispatch, cargo, and fleet
+  - `H3`: Transit timelines
+  - `H3`: Dispatch schedule
+  - `H3`: Supported cargo
+  - `H3`: Fleet specifications
+  - `H2`: Digital dispatch and tracking
+  - `H3`: Indent Hazira & Dahej Port with ZAFTYS
+  - `H3`: Need immediate capacity on Hazira & Dahej Port?
+  - `H2`: Other lanes on this desk
+  - `H2`: Frequently asked questions
+  - `H2`: Get a Quote for Hazira & Dahej Port
+  - `H2`: Ready to indent this corridor?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** All routes & corridors → `/logistics/corridors`
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote%3A+Hazira+%26+Dahej+Port&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0ACorridor%3A+Hazira+%26+Dahej+Port+Cluster+to+Mumbai%2C+Pune%2C+NCR+%26+Central+India%0A`
+  - **[WhatsApp]** WhatsApp this lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Hazira%20%26%20Dahej%20Port%20Cluster%20to%20Mumbai%2C%20Pune%2C%20NCR%20%26%20Central%20India.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact → `/contact`
+  - **[WhatsApp]** WhatsApp This Lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Hazira%20%26%20Dahej%20Port%20Cluster%20to%20Mumbai%2C%20Pune%2C%20NCR%20%26%20Central%20India.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** Hazira / Silvassa / Vapi ↔ Nagpur → `/logistics/corridors/surat-hazira-nagpur-chandrapur`
+  - **[Internal]** Mumbai / Hazira ↔ Delhi NCR → `/logistics/corridors/mumbai-hazira-delhi-ncr`
+  - **[Internal]** Dolvi, Kalamboli & Taloja Steel → `/logistics/corridors/dolvi-kalamboli-taloja-steel-coils`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Hazira%20%26%20Dahej%20Port%20Cluster%20to%20Mumbai%2C%20Pune%2C%20NCR%20%26%20Central%20India.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "Hazira & Dahej Port Cluster to Mumbai, Pune, NCR & Central India industrial FTL corridor - ZAFTYS" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/corridors/jnpt-nhava-sheva-container`
+- **SEO Title:** JNPT Nhava Sheva Container Haulage \| ZAFTYS
+- **Meta Description:** JNPT / Nhava Sheva container road haulage and factory-to-port EXIM. 32 ft and trailer capacity, TMS on contracted trips. Quote ZAFTYS.
+- **Canonical:** `https://zaftys.com/logistics/corridors/jnpt-nhava-sheva-container` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`, `FAQPage`
+- **UI/UX & Layout:** 9 `<section>` bands · 4 `<article>` blocks · Interactive form/calculator (6 inputs/selects) · 3 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 16 total):**
+  - `H1`: JNPT and Nhava Sheva port haulage and container transport.
+  - `H2`: Origins, destinations, and named lanes
+  - `H3`: Origins / hubs
+  - `H3`: Destinations
+  - `H2`: Transit, dispatch, cargo, and fleet
+  - `H3`: Transit timelines
+  - `H3`: Dispatch schedule
+  - `H3`: Supported cargo
+  - `H3`: Fleet specifications
+  - `H2`: Digital dispatch and tracking
+  - `H3`: Indent JNPT / Nhava Sheva with ZAFTYS
+  - `H3`: Need immediate capacity on JNPT / Nhava Sheva?
+  - `H2`: Other lanes on this desk
+  - `H2`: Frequently asked questions
+  - `H2`: Get a Quote for JNPT / Nhava Sheva
+  - `H2`: Ready to indent this corridor?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** All routes & corridors → `/logistics/corridors`
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote%3A+JNPT+%2F+Nhava+Sheva&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0ACorridor%3A+JNPT+%2F+Nhava+Sheva+Port+Haulage%0A`
+  - **[WhatsApp]** WhatsApp this lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20JNPT%20%2F%20Nhava%20Sheva%20Port%20Haulage.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact → `/contact`
+  - **[WhatsApp]** WhatsApp This Lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20JNPT%20%2F%20Nhava%20Sheva%20Port%20Haulage.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** Mundra Port EXIM → `/logistics/corridors/mundra-port-exim`
+  - **[Internal]** Mumbai-Kolkata / Raipur → `/logistics/corridors/mumbai-kolkata-raipur`
+  - **[Internal]** Haldia-Surat / Mumbai → `/logistics/corridors/haldia-surat-mumbai`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20JNPT%20%2F%20Nhava%20Sheva%20Port%20Haulage.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "JNPT / Nhava Sheva Port Haulage industrial FTL corridor - ZAFTYS" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/corridors/kandla-pipavav-port`
+- **SEO Title:** Kandla & Pipavav Port Freight & Trailers \| ZAFTYS
+- **Meta Description:** FTL trailers, bulk open trucks, and EXIM container transport from Kandla (Deendayal) & Pipavav Port to NCR, Jaipur, Ludhiana, Morbi & Indore.
+- **Canonical:** `https://zaftys.com/logistics/corridors/kandla-pipavav-port` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`, `FAQPage`
+- **UI/UX & Layout:** 9 `<section>` bands · 4 `<article>` blocks · Interactive form/calculator (6 inputs/selects) · 3 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 19 total):**
+  - `H1`: Kandla (Deendayal) and Pipavav Port FTL, bulk and container freight.
+  - `H2`: Origins, destinations, and named lanes
+  - `H3`: Origins / hubs
+  - `H3`: Destinations
+  - `H3`: Primary loading points
+  - `H3`: Key highways & feeders
+  - `H3`: FTL & Part-Load (PTL) availability
+  - `H2`: Transit, dispatch, cargo, and fleet
+  - `H3`: Transit timelines
+  - `H3`: Dispatch schedule
+  - `H3`: Supported cargo
+  - `H3`: Fleet specifications
+  - `H2`: Digital dispatch and tracking
+  - `H3`: Indent Kandla & Pipavav Port with ZAFTYS
+  - `H3`: Need immediate capacity on Kandla & Pipavav Port?
+  - `H2`: Other lanes on this desk
+  - `H2`: Frequently asked questions
+  - `H2`: Get a Quote for Kandla & Pipavav Port
+  - `H2`: Ready to indent this corridor?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** All routes & corridors → `/logistics/corridors`
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote%3A+Kandla+%26+Pipavav+Port&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0ACorridor%3A+Deendayal+%28Kandla%29+%26+Pipavav+Port+to+North%2C+West+%26+Central+India%0A`
+  - **[WhatsApp]** WhatsApp this lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Deendayal%20(Kandla)%20%26%20Pipavav%20Port%20to%20North%2C%20West%20%26%20Central%20India.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact → `/contact`
+  - **[WhatsApp]** WhatsApp This Lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Deendayal%20(Kandla)%20%26%20Pipavav%20Port%20to%20North%2C%20West%20%26%20Central%20India.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** Mundra Port EXIM → `/logistics/corridors/mundra-port-exim`
+  - **[Internal]** Hazira & Dahej Port → `/logistics/corridors/hazira-dahej-port`
+  - **[Internal]** Morbi, Rajkot & Ahmedabad → `/logistics/corridors/ahmedabad-morbi-rajkot-tiles-auto`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Deendayal%20(Kandla)%20%26%20Pipavav%20Port%20to%20North%2C%20West%20%26%20Central%20India.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "Deendayal (Kandla) & Pipavav Port to North, West & Central India industrial FTL corridor - ZAFTYS" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/corridors/keonjhar-barbil-hospet-iron-ore`
+- **SEO Title:** Keonjhar, Barbil & Hospet Iron Ore Freight \| ZAFTYS
+- **Meta Description:** Heavy 14W to 18W bulk trucks for iron ore, pellets & manganese from Keonjhar, Barbil, Hospet & Bailadila to Paradip, Vizag, Raipur & steel plants.
+- **Canonical:** `https://zaftys.com/logistics/corridors/keonjhar-barbil-hospet-iron-ore` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`, `FAQPage`
+- **UI/UX & Layout:** 9 `<section>` bands · 4 `<article>` blocks · Interactive form/calculator (6 inputs/selects) · 3 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 19 total):**
+  - `H1`: Keonjhar, Barbil, Hospet and Bailadila iron ore and pellet freight.
+  - `H2`: Origins, destinations, and named lanes
+  - `H3`: Origins / hubs
+  - `H3`: Destinations
+  - `H3`: Primary loading points
+  - `H3`: Key highways & feeders
+  - `H3`: FTL & Part-Load (PTL) availability
+  - `H2`: Transit, dispatch, cargo, and fleet
+  - `H3`: Transit timelines
+  - `H3`: Dispatch schedule
+  - `H3`: Supported cargo
+  - `H3`: Fleet specifications
+  - `H2`: Digital dispatch and tracking
+  - `H3`: Indent Keonjhar, Barbil & Hospet Iron Ore with ZAFTYS
+  - `H3`: Need immediate capacity on Keonjhar, Barbil & Hospet Iron Ore?
+  - `H2`: Other lanes on this desk
+  - `H2`: Frequently asked questions
+  - `H2`: Get a Quote for Keonjhar, Barbil & Hospet Iron Ore
+  - `H2`: Ready to indent this corridor?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** All routes & corridors → `/logistics/corridors`
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote%3A+Keonjhar%2C+Barbil+%26+Hospet+Iron+Ore&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0ACorridor%3A+Keonjhar%2C+Barbil%2C+Hospet+%26+Bailadila+Iron+Ore+%26+Mineral+Belt+Freight%0A`
+  - **[WhatsApp]** WhatsApp this lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Keonjhar%2C%20Barbil%2C%20Hospet%20%26%20Bailadila%20Iron%20Ore%20%26%20Mineral%20Belt%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact → `/contact`
+  - **[WhatsApp]** WhatsApp This Lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Keonjhar%2C%20Barbil%2C%20Hospet%20%26%20Bailadila%20Iron%20Ore%20%26%20Mineral%20Belt%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** Kalinganagar, Angul & Rourkela Steel → `/logistics/corridors/odisha-kalinganagar-angul-rourkela-steel`
+  - **[Internal]** Vizag & Paradip Port → `/logistics/corridors/visakhapatnam-paradip-port`
+  - **[Internal]** Bellary ↔ Mumbai → `/logistics/corridors/bellary-mumbai`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Keonjhar%2C%20Barbil%2C%20Hospet%20%26%20Bailadila%20Iron%20Ore%20%26%20Mineral%20Belt%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "Keonjhar, Barbil, Hospet & Bailadila Iron Ore & Mineral Belt Freight industrial FTL corridor - ZAFTYS" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/corridors/marathwada-latur-gondia-grain-rice-agri`
+- **SEO Title:** Latur, Gondia, Nagpur & Vashi Agri FTL Freight \| ZAFTYS
+- **Meta Description:** Own-fleet FTL trucks from Latur dal mandi, Gondia rice mills, Nagpur oranges & Vashi APMC to Mumbai, Pune, Gujarat, Delhi NCR & South India.
+- **Canonical:** `https://zaftys.com/logistics/corridors/marathwada-latur-gondia-grain-rice-agri` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`, `FAQPage`
+- **UI/UX & Layout:** 9 `<section>` bands · 4 `<article>` blocks · Interactive form/calculator (6 inputs/selects) · 3 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 19 total):**
+  - `H1`: Latur, Gondia, Nagpur and Vashi APMC grain, rice and fruit freight.
+  - `H2`: Origins, destinations, and named lanes
+  - `H3`: Origins / hubs
+  - `H3`: Destinations
+  - `H3`: Primary loading points
+  - `H3`: Key highways & feeders
+  - `H3`: FTL & Part-Load (PTL) availability
+  - `H2`: Transit, dispatch, cargo, and fleet
+  - `H3`: Transit timelines
+  - `H3`: Dispatch schedule
+  - `H3`: Supported cargo
+  - `H3`: Fleet specifications
+  - `H2`: Digital dispatch and tracking
+  - `H3`: Indent Latur, Gondia, Nagpur & Vashi Agri with ZAFTYS
+  - `H3`: Need immediate capacity on Latur, Gondia, Nagpur & Vashi Agri?
+  - `H2`: Other lanes on this desk
+  - `H2`: Frequently asked questions
+  - `H2`: Get a Quote for Latur, Gondia, Nagpur & Vashi Agri
+  - `H2`: Ready to indent this corridor?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** All routes & corridors → `/logistics/corridors`
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote%3A+Latur%2C+Gondia%2C+Nagpur+%26+Vashi+Agri&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0ACorridor%3A+Marathwada+%26+Vidarbha+Grain%2C+Dal%2C+Rice%2C+Oranges+%26+Vashi+APMC+Freight%0A`
+  - **[WhatsApp]** WhatsApp this lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Marathwada%20%26%20Vidarbha%20Grain%2C%20Dal%2C%20Rice%2C%20Oranges%20%26%20Vashi%20APMC%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact → `/contact`
+  - **[WhatsApp]** WhatsApp This Lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Marathwada%20%26%20Vidarbha%20Grain%2C%20Dal%2C%20Rice%2C%20Oranges%20%26%20Vashi%20APMC%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** Nashik, Lasalgaon & Jalgaon Agri → `/logistics/corridors/nashik-lasalgaon-onion-grapes`
+  - **[Internal]** Kolhapur, Sangli, Solapur & Pune Sugar → `/logistics/corridors/western-maharashtra-kolhapur-sangli-solapur`
+  - **[Internal]** Mumbai / Pune ↔ Nagpur → `/logistics/corridors/pune-nagpur-chandrapur`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Marathwada%20%26%20Vidarbha%20Grain%2C%20Dal%2C%20Rice%2C%20Oranges%20%26%20Vashi%20APMC%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "Marathwada & Vidarbha Grain, Dal, Rice, Oranges & Vashi APMC Freight industrial FTL corridor - ZAFTYS" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/corridors/mumbai-hazira-delhi-ncr`
+- **SEO Title:** Mumbai & Hazira to Delhi NCR FTL Freight \| ZAFTYS
+- **Meta Description:** Own-truck up/down FTL from Mumbai & Hazira to Delhi, Noida & Gurugram (NCR). Multi-axle, 32ft SXL/MXL containers, and contract logistics.
+- **Canonical:** `https://zaftys.com/logistics/corridors/mumbai-hazira-delhi-ncr` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`, `FAQPage`
+- **UI/UX & Layout:** 9 `<section>` bands · 4 `<article>` blocks · Interactive form/calculator (6 inputs/selects) · 3 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 16 total):**
+  - `H1`: Mumbai and Hazira to Delhi, Noida and Gurugram freight corridor.
+  - `H2`: Origins, destinations, and named lanes
+  - `H3`: Origins / hubs
+  - `H3`: Destinations
+  - `H2`: Transit, dispatch, cargo, and fleet
+  - `H3`: Transit timelines
+  - `H3`: Dispatch schedule
+  - `H3`: Supported cargo
+  - `H3`: Fleet specifications
+  - `H2`: Digital dispatch and tracking
+  - `H3`: Indent Mumbai / Hazira ↔ Delhi NCR with ZAFTYS
+  - `H3`: Need immediate capacity on Mumbai / Hazira ↔ Delhi NCR?
+  - `H2`: Other lanes on this desk
+  - `H2`: Frequently asked questions
+  - `H2`: Get a Quote for Mumbai / Hazira ↔ Delhi NCR
+  - `H2`: Ready to indent this corridor?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** All routes & corridors → `/logistics/corridors`
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote%3A+Mumbai+%2F+Hazira+%E2%86%94+Delhi+NCR&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0ACorridor%3A+Mumbai+%26+Hazira+%E2%86%94+Delhi%2C+Noida+%26+Gurugram+%28NCR%29%0A`
+  - **[WhatsApp]** WhatsApp this lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Mumbai%20%26%20Hazira%20%E2%86%94%20Delhi%2C%20Noida%20%26%20Gurugram%20(NCR).%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact → `/contact`
+  - **[WhatsApp]** WhatsApp This Lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Mumbai%20%26%20Hazira%20%E2%86%94%20Delhi%2C%20Noida%20%26%20Gurugram%20(NCR).%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** Hazira / Silvassa / Vapi ↔ Nagpur → `/logistics/corridors/surat-hazira-nagpur-chandrapur`
+  - **[Internal]** Mundra Port EXIM → `/logistics/corridors/mundra-port-exim`
+  - **[Internal]** JNPT / Nhava Sheva → `/logistics/corridors/jnpt-nhava-sheva-container`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Mumbai%20%26%20Hazira%20%E2%86%94%20Delhi%2C%20Noida%20%26%20Gurugram%20(NCR).%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "Mumbai & Hazira ↔ Delhi, Noida & Gurugram (NCR) industrial FTL corridor - ZAFTYS" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/corridors/mumbai-kolkata-raipur`
+- **SEO Title:** Mumbai to Kolkata Raipur FTL Long-Haul \| ZAFTYS
+- **Meta Description:** Interstate FTL Mumbai-Kolkata and Mumbai-Raipur. Heavy industrial freight, GPS on contracted trips, owned fleet first. Quote ZAFTYS for your lane.
+- **Canonical:** `https://zaftys.com/logistics/corridors/mumbai-kolkata-raipur` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`, `FAQPage`
+- **UI/UX & Layout:** 9 `<section>` bands · 4 `<article>` blocks · Interactive form/calculator (6 inputs/selects) · 3 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 16 total):**
+  - `H1`: Mumbai to Kolkata and Raipur interstate long-haul.
+  - `H2`: Origins, destinations, and named lanes
+  - `H3`: Origins / hubs
+  - `H3`: Destinations
+  - `H2`: Transit, dispatch, cargo, and fleet
+  - `H3`: Transit timelines
+  - `H3`: Dispatch schedule
+  - `H3`: Supported cargo
+  - `H3`: Fleet specifications
+  - `H2`: Digital dispatch and tracking
+  - `H3`: Indent Mumbai-Kolkata / Raipur with ZAFTYS
+  - `H3`: Need immediate capacity on Mumbai-Kolkata / Raipur?
+  - `H2`: Other lanes on this desk
+  - `H2`: Frequently asked questions
+  - `H2`: Get a Quote for Mumbai-Kolkata / Raipur
+  - `H2`: Ready to indent this corridor?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** All routes & corridors → `/logistics/corridors`
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote%3A+Mumbai-Kolkata+%2F+Raipur&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0ACorridor%3A+Mumbai+to+Kolkata+%26+Raipur+Long-Haul%0A`
+  - **[WhatsApp]** WhatsApp this lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Mumbai%20to%20Kolkata%20%26%20Raipur%20Long-Haul.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact → `/contact`
+  - **[WhatsApp]** WhatsApp This Lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Mumbai%20to%20Kolkata%20%26%20Raipur%20Long-Haul.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** Haldia-Surat / Mumbai → `/logistics/corridors/haldia-surat-mumbai`
+  - **[Internal]** Hazira / Silvassa / Vapi ↔ Nagpur → `/logistics/corridors/surat-hazira-nagpur-chandrapur`
+  - **[Internal]** JNPT / Nhava Sheva → `/logistics/corridors/jnpt-nhava-sheva-container`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Mumbai%20to%20Kolkata%20%26%20Raipur%20Long-Haul.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "Mumbai to Kolkata & Raipur Long-Haul industrial FTL corridor - ZAFTYS" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/corridors/mundra-port-exim`
+- **SEO Title:** Mundra Port EXIM Trailer Freight \| ZAFTYS
+- **Meta Description:** Mundra Port EXIM and dedicated trailer freight to inland factories. Heavy machinery, port evacuation, Own fleet and TranZfort network. Get a quote.
+- **Canonical:** `https://zaftys.com/logistics/corridors/mundra-port-exim` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`, `FAQPage`
+- **UI/UX & Layout:** 9 `<section>` bands · 4 `<article>` blocks · Interactive form/calculator (6 inputs/selects) · 3 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 16 total):**
+  - `H1`: Mundra Port dedicated trailer and EXIM freight.
+  - `H2`: Origins, destinations, and named lanes
+  - `H3`: Origins / hubs
+  - `H3`: Destinations
+  - `H2`: Transit, dispatch, cargo, and fleet
+  - `H3`: Transit timelines
+  - `H3`: Dispatch schedule
+  - `H3`: Supported cargo
+  - `H3`: Fleet specifications
+  - `H2`: Digital dispatch and tracking
+  - `H3`: Indent Mundra Port EXIM with ZAFTYS
+  - `H3`: Need immediate capacity on Mundra Port EXIM?
+  - `H2`: Other lanes on this desk
+  - `H2`: Frequently asked questions
+  - `H2`: Get a Quote for Mundra Port EXIM
+  - `H2`: Ready to indent this corridor?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** All routes & corridors → `/logistics/corridors`
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote%3A+Mundra+Port+EXIM&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0ACorridor%3A+Mundra+Port+Dedicated+Trailer+%26+EXIM%0A`
+  - **[WhatsApp]** WhatsApp this lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Mundra%20Port%20Dedicated%20Trailer%20%26%20EXIM.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact → `/contact`
+  - **[WhatsApp]** WhatsApp This Lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Mundra%20Port%20Dedicated%20Trailer%20%26%20EXIM.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** JNPT / Nhava Sheva → `/logistics/corridors/jnpt-nhava-sheva-container`
+  - **[Internal]** Hazira / Silvassa / Vapi ↔ Nagpur → `/logistics/corridors/surat-hazira-nagpur-chandrapur`
+  - **[Internal]** South Corridors → `/logistics/corridors/south-india-hyderabad-bengaluru-chennai`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Mundra%20Port%20Dedicated%20Trailer%20%26%20EXIM.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "Mundra Port Dedicated Trailer & EXIM industrial FTL corridor - ZAFTYS" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/corridors/nashik-lasalgaon-onion-grapes`
+- **SEO Title:** Nashik, Lasalgaon & Jalgaon Agri FTL Freight \| ZAFTYS
+- **Meta Description:** Direct FTL trucks from Lasalgaon, Pimpalgaon & Jalgaon for onions, grapes, bananas, dal & Nashik MIDC cargo to Delhi, Kolkata, Mumbai & JNPT.
+- **Canonical:** `https://zaftys.com/logistics/corridors/nashik-lasalgaon-onion-grapes` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`, `FAQPage`
+- **UI/UX & Layout:** 9 `<section>` bands · 4 `<article>` blocks · Interactive form/calculator (6 inputs/selects) · 3 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 19 total):**
+  - `H1`: Nashik, Lasalgaon and Jalgaon onion, grapes, banana and MIDC freight.
+  - `H2`: Origins, destinations, and named lanes
+  - `H3`: Origins / hubs
+  - `H3`: Destinations
+  - `H3`: Primary loading points
+  - `H3`: Key highways & feeders
+  - `H3`: FTL & Part-Load (PTL) availability
+  - `H2`: Transit, dispatch, cargo, and fleet
+  - `H3`: Transit timelines
+  - `H3`: Dispatch schedule
+  - `H3`: Supported cargo
+  - `H3`: Fleet specifications
+  - `H2`: Digital dispatch and tracking
+  - `H3`: Indent Nashik, Lasalgaon & Jalgaon Agri with ZAFTYS
+  - `H3`: Need immediate capacity on Nashik, Lasalgaon & Jalgaon Agri?
+  - `H2`: Other lanes on this desk
+  - `H2`: Frequently asked questions
+  - `H2`: Get a Quote for Nashik, Lasalgaon & Jalgaon Agri
+  - `H2`: Ready to indent this corridor?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** All routes & corridors → `/logistics/corridors`
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote%3A+Nashik%2C+Lasalgaon+%26+Jalgaon+Agri&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0ACorridor%3A+Nashik%2C+Lasalgaon%2C+Pimpalgaon+%26+Jalgaon+Onion%2C+Grapes+%26+Banana+Freight%0A`
+  - **[WhatsApp]** WhatsApp this lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Nashik%2C%20Lasalgaon%2C%20Pimpalgaon%20%26%20Jalgaon%20Onion%2C%20Grapes%20%26%20Banana%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact → `/contact`
+  - **[WhatsApp]** WhatsApp This Lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Nashik%2C%20Lasalgaon%2C%20Pimpalgaon%20%26%20Jalgaon%20Onion%2C%20Grapes%20%26%20Banana%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** Kolhapur, Sangli, Solapur & Pune Sugar → `/logistics/corridors/western-maharashtra-kolhapur-sangli-solapur`
+  - **[Internal]** JNPT / Nhava Sheva → `/logistics/corridors/jnpt-nhava-sheva-container`
+  - **[Internal]** Hazira / Silvassa / Vapi ↔ Nagpur → `/logistics/corridors/surat-hazira-nagpur-chandrapur`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Nashik%2C%20Lasalgaon%2C%20Pimpalgaon%20%26%20Jalgaon%20Onion%2C%20Grapes%20%26%20Banana%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "Nashik, Lasalgaon, Pimpalgaon & Jalgaon Onion, Grapes & Banana Freight industrial FTL corridor - ZAFTYS" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/corridors/odisha-kalinganagar-angul-rourkela-steel`
+- **SEO Title:** Kalinganagar, Angul & Rourkela Steel Freight \| ZAFTYS
+- **Meta Description:** 40ft coil trailers & heavy flatbeds from Kalinganagar, Angul, Rourkela & Jamshedpur for HR/CR steel coils & plates to Mumbai, Pune, NCR & Kolkata.
+- **Canonical:** `https://zaftys.com/logistics/corridors/odisha-kalinganagar-angul-rourkela-steel` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`, `FAQPage`
+- **UI/UX & Layout:** 9 `<section>` bands · 4 `<article>` blocks · Interactive form/calculator (6 inputs/selects) · 3 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 19 total):**
+  - `H1`: Kalinganagar, Angul and Rourkela steel coil and flatbed freight.
+  - `H2`: Origins, destinations, and named lanes
+  - `H3`: Origins / hubs
+  - `H3`: Destinations
+  - `H3`: Primary loading points
+  - `H3`: Key highways & feeders
+  - `H3`: FTL & Part-Load (PTL) availability
+  - `H2`: Transit, dispatch, cargo, and fleet
+  - `H3`: Transit timelines
+  - `H3`: Dispatch schedule
+  - `H3`: Supported cargo
+  - `H3`: Fleet specifications
+  - `H2`: Digital dispatch and tracking
+  - `H3`: Indent Kalinganagar, Angul & Rourkela Steel with ZAFTYS
+  - `H3`: Need immediate capacity on Kalinganagar, Angul & Rourkela Steel?
+  - `H2`: Other lanes on this desk
+  - `H2`: Frequently asked questions
+  - `H2`: Get a Quote for Kalinganagar, Angul & Rourkela Steel
+  - `H2`: Ready to indent this corridor?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** All routes & corridors → `/logistics/corridors`
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote%3A+Kalinganagar%2C+Angul+%26+Rourkela+Steel&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0ACorridor%3A+Kalinganagar%2C+Angul+%26+Rourkela+Steel+Coil+%26+Heavy+Flatbed+Corridor%0A`
+  - **[WhatsApp]** WhatsApp this lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Kalinganagar%2C%20Angul%20%26%20Rourkela%20Steel%20Coil%20%26%20Heavy%20Flatbed%20Corridor.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact → `/contact`
+  - **[WhatsApp]** WhatsApp This Lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Kalinganagar%2C%20Angul%20%26%20Rourkela%20Steel%20Coil%20%26%20Heavy%20Flatbed%20Corridor.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** Vizag & Paradip Port → `/logistics/corridors/visakhapatnam-paradip-port`
+  - **[Internal]** Keonjhar, Barbil & Hospet Iron Ore → `/logistics/corridors/keonjhar-barbil-hospet-iron-ore`
+  - **[Internal]** Raipur / Durg ↔ Nagpur → `/logistics/corridors/raipur-durg-nagpur-chandrapur`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Kalinganagar%2C%20Angul%20%26%20Rourkela%20Steel%20Coil%20%26%20Heavy%20Flatbed%20Corridor.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "Kalinganagar, Angul & Rourkela Steel Coil & Heavy Flatbed Corridor industrial FTL corridor - ZAFTYS" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/corridors/pune-nagpur-chandrapur`
+- **SEO Title:** Pune to Nagpur Chandrapur Round-Trip FTL \| ZAFTYS
+- **Meta Description:** Two-way FTL between Pune and Nagpur or Chandrapur. Automotive and engineering outbounds, Vidarbha returns, and owned-fleet TMS tracking.
+- **Canonical:** `https://zaftys.com/logistics/corridors/pune-nagpur-chandrapur` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`, `FAQPage`
+- **UI/UX & Layout:** 9 `<section>` bands · 4 `<article>` blocks · Interactive form/calculator (6 inputs/selects) · 3 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 16 total):**
+  - `H1`: Mumbai and Pune to Nagpur and Chandrapur round-trip logistics.
+  - `H2`: Origins, destinations, and named lanes
+  - `H3`: Origins / hubs
+  - `H3`: Destinations
+  - `H2`: Transit, dispatch, cargo, and fleet
+  - `H3`: Transit timelines
+  - `H3`: Dispatch schedule
+  - `H3`: Supported cargo
+  - `H3`: Fleet specifications
+  - `H2`: Digital dispatch and tracking
+  - `H3`: Indent Mumbai / Pune ↔ Nagpur with ZAFTYS
+  - `H3`: Need immediate capacity on Mumbai / Pune ↔ Nagpur?
+  - `H2`: Other lanes on this desk
+  - `H2`: Frequently asked questions
+  - `H2`: Get a Quote for Mumbai / Pune ↔ Nagpur
+  - `H2`: Ready to indent this corridor?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** All routes & corridors → `/logistics/corridors`
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote%3A+Mumbai+%2F+Pune+%E2%86%94+Nagpur&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0ACorridor%3A+Mumbai+%26+Pune+%E2%86%94+Nagpur+%26+Chandrapur+%28Up+%26+Down%29%0A`
+  - **[WhatsApp]** WhatsApp this lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Mumbai%20%26%20Pune%20%E2%86%94%20Nagpur%20%26%20Chandrapur%20(Up%20%26%20Down).%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact → `/contact`
+  - **[WhatsApp]** WhatsApp This Lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Mumbai%20%26%20Pune%20%E2%86%94%20Nagpur%20%26%20Chandrapur%20(Up%20%26%20Down).%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** Hazira / Silvassa / Vapi ↔ Nagpur → `/logistics/corridors/surat-hazira-nagpur-chandrapur`
+  - **[Internal]** Mumbai-Kolkata / Raipur → `/logistics/corridors/mumbai-kolkata-raipur`
+  - **[Internal]** South Corridors → `/logistics/corridors/south-india-hyderabad-bengaluru-chennai`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Mumbai%20%26%20Pune%20%E2%86%94%20Nagpur%20%26%20Chandrapur%20(Up%20%26%20Down).%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "Mumbai & Pune ↔ Nagpur & Chandrapur (Up & Down) industrial FTL corridor - ZAFTYS" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/corridors/raipur-durg-nagpur-chandrapur`
+- **SEO Title:** Raipur & Durg to Nagpur Chandrapur FTL Freight \| ZAFTYS
+- **Meta Description:** Own-truck up/down FTL between Raipur/Durg/Bhilai and Nagpur/Chandrapur. Steel, cement, coal, sponge iron & heavy bulk with ZAFTYS TMS visibility.
+- **Canonical:** `https://zaftys.com/logistics/corridors/raipur-durg-nagpur-chandrapur` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`, `FAQPage`
+- **UI/UX & Layout:** 9 `<section>` bands · 4 `<article>` blocks · Interactive form/calculator (6 inputs/selects) · 3 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 16 total):**
+  - `H1`: Raipur and Durg to Nagpur and Chandrapur industrial corridor.
+  - `H2`: Origins, destinations, and named lanes
+  - `H3`: Origins / hubs
+  - `H3`: Destinations
+  - `H2`: Transit, dispatch, cargo, and fleet
+  - `H3`: Transit timelines
+  - `H3`: Dispatch schedule
+  - `H3`: Supported cargo
+  - `H3`: Fleet specifications
+  - `H2`: Digital dispatch and tracking
+  - `H3`: Indent Raipur / Durg ↔ Nagpur with ZAFTYS
+  - `H3`: Need immediate capacity on Raipur / Durg ↔ Nagpur?
+  - `H2`: Other lanes on this desk
+  - `H2`: Frequently asked questions
+  - `H2`: Get a Quote for Raipur / Durg ↔ Nagpur
+  - `H2`: Ready to indent this corridor?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** All routes & corridors → `/logistics/corridors`
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote%3A+Raipur+%2F+Durg+%E2%86%94+Nagpur&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0ACorridor%3A+Raipur+%26+Durg+%E2%86%94+Nagpur+%26+Chandrapur+%28Up+%26+Down%29%0A`
+  - **[WhatsApp]** WhatsApp this lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Raipur%20%26%20Durg%20%E2%86%94%20Nagpur%20%26%20Chandrapur%20(Up%20%26%20Down).%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact → `/contact`
+  - **[WhatsApp]** WhatsApp This Lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Raipur%20%26%20Durg%20%E2%86%94%20Nagpur%20%26%20Chandrapur%20(Up%20%26%20Down).%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** Mumbai / Pune ↔ Nagpur → `/logistics/corridors/pune-nagpur-chandrapur`
+  - **[Internal]** Hazira / Silvassa / Vapi ↔ Nagpur → `/logistics/corridors/surat-hazira-nagpur-chandrapur`
+  - **[Internal]** Mumbai-Kolkata / Raipur → `/logistics/corridors/mumbai-kolkata-raipur`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Raipur%20%26%20Durg%20%E2%86%94%20Nagpur%20%26%20Chandrapur%20(Up%20%26%20Down).%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "Raipur & Durg ↔ Nagpur & Chandrapur (Up & Down) industrial FTL corridor - ZAFTYS" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/corridors/south-india-hyderabad-bengaluru-chennai`
+- **SEO Title:** Hyderabad Bengaluru Chennai FTL Corridors \| ZAFTYS
+- **Meta Description:** FTL to Hyderabad, Bengaluru, and Chennai from Western and Central India. Manufacturing dispatches with Own fleet and TranZfort network. Quote ZAFTYS.
+- **Canonical:** `https://zaftys.com/logistics/corridors/south-india-hyderabad-bengaluru-chennai` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`, `FAQPage`
+- **UI/UX & Layout:** 9 `<section>` bands · 4 `<article>` blocks · Interactive form/calculator (6 inputs/selects) · 3 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 16 total):**
+  - `H1`: South corridors to Hyderabad, Bengaluru, and Chennai.
+  - `H2`: Origins, destinations, and named lanes
+  - `H3`: Origins / hubs
+  - `H3`: Destinations
+  - `H2`: Transit, dispatch, cargo, and fleet
+  - `H3`: Transit timelines
+  - `H3`: Dispatch schedule
+  - `H3`: Supported cargo
+  - `H3`: Fleet specifications
+  - `H2`: Digital dispatch and tracking
+  - `H3`: Indent South Corridors with ZAFTYS
+  - `H3`: Need immediate capacity on South Corridors?
+  - `H2`: Other lanes on this desk
+  - `H2`: Frequently asked questions
+  - `H2`: Get a Quote for South Corridors
+  - `H2`: Ready to indent this corridor?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** All routes & corridors → `/logistics/corridors`
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote%3A+South+Corridors&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0ACorridor%3A+South+India+Corridors%0A`
+  - **[WhatsApp]** WhatsApp this lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20South%20India%20Corridors.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact → `/contact`
+  - **[WhatsApp]** WhatsApp This Lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20South%20India%20Corridors.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** Mumbai / Pune ↔ Nagpur → `/logistics/corridors/pune-nagpur-chandrapur`
+  - **[Internal]** Mundra Port EXIM → `/logistics/corridors/mundra-port-exim`
+  - **[Internal]** Mumbai-Kolkata / Raipur → `/logistics/corridors/mumbai-kolkata-raipur`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20South%20India%20Corridors.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "South India Corridors industrial FTL corridor - ZAFTYS" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/corridors/surat-hazira-nagpur-chandrapur`
+- **SEO Title:** Hazira Surat to Nagpur Chandrapur FTL Freight \| ZAFTYS
+- **Meta Description:** Own-truck up/down FTL from Hazira, Surat, Silvassa & Vapi to Nagpur, Wardha & Chandrapur. Steel, coils, machinery, and multi-axle trailers.
+- **Canonical:** `https://zaftys.com/logistics/corridors/surat-hazira-nagpur-chandrapur` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`, `FAQPage`
+- **UI/UX & Layout:** 9 `<section>` bands · 4 `<article>` blocks · Interactive form/calculator (6 inputs/selects) · 3 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 16 total):**
+  - `H1`: Hazira, Silvassa and Vapi to Nagpur, Wardha and Chandrapur freight corridor.
+  - `H2`: Origins, destinations, and named lanes
+  - `H3`: Origins / hubs
+  - `H3`: Destinations
+  - `H2`: Transit, dispatch, cargo, and fleet
+  - `H3`: Transit timelines
+  - `H3`: Dispatch schedule
+  - `H3`: Supported cargo
+  - `H3`: Fleet specifications
+  - `H2`: Digital dispatch and tracking
+  - `H3`: Indent Hazira / Silvassa / Vapi ↔ Nagpur with ZAFTYS
+  - `H3`: Need immediate capacity on Hazira / Silvassa / Vapi ↔ Nagpur?
+  - `H2`: Other lanes on this desk
+  - `H2`: Frequently asked questions
+  - `H2`: Get a Quote for Hazira / Silvassa / Vapi ↔ Nagpur
+  - `H2`: Ready to indent this corridor?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** All routes & corridors → `/logistics/corridors`
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote%3A+Hazira+%2F+Silvassa+%2F+Vapi+%E2%86%94+Nagpur&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0ACorridor%3A+Hazira%2C+Surat%2C+Silvassa+%26+Vapi+%E2%86%94+Nagpur%2C+Wardha+%26+Chandrapur%0A`
+  - **[WhatsApp]** WhatsApp this lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Hazira%2C%20Surat%2C%20Silvassa%20%26%20Vapi%20%E2%86%94%20Nagpur%2C%20Wardha%20%26%20Chandrapur.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact → `/contact`
+  - **[WhatsApp]** WhatsApp This Lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Hazira%2C%20Surat%2C%20Silvassa%20%26%20Vapi%20%E2%86%94%20Nagpur%2C%20Wardha%20%26%20Chandrapur.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** Mumbai / Pune ↔ Nagpur → `/logistics/corridors/pune-nagpur-chandrapur`
+  - **[Internal]** Mumbai-Kolkata / Raipur → `/logistics/corridors/mumbai-kolkata-raipur`
+  - **[Internal]** Mundra Port EXIM → `/logistics/corridors/mundra-port-exim`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Hazira%2C%20Surat%2C%20Silvassa%20%26%20Vapi%20%E2%86%94%20Nagpur%2C%20Wardha%20%26%20Chandrapur.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "Hazira, Surat, Silvassa & Vapi ↔ Nagpur, Wardha & Chandrapur industrial FTL corridor - ZAFTYS" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/corridors/visakhapatnam-paradip-port`
+- **SEO Title:** Vizag & Paradip Port Freight & Bulk FTL \| ZAFTYS
+- **Meta Description:** FTL bulk trucks, flatbeds & container trailers from Visakhapatnam (Vizag), Gangavaram & Paradip Ports to Hyderabad, Raipur, Nagpur & Kolkata.
+- **Canonical:** `https://zaftys.com/logistics/corridors/visakhapatnam-paradip-port` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`, `FAQPage`
+- **UI/UX & Layout:** 9 `<section>` bands · 4 `<article>` blocks · Interactive form/calculator (6 inputs/selects) · 3 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 19 total):**
+  - `H1`: Visakhapatnam and Paradip Port steel, mineral and EXIM freight.
+  - `H2`: Origins, destinations, and named lanes
+  - `H3`: Origins / hubs
+  - `H3`: Destinations
+  - `H3`: Primary loading points
+  - `H3`: Key highways & feeders
+  - `H3`: FTL & Part-Load (PTL) availability
+  - `H2`: Transit, dispatch, cargo, and fleet
+  - `H3`: Transit timelines
+  - `H3`: Dispatch schedule
+  - `H3`: Supported cargo
+  - `H3`: Fleet specifications
+  - `H2`: Digital dispatch and tracking
+  - `H3`: Indent Vizag & Paradip Port with ZAFTYS
+  - `H3`: Need immediate capacity on Vizag & Paradip Port?
+  - `H2`: Other lanes on this desk
+  - `H2`: Frequently asked questions
+  - `H2`: Get a Quote for Vizag & Paradip Port
+  - `H2`: Ready to indent this corridor?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** All routes & corridors → `/logistics/corridors`
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote%3A+Vizag+%26+Paradip+Port&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0ACorridor%3A+Visakhapatnam+%28Vizag%29+%26+Paradip+Port+Bulk%2C+Steel+%26+Container+Freight%0A`
+  - **[WhatsApp]** WhatsApp this lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Visakhapatnam%20(Vizag)%20%26%20Paradip%20Port%20Bulk%2C%20Steel%20%26%20Container%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact → `/contact`
+  - **[WhatsApp]** WhatsApp This Lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Visakhapatnam%20(Vizag)%20%26%20Paradip%20Port%20Bulk%2C%20Steel%20%26%20Container%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** Kalinganagar, Angul & Rourkela Steel → `/logistics/corridors/odisha-kalinganagar-angul-rourkela-steel`
+  - **[Internal]** Keonjhar, Barbil & Hospet Iron Ore → `/logistics/corridors/keonjhar-barbil-hospet-iron-ore`
+  - **[Internal]** Haldia-Surat / Mumbai → `/logistics/corridors/haldia-surat-mumbai`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Visakhapatnam%20(Vizag)%20%26%20Paradip%20Port%20Bulk%2C%20Steel%20%26%20Container%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "Visakhapatnam (Vizag) & Paradip Port Bulk, Steel & Container Freight industrial FTL corridor - ZAFTYS" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/corridors/western-maharashtra-kolhapur-sangli-solapur`
+- **SEO Title:** Kolhapur, Sangli, Solapur & Pune FTL Freight \| ZAFTYS
+- **Meta Description:** Own-fleet FTL trucks from Kolhapur, Sangli, Satara, Solapur & Pune for sugar, jaggery, turmeric, pomegranates, dairy & foundry cargo pan-India.
+- **Canonical:** `https://zaftys.com/logistics/corridors/western-maharashtra-kolhapur-sangli-solapur` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`, `FAQPage`
+- **UI/UX & Layout:** 9 `<section>` bands · 4 `<article>` blocks · Interactive form/calculator (6 inputs/selects) · 3 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 19 total):**
+  - `H1`: Kolhapur, Sangli, Solapur and Pune agri, sugar and MIDC freight.
+  - `H2`: Origins, destinations, and named lanes
+  - `H3`: Origins / hubs
+  - `H3`: Destinations
+  - `H3`: Primary loading points
+  - `H3`: Key highways & feeders
+  - `H3`: FTL & Part-Load (PTL) availability
+  - `H2`: Transit, dispatch, cargo, and fleet
+  - `H3`: Transit timelines
+  - `H3`: Dispatch schedule
+  - `H3`: Supported cargo
+  - `H3`: Fleet specifications
+  - `H2`: Digital dispatch and tracking
+  - `H3`: Indent Kolhapur, Sangli, Solapur & Pune Sugar with ZAFTYS
+  - `H3`: Need immediate capacity on Kolhapur, Sangli, Solapur & Pune Sugar?
+  - `H2`: Other lanes on this desk
+  - `H2`: Frequently asked questions
+  - `H2`: Get a Quote for Kolhapur, Sangli, Solapur & Pune Sugar
+  - `H2`: Ready to indent this corridor?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** All routes & corridors → `/logistics/corridors`
+  - **[Email]** Request corridor quote → `mailto:info@zaftys.com?subject=Corridor+freight+quote%3A+Kolhapur%2C+Sangli%2C+Solapur+%26+Pune+Sugar&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+on+a+corridor+lane.%0A%0ACorridor+%2F+page%3A%0AFrom%3A%0ATo%3A%0ACargo+%2F+vehicle+class%3A%0AWeight+%2F+trips%3A%0AWindow%3A%0A%0ACorridor%3A+Western+Maharashtra+Sugar%2C+Turmeric%2C+Pomegranate%2C+Dairy+%26+Foundry+Freight%0A`
+  - **[WhatsApp]** WhatsApp this lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Western%20Maharashtra%20Sugar%2C%20Turmeric%2C%20Pomegranate%2C%20Dairy%20%26%20Foundry%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact → `/contact`
+  - **[WhatsApp]** WhatsApp This Lane → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Western%20Maharashtra%20Sugar%2C%20Turmeric%2C%20Pomegranate%2C%20Dairy%20%26%20Foundry%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Post Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** Nashik, Lasalgaon & Jalgaon Agri → `/logistics/corridors/nashik-lasalgaon-onion-grapes`
+  - **[Internal]** Mumbai / Pune ↔ Nagpur → `/logistics/corridors/pune-nagpur-chandrapur`
+  - **[Internal]** Bellary ↔ Mumbai → `/logistics/corridors/bellary-mumbai`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20on%20Western%20Maharashtra%20Sugar%2C%20Turmeric%2C%20Pomegranate%2C%20Dairy%20%26%20Foundry%20Freight.%0A%0AFrom%3A%0ATo%3A%0ACargo%3A%0AVehicle%20class%3A%0AWindow%3A%0A`
+  - **[Internal]** Contact form → `/contact`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-services-wv7Qu_YZ.webp` (`1920×1080`) — *Alt:* "Western Maharashtra Sugar, Turmeric, Pomegranate, Dairy & Foundry Freight industrial FTL corridor - ZAFTYS" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/logistics/dedicated-fleet`
+- **SEO Title:** Dedicated Fleet India \| Assigned Trucks \| ZAFTYS
+- **Meta Description:** Dedicated fleet programs in India: trucks and drivers assigned to your corridors with fixed body classes, plant-window dispatch, and labeled overflow.
+- **Canonical:** `https://zaftys.com/logistics/dedicated-fleet` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`
+- **UI/UX & Layout:** 3 `<section>` bands · 7 `<article>` blocks
+- **Headings (Exact DOM Order — 7 total):**
+  - `H1`: Your trucks. Your corridors. Your season or year.
+  - `H2`: Who this is for
+  - `H2`: What you get
+  - `H2`: How we run it
+  - `H2`: Body classes for this service
+  - `H2`: Related services
+  - `H2`: Ready to move this freight?
+- **CTAs, Links & Interactive Buttons (13 unique in `<main>`):**
+  - **[Email]** Discuss Your Contract Requirement → `mailto:info@zaftys.com?subject=Contract+logistics+inquiry&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+to+discuss+a+contract+logistics+requirement.%0A%0ACompany%3A%0ACorridor+%2F+lanes%3A%0AVolume%3A%0ATimeline%3A%0A%0A`
+  - **[Internal]** All logistics → `/logistics`
+  - **[Internal]** See Our Fleet → `/fleet`
+  - **[Internal]** See full fleet catalog → `/fleet`
+  - **[Internal]** LCV Assigned regional / feeder → `/fleet#lcv`
+  - **[Internal]** Container Sealed plant - DC program → `/fleet#container`
+  - **[Internal]** Trailer / flatbed Heavy industrial lanes → `/fleet#trailer`
+  - **[Internal]** Bulker Powder cement / fly ash → `/fleet#bulker`
+  - **[Internal]** Tanker Liquids · quoted per cargo → `/fleet#tanker`
+  - **[Internal]** Contract Logistics → `/logistics/contract-logistics`
+  - **[Internal]** 3PL Transportation → `/logistics/3pl-transportation`
+  - **[Internal]** Our Fleet → `/fleet`
+  - **[Internal]** Fleet Management → `/zaftys-tms/fleet-management`
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/blog/spot-market-vs-dedicated-fleet-india.jpg` (`1920×1080`) — *Alt:* "Dedicated fleet trucks assigned to a recurring freight program" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+
+#### `/logistics/industrial-freight`
+- **SEO Title:** Industrial Freight India \| Steel & Cement \| ZAFTYS
+- **Meta Description:** Industrial FTL for steel, cement, mining, and project cargo in India. Right body class, plant windows, weighbridge awareness. Talk to the desk.
+- **Canonical:** `https://zaftys.com/logistics/industrial-freight` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`, `Service`
+- **UI/UX & Layout:** 3 `<section>` bands · 7 `<article>` blocks
+- **Headings (Exact DOM Order — 7 total):**
+  - `H1`: Steel, cement, mining, and project cargo - built for plant windows and axle reality.
+  - `H2`: Who this is for
+  - `H2`: What you get
+  - `H2`: How we run it
+  - `H2`: Body classes for this service
+  - `H2`: Related services
+  - `H2`: Ready to move this freight?
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Email]** Request Transportation → `mailto:info@zaftys.com?subject=Freight+quote+request&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+to+request+transportation+capacity.%0A%0AFrom%3A%0ATo%3A%0ALoad+type%3A%0ATimeline%3A%0A%0A`
+  - **[WhatsApp]** Chat on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Internal]** All logistics → `/logistics`
+  - **[Internal]** Industries we serve → `/industries`
+  - **[Internal]** See full fleet catalog → `/fleet`
+  - **[Internal]** Flatbed trailer Coils, plates, long steel → `/fleet#trailer`
+  - **[Internal]** Open / high-side Bagged cement, TMT, coal → `/fleet#open_truck`
+  - **[Internal]** Tipper Ore, sand, aggregates → `/fleet#tipper`
+  - **[Internal]** Bulker Cement / fly ash powder → `/fleet#bulker`
+  - **[Internal]** ODC / low bed Machinery · permits → `/fleet#odc`
+  - **[Internal]** Container Transportation → `/logistics/container-transportation`
+  - **[Internal]** Contract Logistics → `/logistics/contract-logistics`
+  - **[Internal]** Industries → `/industries`
+  - **[Internal]** Our Fleet → `/fleet`
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/blog/steel-coil-transport-basics.jpg` (`1920×1080`) — *Alt:* "Steel coil and industrial freight loaded for plant movement" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+
+---
+
+### 04. Network & TranZfort Marketplace (4 pages)
+
+#### `/network`
+- **SEO Title:** Transportation Network India \| Own Fleet & Partners \| ZAFTYS
+- **Meta Description:** Owned fleet first, verified partner overflow, and 0%-commission TranZfort matching. Download the TranZfort app on Google Play.
+- **Canonical:** `https://zaftys.com/network` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`
+- **UI/UX & Layout:** 7 `<section>` bands · 13 `<article>` blocks
+- **Headings (Exact DOM Order — 24 total):**
+  - `H1`: ZAFTYS operates. TranZfort connects.
+  - `H2`: One commercial relationship. Two labeled sources.
+  - `H3`: Own fleet
+  - `H3`: Network overflow
+  - `H3`: TranZfort marketplace
+  - `H3`: TMS when we contract
+  - `H2`: Marketplace, partners, and capacity sourcing
+  - `H3`: TranZfort
+  - `H3`: Transporter network
+  - `H3`: Truck capacity
+  - `H2`: We never silently mix the two
+  - `H3`: Own fleet
+  - `H3`: Network fleet
+  - `H3`: TranZfort listing
+  - `H2`: Shippers who need trucks. Partners who need loads.
+  - `H3`: Shippers and manufacturers
+  - `H3`: Fleet owners and transporters
+  - `H3`: Procurement and logistics heads
+  - `H2`: Network sits next to Logistics and TMS
+  - `H3`: Our Fleet
+  - `H3`: ZAFTYS TMS
+  - `H3`: Logistics services
+  - `H3`: Become a Partner
+  - `H2`: Need more capacity on your lane?
+- **CTAs, Links & Interactive Buttons (11 unique in `<main>`):**
+  - **[Internal]** Explore TranZfort → `/network/tranzfort`
+  - **[Internal]** Become a Partner → `/partner`
+  - **[External]** Download TranZfort Free → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** Transporter network → `/network/transporter-network`
+  - **[Internal]** Partner registration → `/partner`
+  - **[Internal]** Source truck capacity → `/network/truck-capacity`
+  - **[Internal]** Our Fleet → `/fleet`
+  - **[Internal]** Our Fleet Own vs Network body classes Open → `/fleet`
+  - **[Internal]** ZAFTYS TMS Dispatch on contracted trips Open → `/zaftys-tms`
+  - **[Internal]** Logistics services 3PL and contract transportation Open → `/logistics`
+  - **[Internal]** Become a Partner Register as a transport partner Open → `/partner`
+- **Images & Media (4 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-network-DzrcIbij.webp` (`1920×1080`) — *Alt:* "ZAFTYS transportation network and TranZfort marketplace" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+  - **`<img>`** `/images/tranzfort/browse.jpg` (`1280×853`) — *Alt:* "TranZfort app browse marketplace screen" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/tms/2026-fleet-hub.webp` (`1280×853`) — *Alt:* "ZAFTYS network view for partner capacity context" — *Why:* Real product proof screenshot of Fleet/Network capacity and integration context.
+  - **`<img>`** `/images/services/trucks/side-wall-trailer.png` (`1280×853`) — *Alt:* "ZAFTYS company side wall trailer used on industrial corridors" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+
+#### `/network/transporter-network`
+- **SEO Title:** Transporter Network India \| Verified Carriers \| ZAFTYS
+- **Meta Description:** Verified transporter network across India: RC, insurance, and onboarding checks with labeled network overflow never blended with owned fleet.
+- **Canonical:** `https://zaftys.com/network/transporter-network` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`
+- **UI/UX & Layout:** 9 `<section>` bands · 13 `<article>` blocks
+- **Headings (Exact DOM Order — 26 total):**
+  - `H1`: Verified carriers when your lane needs more trucks.
+  - `H2`: Surge capacity without anonymous vendor chaos
+  - `H3`: Unverified allotment
+  - `H3`: Blended storytelling
+  - `H3`: No desk after allotment
+  - `H2`: Verified partners coordinated by ZAFTYS
+  - `H3`: Verified onboarding
+  - `H3`: Corridor matching
+  - `H3`: ZAFTYS coordination
+  - `H3`: Labeled network capacity
+  - `H3`: Free Driver Hiring integration
+  - `H3`: TranZfort access
+  - `H3`: TMS on contracted trips
+  - `H2`: Network capacity next to the operational spine
+  - `H2`: Shippers needing overflow. Partners needing loads.
+  - `H3`: Shippers and manufacturers
+  - `H3`: Fleet owners
+  - `H3`: Logistics heads
+  - `H2`: Network partners feed TranZfort and contracted TMS trips
+  - `H2`: Available as labeled network capacity
+  - `H2`: Continue in the Network
+  - `H3`: TranZfort
+  - `H3`: Truck capacity
+  - `H3`: Our Fleet
+  - `H3`: Network hub
+  - `H2`: Join as a partner, or source verified overflow
+- **CTAs, Links & Interactive Buttons (8 unique in `<main>`):**
+  - **[Internal]** Register as a partner → `/partner`
+  - **[Internal]** Explore TranZfort → `/network/tranzfort`
+  - **[Internal]** Become a Partner → `/partner`
+  - **[Internal]** TranZfort Marketplace · live Open → `/network/tranzfort`
+  - **[Internal]** Truck capacity Own plus network sourcing Open → `/network/truck-capacity`
+  - **[Internal]** Our Fleet Company body classes Open → `/fleet`
+  - **[Internal]** Network hub How capacity is organized Open → `/network`
+  - **[Internal]** Back to Network → `/network`
+- **Images & Media (3 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-technology-Bo6MqMNt.webp` (`1920×1080`) — *Alt:* "ZAFTYS verified partner network capacity" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+  - **`<img>`** `/images/tms/2026-fleet-hub.webp` (`1280×853`) — *Alt:* "ZAFTYS TMS network view for partner capacity" — *Why:* Real product proof screenshot of Fleet/Network capacity and integration context.
+  - **`<img>`** `/images/tranzfort/join.jpg` (`1280×853`) — *Alt:* "TranZfort app join and register screen for partners" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+
+#### `/network/tranzfort`
+- **SEO Title:** TranZfort: 0% Load Board & Free Driver Hiring \| ZAFTYS
+- **Meta Description:** Free India load board & driver hiring app: 0% commission, 20 free loads/day, 10s Driver Card (no truck needed), private DL check & 1-push TMS bridge.
+- **Canonical:** `https://zaftys.com/network/tranzfort` | **OG Locale:** `en_IN` | **OG Image:** `/images/og/tranzfort.png`
+- **Schema `@type`s:** `Organization`, `MobileApplication`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 10 `<section>` bands · 1 data table(s)
+- **Headings (Exact DOM Order — 30 total):**
+  - `H1`: 0% Commission Truck Loads & Free Commercial Driver Hiring.
+  - `H2`: How does free truck driver hiring work on TranZfort?
+  - `H3`: No truck? Still earn. Apply in 1 tap.
+  - `H3`: Post from ZAFTYS TMS (live) or TranZfort App (v2.2).
+  - `H3`: Verified fleet posts (< 45s)
+  - `H3`: Driver applies in 1 tap
+  - `H3`: Screen DL, call & decide
+  - `H3`: 1-click + Add to TMS Fleet
+  - `H2`: Lightweight Logistics AI Designed for 4 GB+ Android Phones
+  - `H2`: Post, Chat, Match & Book Without Calling Five Brokers
+  - `H2`: One Free Network for Loads, Return Trips & Drivers
+  - `H3`: 0.00% Commission Forever
+  - `H3`: 20 Free Loads / Day (2–30d)
+  - `H3`: 100% Free Driver Hiring
+  - `H3`: In-App Chat + Load Cards
+  - `H3`: 1-Push TMS Super Loads
+  - `H3`: Verified KYC/RC & Scam Shield
+  - `H2`: Built for Every Side of the Road
+  - `H3`: Shippers & Suppliers
+  - `H3`: Fleet Owners & Truckers
+  - `H3`: Commercial Drivers
+  - `H2`: Calling Five Brokers on WhatsApp vs. TranZfort
+  - `H2`: TranZfort & Driver Hiring FAQ
+  - `H3`: Is TranZfort really 0% commission with no hidden memberships?
+  - `H3`: How does free truck driver hiring work on TranZfort?
+  - `H3`: Is a driver's Driving Licence photo visible publicly?
+  - `H3`: Which truck classes can drivers apply for?
+  - `H3`: How does TranZfort connect to ZAFTYS TMS?
+  - `H3`: Does TranZfort support Hindi and affordable Android phones?
+  - `H2`: Post a load, find a return trip, or hire drivers free.
+- **CTAs, Links & Interactive Buttons (5 unique in `<main>`):**
+  - **[External]** Download TranZfort Free → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[WhatsApp]** Post a Load → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20want%20to%20post%20a%20load%20on%20TranZfort.%0A%0AFrom%3A%0ATo%3A%0ATruck%20type%3A%0ATimeline%3A%0A`
+  - **[Internal]** Open Hiring Desk (TMS) → `/login`
+  - **[Internal]** Explore 3-Tier NAN-C Architecture → `/nan-c`
+  - **[Internal]** Explore ZAFTYS TMS ($0 Solo) → `/pricing`
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-network-DzrcIbij.webp` (`1920×1080`) — *Alt:* "TranZfort freight marketplace: post a load or find a truck" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/network/truck-capacity`
+- **SEO Title:** Truck Capacity Sourcing India \| Own & Network \| ZAFTYS
+- **Meta Description:** Source owned or verified partner truck capacity in India through ZAFTYS. Own fleet first, labeled network overflow, one desk, GST on contracted trips.
+- **Canonical:** `https://zaftys.com/network/truck-capacity` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`
+- **UI/UX & Layout:** 9 `<section>` bands · 12 `<article>` blocks
+- **Headings (Exact DOM Order — 25 total):**
+  - `H1`: Source capacity from fleet and network in one relationship.
+  - `H2`: Plant windows do not wait for a perfect owned-fleet day
+  - `H3`: Owned fleet alone is not enough
+  - `H3`: Marketplace without an operator
+  - `H3`: Mixed messaging
+  - `H2`: Capacity sourcing with Own vs Network clarity
+  - `H3`: Owned fleet first
+  - `H3`: Network overflow
+  - `H3`: One desk
+  - `H3`: TranZfort for discovery
+  - `H3`: TMS on contracted trips
+  - `H3`: GST when we contract
+  - `H2`: Fleet assets and marketplace discovery
+  - `H2`: Teams that book trucks, not slides
+  - `H3`: Shippers and plant logistics
+  - `H3`: Procurement
+  - `H3`: Operations managers
+  - `H2`: Fleet page for body class. Network for overflow. TMS for contracted trips.
+  - `H2`: Available through ZAFTYS logistics and TranZfort
+  - `H2`: Continue in the Network
+  - `H3`: Our Fleet
+  - `H3`: TranZfort
+  - `H3`: Transporter network
+  - `H3`: Logistics services
+  - `H2`: Tell us the corridor and the body class
+- **CTAs, Links & Interactive Buttons (7 unique in `<main>`):**
+  - **[Email]** Request transportation → `mailto:info@zaftys.com?subject=Truck+capacity+sourcing+inquiry&body=Hi+ZAFTYS%2C%0A%0AI+need+truck+capacity.%0A%0ACompany%3A%0AFrom%3A%0ATo%3A%0AVehicle+class%3A%0AVolume+%2F+timeline%3A%0A%0A`
+  - **[Internal]** Explore TranZfort → `/network/tranzfort`
+  - **[Internal]** Our Fleet → `/fleet`
+  - **[Internal]** Our Fleet Own vs Network body classes Open → `/fleet`
+  - **[Internal]** TranZfort Marketplace · live Open → `/network/tranzfort`
+  - **[Internal]** Transporter network Verified partners Open → `/network/transporter-network`
+  - **[Internal]** Logistics services 3PL and contract transportation Open → `/logistics`
+- **Images & Media (3 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-technology-Bo6MqMNt.webp` (`1920×1080`) — *Alt:* "ZAFTYS truck capacity from owned fleet and network partners" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+  - **`<img>`** `/images/services/trucks/side-wall-trailer.png` (`1280×853`) — *Alt:* "ZAFTYS owned side wall trailer for industrial freight" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/tranzfort/search.jpg` (`1280×853`) — *Alt:* "TranZfort app search loads screen" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+
+---
+
+### 05. Logistics Intelligence (4 pages)
+
+#### `/intelligence`
+- **SEO Title:** Logistics Intelligence \| Analytics & Market Reports \| ZAFTYS
+- **Meta Description:** Operations analytics, rate context, and institutional reports on Indian freight we actually run.
+- **Canonical:** `https://zaftys.com/intelligence` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`
+- **UI/UX & Layout:** 7 `<section>` bands · 15 `<article>` blocks
+- **Headings (Exact DOM Order — 19 total):**
+  - `H1`: Decisions from the trips you actually run.
+  - `H2`: A decision layer for industrial freight desks
+  - `H3`: Operations analytics
+  - `H3`: Lane and rate context
+  - `H3`: Market research
+  - `H3`: Desk AI (research)
+  - `H2`: Built for people who own the lane, not a slide deck
+  - `H3`: Shippers and manufacturers
+  - `H3`: Fleet and 3PL operators
+  - `H3`: Procurement and logistics heads
+  - `H2`: What Logistics Intelligence includes
+  - `H3`: Operations Analytics
+  - `H3`: Exception and control views
+  - `H3`: Freight Rate Intelligence
+  - `H3`: Market Intelligence
+  - `H3`: Supply Chain AI
+  - `H2`: Intelligence is only as good as the trip record
+  - `H2`: Available. Beta. Research. Say it on the page.
+  - `H2`: Put your corridors on a decision layer that matches the desk
+- **CTAs, Links & Interactive Buttons (10 unique in `<main>`):**
+  - **[Email]** Explore logistics intelligence → `mailto:info@zaftys.com?subject=Logistics+intelligence+inquiry&body=Hi+ZAFTYS%2C%0A%0AI+want+to+explore+Logistics+Intelligence.%0A%0ACompany%3A%0ARole%3A%0ACorridors+%2F+use+case%3A%0AModules+of+interest+%28Analytics+%2F+Rates+%2F+Reports+%2F+AI%29%3A%0A%0A`
+  - **[Internal]** Browse market reports → `/reports`
+  - **[Internal]** Explore ZAFTYS Analytics → `/intelligence/analytics`
+  - **[Internal]** See tracking and TMS → `/zaftys-tms/tracking`
+  - **[Internal]** Open ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Freight rate intelligence → `/intelligence/freight-rates`
+  - **[Internal]** Market intelligence page → `/intelligence/market-intelligence`
+  - **[Internal]** Read the Supply Chain AI article → `/nan-c`
+  - **[Internal]** See ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Logistics services → `/logistics`
+- **Images & Media (7 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-technology-Bo6MqMNt.webp` (`1920×1080`) — *Alt:* "ZAFTYS logistics intelligence on TMS operational data" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+  - **`<img>`** `/images/tms/2026-command-center.webp` (`1280×853`) — *Alt:* "ZAFTYS TMS Command Center with operational KPIs" — *Why:* Real product proof screenshot of ZAFTYS TMS Command Center KPIs and live exception queue.
+  - **`<img>`** `/images/tms/2026-shipments-lifecycle.webp` (`1280×853`) — *Alt:* "ZAFTYS TMS Shipments screen with live load status" — *Why:* Real product proof screenshot showing live multi-stage trip status tracking.
+  - **`<img>`** `/images/intelligence/freight-rate-intelligence.webp` (`1280×853`) — *Alt:* "ZAFTYS Freight Rate Intelligence dashboard with lane rates, trends, and alerts" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/reports/global-logistics-market-2027-2036-preview.png` (`1280×853`) — *Alt:* "ZAFTYS Analytics market report cover preview" — *Why:* Report cover / preview graphic building institutional research credibility.
+  - **`<img>`** `/images/intelligence/ai-02-processing.webp` (`1280×853`) — *Alt:* "ZAFTYS Supply Chain AI processing: exception narrative, lane questions, vehicle fit, and risk" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/tms/2026-live-map.webp` (`1280×853`) — *Alt:* "ZAFTYS TMS live map for active contracted moves" — *Why:* Real product proof screenshot of live GPS tracking map for contracted trips.
+
+#### `/intelligence/analytics`
+- **SEO Title:** Freight & Fleet Operations Analytics India \| ZAFTYS
+- **Meta Description:** Operations analytics for India corridors from live ZAFTYS trips: lane reliability, own vs network performance, cost records, and ePOD close-out.
+- **Canonical:** `https://zaftys.com/intelligence/analytics` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`
+- **UI/UX & Layout:** 9 `<section>` bands · 12 `<article>` blocks
+- **Headings (Exact DOM Order — 25 total):**
+  - `H1`: Operations analytics from trips you can defend.
+  - `H2`: Status lives in chats. Decisions need trip truth.
+  - `H3`: Scattered exception signal
+  - `H3`: Blended fleet storytelling
+  - `H3`: Cost without the trip
+  - `H2`: Analytics built on trips ZAFTYS executes
+  - `H3`: Lane and corridor performance
+  - `H3`: Owned fleet vs network score
+  - `H3`: Cost against trip records
+  - `H3`: Exception and close-out views
+  - `H3`: Shipper and operator lenses
+  - `H3`: Command Center continuity
+  - `H2`: Command Center and Shipments as the source
+  - `H2`: People who own the lane outcome
+  - `H3`: Shippers and manufacturers
+  - `H3`: Fleet and 3PL operators
+  - `H3`: Logistics and plant leads
+  - `H2`: Analytics only holds if the trip record is complete
+  - `H2`: Available for operations ZAFTYS runs and customer TMS programs
+  - `H2`: Continue in Logistics Intelligence
+  - `H3`: Freight Rate Intelligence
+  - `H3`: Market Intelligence
+  - `H3`: Supply Chain AI
+  - `H3`: Intelligence hub
+  - `H2`: Put your corridors on analytics the desk already trusts
+- **CTAs, Links & Interactive Buttons (8 unique in `<main>`):**
+  - **[Email]** Explore ZAFTYS Analytics → `mailto:info@zaftys.com?subject=ZAFTYS+Analytics+inquiry&body=Hi+ZAFTYS%2C%0A%0AI+want+to+explore+ZAFTYS+Analytics.%0A%0ACompany%3A%0ARole%3A%0ACorridors+%2F+use+case%3A%0A%0A`
+  - **[Internal]** See ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Open ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Freight Rate Intelligence Lane rate context · Beta Open → `/intelligence/freight-rates`
+  - **[Internal]** Market Intelligence Institutional reports · Available Open → `/intelligence/market-intelligence`
+  - **[Internal]** Supply Chain AI Desk AI roadmap · Research Open → `/nan-c`
+  - **[Internal]** Intelligence hub All modules overview Open → `/intelligence`
+  - **[Internal]** Back to Intelligence → `/intelligence`
+- **Images & Media (3 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-technology-Bo6MqMNt.webp` (`1920×1080`) — *Alt:* "ZAFTYS Analytics on TMS operational data" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+  - **`<img>`** `/images/tms/2026-command-center.webp` (`1280×853`) — *Alt:* "ZAFTYS TMS Command Center with operational KPIs" — *Why:* Real product proof screenshot of ZAFTYS TMS Command Center KPIs and live exception queue.
+  - **`<img>`** `/images/tms/2026-shipments-lifecycle.webp` (`1280×853`) — *Alt:* "ZAFTYS TMS Shipments screen with live load status" — *Why:* Real product proof screenshot showing live multi-stage trip status tracking.
+
+#### `/intelligence/freight-rates`
+- **SEO Title:** Freight Rate Intelligence India \| Lane Context \| ZAFTYS
+- **Meta Description:** Lane-level freight rate context from ZAFTYS for India corridors you run. Beta product linked to trip and desk records. Not a published national spot index.
+- **Canonical:** `https://zaftys.com/intelligence/freight-rates` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`
+- **UI/UX & Layout:** 9 `<section>` bands · 12 `<article>` blocks
+- **Headings (Exact DOM Order — 25 total):**
+  - `H1`: Lane rate context you can take to a plant meeting.
+  - `H2`: Generic indexes do not survive a plant negotiation
+  - `H3`: National averages without your lane
+  - `H3`: Contract renewals on gut feel
+  - `H3`: Silent product limits
+  - `H2`: Beta corridor context, labeled limits
+  - `H3`: Corridor movement over time
+  - `H3`: Contract vs spot framing
+  - `H3`: Filters the desk actually uses
+  - `H3`: Alerts on thresholds you set
+  - `H3`: Operational linkage
+  - `H3`: Honest Beta boundary
+  - `H2`: Freight Rate Intelligence dashboard
+  - `H2`: Procurement and ops leads on active corridors
+  - `H3`: Procurement and logistics heads
+  - `H3`: Shipper control towers
+  - `H3`: Fleet commercial teams
+  - `H2`: Rate context follows the trip and the desk
+  - `H2`: Labeled Beta until full product release
+  - `H2`: Continue in Logistics Intelligence
+  - `H3`: ZAFTYS Analytics
+  - `H3`: Market Intelligence
+  - `H3`: Supply Chain AI
+  - `H3`: Intelligence hub
+  - `H2`: Get early access on the corridors you actually run
+- **CTAs, Links & Interactive Buttons (8 unique in `<main>`):**
+  - **[Email]** Request rate intelligence access → `mailto:info@zaftys.com?subject=Freight+Rate+Intelligence+early+access&body=Hi+ZAFTYS%2C%0A%0AI+want+early+access+to+Freight+Rate+Intelligence.%0A%0ACompany%3A%0ARole%3A%0ACorridors+of+interest%3A%0AVehicle+classes%3A%0A%0A`
+  - **[Internal]** See Analytics → `/intelligence/analytics`
+  - **[Internal]** See ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** ZAFTYS Analytics Operations KPIs · Available Open → `/intelligence/analytics`
+  - **[Internal]** Market Intelligence Institutional reports · Available Open → `/intelligence/market-intelligence`
+  - **[Internal]** Supply Chain AI Desk AI roadmap · Research Open → `/nan-c`
+  - **[Internal]** Intelligence hub All modules overview Open → `/intelligence`
+  - **[Internal]** Back to Intelligence → `/intelligence`
+- **Images & Media (2 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-technology-Bo6MqMNt.webp` (`1920×1080`) — *Alt:* "ZAFTYS Freight Rate Intelligence dashboard" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+  - **`<img>`** `/images/intelligence/freight-rate-intelligence.webp` (`1280×853`) — *Alt:* "ZAFTYS Freight Rate Intelligence dashboard with lane rates, trends, and alerts" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+
+#### `/intelligence/market-intelligence`
+- **SEO Title:** Logistics Market Intelligence Reports India \| ZAFTYS
+- **Meta Description:** Institutional logistics market reports and digital freight matching research from ZAFTYS Analytics. Preview online or unlock PDFs with work email.
+- **Canonical:** `https://zaftys.com/intelligence/market-intelligence` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`
+- **UI/UX & Layout:** 9 `<section>` bands · 12 `<article>` blocks
+- **Headings (Exact DOM Order — 25 total):**
+  - `H1`: Research on how freight markets move.
+  - `H2`: Ops teams need market framing, not SEO summaries
+  - `H3`: Thin market content
+  - `H3`: Reports disconnected from the desk
+  - `H3`: No clear unlock path
+  - `H2`: Institutional reports plus ops-informed framing
+  - `H3`: Institutional market reports
+  - `H3`: Ops-informed language
+  - `H3`: Gated full PDF
+  - `H3`: Blog deep research
+  - `H3`: Clear product boundary
+  - `H3`: Desk follow-up
+  - `H2`: Market report preview and gated PDF
+  - `H2`: Leaders preparing market and corridor conversations
+  - `H3`: Logistics and supply chain heads
+  - `H3`: Strategy and commercial teams
+  - `H3`: Operators evaluating ZAFTYS
+  - `H2`: Research sits beside operations, not inside them
+  - `H2`: Available now through reports and this module page
+  - `H2`: Continue in Logistics Intelligence
+  - `H3`: View reports
+  - `H3`: ZAFTYS Analytics
+  - `H3`: Freight Rate Intelligence
+  - `H3`: Intelligence hub
+  - `H2`: Open the reports, then talk corridors if you need to
+- **CTAs, Links & Interactive Buttons (7 unique in `<main>`):**
+  - **[Internal]** Browse market reports → `/reports`
+  - **[Internal]** Intelligence hub → `/intelligence`
+  - **[Internal]** View reports Full report library Open → `/reports`
+  - **[Internal]** ZAFTYS Analytics Operations KPIs · Available Open → `/intelligence/analytics`
+  - **[Internal]** Freight Rate Intelligence Lane rate context · Beta Open → `/intelligence/freight-rates`
+  - **[Internal]** Intelligence hub All modules overview Open → `/intelligence`
+  - **[Internal]** Back to Intelligence → `/intelligence`
+- **Images & Media (2 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-technology-Bo6MqMNt.webp` (`1920×1080`) — *Alt:* "ZAFTYS market intelligence report preview" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+  - **`<img>`** `/images/reports/global-logistics-market-2027-2036-preview.png` (`1280×853`) — *Alt:* "ZAFTYS Analytics market report cover preview" — *Why:* Report cover / preview graphic building institutional research credibility.
+
+---
+
+### 06. Industries (9 pages)
+
+#### `/industries`
+- **SEO Title:** Industries We Serve \| Cement, Steel, Mining & More \| ZAFTYS
+- **Meta Description:** Vertical desks for plant windows, axle reality, and body classes in India. Quote by industry.
+- **Canonical:** `https://zaftys.com/industries` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `BreadcrumbList`
+- **UI/UX & Layout:** 7 `<section>` bands
+- **Headings (Exact DOM Order — 7 total):**
+  - `H1`: Plant windows. Axle reality. Industry desks.
+  - `H2`: Cement & Construction
+  - `H2`: Port & Container Road
+  - `H2`: Mining Products
+  - `H2`: Steel & Metals
+  - `H2`: All industries
+  - `H2`: Get a quote for your vertical
+- **CTAs, Links & Interactive Buttons (17 unique in `<main>`):**
+  - **[Email]** Discuss Your Industry Needs → `mailto:info@zaftys.com?subject=Industry+logistics+inquiry&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+to+discuss+logistics+for+our+industry+vertical.%0A%0AIndustry%3A%0ACorridor+%2F+volume%3A%0A%0A`
+  - **[Internal]** Transportation → `/logistics`
+  - **[Internal]** Plant windows · bulker & tipper → `/industries/cement`
+  - **[Internal]** Port ↔ city · sealed road legs → `/industries/container-transport`
+  - **[Internal]** All mining products · tipper programs → `/industries/coal-mining`
+  - **[Internal]** Coil-ready trailers · mill timing → `/industries/steel-metals`
+  - **[Internal]** Cement & Construction Plant windows · bulker & tipper → `/industries/cement`
+  - **[Internal]** Port & Container Road Port ↔ city · sealed road legs → `/industries/container-transport`
+  - **[Internal]** Mining Products All mining products · tipper programs → `/industries/coal-mining`
+  - **[Internal]** Steel & Metals Coil-ready trailers · mill timing → `/industries/steel-metals`
+  - **[Internal]** Chemicals Tanker discipline · papers first → `/industries/chemicals`
+  - **[Internal]** Manufacturing Shift gates · line-linked FTL → `/industries/manufacturing`
+  - **[Internal]** FMCG OTIF · factory-to-DC lanes → `/industries/fmcg`
+  - **[Internal]** Industrial Logistics One desk · mixed plant freight → `/industries/industrial-logistics`
+  - **[Internal]** Transportation services → `/logistics`
+  - **[Internal]** Own + Network Fleet → `/fleet`
+  - **[WhatsApp]** Chat on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+- **Images & Media (9 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-industries-lRe1L62G.webp` (`1920×1080`) — *Alt:* "Industrial freight desks - cement, port - city containers, mining, steel, and plant distribution" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+  - **`<img>`** `/images/marketing/industry-cement.webp` (`unspecified`) — *Alt:* "Cement & Construction logistics by ZAFTYS" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/marketing/industry-container.webp` (`unspecified`) — *Alt:* "Port & Container Road logistics by ZAFTYS" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/marketing/industry-coal-mining.webp` (`unspecified`) — *Alt:* "Mining Products logistics by ZAFTYS" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/marketing/industry-steel-metals.webp` (`unspecified`) — *Alt:* "Steel & Metals logistics by ZAFTYS" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/marketing/industry-chemicals.webp` (`unspecified`) — *Alt:* "(empty alt)" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/marketing/industry-manufacturing.webp` (`unspecified`) — *Alt:* "(empty alt)" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/marketing/industry-fmcg.webp` (`unspecified`) — *Alt:* "(empty alt)" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/marketing/industry-industrial-logistics.webp` (`unspecified`) — *Alt:* "(empty alt)" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+
+#### `/industries/cement`
+- **SEO Title:** Cement Logistics India \| Bulker & Tipper \| ZAFTYS
+- **Meta Description:** Bagged and bulk cement, clinker, fly ash, and aggregates. Plant-window dispatch, tipper and bulker classes, own fleet first with labeled network overflow.
+- **Canonical:** `https://zaftys.com/industries/cement` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `BreadcrumbList`, `FAQPage`
+- **UI/UX & Layout:** 8 `<section>` bands · 1 `<aside>` rail/callout block(s) · Interactive form/calculator (6 inputs/selects) · 4 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 9 total):**
+  - `H1`: Cement logistics: bulker, tipper, and plant windows.
+  - `H2`: Products we haul
+  - `H2`: What goes wrong
+  - `H2`: How we run it
+  - `H2`: Corridors
+  - `H2`: Equipment
+  - `H2`: Top Cement & Construction corridors & loading belts
+  - `H2`: FAQ
+  - `H2`: Get a Quote for Cement & Construction Freight
+- **CTAs, Links & Interactive Buttons (25 unique in `<main>`):**
+  - **[Internal]** All industries → `/industries`
+  - **[Email]** Get a Quote → `mailto:info@zaftys.com?subject=Cement+%26+Construction+logistics+quote&body=Hi+ZAFTYS%2C+I+need+a+quote+for+cement+%2F+construction+freight.%0A%0APlant+%2F+origin%3A%0ADestination%3A%0ACargo+%28bagged+%2F+bulk+%2F+clinker+%2F+fly+ash+%2F+aggregates%29%3A%0AVolume+%2F+trips+per+week%3A%0A%0A%0A`
+  - **[Internal]** Transportation → `/logistics`
+  - **[Internal]** Industrial freight → `/logistics/industrial-freight`
+  - **[Internal]** Fleet → `/fleet`
+  - **[Internal]** All 22 corridors → `/logistics/corridors`
+  - **[Internal]** View all 22 corridors → `/logistics/corridors`
+  - **[Internal]** Chandrapur, Wani & Korba Coal Central & South Coal Belt · Own Fleet → `/logistics/corridors/chandrapur-wani-korba-coal-belt`
+  - **[Internal]** Raipur / Durg ↔ Nagpur Chhattisgarh ↔ Vidarbha · Own Fleet → `/logistics/corridors/raipur-durg-nagpur-chandrapur`
+  - **[Internal]** Mumbai / Pune ↔ Nagpur Own Fleet · Up & Down → `/logistics/corridors/pune-nagpur-chandrapur`
+  - **[Internal]** Morbi, Rajkot & Ahmedabad Gujarat High-Volume FTL & PTL Hub → `/logistics/corridors/ahmedabad-morbi-rajkot-tiles-auto`
+  - **[Internal]** Plant loading windows → `/blog/cement-plant-loading-windows`
+  - **[Internal]** Axle load and GVW limits → `/blog/india-axle-load-gvw-limits-heavy-freight`
+  - **[Internal]** Plant detention and TAT → `/blog/plant-detention-tat-yard-gate-india`
+  - **[Internal]** ePOD and e-Way Bill billing → `/blog/epod-fastag-eway-bill-billing-india`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20for%20cement%20%2F%20construction%20freight.%0A%0APlant%20%2F%20origin%3A%0ADestination%3A%0ACargo%20(bagged%20%2F%20bulk%20%2F%20clinker%20%2F%20fly%20ash%20%2F%20aggregates)%3A%0AVolume%20%2F%20trips%20per%20week%3A%0A`
+  - **[Email]** Email the desk → `mailto:info@zaftys.com?subject=Cement+%26+Construction+logistics+quote&body=Hi+ZAFTYS%2C+I+need+a+quote+for+cement+%2F+construction+freight.%0A%0APlant+%2F+origin%3A%0ADestination%3A%0ACargo+%28bagged+%2F+bulk+%2F+clinker+%2F+fly+ash+%2F+aggregates%29%3A%0AVolume+%2F+trips+per+week%3A%0A%0A%0A`
+  - **[Internal]** Industrial Freight → `/logistics/industrial-freight`
+  - **[Internal]** Contract Logistics → `/logistics/contract-logistics`
+  - **[Internal]** Mining Products → `/industries/coal-mining`
+  - **[Internal]** Steel & Metals → `/industries/steel-metals`
+  - **[Email]** Request Transportation → `mailto:info@zaftys.com?subject=Freight+quote%3A+Cement+%26+Construction&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+for+Cement+%26+Construction.%0A%0ACorridor%3A%0AProduct%3A%0AVolume%3A%0A%0A`
+  - **[WhatsApp]** Chat on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20for%20cement%20%2F%20construction%20freight.%0A%0APlant%20%2F%20origin%3A%0ADestination%3A%0ACargo%20(bagged%20%2F%20bulk%20%2F%20clinker%20%2F%20fly%20ash%20%2F%20aggregates)%3A%0AVolume%20%2F%20trips%20per%20week%3A%0A`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/marketing/industry-cement.webp` (`1920×1080`) — *Alt:* "Cement & Construction freight by ZAFTYS" — *Why:* Vertical-specific freight visual anchoring industrial cargo context for this industry page.
+
+#### `/industries/chemicals`
+- **SEO Title:** Chemical Logistics India \| Tanker Transport \| ZAFTYS
+- **Meta Description:** Industrial chemical and bulk liquid transport with tanker or closed-body class, wash and document discipline, own fleet first and labeled network overflow.
+- **Canonical:** `https://zaftys.com/industries/chemicals` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `BreadcrumbList`, `FAQPage`
+- **UI/UX & Layout:** 8 `<section>` bands · 1 `<aside>` rail/callout block(s) · Interactive form/calculator (6 inputs/selects) · 4 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 9 total):**
+  - `H1`: Chemical freight with tanker class and papers in order.
+  - `H2`: Products we haul
+  - `H2`: What goes wrong
+  - `H2`: How we run it
+  - `H2`: Corridors
+  - `H2`: Equipment
+  - `H2`: Top Chemicals corridors & loading belts
+  - `H2`: FAQ
+  - `H2`: Get a Quote for Chemicals Freight
+- **CTAs, Links & Interactive Buttons (24 unique in `<main>`):**
+  - **[Internal]** All industries → `/industries`
+  - **[Email]** Get a Quote → `mailto:info@zaftys.com?subject=Chemicals+logistics+quote&body=Hi+ZAFTYS%2C+I+need+a+quote+for+chemical+freight.%0A%0AOrigin+%28plant%29%3A%0ADestination%3A%0AProduct+%2F+packaging+%28bulk+tanker+%2F+drums+%2F+packaged%29%3A%0ATrips+per+week%3A%0A%0A%0A`
+  - **[Internal]** Transportation → `/logistics`
+  - **[Internal]** Industrial freight → `/logistics/industrial-freight`
+  - **[Internal]** Fleet → `/fleet`
+  - **[Internal]** All 22 corridors → `/logistics/corridors`
+  - **[Internal]** View all 22 corridors → `/logistics/corridors`
+  - **[Internal]** Hazira & Dahej Port Gujarat Industrial Ports · Own Fleet → `/logistics/corridors/hazira-dahej-port`
+  - **[Internal]** Hazira / Silvassa / Vapi ↔ Nagpur Gujarat to Vidarbha · Up & Down → `/logistics/corridors/surat-hazira-nagpur-chandrapur`
+  - **[Internal]** Haldia-Surat / Mumbai Port evacuation westbound → `/logistics/corridors/haldia-surat-mumbai`
+  - **[Internal]** Kandla & Pipavav Port West Coast Ports · Bulk & EXIM → `/logistics/corridors/kandla-pipavav-port`
+  - **[Internal]** Planning industrial shipments → `/blog/planning-industrial-shipments`
+  - **[Internal]** Plant detention and TAT → `/blog/plant-detention-tat-yard-gate-india`
+  - **[Internal]** ePOD and e-Way Bill billing → `/blog/epod-fastag-eway-bill-billing-india`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20for%20chemical%20freight.%0A%0AOrigin%20(plant)%3A%0ADestination%3A%0AProduct%20%2F%20packaging%20(bulk%20tanker%20%2F%20drums%20%2F%20packaged)%3A%0ATrips%20per%20week%3A%0A`
+  - **[Email]** Email the desk → `mailto:info@zaftys.com?subject=Chemicals+logistics+quote&body=Hi+ZAFTYS%2C+I+need+a+quote+for+chemical+freight.%0A%0AOrigin+%28plant%29%3A%0ADestination%3A%0AProduct+%2F+packaging+%28bulk+tanker+%2F+drums+%2F+packaged%29%3A%0ATrips+per+week%3A%0A%0A%0A`
+  - **[Internal]** Industrial Freight → `/logistics/industrial-freight`
+  - **[Internal]** Contract Logistics → `/logistics/contract-logistics`
+  - **[Internal]** Manufacturing → `/industries/manufacturing`
+  - **[Internal]** Industrial Logistics → `/industries/industrial-logistics`
+  - **[Email]** Request Transportation → `mailto:info@zaftys.com?subject=Freight+quote%3A+Chemicals&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+for+Chemicals.%0A%0ACorridor%3A%0AProduct%3A%0AVolume%3A%0A%0A`
+  - **[WhatsApp]** Chat on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20for%20chemical%20freight.%0A%0AOrigin%20(plant)%3A%0ADestination%3A%0AProduct%20%2F%20packaging%20(bulk%20tanker%20%2F%20drums%20%2F%20packaged)%3A%0ATrips%20per%20week%3A%0A`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/marketing/industry-chemicals.webp` (`1920×1080`) — *Alt:* "Chemicals freight by ZAFTYS" — *Why:* Vertical-specific freight visual anchoring industrial cargo context for this industry page.
+
+#### `/industries/coal-mining`
+- **SEO Title:** Mining Product Transport India \| Tipper \| ZAFTYS
+- **Meta Description:** Mining transport for coal, iron ore, limestone, bauxite, manganese, chrome, and aggregates. Pit-to-plant tippers with weighbridge discipline.
+- **Canonical:** `https://zaftys.com/industries/coal-mining` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `BreadcrumbList`, `FAQPage`
+- **UI/UX & Layout:** 8 `<section>` bands · 1 `<aside>` rail/callout block(s) · Interactive form/calculator (6 inputs/selects) · 4 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 9 total):**
+  - `H1`: Mining product transportation - tippers for every mineral lane.
+  - `H2`: Products we haul
+  - `H2`: What goes wrong
+  - `H2`: How we run it
+  - `H2`: Corridors
+  - `H2`: Equipment
+  - `H2`: Top Mining Products corridors & loading belts
+  - `H2`: FAQ
+  - `H2`: Get a Quote for Mining Products Freight
+- **CTAs, Links & Interactive Buttons (24 unique in `<main>`):**
+  - **[Internal]** All industries → `/industries`
+  - **[Email]** Get a Quote → `mailto:info@zaftys.com?subject=Mining+Products+logistics+quote&body=Hi+ZAFTYS%2C+I+need+a+quote+for+mining+product+transport.%0A%0AOrigin+%28mine+%2F+quarry+%2F+stockyard%29%3A%0ADestination+%28plant+%2F+mill+%2F+siding%29%3A%0AProduct+%28coal+%2F+iron+ore+%2F+limestone+%2F+bauxite+%2F+other%29%3A%0ATrips+per+day+%2F+week%3A%0A%0A%0A`
+  - **[Internal]** Transportation → `/logistics`
+  - **[Internal]** Industrial freight → `/logistics/industrial-freight`
+  - **[Internal]** Fleet → `/fleet`
+  - **[Internal]** All 22 corridors → `/logistics/corridors`
+  - **[Internal]** View all 22 corridors → `/logistics/corridors`
+  - **[Internal]** Chandrapur, Wani & Korba Coal Central & South Coal Belt · Own Fleet → `/logistics/corridors/chandrapur-wani-korba-coal-belt`
+  - **[Internal]** Keonjhar, Barbil & Hospet Iron Ore India's Iron Ore Belts · Heavy Bulk → `/logistics/corridors/keonjhar-barbil-hospet-iron-ore`
+  - **[Internal]** Vizag & Paradip Port East Coast Deep-Water Ports → `/logistics/corridors/visakhapatnam-paradip-port`
+  - **[Internal]** Raipur / Durg ↔ Nagpur Chhattisgarh ↔ Vidarbha · Own Fleet → `/logistics/corridors/raipur-durg-nagpur-chandrapur`
+  - **[Internal]** Planning industrial shipments → `/blog/planning-industrial-shipments`
+  - **[Internal]** Plant detention and TAT → `/blog/plant-detention-tat-yard-gate-india`
+  - **[Internal]** Axle load and GVW limits → `/blog/india-axle-load-gvw-limits-heavy-freight`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20for%20mining%20product%20transport.%0A%0AOrigin%20(mine%20%2F%20quarry%20%2F%20stockyard)%3A%0ADestination%20(plant%20%2F%20mill%20%2F%20siding)%3A%0AProduct%20(coal%20%2F%20iron%20ore%20%2F%20limestone%20%2F%20bauxite%20%2F%20other)%3A%0ATrips%20per%20day%20%2F%20week%3A%0A`
+  - **[Email]** Email the desk → `mailto:info@zaftys.com?subject=Mining+Products+logistics+quote&body=Hi+ZAFTYS%2C+I+need+a+quote+for+mining+product+transport.%0A%0AOrigin+%28mine+%2F+quarry+%2F+stockyard%29%3A%0ADestination+%28plant+%2F+mill+%2F+siding%29%3A%0AProduct+%28coal+%2F+iron+ore+%2F+limestone+%2F+bauxite+%2F+other%29%3A%0ATrips+per+day+%2F+week%3A%0A%0A%0A`
+  - **[Internal]** Industrial Freight → `/logistics/industrial-freight`
+  - **[Internal]** Dedicated Fleet → `/logistics/dedicated-fleet`
+  - **[Internal]** Cement & Construction → `/industries/cement`
+  - **[Internal]** Steel & Metals → `/industries/steel-metals`
+  - **[Email]** Request Transportation → `mailto:info@zaftys.com?subject=Freight+quote%3A+Mining+Products&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+for+Mining+Products.%0A%0ACorridor%3A%0AProduct%3A%0AVolume%3A%0A%0A`
+  - **[WhatsApp]** Chat on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20for%20mining%20product%20transport.%0A%0AOrigin%20(mine%20%2F%20quarry%20%2F%20stockyard)%3A%0ADestination%20(plant%20%2F%20mill%20%2F%20siding)%3A%0AProduct%20(coal%20%2F%20iron%20ore%20%2F%20limestone%20%2F%20bauxite%20%2F%20other)%3A%0ATrips%20per%20day%20%2F%20week%3A%0A`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/marketing/industry-coal-mining.webp` (`1920×1080`) — *Alt:* "Mining Products freight by ZAFTYS" — *Why:* Vertical-specific freight visual anchoring industrial cargo context for this industry page.
+
+#### `/industries/container-transport`
+- **SEO Title:** Container Transport India \| Port to City \| ZAFTYS
+- **Meta Description:** Container road transport: port to city, port to factory, and ICD/CFS legs. 32ft and 40ft trailers timed to plant and port windows.
+- **Canonical:** `https://zaftys.com/industries/container-transport` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `BreadcrumbList`, `FAQPage`
+- **UI/UX & Layout:** 8 `<section>` bands · 1 `<aside>` rail/callout block(s) · Interactive form/calculator (6 inputs/selects) · 4 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 9 total):**
+  - `H1`: Port to city and city to port - container road transport.
+  - `H2`: Products we haul
+  - `H2`: What goes wrong
+  - `H2`: How we run it
+  - `H2`: Corridors
+  - `H2`: Equipment
+  - `H2`: Top Port & Container Road corridors & loading belts
+  - `H2`: FAQ
+  - `H2`: Get a Quote for Port & Container Road Freight
+- **CTAs, Links & Interactive Buttons (25 unique in `<main>`):**
+  - **[Internal]** All industries → `/industries`
+  - **[Email]** Get a Quote → `mailto:info@zaftys.com?subject=Port+%26+Container+Road+logistics+quote&body=Hi+ZAFTYS%2C+I+need+a+quote+for+container+road+transport.%0A%0APort+%2F+ICD+%2F+origin%3A%0AFactory+%2F+city+%2F+destination%3A%0ADirection+%28port%E2%86%92city+%2F+city%E2%86%92port%29%3A%0AContainer+size+%2820+%2F+32+%2F+40%29%3A%0ATrips+per+week%3A%0A%0A%0A`
+  - **[Internal]** Transportation → `/logistics`
+  - **[Internal]** Container transportation → `/logistics/container-transportation`
+  - **[Internal]** Fleet → `/fleet`
+  - **[Internal]** All 22 corridors → `/logistics/corridors`
+  - **[Internal]** View all 22 corridors → `/logistics/corridors`
+  - **[Internal]** Mundra Port EXIM Gujarat port corridors → `/logistics/corridors/mundra-port-exim`
+  - **[Internal]** JNPT / Nhava Sheva EXIM container road → `/logistics/corridors/jnpt-nhava-sheva-container`
+  - **[Internal]** Kandla & Pipavav Port West Coast Ports · Bulk & EXIM → `/logistics/corridors/kandla-pipavav-port`
+  - **[Internal]** Chennai, Ennore & Kattupalli South Coast Ports · Auto & EXIM → `/logistics/corridors/chennai-ennore-kattupalli-port`
+  - **[Internal]** Container trucking deep research → `/blog/container-trucking-logistics-india`
+  - **[Internal]** Plant detention and TAT → `/blog/plant-detention-tat-yard-gate-india`
+  - **[Internal]** Spot vs dedicated fleets → `/blog/spot-market-vs-dedicated-fleet-india`
+  - **[Internal]** Empty return trips → `/blog/reduce-empty-return-trips`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20for%20container%20road%20transport.%0A%0APort%20%2F%20ICD%20%2F%20origin%3A%0AFactory%20%2F%20city%20%2F%20destination%3A%0ADirection%20(port%E2%86%92city%20%2F%20city%E2%86%92port)%3A%0AContainer%20size%20(20%20%2F%2032%20%2F%2040)%3A%0ATrips%20per%20week%3A%0A`
+  - **[Email]** Email the desk → `mailto:info@zaftys.com?subject=Port+%26+Container+Road+logistics+quote&body=Hi+ZAFTYS%2C+I+need+a+quote+for+container+road+transport.%0A%0APort+%2F+ICD+%2F+origin%3A%0AFactory+%2F+city+%2F+destination%3A%0ADirection+%28port%E2%86%92city+%2F+city%E2%86%92port%29%3A%0AContainer+size+%2820+%2F+32+%2F+40%29%3A%0ATrips+per+week%3A%0A%0A%0A`
+  - **[Internal]** Container Transportation → `/logistics/container-transportation`
+  - **[Internal]** 3PL Transportation → `/logistics/3pl-transportation`
+  - **[Internal]** Manufacturing → `/industries/manufacturing`
+  - **[Internal]** FMCG → `/industries/fmcg`
+  - **[Email]** Request Transportation → `mailto:info@zaftys.com?subject=Freight+quote%3A+Port+%26+Container+Road&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+for+Port+%26+Container+Road.%0A%0ACorridor%3A%0AProduct%3A%0AVolume%3A%0A%0A`
+  - **[WhatsApp]** Chat on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20for%20container%20road%20transport.%0A%0APort%20%2F%20ICD%20%2F%20origin%3A%0AFactory%20%2F%20city%20%2F%20destination%3A%0ADirection%20(port%E2%86%92city%20%2F%20city%E2%86%92port)%3A%0AContainer%20size%20(20%20%2F%2032%20%2F%2040)%3A%0ATrips%20per%20week%3A%0A`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/marketing/industry-container.webp` (`1920×1080`) — *Alt:* "Port & Container Road freight by ZAFTYS" — *Why:* Vertical-specific freight visual anchoring industrial cargo context for this industry page.
+
+#### `/industries/fmcg`
+- **SEO Title:** FMCG Logistics India \| Factory-to-DC FTL & LCV \| ZAFTYS
+- **Meta Description:** Regional FMCG distribution with OTIF focus, ePOD, and lane discipline. Own fleet and commercial LCV first, labeled network for seasonal peaks.
+- **Canonical:** `https://zaftys.com/industries/fmcg` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `BreadcrumbList`, `FAQPage`
+- **UI/UX & Layout:** 8 `<section>` bands · 1 `<aside>` rail/callout block(s) · Interactive form/calculator (6 inputs/selects) · 4 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 9 total):**
+  - `H1`: FMCG factory-to-DC freight that makes OTIF.
+  - `H2`: Products we haul
+  - `H2`: What goes wrong
+  - `H2`: How we run it
+  - `H2`: Corridors
+  - `H2`: Equipment
+  - `H2`: Top FMCG corridors & loading belts
+  - `H2`: FAQ
+  - `H2`: Get a Quote for FMCG Freight
+- **CTAs, Links & Interactive Buttons (24 unique in `<main>`):**
+  - **[Internal]** All industries → `/industries`
+  - **[Email]** Get a Quote → `mailto:info@zaftys.com?subject=FMCG+logistics+quote&body=Hi+ZAFTYS%2C+I+need+a+quote+for+FMCG+distribution.%0A%0AFactory+%2F+origin%3A%0ADC+%2F+destination%3A%0ASKU+profile+%28closed+%2F+open%29%3A%0ATrips+per+week+%2F+peak+months%3A%0A%0A%0A`
+  - **[Internal]** Transportation → `/logistics`
+  - **[Internal]** Industrial freight → `/logistics/industrial-freight`
+  - **[Internal]** Fleet → `/fleet`
+  - **[Internal]** All 22 corridors → `/logistics/corridors`
+  - **[Internal]** View all 22 corridors → `/logistics/corridors`
+  - **[Internal]** Latur, Gondia, Nagpur & Vashi Agri Marathwada, Vidarbha & Vashi APMC · Own Fleet → `/logistics/corridors/marathwada-latur-gondia-grain-rice-agri`
+  - **[Internal]** Nashik, Lasalgaon & Jalgaon Agri North Maharashtra Agri & MIDC · Own Fleet → `/logistics/corridors/nashik-lasalgaon-onion-grapes`
+  - **[Internal]** Mumbai / Hazira ↔ Delhi NCR North–West Corridor · Up & Down → `/logistics/corridors/mumbai-hazira-delhi-ncr`
+  - **[Internal]** South Corridors Central / West to South → `/logistics/corridors/south-india-hyderabad-bengaluru-chennai`
+  - **[Internal]** Empty return trips on FTL → `/blog/reduce-empty-return-trips`
+  - **[Internal]** Spot vs dedicated fleets → `/blog/spot-market-vs-dedicated-fleet-india`
+  - **[Internal]** ePOD and e-Way Bill billing → `/blog/epod-fastag-eway-bill-billing-india`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20for%20FMCG%20distribution.%0A%0AFactory%20%2F%20origin%3A%0ADC%20%2F%20destination%3A%0ASKU%20profile%20(closed%20%2F%20open)%3A%0ATrips%20per%20week%20%2F%20peak%20months%3A%0A`
+  - **[Email]** Email the desk → `mailto:info@zaftys.com?subject=FMCG+logistics+quote&body=Hi+ZAFTYS%2C+I+need+a+quote+for+FMCG+distribution.%0A%0AFactory+%2F+origin%3A%0ADC+%2F+destination%3A%0ASKU+profile+%28closed+%2F+open%29%3A%0ATrips+per+week+%2F+peak+months%3A%0A%0A%0A`
+  - **[Internal]** 3PL Transportation → `/logistics/3pl-transportation`
+  - **[Internal]** Dedicated Fleet → `/logistics/dedicated-fleet`
+  - **[Internal]** Manufacturing → `/industries/manufacturing`
+  - **[Internal]** Port & Container Road → `/industries/container-transport`
+  - **[Email]** Request Transportation → `mailto:info@zaftys.com?subject=Freight+quote%3A+FMCG&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+for+FMCG.%0A%0ACorridor%3A%0AProduct%3A%0AVolume%3A%0A%0A`
+  - **[WhatsApp]** Chat on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20for%20FMCG%20distribution.%0A%0AFactory%20%2F%20origin%3A%0ADC%20%2F%20destination%3A%0ASKU%20profile%20(closed%20%2F%20open)%3A%0ATrips%20per%20week%20%2F%20peak%20months%3A%0A`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/marketing/industry-fmcg.webp` (`1920×1080`) — *Alt:* "FMCG freight by ZAFTYS" — *Why:* Vertical-specific freight visual anchoring industrial cargo context for this industry page.
+
+#### `/industries/industrial-logistics`
+- **SEO Title:** Industrial Logistics India \| Multi-Plant FTL \| ZAFTYS
+- **Meta Description:** Multi-plant industrial freight with contract lanes, labeled spot overflow, shutdown windows, and ZAFTYS TMS. Own fleet first across mixed body classes.
+- **Canonical:** `https://zaftys.com/industries/industrial-logistics` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `BreadcrumbList`, `FAQPage`
+- **UI/UX & Layout:** 8 `<section>` bands · 1 `<aside>` rail/callout block(s) · Interactive form/calculator (6 inputs/selects) · 4 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 9 total):**
+  - `H1`: Industrial logistics - one desk across plants.
+  - `H2`: Products we haul
+  - `H2`: What goes wrong
+  - `H2`: How we run it
+  - `H2`: Corridors
+  - `H2`: Equipment
+  - `H2`: Top Industrial Logistics corridors & loading belts
+  - `H2`: FAQ
+  - `H2`: Get a Quote for Industrial Logistics Freight
+- **CTAs, Links & Interactive Buttons (25 unique in `<main>`):**
+  - **[Internal]** All industries → `/industries`
+  - **[Email]** Get a Quote → `mailto:info@zaftys.com?subject=Industrial+Logistics+logistics+quote&body=Hi+ZAFTYS%2C+I+need+a+quote+for+industrial+logistics.%0A%0APlants+involved%3A%0ACorridor+%2F+lanes%3A%0ACargo+mix+%2F+body+classes%3A%0AContract+vs+spot+split%3A%0A%0A%0A`
+  - **[Internal]** Transportation → `/logistics`
+  - **[Internal]** Industrial freight → `/logistics/industrial-freight`
+  - **[Internal]** Fleet → `/fleet`
+  - **[Internal]** All 22 corridors → `/logistics/corridors`
+  - **[Internal]** View all 22 corridors → `/logistics/corridors`
+  - **[Internal]** Hazira & Dahej Port Gujarat Industrial Ports · Own Fleet → `/logistics/corridors/hazira-dahej-port`
+  - **[Internal]** Vizag & Paradip Port East Coast Deep-Water Ports → `/logistics/corridors/visakhapatnam-paradip-port`
+  - **[Internal]** Mumbai / Pune ↔ Nagpur Own Fleet · Up & Down → `/logistics/corridors/pune-nagpur-chandrapur`
+  - **[Internal]** Mumbai-Kolkata / Raipur East-West corridors → `/logistics/corridors/mumbai-kolkata-raipur`
+  - **[Internal]** Planning industrial shipments → `/blog/planning-industrial-shipments`
+  - **[Internal]** Spot vs dedicated fleets → `/blog/spot-market-vs-dedicated-fleet-india`
+  - **[Internal]** TMS evaluation guide → `/blog/tms-evaluation-guide-indian-manufacturers`
+  - **[Internal]** Container trucking research → `/blog/container-trucking-logistics-india`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20for%20industrial%20logistics.%0A%0APlants%20involved%3A%0ACorridor%20%2F%20lanes%3A%0ACargo%20mix%20%2F%20body%20classes%3A%0AContract%20vs%20spot%20split%3A%0A`
+  - **[Email]** Email the desk → `mailto:info@zaftys.com?subject=Industrial+Logistics+logistics+quote&body=Hi+ZAFTYS%2C+I+need+a+quote+for+industrial+logistics.%0A%0APlants+involved%3A%0ACorridor+%2F+lanes%3A%0ACargo+mix+%2F+body+classes%3A%0AContract+vs+spot+split%3A%0A%0A%0A`
+  - **[Internal]** Contract Logistics → `/logistics/contract-logistics`
+  - **[Internal]** Industrial Freight → `/logistics/industrial-freight`
+  - **[Internal]** Manufacturing → `/industries/manufacturing`
+  - **[Internal]** Cement & Construction → `/industries/cement`
+  - **[Email]** Request Transportation → `mailto:info@zaftys.com?subject=Freight+quote%3A+Industrial+Logistics&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+for+Industrial+Logistics.%0A%0ACorridor%3A%0AProduct%3A%0AVolume%3A%0A%0A`
+  - **[WhatsApp]** Chat on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20for%20industrial%20logistics.%0A%0APlants%20involved%3A%0ACorridor%20%2F%20lanes%3A%0ACargo%20mix%20%2F%20body%20classes%3A%0AContract%20vs%20spot%20split%3A%0A`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/marketing/industry-industrial-logistics.webp` (`1920×1080`) — *Alt:* "Industrial Logistics freight by ZAFTYS" — *Why:* Vertical-specific freight visual anchoring industrial cargo context for this industry page.
+
+#### `/industries/manufacturing`
+- **SEO Title:** Manufacturing Logistics India \| Plant Window FTL \| ZAFTYS
+- **Meta Description:** Inbound, outbound, and inter-plant manufacturing freight timed to shift gates. Own fleet first, labeled network overflow, and TMS visibility.
+- **Canonical:** `https://zaftys.com/industries/manufacturing` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `BreadcrumbList`, `FAQPage`
+- **UI/UX & Layout:** 8 `<section>` bands · 1 `<aside>` rail/callout block(s) · Interactive form/calculator (6 inputs/selects) · 4 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 9 total):**
+  - `H1`: Manufacturing FTL timed to production windows.
+  - `H2`: Products we haul
+  - `H2`: What goes wrong
+  - `H2`: How we run it
+  - `H2`: Corridors
+  - `H2`: Equipment
+  - `H2`: Top Manufacturing corridors & loading belts
+  - `H2`: FAQ
+  - `H2`: Get a Quote for Manufacturing Freight
+- **CTAs, Links & Interactive Buttons (25 unique in `<main>`):**
+  - **[Internal]** All industries → `/industries`
+  - **[Email]** Get a Quote → `mailto:info@zaftys.com?subject=Manufacturing+logistics+quote&body=Hi+ZAFTYS%2C+I+need+a+quote+for+manufacturing+logistics.%0A%0APlant+%2F+origin%3A%0ADestination%3A%0AFlow+%28inbound+%2F+outbound+%2F+inter-plant%29%3A%0AFrequency+%2F+shift+window%3A%0A%0A%0A`
+  - **[Internal]** Transportation → `/logistics`
+  - **[Internal]** Industrial freight → `/logistics/industrial-freight`
+  - **[Internal]** Fleet → `/fleet`
+  - **[Internal]** All 22 corridors → `/logistics/corridors`
+  - **[Internal]** View all 22 corridors → `/logistics/corridors`
+  - **[Internal]** Mumbai / Pune ↔ Nagpur Own Fleet · Up & Down → `/logistics/corridors/pune-nagpur-chandrapur`
+  - **[Internal]** Mumbai / Hazira ↔ Delhi NCR North–West Corridor · Up & Down → `/logistics/corridors/mumbai-hazira-delhi-ncr`
+  - **[Internal]** Morbi, Rajkot & Ahmedabad Gujarat High-Volume FTL & PTL Hub → `/logistics/corridors/ahmedabad-morbi-rajkot-tiles-auto`
+  - **[Internal]** Kolhapur, Sangli, Solapur & Pune Sugar Western Maharashtra · Own Fleet → `/logistics/corridors/western-maharashtra-kolhapur-sangli-solapur`
+  - **[Internal]** TMS evaluation for manufacturers → `/blog/tms-evaluation-guide-indian-manufacturers`
+  - **[Internal]** Spot vs dedicated fleets → `/blog/spot-market-vs-dedicated-fleet-india`
+  - **[Internal]** Plant detention and TAT → `/blog/plant-detention-tat-yard-gate-india`
+  - **[Internal]** ePOD and e-Way Bill billing → `/blog/epod-fastag-eway-bill-billing-india`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20for%20manufacturing%20logistics.%0A%0APlant%20%2F%20origin%3A%0ADestination%3A%0AFlow%20(inbound%20%2F%20outbound%20%2F%20inter-plant)%3A%0AFrequency%20%2F%20shift%20window%3A%0A`
+  - **[Email]** Email the desk → `mailto:info@zaftys.com?subject=Manufacturing+logistics+quote&body=Hi+ZAFTYS%2C+I+need+a+quote+for+manufacturing+logistics.%0A%0APlant+%2F+origin%3A%0ADestination%3A%0AFlow+%28inbound+%2F+outbound+%2F+inter-plant%29%3A%0AFrequency+%2F+shift+window%3A%0A%0A%0A`
+  - **[Internal]** Contract Logistics → `/logistics/contract-logistics`
+  - **[Internal]** Dedicated Fleet → `/logistics/dedicated-fleet`
+  - **[Internal]** Industrial Logistics → `/industries/industrial-logistics`
+  - **[Internal]** FMCG → `/industries/fmcg`
+  - **[Email]** Request Transportation → `mailto:info@zaftys.com?subject=Freight+quote%3A+Manufacturing&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+for+Manufacturing.%0A%0ACorridor%3A%0AProduct%3A%0AVolume%3A%0A%0A`
+  - **[WhatsApp]** Chat on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20for%20manufacturing%20logistics.%0A%0APlant%20%2F%20origin%3A%0ADestination%3A%0AFlow%20(inbound%20%2F%20outbound%20%2F%20inter-plant)%3A%0AFrequency%20%2F%20shift%20window%3A%0A`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/marketing/industry-manufacturing.webp` (`1920×1080`) — *Alt:* "Manufacturing freight by ZAFTYS" — *Why:* Vertical-specific freight visual anchoring industrial cargo context for this industry page.
+
+#### `/industries/steel-metals`
+- **SEO Title:** Steel Coil Transport India: 40ft Flatbeds & FTL \| ZAFTYS
+- **Meta Description:** Dedicated 40ft coil trailers, flatbeds & multi-axle FTL for HR/CR steel coils, plates & TMT across Dolvi, Hazira, Bellary & Odisha. Request a quote.
+- **Canonical:** `https://zaftys.com/industries/steel-metals` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `BreadcrumbList`, `FAQPage`
+- **UI/UX & Layout:** 8 `<section>` bands · 1 `<aside>` rail/callout block(s) · Interactive form/calculator (6 inputs/selects) · 4 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 9 total):**
+  - `H1`: Steel coil transportation with flatbed discipline.
+  - `H2`: Products we haul
+  - `H2`: What goes wrong
+  - `H2`: How we run it
+  - `H2`: Corridors
+  - `H2`: Equipment
+  - `H2`: Top Steel & Metals corridors & loading belts
+  - `H2`: FAQ
+  - `H2`: Get a Quote for Steel & Metals Freight
+- **CTAs, Links & Interactive Buttons (25 unique in `<main>`):**
+  - **[Internal]** All industries → `/industries`
+  - **[Email]** Get a Quote → `mailto:info@zaftys.com?subject=Steel+%26+Metals+logistics+quote&body=Hi+ZAFTYS%2C+I+need+a+quote+for+steel+%2F+coil+freight.%0A%0AOrigin+%28mill+%2F+stockyard+%2F+port%29%3A%0ADestination%3A%0ACargo+%28coils+%2F+plates+%2F+TMT+%2F+billets+%2F+structurals%29%3A%0AWeight+%2F+pieces%3A%0A%0A%0A`
+  - **[Internal]** Transportation → `/logistics`
+  - **[Internal]** Industrial freight → `/logistics/industrial-freight`
+  - **[Internal]** Fleet → `/fleet`
+  - **[Internal]** All 22 corridors → `/logistics/corridors`
+  - **[Internal]** View all 22 corridors → `/logistics/corridors`
+  - **[Internal]** Kalinganagar, Angul & Rourkela Steel India's Steel Bowl · Heavy FTL → `/logistics/corridors/odisha-kalinganagar-angul-rourkela-steel`
+  - **[Internal]** Dolvi, Kalamboli & Taloja Steel Maharashtra Steel Hub · Own Fleet → `/logistics/corridors/dolvi-kalamboli-taloja-steel-coils`
+  - **[Internal]** Bellary ↔ Mumbai Karnataka ↔ Maharashtra · Own Fleet → `/logistics/corridors/bellary-mumbai`
+  - **[Internal]** Raipur / Durg ↔ Nagpur Chhattisgarh ↔ Vidarbha · Own Fleet → `/logistics/corridors/raipur-durg-nagpur-chandrapur`
+  - **[Internal]** Coil transport basics → `/blog/steel-coil-transport-basics`
+  - **[Internal]** Axle load and GVW limits → `/blog/india-axle-load-gvw-limits-heavy-freight`
+  - **[Internal]** Spot vs dedicated fleets → `/blog/spot-market-vs-dedicated-fleet-india`
+  - **[Internal]** Plant detention and TAT → `/blog/plant-detention-tat-yard-gate-india`
+  - **[WhatsApp]** WhatsApp quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20for%20steel%20%2F%20coil%20freight.%0A%0AOrigin%20(mill%20%2F%20stockyard%20%2F%20port)%3A%0ADestination%3A%0ACargo%20(coils%20%2F%20plates%20%2F%20TMT%20%2F%20billets%20%2F%20structurals)%3A%0AWeight%20%2F%20pieces%3A%0A`
+  - **[Email]** Email the desk → `mailto:info@zaftys.com?subject=Steel+%26+Metals+logistics+quote&body=Hi+ZAFTYS%2C+I+need+a+quote+for+steel+%2F+coil+freight.%0A%0AOrigin+%28mill+%2F+stockyard+%2F+port%29%3A%0ADestination%3A%0ACargo+%28coils+%2F+plates+%2F+TMT+%2F+billets+%2F+structurals%29%3A%0AWeight+%2F+pieces%3A%0A%0A%0A`
+  - **[Internal]** Industrial Freight → `/logistics/industrial-freight`
+  - **[Internal]** 3PL Transportation → `/logistics/3pl-transportation`
+  - **[Internal]** Mining Products → `/industries/coal-mining`
+  - **[Internal]** Cement & Construction → `/industries/cement`
+  - **[Email]** Request Transportation → `mailto:info@zaftys.com?subject=Freight+quote%3A+Steel+%26+Metals&body=Hi+ZAFTYS%2C%0A%0AI%27d+like+a+quote+for+Steel+%26+Metals.%0A%0ACorridor%3A%0AProduct%3A%0AVolume%3A%0A%0A`
+  - **[WhatsApp]** Chat on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20quote%20for%20steel%20%2F%20coil%20freight.%0A%0AOrigin%20(mill%20%2F%20stockyard%20%2F%20port)%3A%0ADestination%3A%0ACargo%20(coils%20%2F%20plates%20%2F%20TMT%20%2F%20billets%20%2F%20structurals)%3A%0AWeight%20%2F%20pieces%3A%0A`
+  - **[Button]** Send Quote on WhatsApp → *(button)*
+  - **[Button]** Send via Email → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/images/marketing/industry-steel-metals.webp` (`1920×1080`) — *Alt:* "Steel & Metals freight by ZAFTYS" — *Why:* Vertical-specific freight visual anchoring industrial cargo context for this industry page.
+
+---
+
+### 07. Company & Conversion (4 pages)
+
+#### `/about`
+- **SEO Title:** About Us \| Pan-India Freight OS & NAN-C AI \| ZAFTYS
+- **Meta Description:** ZAFTYS Logistics Solutions Pvt Ltd: Pan-India 3PL fleet, 150-screen AI TMS, 0% TranZfort load & driver hiring network, and proprietary NAN-C AI.
+- **Canonical:** `https://zaftys.com/about` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `LocalBusiness`, `BreadcrumbList`
+- **UI/UX & Layout:** 12 `<section>` bands · 8 `<article>` blocks
+- **Headings (Exact DOM Order — 36 total):**
+  - `H1`: ZAFTYS. One desk for industrial freight across India.
+  - `H2`: Who ZAFTYS is
+  - `H2`: A transportation company that built the tools it runs on
+  - `H3`: Corridor know-how, digital dispatch
+  - `H3`: Accountable at the plant window
+  - `H3`: Own fleet and network, clearly labeled
+  - `H2`: Three generations on the corridor - formal desk, modern stack
+  - `H3`: Corridor roots
+  - `H3`: Formal operations launched
+  - `H3`: Owned heavy fleet
+  - `H3`: Private Limited, TMS & TranZfort live
+  - `H2`: Trucks first. Software we actually use. Overflow when you need it.
+  - `H3`: Physical fleet
+  - `H3`: ZAFTYS TMS
+  - `H3`: TranZfort marketplace
+  - `H2`: The gaps that still cost plants and shippers money
+  - `H3`: Empty returns and deadhead on familiar lanes
+  - `H3`: Slow matching when plant or port windows are tight
+  - `H3`: WhatsApp-only coordination and weak visibility
+  - `H3`: Too many transporters, no single accountable desk
+  - `H2`: One operational desk - not a booking that vanishes
+  - `H3`: Named accountability
+  - `H3`: Own vs Network, never blended
+  - `H3`: TMS on contracted trips
+  - `H3`: HQ you can reach
+  - `H3`: Corridors we serve
+  - `H2`: Capacity programs with operators we work alongside
+  - `H2`: Want the full company profile?
+  - `H3`: Mission
+  - `H3`: Vision
+  - `H2`: What we hold to
+  - `H3`: Integrity
+  - `H3`: Precision
+  - `H3`: Client focus
+  - `H3`: Fuel-sensible routing
+  - `H2`: Ready to work with the same desk?
+- **CTAs, Links & Interactive Buttons (15 unique in `<main>`):**
+  - **[WhatsApp]** Get a freight quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Internal]** Transportation → `/logistics`
+  - **[Internal]** Our Fleet → `/fleet`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** TranZfort → `/network/tranzfort`
+  - **[Phone]** +91-927-092-3581 → `tel:+919270923581`
+  - **[Email]** info@zaftys.com → `mailto:info@zaftys.com`
+  - **[WhatsApp]** Talk to the desk → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Internal]** Routes & Corridors → `/logistics/corridors`
+  - **[External]** CJ Darcl Logistics (opens in a new tab) → `https://cjdarcl.com/`
+  - **[External]** RITCO (opens in a new tab) → `https://ritcologistics.com/`
+  - **[External]** SLS Shrinivas (opens in a new tab) → `https://shriniwaslogistics.com/`
+  - **[External]** DP World (opens in a new tab) → `https://www.dpworld.com/`
+  - **[Email]** Request company profile → `mailto:info@zaftys.com?subject=Request+ZAFTYS+company+profile&body=Hi+ZAFTYS%2C%0A%0APlease+send+the+company+profile+PDF.%0A%0AName%3A%0ACompany%3A%0AEmail%3A%0AWhat+you+need+it+for%3A%0A%0A`
+  - **[Internal]** View open roles at ZAFTYS Careers → → `/careers`
+- **Images & Media (5 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-about-D2KkCaIh.webp` (`1920×1080`) — *Alt:* "ZAFTYS operations in Amravati: company fleet, TMS, and TranZfort marketplace" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+  - **`<img>`** `/images/partners/cj-darcl.svg` (`unspecified`) — *Alt:* "CJ Darcl Logistics logo" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/partners/ritco.svg` (`unspecified`) — *Alt:* "RITCO logo" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/partners/sls-shrinivas.svg` (`unspecified`) — *Alt:* "SLS Shrinivas logo" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+  - **`<img>`** `/images/partners/dp-world-mark.svg` (`unspecified`) — *Alt:* "DP World logo" — *Why:* Contextual visual supporting page messaging, scannability, or product proof.
+
+#### `/careers`
+- **SEO Title:** Careers: Ops, Tech & Free Truck Driver Jobs \| ZAFTYS
+- **Meta Description:** Join ZAFTYS in logistics operations, dispatch & AI engineering, or apply free for verified commercial truck driver jobs on TranZfort (no truck needed).
+- **Canonical:** `https://zaftys.com/careers` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `BreadcrumbList`
+- **UI/UX & Layout:** 4 `<section>` bands · Interactive form/calculator (8 inputs/selects)
+- **Headings (Exact DOM Order — 15 total):**
+  - `H1`: Work on the yard, the desk, or the product.
+  - `H2`: More than a job title.
+  - `H3`: Looking for a Truck Driver Job? Apply Free on TranZfort.
+  - `H3`: Wellness
+  - `H3`: Growth
+  - `H3`: Rewards
+  - `H3`: Culture
+  - `H2`: Current openings
+  - `H3`: Logistics & Supply Chain Executive
+  - `H3`: Dispatch & Operations Coordinator
+  - `H3`: Business Development Manager (3PL & Enterprise)
+  - `H3`: Sales Executive (TMS & Freight Solutions)
+  - `H3`: Marketing Intern (Paid Internship)
+  - `H3`: Supply Chain & BD Intern (Paid Internship)
+  - `H2`: Apply to ZAFTYS
+- **CTAs, Links & Interactive Buttons (5 unique in `<main>`):**
+  - **[Anchor]** View Open Positions → `#open-positions`
+  - **[Email]** Email HR Team → `mailto:info@zaftys.com?subject=Careers+inquiry&body=Hi+ZAFTYS%2C%0A%0AI+have+a+question+about+careers+at+ZAFTYS.%0A%0A`
+  - **[Internal]** Explore Free Driver Jobs → `/network/tranzfort#driver-hiring`
+  - **[Button]** Apply Now → *(button)*
+  - **[Button]** Submit Application → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-careers-CQuWfDmQ.webp` (`1920×1080`) — *Alt:* "ZAFTYS logistics and TMS careers in Amravati" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/contact`
+- **SEO Title:** Contact: Freight Quote, TMS Demo & NAN-C PoV \| ZAFTYS
+- **Meta Description:** Request Pan-India FTL quotes (Hazira, Haldia, Bellary, Mumbai, Mundra), activate ZAFTYS TMS, or book an air-gapped NAN-C PoV. +91-927-092-3581.
+- **Canonical:** `https://zaftys.com/contact` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `Organization`, `LocalBusiness`, `BreadcrumbList`
+- **UI/UX & Layout:** 5 `<section>` bands · Interactive form/calculator (8 inputs/selects)
+- **Headings (Exact DOM Order — 12 total):**
+  - `H1`: Freight quote, TMS demo, or Network partner.
+  - `H2`: Headquarters
+  - `H2`: Phone Support
+  - `H2`: Email Us
+  - `H2`: Major Industrial Hubs & Pan-India Corridors
+  - `H2`: Find Us
+  - `H2`: Send a Message
+  - `H3`: Frequently Asked Questions
+  - `H4`: What are your operating hours?
+  - `H4`: How quickly can I get a quote?
+  - `H3`: Need Urgent Support?
+  - `H3`: Explore ZAFTYS
+- **CTAs, Links & Interactive Buttons (16 unique in `<main>`):**
+  - **[WhatsApp]** Get a freight quote → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Anchor]** Send a message → `#contact-form`
+  - **[Phone]** +91-927-092-3581 → `tel:+919270923581`
+  - **[Phone]** +91-989-092-3581 → `tel:+919890923581`
+  - **[Email]** info@zaftys.com → `mailto:info@zaftys.com`
+  - **[Internal]** View routes & corridors → `/logistics/corridors`
+  - **[External]** Get Directions → `https://www.google.com/maps/dir/?api=1&destination=Old%20Town%2C%20Badnera%2C%20Amravati%2C%20444701%2C%20Maharashtra%2C%20India`
+  - **[WhatsApp]** WhatsApp Priority Line → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Internal]** Logistics and transportation → `/logistics`
+  - **[Internal]** Network and TranZfort → `/network`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** Become a partner → `/partner`
+  - **[Internal]** Industries we serve → `/industries`
+  - **[Internal]** About ZAFTYS → `/about`
+  - **[Button]** Select a topic → *(button)*
+  - **[Button]** Send Message → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-contact-5tpTn3v9.webp` (`1920×1080`) — *Alt:* "Contact ZAFTYS for a freight quote, TMS demo, or TranZfort" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+#### `/partner`
+- **SEO Title:** Become a Partner \| Fleet Network or Truck Ownership \| ZAFTYS
+- **Meta Description:** Partner with ZAFTYS: put trucks on TranZfort, find loads in the app, or enquire about an operating partnership around a truck you own.
+- **Canonical:** `https://zaftys.com/partner` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `BreadcrumbList`
+- **UI/UX & Layout:** 5 `<section>` bands · Interactive form/calculator (12 inputs/selects) · 8 collapsible `<details>` block(s)
+- **Headings (Exact DOM Order — 9 total):**
+  - `H1`: Partner with ZAFTYS. Run loads, or own the truck we help operate.
+  - `H2`: Choose a partnership path
+  - `H3`: Already own a truck or fleet?
+  - `H3`: Want to start with a truck you own?
+  - `H2`: Partnership enquiry
+  - `H2`: Questions
+  - `H3`: TranZfort and network loads
+  - `H3`: Truck ownership partnership
+  - `H2`: Prefer to talk first?
+- **CTAs, Links & Interactive Buttons (12 unique in `<main>`):**
+  - **[Anchor]** I already own trucks → `#partner-form`
+  - **[Anchor]** Explore truck ownership → `#partner-form`
+  - **[External]** Download TranZfort Free → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Anchor]** Join as a fleet partner → `#partner-form`
+  - **[Anchor]** Start my trucking enquiry → `#partner-form`
+  - **[Internal]** Privacy policy → `/privacy`
+  - **[WhatsApp]** WhatsApp Our Fleet Team → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20want%20to%20talk%20about%20becoming%20a%20partner%20(fleet%20%2F%20TranZfort%20or%20truck%20ownership).%0A%0APath%3A%0ACompany%3A%0AFleet%20size%20or%20capital%20band%3A%0ACorridors%3A%0A`
+  - **[Email]** Partner Inquiry → `mailto:info@zaftys.com?subject=ZAFTYS+partner+inquiry&body=Hi+ZAFTYS%2C%0A%0AI+have+a+question+about+becoming+a+ZAFTYS+partner+%28fleet+%2F+TranZfort+or+truck+ownership%29.%0A%0APath%3A%0ACompany%3A%0AFleet+size+or+capital+band%3A%0ACorridors%3A%0A%0A`
+  - **[Internal]** Network → `/network`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** contact the desk → `/contact`
+  - **[Button]** Submit partnership enquiry → *(button)*
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-partner-C4X2ysds.webp` (`1920×1080`) — *Alt:* "Heavy commercial truck on an Indian road, for ZAFTYS fleet and ownership partners" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+---
+
+### 08. Resources Hub, Reports & Blog Index (5 pages)
+
+#### `/blog`
+- **SEO Title:** Logistics Blog: India FTL, EXIM, GST & AI TMS \| ZAFTYS
+- **Meta Description:** 57 deep-research logistics guides: India FTL, GST RCM, TDS 194C/393, axle GVW, ODC, EXIM Incoterms, LCL/FCL, demurrage, container specs & local AI TMS.
+- **Canonical:** `https://zaftys.com/blog` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `CollectionPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 4 `<section>` bands · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (2 inputs/selects) · Zone B MobileHorizontalAdCarousel
+- **Headings (Exact DOM Order — 59 total):**
+  - `H1`: What we learned moving freight.
+  - `H2`: 3D Container Loading & Stuffing Plan Guide: CBM Math, Heavy-Bottom Weight Balance, SOLAS VGM & Packing Patterns
+  - `H3`: DCSA 3.0, IATA ONE Record & BYOC Tracking: Replacing Legacy Carrier EDI (315/214) in Modern EXIM TMS
+  - `H3`: Import Landed Cost Calculator Guide (India BCD, SWS & IGST + Global FOB-to-Door): Exact Formulas, Worked 20ft FCL Math & Excel Sheet
+  - `H3`: Bill of Lading (B/L) vs. Sea Waybill vs. Telex Release vs. Switch B/L (+ HAWB & MAWB): Complete Ocean & Air Cargo Release Guide
+  - `H3`: Freight Broker vs. Freight Forwarder vs. 3PL vs. NVOCC vs. CHA: Licensing, Liability & Who Actually Owns the Truck or Ship
+  - `H3`: Excel, Tally & Paper Registers vs. Free AI TMS: The 50-Trip Migration Playbook (With Copyable Import Templates)
+  - `H3`: How to Get Return Loads (Khali Gaadi) on India's Top Industrial Corridors: Waiting-Day Math & Discount Thresholds
+  - `H3`: WhatsApp Truck Load Groups vs. Structured Load Apps in India: Scam Patterns, Stale Posts & Direct Booking Checklists
+  - `H3`: The Complete Indian Transport Document Pack: Printable Templates for Loading Slip, Truck Hire Challan, Advance Voucher, Freight Bill & POD
+  - `H3`: How to Start a Transport & Freight Brokerage Business in India: Registration, 6-Paper Desk Pack, Capital Float & First 50 Trips
+  - `H3`: Chargeable Weight vs. Actual Weight: Air, Courier & Ocean LCL Formulas (With Worked Examples)
+  - `H3`: Commercial Invoice & Packing List Mistakes That Trigger Customs Holds (With Free PDF Generators)
+  - `H3`: Demurrage vs. Detention vs. Per Diem: Free-Time Rules, Port Storage Slabs & How to Dispute Charges
+  - `H3`: EUR/EPAL vs. GMA 48×40 vs. ISO Pallets: Exact Dimensions, Max Weight & Container Fit Rules
+  - `H3`: Incoterms 2020 Side-by-Side: FOB vs. CIF vs. DAP vs. DDP (Cost, Risk & Insurance Matrix)
+  - `H3`: LCL vs. FCL Shipping: The Exact CBM Break-Even Formula + Hidden Destination Fees Explained
+  - `H3`: LTL Accessorial Fees Complete Guide: Liftgate, Limited Access, TONU, Detention & Inside Delivery
+  - `H3`: NMFC Freight Class & Density Chart (2026–2027): How LTL Reclassification Fees Work & How to Avoid Them
+  - `H3`: Ocean Freight Surcharges Decoded: GRI, BAF, CAF, PSS, EBS, LSS & THC (2026–2027 Guide)
+  - `H3`: 20ft vs. 40ft vs. 40ft High Cube vs. 53ft Dry Van: Exact Internal Dimensions, Door Openings & Pallet Capacity
+  - `H3`: e-Way Bill Validity & Extension Playbook (2026): Normal 200 km vs ODC 20 km, 180-Day Wall & 360-Day Cap
+  - `H3`: Lorry Receipt (LR / Bilty) Compliance & Format Guide: Carriage by Road Act 2007, GST Rule 54(3) & A4 vs Thermal Print Workflows
+  - `H3`: TDS on Freight & Transporters (FY 2026-27): Section 194C Moves to Section 393 (Income-tax Act, 2025) & the 10-Truck Nil-TDS Declaration
+  - `H3`: ODC Route Surveys, Utility Shutdowns & State PWD Permits in India: Budgeting the Hidden 40% of Heavy Haulage
+  - `H3`: Choosing the Right ODC Trailer in India: Flatbed vs Semi-Low-Bed vs Low-Bed vs Hydraulic Modular Axles
+  - `H3`: The True Arithmetic of Truck Trip Profit in 2026: Standing EMI, Empty Return Drag & How Broker Commissions Erase Annual Margins
+  - `H3`: Dual-Ledger Transport Accounting in India: Managing Party Freight Billing vs Attached Truck-Owner Hire Challans, Advances & POD Balances
+  - `H3`: Transport Management Software Pricing in India (2026): Why Per-Vehicle & Per-Trip SaaS Traps Bleed Mid-Sized Fleets (3-Year TCO Math)
+  - `H3`: Private Offline AI on 4GB-12GB RAM vs Cloud AI APIs in Indian Trucking: Bilty OCR, WhatsApp Indents & Freight Rate Data Privacy
+  - `H3`: Commercial Fleet Tracking & FASTag Compliance in 2026: Private Pass Exclusion, KYV Blacklisting, 1.25x UPI Penalty & ULIP (VAHAN, SARATHI, FASTag)
+  - `H3`: Freight Procurement Strategy in India: When to Use Truck Load Marketplaces, Managed Transport and Dedicated Fleets
+  - `H3`: Transporter Indent Management and OTIF in India: How Industrial Plants Fix Placement Shortfalls, Cascading Rules, and Vendor SLAs
+  - `H3`: Commercial Vehicle Verification in India: How Industrial Shippers Prevent Bogus Trucks, Cloned Plates, and Stolen Freight
+  - `H3`: 32-Foot Container Trucks in India: SXL vs. MXL Dimensions, Payload Capacity, Volumetric Weight, and Sizing Guide
+  - `H3`: GST on Goods Transport Agencies (GTA) in India: 5% RCM vs. 18% Forward Charge, Consignment Notes, and Freight Invoicing Rules
+  - `H3`: Online Truck Load Marketplaces in India: How Digital Freight Platforms Work, Broker Commission vs. Free Matching, and Load Booking SOPs
+  - `H3`: FTL vs PTL in India: Break-Even Weight, Cost & Damage
+  - `H3`: Transit Damage & Shortage Claims in India: Carrier Liability, Clean LR, and Cargo Insurance
+  - `H3`: Rail Freight vs Road Freight in India: Dedicated Freight Corridors and Break-even Distance
+  - `H3`: Over Dimensional Cargo Guidelines India: MoRTH Rules, Hydraulic Trailers, and Permits
+  - `H3`: Chemical Transportation Rules in India: PESO, TREM Cards, and Tanker Safety
+  - `H3`: How to Calculate Truck Freight Rates in India: A Complete Cost and Rate Benchmarking Guide
+  - `H3`: How to write a diesel surcharge clause for Indian freight contracts
+  - `H3`: FASTag, barrier-free tolling, and GNSS: what Indian freight should plan for
+  - `H3`: 5 Hidden Cost Leaks in Heavy Industrial Freight (And How Modern 3PL & TMS Tech Fixes Them)
+  - `H3`: Industrial TMS for India: Gate, Weigh, Documents, Delivery Proof, Then Pay
+  - `H3`: Container Trucking in India: Ports, Chassis, and Backhaul
+  - `H3`: TMS Evaluation Guide for Indian Manufacturers: How to Choose the Right Transportation System in 2026
+  - `H3`: Spot Market vs Dedicated Contract Fleets in India: Hybrid Industrial Freight Strategy
+  - `H3`: Plant Detention and Turnaround Time (TAT) in India: Yard and Gate Operations Guide
+  - `H3`: ePOD, FASTag, and e-Way Bill Compliance in India: Cut Freight Billing Delays
+  - `H3`: Understanding India's Axle Load Norms and GVW Limits: How Heavy Freight Shippers Avoid Penalties and Plant Delays
+  - `H3`: TMS Beyond GPS: Dispatch, Documents, and Plant Windows
+  - `H3`: Steel Coil Transport Basics: Axle Discipline and Weighbridge Reality
+  - `H3`: Cement Plant Loading Windows & Detention: What Shippers Should Expect
+  - `H3`: Planning Commercial Shipments: Body Type, Payload, and Plant Windows
+  - `H3`: How To Reduce Empty Return Trips on FTL Lanes
+  - `H2`: Stay updated
+- **CTAs, Links & Interactive Buttons (141 unique in `<main>`):**
+  - **[Anchor]** Browse posts → `#posts`
+  - **[WhatsApp]** Ask on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Deep research Featured · Operations 21 December 2026 9 chapters 3D Container Loading & Stuffing Plan Guide: CB → `/blog/3d-container-loading-stuffing-plan-cbm-weight-balance`
+  - **[Internal]** DCSA 3.0, IATA ONE Record & BYOC Tracking: Replacing Legacy Carrier EDI (315/214) in Modern EXIM TMS → `/blog/dcsa-3-iata-one-record-byoc-tracking-exim-tms`
+  - **[Internal]** Read more → `/blog/dcsa-3-iata-one-record-byoc-tracking-exim-tms`
+  - **[Internal]** Import Landed Cost Calculator Guide (India BCD, SWS & IGST + Global FOB-to-Door): Exact Formulas, Worked 20ft  → `/blog/import-landed-cost-calculator-formula-bcd-sws-igst-fob`
+  - **[Internal]** Read more → `/blog/import-landed-cost-calculator-formula-bcd-sws-igst-fob`
+  - **[Internal]** Bill of Lading (B/L) vs. Sea Waybill vs. Telex Release vs. Switch B/L (+ HAWB & MAWB): Complete Ocean & Air Ca → `/blog/bill-of-lading-vs-sea-waybill-telex-release-hawb-mawb`
+  - **[Internal]** Read more → `/blog/bill-of-lading-vs-sea-waybill-telex-release-hawb-mawb`
+  - **[Internal]** Freight Broker vs. Freight Forwarder vs. 3PL vs. NVOCC vs. CHA: Licensing, Liability & Who Actually Owns the T → `/blog/freight-broker-vs-forwarder-vs-3pl-nvocc-cha-guide`
+  - **[Internal]** Read more → `/blog/freight-broker-vs-forwarder-vs-3pl-nvocc-cha-guide`
+  - **[Internal]** Excel, Tally & Paper Registers vs. Free AI TMS: The 50-Trip Migration Playbook (With Copyable Import Templates → `/blog/excel-tally-transport-management-vs-free-ai-tms`
+  - **[Internal]** Read more → `/blog/excel-tally-transport-management-vs-free-ai-tms`
+  - **[Internal]** How to Get Return Loads (Khali Gaadi) on India's Top Industrial Corridors: Waiting-Day Math & Discount Thresho → `/blog/return-load-corridors-india-khali-gaadi-backhaul-guide`
+  - **[Internal]** Read more → `/blog/return-load-corridors-india-khali-gaadi-backhaul-guide`
+  - **[Internal]** WhatsApp Truck Load Groups vs. Structured Load Apps in India: Scam Patterns, Stale Posts & Direct Booking Chec → `/blog/whatsapp-truck-load-groups-vs-load-apps-india`
+  - **[Internal]** Read more → `/blog/whatsapp-truck-load-groups-vs-load-apps-india`
+  - **[Internal]** The Complete Indian Transport Document Pack: Printable Templates for Loading Slip, Truck Hire Challan, Advance → `/blog/indian-transport-document-pack-loading-slip-challan-pod`
+  - **[Internal]** Read more → `/blog/indian-transport-document-pack-loading-slip-challan-pod`
+  - **[Internal]** How to Start a Transport & Freight Brokerage Business in India: Registration, 6-Paper Desk Pack, Capital Float → `/blog/how-to-start-transport-brokerage-business-india`
+  - **[Internal]** Read more → `/blog/how-to-start-transport-brokerage-business-india`
+  - **[Internal]** Chargeable Weight vs. Actual Weight: Air, Courier & Ocean LCL Formulas (With Worked Examples) → `/blog/chargeable-weight-vs-actual-weight-air-courier-lcl-formulas`
+  - **[Internal]** Read more → `/blog/chargeable-weight-vs-actual-weight-air-courier-lcl-formulas`
+  - **[Internal]** Commercial Invoice & Packing List Mistakes That Trigger Customs Holds (With Free PDF Generators) → `/blog/commercial-invoice-packing-list-customs-hold-mistakes-guide`
+  - **[Internal]** Read more → `/blog/commercial-invoice-packing-list-customs-hold-mistakes-guide`
+  - **[Internal]** Demurrage vs. Detention vs. Per Diem: Free-Time Rules, Port Storage Slabs & How to Dispute Charges → `/blog/demurrage-vs-detention-vs-per-diem-free-time-dispute-guide`
+  - **[Internal]** Read more → `/blog/demurrage-vs-detention-vs-per-diem-free-time-dispute-guide`
+  - **[Internal]** EUR/EPAL vs. GMA 48×40 vs. ISO Pallets: Exact Dimensions, Max Weight & Container Fit Rules → `/blog/eur-epal-vs-gma-48x40-vs-iso-pallet-dimensions-container-fit`
+  - **[Internal]** Read more → `/blog/eur-epal-vs-gma-48x40-vs-iso-pallet-dimensions-container-fit`
+  - **[Internal]** Incoterms 2020 Side-by-Side: FOB vs. CIF vs. DAP vs. DDP (Cost, Risk & Insurance Matrix) → `/blog/incoterms-2020-fob-vs-cif-vs-dap-vs-ddp-comparison-guide`
+  - **[Internal]** Read more → `/blog/incoterms-2020-fob-vs-cif-vs-dap-vs-ddp-comparison-guide`
+  - **[Internal]** LCL vs. FCL Shipping: The Exact CBM Break-Even Formula + Hidden Destination Fees Explained → `/blog/lcl-vs-fcl-shipping-cbm-break-even-destination-fees-guide`
+  - **[Internal]** Read more → `/blog/lcl-vs-fcl-shipping-cbm-break-even-destination-fees-guide`
+  - **[Internal]** LTL Accessorial Fees Complete Guide: Liftgate, Limited Access, TONU, Detention & Inside Delivery → `/blog/ltl-accessorial-fees-liftgate-limited-access-tonu-detention-guide`
+  - **[Internal]** Read more → `/blog/ltl-accessorial-fees-liftgate-limited-access-tonu-detention-guide`
+  - **[Internal]** NMFC Freight Class & Density Chart (2026–2027): How LTL Reclassification Fees Work & How to Avoid Them → `/blog/nmfc-freight-class-density-chart-ltl-reclassification-guide`
+  - **[Internal]** Read more → `/blog/nmfc-freight-class-density-chart-ltl-reclassification-guide`
+  - **[Internal]** Ocean Freight Surcharges Decoded: GRI, BAF, CAF, PSS, EBS, LSS & THC (2026–2027 Guide) → `/blog/ocean-freight-surcharges-decoded-gri-baf-caf-pss-thc-guide`
+  - **[Internal]** Read more → `/blog/ocean-freight-surcharges-decoded-gri-baf-caf-pss-thc-guide`
+  - **[Internal]** 20ft vs. 40ft vs. 40ft High Cube vs. 53ft Dry Van: Exact Internal Dimensions, Door Openings & Pallet Capacity → `/blog/shipping-container-dimensions-20ft-40ft-hc-53ft-dry-van-guide`
+  - **[Internal]** Read more → `/blog/shipping-container-dimensions-20ft-40ft-hc-53ft-dry-van-guide`
+  - **[Internal]** e-Way Bill Validity & Extension Playbook (2026): Normal 200 km vs ODC 20 km, 180-Day Wall & 360-Day Cap → `/blog/eway-bill-validity-extension-odc-20km-180-day-rule-india`
+  - **[Internal]** Read more → `/blog/eway-bill-validity-extension-odc-20km-180-day-rule-india`
+  - **[Internal]** Lorry Receipt (LR / Bilty) Compliance & Format Guide: Carriage by Road Act 2007, GST Rule 54(3) & A4 vs Therma → `/blog/lorry-receipt-bilty-format-carriage-by-road-act-gst-rule-54-3`
+  - **[Internal]** Read more → `/blog/lorry-receipt-bilty-format-carriage-by-road-act-gst-rule-54-3`
+  - **[Internal]** TDS on Freight & Transporters (FY 2026-27): Section 194C Moves to Section 393 (Income-tax Act, 2025) & the 10- → `/blog/tds-on-freight-section-393-194c-10-truck-declaration-fy-2026-27`
+  - **[Internal]** Read more → `/blog/tds-on-freight-section-393-194c-10-truck-declaration-fy-2026-27`
+  - **[Internal]** ODC Route Surveys, Utility Shutdowns & State PWD Permits in India: Budgeting the Hidden 40% of Heavy Haulage → `/blog/odc-route-survey-civil-work-power-shutdown-state-pwd-permits-india`
+  - **[Internal]** Read more → `/blog/odc-route-survey-civil-work-power-shutdown-state-pwd-permits-india`
+  - **[Internal]** Choosing the Right ODC Trailer in India: Flatbed vs Semi-Low-Bed vs Low-Bed vs Hydraulic Modular Axles → `/blog/odc-trailer-selection-flatbed-semi-low-bed-low-bed-hydraulic-india`
+  - **[Internal]** Read more → `/blog/odc-trailer-selection-flatbed-semi-low-bed-low-bed-hydraulic-india`
+  - **[Internal]** The True Arithmetic of Truck Trip Profit in 2026: Standing EMI, Empty Return Drag & How Broker Commissions Era → `/blog/truck-trip-profit-breakeven-emi-empty-return-broker-commission-india`
+  - **[Internal]** Read more → `/blog/truck-trip-profit-breakeven-emi-empty-return-broker-commission-india`
+  - **[Internal]** Dual-Ledger Transport Accounting in India: Managing Party Freight Billing vs Attached Truck-Owner Hire Challan → `/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan`
+  - **[Internal]** Read more → `/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan`
+  - **[Internal]** Transport Management Software Pricing in India (2026): Why Per-Vehicle & Per-Trip SaaS Traps Bleed Mid-Sized F → `/blog/tms-software-pricing-india-2026-3-year-tco-comparison`
+  - **[Internal]** Read more → `/blog/tms-software-pricing-india-2026-3-year-tco-comparison`
+  - **[Internal]** Private Offline AI on 4GB-12GB RAM vs Cloud AI APIs in Indian Trucking: Bilty OCR, WhatsApp Indents & Freight  → `/blog/offline-local-ai-indian-logistics-bilty-ocr-rate-privacy-nan-c`
+  - **[Internal]** Read more → `/blog/offline-local-ai-indian-logistics-bilty-ocr-rate-privacy-nan-c`
+  - **[Internal]** Commercial Fleet Tracking & FASTag Compliance in 2026: Private Pass Exclusion, KYV Blacklisting, 1.25x UPI Pen → `/blog/commercial-fastag-kyv-blacklist-ulip-sim-gps-truck-tracking-2026`
+  - **[Internal]** Read more → `/blog/commercial-fastag-kyv-blacklist-ulip-sim-gps-truck-tracking-2026`
+  - **[Internal]** Freight Procurement Strategy in India: When to Use Truck Load Marketplaces, Managed Transport and Dedicated Fl → `/blog/freight-procurement-strategy-india-marketplace-managed-transport-dedicated-fleet`
+  - **[Internal]** Read more → `/blog/freight-procurement-strategy-india-marketplace-managed-transport-dedicated-fleet`
+  - **[Internal]** Transporter Indent Management and OTIF in India: How Industrial Plants Fix Placement Shortfalls, Cascading Rul → `/blog/transporter-indent-management-otif-india-placement-sla-guide`
+  - **[Internal]** Read more → `/blog/transporter-indent-management-otif-india-placement-sla-guide`
+  - **[Internal]** Commercial Vehicle Verification in India: How Industrial Shippers Prevent Bogus Trucks, Cloned Plates, and Sto → `/blog/commercial-vehicle-verification-india-bogus-trucks-fraud-prevention`
+  - **[Internal]** Read more → `/blog/commercial-vehicle-verification-india-bogus-trucks-fraud-prevention`
+  - **[Internal]** 32-Foot Container Trucks in India: SXL vs. MXL Dimensions, Payload Capacity, Volumetric Weight, and Sizing Gui → `/blog/32-feet-container-truck-dimensions-payload-sxl-mxl-guide`
+  - **[Internal]** Read more → `/blog/32-feet-container-truck-dimensions-payload-sxl-mxl-guide`
+  - **[Internal]** GST on Goods Transport Agencies (GTA) in India: 5% RCM vs. 18% Forward Charge, Consignment Notes, and Freight  → `/blog/gst-on-gta-rcm-forward-charge-consignment-note-rules-guide`
+  - **[Internal]** Read more → `/blog/gst-on-gta-rcm-forward-charge-consignment-note-rules-guide`
+  - **[Internal]** Online Truck Load Marketplaces in India: How Digital Freight Platforms Work, Broker Commission vs. Free Matchi → `/blog/online-truck-load-marketplaces-india-freight-apps-guide`
+  - **[Internal]** Read more → `/blog/online-truck-load-marketplaces-india-freight-apps-guide`
+  - **[Internal]** FTL vs PTL in India: Break-Even Weight, Cost & Damage → `/blog/ftl-vs-ptl-freight-services-india-cost-break-even-guide`
+  - **[Internal]** Read more → `/blog/ftl-vs-ptl-freight-services-india-cost-break-even-guide`
+  - **[Internal]** Transit Damage & Shortage Claims in India: Carrier Liability, Clean LR, and Cargo Insurance → `/blog/transit-damage-shortage-cargo-insurance-india-carrier-liability-guide`
+  - **[Internal]** Read more → `/blog/transit-damage-shortage-cargo-insurance-india-carrier-liability-guide`
+  - **[Internal]** Rail Freight vs Road Freight in India: Dedicated Freight Corridors and Break-even Distance → `/blog/rail-rakes-vs-road-ftl-india-dedicated-freight-corridor`
+  - **[Internal]** Read more → `/blog/rail-rakes-vs-road-ftl-india-dedicated-freight-corridor`
+  - **[Internal]** Over Dimensional Cargo Guidelines India: MoRTH Rules, Hydraulic Trailers, and Permits → `/blog/odc-cargo-india-morth-hydraulic-trailer-route-survey-permits`
+  - **[Internal]** Read more → `/blog/odc-cargo-india-morth-hydraulic-trailer-route-survey-permits`
+  - **[Internal]** Chemical Transportation Rules in India: PESO, TREM Cards, and Tanker Safety → `/blog/chemical-hazchem-transportation-india-peso-trem-tanker-safety`
+  - **[Internal]** Read more → `/blog/chemical-hazchem-transportation-india-peso-trem-tanker-safety`
+  - **[Internal]** How to Calculate Truck Freight Rates in India: A Complete Cost and Rate Benchmarking Guide → `/blog/truck-freight-rates-india-cost-rate-benchmarking-guide`
+  - **[Internal]** Read more → `/blog/truck-freight-rates-india-cost-rate-benchmarking-guide`
+  - **[Internal]** How to write a diesel surcharge clause for Indian freight contracts → `/blog/diesel-surcharge-freight-contract-india`
+  - **[Internal]** Read more → `/blog/diesel-surcharge-freight-contract-india`
+  - **[Internal]** FASTag, barrier-free tolling, and GNSS: what Indian freight should plan for → `/blog/fastag-mlff-gnss-tolling-india-freight`
+  - **[Internal]** Read more → `/blog/fastag-mlff-gnss-tolling-india-freight`
+  - **[Internal]** 5 Hidden Cost Leaks in Heavy Industrial Freight (And How Modern 3PL & TMS Tech Fixes Them) → `/blog/5-hidden-cost-leaks-heavy-industrial-freight-tms-3pl-guide`
+  - **[Internal]** Read more → `/blog/5-hidden-cost-leaks-heavy-industrial-freight-tms-3pl-guide`
+  - **[Internal]** Industrial TMS for India: Gate, Weigh, Documents, Delivery Proof, Then Pay → `/blog/industrial-tms-control-stack-india`
+  - **[Internal]** Read more → `/blog/industrial-tms-control-stack-india`
+  - **[Internal]** Container Trucking in India: Ports, Chassis, and Backhaul → `/blog/container-trucking-logistics-india`
+  - **[Internal]** Read more → `/blog/container-trucking-logistics-india`
+  - **[Internal]** TMS Evaluation Guide for Indian Manufacturers: How to Choose the Right Transportation System in 2026 → `/blog/tms-evaluation-guide-indian-manufacturers`
+  - **[Internal]** Read more → `/blog/tms-evaluation-guide-indian-manufacturers`
+  - **[Internal]** Spot Market vs Dedicated Contract Fleets in India: Hybrid Industrial Freight Strategy → `/blog/spot-market-vs-dedicated-fleet-india`
+  - **[Internal]** Read more → `/blog/spot-market-vs-dedicated-fleet-india`
+  - **[Internal]** Plant Detention and Turnaround Time (TAT) in India: Yard and Gate Operations Guide → `/blog/plant-detention-tat-yard-gate-india`
+  - **[Internal]** Read more → `/blog/plant-detention-tat-yard-gate-india`
+  - **[Internal]** ePOD, FASTag, and e-Way Bill Compliance in India: Cut Freight Billing Delays → `/blog/epod-fastag-eway-bill-billing-india`
+  - **[Internal]** Read more → `/blog/epod-fastag-eway-bill-billing-india`
+  - **[Internal]** Understanding India's Axle Load Norms and GVW Limits: How Heavy Freight Shippers Avoid Penalties and Plant Del → `/blog/india-axle-load-gvw-limits-heavy-freight`
+  - **[Internal]** Read more → `/blog/india-axle-load-gvw-limits-heavy-freight`
+  - **[Internal]** TMS Beyond GPS: Dispatch, Documents, and Plant Windows → `/blog/tms-for-heavy-haul`
+  - **[Internal]** Read more → `/blog/tms-for-heavy-haul`
+  - **[Internal]** Steel Coil Transport Basics: Axle Discipline and Weighbridge Reality → `/blog/steel-coil-transport-basics`
+  - **[Internal]** Read more → `/blog/steel-coil-transport-basics`
+  - **[Internal]** Cement Plant Loading Windows & Detention: What Shippers Should Expect → `/blog/cement-plant-loading-windows`
+  - **[Internal]** Read more → `/blog/cement-plant-loading-windows`
+  - **[Internal]** Planning Commercial Shipments: Body Type, Payload, and Plant Windows → `/blog/planning-industrial-shipments`
+  - **[Internal]** Read more → `/blog/planning-industrial-shipments`
+  - **[Internal]** How To Reduce Empty Return Trips on FTL Lanes → `/blog/reduce-empty-return-trips`
+  - **[Internal]** Read more → `/blog/reduce-empty-return-trips`
+  - **[WhatsApp]** Talk to our team → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Internal]** market reports → `/reports`
+  - **[Internal]** logistics → `/logistics`
+  - **[Internal]** ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** TranZfort → `/network/tranzfort`
+  - **[Internal]** industries → `/industries`
+  - **[Internal]** contact ZAFTYS → `/contact`
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+  - **[Button]** All → *(button)*
+  - **[Button]** India Domestic → *(button)*
+  - **[Button]** Global EXIM & US → *(button)*
+  - **[Button]** Deep research → *(button)*
+  - **[Button]** Operations → *(button)*
+  - **[Button]** Industries → *(button)*
+  - **[Button]** Technology → *(button)*
+  - **[Button]** Subscribe → *(button)*
+- **Images & Media (64 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-resources-BrbS4dkD.webp` (`1920×1080`) — *Alt:* "ZAFTYS blog guides and market reports" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<img>`** `/images/blog/3d-container-loading-stuffing-plan-hero.jpg` (`1200×800`) — *Alt:* "Open 40ft high-cube shipping container inside a modern export warehouse neatly stuffed with aligned cardboard master cartons" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/dcsa-3-iata-one-record-byoc-hero.jpg` (`1280×800`) — *Alt:* "Illuminated ocean container terminal at dusk with an air cargo freighter taking off overhead illustrating DCSA 3.0 and IATA ONE Record tracking" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/import-landed-cost-landed-duty-hero.jpg` (`1280×800`) — *Alt:* "Indian container port gantry crane lowering a 20ft shipping container onto a flatbed truck illustrating import landed cost calculation" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/bl-vs-seawaybill-telex-hawb-mawb-hero.jpg` (`1280×800`) — *Alt:* "International container port terminal and air cargo freight illustrating ocean bills of lading, sea waybills, telex release, and air waybills" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/broker-vs-forwarder-3pl-nvocc-cha-hero.jpg` (`1280×800`) — *Alt:* "Golden-hour intermodal logistics hub uniting ocean container ship cranes, rail flatcars, bonded warehouse, and highway tractor-trailers" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/excel-tally-vs-free-ai-tms-hero.jpg` (`1280×800`) — *Alt:* "Modern Indian transport office desk transitioning from stacked paper ledgers to a clean laptop showing digital TMS dashboards" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/return-load-corridors-khali-gaadi-hero.jpg` (`1280×800`) — *Alt:* "Golden-hour aerial view of an Indian expressway corridor with heavy multi-axle trucks and container trailers flowing both ways" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/whatsapp-load-groups-vs-apps-india-hero.jpg` (`1280×800`) — *Alt:* "Indian freight trucks at a highway loading yard contrasting open WhatsApp group load chaos with structured direct digital load matching" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/indian-transport-document-pack-hero.jpg` (`1280×800`) — *Alt:* "Organized Indian transport dispatch desk with printed lorry receipts, truck hire challans, freight bills, and stamped POD folders" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/start-transport-brokerage-india-hero.jpg` (`1280×800`) — *Alt:* "Indian transport entrepreneur reviewing dispatch schedules and highway route maps in an office overlooking a commercial truck yard" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/chargeable-weight-dim-air-lcl.jpg` (`1280×800`) — *Alt:* "Cardboard carton on a warehouse floor scale with a tape measure and clipboard for chargeable weight vs actual weight checks" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/commercial-invoice-packing-list-customs.jpg` (`1280×800`) — *Alt:* "Export desk with blank shipping papers, stamp pad, and sample cartons overlooking a containership at port for customs invoice checks" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/demurrage-detention-per-diem-port.jpg` (`1280×800`) — *Alt:* "Loaded shipping container on chassis waiting at a terminal gate among stacked boxes, illustrating demurrage and detention free time" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/eur-epal-gma-iso-pallet-fit.jpg` (`1280×800`) — *Alt:* "Three wooden pallets with cartons on a warehouse floor showing EUR EPAL, GMA 48x40, and ISO pallet footprints for container fit" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/incoterms-2020-fob-cif-dap-ddp.jpg` (`1280×800`) — *Alt:* "Gantry crane loading a sealed container onto a containership at quay, illustrating Incoterms 2020 FOB CIF DAP and DDP risk transfer" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/lcl-vs-fcl-cbm-break-even.jpg` (`1280×800`) — *Alt:* "Warehouse workers consolidating palletized cartons into an open container beside a sealed full container for LCL vs FCL shipping" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/ltl-accessorial-liftgate-detention.jpg` (`1280×800`) — *Alt:* "US LTL box truck with hydraulic liftgate lowered at a warehouse dock delivering shrink-wrapped pallets" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/nmfc-freight-class-density-chart.jpg` (`1280×800`) — *Alt:* "Warehouse worker measuring a shrink-wrapped pallet with a tape while a handheld scanner checks NMFC freight class density" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/ocean-freight-surcharges-gri-baf-thc.jpg` (`1280×800`) — *Alt:* "Containership under a port gantry crane at dusk with stacked boxes on deck, illustrating ocean freight surcharges and THC" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/shipping-container-dimensions-20-40-hc-53.jpg` (`1280×800`) — *Alt:* "Side-by-side 20ft, 40ft, 40ft high-cube containers and a 53ft dry van trailer in a depot yard for dimension comparison" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/eway-bill-validity-odc-india.jpg` (`1280×800`) — *Alt:* "A highway officer checks a tablet beside a closed-body truck stopped on an Indian national highway at night" — *Why:* Visual infographic/diagram summarizing complex data or process steps for scannability and shares.
+  - **`<img>`** `/images/blog/lorry-receipt-bilty-india.jpg` (`1280×800`) — *Alt:* "A transport-nagar dispatch counter with a lorry-receipt book, thermal printer, stamp pad, and trucks parked outside" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/tds-freight-section-393-india.jpg` (`1280×800`) — *Alt:* "A transport accounts manager reviews a declaration at his desk, with a small fleet of trucks parked in the yard outside" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/odc-route-survey-pwd-permits-india.jpg` (`1280×800`) — *Alt:* "Surveyors measure clearance under a railway overbridge while an ODC transformer trailer waits on an Indian highway" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/odc-trailer-selection-india.jpg` (`1280×800`) — *Alt:* "Three Indian heavy-haul trailers in one yard: an empty flatbed, a low-bed with an excavator, and a multi-axle trailer with a transformer" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/truck-trip-profit-india.jpg` (`1280×800`) — *Alt:* "A fleet owner writes in a notebook beside a container truck on an Indian highway while another truck drives away" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/dual-ledger-hire-challan-india.jpg` (`1280×800`) — *Alt:* "A dispatcher compares a neat stack of freight invoices with diesel slips and cash, a truck visible in the yard outside" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/tms-pricing-tco-india.jpg` (`1280×800`) — *Alt:* "Two fleet managers compare a software dashboard and papers in an office overlooking a truck yard" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/offline-local-ai-logistics-india.jpg` (`1280×800`) — *Alt:* "A dispatcher reviews a paper note beside a laptop in a plain transport office, with a truck on the weighbridge outside" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/commercial-fastag-kyv-ulip-india.jpg` (`1280×800`) — *Alt:* "A container truck passes under overhead scanners at an Indian highway toll plaza" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/freight-procurement-strategy-india.jpg` (`1280×800`) — *Alt:* "Aerial view of an industrial container freight terminal and dispatch lanes illustrating structured freight procurement across marketplace, managed, and dedicated fleet channels" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/transporter-indent-management-otif-india.jpg` (`1280×800`) — *Alt:* "Indian plant dispatch desk with monitors and trucks staged at a factory gate illustrating transporter indent placement and OTIF control" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/commercial-vehicle-verification-india.jpg` (`1280×800`) — *Alt:* "Plant security guard verifying commercial truck registration plate and documents at an Indian factory gate before loading" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/32-feet-container-truck-sxl-mxl-india.jpg` (`1280×800`) — *Alt:* "Long 32-foot enclosed multi-axle container truck with corrugated body and rear locking rods parked at an Indian factory loading dock" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/gst-on-gta-rcm-forward-charge-india.jpg` (`1280×800`) — *Alt:* "Finance and logistics desk reviewing freight tax invoices, consignment notes, and GST portal filings for Goods Transport Agency compliance in India" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/online-truck-load-marketplaces-india.jpg` (`1280×800`) — *Alt:* "Indian commercial trucks and dispatch phones at a freight yard illustrating digital truck load marketplace matching versus Transport Nagar brokerage" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/ftl-vs-ptl-freight-services-india.jpg` (`1280×800`) — *Alt:* "Sealed closed-body truck loading palletized industrial cartons at a factory dispatch dock for dedicated full truckload versus part truckload sundry freight" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/transit-damage-shortage-cargo-insurance-india.jpg` (`1280×800`) — *Alt:* "Warehouse racks with packed industrial goods ready for full truckload dispatch, where transit damage and shortage claims begin at the dock" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/rail-rakes-vs-road-ftl-india-hero.jpg` (`1280×800`) — *Alt:* "A rake of flat wagons loaded with tarped steel coils beside a covered truck at an Indian steel-plant siding" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/odc-cargo-india-hero.jpg` (`1280×800`) — *Alt:* "A ballast tractor and a modular multi-axle trailer carrying a large transformer at an Indian plant, with a surveyor beside the cab" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/chemical-hazchem-transport-india-hero.jpg` (`1280×800`) — *Alt:* "A stainless-steel chemical road tanker seen from the side at an Indian plant, with the driver beside the cab" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/truck-freight-rates-india-cost-benchmark.jpg` (`1280×800`) — *Alt:* "A multi-axle flatbed loaded with steel coils approaching an Indian highway toll plaza, with a steel plant on the horizon" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/diesel-surcharge-freight-contract-india.jpg` (`1280×800`) — *Alt:* "Industrial freight dispatch desk with a rate card, calculator and diesel price board at a plant gate" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/fastag-mlff-gnss-tolling-india-freight.jpg` (`1280×800`) — *Alt:* "A goods truck passing under a barrier-free highway toll gantry on an Indian national highway" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/5-hidden-cost-leaks-heavy-industrial-freight-tms-3pl-guide.jpg` (`1280×800`) — *Alt:* "5 Hidden Cost Leaks in Heavy Industrial Freight and modern 3PL and TMS technology fixes \| ZAFTYS Blog" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/industrial-tms-control-stack-india.jpg` (`1280×800`) — *Alt:* "Industrial TMS for India hero: gate, weigh, documents, delivery proof, then pay - plant yard with ZAFTYS TMS \| ZAFTYS Blog" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/container-trucking-logistics-india.jpg` (`1280×800`) — *Alt:* "Container trailers and stacked boxes at an Indian port hinterland yard \| ZAFTYS Blog" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/tms-evaluation-guide-indian-manufacturers.jpg` (`1280×800`) — *Alt:* "Dispatch screens and a multi-axle truck at an Indian manufacturing plant weighbridge, used to evaluate a TMS" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/spot-market-vs-dedicated-fleet-india.jpg` (`1280×800`) — *Alt:* "Spot market vs dedicated contract fleet trucks at an Indian plant gate for industrial full truckload freight" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/plant-detention-tat-yard-gate-india.jpg` (`1280×800`) — *Alt:* "Truck turnaround at an Indian manufacturing plant gate and yard for plant detention and TAT control" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/epod-fastag-eway-bill-compliance-india.jpg` (`1280×800`) — *Alt:* "Electronic proof of delivery ePOD, FASTag corridor proof, and GST e-Way Bill freight billing compliance in India" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/india-axle-load-gvw-limits-heavy-freight.jpg` (`1280×800`) — *Alt:* "Multi-axle flatbed at an Indian plant weighbridge with heavy industrial cargo ready for axle and GVW checks" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/tms-for-heavy-haul.jpg` (`1280×800`) — *Alt:* "TMS Beyond GPS: Dispatch, Documents, and Plant Windows \| ZAFTYS Blog" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/steel-coil-transport-basics.jpg` (`1280×800`) — *Alt:* "Steel Coil Transport Basics: Axle Discipline and Weighbridge Reality \| ZAFTYS Blog" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/cement-plant-loading-windows.jpg` (`1280×800`) — *Alt:* "Cement Plant Loading Windows & Detention: What Shippers Should Expect \| ZAFTYS Blog" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/planning-industrial-shipments.jpg` (`1280×800`) — *Alt:* "Planning Commercial Shipments: Body Type, Payload, and Plant Windows \| ZAFTYS Blog" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<img>`** `/images/blog/reduce-empty-return-trips.jpg` (`1280×800`) — *Alt:* "How To Reduce Empty Return Trips on FTL Lanes \| ZAFTYS Blog" — *Why:* Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/reports`
+- **SEO Title:** Market Reports \| Global Logistics & Digital Freight \| ZAFTYS
+- **Meta Description:** Global logistics market size and forecast 2027-2036, plus digital freight matching revenue. Crawlable HTML briefs; PDF gated.
+- **Canonical:** `https://zaftys.com/reports` | **OG Locale:** `en_US` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `CollectionPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 3 `<section>` bands · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Zone B MobileHorizontalAdCarousel
+- **Headings (Exact DOM Order — 4 total):**
+  - `H1`: Research on logistics and digital freight.
+  - `H2`: Published Market Intelligence
+  - `H3`: Digital Freight Matching Market Size & Forecast 2027-2036
+  - `H3`: Global Logistics Market Size, Share & Forecast 2027-2036
+- **CTAs, Links & Interactive Buttons (25 unique in `<main>`):**
+  - **[Anchor]** Browse reports → `#reports-catalog`
+  - **[WhatsApp]** Request custom lane study → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** All Resources → `/resources`
+  - **[Internal]** Flagship Edition → `/reports/digital-freight-matching-market-2027-2036`
+  - **[Internal]** Digital Freight Matching Market Size & Forecast 2027-2036 → `/reports/digital-freight-matching-market-2027-2036`
+  - **[Internal]** View report & preview → `/reports/digital-freight-matching-market-2027-2036`
+  - **[Internal]** Read PDF online → `/reports/digital-freight-matching-market-2027-2036/read`
+  - **[Internal]** Market Study → `/reports/global-logistics-market-2027-2036`
+  - **[Internal]** Global Logistics Market Size, Share & Forecast 2027-2036 → `/reports/global-logistics-market-2027-2036`
+  - **[Internal]** View report & preview → `/reports/global-logistics-market-2027-2036`
+  - **[Internal]** Read PDF online → `/reports/global-logistics-market-2027-2036/read`
+  - **[Internal]** Deep Research & Ops Blog Tactical playbooks on Indian freight procurement, axle norms, GST RCM, and TMS rollou → `/blog`
+  - **[Internal]** 24 Free Freight Calculators No-login LR/Bilty PDF maker, 32ft container load planner, GVW axle, diesel & ODC p → `/free-tools`
+  - **[Internal]** Global EXIM & US Freight Tools CBM & DIM weight, 3D container load, NMFC class, LCL/FCL landed cost, and expor → `/free-tools`
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (9 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-resources-BrbS4dkD.webp` (`1920×1080`) — *Alt:* "ZAFTYS Analytics market reports on logistics and digital freight matching" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<img>`** `/images/reports/digital-freight-matching-market-2027-2036-preview.jpg?v=3` (`unspecified`) — *Alt:* "(empty alt)" — *Why:* Report cover / preview graphic building institutional research credibility.
+  - **`<img>`** `/images/reports/global-logistics-market-2027-2036-preview.png?v=2` (`unspecified`) — *Alt:* "(empty alt)" — *Why:* Report cover / preview graphic building institutional research credibility.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/reports/digital-freight-matching-market-2027-2036`
+- **SEO Title:** Digital Freight Matching Market 2027-2036 \| ZAFTYS
+- **Meta Description:** Digital freight matching market report: US$ 81.2B (2026) to US$ 1,314.0B (2036), 32.1% CAGR. Platform revenue, spot/contract matching & 22 countries.
+- **Canonical:** `https://zaftys.com/reports/digital-freight-matching-market-2027-2036` | **OG Locale:** `en_US` | **OG Image:** `/images/reports/digital-freight-matching-market-2027-2036-preview.jpg`
+- **Schema `@type`s:** `BreadcrumbList`, `TechArticle`, `FAQPage`
+- **UI/UX & Layout:** 15 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 2 `<aside>` rail/callout block(s) · 2 tablist(s) · Zone B MobileHorizontalAdCarousel
+- **Headings (Exact DOM Order — 15 total):**
+  - `H1`: Digital Freight Matching Market Size & Forecast 2027-2036
+  - `H2`: Executive summary
+  - `H2`: Key findings
+  - `H2`: Methodology
+  - `H2`: Frequently asked questions
+  - `H2`: Description
+  - `H2`: Market snapshot
+  - `H2`: Coverage
+  - `H2`: Key takeaways
+  - `H2`: Table of contents
+  - `H2`: Methodology notes
+  - `H2`: Sources
+  - `H2`: Need this applied to your lanes?
+  - `H2`: Related reports
+  - `H2`: Related blog posts
+- **CTAs, Links & Interactive Buttons (26 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Reports → `/reports`
+  - **[WhatsApp]** Discuss on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[WhatsApp]** Discuss freight matching on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Internal]** 238 Pages · Market Report Global Logistics Market Size, Share & Forecast 2027-2036 View report → `/reports/global-logistics-market-2027-2036`
+  - **[Internal]** 7 min read · ZAFTYS Blog TMS Beyond GPS: Dispatch, Documents, and Plant Windows Read article → `/blog/tms-for-heavy-haul`
+  - **[Internal]** 7 min read · ZAFTYS Blog How To Reduce Empty Return Trips on FTL Lanes Read article → `/blog/reduce-empty-return-trips`
+  - **[Internal]** 18 min read · ZAFTYS Blog Spot Market vs Dedicated Contract Fleets in India: Hybrid Industrial Freight Strateg → `/blog/spot-market-vs-dedicated-fleet-india`
+  - **[Internal]** 18 min read · ZAFTYS Blog TMS Evaluation Guide for Indian Manufacturers: How to Choose the Right Transportatio → `/blog/tms-evaluation-guide-indian-manufacturers`
+  - **[Button]** Download PDF → *(button)*
+  - **[Button]** Read online → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+  - **[Button]** Overview → *(button)*
+  - **[Button]** Table of contents → *(button)*
+  - **[Button]** Methodology notes → *(button)*
+- **Images & Media (7 unique in `<main>`):**
+  - **`<img>`** `/images/reports/digital-freight-matching-market-2027-2036-preview.jpg?v=3` (`unspecified`) — *Alt:* "Digital Freight Matching Market Size & Forecast 2027-2036 report cover" — *Why:* Report cover / preview graphic building institutional research credibility.
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/reports/global-logistics-market-2027-2036`
+- **SEO Title:** Global Logistics Market Size and Forecast 2027-2036 \| ZAFTYS
+- **Meta Description:** Global logistics market report: US$ 4,334.3B (2026) to US$ 11,344.7B (2036), 10.1% CAGR. Road, ocean, air, warehousing, TMS & regional forecasts.
+- **Canonical:** `https://zaftys.com/reports/global-logistics-market-2027-2036` | **OG Locale:** `en_US` | **OG Image:** `/images/reports/global-logistics-market-2027-2036-preview.png`
+- **Schema `@type`s:** `BreadcrumbList`, `TechArticle`, `FAQPage`
+- **UI/UX & Layout:** 15 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 2 `<aside>` rail/callout block(s) · 2 tablist(s) · Zone B MobileHorizontalAdCarousel
+- **Headings (Exact DOM Order — 15 total):**
+  - `H1`: Global Logistics Market Size, Share & Forecast 2027-2036
+  - `H2`: Executive summary
+  - `H2`: Key findings
+  - `H2`: Methodology
+  - `H2`: Frequently asked questions
+  - `H2`: Description
+  - `H2`: Market snapshot
+  - `H2`: Coverage
+  - `H2`: Key takeaways
+  - `H2`: Table of contents
+  - `H2`: Methodology notes
+  - `H2`: Sources
+  - `H2`: Need this applied to your lanes?
+  - `H2`: Related reports
+  - `H2`: Related blog posts
+- **CTAs, Links & Interactive Buttons (26 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Reports → `/reports`
+  - **[WhatsApp]** Discuss on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[WhatsApp]** Discuss logistics planning on WhatsApp → `https://wa.me/919270923581?text=Hi%20ZAFTYS%2C%20I%20need%20a%20freight%20quote.%0A%0AFrom%3A%0ATo%3A%0ALoad%20type%20(LCV%20%2F%20open%20%2F%20tipper%20%2F%20container%20%2F%20bulker%20%2F%20tanker)%3A%0AWeight%20%2F%20trips%3A%0A`
+  - **[Internal]** 214 Pages · Market Report Digital Freight Matching Market Size & Forecast 2027-2036 View report → `/reports/digital-freight-matching-market-2027-2036`
+  - **[Internal]** 7 min read · ZAFTYS Blog Planning Commercial Shipments: Body Type, Payload, and Plant Windows Read article → `/blog/planning-industrial-shipments`
+  - **[Internal]** 7 min read · ZAFTYS Blog TMS Beyond GPS: Dispatch, Documents, and Plant Windows Read article → `/blog/tms-for-heavy-haul`
+  - **[Internal]** 18 min read · ZAFTYS Blog Spot Market vs Dedicated Contract Fleets in India: Hybrid Industrial Freight Strateg → `/blog/spot-market-vs-dedicated-fleet-india`
+  - **[Internal]** 30 min read · ZAFTYS Blog Container Trucking in India: Ports, Chassis, and Backhaul Read article → `/blog/container-trucking-logistics-india`
+  - **[Button]** Download PDF → *(button)*
+  - **[Button]** Read online → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+  - **[Button]** Overview → *(button)*
+  - **[Button]** Table of contents → *(button)*
+  - **[Button]** Methodology notes → *(button)*
+- **Images & Media (7 unique in `<main>`):**
+  - **`<img>`** `/images/reports/global-logistics-market-2027-2036-preview.png?v=2` (`unspecified`) — *Alt:* "Global Logistics Market Size, Share & Forecast 2027-2036 report cover" — *Why:* Report cover / preview graphic building institutional research credibility.
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/resources`
+- **SEO Title:** Resources \| Free Tools, Blog & Market Reports \| ZAFTYS
+- **Meta Description:** ZAFTYS Resources hub: open free no-login logistics calculators, operations blogs, and institutional market reports for Indian freight teams.
+- **Canonical:** `https://zaftys.com/resources` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `CollectionPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 2 `<section>` bands
+- **Headings (Exact DOM Order — 6 total):**
+  - `H1`: Free tools, ops blogs, and market reports
+  - `H2`: What you can open from Resources
+  - `H2`: Free Tools
+  - `H2`: Blogs
+  - `H2`: Market Reports
+  - `H2`: Built directly from live domestic FTL and global EXIM operations
+- **CTAs, Links & Interactive Buttons (14 unique in `<main>`):**
+  - **[Internal]** Open 24 Free Tools → `/free-tools`
+  - **[Internal]** Read 57 Ops Blogs → `/blog`
+  - **[Internal]** Market Reports → `/reports`
+  - **[Internal]** Browse all 24 free tools → `/free-tools`
+  - **[Internal]** Open blog → `/blog`
+  - **[Internal]** Browse reports → `/reports`
+  - **[Internal]** LR / Bilty PDF Maker → `/free-tools/lr-bilty-generator`
+  - **[Internal]** e-Way Bill Calculator → `/free-tools/eway-bill-validity-calculator`
+  - **[Internal]** CBM & DIM Calculator → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Commercial Invoice PDF → `/free-tools/commercial-invoice-generator`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/pricing`
+  - **[Internal]** NAN-C 3-Tier AI → `/nan-c`
+  - **[Internal]** TranZfort (0% & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+- **Images & Media (1 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-resources-BrbS4dkD.webp` (`1920×1080`) — *Alt:* "ZAFTYS blog guides and market reports" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+
+---
+
+### 09. Free Tools Hub & Calculators (25 pages)
+
+#### `/free-tools`
+- **SEO Title:** 24 Free Logistics Tools: LR Bilty, e-Way Bill, CBM \| ZAFTYS
+- **Meta Description:** 24 free browser-local tools (no login): LR/Bilty PDF, e-Way Bill, CBM/DIM, load comparison, detention, FSC, rate con, driver pay & factoring.
+- **Canonical:** `https://zaftys.com/free-tools` | **OG Locale:** `en_IN` | **OG Image:** `/images/og/free-tools.png`
+- **Schema `@type`s:** `CollectionPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 3 `<section>` bands · 1 tablist(s) · Interactive form/calculator (1 inputs/selects) · Zone B MobileHorizontalAdCarousel
+- **Headings (Exact DOM Order — 27 total):**
+  - `H1`: Free Logistics Tools & Calculators
+  - `H2`: All 24 free tools
+  - `H3`: Free Online LR / Bilty PDF Maker
+  - `H3`: 32ft Container & Truck Load Calculator
+  - `H3`: India Axle Load & GVW Limit Calculator
+  - `H3`: Diesel Escalation & Negative Adjustment
+  - `H3`: Truck Freight Rate & PTKM Calculator
+  - `H3`: e-Way Bill Validity Calculator
+  - `H3`: MoRTH ODC Permit & Trailer Matcher
+  - `H3`: Truck Trip Profit & Margin Calculator
+  - `H3`: Universal CBM, Chargeable & DIM Weight Calculator
+  - `H3`: Visual Container & Pallet Load Calculator
+  - `H3`: US NMFC Freight Class & Density Calculator
+  - `H3`: LCL vs. FCL Break-Even & Landed Cost Calculator
+  - `H3`: Free Commercial Invoice Generator (PDF)
+  - `H3`: Free Packing List Generator (PDF)
+  - `H3`: Load Comparison & Best Load Picker
+  - `H3`: Detention, Layover & TONU Calculator
+  - `H3`: Contract Fuel Surcharge (FSC) Calculator
+  - `H3`: Free Rate Confirmation Generator (PDF)
+  - `H3`: Broker & Carrier Verification Checklist
+  - `H3`: POD & Freight Invoice Packet Checker
+  - `H3`: Dispatch Fee & ROI Calculator
+  - `H3`: Driver Pay & Weekly Settlement Calculator
+  - `H3`: Freight Factoring Cost & Cashflow Calculator
+  - `H3`: Weekly Truck Dispatch & Revenue Planner
+  - `H2`: Ready to run dispatch and billing in one place?
+- **CTAs, Links & Interactive Buttons (50 unique in `<main>`):**
+  - **[Internal]** Open Free LR / Bilty Maker → `/free-tools/lr-bilty-generator`
+  - **[Internal]** Start Free with ZAFTYS TMS → `/pricing`
+  - **[Internal]** Use Tool → `/free-tools/lr-bilty-generator`
+  - **[Internal]** Use Tool → `/free-tools/32ft-container-load-calculator`
+  - **[Internal]** Use Tool → `/free-tools/axle-load-gvw-calculator`
+  - **[Internal]** Use Tool → `/free-tools/diesel-escalation-calculator`
+  - **[Internal]** Use Tool → `/free-tools/freight-rate-calculator`
+  - **[Internal]** Use Tool → `/free-tools/eway-bill-validity-calculator`
+  - **[Internal]** Use Tool → `/free-tools/odc-permit-trailer-matcher`
+  - **[Internal]** Use Tool → `/free-tools/trip-profit-calculator`
+  - **[Internal]** Use Tool → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Use Tool → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** Use Tool → `/free-tools/freight-class-density-calculator`
+  - **[Internal]** Use Tool → `/free-tools/landed-cost-lcl-fcl-calculator`
+  - **[Internal]** Use Tool → `/free-tools/commercial-invoice-generator`
+  - **[Internal]** Use Tool → `/free-tools/packing-list-generator`
+  - **[Internal]** Use Tool → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Use Tool → `/free-tools/detention-layover-calculator`
+  - **[Internal]** Use Tool → `/free-tools/fuel-surcharge-calculator`
+  - **[Internal]** Use Tool → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** Use Tool → `/free-tools/broker-carrier-verification`
+  - **[Internal]** Use Tool → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** Use Tool → `/free-tools/dispatch-fee-calculator`
+  - **[Internal]** Use Tool → `/free-tools/driver-pay-settlement-calculator`
+  - **[Internal]** Use Tool → `/free-tools/freight-factoring-calculator`
+  - **[Internal]** Use Tool → `/free-tools/weekly-dispatch-planner`
+  - **[Internal]** Read the GTA GST guide → `/blog/gst-on-gta-rcm-forward-charge-consignment-note-rules-guide`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Start Free → `/pricing`
+  - **[Internal]** Book a Demo → `/contact?intent=demo`
+  - **[Button]** All Markets → *(button)*
+  - **[Button]** India → *(button)*
+  - **[Button]** Global / EXIM → *(button)*
+  - **[Button]** US → *(button)*
+  - **[Button]** All → *(button)*
+  - **[Button]** Indian Transport & Logistics → *(button)*
+  - **[Button]** Global Freight → *(button)*
+  - **[Button]** Load Planning → *(button)*
+  - **[Button]** Cost Calculators → *(button)*
+  - **[Button]** Shipping Documents → *(button)*
+  - **[Button]** Compliance → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (5 unique in `<main>`):**
+  - **`<img>`** `/assets/hero-resources-BrbS4dkD.webp` (`1920×1080`) — *Alt:* "ZAFTYS blog guides and market reports" — *Why:* Full-bleed section/page hero background giving immediate visual context for this service or product.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/32ft-container-load-calculator`
+- **SEO Title:** Free 32ft Container Load Calculator (SXL/MXL) \| ZAFTYS
+- **Meta Description:** Calculate 32ft SXL (7-9T) vs MXL (14-18T) container capacity in CFT, CBM & tons. Multi-SKU, pallet presets, stackability & 14ft to 32ft HQ comparison.
+- **Canonical:** `https://zaftys.com/free-tools/32ft-container-load-calculator` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 7 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (11 inputs/selects) · 1 data table(s) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 13 total):**
+  - `H1`: 32ft Container & Truck Load Calculator (SXL vs MXL)
+  - `H2`: 1. Cargo SKUs (1/6)
+  - `H2`: 2. Live Capacity Output
+  - `H3`: All Indian Container Chassis Comparison (14ft to 32ft HQ)
+  - `H2`: 32ft SXL vs. 32ft MXL vs. High Cube: How to Choose
+  - `H2`: CFT & CBM Conversion Formula (Worked Example)
+  - `H2`: Frequently Asked Questions
+  - `H3`: What is the exact CFT and CBM capacity of a 32 feet container truck?
+  - `H3`: How many Indian standard pallets (1200×1000 mm) fit in a 32ft container?
+  - `H3`: What is the payload difference between 32ft SXL and 32ft MXL?
+  - `H3`: When should I book a 32ft High Cube (HQ) container?
+  - `H3`: What happens if my shipment exceeds one 32ft MXL?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (42 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** LR / Bilty PDF → `/free-tools/lr-bilty-generator`
+  - **[Internal]** 32ft Load → `/free-tools/32ft-container-load-calculator`
+  - **[Internal]** Axle & GVW → `/free-tools/axle-load-gvw-calculator`
+  - **[Internal]** Diesel Clause → `/free-tools/diesel-escalation-calculator`
+  - **[Internal]** Freight & PTKM → `/free-tools/freight-rate-calculator`
+  - **[Internal]** e-Way Validity → `/free-tools/eway-bill-validity-calculator`
+  - **[Internal]** ODC & Trailer → `/free-tools/odc-permit-trailer-matcher`
+  - **[Internal]** Trip Profit → `/free-tools/trip-profit-calculator`
+  - **[Internal]** Benchmark Rate → `/free-tools/freight-rate-calculator?truck=32ft-sxl&payload=8.1`
+  - **[Internal]** Post Load Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Guide 32ft Container SXL vs MXL Deep Guide Open → `/blog/32-feet-container-truck-dimensions-payload-sxl-mxl-guide`
+  - **[Internal]** Tool Axle Load & MoRTH GVW Calculator Open → `/free-tools/axle-load-gvw-calculator`
+  - **[Internal]** Tool Truck Freight Rate & PTKM Calculator Open → `/free-tools/freight-rate-calculator`
+  - **[Internal]** View Pricing → `/pricing`
+  - **[Button]** FMCG Carton (60×40×40 cm) → *(button)*
+  - **[Button]** Standard Pallet (1200×1000×1200 mm) → *(button)*
+  - **[Button]** Euro Pallet (1200×800×1100 mm) → *(button)*
+  - **[Button]** 200L Steel Drum (58×58×90 cm) → *(button)*
+  - **[Button]** IBC Tank (120×100×116 cm) → *(button)*
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Share on WhatsApp → *(button)*
+  - **[Button]** Download Load Plan PDF → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** Add Cargo SKU → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/axle-load-gvw-calculator`
+- **SEO Title:** Free Axle Load & GVW Calculator (6W–55T) \| ZAFTYS
+- **Meta Description:** Check legal MoRTH GVW limits, axle caps, net payload after tare, 5% tolerance & Sec 194 overload fine risk for 6W to 18W trucks and trailers.
+- **Canonical:** `https://zaftys.com/free-tools/axle-load-gvw-calculator` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 7 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (7 inputs/selects) · 1 data table(s) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 13 total):**
+  - `H1`: India Truck Axle Load & GVW Limit Calculator (MoRTH)
+  - `H2`: 1. Vehicle & Load Inputs
+  - `H2`: 2. Compliance Verdict
+  - `H3`: Indian Truck, Tractor & Trailer GVW Reference Directory
+  - `H2`: How MoRTH Axle Load & GVW Caps Work in India
+  - `H2`: Section 194(1) Overload Penalty Formula (Worked Example)
+  - `H2`: Frequently Asked Questions
+  - `H3`: What is the maximum GVW for rigid trucks in India?
+  - `H3`: How much can a 10-wheeler, 12-wheeler, 14-wheeler, and 55T trailer legally carry?
+  - `H3`: Does the 5% tolerance mean overloading by 5% is legal?
+  - `H3`: What is the penalty for refusing a highway weighbridge check?
+  - `H3`: How does pneumatic suspension affect MoRTH axle limits?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (51 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** LR / Bilty PDF → `/free-tools/lr-bilty-generator`
+  - **[Internal]** 32ft Load → `/free-tools/32ft-container-load-calculator`
+  - **[Internal]** Axle & GVW → `/free-tools/axle-load-gvw-calculator`
+  - **[Internal]** Diesel Clause → `/free-tools/diesel-escalation-calculator`
+  - **[Internal]** Freight & PTKM → `/free-tools/freight-rate-calculator`
+  - **[Internal]** e-Way Validity → `/free-tools/eway-bill-validity-calculator`
+  - **[Internal]** ODC & Trailer → `/free-tools/odc-permit-trailer-matcher`
+  - **[Internal]** Trip Profit → `/free-tools/trip-profit-calculator`
+  - **[Internal]** Explore ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Guide India Axle Load Norms & GVW Deep Guide Open → `/blog/india-axle-load-gvw-limits-heavy-freight`
+  - **[Internal]** Guide Steel Coil Flatbed Transport Guide Open → `/blog/steel-coil-transport-basics`
+  - **[Internal]** Tool MoRTH ODC Permit & Trailer Matcher Open → `/free-tools/odc-permit-trailer-matcher`
+  - **[Internal]** Tool 32ft Container Load & CFT Calculator Open → `/free-tools/32ft-container-load-calculator`
+  - **[Internal]** View Pricing → `/pricing`
+  - **[Button]** All Vehicles (20) → *(button)*
+  - **[Button]** LCV / ICV & 32ft → *(button)*
+  - **[Button]** Rigid (6W-18W) → *(button)*
+  - **[Button]** Trailers (30.5T-55T) → *(button)*
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Share on WhatsApp → *(button)*
+  - **[Button]** Download RTO Report PDF → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** Plan Load (Tare + Cargo) → *(button)*
+  - **[Button]** Verify Weighbridge Slip → *(button)*
+  - **[Button]** MT → *(button)*
+  - **[Button]** kg → *(button)*
+  - **[Button]** All Classes → *(button)*
+  - **[Button]** LCV / ICV (4W–6W) → *(button)*
+  - **[Button]** 32ft Containers → *(button)*
+  - **[Button]** Rigid (10W–18W) → *(button)*
+  - **[Button]** Tractor-Trailers (40T–55T) → *(button)*
+  - **[Button]** Load in Calc → *(button)*
+  - **[Button]** Show All 45 Matching Models → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/broker-carrier-verification`
+- **SEO Title:** Broker & Carrier Verification Checklist \| ZAFTYS
+- **Meta Description:** Verify US FMCSA, Canada, UK, and EU carrier authority, insurance, and remittance safety with official registry links and a printable audit log.
+- **Canonical:** `https://zaftys.com/free-tools/broker-carrier-verification` | **OG Locale:** `en_US` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 6 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (13 inputs/selects) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 7 total):**
+  - `H1`: Broker & Carrier Verification Checklist
+  - `H2`: 5-Point Anti-Fraud Verification Checklist
+  - `H2`: Why Official Registry Callbacks Beat Automated Trust Scores
+  - `H2`: Frequently Asked Questions
+  - `H3`: Does this tool pull live FMCSA API data?
+  - `H3`: Why does it flag free webmail domains like Gmail?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (44 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** CBM & DIM Weight → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Container & Pallet → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** NMFC Freight Class → `/free-tools/freight-class-density-calculator`
+  - **[Internal]** LCL vs FCL Cost → `/free-tools/landed-cost-lcl-fcl-calculator`
+  - **[Internal]** Commercial Invoice → `/free-tools/commercial-invoice-generator`
+  - **[Internal]** Packing List PDF → `/free-tools/packing-list-generator`
+  - **[Internal]** Load Comparison → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Detention & TONU → `/free-tools/detention-layover-calculator`
+  - **[Internal]** Fuel Surcharge (FSC) → `/free-tools/fuel-surcharge-calculator`
+  - **[Internal]** Rate Con PDF → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** Carrier Verification → `/free-tools/broker-carrier-verification`
+  - **[Internal]** POD & Invoice Check → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** Dispatch Fee ROI → `/free-tools/dispatch-fee-calculator`
+  - **[Internal]** Driver Settlement → `/free-tools/driver-pay-settlement-calculator`
+  - **[Internal]** Freight Factoring → `/free-tools/freight-factoring-calculator`
+  - **[Internal]** Weekly Planner → `/free-tools/weekly-dispatch-planner`
+  - **[External]** Open Official Portal → `https://safer.fmcsa.dot.gov/CompanySnapshot.aspx`
+  - **[Internal]** Open Rate Con Generator → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Tool Rate Confirmation Generator (PDF) Open → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** Tool POD & Freight Invoice Packet Checker Open → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** Tool Load Comparison & Best Load Picker Open → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Browse All Global Tools → `/free-tools`
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Share on WhatsApp → *(button)*
+  - **[Button]** Download Verification Log PDF → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/cbm-dim-weight-calculator`
+- **SEO Title:** Free CBM, Chargeable & DIM Weight Calculator \| ZAFTYS
+- **Meta Description:** Calculate cubic meters (CBM), cubic feet (CFT), Air & Courier dimensional weight, Ocean LCL W/M revenue tons, and 20ft/40ft container fill %.
+- **Canonical:** `https://zaftys.com/free-tools/cbm-dim-weight-calculator` | **OG Locale:** `en_US` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 7 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (13 inputs/selects) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 9 total):**
+  - `H1`: Universal CBM, Chargeable & DIM Weight Calculator
+  - `H2`: Cargo Dimensions (cm & kg)
+  - `H2`: How CBM and Chargeable Weight Are Calculated
+  - `H2`: How to Reduce Dimensional Weight Surcharges
+  - `H2`: Frequently Asked Questions
+  - `H3`: What is the difference between Air ÷6000 and Courier ÷5000?
+  - `H3`: How does Ocean LCL W/M (Weight or Measure) work?
+  - `H3`: Does non-stackable cargo change CBM?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (52 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** CBM & DIM Weight → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Container & Pallet → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** NMFC Freight Class → `/free-tools/freight-class-density-calculator`
+  - **[Internal]** LCL vs FCL Cost → `/free-tools/landed-cost-lcl-fcl-calculator`
+  - **[Internal]** Commercial Invoice → `/free-tools/commercial-invoice-generator`
+  - **[Internal]** Packing List PDF → `/free-tools/packing-list-generator`
+  - **[Internal]** Load Comparison → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Detention & TONU → `/free-tools/detention-layover-calculator`
+  - **[Internal]** Fuel Surcharge (FSC) → `/free-tools/fuel-surcharge-calculator`
+  - **[Internal]** Rate Con PDF → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** Carrier Verification → `/free-tools/broker-carrier-verification`
+  - **[Internal]** POD & Invoice Check → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** Dispatch Fee ROI → `/free-tools/dispatch-fee-calculator`
+  - **[Internal]** Driver Settlement → `/free-tools/driver-pay-settlement-calculator`
+  - **[Internal]** Freight Factoring → `/free-tools/freight-factoring-calculator`
+  - **[Internal]** Weekly Planner → `/free-tools/weekly-dispatch-planner`
+  - **[Internal]** Compare LCL vs 20ft FCL → `/free-tools/landed-cost-lcl-fcl-calculator`
+  - **[Internal]** All Global Tools → `/free-tools`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Tool Container & Pallet Load Tool Open → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** Tool LCL vs FCL Landed Cost Open → `/free-tools/landed-cost-lcl-fcl-calculator`
+  - **[Internal]** Tool Packing List Generator Open → `/free-tools/packing-list-generator`
+  - **[Internal]** Browse All Global Tools → `/free-tools`
+  - **[Button]** Metric (cm / kg) → *(button)*
+  - **[Button]** Imperial (in / lbs) → *(button)*
+  - **[Button]** Air Freight ÷ 6,000 cm³ / ÷ 166 in³ → *(button)*
+  - **[Button]** Express Courier ÷ 5,000 cm³ / ÷ 139 in³ → *(button)*
+  - **[Button]** Ocean LCL (W/M) 1 CBM = 1,000 kg → *(button)*
+  - **[Button]** EU Road LTL 1 CBM = 333 kg → *(button)*
+  - **[Button]** Add Row → *(button)*
+  - **[Button]** Remove row → *(button)*
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Share on WhatsApp → *(button)*
+  - **[Button]** Download PDF → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/commercial-invoice-generator`
+- **SEO Title:** Free Commercial Invoice Generator PDF \| ZAFTYS
+- **Meta Description:** Create customs-ready international Commercial Invoices with HS codes, Incoterms 2020, EORI/EIN/IEC tax IDs, and instant zero-login PDF download.
+- **Canonical:** `https://zaftys.com/free-tools/commercial-invoice-generator` | **OG Locale:** `en_US` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 6 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (30 inputs/selects) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 6 total):**
+  - `H1`: Free Commercial Invoice Generator (Customs-Ready PDF)
+  - `H2`: Mandatory Fields Customs Officers Check on Every Commercial Invoice
+  - `H2`: Frequently Asked Questions
+  - `H3`: Is my invoice data uploaded to any server?
+  - `H3`: Can I auto-create a matching Packing List?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (51 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** CBM & DIM Weight → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Container & Pallet → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** NMFC Freight Class → `/free-tools/freight-class-density-calculator`
+  - **[Internal]** LCL vs FCL Cost → `/free-tools/landed-cost-lcl-fcl-calculator`
+  - **[Internal]** Commercial Invoice → `/free-tools/commercial-invoice-generator`
+  - **[Internal]** Packing List PDF → `/free-tools/packing-list-generator`
+  - **[Internal]** Load Comparison → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Detention & TONU → `/free-tools/detention-layover-calculator`
+  - **[Internal]** Fuel Surcharge (FSC) → `/free-tools/fuel-surcharge-calculator`
+  - **[Internal]** Rate Con PDF → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** Carrier Verification → `/free-tools/broker-carrier-verification`
+  - **[Internal]** POD & Invoice Check → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** Dispatch Fee ROI → `/free-tools/dispatch-fee-calculator`
+  - **[Internal]** Driver Settlement → `/free-tools/driver-pay-settlement-calculator`
+  - **[Internal]** Freight Factoring → `/free-tools/freight-factoring-calculator`
+  - **[Internal]** Weekly Planner → `/free-tools/weekly-dispatch-planner`
+  - **[Internal]** All Global Tools → `/free-tools`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Tool Packing List Generator Open → `/free-tools/packing-list-generator`
+  - **[Internal]** Tool Landed Cost Calculator Open → `/free-tools/landed-cost-lcl-fcl-calculator`
+  - **[Internal]** Tool All Global Tools Open → `/free-tools`
+  - **[Internal]** Browse All Global Tools → `/free-tools`
+  - **[Button]** USD → *(button)*
+  - **[Button]** CAD → *(button)*
+  - **[Button]** EUR → *(button)*
+  - **[Button]** GBP → *(button)*
+  - **[Button]** INR → *(button)*
+  - **[Button]** Add Item → *(button)*
+  - **[Button]** Remove item → *(button)*
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Share on WhatsApp → *(button)*
+  - **[Button]** Download Commercial Invoice PDF → *(button)*
+  - **[Button]** Generate Matching Packing List → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/container-pallet-load-calculator`
+- **SEO Title:** Free 20ft, 40ft & 53ft Container Load Calculator \| ZAFTYS
+- **Meta Description:** Calculate how many cartons fit on EUR, GMA 48x40, or ISO pallets and inside 20ft, 40ft, 40ft HC, and 53ft Dry Van containers with payload checks.
+- **Canonical:** `https://zaftys.com/free-tools/container-pallet-load-calculator` | **OG Locale:** `en_US` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 7 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (8 inputs/selects) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 7 total):**
+  - `H1`: Container & Pallet Load Calculator (20ft, 40ft, 40ft HC & 53ft)
+  - `H2`: How 2-Stage Pallet & Container Optimization Works
+  - `H2`: Cube-Out vs. Weight-Out in Ocean & US Road Freight
+  - `H2`: Frequently Asked Questions
+  - `H3`: How many EUR vs GMA pallets fit in a 40ft container?
+  - `H3`: Why does a 53ft Dry Van have a lower max payload than a 20ft container?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (55 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** CBM & DIM Weight → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Container & Pallet → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** NMFC Freight Class → `/free-tools/freight-class-density-calculator`
+  - **[Internal]** LCL vs FCL Cost → `/free-tools/landed-cost-lcl-fcl-calculator`
+  - **[Internal]** Commercial Invoice → `/free-tools/commercial-invoice-generator`
+  - **[Internal]** Packing List PDF → `/free-tools/packing-list-generator`
+  - **[Internal]** Load Comparison → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Detention & TONU → `/free-tools/detention-layover-calculator`
+  - **[Internal]** Fuel Surcharge (FSC) → `/free-tools/fuel-surcharge-calculator`
+  - **[Internal]** Rate Con PDF → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** Carrier Verification → `/free-tools/broker-carrier-verification`
+  - **[Internal]** POD & Invoice Check → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** Dispatch Fee ROI → `/free-tools/dispatch-fee-calculator`
+  - **[Internal]** Driver Settlement → `/free-tools/driver-pay-settlement-calculator`
+  - **[Internal]** Freight Factoring → `/free-tools/freight-factoring-calculator`
+  - **[Internal]** Weekly Planner → `/free-tools/weekly-dispatch-planner`
+  - **[Internal]** Open CBM & DIM Calculator → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** All Global Tools → `/free-tools`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Tool LCL vs FCL Landed Cost Open → `/free-tools/landed-cost-lcl-fcl-calculator`
+  - **[Internal]** Tool Packing List Generator Open → `/free-tools/packing-list-generator`
+  - **[Internal]** Tool CBM & DIM Weight Tool Open → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Browse All Global Tools → `/free-tools`
+  - **[Button]** Metric (cm / kg) → *(button)*
+  - **[Button]** Imperial (in / lbs) → *(button)*
+  - **[Button]** 20ft Standard Dry 33.2 CBM → *(button)*
+  - **[Button]** 40ft Standard Dry 67.7 CBM → *(button)*
+  - **[Button]** 40ft High Cube 76.3 CBM → *(button)*
+  - **[Button]** 45ft High Cube 86 CBM → *(button)*
+  - **[Button]** 53ft US Dry Van 113.6 CBM → *(button)*
+  - **[Button]** EUR / EPAL (120×80 cm) → *(button)*
+  - **[Button]** GMA US (48×40 in) → *(button)*
+  - **[Button]** ISO / Asia (120×100 cm) → *(button)*
+  - **[Button]** Floor-Loaded (No Pallet) → *(button)*
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Share on WhatsApp → *(button)*
+  - **[Button]** Download PDF → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/detention-layover-calculator`
+- **SEO Title:** Free Detention, Layover & TONU Calculator \| ZAFTYS
+- **Meta Description:** Calculate pickup/delivery detention with free time, grace period, rounding rules, layover days, and TONU claims with a PDF packet summary.
+- **Canonical:** `https://zaftys.com/free-tools/detention-layover-calculator` | **OG Locale:** `en_US` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 7 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (18 inputs/selects) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 6 total):**
+  - `H1`: Detention, Layover & TONU Calculator
+  - `H2`: Free Time, Grace Period & Rounding Rules
+  - `H2`: Evidence Required to Collect Detention
+  - `H2`: Frequently Asked Questions
+  - `H3`: Are detention, layover, and TONU billed together?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (48 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** CBM & DIM Weight → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Container & Pallet → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** NMFC Freight Class → `/free-tools/freight-class-density-calculator`
+  - **[Internal]** LCL vs FCL Cost → `/free-tools/landed-cost-lcl-fcl-calculator`
+  - **[Internal]** Commercial Invoice → `/free-tools/commercial-invoice-generator`
+  - **[Internal]** Packing List PDF → `/free-tools/packing-list-generator`
+  - **[Internal]** Load Comparison → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Detention & TONU → `/free-tools/detention-layover-calculator`
+  - **[Internal]** Fuel Surcharge (FSC) → `/free-tools/fuel-surcharge-calculator`
+  - **[Internal]** Rate Con PDF → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** Carrier Verification → `/free-tools/broker-carrier-verification`
+  - **[Internal]** POD & Invoice Check → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** Dispatch Fee ROI → `/free-tools/dispatch-fee-calculator`
+  - **[Internal]** Driver Settlement → `/free-tools/driver-pay-settlement-calculator`
+  - **[Internal]** Freight Factoring → `/free-tools/freight-factoring-calculator`
+  - **[Internal]** Weekly Planner → `/free-tools/weekly-dispatch-planner`
+  - **[Internal]** Open POD Packet Checker → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Tool Load Comparison Calculator Open → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Tool POD & Invoice Packet Checker Open → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** Guide Demurrage vs Detention Guide Open → `/blog/demurrage-vs-detention-vs-per-diem-free-time-dispute-guide`
+  - **[Internal]** Browse All Global Tools → `/free-tools`
+  - **[Button]** USD → *(button)*
+  - **[Button]** CAD → *(button)*
+  - **[Button]** EUR → *(button)*
+  - **[Button]** GBP → *(button)*
+  - **[Button]** INR → *(button)*
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Share on WhatsApp → *(button)*
+  - **[Button]** Download Claim PDF → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/diesel-escalation-calculator`
+- **SEO Title:** Diesel Escalation & Freight Clause Calculator \| ZAFTYS
+- **Meta Description:** Calculate transport diesel price escalation or negative freight adjustment in India with sensitivity ladder, monthly impact & contract clause.
+- **Canonical:** `https://zaftys.com/free-tools/diesel-escalation-calculator` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 7 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (10 inputs/selects) · 1 data table(s) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 13 total):**
+  - `H1`: Diesel Escalation & Freight Negative Adjustment Calculator
+  - `H2`: 1. Contract Parameters
+  - `H2`: 2. Revised Freight Rate
+  - `H3`: Diesel Sensitivity Rate-Card Ladder (−₹6/L to +₹6/L)
+  - `H2`: Diesel Escalation vs. Freight Negative Adjustment Explained
+  - `H2`: Worked Example (40% Fuel Weightage Method)
+  - `H2`: Frequently Asked Questions
+  - `H3`: What does freight negative adjustment mean in Indian transport contracts?
+  - `H3`: Which diesel escalation formula is better: Fuel Weightage % or KMPL?
+  - `H3`: Which diesel price benchmark should we cite in the contract?
+  - `H3`: What is a deadband trigger in a fuel surcharge clause?
+  - `H3`: Does GST apply on the revised escalated freight amount?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (44 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** LR / Bilty PDF → `/free-tools/lr-bilty-generator`
+  - **[Internal]** 32ft Load → `/free-tools/32ft-container-load-calculator`
+  - **[Internal]** Axle & GVW → `/free-tools/axle-load-gvw-calculator`
+  - **[Internal]** Diesel Clause → `/free-tools/diesel-escalation-calculator`
+  - **[Internal]** Freight & PTKM → `/free-tools/freight-rate-calculator`
+  - **[Internal]** e-Way Validity → `/free-tools/eway-bill-validity-calculator`
+  - **[Internal]** ODC & Trailer → `/free-tools/odc-permit-trailer-matcher`
+  - **[Internal]** Trip Profit → `/free-tools/trip-profit-calculator`
+  - **[Internal]** Explore ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Guide How to Write a Diesel Surcharge Clause (Deep Guide) Open → `/blog/diesel-surcharge-freight-contract-india`
+  - **[Internal]** Tool Truck Freight Rate & PTKM Calculator Open → `/free-tools/freight-rate-calculator`
+  - **[Internal]** Platform ZAFTYS TMS Pricing ($0 Solo · $79/mo Team) Open → `/pricing`
+  - **[Internal]** View Pricing → `/pricing`
+  - **[Button]** Fuel Weightage % Method → *(button)*
+  - **[Button]** KMPL Mileage Method → *(button)*
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Share on WhatsApp → *(button)*
+  - **[Button]** Download Annexure PDF → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** -₹5 (₹85.0) → *(button)*
+  - **[Button]** -₹2 (₹88.0) → *(button)*
+  - **[Button]** +₹2 (₹92.0) → *(button)*
+  - **[Button]** +₹5 (₹95.0) → *(button)*
+  - **[Button]** ₹/L → *(button)*
+  - **[Button]** % → *(button)*
+  - **[Button]** Copy Clause → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/dispatch-fee-calculator`
+- **SEO Title:** Dispatch Fee & ROI Calculator \| ZAFTYS
+- **Meta Description:** Compare percentage dispatch fees, flat weekly rates, and in-house dispatch costs. Calculate break-even rate uplift and monthly net profit. No login.
+- **Canonical:** `https://zaftys.com/free-tools/dispatch-fee-calculator` | **OG Locale:** `en_US` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 6 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (8 inputs/selects) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 6 total):**
+  - `H1`: Dispatch Fee & ROI Calculator
+  - `H2`: When Percentage Dispatch Stops Making Sense
+  - `H2`: Frequently Asked Questions
+  - `H3`: How is break-even rate uplift calculated?
+  - `H3`: Does ZAFTYS charge a percentage of load revenue?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (48 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** CBM & DIM Weight → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Container & Pallet → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** NMFC Freight Class → `/free-tools/freight-class-density-calculator`
+  - **[Internal]** LCL vs FCL Cost → `/free-tools/landed-cost-lcl-fcl-calculator`
+  - **[Internal]** Commercial Invoice → `/free-tools/commercial-invoice-generator`
+  - **[Internal]** Packing List PDF → `/free-tools/packing-list-generator`
+  - **[Internal]** Load Comparison → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Detention & TONU → `/free-tools/detention-layover-calculator`
+  - **[Internal]** Fuel Surcharge (FSC) → `/free-tools/fuel-surcharge-calculator`
+  - **[Internal]** Rate Con PDF → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** Carrier Verification → `/free-tools/broker-carrier-verification`
+  - **[Internal]** POD & Invoice Check → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** Dispatch Fee ROI → `/free-tools/dispatch-fee-calculator`
+  - **[Internal]** Driver Settlement → `/free-tools/driver-pay-settlement-calculator`
+  - **[Internal]** Freight Factoring → `/free-tools/freight-factoring-calculator`
+  - **[Internal]** Weekly Planner → `/free-tools/weekly-dispatch-planner`
+  - **[Internal]** Open Load Comparison → `/free-tools/load-comparison-calculator`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Tool Load Comparison & Best Load Picker Open → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Tool Weekly Truck Dispatch Planner Open → `/free-tools/weekly-dispatch-planner`
+  - **[Internal]** Tool Driver Pay & Settlement Calculator Open → `/free-tools/driver-pay-settlement-calculator`
+  - **[Internal]** Browse All Global Tools → `/free-tools`
+  - **[Button]** USD → *(button)*
+  - **[Button]** CAD → *(button)*
+  - **[Button]** EUR → *(button)*
+  - **[Button]** GBP → *(button)*
+  - **[Button]** INR → *(button)*
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Share on WhatsApp → *(button)*
+  - **[Button]** Download ROI PDF → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/driver-pay-settlement-calculator`
+- **SEO Title:** Driver Pay & Weekly Settlement Calculator \| ZAFTYS
+- **Meta Description:** Calculate truck driver pay per mile, percentage of gross, or flat rate with detention, deductions, and zero-watermark PDF settlement sheets. No login.
+- **Canonical:** `https://zaftys.com/free-tools/driver-pay-settlement-calculator` | **OG Locale:** `en_US` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 6 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (14 inputs/selects) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 9 total):**
+  - `H1`: Driver Pay & Weekly Settlement Calculator
+  - `H2`: Base Pay Inputs
+  - `H2`: Additions ($)
+  - `H2`: Deductions ($)
+  - `H2`: Preventing Settlement Disputes Every Friday
+  - `H2`: Frequently Asked Questions
+  - `H3`: Does this calculate W-2 payroll taxes or 1099 withholdings?
+  - `H3`: Is driver pay data stored on ZAFTYS servers?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (51 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** CBM & DIM Weight → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Container & Pallet → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** NMFC Freight Class → `/free-tools/freight-class-density-calculator`
+  - **[Internal]** LCL vs FCL Cost → `/free-tools/landed-cost-lcl-fcl-calculator`
+  - **[Internal]** Commercial Invoice → `/free-tools/commercial-invoice-generator`
+  - **[Internal]** Packing List PDF → `/free-tools/packing-list-generator`
+  - **[Internal]** Load Comparison → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Detention & TONU → `/free-tools/detention-layover-calculator`
+  - **[Internal]** Fuel Surcharge (FSC) → `/free-tools/fuel-surcharge-calculator`
+  - **[Internal]** Rate Con PDF → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** Carrier Verification → `/free-tools/broker-carrier-verification`
+  - **[Internal]** POD & Invoice Check → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** Dispatch Fee ROI → `/free-tools/dispatch-fee-calculator`
+  - **[Internal]** Driver Settlement → `/free-tools/driver-pay-settlement-calculator`
+  - **[Internal]** Freight Factoring → `/free-tools/freight-factoring-calculator`
+  - **[Internal]** Weekly Planner → `/free-tools/weekly-dispatch-planner`
+  - **[Internal]** Open Weekly Planner → `/free-tools/weekly-dispatch-planner`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Tool Weekly Truck Dispatch Planner Open → `/free-tools/weekly-dispatch-planner`
+  - **[Internal]** Tool Detention, Layover & TONU Calculator Open → `/free-tools/detention-layover-calculator`
+  - **[Internal]** Tool Dispatch Fee & ROI Calculator Open → `/free-tools/dispatch-fee-calculator`
+  - **[Internal]** Browse All Global Tools → `/free-tools`
+  - **[Button]** Metric (km) → *(button)*
+  - **[Button]** Imperial (mi) → *(button)*
+  - **[Button]** USD → *(button)*
+  - **[Button]** CAD → *(button)*
+  - **[Button]** EUR → *(button)*
+  - **[Button]** GBP → *(button)*
+  - **[Button]** INR → *(button)*
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Share on WhatsApp → *(button)*
+  - **[Button]** Download Settlement PDF → *(button)*
+  - **[Button]** Start Blank → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/eway-bill-validity-calculator`
+- **SEO Title:** e-Way Bill Validity Calculator (200 & 20 km ODC) \| ZAFTYS
+- **Meta Description:** Calculate exact GST e-Way Bill expiry date, 8-hour extension window & days under CGST Rule 138(10): 200 km/day normal vs 20 km/day ODC.
+- **Canonical:** `https://zaftys.com/free-tools/eway-bill-validity-calculator` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 7 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (4 inputs/selects) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 12 total):**
+  - `H1`: GST e-Way Bill Validity Calculator (Normal 200 km vs ODC 20 km)
+  - `H2`: 1. Shipment Distance & Clock
+  - `H2`: 2. Legal Validity Output
+  - `H2`: CGST Rule 138(10): 200 km/day vs. 20 km/day Explained
+  - `H2`: Worked Example: 650 km Normal vs. 410 km ODC Move
+  - `H2`: Frequently Asked Questions
+  - `H3`: When can I extend an expiring e-Way Bill?
+  - `H3`: What is the penalty if a truck is caught with an expired e-Way Bill?
+  - `H3`: Does every large truck qualify for 20 km/day ODC validity?
+  - `H3`: Does updating Part-B (vehicle change) reset the e-Way Bill validity?
+  - `H3`: Why does generation time (11:50 PM vs 12:10 AM) matter so much?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (47 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** LR / Bilty PDF → `/free-tools/lr-bilty-generator`
+  - **[Internal]** 32ft Load → `/free-tools/32ft-container-load-calculator`
+  - **[Internal]** Axle & GVW → `/free-tools/axle-load-gvw-calculator`
+  - **[Internal]** Diesel Clause → `/free-tools/diesel-escalation-calculator`
+  - **[Internal]** Freight & PTKM → `/free-tools/freight-rate-calculator`
+  - **[Internal]** e-Way Validity → `/free-tools/eway-bill-validity-calculator`
+  - **[Internal]** ODC & Trailer → `/free-tools/odc-permit-trailer-matcher`
+  - **[Internal]** Trip Profit → `/free-tools/trip-profit-calculator`
+  - **[External]** Google Calendar → `https://calendar.google.com/calendar/render?action=TEMPLATE&text=e-Way+Bill+Extension+Window+Open+%28650+km+NORMAL%29&dates=20261231T102900Z%2F20261231T105900Z&details=8-hour+Part-B+extension+window+opened.+Final+expiry%3A+31+Dec+2026%2C+11%3A59+PM+IST.+Extension+cutoff%3A+01+Jan+2027%2C+07%3A59+AM+IST.`
+  - **[Internal]** Pre-fill this Expiry Date in LR / Bilty Generator → `/free-tools/lr-bilty-generator?ewayExpiry=2026-12-31`
+  - **[Internal]** Explore ZAFTYS TMS → `/zaftys-tms`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Guide Guide: Managing the 20 km/Day ODC Rule & 8-Hour Extension Window Open → `/blog/eway-bill-validity-extension-odc-20km-180-day-rule-india`
+  - **[Internal]** Guide ePOD, FASTag & e-Way Bill Compliance Guide Open → `/blog/epod-fastag-eway-bill-billing-india`
+  - **[Internal]** Guide MoRTH ODC Guidelines & Permits Guide Open → `/blog/odc-cargo-india-morth-hydraulic-trailer-route-survey-permits`
+  - **[Internal]** Tool Free Online LR / Bilty PDF Maker Open → `/free-tools/lr-bilty-generator`
+  - **[Internal]** View Pricing → `/pricing`
+  - **[Button]** 150 km → *(button)*
+  - **[Button]** 350 km → *(button)*
+  - **[Button]** 650 km → *(button)*
+  - **[Button]** 1,200 km → *(button)*
+  - **[Button]** 1,800 km → *(button)*
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Send Alert on WhatsApp → *(button)*
+  - **[Button]** Download Brief PDF → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** Normal Cargo (200 km/day) → *(button)*
+  - **[Button]** ODC / Ship Leg (20 km/day) → *(button)*
+  - **[Button]** Now → *(button)*
+  - **[Button]** Download .ics → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/freight-class-density-calculator`
+- **SEO Title:** Free US NMFC Freight Class & Density Calculator \| ZAFTYS
+- **Meta Description:** Calculate LTL shipment density in PCF (lbs/cu ft) and map to the official NMFC Docket 2025-1 13-tier freight class chart (50 to 400) with reclass alerts.
+- **Canonical:** `https://zaftys.com/free-tools/freight-class-density-calculator` | **OG Locale:** `en_US` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 6 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (7 inputs/selects) · 1 data table(s) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 7 total):**
+  - `H1`: US NMFC Freight Class & Density (PCF) Calculator
+  - `H2`: Handling Units (in & lbs)
+  - `H2`: NMFC Docket 2025-1 Density Scale Explained
+  - `H2`: Frequently Asked Questions
+  - `H3`: How does non-stackable freight affect LTL density?
+  - `H3`: What triggers an LTL overlength fee?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (48 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** CBM & DIM Weight → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Container & Pallet → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** NMFC Freight Class → `/free-tools/freight-class-density-calculator`
+  - **[Internal]** LCL vs FCL Cost → `/free-tools/landed-cost-lcl-fcl-calculator`
+  - **[Internal]** Commercial Invoice → `/free-tools/commercial-invoice-generator`
+  - **[Internal]** Packing List PDF → `/free-tools/packing-list-generator`
+  - **[Internal]** Load Comparison → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Detention & TONU → `/free-tools/detention-layover-calculator`
+  - **[Internal]** Fuel Surcharge (FSC) → `/free-tools/fuel-surcharge-calculator`
+  - **[Internal]** Rate Con PDF → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** Carrier Verification → `/free-tools/broker-carrier-verification`
+  - **[Internal]** POD & Invoice Check → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** Dispatch Fee ROI → `/free-tools/dispatch-fee-calculator`
+  - **[Internal]** Driver Settlement → `/free-tools/driver-pay-settlement-calculator`
+  - **[Internal]** Freight Factoring → `/free-tools/freight-factoring-calculator`
+  - **[Internal]** Weekly Planner → `/free-tools/weekly-dispatch-planner`
+  - **[Internal]** Open Container & Pallet Calculator → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** All Global Tools → `/free-tools`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Tool Container & Pallet Load Tool Open → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** Tool CBM & DIM Weight Tool Open → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Tool All Global Tools Open → `/free-tools`
+  - **[Internal]** Browse All Global Tools → `/free-tools`
+  - **[Button]** Metric (cm / kg) → *(button)*
+  - **[Button]** Imperial (in / lbs) → *(button)*
+  - **[Button]** Add Unit → *(button)*
+  - **[Button]** Remove unit → *(button)*
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Share on WhatsApp → *(button)*
+  - **[Button]** Download PDF → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/freight-factoring-calculator`
+- **SEO Title:** Freight Factoring Cost & Cashflow Calculator \| ZAFTYS
+- **Meta Description:** Compare recourse vs non-recourse freight factoring fees, reserve holdbacks, wire costs, and broker QuickPay vs waiting Net 30. 100% browser-local.
+- **Canonical:** `https://zaftys.com/free-tools/freight-factoring-calculator` | **OG Locale:** `en_US` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 6 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (8 inputs/selects) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 6 total):**
+  - `H1`: Freight Factoring Cost & Cashflow Calculator
+  - `H2`: Recourse vs. Non-Recourse & Hidden Factoring Costs
+  - `H2`: Frequently Asked Questions
+  - `H3`: What is a factoring reserve holdback?
+  - `H3`: Why calculate Effective APR on the immediate advance?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (50 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** CBM & DIM Weight → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Container & Pallet → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** NMFC Freight Class → `/free-tools/freight-class-density-calculator`
+  - **[Internal]** LCL vs FCL Cost → `/free-tools/landed-cost-lcl-fcl-calculator`
+  - **[Internal]** Commercial Invoice → `/free-tools/commercial-invoice-generator`
+  - **[Internal]** Packing List PDF → `/free-tools/packing-list-generator`
+  - **[Internal]** Load Comparison → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Detention & TONU → `/free-tools/detention-layover-calculator`
+  - **[Internal]** Fuel Surcharge (FSC) → `/free-tools/fuel-surcharge-calculator`
+  - **[Internal]** Rate Con PDF → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** Carrier Verification → `/free-tools/broker-carrier-verification`
+  - **[Internal]** POD & Invoice Check → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** Dispatch Fee ROI → `/free-tools/dispatch-fee-calculator`
+  - **[Internal]** Driver Settlement → `/free-tools/driver-pay-settlement-calculator`
+  - **[Internal]** Freight Factoring → `/free-tools/freight-factoring-calculator`
+  - **[Internal]** Weekly Planner → `/free-tools/weekly-dispatch-planner`
+  - **[Internal]** Open POD Packet Checker → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Tool POD & Freight Invoice Packet Checker Open → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** Tool Load Comparison & Best Load Picker Open → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Tool Weekly Truck Dispatch Planner Open → `/free-tools/weekly-dispatch-planner`
+  - **[Internal]** Browse All Global Tools → `/free-tools`
+  - **[Button]** USD → *(button)*
+  - **[Button]** CAD → *(button)*
+  - **[Button]** EUR → *(button)*
+  - **[Button]** GBP → *(button)*
+  - **[Button]** INR → *(button)*
+  - **[Button]** Recourse (Lower Fee + Reserve) → *(button)*
+  - **[Button]** Non-Recourse (Higher Fee, Insolvency Cover) → *(button)*
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Share on WhatsApp → *(button)*
+  - **[Button]** Download Cashflow PDF → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/freight-rate-calculator`
+- **SEO Title:** Free Truck Freight Rate per km Calculator \| ZAFTYS
+- **Meta Description:** Estimate Indian FTL truck transport cost per km, per ton (₹/MT) & PTKM from diesel, mileage, toll, driver batta, EMI and empty return factor.
+- **Canonical:** `https://zaftys.com/free-tools/freight-rate-calculator` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 7 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (12 inputs/selects) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 12 total):**
+  - `H1`: India Truck Freight Rate per km & PTKM Calculator (2026)
+  - `H2`: 1. Trip & Vehicle Cost Inputs
+  - `H2`: 2. Indicative Rate Benchmark
+  - `H2`: How Indian Truck Freight Rates (₹/km, ₹/MT & PTKM) Are Calculated
+  - `H2`: Worked Example: 750 km Lane on a 32ft MXL (16 MT)
+  - `H2`: Frequently Asked Questions
+  - `H3`: What is PTKM in Indian road freight?
+  - `H3`: Why do spot truck rates vary from cost-build estimates?
+  - `H3`: How does FASTag toll auto-estimation work in this calculator?
+  - `H3`: How can I check if a transporter's quote is fair?
+  - `H3`: How can transporters reduce empty return cost?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (42 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** LR / Bilty PDF → `/free-tools/lr-bilty-generator`
+  - **[Internal]** 32ft Load → `/free-tools/32ft-container-load-calculator`
+  - **[Internal]** Axle & GVW → `/free-tools/axle-load-gvw-calculator`
+  - **[Internal]** Diesel Clause → `/free-tools/diesel-escalation-calculator`
+  - **[Internal]** Freight & PTKM → `/free-tools/freight-rate-calculator`
+  - **[Internal]** e-Way Validity → `/free-tools/eway-bill-validity-calculator`
+  - **[Internal]** ODC & Trailer → `/free-tools/odc-permit-trailer-matcher`
+  - **[Internal]** Trip Profit → `/free-tools/trip-profit-calculator`
+  - **[Internal]** Analyze Net Fleet Profit & Broker Cut on this Trip → `/free-tools/trip-profit-calculator?revenue=51761&distance=750&diesel=19833&toll=3375&emi=13800&batta=3500`
+  - **[Internal]** Post Load Free on TranZfort → `/network/tranzfort`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Guide Truck Freight Rates per km Deep Benchmarking Guide Open → `/blog/truck-freight-rates-india-cost-rate-benchmarking-guide`
+  - **[Internal]** Tool Diesel Escalation & Negative Adjustment Calculator Open → `/free-tools/diesel-escalation-calculator`
+  - **[Internal]** Tool Truck Trip Profit & Margin Calculator Open → `/free-tools/trip-profit-calculator`
+  - **[Internal]** View Pricing → `/pricing`
+  - **[Button]** Nagpur → Pune (710 km) → *(button)*
+  - **[Button]** Mumbai → Delhi (1420 km) → *(button)*
+  - **[Button]** Pune → Bengaluru (840 km) → *(button)*
+  - **[Button]** Ahmedabad → Mumbai (530 km) → *(button)*
+  - **[Button]** Chennai → Hyderabad (630 km) → *(button)*
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Share on WhatsApp → *(button)*
+  - **[Button]** Download Benchmark PDF → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** Browse Indian Truck Models & GVW to Auto-Fill Payload → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/fuel-surcharge-calculator`
+- **SEO Title:** Free Trucking Fuel Surcharge (FSC) Calculator \| ZAFTYS
+- **Meta Description:** Calculate contract fuel surcharges (FSC) by price delta per mile/km, table band, or percentage with dated diesel benchmark disclosure.
+- **Canonical:** `https://zaftys.com/free-tools/fuel-surcharge-calculator` | **OG Locale:** `en_US` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 6 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (9 inputs/selects) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 5 total):**
+  - `H1`: Contract Fuel Surcharge (FSC) Calculator
+  - `H2`: No Single Universal FSC Formula Exists
+  - `H2`: Frequently Asked Questions
+  - `H3`: How is per-mile fuel surcharge calculated?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (52 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** CBM & DIM Weight → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Container & Pallet → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** NMFC Freight Class → `/free-tools/freight-class-density-calculator`
+  - **[Internal]** LCL vs FCL Cost → `/free-tools/landed-cost-lcl-fcl-calculator`
+  - **[Internal]** Commercial Invoice → `/free-tools/commercial-invoice-generator`
+  - **[Internal]** Packing List PDF → `/free-tools/packing-list-generator`
+  - **[Internal]** Load Comparison → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Detention & TONU → `/free-tools/detention-layover-calculator`
+  - **[Internal]** Fuel Surcharge (FSC) → `/free-tools/fuel-surcharge-calculator`
+  - **[Internal]** Rate Con PDF → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** Carrier Verification → `/free-tools/broker-carrier-verification`
+  - **[Internal]** POD & Invoice Check → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** Dispatch Fee ROI → `/free-tools/dispatch-fee-calculator`
+  - **[Internal]** Driver Settlement → `/free-tools/driver-pay-settlement-calculator`
+  - **[Internal]** Freight Factoring → `/free-tools/freight-factoring-calculator`
+  - **[Internal]** Weekly Planner → `/free-tools/weekly-dispatch-planner`
+  - **[Internal]** All Global Tools → `/free-tools`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Tool Load Comparison Calculator Open → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Tool India Diesel Escalation Calculator Open → `/free-tools/diesel-escalation-calculator`
+  - **[Internal]** Browse All Global Tools → `/free-tools`
+  - **[Button]** Metric (km / L) → *(button)*
+  - **[Button]** Imperial (mi / gal) → *(button)*
+  - **[Button]** USD → *(button)*
+  - **[Button]** CAD → *(button)*
+  - **[Button]** EUR → *(button)*
+  - **[Button]** GBP → *(button)*
+  - **[Button]** INR → *(button)*
+  - **[Button]** Delta ÷ Economy → *(button)*
+  - **[Button]** Table Band Step → *(button)*
+  - **[Button]** % of Linehaul → *(button)*
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Share on WhatsApp → *(button)*
+  - **[Button]** Download FSC PDF → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/landed-cost-lcl-fcl-calculator`
+- **SEO Title:** Free LCL vs FCL Break-Even & Landed Cost Calc \| ZAFTYS
+- **Meta Description:** Compare Ocean LCL vs 20ft/40ft FCL freight costs, find exact CBM break-even, and calculate CIF insurance, customs duty, VAT/GST, and per-unit landed cost.
+- **Canonical:** `https://zaftys.com/free-tools/landed-cost-lcl-fcl-calculator` | **OG Locale:** `en_US` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 7 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (12 inputs/selects) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 7 total):**
+  - `H1`: LCL vs. FCL Break-Even & Total Landed Cost Calculator
+  - `H2`: When Does 20ft FCL Become Cheaper Than LCL?
+  - `H2`: FOB vs. CIF Customs Duty Valuation
+  - `H2`: Frequently Asked Questions
+  - `H3`: How is LCL Break-Even CBM calculated?
+  - `H3`: What is included in Total Landed Cost?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (49 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** CBM & DIM Weight → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Container & Pallet → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** NMFC Freight Class → `/free-tools/freight-class-density-calculator`
+  - **[Internal]** LCL vs FCL Cost → `/free-tools/landed-cost-lcl-fcl-calculator`
+  - **[Internal]** Commercial Invoice → `/free-tools/commercial-invoice-generator`
+  - **[Internal]** Packing List PDF → `/free-tools/packing-list-generator`
+  - **[Internal]** Load Comparison → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Detention & TONU → `/free-tools/detention-layover-calculator`
+  - **[Internal]** Fuel Surcharge (FSC) → `/free-tools/fuel-surcharge-calculator`
+  - **[Internal]** Rate Con PDF → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** Carrier Verification → `/free-tools/broker-carrier-verification`
+  - **[Internal]** POD & Invoice Check → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** Dispatch Fee ROI → `/free-tools/dispatch-fee-calculator`
+  - **[Internal]** Driver Settlement → `/free-tools/driver-pay-settlement-calculator`
+  - **[Internal]** Freight Factoring → `/free-tools/freight-factoring-calculator`
+  - **[Internal]** Weekly Planner → `/free-tools/weekly-dispatch-planner`
+  - **[Internal]** Generate Commercial Invoice PDF → `/free-tools/commercial-invoice-generator`
+  - **[Internal]** All Global Tools → `/free-tools`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Tool CBM & DIM Weight Tool Open → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Tool Container & Pallet Load Tool Open → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** Tool Commercial Invoice PDF Open → `/free-tools/commercial-invoice-generator`
+  - **[Internal]** Browse All Global Tools → `/free-tools`
+  - **[Button]** USD → *(button)*
+  - **[Button]** CAD → *(button)*
+  - **[Button]** EUR → *(button)*
+  - **[Button]** GBP → *(button)*
+  - **[Button]** INR → *(button)*
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Share on WhatsApp → *(button)*
+  - **[Button]** Download PDF → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/load-comparison-calculator`
+- **SEO Title:** Free Load Comparison & Best Load Picker \| ZAFTYS
+- **Meta Description:** Compare 2-5 trucking load offers by true net profit, deadhead, all-in rate per mile, profit/day, and dispatch/factoring fees without login.
+- **Canonical:** `https://zaftys.com/free-tools/load-comparison-calculator` | **OG Locale:** `en_US` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 6 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (29 inputs/selects) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 7 total):**
+  - `H1`: Load Comparison & Best Load Picker
+  - `H2`: Truck Cost & Fee Profile
+  - `H2`: Why All-In RPM & Profit/Day Beat Headline Loaded Rate
+  - `H2`: Frequently Asked Questions
+  - `H3`: How does Target Profit Revenue work?
+  - `H3`: Are my broker offers saved on ZAFTYS servers?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (52 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** CBM & DIM Weight → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Container & Pallet → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** NMFC Freight Class → `/free-tools/freight-class-density-calculator`
+  - **[Internal]** LCL vs FCL Cost → `/free-tools/landed-cost-lcl-fcl-calculator`
+  - **[Internal]** Commercial Invoice → `/free-tools/commercial-invoice-generator`
+  - **[Internal]** Packing List PDF → `/free-tools/packing-list-generator`
+  - **[Internal]** Load Comparison → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Detention & TONU → `/free-tools/detention-layover-calculator`
+  - **[Internal]** Fuel Surcharge (FSC) → `/free-tools/fuel-surcharge-calculator`
+  - **[Internal]** Rate Con PDF → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** Carrier Verification → `/free-tools/broker-carrier-verification`
+  - **[Internal]** POD & Invoice Check → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** Dispatch Fee ROI → `/free-tools/dispatch-fee-calculator`
+  - **[Internal]** Driver Settlement → `/free-tools/driver-pay-settlement-calculator`
+  - **[Internal]** Freight Factoring → `/free-tools/freight-factoring-calculator`
+  - **[Internal]** Weekly Planner → `/free-tools/weekly-dispatch-planner`
+  - **[Internal]** Open Rate Con Generator → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Tool Rate Confirmation Generator (PDF) Open → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** Tool Detention, Layover & TONU Calculator Open → `/free-tools/detention-layover-calculator`
+  - **[Internal]** Tool Weekly Truck Dispatch Planner Open → `/free-tools/weekly-dispatch-planner`
+  - **[Internal]** Browse All Global Tools → `/free-tools`
+  - **[Button]** Metric (km) → *(button)*
+  - **[Button]** Imperial (mi) → *(button)*
+  - **[Button]** USD → *(button)*
+  - **[Button]** CAD → *(button)*
+  - **[Button]** EUR → *(button)*
+  - **[Button]** GBP → *(button)*
+  - **[Button]** INR → *(button)*
+  - **[Button]** Send Winner to Rate Con → *(button)*
+  - **[Button]** Add Offer (2/5) → *(button)*
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Share on WhatsApp → *(button)*
+  - **[Button]** Download Comparison PDF → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/lr-bilty-generator`
+- **SEO Title:** Free Online LR / Bilty Maker PDF India (No Login) \| ZAFTYS
+- **Meta Description:** Create and print GST Lorry Receipt (LR/Bilty) PDFs free without login. 3-copy sets, 2-up A5, company logo, POD box & RCM/FCM toggle.
+- **Canonical:** `https://zaftys.com/free-tools/lr-bilty-generator` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 9 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (14 inputs/selects) · 2 data table(s) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 16 total):**
+  - `H1`: Free Online LR / Bilty PDF Generator (India)
+  - `H2`: LR / Bilty Workspace
+  - `H3`: Transporter & Statutory Details
+  - `H3`: Document Settings & Logo
+  - `H2`: Live A4 Document Preview
+  - `H3`: SHREE GANESH ROADLINES
+  - `H3`: Download & Print Ready LR / Bilty
+  - `H2`: What Makes a Lorry Receipt (LR / Bilty) Valid Under GST Rule 54(3)?
+  - `H2`: Worked Indian Example: Nagpur to Pune Steel Dispatch (3-Copy Set)
+  - `H2`: Frequently Asked Questions
+  - `H3`: Is my company logo, party list, or GSTIN uploaded to ZAFTYS servers?
+  - `H3`: How do I print a 3-Copy Bilty Set or 2 Copies on One A4 Page?
+  - `H3`: Can I hide freight rates on the Driver or Consignee copy?
+  - `H3`: Does the tool automatically split CGST + SGST vs. IGST?
+  - `H3`: How is ZAFTYS Print Studio (TMS) different from this free LR maker?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (50 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** LR / Bilty PDF → `/free-tools/lr-bilty-generator`
+  - **[Internal]** 32ft Load → `/free-tools/32ft-container-load-calculator`
+  - **[Internal]** Axle & GVW → `/free-tools/axle-load-gvw-calculator`
+  - **[Internal]** Diesel Clause → `/free-tools/diesel-escalation-calculator`
+  - **[Internal]** Freight & PTKM → `/free-tools/freight-rate-calculator`
+  - **[Internal]** e-Way Validity → `/free-tools/eway-bill-validity-calculator`
+  - **[Internal]** ODC & Trailer → `/free-tools/odc-permit-trailer-matcher`
+  - **[Internal]** Trip Profit → `/free-tools/trip-profit-calculator`
+  - **[Internal]** Explore Print Studio → `/documents`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Guide Read the Official Guide: Carriage by Road Act & GST Rule 54(3) Bilty Compliance Open → `/blog/lorry-receipt-bilty-format-carriage-by-road-act-gst-rule-54-3`
+  - **[Internal]** Platform Documents & Print Studio in ZAFTYS TMS Open → `/documents`
+  - **[Internal]** Tool MoRTH ODC Permit & Trailer Matcher Open → `/free-tools/odc-permit-trailer-matcher`
+  - **[Internal]** Tool e-Way Bill Validity Calculator (Normal & ODC) Open → `/free-tools/eway-bill-validity-calculator`
+  - **[Internal]** View Pricing → `/pricing`
+  - **[Button]** Live Preview → *(button)*
+  - **[Button]** Download PDF / PNG → *(button)*
+  - **[Button]** Copy Text → *(button)*
+  - **[Button]** WhatsApp → *(button)*
+  - **[Button]** Reset Sample → *(button)*
+  - **[Button]** 1. Transporter & Settings → *(button)*
+  - **[Button]** 2. Parties & Route → *(button)*
+  - **[Button]** 3. Truck & Cargo → *(button)*
+  - **[Button]** 4. Freight & GST → *(button)*
+  - **[Button]** From GSTIN → *(button)*
+  - **[Button]** +1 Next → *(button)*
+  - **[Button]** Previous → *(button)*
+  - **[Button]** Next: 2. Parties → *(button)*
+  - **[Button]** Classic Ink-Saver → *(button)*
+  - **[Button]** Modern Navy → *(button)*
+  - **[Button]** Download PDF A4 Print-Ready Consignment Note → *(button)*
+  - **[Button]** Download PNG Image 2.5x HD WhatsApp & Email Ready → *(button)*
+  - **[Button]** Print Directly Laser / Thermal / PDF → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/odc-permit-trailer-matcher`
+- **SEO Title:** MoRTH ODC Permit & Hydraulic Trailer Matcher \| ZAFTYS
+- **Meta Description:** Check CMVR Rule 93 & GSR 435(E) ODC status, travelling height, flatbed vs lowbed vs hydraulic modular HT-1 to HT-13 class, and MoRTH NH permit fees free.
+- **Canonical:** `https://zaftys.com/free-tools/odc-permit-trailer-matcher` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 7 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (7 inputs/selects) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 10 total):**
+  - `H1`: MoRTH ODC Permit & Trailer Matcher
+  - `H2`: Cargo & Trailer Deck
+  - `H2`: CMVR Rule 93, GSR 414(E) & GSR 435(E) Dimension Envelope
+  - `H2`: MoRTH HT-1 to HT-13 Modular Trailer Classes & Permit Fees
+  - `H2`: Frequently Asked Questions
+  - `H3`: What is the difference between ODC and OWC in India?
+  - `H3`: How is Final Travelling Height calculated?
+  - `H3`: How many hydraulic axle lines do I need for a 100T+ load?
+  - `H3`: How long is an e-Way Bill valid for ODC cargo?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (43 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** LR / Bilty PDF → `/free-tools/lr-bilty-generator`
+  - **[Internal]** 32ft Load → `/free-tools/32ft-container-load-calculator`
+  - **[Internal]** Axle & GVW → `/free-tools/axle-load-gvw-calculator`
+  - **[Internal]** Diesel Clause → `/free-tools/diesel-escalation-calculator`
+  - **[Internal]** Freight & PTKM → `/free-tools/freight-rate-calculator`
+  - **[Internal]** e-Way Validity → `/free-tools/eway-bill-validity-calculator`
+  - **[Internal]** ODC & Trailer → `/free-tools/odc-permit-trailer-matcher`
+  - **[Internal]** Trip Profit → `/free-tools/trip-profit-calculator`
+  - **[Internal]** Open e-Way Bill Clock → `/free-tools/eway-bill-validity-calculator?cargoType=odc&distance=650`
+  - **[Internal]** Post ODC Load on TranZfort (₹0) → `/network/tranzfort`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Guide ODC Guidelines, Hydraulic Trailers & Permits Guide Open → `/blog/odc-cargo-india-morth-hydraulic-trailer-route-survey-permits`
+  - **[Internal]** Tool e-Way Bill Validity (20 km/day ODC) Open → `/free-tools/eway-bill-validity-calculator`
+  - **[Internal]** Tool India Axle Load & GVW Calculator Open → `/free-tools/axle-load-gvw-calculator`
+  - **[Internal]** View Pricing → `/pricing`
+  - **[Button]** 115T Power Transformer → *(button)*
+  - **[Button]** 34T Tall Boiler (Lowbed) → *(button)*
+  - **[Button]** 65T Heavy Rotor → *(button)*
+  - **[Button]** 26T Standard Machinery → *(button)*
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Share on WhatsApp → *(button)*
+  - **[Button]** Download ODC Brief PDF → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** m → *(button)*
+  - **[Button]** ft → *(button)*
+  - **[Button]** mm → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/packing-list-generator`
+- **SEO Title:** Free Export Packing List Generator PDF \| ZAFTYS
+- **Meta Description:** Generate customs-ready Export Packing Lists with auto-calculated CBM, net & gross weights, shipping marks, and 1-click import from your Commercial Invoice.
+- **Canonical:** `https://zaftys.com/free-tools/packing-list-generator` | **OG Locale:** `en_US` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 6 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (25 inputs/selects) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 5 total):**
+  - `H1`: Free Export Packing List Generator (Auto CBM & PDF)
+  - `H2`: Why Customs & Port Terminals Require Exact Packing Lists
+  - `H2`: Frequently Asked Questions
+  - `H3`: How is CBM auto-calculated per package row?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (48 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** CBM & DIM Weight → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Container & Pallet → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** NMFC Freight Class → `/free-tools/freight-class-density-calculator`
+  - **[Internal]** LCL vs FCL Cost → `/free-tools/landed-cost-lcl-fcl-calculator`
+  - **[Internal]** Commercial Invoice → `/free-tools/commercial-invoice-generator`
+  - **[Internal]** Packing List PDF → `/free-tools/packing-list-generator`
+  - **[Internal]** Load Comparison → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Detention & TONU → `/free-tools/detention-layover-calculator`
+  - **[Internal]** Fuel Surcharge (FSC) → `/free-tools/fuel-surcharge-calculator`
+  - **[Internal]** Rate Con PDF → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** Carrier Verification → `/free-tools/broker-carrier-verification`
+  - **[Internal]** POD & Invoice Check → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** Dispatch Fee ROI → `/free-tools/dispatch-fee-calculator`
+  - **[Internal]** Driver Settlement → `/free-tools/driver-pay-settlement-calculator`
+  - **[Internal]** Freight Factoring → `/free-tools/freight-factoring-calculator`
+  - **[Internal]** Weekly Planner → `/free-tools/weekly-dispatch-planner`
+  - **[Internal]** Check Container Fit → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** All Global Tools → `/free-tools`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Tool Commercial Invoice Generator Open → `/free-tools/commercial-invoice-generator`
+  - **[Internal]** Tool Container & Pallet Load Tool Open → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** Tool CBM & DIM Weight Tool Open → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Browse All Global Tools → `/free-tools`
+  - **[Button]** Metric (cm / kg) → *(button)*
+  - **[Button]** Imperial (in / lbs) → *(button)*
+  - **[Button]** Add Package Row → *(button)*
+  - **[Button]** Remove row → *(button)*
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Share on WhatsApp → *(button)*
+  - **[Button]** Download Packing List PDF → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/pod-invoice-checklist`
+- **SEO Title:** POD & Freight Invoice Packet Checker \| ZAFTYS
+- **Meta Description:** Audit Rate Con, BOL, signed POD, accessorial receipts, invoice variance, and net due date before billing. Browser-local PDF cover sheet, no login.
+- **Canonical:** `https://zaftys.com/free-tools/pod-invoice-checklist` | **OG Locale:** `en_US` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 6 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (15 inputs/selects) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 8 total):**
+  - `H1`: POD & Freight Invoice Packet Checker
+  - `H2`: Rate Reconciliation ($)
+  - `H2`: Required Packet Documents
+  - `H2`: Stop Factoring Rejections & 30-Day Billing Resets
+  - `H2`: Frequently Asked Questions
+  - `H3`: How is the payment due date calculated?
+  - `H3`: Does this upload my invoice or POD documents?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (50 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** CBM & DIM Weight → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Container & Pallet → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** NMFC Freight Class → `/free-tools/freight-class-density-calculator`
+  - **[Internal]** LCL vs FCL Cost → `/free-tools/landed-cost-lcl-fcl-calculator`
+  - **[Internal]** Commercial Invoice → `/free-tools/commercial-invoice-generator`
+  - **[Internal]** Packing List PDF → `/free-tools/packing-list-generator`
+  - **[Internal]** Load Comparison → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Detention & TONU → `/free-tools/detention-layover-calculator`
+  - **[Internal]** Fuel Surcharge (FSC) → `/free-tools/fuel-surcharge-calculator`
+  - **[Internal]** Rate Con PDF → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** Carrier Verification → `/free-tools/broker-carrier-verification`
+  - **[Internal]** POD & Invoice Check → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** Dispatch Fee ROI → `/free-tools/dispatch-fee-calculator`
+  - **[Internal]** Driver Settlement → `/free-tools/driver-pay-settlement-calculator`
+  - **[Internal]** Freight Factoring → `/free-tools/freight-factoring-calculator`
+  - **[Internal]** Weekly Planner → `/free-tools/weekly-dispatch-planner`
+  - **[Internal]** Open Detention Calculator → `/free-tools/detention-layover-calculator`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Tool Rate Confirmation Generator (PDF) Open → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** Tool Detention, Layover & TONU Calculator Open → `/free-tools/detention-layover-calculator`
+  - **[Internal]** Tool Load Comparison & Best Load Picker Open → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Browse All Global Tools → `/free-tools`
+  - **[Button]** USD → *(button)*
+  - **[Button]** CAD → *(button)*
+  - **[Button]** EUR → *(button)*
+  - **[Button]** GBP → *(button)*
+  - **[Button]** INR → *(button)*
+  - **[Button]** Import Saved Load → *(button)*
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Share on WhatsApp → *(button)*
+  - **[Button]** Download Packet Cover PDF → *(button)*
+  - **[Button]** Start Blank → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/rate-confirmation-generator`
+- **SEO Title:** Free Rate Confirmation Generator (PDF) \| ZAFTYS
+- **Meta Description:** Build clean broker-carrier Rate Confirmations with stops, linehaul, FSC, detention terms, and zero-watermark PDF export. No login, browser-local.
+- **Canonical:** `https://zaftys.com/free-tools/rate-confirmation-generator` | **OG Locale:** `en_US` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 7 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (24 inputs/selects) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 13 total):**
+  - `H1`: Free Rate Confirmation Generator (PDF)
+  - `H2`: Broker / Shipper
+  - `H2`: Carrier / Fleet
+  - `H2`: Pickup & Delivery Stops
+  - `H2`: Commodity & Agreed Rate ($)
+  - `H2`: Payment, Detention, Layover & TONU Terms
+  - `H2`: Why Clear Rate Confirmations Prevent Payment Disputes
+  - `H2`: Operational Template Disclaimer
+  - `H2`: Frequently Asked Questions
+  - `H3`: Does ZAFTYS store my broker rates or carrier details?
+  - `H3`: Can I import a load directly from the Load Comparison Calculator?
+  - `H3`: Does the PDF include a ZAFTYS watermark?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (52 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** CBM & DIM Weight → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Container & Pallet → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** NMFC Freight Class → `/free-tools/freight-class-density-calculator`
+  - **[Internal]** LCL vs FCL Cost → `/free-tools/landed-cost-lcl-fcl-calculator`
+  - **[Internal]** Commercial Invoice → `/free-tools/commercial-invoice-generator`
+  - **[Internal]** Packing List PDF → `/free-tools/packing-list-generator`
+  - **[Internal]** Load Comparison → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Detention & TONU → `/free-tools/detention-layover-calculator`
+  - **[Internal]** Fuel Surcharge (FSC) → `/free-tools/fuel-surcharge-calculator`
+  - **[Internal]** Rate Con PDF → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** Carrier Verification → `/free-tools/broker-carrier-verification`
+  - **[Internal]** POD & Invoice Check → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** Dispatch Fee ROI → `/free-tools/dispatch-fee-calculator`
+  - **[Internal]** Driver Settlement → `/free-tools/driver-pay-settlement-calculator`
+  - **[Internal]** Freight Factoring → `/free-tools/freight-factoring-calculator`
+  - **[Internal]** Weekly Planner → `/free-tools/weekly-dispatch-planner`
+  - **[Internal]** Open POD Checker → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Tool Load Comparison & Best Load Picker Open → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Tool POD & Freight Invoice Packet Checker Open → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** Tool Detention, Layover & TONU Calculator Open → `/free-tools/detention-layover-calculator`
+  - **[Internal]** Tool Broker & Carrier Verification Checklist Open → `/free-tools/broker-carrier-verification`
+  - **[Internal]** Browse All Global Tools → `/free-tools`
+  - **[Button]** USD → *(button)*
+  - **[Button]** CAD → *(button)*
+  - **[Button]** EUR → *(button)*
+  - **[Button]** GBP → *(button)*
+  - **[Button]** INR → *(button)*
+  - **[Button]** Import Saved Load → *(button)*
+  - **[Button]** Save for POD Checker → *(button)*
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Share on WhatsApp → *(button)*
+  - **[Button]** Download Rate Con PDF → *(button)*
+  - **[Button]** Start Blank → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/trip-profit-calculator`
+- **SEO Title:** Free Truck Trip Profit & P&L Calculator \| ZAFTYS
+- **Meta Description:** Calculate net truck profit per trip, monthly truck P&L, margin %, and breakeven ₹/km after diesel, FASTag toll, driver batta, broker commission & EMI.
+- **Canonical:** `https://zaftys.com/free-tools/trip-profit-calculator` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 7 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (10 inputs/selects) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 12 total):**
+  - `H1`: Truck Trip Profit & Monthly Running Cost Calculator (Fleet Owners)
+  - `H2`: 1. Trip Revenue & Expenses
+  - `H2`: 2. Net Profit & Monthly P&L
+  - `H2`: Why Gross Bhada Hides Real Fleet Owner Profit
+  - `H2`: How to Protect Your Per-Truck Monthly Margin
+  - `H2`: Frequently Asked Questions
+  - `H3`: What is a healthy net profit margin per truck trip in India?
+  - `H3`: How do I calculate breakeven ₹/km for my truck?
+  - `H3`: How much EMI and fixed cost should I allocate per trip?
+  - `H3`: Why should fleet owners calculate round-trip profit instead of one-way?
+  - `H3`: How much can a single truck save annually by avoiding broker commissions?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (42 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** LR / Bilty PDF → `/free-tools/lr-bilty-generator`
+  - **[Internal]** 32ft Load → `/free-tools/32ft-container-load-calculator`
+  - **[Internal]** Axle & GVW → `/free-tools/axle-load-gvw-calculator`
+  - **[Internal]** Diesel Clause → `/free-tools/diesel-escalation-calculator`
+  - **[Internal]** Freight & PTKM → `/free-tools/freight-rate-calculator`
+  - **[Internal]** e-Way Validity → `/free-tools/eway-bill-validity-calculator`
+  - **[Internal]** ODC & Trailer → `/free-tools/odc-permit-trailer-matcher`
+  - **[Internal]** Trip Profit → `/free-tools/trip-profit-calculator`
+  - **[Internal]** Find Free Return Loads on TranZfort → `/network/tranzfort`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Guide Guide: How to Calculate Truck Breakeven ₹/km and Cut Brokerage Losses Open → `/blog/truck-trip-profit-breakeven-emi-empty-return-broker-commission-india`
+  - **[Internal]** Guide Free Truck Load Apps & Marketplaces Guide Open → `/blog/online-truck-load-marketplaces-india-freight-apps-guide`
+  - **[Internal]** Guide How to Reduce Empty Return Trips Open → `/blog/reduce-empty-return-trips`
+  - **[Internal]** Tool Truck Freight Rate & PTKM Calculator Open → `/free-tools/freight-rate-calculator`
+  - **[Internal]** View Pricing → `/pricing`
+  - **[Button]** One-Way Trip → *(button)*
+  - **[Button]** Round-Trip (Headhaul + Return) → *(button)*
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Share on WhatsApp → *(button)*
+  - **[Button]** Download P&L PDF → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** Direct ₹ → *(button)*
+  - **[Button]** Calc from KMPL → *(button)*
+  - **[Button]** ₹ → *(button)*
+  - **[Button]** % → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+#### `/free-tools/weekly-dispatch-planner`
+- **SEO Title:** Weekly Truck Dispatch & Revenue Planner \| ZAFTYS
+- **Meta Description:** Plan weekly truck loads, deadhead %, all-in RPM, fixed overhead, and net profit per truck in your browser. Export clean weekly dispatch PDFs, no login.
+- **Canonical:** `https://zaftys.com/free-tools/weekly-dispatch-planner` | **OG Locale:** `en_US` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** `WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`
+- **UI/UX & Layout:** 6 `<section>` bands · 1 `<article>` blocks · Breadcrumb nav · 1 `<aside>` rail/callout block(s) · 1 tablist(s) · Interactive form/calculator (24 inputs/selects) · Zone B MobileHorizontalAdCarousel · Print-aware layout
+- **Headings (Exact DOM Order — 7 total):**
+  - `H1`: Weekly Truck Dispatch & Revenue Planner
+  - `H2`: Scheduled Weekly Loads (3)
+  - `H2`: Why Weekly Net Beats Single-Load RPM
+  - `H2`: Frequently Asked Questions
+  - `H3`: What belongs in Fixed Weekly Overhead?
+  - `H3`: Can I add or remove loads for a 7-day schedule?
+  - `H2`: Related Tools & Operational Guides
+- **CTAs, Links & Interactive Buttons (53 unique in `<main>`):**
+  - **[Internal]** Home → `/`
+  - **[Internal]** Resources → `/resources`
+  - **[Internal]** Free Tools → `/free-tools`
+  - **[Internal]** CBM & DIM Weight → `/free-tools/cbm-dim-weight-calculator`
+  - **[Internal]** Container & Pallet → `/free-tools/container-pallet-load-calculator`
+  - **[Internal]** NMFC Freight Class → `/free-tools/freight-class-density-calculator`
+  - **[Internal]** LCL vs FCL Cost → `/free-tools/landed-cost-lcl-fcl-calculator`
+  - **[Internal]** Commercial Invoice → `/free-tools/commercial-invoice-generator`
+  - **[Internal]** Packing List PDF → `/free-tools/packing-list-generator`
+  - **[Internal]** Load Comparison → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Detention & TONU → `/free-tools/detention-layover-calculator`
+  - **[Internal]** Fuel Surcharge (FSC) → `/free-tools/fuel-surcharge-calculator`
+  - **[Internal]** Rate Con PDF → `/free-tools/rate-confirmation-generator`
+  - **[Internal]** Carrier Verification → `/free-tools/broker-carrier-verification`
+  - **[Internal]** POD & Invoice Check → `/free-tools/pod-invoice-checklist`
+  - **[Internal]** Dispatch Fee ROI → `/free-tools/dispatch-fee-calculator`
+  - **[Internal]** Driver Settlement → `/free-tools/driver-pay-settlement-calculator`
+  - **[Internal]** Freight Factoring → `/free-tools/freight-factoring-calculator`
+  - **[Internal]** Weekly Planner → `/free-tools/weekly-dispatch-planner`
+  - **[Internal]** Open Load Comparison → `/free-tools/load-comparison-calculator`
+  - **[Internal]** ZAFTYS TMS ($0 Solo) → `/zaftys-tms`
+  - **[Internal]** NAN-C Local AI → `/nan-c`
+  - **[Internal]** TranZfort (0% Loads & Driver Hiring) → `/network/tranzfort`
+  - **[Internal]** 22 Pan-India Corridors → `/logistics/corridors`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_post_answer&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[External]** (image/icon link) → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[External]** TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission → `https://play.google.com/store/apps/details?id=com.tranzfort.app`
+  - **[Internal]** (image/icon link) → `/pricing?utm_source=zoneb_banner&utm_campaign=zaftys_tms`
+  - **[Internal]** Tool Load Comparison & Best Load Picker Open → `/free-tools/load-comparison-calculator`
+  - **[Internal]** Tool Driver Pay & Settlement Calculator Open → `/free-tools/driver-pay-settlement-calculator`
+  - **[Internal]** Tool Dispatch Fee & ROI Calculator Open → `/free-tools/dispatch-fee-calculator`
+  - **[Internal]** Browse All Global Tools → `/free-tools`
+  - **[Button]** Metric (km) → *(button)*
+  - **[Button]** Imperial (mi) → *(button)*
+  - **[Button]** USD → *(button)*
+  - **[Button]** CAD → *(button)*
+  - **[Button]** EUR → *(button)*
+  - **[Button]** GBP → *(button)*
+  - **[Button]** INR → *(button)*
+  - **[Button]** Add Load → *(button)*
+  - **[Button]** Remove → *(button)*
+  - **[Button]** Copy Summary → *(button)*
+  - **[Button]** Share on WhatsApp → *(button)*
+  - **[Button]** Download Weekly Plan PDF → *(button)*
+  - **[Button]** Start Blank → *(button)*
+  - **[Button]** Reset → *(button)*
+  - **[Button]** Show highlight 1 of 3 → *(button)*
+  - **[Button]** Show highlight 2 of 3 → *(button)*
+  - **[Button]** Show highlight 3 of 3 → *(button)*
+  - **[Button]** Previous highlight → *(button)*
+  - **[Button]** Next highlight → *(button)*
+- **Images & Media (6 unique in `<main>`):**
+  - **`<img>`** `/images/banners/tms-card.jpg` (`1456×200`) — *Alt:* "ZAFTYS TMS - Free $0 Solo Domestic & International EXIM AI TMS (Team from $79/mo)" — *Why:* Zone B house ad banner promoting ZAFTYS TMS ($0 Solo / Team plans) → `/pricing`.
+  - **`<img>`** `/images/banners/tranzfort-trucker-wide.png` (`1456×200`) — *Alt:* "(empty alt)" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-trucker-wide.mp4` (`poster: /images/banners/tranzfort-trucker-wide.png`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+  - **`<video>`** `/images/banners/tranzfort-supplier-wide.mp4` (`poster: /images/banners/tranzfort-supplier-wide.png`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-supplier-card.mp4` (`poster: /images/banners/tranzfort-supplier-card.jpg`) — *Alt:* "TranZfort for Shippers & Suppliers - Post 20 Loads/Day Free at 0% Commission" — *Why:* Zone B house ad banner targeting shippers/suppliers to post free loads on TranZfort (0% commission).
+  - **`<video>`** `/images/banners/tranzfort-trucker-card.mp4` (`poster: /images/banners/tranzfort-trucker-card.jpg`) — *Alt:* "TranZfort for Fleet Owners & Truckers - Find Direct Return Loads at 0% Commission" — *Why:* Zone B house ad banner targeting fleet owners/truckers to find direct return loads on TranZfort.
+
+---
+
+### 10. Legal & Policy (4 pages)
+
+#### `/cookies`
+- **SEO Title:** Cookie Policy \| ZAFTYS
+- **Meta Description:** How ZAFTYS Logistics Solutions Pvt Ltd uses cookies and similar technologies on zaftys.com, including necessary, analytics, and ad preference cookies.
+- **Canonical:** `https://zaftys.com/cookies` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** None
+- **UI/UX & Layout:** 5 `<section>` bands
+- **Headings (Exact DOM Order — 11 total):**
+  - `H1`: Cookie Policy
+  - `H2`: 1. What are cookies?
+  - `H2`: 2. Types of cookies ZAFTYS may use
+  - `H3`: Strictly necessary
+  - `H3`: Preference
+  - `H3`: Analytics
+  - `H3`: Marketing, sponsored banners and advertising (Zone B editorial & free tools)
+  - `H3`: Browser-local storage on Free Tools (/free-tools/* and /tools/*)
+  - `H2`: 3. Third-party cookies
+  - `H2`: 4. Consent and managing cookies
+  - `H2`: 5. Retention and changes
+- **CTAs, Links & Interactive Buttons (4 unique in `<main>`):**
+  - **[Internal]** Terms → `/terms`
+  - **[Internal]** Privacy → `/privacy`
+  - **[Internal]** Cookies → `/cookies`
+  - **[Internal]** Legal notice → `/legal-notice`
+- **Images & Media (0 unique in `<main>`):**
+  - *(none)*
+
+#### `/legal-notice`
+- **SEO Title:** Legal Notice \| ZAFTYS
+- **Meta Description:** Website legal notice for ZAFTYS Logistics Solutions Pvt Ltd: informational content, vehicle availability, rates, and electronic transactions.
+- **Canonical:** `https://zaftys.com/legal-notice` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** None
+- **UI/UX & Layout:** 5 `<section>` bands
+- **Headings (Exact DOM Order — 6 total):**
+  - `H1`: Legal Notice
+  - `H2`: 1. General information
+  - `H2`: 2. Vehicle availability
+  - `H2`: 3. Rates and commercial information
+  - `H2`: 4. No unauthorised representation
+  - `H2`: 5. Legal effect of electronic transactions
+- **CTAs, Links & Interactive Buttons (4 unique in `<main>`):**
+  - **[Internal]** Terms → `/terms`
+  - **[Internal]** Privacy → `/privacy`
+  - **[Internal]** Cookies → `/cookies`
+  - **[Internal]** Legal notice → `/legal-notice`
+- **Images & Media (0 unique in `<main>`):**
+  - *(none)*
+
+#### `/privacy`
+- **SEO Title:** Privacy Policy \| ZAFTYS
+- **Meta Description:** How ZAFTYS Logistics Solutions Pvt Ltd collects, uses, and shares personal data for website forms, capacity matching, and platform services.
+- **Canonical:** `https://zaftys.com/privacy` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** None
+- **UI/UX & Layout:** 14 `<section>` bands
+- **Headings (Exact DOM Order — 15 total):**
+  - `H1`: Privacy Policy
+  - `H2`: 1. What personal data we may collect
+  - `H2`: 2. How we collect personal data
+  - `H2`: 3. Purposes of processing
+  - `H2`: 4. Transporter and Fleet Partner sharing
+  - `H2`: 5. Drivers, owners, location and communications
+  - `H2`: 6. Sharing with third parties
+  - `H2`: 7. Security and retention
+  - `H2`: 8. Data principal rights and consent
+  - `H2`: 9. Accuracy, children, international processing, breaches
+  - `H2`: 10. Marketing
+  - `H2`: 11. Driver Hiring & Private Driving Licence (DL) Privacy
+  - `H2`: 12. NAN-C Local AI & Air-Gapped Data Sovereignty
+  - `H2`: 13. Cookies
+  - `H2`: 14. Changes and privacy contact
+- **CTAs, Links & Interactive Buttons (4 unique in `<main>`):**
+  - **[Internal]** Terms → `/terms`
+  - **[Internal]** Privacy → `/privacy`
+  - **[Internal]** Cookies → `/cookies`
+  - **[Internal]** Legal notice → `/legal-notice`
+- **Images & Media (0 unique in `<main>`):**
+  - *(none)*
+
+#### `/terms`
+- **SEO Title:** Terms of Use & Service \| ZAFTYS
+- **Meta Description:** ZAFTYS Logistics Solutions Pvt Ltd terms for website use, capacity facilitation, Transporter verification, detention, and platform liability.
+- **Canonical:** `https://zaftys.com/terms` | **OG Locale:** `en_IN` | **OG Image:** `/og-image.png`
+- **Schema `@type`s:** None
+- **UI/UX & Layout:** 24 `<section>` bands
+- **Headings (Exact DOM Order — 25 total):**
+  - `H1`: Terms of Use & Service
+  - `H2`: 1. Introduction
+  - `H2`: 2. About ZAFTYS - capacity facilitation
+  - `H2`: 3. Definitions
+  - `H2`: 4. Eligibility and authority
+  - `H2`: 5. Website use
+  - `H2`: 6. Transportation workflow
+  - `H2`: 7. Transporter orders and instructions
+  - `H2`: 8. Vehicle sourcing and Approval
+  - `H2`: 9. Documents - mandatory Transporter verification
+  - `H2`: 10. Fleet Partner responsibilities
+  - `H2`: 11. Transporter responsibilities
+  - `H2`: 12-14. Cargo declaration, prohibited and hazardous goods
+  - `H2`: 15-17. Freight, fees, payment and cancellation
+  - `H2`: 18. Waiting time and detention (halting)
+  - `H2`: 19. Delivery and proof of delivery
+  - `H2`: 20. Cargo loss, theft, delay - Mode A / Mode B
+  - `H2`: 21-23. Insurance, claims and evidence
+  - `H2`: 24-27. Electronic records, recording, GPS and providers
+  - `H2`: 28-32. Website content, IP, fraud, suspension
+  - `H2`: 33-35. Indemnity, limitation of liability, force majeure
+  - `H2`: 36-37. Confidentiality and non-circumvention
+  - `H2`: 38-40. Third-party links, privacy, changes
+  - `H2`: 41-45. Governing law, disputes, severability
+  - `H2`: 46. Contact
+- **CTAs, Links & Interactive Buttons (4 unique in `<main>`):**
+  - **[Internal]** Terms → `/terms`
+  - **[Internal]** Privacy → `/privacy`
+  - **[Internal]** Cookies → `/cookies`
+  - **[Internal]** Legal notice → `/legal-notice`
+- **Images & Media (0 unique in `<main>`):**
+  - *(none)*
+
+---
+
+## 5. All 57 Blog Posts — Titles, Templates, Metadata & Hero Images
+
+> Per instruction, **only titles, metadata, template, hero image, and structural flags** are recorded for `/blog/*` posts (no full article body).
+
+| # | Title (`H1`) | URL | Template | Locale | Published / Modified | QuickAnswer | `#about-this-guide` | Hero Image (`src`) | Why this image |
+| ---: | --- | --- | --- | --- | --- | :---: | :---: | --- | --- |
+| 1 | 32-Foot Container Trucks in India: SXL vs. MXL Dimensions, Payload Capacity, Volumetric Weight, and Sizing Guide | `/blog/32-feet-container-truck-dimensions-payload-sxl-mxl-guide` | `deep-research` | `en_IN` | 2026-11-18 / 2026-11-18 | Yes | Yes | `/images/blog/32-feet-container-truck-sxl-mxl-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 2 | 3D Container Loading & Stuffing Plan Guide: CBM Math, Heavy-Bottom Weight Balance, SOLAS VGM & Packing Patterns | `/blog/3d-container-loading-stuffing-plan-cbm-weight-balance` | `deep-research` | `en_US` | 2026-12-21 / 2026-12-21 | No | Yes | `/images/blog/3d-container-loading-stuffing-plan-hero.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 3 | 5 Hidden Cost Leaks in Heavy Industrial Freight (And How Modern 3PL & TMS Tech Fixes Them) | `/blog/5-hidden-cost-leaks-heavy-industrial-freight-tms-3pl-guide` | `deep-research` | `en_IN` | 2026-08-31 / 2026-08-31 | Yes | Yes | `/images/blog/5-hidden-cost-leaks-heavy-industrial-freight-tms-3pl-guide.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 4 | Bill of Lading (B/L) vs. Sea Waybill vs. Telex Release vs. Switch B/L (+ HAWB & MAWB): Complete Ocean & Air Cargo Release Guide | `/blog/bill-of-lading-vs-sea-waybill-telex-release-hawb-mawb` | `deep-research` | `en_US` | 2026-12-17 / 2026-12-17 | No | Yes | `/images/blog/bl-vs-seawaybill-telex-hawb-mawb-hero.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 5 | Cement Plant Loading Windows & Detention: What Shippers Should Expect | `/blog/cement-plant-loading-windows` | `basics` | `en_IN` | 2026-08-04 / 2026-08-22 | No | Yes | `/images/blog/cement-plant-loading-windows.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 6 | Chargeable Weight vs. Actual Weight: Air, Courier & Ocean LCL Formulas (With Worked Examples) | `/blog/chargeable-weight-vs-actual-weight-air-courier-lcl-formulas` | `deep-research` | `en_US` | 2026-12-08 / 2026-12-09 | Yes | Yes | `/images/blog/chargeable-weight-dim-air-lcl.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 7 | Chemical Transportation Rules in India: PESO, TREM Cards, and Tanker Safety | `/blog/chemical-hazchem-transportation-india-peso-trem-tanker-safety` | `deep-research` | `en_IN` | 2026-10-28 / 2026-10-28 | No | Yes | `/images/blog/chemical-hazchem-transport-india-hero.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 8 | Commercial Fleet Tracking & FASTag Compliance in 2026: Private Pass Exclusion, KYV Blacklisting, 1.25x UPI Penalty & ULIP (VAHAN, SARATHI, FASTag) | `/blog/commercial-fastag-kyv-blacklist-ulip-sim-gps-truck-tracking-2026` | `deep-research` | `en_IN` | 2026-12-02 / 2026-12-02 | Yes | Yes | `/images/blog/commercial-fastag-kyv-ulip-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 9 | Commercial Invoice & Packing List Mistakes That Trigger Customs Holds (With Free PDF Generators) | `/blog/commercial-invoice-packing-list-customs-hold-mistakes-guide` | `deep-research` | `en_US` | 2026-12-08 / 2026-12-09 | Yes | Yes | `/images/blog/commercial-invoice-packing-list-customs.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 10 | Commercial Vehicle Verification in India: How Industrial Shippers Prevent Bogus Trucks, Cloned Plates, and Stolen Freight | `/blog/commercial-vehicle-verification-india-bogus-trucks-fraud-prevention` | `deep-research` | `en_IN` | 2026-11-18 / 2026-11-18 | No | Yes | `/images/blog/commercial-vehicle-verification-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 11 | Container Trucking in India: Ports, Chassis, and Backhaul | `/blog/container-trucking-logistics-india` | `deep-research` | `en_IN` | 2026-08-17 / 2026-08-22 | No | Yes | `/images/blog/container-trucking-logistics-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 12 | DCSA 3.0, IATA ONE Record & BYOC Tracking: Replacing Legacy Carrier EDI (315/214) in Modern EXIM TMS | `/blog/dcsa-3-iata-one-record-byoc-tracking-exim-tms` | `deep-research` | `en_US` | 2026-12-20 / 2026-12-20 | No | Yes | `/images/blog/dcsa-3-iata-one-record-byoc-hero.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 13 | Demurrage vs. Detention vs. Per Diem: Free-Time Rules, Port Storage Slabs & How to Dispute Charges | `/blog/demurrage-vs-detention-vs-per-diem-free-time-dispute-guide` | `deep-research` | `en_US` | 2026-12-08 / 2026-12-09 | Yes | Yes | `/images/blog/demurrage-detention-per-diem-port.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 14 | How to write a diesel surcharge clause for Indian freight contracts | `/blog/diesel-surcharge-freight-contract-india` | `deep-research` | `en_IN` | 2026-10-08 / 2026-10-08 | Yes | Yes | `/images/blog/diesel-surcharge-freight-contract-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 15 | Dual-Ledger Transport Accounting in India: Managing Party Freight Billing vs Attached Truck-Owner Hire Challans, Advances & POD Balances | `/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan` | `deep-research` | `en_IN` | 2026-12-03 / 2026-12-03 | Yes | Yes | `/images/blog/dual-ledger-hire-challan-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 16 | ePOD, FASTag, and e-Way Bill Compliance in India: Cut Freight Billing Delays | `/blog/epod-fastag-eway-bill-billing-india` | `basics` | `en_IN` | 2026-08-11 / 2026-08-22 | No | Yes | `/images/blog/epod-fastag-eway-bill-compliance-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 17 | EUR/EPAL vs. GMA 48×40 vs. ISO Pallets: Exact Dimensions, Max Weight & Container Fit Rules | `/blog/eur-epal-vs-gma-48x40-vs-iso-pallet-dimensions-container-fit` | `deep-research` | `en_US` | 2026-12-08 / 2026-12-09 | Yes | Yes | `/images/blog/eur-epal-gma-iso-pallet-fit.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 18 | e-Way Bill Validity & Extension Playbook (2026): Normal 200 km vs ODC 20 km, 180-Day Wall & 360-Day Cap | `/blog/eway-bill-validity-extension-odc-20km-180-day-rule-india` | `deep-research` | `en_IN` | 2026-12-07 / 2026-12-07 | Yes | Yes | `/images/blog/eway-bill-validity-odc-india.jpg` | Visual infographic/diagram summarizing complex data or process steps for scannability and shares. |
+| 19 | Excel, Tally & Paper Registers vs. Free AI TMS: The 50-Trip Migration Playbook (With Copyable Import Templates) | `/blog/excel-tally-transport-management-vs-free-ai-tms` | `deep-research` | `en_IN` | 2026-12-15 / 2026-12-15 | No | Yes | `/images/blog/excel-tally-vs-free-ai-tms-hero.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 20 | FASTag, barrier-free tolling, and GNSS: what Indian freight should plan for | `/blog/fastag-mlff-gnss-tolling-india-freight` | `deep-research` | `en_IN` | 2026-10-08 / 2026-10-08 | Yes | Yes | `/images/blog/fastag-mlff-gnss-tolling-india-freight.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 21 | Freight Broker vs. Freight Forwarder vs. 3PL vs. NVOCC vs. CHA: Licensing, Liability & Who Actually Owns the Truck or Ship | `/blog/freight-broker-vs-forwarder-vs-3pl-nvocc-cha-guide` | `deep-research` | `en_US` | 2026-12-16 / 2026-12-16 | No | Yes | `/images/blog/broker-vs-forwarder-3pl-nvocc-cha-hero.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 22 | Freight Procurement Strategy in India: When to Use Truck Load Marketplaces, Managed Transport and Dedicated Fleets | `/blog/freight-procurement-strategy-india-marketplace-managed-transport-dedicated-fleet` | `deep-research` | `en_IN` | 2026-12-01 / 2026-12-01 | No | Yes | `/images/blog/freight-procurement-strategy-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 23 | FTL vs PTL in India: Break-Even Weight, Cost & Damage | `/blog/ftl-vs-ptl-freight-services-india-cost-break-even-guide` | `deep-research` | `en_IN` | 2026-11-12 / 2026-11-12 | No | Yes | `/images/blog/ftl-vs-ptl-freight-services-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 24 | GST on Goods Transport Agencies (GTA) in India: 5% RCM vs. 18% Forward Charge, Consignment Notes, and Freight Invoicing Rules | `/blog/gst-on-gta-rcm-forward-charge-consignment-note-rules-guide` | `deep-research` | `en_IN` | 2026-11-18 / 2026-11-18 | Yes | Yes | `/images/blog/gst-on-gta-rcm-forward-charge-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 25 | How to Start a Transport & Freight Brokerage Business in India: Registration, 6-Paper Desk Pack, Capital Float & First 50 Trips | `/blog/how-to-start-transport-brokerage-business-india` | `deep-research` | `en_IN` | 2026-12-09 / 2026-12-09 | No | Yes | `/images/blog/start-transport-brokerage-india-hero.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 26 | Import Landed Cost Calculator Guide (India BCD, SWS & IGST + Global FOB-to-Door): Exact Formulas, Worked 20ft FCL Math & Excel Sheet | `/blog/import-landed-cost-calculator-formula-bcd-sws-igst-fob` | `deep-research` | `en_IN` | 2026-12-18 / 2026-12-18 | No | Yes | `/images/blog/import-landed-cost-landed-duty-hero.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 27 | Incoterms 2020 Side-by-Side: FOB vs. CIF vs. DAP vs. DDP (Cost, Risk & Insurance Matrix) | `/blog/incoterms-2020-fob-vs-cif-vs-dap-vs-ddp-comparison-guide` | `deep-research` | `en_US` | 2026-12-08 / 2026-12-09 | Yes | Yes | `/images/blog/incoterms-2020-fob-cif-dap-ddp.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 28 | Understanding India's Axle Load Norms and GVW Limits: How Heavy Freight Shippers Avoid Penalties and Plant Delays | `/blog/india-axle-load-gvw-limits-heavy-freight` | `basics` | `en_IN` | 2026-08-10 / 2026-08-22 | Yes | Yes | `/images/blog/india-axle-load-gvw-limits-heavy-freight.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 29 | The Complete Indian Transport Document Pack: Printable Templates for Loading Slip, Truck Hire Challan, Advance Voucher, Freight Bill & POD | `/blog/indian-transport-document-pack-loading-slip-challan-pod` | `deep-research` | `en_IN` | 2026-12-10 / 2026-12-10 | No | Yes | `/images/blog/indian-transport-document-pack-hero.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 30 | Industrial TMS for India: Gate, Weigh, Documents, Delivery Proof, Then Pay | `/blog/industrial-tms-control-stack-india` | `deep-research` | `en_IN` | 2026-08-22 / 2026-08-23 | No | Yes | `/images/blog/industrial-tms-control-stack-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 31 | LCL vs. FCL Shipping: The Exact CBM Break-Even Formula + Hidden Destination Fees Explained | `/blog/lcl-vs-fcl-shipping-cbm-break-even-destination-fees-guide` | `deep-research` | `en_US` | 2026-12-08 / 2026-12-09 | Yes | Yes | `/images/blog/lcl-vs-fcl-cbm-break-even.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 32 | Lorry Receipt (LR / Bilty) Compliance & Format Guide: Carriage by Road Act 2007, GST Rule 54(3) & A4 vs Thermal Print Workflows | `/blog/lorry-receipt-bilty-format-carriage-by-road-act-gst-rule-54-3` | `deep-research` | `en_IN` | 2026-12-06 / 2026-12-06 | Yes | Yes | `/images/blog/lorry-receipt-bilty-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 33 | LTL Accessorial Fees Complete Guide: Liftgate, Limited Access, TONU, Detention & Inside Delivery | `/blog/ltl-accessorial-fees-liftgate-limited-access-tonu-detention-guide` | `deep-research` | `en_US` | 2026-12-08 / 2026-12-09 | Yes | Yes | `/images/blog/ltl-accessorial-liftgate-detention.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 34 | NMFC Freight Class & Density Chart (2026–2027): How LTL Reclassification Fees Work & How to Avoid Them | `/blog/nmfc-freight-class-density-chart-ltl-reclassification-guide` | `deep-research` | `en_US` | 2026-12-08 / 2026-12-09 | Yes | Yes | `/images/blog/nmfc-freight-class-density-chart.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 35 | Ocean Freight Surcharges Decoded: GRI, BAF, CAF, PSS, EBS, LSS & THC (2026–2027 Guide) | `/blog/ocean-freight-surcharges-decoded-gri-baf-caf-pss-thc-guide` | `deep-research` | `en_US` | 2026-12-08 / 2026-12-09 | Yes | Yes | `/images/blog/ocean-freight-surcharges-gri-baf-thc.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 36 | Over Dimensional Cargo Guidelines India: MoRTH Rules, Hydraulic Trailers, and Permits | `/blog/odc-cargo-india-morth-hydraulic-trailer-route-survey-permits` | `deep-research` | `en_IN` | 2026-10-28 / 2026-10-28 | Yes | Yes | `/images/blog/odc-cargo-india-hero.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 37 | ODC Route Surveys, Utility Shutdowns & State PWD Permits in India: Budgeting the Hidden 40% of Heavy Haulage | `/blog/odc-route-survey-civil-work-power-shutdown-state-pwd-permits-india` | `deep-research` | `en_IN` | 2026-12-05 / 2026-12-05 | Yes | Yes | `/images/blog/odc-route-survey-pwd-permits-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 38 | Choosing the Right ODC Trailer in India: Flatbed vs Semi-Low-Bed vs Low-Bed vs Hydraulic Modular Axles | `/blog/odc-trailer-selection-flatbed-semi-low-bed-low-bed-hydraulic-india` | `deep-research` | `en_IN` | 2026-12-05 / 2026-12-05 | Yes | Yes | `/images/blog/odc-trailer-selection-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 39 | Private Offline AI on 4GB-12GB RAM vs Cloud AI APIs in Indian Trucking: Bilty OCR, WhatsApp Indents & Freight Rate Data Privacy | `/blog/offline-local-ai-indian-logistics-bilty-ocr-rate-privacy-nan-c` | `deep-research` | `en_IN` | 2026-12-02 / 2026-12-02 | Yes | Yes | `/images/blog/offline-local-ai-logistics-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 40 | Online Truck Load Marketplaces in India: How Digital Freight Platforms Work, Broker Commission vs. Free Matching, and Load Booking SOPs | `/blog/online-truck-load-marketplaces-india-freight-apps-guide` | `deep-research` | `en_IN` | 2026-11-18 / 2026-11-18 | No | Yes | `/images/blog/online-truck-load-marketplaces-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 41 | Planning Commercial Shipments: Body Type, Payload, and Plant Windows | `/blog/planning-industrial-shipments` | `basics` | `en_IN` | 2026-08-03 / 2026-08-22 | No | Yes | `/images/blog/planning-industrial-shipments.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 42 | Plant Detention and Turnaround Time (TAT) in India: Yard and Gate Operations Guide | `/blog/plant-detention-tat-yard-gate-india` | `basics` | `en_IN` | 2026-08-12 / 2026-08-22 | No | Yes | `/images/blog/plant-detention-tat-yard-gate-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 43 | Rail Freight vs Road Freight in India: Dedicated Freight Corridors and Break-even Distance | `/blog/rail-rakes-vs-road-ftl-india-dedicated-freight-corridor` | `deep-research` | `en_IN` | 2026-10-28 / 2026-10-28 | No | Yes | `/images/blog/rail-rakes-vs-road-ftl-india-hero.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 44 | How To Reduce Empty Return Trips on FTL Lanes | `/blog/reduce-empty-return-trips` | `basics` | `en_IN` | 2026-08-02 / 2026-08-22 | No | Yes | `/images/blog/reduce-empty-return-trips.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 45 | How to Get Return Loads (Khali Gaadi) on India's Top Industrial Corridors: Waiting-Day Math & Discount Thresholds | `/blog/return-load-corridors-india-khali-gaadi-backhaul-guide` | `deep-research` | `en_IN` | 2026-12-13 / 2026-12-13 | No | Yes | `/images/blog/return-load-corridors-khali-gaadi-hero.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 46 | 20ft vs. 40ft vs. 40ft High Cube vs. 53ft Dry Van: Exact Internal Dimensions, Door Openings & Pallet Capacity | `/blog/shipping-container-dimensions-20ft-40ft-hc-53ft-dry-van-guide` | `deep-research` | `en_US` | 2026-12-08 / 2026-12-09 | Yes | Yes | `/images/blog/shipping-container-dimensions-20-40-hc-53.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 47 | Spot Market vs Dedicated Contract Fleets in India: Hybrid Industrial Freight Strategy | `/blog/spot-market-vs-dedicated-fleet-india` | `basics` | `en_IN` | 2026-08-13 / 2026-08-22 | No | Yes | `/images/blog/spot-market-vs-dedicated-fleet-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 48 | Steel Coil Transport Basics: Axle Discipline and Weighbridge Reality | `/blog/steel-coil-transport-basics` | `basics` | `en_IN` | 2026-08-05 / 2026-08-22 | Yes | Yes | `/images/blog/steel-coil-transport-basics.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 49 | TDS on Freight & Transporters (FY 2026-27): Section 194C Moves to Section 393 (Income-tax Act, 2025) & the 10-Truck Nil-TDS Declaration | `/blog/tds-on-freight-section-393-194c-10-truck-declaration-fy-2026-27` | `deep-research` | `en_IN` | 2026-12-06 / 2026-12-06 | Yes | Yes | `/images/blog/tds-freight-section-393-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 50 | TMS Evaluation Guide for Indian Manufacturers: How to Choose the Right Transportation System in 2026 | `/blog/tms-evaluation-guide-indian-manufacturers` | `basics` | `en_IN` | 2026-08-14 / 2026-08-22 | No | Yes | `/images/blog/tms-evaluation-guide-indian-manufacturers.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 51 | TMS Beyond GPS: Dispatch, Documents, and Plant Windows | `/blog/tms-for-heavy-haul` | `basics` | `en_IN` | 2026-08-06 / 2026-08-22 | No | Yes | `/images/blog/tms-for-heavy-haul.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 52 | Transport Management Software Pricing in India (2026): Why Per-Vehicle & Per-Trip SaaS Traps Bleed Mid-Sized Fleets (3-Year TCO Math) | `/blog/tms-software-pricing-india-2026-3-year-tco-comparison` | `deep-research` | `en_IN` | 2026-12-03 / 2026-12-03 | Yes | Yes | `/images/blog/tms-pricing-tco-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 53 | Transit Damage & Shortage Claims in India: Carrier Liability, Clean LR, and Cargo Insurance | `/blog/transit-damage-shortage-cargo-insurance-india-carrier-liability-guide` | `deep-research` | `en_IN` | 2026-11-11 / 2026-11-11 | No | Yes | `/images/blog/transit-damage-shortage-cargo-insurance-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 54 | Transporter Indent Management and OTIF in India: How Industrial Plants Fix Placement Shortfalls, Cascading Rules, and Vendor SLAs | `/blog/transporter-indent-management-otif-india-placement-sla-guide` | `deep-research` | `en_IN` | 2026-11-18 / 2026-11-18 | No | Yes | `/images/blog/transporter-indent-management-otif-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 55 | How to Calculate Truck Freight Rates in India: A Complete Cost and Rate Benchmarking Guide | `/blog/truck-freight-rates-india-cost-rate-benchmarking-guide` | `deep-research` | `en_IN` | 2026-10-19 / 2026-10-20 | Yes | Yes | `/images/blog/truck-freight-rates-india-cost-benchmark.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 56 | The True Arithmetic of Truck Trip Profit in 2026: Standing EMI, Empty Return Drag & How Broker Commissions Erase Annual Margins | `/blog/truck-trip-profit-breakeven-emi-empty-return-broker-commission-india` | `deep-research` | `en_IN` | 2026-12-04 / 2026-12-04 | Yes | Yes | `/images/blog/truck-trip-profit-india.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |
+| 57 | WhatsApp Truck Load Groups vs. Structured Load Apps in India: Scam Patterns, Stale Posts & Direct Booking Checklists | `/blog/whatsapp-truck-load-groups-vs-load-apps-india` | `deep-research` | `en_IN` | 2026-12-12 / 2026-12-12 | No | Yes | `/images/blog/whatsapp-load-groups-vs-apps-india-hero.jpg` | Editorial hero/inline visual illustrating the article's logistics scenario and boosting SERP image presence. |

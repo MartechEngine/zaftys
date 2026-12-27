@@ -346,3 +346,32 @@ Do **not** invest content effort into these low-ROI / mismatched segments:
 - **Two-Wheeler / Hyperlocal Courier:** `bike parcel delivery`, `same day intra city scooter courier`, `ecommerce last mile d2c shipping aggregator` (Shiprocket/Delhivery parcel segment).
 - **Home Shifting Only (unless funneling 14ft–19ft specs):** `packers and movers near me for 1bhk`.
 - **Unmonetizable Generic Queries:** `truck photo`, `hindi shayari truck`, `driving licence download`.
+
+
+---
+
+## Cluster 10: Air-Gapped / Zero-GPU Local Logistics AI (`NAN-C`) — Added Dec 2026
+*Target: `/nan-c`, `/zaftys-tms`, `/pricing` (`Zone A`). Proprietary naming locked: `NAN-C` (`Neural Agentic Network for Cargo`), `NAN-C Cloud`, `NAN-C Core (On-Prem)`, `NAN-C Edge (Mobile)`. Never use "Nancy" or "Nural".*
+
+- `air-gapped logistics ai`
+- `on-premise tms ai`
+- `zero-gpu logistics ai engine`
+- `local document ocr bilty pod invoice parsing`
+- `deterministic freight audit ai`
+- `schema-constrained logistics tool calling`
+- `no llm math supply chain ai`
+- `private freight rate card ai`
+- `nan-c neural agentic network for cargo`
+
+## Cluster 11: Free Commercial Driver Hiring (TranZfort + TMS) — Added Dec 2026
+*Target: `/network/tranzfort#driver-hiring`, `/careers` (driver redirect card), `/zaftys-tms` (`/network/jobs` desk).*
+
+- `truck driver jobs india free`
+- `commercial driver hiring app india`
+- `free driver job board india`
+- `heavy vehicle driver vacancy maharashtra gujarat`
+- `hire hmv trailer driver without commission`
+- `fleet owner driver recruitment tms`
+- `driver card application without truck rc`
+
+> **Canonical Path Lock (Dec 2026):** All free calculators & PDF makers live under **`/free-tools/*`** (not `/resources/*` or `/tools/*`). All market reports live under **`/reports/*`** (not `/market-reports/*`).

@@ -5,37 +5,39 @@
  */
 
 import { corridorPath, paths } from "@/lib/site-paths";
+import { wave1Corridors } from "@/lib/corridors-wave1";
+import { wave2Corridors } from "@/lib/corridors-wave2";
 
 /** Cities / hubs covered across our owned fleet and national corridors (plus HQ). */
 export const gbpServiceCities = [
-  "Amravati",
   "Mumbai",
+  "Hazira",
+  "Haldia",
+  "Bellary (Ballari)",
+  "Mundra",
+  "JNPT / Nhava Sheva",
   "Pune",
   "Nagpur",
+  "Delhi",
+  "Noida",
+  "Gurugram",
+  "Surat",
+  "Silvassa",
+  "Vapi",
   "Chandrapur",
   "Wardha",
   "Nashik",
   "Akola",
-  "Surat",
-  "Hazira",
-  "Silvassa",
-  "Vapi",
-  "Mundra",
-  "JNPT / Nhava Sheva",
   "Raipur",
   "Durg",
-  "Delhi",
-  "Noida",
-  "Gurugram",
   "Kolkata",
-  "Haldia",
   "Patna",
   "Indore",
   "Hyderabad",
   "Bengaluru",
-  "Bellary (Ballari)",
   "Chennai",
   "Mangaluru",
+  "Amravati",
 ] as const;
 
 /** Core owned-fleet states (7) + national corridor states for JSON-LD areaServed. */
@@ -183,6 +185,13 @@ export const gbpBusinessDescription =
 
 export type CorridorCapacityModel = "own-first" | "own-and-network" | "network-heavy";
 
+export type CorridorCategory = "ports" | "steel" | "mining" | "maharashtra" | "national";
+
+export type CorridorFaq = {
+  q: string;
+  a: string;
+};
+
 export type CorridorDef = {
   slug: string;
   /** Short nav / footer label */
@@ -192,6 +201,8 @@ export type CorridorDef = {
   /** Visible H1 */
   h1: string;
   badge: string;
+  /** Optional pillar category for hub filtering */
+  category?: CorridorCategory;
   lead: string;
   seoTitle: string;
   seoDescription: string;
@@ -199,6 +210,9 @@ export type CorridorDef = {
   footerFeatured?: boolean;
   capacityModel: CorridorCapacityModel;
   capacityNote: string;
+  highways?: string;
+  loadingPoints?: string[];
+  ptlNote?: string;
   origins: string[];
   destinations: string[];
   lanes: string[];
@@ -208,10 +222,11 @@ export type CorridorDef = {
   fleet: string[];
   tracking: string;
   scope: string[];
+  faqs?: CorridorFaq[];
   relatedSlugs: string[];
 };
 
-export const corridors: readonly CorridorDef[] = [
+const baseCorridors: readonly CorridorDef[] = [
   {
     slug: "surat-hazira-nagpur-chandrapur",
     shortName: "Hazira / Silvassa / Vapi ↔ Nagpur",
@@ -678,7 +693,13 @@ export const corridors: readonly CorridorDef[] = [
   },
 ] as const;
 
-export type CorridorSlug = (typeof corridors)[number]["slug"];
+export const corridors: readonly CorridorDef[] = [
+  ...baseCorridors,
+  ...wave1Corridors,
+  ...wave2Corridors,
+];
+
+export type CorridorSlug = string;
 
 export const corridorBySlug: Record<string, CorridorDef> = Object.fromEntries(
   corridors.map((c) => [c.slug, c]),
@@ -701,7 +722,7 @@ export const corridorsHubCopy = {
   areasEyebrow: "National Footprint & Owned-Fleet States",
   areasH2: "7 owned-fleet states, major hubs & pan-India reach",
   areasLead:
-    "Headquartered in Amravati, Maharashtra. Own trucks operate across 7 core industrial states and all in-between corridor cities, backed by 0%-commission TranZfort pan-India capacity.",
+    "Pan-India dispatch operations across 7 core owned-fleet industrial states, major seaports, and all in-between corridor cities, backed by 0% commission TranZfort capacity nationwide.",
   honestyEyebrow: "Own vs Network",
   honestyH2: "How capacity is labeled on every corridor",
   honestyLead:
@@ -724,7 +745,7 @@ export const corridorsHubCopy = {
   indexH2: "Corridor landing pages",
   indexLead: "Each page covers transit bands, cargo, fleet, tracking, and a direct quote CTA.",
   ctaH2: "Need capacity on one of these corridors?",
-  ctaLead: "WhatsApp the Amravati desk with From, To, cargo, and window. We reply with Own vs Network clearly labeled.",
+  ctaLead: "WhatsApp our central dispatch desk with From, To, cargo, and window. We reply with Own vs Network clearly labeled.",
 } as const;
 
 export const corridorQuote = {

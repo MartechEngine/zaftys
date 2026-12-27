@@ -18,7 +18,7 @@ const PORT = 4173;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 const CONCURRENCY = 3;
 /** Must match live homepage document.title (pageSeo.home + SEO brandedTitle). */
-const HOME_TITLE = "ZAFTYS | 3PL, Freight Brokerage & Global AI TMS";
+const HOME_TITLE = "ZAFTYS | 3PL Freight, AI TMS, 0% TranZfort & NAN-C AI";
 
 function routesFromSitemap() {
   const xml = fs.readFileSync(path.join(dist, "sitemap.xml"), "utf8");

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -15,6 +16,8 @@ import {
   Train,
 } from "lucide-react";
 import SEO from "@/components/SEO";
+import { PageHero } from "@/components/PageHero";
+import { IntelligenceProductShot } from "@/components/intelligence/IntelligenceVisuals";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -39,7 +42,7 @@ const eximPillars = [
   {
     icon: Ship,
     title: "DCSA v3.0 Ocean & BYOC Carrier APIs",
-    body: "Connect your own carrier credentials directly (BYOC) with pre-built DCSA v3.0 Ocean adapters plus Email/PDF-to-DCSA fallback—zero punitive per-container aggregator tax.",
+    body: "Connect your own carrier credentials directly (BYOC) with pre-built DCSA v3.0 Ocean adapters plus Email/PDF-to-DCSA fallback, zero punitive per-container aggregator tax.",
   },
   {
     icon: Plane,
@@ -125,8 +128,128 @@ const eximFaqs = [
   },
 ] as const;
 
+const eximWorkspaceTabs: readonly {
+  id: string;
+  route: string;
+  label: string;
+  title: string;
+  summary: string;
+  highlights: readonly string[];
+  screenshot?: string;
+  screenshotAlt?: string;
+}[] = [
+  {
+    id: "overview",
+    route: "/exim",
+    label: "Overview",
+    title: "Unified EXIM Job File & Multi-Leg Spine",
+    summary:
+      "Select any export, import, or cross-trade job once and run Trade Data Mirror lookups, DCSA v3.0 Ocean / IATA ONE Record Air tracking, and multi-leg transitions on one shared shipment record.",
+    highlights: [
+      "UN/LOCODE port metadata, HS/HTS tariff lookup & ECB FX mirror",
+      "First-mile India road legs bridge to 0% TranZfort (ocean/air legs hard-blocked)",
+      "4 live EXIM NAN-C AI tools: D&D check, sanctions, HS tariff & watchdogs",
+    ],
+    screenshot: "/images/exim/exim-overview.webp",
+    screenshotAlt: "ZAFTYS TMS International EXIM & Customs overview showing Unified Job File, Free Trade Data Mirror, and Multi-Leg Spine",
+  },
+  {
+    id: "consoles",
+    route: "/exim/consoles",
+    label: "Consoles (MBL/HBL)",
+    title: "Master BL to House BL Consolidation Console",
+    summary:
+      "Group multiple customer LCL/FCL shipments under one Master Bill of Lading (MBL) or Master Air Waybill (MAWB), tracking per-house weights, volumes, freight terms, and profitability.",
+    highlights: [
+      "Interactive MBL ↔ HBL and MAWB ↔ HAWB grouping",
+      "W/M chargeable weight split across consolidated shippers",
+      "Separate house-level billing with consolidated carrier cost allocation",
+    ],
+    screenshot: "/images/exim/exim-consoles-mbl-hbl.webp",
+    screenshotAlt: "ZAFTYS TMS EXIM Consoles MBL to HBL and MAWB to HAWB consolidation screen",
+  },
+  {
+    id: "containers",
+    route: "/exim/containers",
+    label: "Containers & D&D",
+    title: "ISO 6346 Containers, LFD & Demurrage Clocks",
+    summary:
+      "Validate container numbers mathematically with ISO 6346 check digits, monitor free-time cut-offs, and calculate tiered demurrage, detention, and per-diem exposure before fees accrue.",
+    highlights: [
+      "ISO 6346 container number check-digit & IATA AWB Mod-7 validation",
+      "Free-day slab calculator for demurrage, detention & per-diem",
+      "Proactive LFD alerts (-48h / -24h / overdue) routed to Action Inbox",
+    ],
+    screenshot: "/images/exim/exim-containers-dd.webp",
+    screenshotAlt: "ZAFTYS TMS Containers, D&D Clocks, and ISO 6346 Mod-11 Validator screen",
+  },
+  {
+    id: "customs",
+    route: "/exim/customs",
+    label: "Customs & CHA",
+    title: "6-Corridor Customs Checklists & ICEGATE / CHA",
+    summary:
+      "Track mandatory filings across IN_EXP, IN_IMP, US_IMP, EU_IMP, UK_IMP, and GCC_IMP with dedicated fields for Indian ICEGATE, e-Sanchit IRNs, e-Form 13, VGM weight, AD Code, and LUT ARN.",
+    highlights: [
+      "Share zero-login CHA upload links for external customs brokers",
+      "Separate Pure-Agent statutory duty (0% GST) vs taxable CHA fee (18% GST)",
+      "Bill of Entry (BoE) >24h late-fee and SI/VGM cut-off monitoring",
+    ],
+  },
+  {
+    id: "documents",
+    route: "/exim/documents",
+    label: "Documents",
+    title: "8 Binary EXIM Trade PDFs from One Record",
+    summary:
+      "Generate crisp, zero-watermark trade PDFs directly from structured job data with Draft to Final workflow and locked Delivery Order release checks.",
+    highlights: [
+      "HBL Draft & Final, HAWB, Commercial Invoice & Export Packing List",
+      "Cargo Arrival Notice, Delivery Order (locked until cleared) & Agent D/C Note",
+      "Consistent company branding across domestic LR/Bilty and global trade docs",
+    ],
+  },
+  {
+    id: "rates",
+    route: "/exim/rates",
+    label: "Rates & Landed Cost",
+    title: "All 11 Incoterms 2020 & Multi-SKU Landed Cost",
+    summary:
+      "Compare FCL, LCL, and Air freight buy/sell rates, allocate freight and insurance across SKUs, and compute true unit landed cost under EXW, FCA, FAS, FOB, CFR, CIF, CPT, CIP, DAP, DPU, and DDP.",
+    highlights: [
+      "Exact deterministic math across all 11 Incoterms 2020 cost boundaries",
+      "Multi-currency FX conversion with duty percentage per SKU",
+      "Zero LLM math: every landed-cost breakdown runs in pure TypeScript",
+    ],
+  },
+  {
+    id: "trade-finance",
+    route: "/exim/trade-finance",
+    label: "Trade Finance & DGFT",
+    title: "EDPMS / IDPMS / LC Clocks & DGFT Incentives",
+    summary:
+      "Track export and import remittance reconciliation, Letter of Credit expiry clocks, and Indian export incentive schemes directly alongside shipment-level Job P&L.",
+    highlights: [
+      "RBI EDPMS & IDPMS tracking for export proceeds and import payments",
+      "Letter of Credit (LC) document presentation & expiry deadline clocks",
+      "RoDTEP, Duty Drawback (DBK), Advance Auth & EPCG benefit ledger",
+    ],
+  },
+] as const;
+
+const eximSpecsRows = [
+  { area: "Container & Air Validation", standard: "ISO 6346 check digit · IATA AWB Mod-7", benefit: "Blocks mistyped container & waybill numbers before carrier filing" },
+  { area: "Carrier Tracking Spine", standard: "DCSA v3.0 (Ocean) · IATA ONE Record (Air)", benefit: "Connect your own carrier API keys (BYOC) at $0 markup" },
+  { area: "Trade Terms & Costing", standard: "All 11 Incoterms 2020 · W/M Chargeable Weight", benefit: "Exact buyer vs seller cost split & unit landed cost" },
+  { area: "Customs Corridors", standard: "IN_EXP · IN_IMP · US_IMP · EU_IMP · UK_IMP · GCC_IMP", benefit: "ICEGATE, e-Sanchit IRN, e-Form 13, VGM & zero-login CHA link" },
+  { area: "Trade Finance & Incentives", standard: "EDPMS · IDPMS · LC Clocks · RoDTEP · DBK · EPCG", benefit: "Remittance reconciliation & incentive tracking next to Job P&L" },
+  { area: "Region Tax Packs", standard: "IN (GST) · US (Sales Tax) · UK/EU/GCC (VAT) · Global", benefit: "Multi-currency invoicing with zero-rated export & pure-agent lines" },
+] as const;
+
 const EximTms = () => {
   const availableGlobalTools = globalToolsCatalog.filter((t) => t.available);
+  const [activeTabId, setActiveTabId] = useState<(typeof eximWorkspaceTabs)[number]["id"]>("overview");
+  const activeTab = eximWorkspaceTabs.find((t) => t.id === activeTabId) ?? eximWorkspaceTabs[0];
 
   return (
     <div className="min-h-screen bg-background font-sans">
@@ -147,60 +270,164 @@ const EximTms = () => {
         ]}
       />
 
-      {/* Hero */}
-      <section className="bg-navy pb-16 pt-28 text-white md:pb-20 md:pt-32">
-        <div className="container mx-auto container-padding max-w-6xl">
-          <Badge variant="outline" className="mb-4 border-cyan/40 bg-cyan/10 text-cyan">
-            International EXIM AI TMS · Ocean, Air, Rail &amp; Road
-          </Badge>
-          <h1 className="max-w-4xl font-heading text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
-            Global EXIM AI TMS. $0 Solo Forever. Zero Per-Shipment Fees.
-          </h1>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-gray-200 md:text-xl">
-            Run Ocean FCL/LCL, Air Freight, Rail Intermodal, and Domestic Road legs on one chat-first
-            Parent Shipment → Multi-Leg Graph. Built with DCSA v3.0, IATA ONE Record, 3D container
-            planning, and unlimited free local NAN-C AI (4–32 GB RAM).
-          </p>
+      <PageHero
+        badge="International EXIM AI TMS · Ocean, Air, Rail & Road"
+        title="Global EXIM AI TMS. $0 Solo Forever. Zero Per-Shipment Fees."
+        description="Run Ocean FCL/LCL, Air Freight, Rail Intermodal, and Domestic Road legs on one chat-first Parent Shipment graph with DCSA v3.0, IATA ONE Record, 3D container planning, and unlimited local NAN-C AI."
+        imageSrc="/images/corridors/corridor-ports.webp"
+        imageAlt="Global EXIM container port terminal with gantry cranes and freight trailers"
+      >
+        <CTAGroup className="justify-start sm:justify-start">
+          <Button asChild size="lg" variant="accent" className="font-semibold">
+            <a
+              href={mailtoCompany(
+                "Activate ZAFTYS International EXIM AI TMS ($0 Solo / $179 Team)",
+                "Hi ZAFTYS Team,\n\nPlease verify and activate my International EXIM AI TMS workspace.\n\nName:\nCompany:\nCountry:\nPlan (EXIM Solo $0 / EXIM Team $179 / Enterprise $649):\nPrimary modes (Ocean / Air / Rail / Road):\n",
+              )}
+            >
+              <Mail className="mr-2" size={18} /> Email to Activate EXIM TMS
+            </a>
+          </Button>
+          <WhatsAppButton
+            label="WhatsApp Onboarding"
+            message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
+            placement="exim-tms-hero"
+            intent="tms_exim_verify"
+          />
+          <Button asChild size="lg" variant="on-dark-outline">
+            <a href={externalLinks.app} target="_blank" rel="noopener noreferrer">
+              Sign in at app.zaftys.com <ExternalLink className="ml-2" size={16} />
+            </a>
+          </Button>
+        </CTAGroup>
+      </PageHero>
 
-          <div className="mt-8">
-            <CTAGroup className="justify-start sm:justify-start">
-              <Button asChild size="lg" variant="accent" className="font-semibold">
-                <a
-                  href={mailtoCompany(
-                    "Activate ZAFTYS International EXIM AI TMS ($0 Solo / $179 Team)",
-                    "Hi ZAFTYS Team,\n\nPlease verify and activate my International EXIM AI TMS workspace.\n\nName:\nCompany:\nCountry:\nPlan (EXIM Solo $0 / EXIM Team $179 / Enterprise $649):\nPrimary modes (Ocean / Air / Rail / Road):\n",
-                  )}
-                >
-                  <Mail className="mr-2" size={18} /> Email to Activate EXIM TMS
-                </a>
-              </Button>
-              <WhatsAppButton
-                label="WhatsApp Onboarding"
-                message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
-                placement="exim-tms-hero"
-                intent="tms_exim_verify"
-              />
-              <Button asChild size="lg" variant="on-dark-outline">
-                <a href={externalLinks.app} target="_blank" rel="noopener noreferrer">
-                  Sign in at app.zaftys.com <ExternalLink className="ml-2" size={16} />
-                </a>
-              </Button>
-            </CTAGroup>
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-gray-300">
-              <Link to={paths.pricing} className="inline-flex items-center gap-1 hover:text-cyan">
-                Compare Full USD Pricing ($0 / $179 / $649) <ArrowRight size={13} />
-              </Link>
-              <span aria-hidden="true" className="text-white/30">·</span>
-              <a
-                href="/downloads/zaftys-sample-commercial-invoice-packing-list.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-cyan"
-              >
-                <Download size={13} /> Download Sample Commercial Invoice PDF
-              </a>
+      <div className="border-b border-border bg-white py-3">
+        <div className="container mx-auto container-padding flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-navy/80">
+          <Link to={paths.pricing} className="inline-flex items-center gap-1 hover:text-primary">
+            Compare Full USD Pricing ($0 / $179 / $649) <ArrowRight size={13} />
+          </Link>
+          <span aria-hidden="true" className="text-border">·</span>
+          <Link to={`${paths.contact}?intent=pov`} className="inline-flex items-center gap-1 hover:text-primary">
+            Book NAN-C Schema-Validation PoV <ArrowRight size={13} />
+          </Link>
+          <span aria-hidden="true" className="text-border">·</span>
+          <a
+            href="/downloads/zaftys-sample-commercial-invoice-packing-list.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 hover:text-primary"
+          >
+            <Download size={13} /> Sample Commercial Invoice PDF
+          </a>
+        </div>
+      </div>
+
+      {/* Multimodal EXIM Showcase + Interactive 7-Tab Workspace Explorer */}
+      <section className="border-b border-border bg-surface py-12 md:py-16">
+        <div className="container mx-auto container-padding max-w-6xl">
+          <div className="mb-10 grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-primary">
+                7-Screen EXIM Workspace in ZAFTYS TMS
+              </p>
+              <h2 className="mt-2 font-heading text-2xl font-bold text-navy md:text-3xl">
+                One Unified Workspace for Ocean, Air, Rail, Customs &amp; Trade Finance
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
+                Go beyond basic shipment tracking: run MBL/HBL consolidation, ISO 6346 container D&amp;D clocks, 6-corridor customs/CHA checklists, 8 trade PDFs, Incoterms 2020 landed cost, and RBI EDPMS/IDPMS + DGFT incentives inside one platform.
+              </p>
             </div>
+            <IntelligenceProductShot
+              src="/images/exim/exim-overview.webp"
+              alt="ZAFTYS International EXIM & Customs overview showing Unified Job File, Free Trade Data Mirror, and Multi-Leg Spine"
+              caption="app.zaftys.com/exim · Unified EXIM Job File & Free Trade Mirror"
+            />
           </div>
+
+          {/* Interactive 7-Tab Module Explorer (matches EXIM_NAV in ZAFTYS TMS) */}
+          <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
+            <div
+              role="tablist"
+              aria-label="EXIM workspace modules"
+              className="flex gap-1 overflow-x-auto border-b border-border bg-slate-50 p-2"
+            >
+              {eximWorkspaceTabs.map((tab) => {
+                const selected = tab.id === activeTab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setActiveTabId(tab.id)}
+                    className={
+                      selected
+                        ? "shrink-0 rounded-lg bg-navy px-3.5 py-2 text-xs font-semibold text-white shadow-sm"
+                        : "shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold text-navy/75 transition-colors hover:bg-white hover:text-navy"
+                    }
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="grid gap-6 p-6 md:grid-cols-[1.2fr_0.8fr] md:p-8">
+              <div>
+                <p className="font-mono text-xs font-semibold text-primary">
+                  app.zaftys.com{activeTab.route}
+                </p>
+                <h3 className="mt-1.5 font-heading text-xl font-bold text-navy md:text-2xl">
+                  {activeTab.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
+                  {activeTab.summary}
+                </p>
+              </div>
+              <ul className="space-y-3 rounded-xl border border-border bg-surface/70 p-5 text-sm text-navy/90">
+                {activeTab.highlights.map((h) => (
+                  <li key={h} className="flex items-start gap-2.5">
+                    <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-primary" />
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {activeTab.screenshot ? (
+              <div className="border-t border-border bg-slate-50/70 p-4 md:p-6">
+                <IntelligenceProductShot
+                  src={activeTab.screenshot}
+                  alt={activeTab.screenshotAlt ?? activeTab.title}
+                  caption={`app.zaftys.com${activeTab.route} · Live screen`}
+                />
+              </div>
+            ) : null}
+          </div>
+
+          <div className="mt-8 overflow-x-auto rounded-xl border border-border bg-white shadow-sm">
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <thead className="border-b border-border bg-slate-50 text-xs uppercase tracking-wider text-muted-foreground">
+                <tr>
+                  <th scope="col" className="px-5 py-3.5 font-semibold">Module / Area</th>
+                  <th scope="col" className="px-5 py-3.5 font-semibold">Deterministic Standards</th>
+                  <th scope="col" className="px-5 py-3.5 font-semibold">Operational Benefit</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {eximSpecsRows.map((row) => (
+                  <tr key={row.area}>
+                    <td className="px-5 py-3.5 font-semibold text-navy">{row.area}</td>
+                    <td className="px-5 py-3.5 font-mono text-xs text-primary">{row.standard}</td>
+                    <td className="px-5 py-3.5 text-muted-foreground">{row.benefit}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p className="mt-4 text-xs text-muted-foreground">
+            6 Region Packs supported out of the box: India (INR/GST) · United States (USD/Sales Tax) · United Kingdom (GBP/VAT) · European Union (EUR/VAT) · GCC (AED/USD/VAT) · Global (USD/Zero-Rated).
+          </p>
         </div>
       </section>
 

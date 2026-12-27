@@ -1,21 +1,21 @@
-﻿/** Page titles & meta descriptions - titles end with `| ZAFTYS` for bare-brand entity strength. */
+/** Page titles & meta descriptions - titles end with `| ZAFTYS` for bare-brand entity strength. */
 import { COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 
 export const pageSeo = {
   home: {
-    title: "ZAFTYS | 3PL, Freight Brokerage & Global AI TMS",
+    title: "ZAFTYS | 3PL Freight, AI TMS, 0% TranZfort & NAN-C AI",
     description:
-      "Domestic 3PL, freight brokerage & Global AI TMS. Start $0 Solo forever (Domestic & EXIM) with unlimited local NAN-C AI. Team plans from $79/mo.",
+      "Pan-India 3PL & owned fleet, 150-screen Domestic & EXIM AI TMS, 0% TranZfort loads & free driver hiring, and air-gapped NAN-C AI. Start $0 Solo today.",
   },
   logistics: {
-    title: "3PL, Contract Logistics & Heavy FTL India | ZAFTYS",
+    title: "Pan-India 3PL, Contract Logistics & Heavy FTL | ZAFTYS",
     description:
-      "Asset-backed 3PL and contract FTL with own trucks across Maharashtra, Gujarat, AP, Telangana, Karnataka, MP, Chhattisgarh, and port corridors.",
+      "Owned fleet & labeled network across Hazira, Haldia, Bellary, Mumbai/JNPT & Mundra. SLA contract freight, QR YMS gates, 3-way audit & Scope 1-3 ESG.",
   },
   corridors: {
-    title: "Pan-India FTL Routes & Own-Truck Corridors | ZAFTYS",
+    title: "India FTL Corridors: Hazira, Bellary & Mundra | ZAFTYS",
     description:
-      "Own-truck corridors: Mumbai/Pune-Nagpur, Hazira/Vapi-Nagpur, Raipur-Nagpur, Delhi NCR, east coast, and Mundra/JNPT container legs.",
+      "Pan-India owned-truck & port corridors across Hazira, Haldia, Bellary, Mumbai/JNPT, Mundra, Nagpur & NCR. Direct lane quotes with zero-login tracking.",
   },
   networkHub: {
     title: "Transportation Network India | Own Fleet & Partners | ZAFTYS",
@@ -35,7 +35,7 @@ export const pageSeo = {
   services: {
     title: "FTL Logistics Services India | 3PL & Contract | ZAFTYS",
     description:
-      "Legacy /services URL redirects to /logistics. 3PL, contract and dedicated fleet, industrial freight, and container road legs in India.",
+      "Asset-backed 3PL, contract logistics, dedicated fleet, industrial freight & container transport across India's major corridors.",
   },
   fleet: {
     title: "Own & Network Fleet | Commercial Truck Types India | ZAFTYS",
@@ -43,14 +43,14 @@ export const pageSeo = {
       "Company trucks we operate, plus labeled network classes via TranZfort. Side wall, 32ft container, 40ft flatbed, open body.",
   },
   network: {
-    title: "TranZfort: 0% Commission Load Board App India | ZAFTYS",
+    title: "TranZfort: 0% Load Board & Free Driver Hiring | ZAFTYS",
     description:
-      "Free load board for Indian truckers & shippers. 0% commission on booked loads, 20 free load posts/day (2-30 day validity), chat & booking approvals.",
+      "Free India load board & driver hiring app: 0% commission, 20 free loads/day, 10s Driver Card (no truck needed), private DL check & 1-push TMS bridge.",
   },
   technology: {
-    title: "Free TMS Software India: Bilty, Dispatch & Billing | ZAFTYS",
+    title: "AI TMS Software: Dispatch, Bilty, YMS & EXIM | ZAFTYS",
     description:
-      "Free transport management software for fleets: LR/bilty, dispatch, e-Way Bill alerts, GST billing, Tally export & local NAN-C AI. Team from $79/mo.",
+      "150-screen Transport OS for Domestic Road & EXIM: Print Studio, SHA-256 rate freeze, immutable GST/TDS ledger, YMS QR gate, Tally sync & 46 NAN-C tools.",
   },
   industries: {
     title: "Industries We Serve | Cement, Steel, Mining & More | ZAFTYS",
@@ -63,19 +63,19 @@ export const pageSeo = {
       "Partner with ZAFTYS: put trucks on TranZfort, find loads in the app, or enquire about an operating partnership around a truck you own.",
   },
   about: {
-    title: "About Us | Transport OS & Industrial Freight Desk | ZAFTYS",
+    title: "About Us | Pan-India Freight OS & NAN-C AI | ZAFTYS",
     description:
-      "ZAFTYS Logistics Solutions Pvt Ltd (Badnera, Amravati): operator-built TMS, TranZfort network, and asset-backed 3PL across India.",
+      "ZAFTYS Logistics Solutions Pvt Ltd: Pan-India 3PL fleet, 150-screen AI TMS, 0% TranZfort load & driver hiring network, and proprietary NAN-C AI.",
   },
   contact: {
-    title: "Contact Us | Freight Quote, TMS Demo & Partner | ZAFTYS",
+    title: "Contact: Freight Quote, TMS Demo & NAN-C PoV | ZAFTYS",
     description:
-      `WhatsApp or form. Amravati desk covering Mumbai, Pune, Nagpur, Surat, Chandrapur corridors. Phone: ${COMPANY_PHONE_DISPLAY}.`,
+      `Request Pan-India FTL quotes (Hazira, Haldia, Bellary, Mumbai, Mundra), activate ZAFTYS TMS, or book an air-gapped NAN-C PoV. ${COMPANY_PHONE_DISPLAY}.`,
   },
   careers: {
-    title: "Careers | Fleet, Dispatch & TMS Roles India | ZAFTYS",
+    title: "Careers: Ops, Tech & Free Truck Driver Jobs | ZAFTYS",
     description:
-      "Join ZAFTYS in operations, dispatch, fleet, and TMS roles. Commercial freight, marketplace matching, and a desk in Amravati.",
+      "Join ZAFTYS in logistics operations, dispatch & AI engineering, or apply free for verified commercial truck driver jobs on TranZfort (no truck needed).",
   },
   login: {
     title: "Login | ZAFTYS TMS",
@@ -83,7 +83,7 @@ export const pageSeo = {
       "Sign in to ZAFTYS AI TMS (app.zaftys.com). Verified accounts only: approve via WhatsApp, or verify as a Supplier on TranZfort (Google Play) and use the same login.",
   },
   loginActivate: {
-    title: "Activate Workspace Credentials | ZAFTYS TMS | ZAFTYS",
+    title: "Activate Workspace Credentials | TMS | ZAFTYS",
     description:
       "Contact the ZAFTYS Onboarding Desk on WhatsApp or info@zaftys.com to activate your ZAFTYS TMS company admin or team seat credentials.",
   },
@@ -113,9 +113,9 @@ export const pageSeo = {
       "This page does not exist. Return to ZAFTYS, ZAFTYS TMS, TranZfort, or Contact for demos and industrial freight quotes.",
   },
   blog: {
-    title: "Blog | FTL, TMS & Container Trucking India | ZAFTYS",
+    title: "Logistics Blog: India FTL, EXIM, GST & AI TMS | ZAFTYS",
     description:
-      "India FTL guides: TMS beyond GPS, steel/cement windows, axle/GVW, spot vs dedicated, plant detention, ePOD/e-Way Bill, and container trucking.",
+      "57 deep-research logistics guides: India FTL, GST RCM, TDS 194C/393, axle GVW, ODC, EXIM Incoterms, LCL/FCL, demurrage, container specs & local AI TMS.",
   },
   resources: {
     title: "Resources | Free Tools, Blog & Market Reports | ZAFTYS",
@@ -133,19 +133,19 @@ export const pageSeo = {
       "Global logistics market size and forecast 2027-2036, plus digital freight matching revenue. Crawlable HTML briefs; PDF gated.",
   },
   pricing: {
-    title: "TMS Pricing: $0 Free Solo & Flat Team Plans | ZAFTYS",
+    title: "TMS & NAN-C Pricing: $0 Solo, Team & On-Prem | ZAFTYS",
     description:
-      "Flat-fee TMS pricing with 0% per-trip commission. Start $0 Solo forever with local NAN-C AI, or scale to 5-seat Domestic ($79) & EXIM ($179) Team.",
+      "Transparent flat-fee TMS pricing with 0% commission: $0 Solo forever, flat 5-seat Domestic & EXIM Teams, plus Air-Gapped NAN-C Core On-Premise PoV.",
   },
   documents: {
-    title: "Trade Docs, Bilty & EXIM Print Studio ($0 TMS) | ZAFTYS",
+    title: "LR Bilty & Trade Docs Print Studio (5 Types) | ZAFTYS",
     description:
-      "Generate branded LR/Bilty, GST invoices, Commercial Invoices & Packing Lists free in $0 Solo ZAFTYS TMS with local NAN-C AI or browser PDF makers.",
+      "Print 3-copy LR, Bilty, Broker Slip, Memo, Challan & EXIM docs across 7 paper sizes (A4, A5, 80mm thermal, dot-matrix) with GST/TDS & offline leasing.",
   },
   nanC: {
-    title: "NAN-C: Free Offline AI for Logistics & Bilty OCR | ZAFTYS",
+    title: "NAN-C: Zero-GPU Air-Gapped Logistics AI Engine | ZAFTYS",
     description:
-      "Run local supply chain AI on 4–32 GB RAM devices at $0 token burn inside $0 Solo Domestic & EXIM TMS. Unlock Cloud AI & BYOK on Team from $79/mo.",
+      "Proprietary 3-tier logistics AI (Cloud, Core On-Prem, Edge Mobile). 100% valid JSON, No LLM Math, 46 tools, <1s kill-switch & Schema-Validation PoV.",
   },
   useCases: {
     title: "Transport Software Use Cases India | SME & Fleets | ZAFTYS",
@@ -153,9 +153,9 @@ export const pageSeo = {
       "How SME transporters, multi-branch offices, brokers, and bilty desks replace WhatsApp/Excel with ZAFTYS TMS and TranZfort.",
   },
   eximTms: {
-    title: "Global EXIM AI TMS: Ocean, Air & Rail ($0 Solo) | ZAFTYS",
+    title: "EXIM AI TMS: Ocean, Air, BYOC DCSA & 3D Load | ZAFTYS",
     description:
-      "International EXIM AI TMS with DCSA v3.0 Ocean, IATA ONE Record Air, 3D container loading, Export PDFs & local NAN-C AI. $0 Solo or $179/mo Team.",
+      "Multi-leg Ocean, Air & Rail EXIM TMS: BYOC DCSA v3.0 & IATA ONE Record ($0 markup), demurrage clocks, 3D container load, HS/sanctions AI & local docs.",
   },
 } as const;
 

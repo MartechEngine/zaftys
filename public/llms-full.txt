@@ -1,0 +1,50 @@
+# ZAFTYS, Full Technical & Commercial Specification (`llms-full.txt`)
+
+Last Updated: 2026-12-27
+Legal Entity: ZAFTYS Logistics Solutions Pvt Ltd
+Brand Name: ZAFTYS
+Headquarters (Legal / Registered Office): Old Town, Badnera, Amravati 444701, Maharashtra, India
+Primary Commercial Freight Hubs: Mumbai (Bhiwandi, Taloja, JNPT / Nhava Sheva), Hazira, Haldia, Bellary (Ballari), Mundra Port, Pune, Nagpur, Raipur, Delhi NCR, Hyderabad, Bengaluru, Chennai
+Contact: info@zaftys.com | +91-927-092-3581 | https://zaftys.com
+
+## 1. ZAFTYS-TMS & ZAFTYS-OS (Live Transport Operating System)
+- **Scale & Security:** 150 UI screens, 322 fail-closed RBAC API routes (`unguarded_non_public=0`), 82 Postgres tables with `ENABLE + FORCE ROW LEVEL SECURITY`, 6 RBAC roles (`admin`, `dispatcher`, `fleet_manager`, `accounts`, `client`, `partner`), 6 region packs (`IN`, `US`, `UK`, `EU`, `GCC`, `Global`).
+- **Truth Spine (DB-Level Immutability):** Auto-frozen SHA-256 rate snapshots on dispatch assignment (with revision history), immutable double-entry ledger (`BEFORE UPDATE/DELETE` Postgres triggers; reversal journals only), 5-rule dispatch pre-flight gate (vehicle docs, driver DL, trip margin, e-Way Bill, payload capacity).
+- **Yard, Hub & Reverse Logistics:** YMS dock scheduling, 80mm thermal QR gate-passes, 4-digit Guard PIN kiosk (`/gate`), GRN/WHR piece receiving, cross-dock, RTO reverse orders, returnable assets, 3-stop CVRP solver, 3D LIFO load planning.
+- **Financial & Tax Engine:** Indian GTA GST (`SAC 996511`, integer paise math, `rcm_5`, `fcm_5`, `fcm_12`, `fcm_18`, `exempt`, CGST+SGST vs IGST, GSTR-1 Table 4/8 CSV), Income Tax TDS (`§ 194C` 1%/2% PAN-inferred, `§ 194C(6)` nil-TDS <=10-truck declaration, `§ 206AA` 20% penalty), Trip P&L & Khata (10 ledger kinds, 5 payment modes, multi-currency FX), formula-safe Tally XML/CSV export & live Windows loopback bridge.
+- **Print Studio:** 5 domestic document kinds (LR, Bilty, Broker Slip, Memo, Challan) + EXIM Commercial Invoices & Packing Lists; 3 templates (`classic`, `modern`, `compact`); 7 paper sizes (`A5 landscape`, `A5 portrait`, `A4 portrait`, `A4 2-up`, `US Letter`, `80mm thermal`, `Dot-Matrix A5`); 4 color accents; 1-4 copies; offline doc-series leasing.
+- **Fleet, Tyre & Maintenance:** Serialized axle-position tyre tracking, anti-swap audit, retread history, work orders, fault reports, parts inventory, preventive schedules, fuel per-fill logs.
+- **Visibility, EXIM & ESG:** 7 zero-login public token portals (`/track`, `/driver`, `/gate`, `/quote`, `/rfq`, `/dispute`, `/c`), historical GPS journey replay, 24x7 dual-signed shift handoff cockpit, Cold-Chain GDP / Arrhenius MKT, 11-language Voice CX Tower, Scope 1-3 Carbon/ESG reporting, BYOC DCSA v3.0 Ocean & IATA ONE Record Air tracking, demurrage clocks, Free Trade Data Mirror (HTS, TARIC, CSL Sanctions, UN/LOCODE, FX).
+- **Desktop App:** Windows Desktop App (Tauri v2) verified live with external browser Google OAuth (`zaftys://auth-callback`) and local Tally loopback bridge.
+
+## 2. NAN-C (Neural Agentic Network for Cargo)
+Proprietary 3-tier domain-native AI engine engineered for supply chain tool-calling, document parsing, and deterministic freight execution.
+- **Doctrine:** Deterministic Core First, Autonomous Intelligence Second ("No LLM Math").
+- **3-Tier Family:**
+  - `NAN-C Cloud` (Tier 1 Large): Hosted GPU / Secure API for heavy multimodal reasoning, macro anomaly analysis, handwritten/degraded doc escalation. Metered pay-per-I/O (Early Access / Custom) or BYOK.
+  - `NAN-C Core (On-Prem)` (Tier 2 Medium): Office PCs, laptops & air-gapped branch servers (4-32 GB RAM, zero-GPU option). Full local TMS copilot, batch doc parsing, 3-way freight audit, ERP/Tally export. Annual site/node license + onboarding + Continuous Constraint-Tuning SLA.
+  - `NAN-C Edge (Mobile)` (Tier 3 Small): Budget 4 GB+ Android smartphones (<1 GB RAM). Offline-first TranZfort prompts and sub-200ms local tool-calling. Free inside TranZfort (0% commission).
+- **Capabilities:** 46 operational AI tools (including EXIM D&D, sanctions screening, HS tariff lookup, watchdogs), 0-credit deterministic fast paths, 24-hour undo (`undo_last_action`), 5 built-in Copilot Playbooks (`DETENTION_CHARGE_DRAFT`, `LOSS_MAKING_BID_FLAG`, `TRANZFORT_OVERFLOW_SUGGEST`, `MORNING_COMPLIANCE_BRIEF`, `THREE_WAY_DISPUTE_DRAFT`), 5 supported AI providers (`Ollama`, `OpenRouter`, `OpenAI`, `Google Gemini`, `Hugging Face`) + BYOK Vision OCR, Null Escape Hatch on blurry OCR fields, 4-tier fail-safe governance (`Tier 0 Auto` to `Tier 3 Dual Control`), and a `<1s` database kill-switch.
+- **Enterprise Sales Wedge:** Schema-Validation PoV, prospects benchmark `NAN-C Core` locally against their own anonymized LRs, invoices, and API schemas to verify 100% JSON validity and zero outbound data egress.
+
+## 3. TranZfort Marketplace & Free Driver Hiring
+- **Freight Marketplace:** Always-free Android app (`com.tranzfort.app`), 0.00% commission locked by Postgres `CHECK` constraint, 20 free loads/day (2-30 day validity), in-app chat with pinned load cards, Hindi/English TTS, and live 1-push Super Load overflow bridge from ZAFTYS-TMS.
+- **Free Commercial Driver Hiring:**
+  - Drivers sign up 100% free with no truck or RC verification required.
+  - 10-second Driver Card (mobile, city, experience, truck classes, HMV flag, availability, preferred route) + optional Driving Licence photo stored in a private bucket (`5-min` signed URL shared only with verified employers they apply to).
+  - Verified suppliers and fleet owners post vacancies in under 45 seconds from ZAFTYS-TMS (`https://app.zaftys.com/network/jobs`, live today) or TranZfort Android app (staged for `v2.2.0+37`; current Play Store build is `2.1.0+36`).
+  - Features zero public employer phone exposure, 250 km nearby fallback, TTS read-aloud, WhatsApp share links, anti-spam rate limits, 1-tap `Report Job` auto-pause at 3 reports, and 1-click `+ Add to TMS Fleet` onboarding inside ZAFTYS-TMS.
+
+## 4. Key URLs
+- Home: https://zaftys.com/
+- ZAFTYS TMS: https://zaftys.com/zaftys-tms
+- NAN-C AI: https://zaftys.com/nan-c
+- EXIM TMS: https://zaftys.com/exim-tms
+- Print Studio / Documents: https://zaftys.com/documents
+- Pricing: https://zaftys.com/pricing
+- TranZfort & Driver Hiring: https://zaftys.com/network/tranzfort
+- Corridors Hub: https://zaftys.com/logistics/corridors
+- 24 Free Tools: https://zaftys.com/free-tools
+- Operations Blog (57 guides): https://zaftys.com/blog
+- Market Reports: https://zaftys.com/reports
+- Sitemap Index: https://zaftys.com/sitemap_index.xml

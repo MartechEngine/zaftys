@@ -68,7 +68,7 @@ export const paths = {
     odcPermitMatcher: "/free-tools/odc-permit-trailer-matcher",
     tripProfitCalculator: "/free-tools/trip-profit-calculator",
   },
-  /** Global EXIM & US/EU/dispatch tools — unified under /free-tools/* (old /tools/* 301-redirects) */
+  /** Global EXIM & US/EU/dispatch tools, unified under /free-tools/* (old /tools/* 301-redirects) */
   globalTools: "/free-tools",
   globalToolsMap: {
     cbmDimWeightCalculator: "/free-tools/cbm-dim-weight-calculator",
@@ -92,7 +92,7 @@ export const paths = {
   loginActivate: "/login/activate",
 } as const;
 
-/** Legacy tool URLs under /resources/* — 301 to /free-tools/* */
+/** Legacy tool URLs under /resources/*, 301 to /free-tools/* */
 export function legacyResourceToolPath(slug: string): string {
   return `/resources/${slug}`;
 }

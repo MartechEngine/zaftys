@@ -417,6 +417,12 @@ const About = () => {
               </Link>
             </Button>
           </CTAGroup>
+          <p className="mt-6 text-xs text-gray-400">
+            Building in freight ops, dispatch, or AI?{" "}
+            <Link to={paths.careers} className="font-semibold text-white underline hover:text-accent">
+              View open roles at ZAFTYS Careers →
+            </Link>
+          </p>
         </div>
       </section>
     </div>

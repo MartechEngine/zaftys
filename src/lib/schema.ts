@@ -62,6 +62,18 @@ export const organizationSchema = {
     addressCountry: "IN",
   },
   areaServed: schemaAreaServed,
+  knowsAbout: [
+    "3PL & Contract Logistics India",
+    "AI Transport Management System (TMS)",
+    "Domestic FTL & PTL Road Freight",
+    "International Multimodal EXIM TMS (DCSA v3.0 & IATA ONE Record)",
+    "NAN-C (Neural Agentic Network for Cargo) Zero-GPU Logistics AI",
+    "Zero-Commission Freight Marketplace (TranZfort)",
+    "Free Commercial Truck Driver Hiring India",
+    "Indian GTA GST (SAC 996511) & TDS 194C/206AA Compliance",
+    "Yard Management System (YMS) & QR Gate-Pass",
+    "Immutable Double-Entry Freight Ledger & 3-Way Audit",
+  ],
 };
 
 export const websiteSchema = {
@@ -272,13 +284,15 @@ export const softwareApplicationSchema = {
 /** TranZfort Android marketplace app - downloadUrl = Google Play. */
 export const tranzfortSoftwareApplicationSchema = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
+  "@type": "MobileApplication",
   name: "TranZfort",
   applicationCategory: "BusinessApplication",
   operatingSystem: "Android, Web",
   featureList: [
-    "0% commission truck and load marketplace",
+    "0.00% commission truck and load marketplace (locked at database level)",
     "Post up to 20 loads a day for free with 2 to 30-day validity",
+    "Free commercial driver hiring: no truck or RC needed, 10-second Driver Card, optional private DL photo",
+    "Post driver jobs from ZAFTYS-TMS (live today) or TranZfort Android app (staged for v2.2)",
     "In-app chat with embedded load cards and booking approvals",
     "LR and POD photo uploads with KYC verification",
     "Hindi and English voice read-aloud (TTS) for mid-range Android phones",
@@ -290,10 +304,10 @@ export const tranzfortSoftwareApplicationSchema = {
     priceCurrency: "USD",
     availability: "https://schema.org/InStock",
     description:
-      "0% commission forever. Post up to 20 loads a day for free with 2 to 30-day validity. No listing fees, no search fees, and no forced memberships.",
+      "0% commission forever. Post up to 20 loads a day free (2 to 30-day validity) and apply free for verified commercial driving jobs. No listing fees, no forced memberships.",
   },
   description:
-    "Zero-commission truck and load marketplace for Bharat's shippers and truckers. Post up to 20 loads a day for free with 2-30 day validity, in-app chat load cards, booking approvals, and Hindi/English voice support.",
+    "Zero-commission truck load board and free commercial driver hiring marketplace for Bharat's shippers, fleet owners, and drivers. 20 free loads/day, in-app chat load cards, Hindi/English TTS, and live ZAFTYS TMS bridge.",
   provider: organizationRef,
   url: `${BASE}/network/tranzfort`,
   downloadUrl: externalLinks.tranzfortPlayStore,
@@ -312,31 +326,32 @@ export const tranzfortSoftwareApplicationSchema = {
   ],
 };
 
-/** NAN-C local & offline-first logistics AI copilot schema. */
+/** NAN-C proprietary 3-tier logistics AI engine schema. */
 export const nanCSoftwareSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "NAN-C",
+  name: "NAN-C (Neural Agentic Network for Cargo)",
   applicationCategory: "BusinessApplication",
-  operatingSystem: "Android, Windows, macOS, Web",
+  operatingSystem: "Android, Windows, Linux, Web",
   featureList: [
-    "3-Tier Hybrid Inference Router: Ultra-Edge (4-6GB RAM), Office Desktop (8-12GB RAM), and Cloud/BYOK",
-    "Unlimited free local running NAN-C LLM on $0 Solo Domestic & International EXIM TMS",
-    "MCP Tool-First Architecture (No LLM Math: delegates to deterministic routing, rating & 3D solvers)",
-    "Managed Cloud AI Credits + Bring Your Own Key (BYOK) on Team ($79/$179/mo) & Enterprise",
-    "Green/Yellow/Red execution guardrails with human-in-the-loop approvals and immutable audit logs",
+    "Proprietary 3-tier family: NAN-C Cloud (Large), NAN-C Core On-Prem (Medium, 4-32 GB RAM Zero-GPU), and NAN-C Edge Mobile (<1 GB RAM)",
+    "Deterministic Core First ('No LLM Math') with grammar-constrained JSON decoding and Null Escape Hatch",
+    "46 live operational TMS & EXIM tools with 0-credit deterministic fast paths and 24-hour undo",
+    "5 built-in Copilot Playbooks and 5 AI providers (Ollama, OpenRouter, OpenAI, Gemini, Hugging Face) + BYOK Vision OCR",
+    "4-tier fail-safe governance (Tier 0 Auto to Tier 3 Dual Control) with <1s kill-switch and PostgreSQL FORCE RLS",
+    "Air-gapped Enterprise On-Premise licensing with Schema-Validation PoV and Continuous Constraint-Tuning SLA",
   ],
   offers: {
     "@type": "Offer",
-    name: "NAN-C Local Mode (Unlimited Free on $0 Solo Domestic & EXIM TMS)",
+    name: "NAN-C Core / Edge Local Mode (Included in Free Solo TMS & TranZfort)",
     price: "0",
     priceCurrency: "USD",
     availability: "https://schema.org/InStock",
     description:
-      "Unlimited free local running NAN-C AI on 4–32 GB RAM phones and PCs at $0 token burn inside $0 Solo Domestic & International EXIM TMS. Unlock managed Cloud AI credits and BYOK on Team ($79/$179/mo) and Enterprise.",
+      "Zero-GPU local NAN-C AI with $0 token burn inside Free Solo TMS and TranZfort, plus Cloud AI credits, BYOK on Team/Enterprise, and custom Annual On-Premise Node Licensing.",
   },
   description:
-    "Chat-first Supply Chain & Logistics AI Copilot running locally on 4–32 GB RAM devices at $0 token burn inside Free Solo Domestic & EXIM TMS, with MCP tool calling, Cloud AI credits, and BYOK on Team & Enterprise.",
+    "Proprietary 3-tier Neural Agentic Network for Cargo (NAN-C Cloud, NAN-C Core On-Prem, NAN-C Edge Mobile). Zero-GPU logistics AI with 100% schema-valid tool calling across 46 operational tools, No LLM Math validators, and air-gapped data sovereignty.",
   provider: organizationRef,
   url: `${BASE}/nan-c`,
   installUrl: "https://app.zaftys.com",
@@ -618,9 +633,16 @@ export function marketReportSchema(report: {
     datePublished: report.publishedAt,
     dateModified: report.updatedAt ?? report.publishedAt,
     author: {
-      "@type": "Organization",
-      name: "ZAFTYS",
-      url: BASE,
+      "@type": "Person",
+      name: "Tabish Khan",
+      jobTitle: "CEO",
+      worksFor: organizationRef,
+    },
+    reviewedBy: {
+      "@type": "Person",
+      name: "Tabish Khan",
+      jobTitle: "CEO",
+      worksFor: organizationRef,
     },
     publisher: organizationRef,
     image,
@@ -653,6 +675,7 @@ export function blogPostingSchema(post: {
   heroWidth?: number;
   heroHeight?: number;
   template?: string;
+  locale?: string;
 }): Record<string, unknown> {
   const image = post.heroImage
     ? post.heroImage.startsWith("http")
@@ -670,6 +693,7 @@ export function blogPostingSchema(post: {
           : undefined;
 
   const articleType = post.template === "deep-research" ? "TechArticle" : "BlogPosting";
+  const inLanguage = post.locale === "en_US" ? "en-US" : "en-IN";
 
   return {
     "@context": "https://schema.org",
@@ -677,13 +701,20 @@ export function blogPostingSchema(post: {
     headline: post.title,
     alternativeHeadline: post.seoTitle,
     description: post.seoDescription,
-    inLanguage: "en-IN",
+    inLanguage,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt ?? post.publishedAt,
     author: {
-      "@type": "Organization",
-      name: "ZAFTYS",
-      url: BASE,
+      "@type": "Person",
+      name: "Tabish Khan",
+      jobTitle: "CEO",
+      worksFor: organizationRef,
+    },
+    reviewedBy: {
+      "@type": "Person",
+      name: "Tabish Khan",
+      jobTitle: "CEO",
+      worksFor: organizationRef,
     },
     publisher: organizationRef,
     image:

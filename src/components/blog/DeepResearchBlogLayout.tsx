@@ -26,7 +26,7 @@ import {
   relatedPosts,
   sectionAnchor,
 } from "@/lib/blog-data";
-import { midArticleInsertAfterIndex } from "@/lib/ad-slots-config";
+import { midArticleInsertAfterIndex, resolveAdContextForPost } from "@/lib/ad-slots-config";
 import { cn } from "@/lib/utils";
 
 type DeepResearchBlogLayoutProps = {
@@ -364,7 +364,7 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
             <div className="grid min-w-0 gap-10 xl:grid-cols-[16rem_minmax(0,1fr)]">
               <aside className="hidden xl:block">
                 <StickyAdFirstRail>
-                  <SidebarAdStack />
+                  <SidebarAdStack context={resolveAdContextForPost(post)} />
 
                   <nav
                     aria-label="Chapters"
@@ -453,7 +453,7 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                 ) : null}
 
                 <div className="hidden w-full xl:block">
-                  <SmartAdSlot slotId="post_answer" />
+                  <SmartAdSlot slotId="post_answer" context={resolveAdContextForPost(post)} />
                 </div>
 
                 <details className="mb-6 rounded-xl border border-navy/10 bg-white p-4 xl:hidden">
@@ -474,9 +474,6 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                   </nav>
                 </details>
 
-                {/* Mobile-only single 3-slide horizontal auto-scrolling ad widget right below Chapters (once per page) */}
-                <MobileHorizontalAdCarousel className="mb-8 mt-0" />
-
                 <div className="space-y-8">
                   {post.sections.map((section, sectionIndex) => (
                     <div key={section.heading}>
@@ -492,9 +489,12 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                         </h2>
                         <SectionBody section={section} post={post} />
                       </section>
+                      {sectionIndex === 0 ? (
+                        <MobileHorizontalAdCarousel context={resolveAdContextForPost(post)} className="mb-2 mt-6" />
+                      ) : null}
                       {midAfterIndex === sectionIndex ? (
                         <div className="hidden w-full py-1 xl:block">
-                          <SmartAdSlot slotId="mid_card" />
+                          <SmartAdSlot slotId="mid_card" context={resolveAdContextForPost(post)} />
                         </div>
                       ) : null}
                     </div>

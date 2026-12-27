@@ -143,7 +143,16 @@ const Resources = () => {
                 <Link to={paths.globalToolsMap.commercialInvoiceGenerator}>Commercial Invoice PDF</Link>
               </Button>
               <Button asChild size="sm" variant="outline-brand">
-                <Link to={paths.pricing}>ZAFTYS TMS Pricing ($0 Solo)</Link>
+                <Link to={paths.pricing}>ZAFTYS TMS ($0 Solo)</Link>
+              </Button>
+              <Button asChild size="sm" variant="outline-brand">
+                <Link to={paths.nanC}>NAN-C 3-Tier AI</Link>
+              </Button>
+              <Button asChild size="sm" variant="outline-brand">
+                <Link to={paths.network.tranzfort}>TranZfort (0% &amp; Driver Hiring)</Link>
+              </Button>
+              <Button asChild size="sm" variant="outline-brand">
+                <Link to={paths.logistics.corridors}>40 Pan-India Corridors</Link>
               </Button>
             </div>
           </div>

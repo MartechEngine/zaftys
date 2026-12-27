@@ -13,6 +13,8 @@ export function ReportCover({ src, alt, className = "", decorative = false }: Re
       <img
         src={src}
         alt={decorative ? "" : alt}
+        width={600}
+        height={800}
         className="block w-full h-auto"
         loading={decorative ? "lazy" : "eager"}
         decoding="async"

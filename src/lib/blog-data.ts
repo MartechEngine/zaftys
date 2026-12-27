@@ -612,9 +612,9 @@ export const blogPosts: readonly BlogPost[] = [
     slug: "transporter-indent-management-otif-india-placement-sla-guide",
     title:
       "Transporter Indent Management and OTIF in India: How Industrial Plants Fix Placement Shortfalls, Cascading Rules, and Vendor SLAs",
-    seoTitle: "Transporter Indent Management | OTIF SLA | ZAFTYS",
+    seoTitle: "Transporter Indent Management & OTIF SLA Guide | ZAFTYS",
     seoDescription:
-      "Fix transporter indent dropouts in India: OTIF maths, L1/L2 cascading, risk-purchase debits, scorecards, and TMS-to-marketplace safety valves.",
+      "Stop last-minute truck dropouts with L1/L2 cascading indents, OTIF scoring, risk-purchase clauses & 0% commission backup loads. Includes SLA template.",
     category: "operations",
     tags: [
       "transporter indent management system",
@@ -799,9 +799,9 @@ export const blogPosts: readonly BlogPost[] = [
     slug: "32-feet-container-truck-dimensions-payload-sxl-mxl-guide",
     title:
       "32-Foot Container Trucks in India: SXL vs. MXL Dimensions, Payload Capacity, Volumetric Weight, and Sizing Guide",
-    seoTitle: "SXL vs MXL Meaning: 32 Ft Container Size & Capacity | ZAFTYS",
+    seoTitle: "32 Ft Container Truck Size, Payload (SXL & MXL) | ZAFTYS",
     seoDescription:
-      "SXL (7–9T Single Axle) vs MXL (14–18T Multi-Axle): 32ft container dimensions (32×8×8 ft / 9,754×2,438×2,438 mm, 2,048 CFT / 58 CBM) + free load calculator.",
+      "32ft container truck specs, internal LxWxH, SXL vs MXL payload chart, pallet fit & dead-freight tips. Test your load in our free no-login calculator.",
     quickAnswer: {
       eyebrow: "60-Second Spec Answer",
       headline: "32 Feet Container Truck Dimensions & Payload (India)",
@@ -2188,16 +2188,16 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "truck-freight-rates-india-cost-rate-benchmarking-guide",
     title: "How to Calculate Truck Freight Rates in India: A Complete Cost and Rate Benchmarking Guide",
-    seoTitle: "Truck Freight Rates per km India (2026 Guide) | ZAFTYS",
+    seoTitle: "Truck Freight Rates India 2026: Per km & MT Chart | ZAFTYS",
     seoDescription:
-      "Calculate Indian FTL truck freight rates per km & per ton (PTKM) from diesel, FASTag toll, EMI & empty return. Benchmark 14ft to 40ft quotes.",
+      "Benchmark Indian FTL truck rates per km & per ton (14ft to 40ft). Includes diesel, FASTag toll, EMI & backhaul formulas plus free rate calculator.",
     quickAnswer: {
       eyebrow: "60-Second Cost Benchmark",
       headline: "How Truck Freight Rates per km Are Built in India",
       rows: [
         { label: "Core Cost Stack", value: "Diesel (40–50%) + FASTag Toll + Driver Batta + EMI/Fixed + Empty Return" },
         { label: "PTKM Formula", value: "Rate per Trip ÷ (Payable Tonnes × One-Way km) = ₹ / Ton / km" },
-        { label: "Quote Trap", value: "Compare landed ₹/MT including detention, unloading & return risk—not base ₹/km alone" },
+        { label: "Quote Trap", value: "Compare landed ₹/MT including detention, unloading & return risk, not base ₹/km alone" },
       ],
       toolCta: { label: "Open Freight Rate & PTKM Calculator", to: "/free-tools/freight-rate-calculator" },
       secondaryCta: { label: "See ZAFTYS TMS Pricing ($0 Solo · $79/mo Team)", to: "/pricing" },
@@ -3392,7 +3392,7 @@ export const blogPosts: readonly BlogPost[] = [
         heading: "Free Tools, Platform Pricing & 2026 Related Guides",
         paragraphs: [
           "Benchmark software ROI against your fleet's per-tonne-km baseline in the [Truck Freight Rate & PTKM Calculator](/free-tools/freight-rate-calculator) before scoring vendor RFPs.",
-          "Compare legacy per-trip SaaS against [ZAFTYS TMS](/zaftys-tms) — free forever for 1 user (+ unlimited local [NAN-C AI](/nan-c)) or $79/mo Domestic Team ($179/mo EXIM) for 5 seats + Cloud AI + BYOK (0% per-trip fees, One-Push Overflow to always-free [TranZfort](/network/tranzfort); see [Pricing](/pricing)). Read [TMS Software Pricing India 2026 (3-Year TCO)](/blog/tms-software-pricing-india-2026-3-year-tco-comparison) and [Offline Local AI vs Cloud APIs (NAN-C)](/blog/offline-local-ai-indian-logistics-bilty-ocr-rate-privacy-nan-c).",
+          "Compare legacy per-trip SaaS against [ZAFTYS TMS](/zaftys-tms), free forever for 1 user (+ unlimited local [NAN-C AI](/nan-c)) or $79/mo Domestic Team ($179/mo EXIM) for 5 seats + Cloud AI + BYOK (0% per-trip fees, One-Push Overflow to always-free [TranZfort](/network/tranzfort); see [Pricing](/pricing)). Read [TMS Software Pricing India 2026 (3-Year TCO)](/blog/tms-software-pricing-india-2026-3-year-tco-comparison) and [Offline Local AI vs Cloud APIs (NAN-C)](/blog/offline-local-ai-indian-logistics-bilty-ocr-rate-privacy-nan-c).",
         ],
       },
     ],
@@ -3401,9 +3401,9 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "india-axle-load-gvw-limits-heavy-freight",
     title: "Understanding India's Axle Load Norms and GVW Limits: How Heavy Freight Shippers Avoid Penalties and Plant Delays",
-    seoTitle: "India Axle Load & GVW Chart (18.5T–55T MoRTH 2026) | ZAFTYS",
+    seoTitle: "India Truck Axle Load & GVW Chart (MoRTH 2026) | ZAFTYS",
     seoDescription:
-      "MoRTH GVW & axle load table (6W 18.5T, 10W 28T, 12W 35T, 14W 42T, 16W 47.5T, 6-axle 55T), net payload after tare & Sec 194 fines + free calculator.",
+      "Full MoRTH axle load & GVW table (6W to 55T trailer), net payload formula, 5% tolerance & overload fines. Check any truck free with our calculator.",
     quickAnswer: {
       eyebrow: "60-Second MoRTH Chart",
       headline: "India Truck Legal GVW & Section 194 Overload Rules",
@@ -4354,9 +4354,9 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "container-trucking-logistics-india",
     title: "Container Trucking in India: Ports, Chassis, and Backhaul",
-    seoTitle: "Container Trucking India | JNPT Mundra Backhaul",
+    seoTitle: "Container Trucking India: JNPT & Mundra Guide",
     seoDescription:
-      "Container trucking India: JNPT and Mundra hinterlands, chassis and GVW limits, trailer surge, return loads, and brokers vs marketplaces.",
+      "Complete guide to 20ft & 40ft container trucking from JNPT and Mundra: chassis types, GVW limits, port detention avoidance & return-load booking.",
     category: "operations",
     publishedAt: "2026-08-17",
     updatedAt: "2026-08-22",
@@ -5015,7 +5015,7 @@ export const blogPosts: readonly BlogPost[] = [
         heading: "Free Tools, Print Studio & 2026 Related Guides",
         paragraphs: [
           "Test the document and compliance layer immediately with our [Online LR / Bilty PDF Maker](/free-tools/lr-bilty-generator) and [e-Way Bill Validity Calculator](/free-tools/eway-bill-validity-calculator).",
-          "Implement the full Gate-to-Pay control stack in [ZAFTYS TMS](/zaftys-tms) — free forever for 1 user (+ unlimited local [NAN-C AI](/nan-c)) or $79/mo Domestic Team ($179/mo EXIM) for 5 seats + Cloud AI + BYOK ([Pricing](/pricing)), including the A4/3-inch Thermal [Documents Studio](/documents). Pair this architecture with [Dual-Ledger Transport Accounting](/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan) and [TMS Software Pricing India 2026 (3-Year TCO)](/blog/tms-software-pricing-india-2026-3-year-tco-comparison).",
+          "Implement the full Gate-to-Pay control stack in [ZAFTYS TMS](/zaftys-tms), free forever for 1 user (+ unlimited local [NAN-C AI](/nan-c)) or $79/mo Domestic Team ($179/mo EXIM) for 5 seats + Cloud AI + BYOK ([Pricing](/pricing)), including the A4/3-inch Thermal [Documents Studio](/documents). Pair this architecture with [Dual-Ledger Transport Accounting](/blog/dual-ledger-transport-accounting-party-bill-vs-truck-hire-challan) and [TMS Software Pricing India 2026 (3-Year TCO)](/blog/tms-software-pricing-india-2026-3-year-tco-comparison).",
         ],
       },
     ],
@@ -5024,9 +5024,9 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "5-hidden-cost-leaks-heavy-industrial-freight-tms-3pl-guide",
     title: "5 Hidden Cost Leaks in Heavy Industrial Freight (And How Modern 3PL & TMS Tech Fixes Them)",
-    seoTitle: "Cut Industrial Freight Cost Leaks: Detention & POD | ZAFTYS",
+    seoTitle: "5 Hidden Freight Cost Leaks & How to Fix Them | ZAFTYS",
     seoDescription:
-      "Fix the 5 biggest freight cost leaks in India: plant detention, weighbridge variance, paper POD delays, spot surge & billing errors with TMS controls.",
+      "Stop losing 4% to 9% of freight spend on plant detention, weighbridge variance, paper POD delays, spot surges & duplicate bills. Full audit checklist.",
     quickAnswer: {
       eyebrow: "60-Second Cost Audit",
       headline: "Where Industrial Freight Costs Usually Leak in India",
@@ -5703,9 +5703,9 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "fastag-mlff-gnss-tolling-india-freight",
     title: "FASTag, barrier-free tolling, and GNSS: what Indian freight should plan for",
-    seoTitle: "FASTag, MLFF Barrier-Free & GNSS Tolling India | ZAFTYS",
+    seoTitle: "FASTag, MLFF & GNSS Toll Rules India (2026 Guide) | ZAFTYS",
     seoDescription:
-      "2026 India highway tolling status for fleets: FASTag rules, barrier-free MLFF plazas, GNSS rollout reality & how to track toll deductions in TMS.",
+      "What fleets must know about 2026 FASTag KYC, barrier-free MLFF toll plazas & GNSS rollout, plus how to audit highway toll deductions inside a TMS.",
     quickAnswer: {
       eyebrow: "60-Second Tolling Status",
       headline: "FASTag vs. MLFF vs. GNSS in India (2026)",
@@ -5945,7 +5945,7 @@ export const blogPosts: readonly BlogPost[] = [
         afterHeading: "The 180-day invoice wall, 360-day cap, and Ship-To GSTIN status",
         eyebrow: "Zero missed midnight expiries",
         title: "Automate T-8h e-Way Bill alerts in ZAFTYS TMS",
-        body: "Track every active Part-B expiry, 8-hour extension window, and cumulative 360-day ceiling alongside LR and ePOD records — free on $0 Solo or $79/mo Domestic Team (5 seats).",
+        body: "Track every active Part-B expiry, 8-hour extension window, and cumulative 360-day ceiling alongside LR and ePOD records, free on $0 Solo or $79/mo Domestic Team (5 seats).",
         cta: { label: "Explore ZAFTYS TMS", to: "/zaftys-tms" },
       },
     ],
@@ -6193,7 +6193,7 @@ export const blogPosts: readonly BlogPost[] = [
     title: "Dual-Ledger Transport Accounting in India: Managing Party Freight Billing vs Attached Truck-Owner Hire Challans, Advances & POD Balances",
     seoTitle: "Transport Dual-Ledger Accounting: Party vs Hire | ZAFTYS",
     seoDescription:
-      "Why Tally & Excel break for Indian transport agencies: manage dual trip ledgers—party freight receivables vs truck hire challans, advances & POD balances.",
+      "Why Tally & Excel break for Indian transport agencies: manage dual trip ledgers, party freight receivables vs truck hire challans, advances & POD balances.",
     quickAnswer: {
       eyebrow: "60-Second Transport Accounting",
       headline: "Party Freight Receivable vs Truck Hire Payable",
@@ -6326,7 +6326,7 @@ export const blogPosts: readonly BlogPost[] = [
     template: "deep-research",
     subtitle: "Per-vehicle SaaS vs Per-LR fees vs Custom SQL vs Free $0 Solo & $79/mo Team TMS - 36-month TCO",
     summary:
-      "An honest 3-year Total Cost of Ownership (TCO) teardown of Indian TMS pricing models in 2026—exposing per-vehicle attached-truck traps, per-LR fees, and hardware lock-ins vs Free 1-User TMS (+ Unlimited Local AI) and flat $79/mo Team pricing.",
+      "An honest 3-year Total Cost of Ownership (TCO) teardown of Indian TMS pricing models in 2026, exposing per-vehicle attached-truck traps, per-LR fees, and hardware lock-ins vs Free 1-User TMS (+ Unlimited Local AI) and flat $79/mo Team pricing.",
     readMinutes: 20,
     heroImage: "/images/blog/tms-pricing-tco-india.jpg",
     heroAspectRatio: "16/9",
@@ -6381,7 +6381,7 @@ export const blogPosts: readonly BlogPost[] = [
     template: "deep-research",
     subtitle: "4GB-12GB RAM local baseline - WhatsApp indent parsing - Bilty OCR - BYOK & Pricing Fairness Guarantee",
     summary:
-      "Why cloud-only AI stalls at Indian weighbridges and leaks sensitive rate cards—and how NAN-C's 4GB-12GB RAM local baseline, BYOK support, and Pricing Fairness Guarantee power bilingual dispatch without lock-in.",
+      "Why cloud-only AI stalls at Indian weighbridges and leaks sensitive rate cards, and how NAN-C's 4GB-12GB RAM local baseline, BYOK support, and Pricing Fairness Guarantee power bilingual dispatch without lock-in.",
     readMinutes: 18,
     heroImage: "/images/blog/offline-local-ai-logistics-india.jpg",
     heroAspectRatio: "16/9",
@@ -6872,7 +6872,7 @@ export const blogPosts: readonly BlogPost[] = [
       headline: "NMFC Docket 2025-1 13-Tier Density Scale",
       rows: [
         { label: "Active Scale (2026)", value: "13 density tiers from Class 50 (50+ PCF, lowest rate) to Class 400 (<1 PCF, highest rate)" },
-        { label: "PCF Formula", value: "Total Weight (lbs) ÷ ((L_in × W_in × H_in) ÷ 1,728) — include pallet & wrap overhang" },
+        { label: "PCF Formula", value: "Total Weight (lbs) ÷ ((L_in × W_in × H_in) ÷ 1,728), include pallet & wrap overhang" },
         { label: "Reclass Risk", value: "±0.5 PCF boundary margin or non-stackable 96-inch rule can trigger $150–$400 reclass bills" },
       ],
       toolCta: { label: "Open NMFC Freight Class Calculator", to: "/free-tools/freight-class-density-calculator" },
@@ -6907,14 +6907,14 @@ export const blogPosts: readonly BlogPost[] = [
     slug: "ocean-freight-surcharges-decoded-gri-baf-caf-pss-thc-guide",
     title: "Ocean Freight Surcharges Decoded: GRI, BAF, CAF, PSS, EBS, LSS & THC (2026–2027 Guide)",
     seoTitle: "Ocean Freight Surcharges: GRI, BAF & THC | ZAFTYS",
-    seoDescription: "Complete breakdown of ocean shipping surcharges—GRI, BAF, CAF, PSS, EBS, LSS, THC, and ISPS—how carriers calculate them, and which ones you can negotiate.",
+    seoDescription: "Breakdown of ocean shipping surcharges: GRI, BAF, CAF, PSS, EBS, LSS, THC, and ISPS, how carriers calculate them, and which fees you can negotiate.",
     category: "operations",
     locale: "en_US",
     tags: ["Ocean Surcharges", "GRI", "BAF", "PSS", "THC", "Maritime Freight"],
     publishedAt: "2026-12-08",
     updatedAt: "2026-12-09",
     author: "ZAFTYS Global Maritime Research",
-    summary: "Complete breakdown of ocean shipping surcharges—GRI, BAF, CAF, PSS, EBS, LSS, THC, and ISPS—how carriers calculate them, and which ones you can negotiate.",
+    summary: "Complete breakdown of ocean shipping surcharges, GRI, BAF, CAF, PSS, EBS, LSS, THC, and ISPS, how carriers calculate them, and which ones you can negotiate.",
     readMinutes: 30,
     template: "deep-research",
     subtitle: "Line-item glossary · Variable vs fixed surcharges · Negotiable vs pass-through fees · Rate-validity audit checklist",
@@ -6962,8 +6962,8 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "shipping-container-dimensions-20ft-40ft-hc-53ft-dry-van-guide",
     title: "20ft vs. 40ft vs. 40ft High Cube vs. 53ft Dry Van: Exact Internal Dimensions, Door Openings & Pallet Capacity",
-    seoTitle: "20ft, 40ft HC & 53ft Container Dimensions | ZAFTYS",
-    seoDescription: "Exact internal L×W×H, door opening widths, max payload weights, and EUR vs GMA 48x40 pallet capacities for 20ft, 40ft, 40ft HC, and 53ft Dry Van trailers.",
+    seoTitle: "20ft, 40ft HC & 53ft Container Size Chart (2026) | ZAFTYS",
+    seoDescription: "Compare exact internal sizes, door widths, max payloads & EUR/GMA pallet counts for 20ft, 40ft, 40ft HC & 53ft dry vans. Includes free CBM calculator.",
     category: "operations",
     locale: "en_US",
     tags: ["Container Dimensions", "20ft", "40ft High Cube", "53ft Dry Van", "Pallet Capacity"],

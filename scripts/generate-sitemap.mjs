@@ -102,13 +102,26 @@ function industrySlugsFromData() {
   return [...part.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
 }
 
-/** Leaf corridors only — from `export const corridors`, not hub matrix teasers. */
+/** Leaf corridors only — from `baseCorridors` in corridors-data.ts + `corridors-wave1.ts`. */
 function corridorSlugsFromData() {
   const src = fs.readFileSync(path.join(root, "src", "lib", "corridors-data.ts"), "utf8");
-  const start = src.indexOf("export const corridors:");
+  const start = src.indexOf("const baseCorridors:");
   const end = src.indexOf("export const corridorBySlug");
   const part = start >= 0 && end > start ? src.slice(start, end) : src;
-  return [...new Set([...part.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]))];
+  const slugs = [...part.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
+
+  const wave1Path = path.join(root, "src", "lib", "corridors-wave1.ts");
+  if (fs.existsSync(wave1Path)) {
+    const wave1Src = fs.readFileSync(wave1Path, "utf8");
+    slugs.push(...[...wave1Src.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]));
+  }
+
+  const wave2Path = path.join(root, "src", "lib", "corridors-wave2.ts");
+  if (fs.existsSync(wave2Path)) {
+    const wave2Src = fs.readFileSync(wave2Path, "utf8");
+    slugs.push(...[...wave2Src.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]));
+  }
+  return [...new Set(slugs)];
 }
 
 function useCaseSlugsFromData() {

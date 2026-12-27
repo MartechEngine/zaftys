@@ -41,7 +41,7 @@ type WeeklyPlannerState = {
 const INITIAL_STATE: WeeklyPlannerState = {
   unitSystem: "imperial",
   currency: "USD",
-  truckUnit: "Unit #104 — 53ft Dry Van",
+  truckUnit: "Unit #104, 53ft Dry Van",
   weekLabel: "Week of 2026-12-14",
   fixedWeeklyOverhead: 1150,
   driverPayPct: 27,
@@ -134,7 +134,7 @@ export default function WeeklyDispatchPlanner() {
   };
 
   const summaryText = [
-    `ZAFTYS Weekly Truck Dispatch Plan — ${state.truckUnit || "Truck"} (${state.weekLabel || "Current Week"})`,
+    `ZAFTYS Weekly Truck Dispatch Plan, ${state.truckUnit || "Truck"} (${state.weekLabel || "Current Week"})`,
     `Loads: ${calc.loadCount} | Total Gross: ${formatSignedCurrency(calc.totalRevenue, sym, { decimals: 0 })}`,
     `Distance: ${calc.totalLoadedMiles} loaded + ${calc.totalDeadheadMiles} deadhead = ${calc.totalMiles} ${distUnit} (${round2(calc.deadheadPct)}% deadhead)`,
     `All-In Rate/${distUnit}: ${formatSignedCurrency(calc.allInRpm, sym)} | Net/${distUnit}: ${formatSignedCurrency(calc.profitPerMile, sym)}`,
@@ -153,7 +153,7 @@ export default function WeeklyDispatchPlanner() {
         {
           heading: "Scheduled Loads",
           rows: state.loads.map((l) => [
-            `${l.day || "Load"} · ${l.lane || "—"}`,
+            `${l.day || "Load"} · ${l.lane || "-"}`,
             `${formatSignedCurrency(Math.max(0, l.revenue), sym, { decimals: 0 })} · ${l.loadedMiles}+${l.deadheadMiles} ${distUnit} · Exp ${formatSignedCurrency(Math.max(0, l.directExpenses), sym, { decimals: 0 })}`,
           ]),
         },

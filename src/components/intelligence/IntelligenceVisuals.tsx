@@ -43,8 +43,8 @@ export function IntelligenceProductShot({
             poster={src}
             aria-label={alt}
             width={1280}
-            height={853}
-            className="block aspect-[3/2] w-full object-cover object-top motion-reduce:hidden"
+            height={800}
+            className="block h-auto w-full bg-[#0c1220] object-contain motion-reduce:hidden"
           >
             {videoSrc ? <source src={videoSrc} type="video/webm" /> : null}
             {videoMp4Src ? <source src={videoMp4Src} type="video/mp4" /> : null}
@@ -53,8 +53,8 @@ export function IntelligenceProductShot({
             src={src}
             alt={alt}
             width={1280}
-            height={853}
-            className="hidden aspect-[3/2] w-full object-cover object-top motion-reduce:block"
+            height={800}
+            className="hidden h-auto w-full bg-[#0c1220] object-contain motion-reduce:block"
             loading="lazy"
             decoding="async"
           />
@@ -64,8 +64,8 @@ export function IntelligenceProductShot({
           src={src}
           alt={alt}
           width={1280}
-          height={853}
-          className="block aspect-[3/2] w-full object-cover object-top"
+          height={800}
+          className="block h-auto w-full bg-[#0c1220] object-contain"
           loading="lazy"
           decoding="async"
         />

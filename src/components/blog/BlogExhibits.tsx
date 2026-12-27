@@ -425,7 +425,15 @@ function ZoomableExhibitImage({
         className="group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border border-navy/10 bg-[#F1F5F9] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7F8A]"
         aria-label={`Expand image: ${caption ?? alt}`}
       >
-        <img src={src} alt={alt} className={imgClassName} loading="lazy" decoding="async" />
+        <img
+          src={src}
+          alt={alt}
+          width={1200}
+          height={675}
+          className={imgClassName}
+          loading="lazy"
+          decoding="async"
+        />
         <span className="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-navy/85 px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm backdrop-blur-sm md:opacity-0 md:transition-opacity md:group-hover:opacity-100">
           <Maximize2 className="h-3 w-3" aria-hidden="true" />
           Tap to zoom
