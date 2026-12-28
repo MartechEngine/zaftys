@@ -3,7 +3,7 @@
 export const homeCopy = {
   hero: {
     badge: "Pan-India 3PL · Global AI TMS · 0% TranZfort & Driver Hiring · NAN-C AI",
-    h1: ["Real Freight.", "Best-in-Class AI TMS.", "Zero Commissions."],
+    h1: ["Real Freight.", "Global AI TMS.", "Zero Commissions."],
     lead:
       "Asset-backed 3PL and owned fleet across pan-India industrial and port corridors, running on the same 150-screen Domestic & EXIM AI TMS, 0% TranZfort load & driver hiring network, and air-gapped NAN-C AI engine you can deploy today.",
     tagline: "$0 Solo TMS · 46 AI Tools · 0% Commission · Free Driver Hiring",
@@ -27,13 +27,13 @@ export const homeCopy = {
   platform: {
     eyebrow: "Pillar 2 · ZAFTYS AI TMS (Domestic & EXIM)",
     h2: "One 150-Screen Transport OS Built on an Immutable Truth Spine.",
-    lead: "Dispatch domestic FTL/PTL, run multi-leg Ocean/Air/Rail EXIM, freeze SHA-256 rate snapshots, print 5 doc kinds across 7 paper sizes, manage QR yard gates & tyres, and sync Tally, at $0/mo Solo forever, $79/mo Domestic Team, or $179/mo EXIM Team (USD, 0% commissions).",
+    lead: "Dispatch domestic FTL/PTL, run multi-leg Ocean/Air/Rail EXIM, freeze SHA-256 rate snapshots, print 5 doc kinds across 7 paper sizes, manage QR yard gates & tyres, and sync Tally, at $0/mo Solo forever, $79/mo Domestic Team, or $179/mo EXIM Team (0% commissions).",
     tms: {
       badge: "150 Screens · 322 RBAC APIs · $0 Solo",
-      h3: "Best-in-class AI Transport OS + Proprietary 3-Tier NAN-C.",
+      h3: "Domestic & EXIM AI Transport OS + Proprietary 3-Tier NAN-C.",
       lead: "Includes immutable double-entry ledger, 5-rule dispatch preflight, 7 zero-login public portals, BYOC DCSA 3.0 / ONE Record, and NAN-C (Cloud · Core On-Prem · Edge Mobile) with 46 live tools and < 1s kill-switch.",
       bullets: [
-        "$0/mo Solo forever (Domestic & EXIM) · $79/mo Dom Team · $179/mo EXIM Team (USD)",
+        "$0/mo Solo forever (Domestic & EXIM) · $79/mo Dom Team · $179/mo EXIM Team",
         "46 live NAN-C AI tools · 0-credit fast paths · 5 Copilot Playbooks · 24h Undo",
         "1-push Super Load overflow to TranZfort + live Driver Hiring desk (/network/jobs)",
       ],
@@ -68,7 +68,7 @@ export const homeCopy = {
   },
   finalCta: {
     h2: "Move freight, deploy ZAFTYS TMS, or book a NAN-C Schema PoV.",
-    lead: "Start $0 Solo Domestic or EXIM TMS (USD pricing, 0% commission), explore air-gapped NAN-C Core On-Prem, or request industrial freight capacity.",
+    lead: "Start $0 Solo Domestic or EXIM TMS (0% commission), explore air-gapped NAN-C Core On-Prem, or request industrial freight capacity.",
   },
 } as const;
 

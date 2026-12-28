@@ -75,7 +75,7 @@ export const partnerFaqs = {
   fleet: [
     {
       q: "Can I join TranZfort without a truck?",
-      a: "The fleet path is for people who already operate a truck. If you are still buying your first vehicle, use the ownership enquiry.",
+      a: "Yes for commercial driving jobs: drivers sign up 100% free with a 10-second Driver Card (no truck or RC required) to apply for verified openings. To haul freight loads directly as a fleet partner, you need an active truck.",
     },
     {
       q: "What does it cost to find loads?",

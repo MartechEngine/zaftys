@@ -212,7 +212,22 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                 />
               ) : null}
 
-              {post.quickAnswer ? <QuickAnswerCard data={post.quickAnswer} /> : null}
+              {post.quickAnswer ? (
+                <QuickAnswerCard data={post.quickAnswer} />
+              ) : (
+                <QuickAnswerCard
+                  data={{
+                    eyebrow: "Quick Summary",
+                    headline: post.title,
+                    rows: [
+                      { label: "Summary", value: post.seoDescription },
+                      ...(post.takeaways && post.takeaways.length > 0
+                        ? [{ label: "Key Point", value: post.takeaways[0] }]
+                        : []),
+                    ],
+                  }}
+                />
+              )}
 
               {post.takeaways && post.takeaways.length > 0 ? (
                 <aside className="mb-10 rounded-xl border border-navy/10 bg-[#F8FAFC] p-6">
@@ -344,11 +359,9 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                   </a>
                   .
                 </p>
-                {post.reviewNote ? (
-                  <p className="mt-3 max-w-3xl text-sm leading-relaxed text-navy/70">
-                    {post.reviewNote}
-                  </p>
-                ) : null}
+                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-navy/70">
+                  {post.reviewNote ?? "Reviewed by Tabish Khan, CEO, ZAFTYS."}
+                </p>
               </aside>
 
               {related.length > 0 ? (

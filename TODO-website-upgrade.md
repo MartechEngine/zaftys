@@ -614,12 +614,22 @@ AI answer engines (Google AI Overviews, ChatGPT Search, Perplexity, Claude, Gemi
    - Updated `global_exim` context cards in `src/lib/ad-slots-config.ts` to use `exim-overview.webp` & `exim-containers-dd.webp`.
 7. **Verified Health:** `npm run typecheck`, `npm run build`, `npm run verify:seo` **PASS across 181/181 routes**, `0` em-dashes, `0` images >300 KB, `0` missing media paths.
 
+### Afternoon Polish — 2026-12-28 (Post-`e0476dc`, Local / Not Yet Pushed)
+- [x] **7/7 Real EXIM Screenshots Complete:** Added `exim-customs-cha.webp`, `exim-documents-suite.webp`, `exim-rates-landed-cost.webp`, and `exim-trade-finance-dgft.webp` to `src/pages/EximTms.tsx`.
+- [x] **Removed 20 Awkward `"USD"` Pricing Phrases:** Cleaned redundant `"USD"` wording across 8 non-blog, non-report files (`EximTms.tsx`, `ComparePage.tsx`, `compare-data.ts`, `home-copy.ts`, `technology-hub-copy.ts`, `ad-slots-config.ts`, `Pricing.tsx`, `NanC.tsx`). Kept legitimate `priceCurrency: "USD"` schema, `United States (USD/Sales Tax)` region pack label, and `/pricing` billing footnote.
+- [x] **Windows Desktop Download CTAs (`ZAFTYS-TMS-Setup.exe`) Expanded 3 → 8 Locations:** Added GA4-tracked (`cta_desktop_download`) links/buttons on **Home Hero** (`HomeHeroSection.tsx`), **Footer** (matching dark badge next to Google Play in `Footer.tsx`), **`/documents`**, **`/exim-tms`**, and **`/login`** (joining `/zaftys-tms`, `/pricing`, and `/nan-c`).
+- [x] **Home Hero H1 Restored:** Reverted `Best-in-Class AI TMS.` → **`Global AI TMS.`** (`Real Freight. Global AI TMS. Zero Commissions.`) and replaced `"Best-in-class"` in `platform.tms.h3` (`src/lib/home-copy.ts`).
+- [x] **Verified Local State:** `npm run build` + `npm run verify:seo` **PASS across 181/181 prerendered routes**. *(Uncommitted on `main`; awaiting user go-ahead before `git push` and GSC sitemap resubmission.)*
+
 ### Pending Polish & Screenshots for Tomorrow
-- [ ] **Remaining 4 Real EXIM Screenshots (`/exim-tms`):**
-  - `/exim/customs` → `exim-customs-cha.webp`
-  - `/exim/documents` → `exim-documents-suite.webp`
-  - `/exim/rates` → `exim-rates-landed-cost.webp`
-  - `/exim/trade-finance` → `exim-trade-finance-dgft.webp`
+- [x] **All 7/7 Real EXIM Screenshots Live on `/exim-tms`:**
+  - `/exim` → `exim-overview.webp` (`71.9 KB`)
+  - `/exim/consoles` → `exim-consoles-mbl-hbl.webp` (`48.8 KB`)
+  - `/exim/containers` → `exim-containers-dd.webp` (`59.0 KB`)
+  - `/exim/customs` → `exim-customs-cha.webp` (`78.0 KB`)
+  - `/exim/documents` → `exim-documents-suite.webp` (`66.4 KB`)
+  - `/exim/rates` → `exim-rates-landed-cost.webp` (`65.1 KB`)
+  - `/exim/trade-finance` → `exim-trade-finance-dgft.webp` (`57.6 KB`)
 - [ ] **Optional EXIM Tour Video:** Build `public/media/exim-tms-tour.mp4` (`1280×720` H.264, ZAFTYS navy) from all 7 real EXIM screenshots once uploaded.
 - [ ] **Remaining Real Domestic TMS Screenshots (Optional):**
   - `/network/jobs` (Driver Hiring desk), Tyre CPK / Maintenance, 3-Way Freight Audit, YMS QR Gate Pass.

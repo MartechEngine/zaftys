@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Calculator,
   Check,
+  Download,
   FileText,
   Monitor,
   Printer,
@@ -18,7 +19,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { IntelligenceProductShot } from "@/components/intelligence/IntelligenceVisuals";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { WHATSAPP_TMS_FREE_VERIFY_MESSAGE } from "@/lib/constants";
+import { externalLinks, WHATSAPP_TMS_FREE_VERIFY_MESSAGE } from "@/lib/constants";
+import { trackEvent } from "@/lib/analytics";
 import { pageSeo } from "@/lib/page-seo";
 import { paths } from "@/lib/site-paths";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
@@ -71,7 +73,7 @@ const capabilities = [
   {
     icon: Monitor,
     title: "Offline Counter Printing",
-    body: "Transport Nagar Wi-Fi dropped during evening dispatch? Our Windows/Mac Desktop App keeps LR printing live locally and syncs cleanly once back online.",
+    body: "Transport Nagar Wi-Fi dropped during evening dispatch? Our Windows Desktop App keeps LR printing live locally and syncs cleanly once back online.",
   },
   {
     icon: Shield,
@@ -165,6 +167,15 @@ export default function Documents() {
             intent="tms_free_verify"
             className="font-semibold"
           />
+          <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
+            <a
+              href={externalLinks.tmsDesktopWin}
+              download
+              onClick={() => trackEvent("cta_desktop_download", { placement: "documents-hero", os: "windows" })}
+            >
+              <Download size={16} className="mr-2" /> Desktop (Win)
+            </a>
+          </Button>
         </div>
       </PageHero>
 
@@ -311,7 +322,7 @@ export default function Documents() {
                     ["Login Required", "Zero login: browser local", "Role-based 5-seat workspace (Cloud + Desktop)"],
                     ["Print Formats", "3-Copy A4, 2-Up Half-A4 PDF & PNG", "A4, 2-Up A5 & Thermal + custom company templates"],
                     ["Branch LR Number Series", "Local browser +1 increment", "Automated branch-wise sequential series & audit log"],
-                    ["Offline Counter Printing", "Browser-local", "Offline-resilient Windows/Mac Desktop App"],
+                    ["Offline Counter Printing", "Browser-local", "Offline-resilient Windows Desktop App"],
                     ["Party Ledger, ePOD & GST Billing", ", ", "1-click LR-to-Invoice, 5% RCM / 18% FCM & Tally export"],
                     ["NAN-C Bilty / BL / POD OCR", ", ", "Unlimited free local NAN-C ($0 Solo) + Managed Cloud AI & BYOK on Team"],
                   ].map(([cap, freeVal, tmsVal]) => (

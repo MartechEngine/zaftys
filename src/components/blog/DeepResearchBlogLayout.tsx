@@ -430,7 +430,22 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
               </aside>
 
               <div className="min-w-0">
-                {post.quickAnswer ? <QuickAnswerCard data={post.quickAnswer} /> : null}
+                {post.quickAnswer ? (
+                  <QuickAnswerCard data={post.quickAnswer} />
+                ) : (
+                  <QuickAnswerCard
+                    data={{
+                      eyebrow: "Quick Summary",
+                      headline: post.title,
+                      rows: [
+                        { label: "Summary", value: post.seoDescription },
+                        ...(post.takeaways && post.takeaways.length > 0
+                          ? [{ label: "Key Point", value: post.takeaways[0] }]
+                          : []),
+                      ],
+                    }}
+                  />
+                )}
                 {post.takeaways && post.takeaways.length > 0 ? (
                   <aside className="mb-10 overflow-hidden rounded-xl border border-navy/10 bg-white shadow-sm">
                     <div className="border-b border-navy/10 bg-navy px-5 py-3">
@@ -569,9 +584,9 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                     </a>
                     .
                   </p>
-                  {post.reviewNote ? (
-                    <p className="mt-3 max-w-3xl text-sm leading-relaxed text-navy/70">{post.reviewNote}</p>
-                  ) : null}
+                  <p className="mt-3 max-w-3xl text-sm leading-relaxed text-navy/70">
+                    {post.reviewNote ?? "Reviewed by Tabish Khan, CEO, ZAFTYS."}
+                  </p>
                   {post.tags && post.tags.length > 0 ? (
                     <div className="mt-5 border-t border-navy/10 pt-4">
                       <p className="mb-2.5 text-[10px] font-heading font-bold uppercase tracking-widest text-navy/50">

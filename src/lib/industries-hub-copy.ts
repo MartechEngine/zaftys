@@ -27,15 +27,15 @@ export const industriesHubCopy = {
     badge: "Built for industrial freight",
     h1: "Plant windows. Axle reality. Industry desks.",
     lead:
-      "Cement, port - city containers, mining products, steel coils, manufacturing, and FMCG - body class and gate timing first. Transportation desk, not a three-product brochure per vertical.",
+      "Cement, port-to-city containers, mining products, steel coils, chemicals, manufacturing, and FMCG across 40 pan-India corridors. Body class, gate timing, and live TMS visibility first.",
   },
   all: {
     h2: "All industries",
     lead:
-      "Eight vertical desks. Port & container road sits under cement - port↔city and city↔port by road.",
+      "Eight vertical desks powered by owned fleet, labeled TranZfort capacity, and ZAFTYS TMS (QR yard gates, weighbridge audits, and digital ePOD).",
   },
   finalCta: {
     h2: "Get a quote for your vertical",
-    lead: "Product, corridor, and trips per week - same desk as Transportation.",
+    lead: "Product, corridor, and trips per week. Same accountable desk across all 40 corridors.",
   },
 } as const;

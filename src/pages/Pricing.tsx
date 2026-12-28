@@ -621,7 +621,7 @@ export default function Pricing() {
                 NAN-C Core On-Premise Node License &amp; Schema-Validation PoV
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                Built for 3PLs, forwarders, and enterprises requiring zero outbound cloud API traffic. Annual site/node licensing (USD) replaces volatile per-token bills, paired with a one-time onboarding fee and a Continuous Constraint-Tuning SLA (hot-swappable schema updates with 100% regression gate and instant rollback).
+                Built for 3PLs, forwarders, and enterprises requiring zero outbound cloud API traffic. Annual site/node licensing replaces volatile per-token bills, paired with a one-time onboarding fee and a Continuous Constraint-Tuning SLA (hot-swappable schema updates with 100% regression gate and instant rollback).
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button asChild variant="accent" size="lg">
@@ -638,7 +638,7 @@ export default function Pricing() {
             <div className="overflow-hidden rounded-xl border border-white/15 bg-black/20">
               <img
                 src="/images/tms/2026-command-center.webp"
-                alt="ZAFTYS TMS Command Center running with USD flat-fee tiers and local NAN-C AI"
+                alt="ZAFTYS TMS Command Center running with flat-fee tiers and local NAN-C AI"
                 width={1280}
                 height={720}
                 loading="lazy"

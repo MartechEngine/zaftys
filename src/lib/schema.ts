@@ -155,7 +155,7 @@ export const softwareApplicationSchema = {
   "@type": "SoftwareApplication",
   name: "ZAFTYS TMS",
   applicationCategory: "BusinessApplication",
-  operatingSystem: "Web, Windows, macOS, Android",
+  operatingSystem: "Web, Windows, Android",
   featureList: [
     "Unified Domestic Road (FTL/PTL) and International Multimodal EXIM (Ocean, Air, Rail)",
     "Chat-First NAN-C AI Agent with MCP Tool Bus and Green/Yellow/Red Guardrails",
@@ -505,7 +505,7 @@ export const pricingSoftwareSchema = {
   "@type": "SoftwareApplication",
   name: "ZAFTYS TMS",
   applicationCategory: "BusinessApplication",
-  operatingSystem: "Web, Windows, macOS, Android",
+  operatingSystem: "Web, Windows, Android",
   url: `${BASE}/pricing`,
   provider: organizationRef,
   offers: [

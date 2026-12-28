@@ -41,10 +41,10 @@ export const fleetCargoMatch = [
 ] as const;
 
 export const fleetOpsPoints = [
-  { title: "Dispatch readiness", desc: "Inspection and allotment before the gate." },
-  { title: "Maintenance discipline", desc: "Planned upkeep so the class stays available." },
-  { title: "Site safety", desc: "Loading, papers, and close-out on one desk." },
-  { title: "TMS on contracted trips", desc: "Same stack we dispatch on every day." },
+  { title: "5-rule dispatch preflight", desc: "Automated doc, DL, margin, e-Way Bill, and payload checks before gate-out." },
+  { title: "Tyre CPK & maintenance", desc: "Serialized tyre lifecycle, preventive schedules, and fault logs in ZAFTYS TMS." },
+  { title: "Verified driver hiring", desc: "Hire commercial drivers via live TMS /network/jobs with private DL verification." },
+  { title: "Live TMS on every trip", desc: "Zero-login tracking, digital ePOD, and GST billing across 40 pan-India corridors." },
 ] as const;
 
 export const fleetPageCopy = {
@@ -52,7 +52,7 @@ export const fleetPageCopy = {
     badge: "Fleet capacity",
     h1: "Own fleet. Network fleet. Same desk.",
     lead:
-      "Hire a body class for the corridor. We tell you whether the truck is company-operated or verified network capacity - never silently mixed.",
+      "Hire a body class across 40 pan-India corridors. We tell you whether the truck is company-operated or verified network capacity, never silently mixed.",
   },
   own: {
     eyebrow: "Own Fleet",

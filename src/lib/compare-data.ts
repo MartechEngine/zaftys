@@ -40,7 +40,7 @@ export const comparePages: readonly ComparePageData[] = [
       "Compare how ZAFTYS TMS ($0 Solo forever + local NAN-C AI, $79/mo Domestic Team, $179/mo EXIM Team) stacks up against enterprise freight platforms, per-vehicle SaaS, and Tally-only dispatch workflows.",
     alternativeName: "Legacy Per-Truck / Enterprise TMS",
     bestForZaftys: [
-      "10–150 truck fleet owners, transport offices, and 3PLs who want flat monthly USD pricing ($0 Solo or $79/mo 5-seat Domestic Team) with 0% per-trip fees",
+      "10–150 truck fleet owners, transport offices, and 3PLs who want flat monthly pricing ($0 Solo or $79/mo 5-seat Domestic Team) with 0% per-trip fees",
       "Teams needing A4/thermal LR/Bilty Print Studio, dual-ledger Party vs Truck-Hire accounting, and offline local NAN-C AI (4–32 GB RAM)",
       "Exporters, importers, and forwarders running both Domestic Road and International Ocean/Air/Rail EXIM on one Parent Shipment graph ($179/mo EXIM Team)",
       "Operators pairing TMS dispatch with 1-click overflow to 0%-commission TranZfort",
@@ -113,7 +113,7 @@ export const comparePages: readonly ComparePageData[] = [
       "Enterprise freight sourcing suites focus heavily on corporate shipper reverse auctions and ERP-driven indent management. ZAFTYS combines operator-built TMS execution ($0 Solo / $79 Dom / $179 EXIM), Bilty Print Studio, local NAN-C AI, and 0%-commission TranZfort overflow.",
     alternativeName: "SuperProcure (Enterprise Shipper Procurement)",
     bestForZaftys: [
-      "Transporters, fleet owners, 3PLs, and mid-market shippers needing transparent flat USD pricing ($0 Solo forever, $79/mo Domestic Team, $179/mo EXIM Team)",
+      "Transporters, fleet owners, 3PLs, and mid-market shippers needing transparent flat pricing ($0 Solo forever, $79/mo Domestic Team, $179/mo EXIM Team)",
       "Offices that need A4/thermal LR/Bilty printing, Party vs Truck-Hire dual ledgers, and Tally Connector export out of the box",
       "Teams wanting unlimited local NAN-C AI (4–32 GB RAM, $0 token burn) and 1-click overflow to 0%-commission TranZfort",
     ],
@@ -129,7 +129,7 @@ export const comparePages: readonly ComparePageData[] = [
       },
       {
         dimension: "Published Pricing",
-        zaftys: "Public flat USD tiers: $0 Solo, $79/mo Dom Team, $179/mo EXIM Team",
+        zaftys: "Public flat tiers: $0 Solo, $79/mo Dom Team, $179/mo EXIM Team",
         alternative: "Custom enterprise quotes based on plants, volume & modules",
       },
       {
@@ -157,7 +157,7 @@ export const comparePages: readonly ComparePageData[] = [
       {
         question: "How does ZAFTYS pricing compare over 3 years?",
         answer:
-          "ZAFTYS publishes flat monthly USD pricing starting at $0 Solo forever and $79/mo for a 5-seat Domestic Team with 0% per-trip fees, avoiding annual enterprise licensing overhead.",
+          "ZAFTYS publishes flat monthly pricing starting at $0 Solo forever and $79/mo for a 5-seat Domestic Team with 0% per-trip fees, avoiding annual enterprise licensing overhead.",
       },
     ],
     relatedLinks: [
@@ -178,7 +178,7 @@ export const comparePages: readonly ComparePageData[] = [
       "Both address domestic and cross-border freight visibility, but with opposite commercial models. ZAFTYS ships $0 Solo forever, flat $79/$179/mo 5-seat teams, BYOC carrier APIs with $0 aggregator markup, and local 4–32 GB RAM NAN-C AI.",
     alternativeName: "Shipsy (Enterprise Logistics SaaS)",
     bestForZaftys: [
-      "Mid-market 3PLs, transporters, and exporters who want public flat USD pricing ($0 Solo, $79/mo Dom Team, $179/mo EXIM Team) without enterprise lock-in",
+      "Mid-market 3PLs, transporters, and exporters who want public flat pricing ($0 Solo, $79/mo Dom Team, $179/mo EXIM Team) without enterprise lock-in",
       "Teams wanting BYOC (Bring Your Own Carrier) DCSA v3.0 & IATA ONE Record tracking at $0 markup instead of per-container aggregator fees",
       "Operators needing unlimited local on-device NAN-C AI (4–32 GB RAM) + BYOK Cloud AI with zero per-shipment commissions",
     ],
@@ -189,7 +189,7 @@ export const comparePages: readonly ComparePageData[] = [
     rows: [
       {
         dimension: "Pricing Transparency",
-        zaftys: "Public flat USD: $0 Solo, $79/mo Dom Team, $179/mo EXIM Team",
+        zaftys: "Public flat: $0 Solo, $79/mo Dom Team, $179/mo EXIM Team",
         alternative: "Custom enterprise sales-quoted licensing",
       },
       {

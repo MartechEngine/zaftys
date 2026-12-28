@@ -6,6 +6,7 @@ import { trackEvent } from "@/lib/analytics";
 export type BlogQuickAnswer = {
   eyebrow?: string;
   headline: string;
+  scopeLabel?: string;
   rows: readonly { label: string; value: string }[];
   toolCta?: { label: string; to: string };
   secondaryCta?: { label: string; to?: string; whatsappMessage?: string };
@@ -21,7 +22,9 @@ export function QuickAnswerCard({ data }: { data: BlogQuickAnswer }) {
         <span className="text-[11px] font-heading font-bold uppercase tracking-widest text-primary">
           {data.eyebrow ?? "60-Second Quick Answer"}
         </span>
-        <span className="text-[11px] font-medium text-muted-foreground">India Operations Reference</span>
+        <span className="text-[11px] font-medium text-muted-foreground">
+          {data.scopeLabel ?? "Operations Reference"}
+        </span>
       </div>
       <h2 className="font-heading text-lg font-bold leading-snug text-navy md:text-xl">
         {data.headline}

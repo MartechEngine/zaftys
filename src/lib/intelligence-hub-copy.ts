@@ -14,29 +14,29 @@ export const intelligenceHubCopy = {
     badge: "Logistics Intelligence",
     h1: "Decisions from the trips you actually run.",
     lead:
-      "ZAFTYS Intelligence sits on top of transportation we execute: dispatch, exceptions, lane cost, carrier score, and market research. Not a generic visibility SaaS. Capabilities are labeled Available, Beta, or Research.",
+      "ZAFTYS Intelligence sits directly on top of live domestic and EXIM trips inside ZAFTYS TMS: Trip & Job P&L, SHA-256 rate snapshots, 3-way freight audit, Scope 1-3 ESG, institutional research, and proprietary NAN-C AI.",
   },
   intro: {
     eyebrow: "What it is",
-    h2: "A decision layer for industrial freight desks",
+    h2: "A decision layer for industrial freight & EXIM desks",
     lead:
-      "Peers sell control towers, lane benchmarking, and predictive ETAs. We build the same class of tools around data from ZAFTYS TMS and our central dispatch desk, so analytics match plant windows, GST trips, and Own vs Network labeling.",
+      "Built directly on top of ZAFTYS TMS (150 screens, 322 fail-closed RBAC APIs) so analytics match plant windows, GST/TDS ledgers, Own vs Network labeling, and multi-leg EXIM shipments.",
     pillars: [
       {
-        title: "Operations analytics",
-        body: "OTIF shape, exception queues, utilization, and ePOD cycle time from trips in ZAFTYS TMS.",
+        title: "Operations analytics & BI",
+        body: "Command Center KPIs, Trip P&L, Executive BI, Morning Digest, OTIF shape, and ePOD cycle time directly from live trips.",
       },
       {
-        title: "Lane and rate context",
-        body: "Corridor cost and movement for lanes you run. Beta for rate intelligence. Not a published spot index.",
+        title: "Rate snapshots & 3-way audit",
+        body: "SHA-256 frozen rate snapshots, ±2% weighbridge OCR audit, and Beta corridor benchmarks backed by real contract records.",
       },
       {
-        title: "Market research",
-        body: "Institutional reports on logistics and digital freight matching, gated for company email.",
+        title: "Trade mirror & ESG reporting",
+        body: "Free Trade Data Mirror (UN/LOCODE, HS/HTS, CSL, FX), EDPMS/IDPMS/DGFT Job P&L, and Scope 1-3 Carbon/ESG emissions reporting.",
       },
       {
-        title: "Desk AI (research)",
-        body: "Exception summaries and operational queries under research. Labeled before anything ships as product.",
+        title: "NAN-C AI Engine (Live)",
+        body: "Proprietary 3-tier AI (Cloud, Core On-Prem, Edge Mobile) with 46 live tools, 5 Copilot Playbooks, 0-credit fast paths, and < 1s kill-switch.",
       },
     ],
   },
@@ -127,19 +127,19 @@ export const intelligenceHubCopy = {
     },
     {
       id: "ai",
-      title: "Supply Chain AI",
-      status: "Research" as IntelStatus,
+      title: "NAN-C Logistics AI Engine",
+      status: "Available" as IntelStatus,
       lead:
-        "AI for desk workflows: exception narrative, lane answers, guardrails on trip truth, and TranZfort matching. We are not pitching a generic AI company.",
+        "Proprietary 3-tier AI (NAN-C Cloud, Core On-Prem, Edge Mobile) engineered strictly for logistics schemas, deterministic tool-calling, and local document OCR with zero data egress.",
       points: [
-        "Research on exception and corridor answers from trip events",
-        "Guardrails that refuse invented rates or truck status",
-        "Orchestration into ZAFTYS TMS and desk queues",
-        "TranZfort already uses AI for corridor and vehicle fit",
+        "46 live operational TMS tools, 5 Copilot Playbooks & 24-hour undo",
+        "Grammar-constrained 100% valid JSON payloads and 'No LLM Math' validators",
+        "Air-gapped Core On-Premise license + Schema-Validation PoV for enterprises",
+        "NAN-C Edge runs live and free inside TranZfort Android (v2.1.0+)",
       ],
-      image: "/images/intelligence/ai-02-processing.webp",
-      imageAlt: "ZAFTYS Supply Chain AI processing: exception narrative, lane questions, vehicle fit, and risk",
-      cta: { label: "Read the Supply Chain AI article", path: paths.intelligence.ai },
+      image: "/images/tms/2026-nan-c-approve.webp",
+      imageAlt: "NAN-C AI approval guardrails and human-in-the-loop controls in ZAFTYS TMS",
+      cta: { label: "Explore 3-Tier NAN-C AI", path: paths.nanC },
     },
   ],
   dataFoundation: {

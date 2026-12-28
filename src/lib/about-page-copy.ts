@@ -112,15 +112,15 @@ export const aboutPageCopy = {
       },
       {
         problem: "Too many transporters, no single accountable desk",
-        how: "One Amravati team for quote, trip, and exception - own capacity or labeled network.",
+        how: "One named operational desk for quote, trip, and exception across 40 pan-India corridors: own capacity or labeled network.",
       },
     ],
   },
   desk: {
-    eyebrow: "The Amravati desk",
-    h2: "One operational desk - not a booking that vanishes",
+    eyebrow: "Registered HQ & Pan-India Desk",
+    h2: "One operational desk, not a booking that vanishes",
     lead:
-      "Quote, allotment, exceptions, and close-out sit with the same Amravati team. Own capacity and network capacity stay labeled. GST billing on trips contracted through ZAFTYS.",
+      "Registered headquarters in Badnera, Amravati (Maharashtra) powering a unified pan-India dispatch desk across 40 corridors. Own capacity and network capacity stay labeled, with GST billing on contracted trips.",
     points: [
       {
         title: "Named accountability",

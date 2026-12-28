@@ -8,6 +8,7 @@ import {
   Instagram,
   Youtube,
   ArrowRight,
+  Download,
   MessageCircle,
   type LucideIcon,
 } from "lucide-react";
@@ -151,7 +152,23 @@ const Footer = () => {
                   );
                 })}
               </div>
-              <TranZfortPlayBadge placement="footer-social" />
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+                <TranZfortPlayBadge placement="footer-social" />
+                <a
+                  href={externalLinks.tmsDesktopWin}
+                  download
+                  onClick={() => trackEvent("cta_desktop_download", { placement: "footer-badge", os: "windows" })}
+                  className="inline-flex h-[40px] items-center gap-2 rounded-md border border-white/20 bg-black px-3 text-left text-white transition-colors hover:border-accent hover:bg-white/10"
+                >
+                  <Download size={16} className="shrink-0 text-accent" aria-hidden="true" />
+                  <span className="leading-tight">
+                    <span className="block text-[9px] uppercase tracking-wider text-gray-300">
+                      Windows (.exe)
+                    </span>
+                    <span className="block text-xs font-semibold">ZAFTYS Desktop</span>
+                  </span>
+                </a>
+              </div>
             </div>
           </div>
 

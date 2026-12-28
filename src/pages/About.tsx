@@ -304,6 +304,8 @@ const About = () => {
                   <img
                     src={partner.logo}
                     alt={`${partner.name} logo`}
+                    width={160}
+                    height={48}
                     className="h-10 w-full object-contain object-center opacity-80 transition duration-200 group-hover:opacity-100 sm:h-12"
                     loading="lazy"
                     decoding="async"

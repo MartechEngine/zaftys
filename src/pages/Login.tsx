@@ -1,10 +1,11 @@
 import { FormEvent, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, ExternalLink, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Download, ExternalLink, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import SEO from "@/components/SEO";
 import { COMPANY_EMAIL, externalLinks, mailtoCompany } from "@/lib/constants";
+import { trackEvent } from "@/lib/analytics";
 import { pageSeo } from "@/lib/page-seo";
 import { paths } from "@/lib/site-paths";
 
@@ -248,6 +249,15 @@ const Login = () => {
                     Open app.zaftys.com <ExternalLink className="ml-2" size={15} />
                   </a>
                 </Button>
+
+                <a
+                  href={externalLinks.tmsDesktopWin}
+                  download
+                  onClick={() => trackEvent("cta_desktop_download", { placement: "login-card", os: "windows" })}
+                  className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 px-3 py-2.5 text-xs font-semibold text-navy/80 transition-colors hover:border-primary hover:text-primary"
+                >
+                  <Download size={14} /> Download ZAFTYS Desktop for Windows (.exe)
+                </a>
 
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-4 text-xs text-muted-foreground">
                   <span>

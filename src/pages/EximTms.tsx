@@ -195,6 +195,8 @@ const eximWorkspaceTabs: readonly {
       "Separate Pure-Agent statutory duty (0% GST) vs taxable CHA fee (18% GST)",
       "Bill of Entry (BoE) >24h late-fee and SI/VGM cut-off monitoring",
     ],
+    screenshot: "/images/exim/exim-customs-cha.webp",
+    screenshotAlt: "ZAFTYS TMS Customs, CHA Clearance and CSL Screening 6-corridor workbench screen",
   },
   {
     id: "documents",
@@ -208,6 +210,8 @@ const eximWorkspaceTabs: readonly {
       "Cargo Arrival Notice, Delivery Order (locked until cleared) & Agent D/C Note",
       "Consistent company branding across domestic LR/Bilty and global trade docs",
     ],
+    screenshot: "/images/exim/exim-documents-suite.webp",
+    screenshotAlt: "ZAFTYS TMS EXIM Document Suite showing HBL, HAWB, Commercial Invoice, Packing List, and locked Delivery Orders",
   },
   {
     id: "rates",
@@ -221,6 +225,8 @@ const eximWorkspaceTabs: readonly {
       "Multi-currency FX conversion with duty percentage per SKU",
       "Zero LLM math: every landed-cost breakdown runs in pure TypeScript",
     ],
+    screenshot: "/images/exim/exim-rates-landed-cost.webp",
+    screenshotAlt: "ZAFTYS TMS EXIM Rates & Incoterms 2020 Landed Cost calculator and rate sheet screen",
   },
   {
     id: "trade-finance",
@@ -234,6 +240,8 @@ const eximWorkspaceTabs: readonly {
       "Letter of Credit (LC) document presentation & expiry deadline clocks",
       "RoDTEP, Duty Drawback (DBK), Advance Auth & EPCG benefit ledger",
     ],
+    screenshot: "/images/exim/exim-trade-finance-dgft.webp",
+    screenshotAlt: "ZAFTYS TMS Trade Finance EDPMS, IDPMS, LC reconciliation, DGFT incentives, and Job P&L screen",
   },
 ] as const;
 
@@ -305,12 +313,20 @@ const EximTms = () => {
       <div className="border-b border-border bg-white py-3">
         <div className="container mx-auto container-padding flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-navy/80">
           <Link to={paths.pricing} className="inline-flex items-center gap-1 hover:text-primary">
-            Compare Full USD Pricing ($0 / $179 / $649) <ArrowRight size={13} />
+            Compare Full Pricing ($0 / $179 / $649) <ArrowRight size={13} />
           </Link>
           <span aria-hidden="true" className="text-border">·</span>
           <Link to={`${paths.contact}?intent=pov`} className="inline-flex items-center gap-1 hover:text-primary">
             Book NAN-C Schema-Validation PoV <ArrowRight size={13} />
           </Link>
+          <span aria-hidden="true" className="text-border">·</span>
+          <a
+            href={externalLinks.tmsDesktopWin}
+            download
+            className="inline-flex items-center gap-1 hover:text-primary"
+          >
+            <Download size={13} /> Download Desktop (Win)
+          </a>
           <span aria-hidden="true" className="text-border">·</span>
           <a
             href="/downloads/zaftys-sample-commercial-invoice-packing-list.pdf"
@@ -468,7 +484,7 @@ const EximTms = () => {
         <div className="container mx-auto container-padding max-w-6xl">
           <div className="mb-10 text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-primary">
-              Transparent Flat USD Pricing
+              Transparent Flat Pricing
             </p>
             <h2 className="mt-2 font-heading text-2xl font-bold text-navy md:text-4xl">
               International EXIM TMS Plans

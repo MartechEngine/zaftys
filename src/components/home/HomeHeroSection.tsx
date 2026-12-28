@@ -1,15 +1,17 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight, Download, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CTAGroup } from "@/components/CTAGroup";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { TranZfortAppCta } from "@/components/TranZfortAppCta";
 import { homeCopy } from "@/lib/home-copy";
 import {
+  externalLinks,
   homeTrustStrip,
   WHATSAPP_TMS_FREE_VERIFY_MESSAGE,
   mailtoCompany,
 } from "@/lib/constants";
+import { trackEvent } from "@/lib/analytics";
 import { paths } from "@/lib/site-paths";
 
 export function HomeHeroSection() {
@@ -86,6 +88,15 @@ export function HomeHeroSection() {
                   className="hidden sm:inline-flex"
                   showArrow
                 />
+                <Button asChild size="lg" variant="on-dark-outline" className="font-semibold">
+                  <a
+                    href={externalLinks.tmsDesktopWin}
+                    download
+                    onClick={() => trackEvent("cta_desktop_download", { placement: "home-hero", os: "windows" })}
+                  >
+                    <Download className="mr-2" size={18} /> Desktop (Win)
+                  </a>
+                </Button>
               </CTAGroup>
               <p className="mt-3 hidden text-xs text-white/80 sm:block">
                 Signup available: contact ZAFTYS via Email or WhatsApp to verify and activate your account (verified TranZfort Suppliers sign in directly to app.zaftys.com).

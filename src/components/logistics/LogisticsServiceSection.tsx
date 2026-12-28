@@ -292,6 +292,8 @@ export function LogisticsServiceSection({
         <img
           src={service.image}
           alt={service.imageAlt}
+          width={1280}
+          height={720}
           className="absolute inset-0 h-full w-full object-cover"
           loading="lazy"
           decoding="async"
@@ -333,6 +335,8 @@ export function LogisticsServiceTeaser({
         <img
           src={service.image}
           alt={service.imageAlt}
+          width={1280}
+          height={720}
           className="absolute inset-0 h-full w-full object-cover"
           loading="lazy"
           decoding="async"

@@ -63,7 +63,7 @@ const ComparePage = () => {
           />
           <Button asChild size="lg" variant="accent">
             <Link to={paths.pricing}>
-              Compare USD Pricing <ArrowRight className="ml-2" size={17} />
+              Compare Pricing <ArrowRight className="ml-2" size={17} />
             </Link>
           </Button>
           <Button asChild size="lg" variant="on-dark-outline">
@@ -142,7 +142,7 @@ const ComparePage = () => {
             <span>
               <strong>Editorial &amp; Comparison Note (Reviewed Dec 2026):</strong> All product names
               belong to their respective owners. Comparisons reflect publicly understood category
-              architectures and ZAFTYS&apos;s published USD pricing ($0 Solo / $79 Dom / $179 EXIM
+              architectures and ZAFTYS&apos;s published pricing ($0 Solo / $79 Dom / $179 EXIM
               Team). Always verify current vendor quotes directly during procurement.
             </span>
           </p>

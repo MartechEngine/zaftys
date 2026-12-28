@@ -45,7 +45,7 @@ export const technologyHubCopy = {
     lead: "Operators run domestic plants, weighbridges, port terminals, and multi-branch billing on one unified platform, paired with TranZfort 0% overflow, free driver hiring, and proprietary 3-tier NAN-C AI.",
     pillars: [
       {
-        title: "USD Flat Pricing · $0 Solo",
+        title: "Flat Pricing · $0 Solo",
         body: "$0/mo forever for 1 user with local NAN-C AI. Scale to 5-seat Domestic Team ($79/mo) or International EXIM Team ($179/mo) with 0% per-shipment commissions.",
       },
       {
@@ -290,7 +290,7 @@ export const technologyHubCopy = {
     {
       question: "How is ZAFTYS-TMS priced?",
       answer:
-        "All published plans are flat USD monthly pricing with 0% per-trip commissions: $0/mo Solo forever (Domestic or EXIM), $79/mo Domestic Team (5 seats), $179/mo EXIM Team (5 seats), Enterprise from $399/$649/mo, and custom annual On-Premise NAN-C Core licensing.",
+        "All published plans use flat monthly pricing with 0% per-trip commissions: $0/mo Solo forever (Domestic or EXIM), $79/mo Domestic Team (5 seats), $179/mo EXIM Team (5 seats), Enterprise from $399/$649/mo, and custom annual On-Premise NAN-C Core licensing.",
     },
   ],
   related: {
@@ -321,7 +321,7 @@ export const technologyHubCopy = {
   },
   finalCta: {
     h2: "Activate your workspace or book a live walkthrough",
-    lead: "Start $0 Solo forever (USD pricing, 0% commissions) or request a guided demo / NAN-C Schema-Validation PoV.",
+    lead: "Start $0 Solo forever (0% commissions) or request a guided demo / NAN-C Schema-Validation PoV.",
     primaryLabel: "Book a TMS demo",
     secondaryLabel: "Login at app.zaftys.com",
     secondaryPath: paths.login,

@@ -54,11 +54,11 @@ export const useCaseList: readonly UseCaseDef[] = [
       "Replace WhatsApp and Excel with $0 Solo ZAFTYS TMS + local NAN-C AI (or $79/mo Dom / $179/mo EXIM Team): dispatch, Print Studio & TranZfort.",
     eyebrow: "Moving Off WhatsApp & Excel",
     summary:
-      "Built for fleet owners and transport offices across hubs like Nagpur, Amravati, Raipur, Pune, and Indore who outgrew spreadsheets but refuse bloated legacy enterprise ERP licensing.",
-    transformation: "Scattered WhatsApp groups & 45-day billing delays → 1 dispatch board, instant 3-copy LR, and same-week GST billing.",
-    hubs: "Nagpur · Amravati · Raipur · Indore · Pune",
+      "Built for fleet owners and transport offices across pan-India hubs (Mumbai, Pune, Nagpur, Raipur, Indore, Surat, and Bellary) who outgrew spreadsheets but refuse bloated legacy enterprise ERP licensing.",
+    transformation: "Scattered WhatsApp groups & 45-day billing delays → 1 dispatch board, instant 3-copy LR, free driver hiring, and same-week GST billing.",
+    hubs: "Mumbai · Pune · Nagpur · Raipur · Indore · Pan-India",
     priceAnchor: "$0 Solo · $79/mo Domestic Team",
-    stackPills: ["ZAFTYS TMS", "Print Studio", "Offline NAN-C", "One-Push TranZfort"],
+    stackPills: ["ZAFTYS TMS", "Print Studio", "Driver Hiring", "One-Push TranZfort"],
     pains: [
       "Trip status, driver advances, and truck availability trapped in personal WhatsApp chats",
       "Missed RC, fitness, insurance, and permit renewals causing avoidable highway fines",
@@ -111,7 +111,7 @@ export const useCaseList: readonly UseCaseDef[] = [
     faqs: [
       {
         question: "Do I need an IT team to move my 15–40 truck office off WhatsApp and Excel?",
-        answer: "No. Our Amravati onboarding desk sets up your company logo, LR number series, truck registry, and 5 staff seats in under a day. Your team can run on Cloud Web, Windows/Mac Desktop, or Android.",
+        answer: "No. Our onboarding desk sets up your company logo, LR number series, truck registry, and 5 staff seats in under a day. Your team can run on Cloud Web, Windows Desktop (.exe), or Android.",
       },
       {
         question: "Are there any per-truck or per-trip fees as my fleet grows?",
@@ -144,7 +144,7 @@ export const useCaseList: readonly UseCaseDef[] = [
     ],
     solutions: [
       "Role-based access with branch-scoped LR prefixes, sequential series, and centralized audit logs",
-      "Offline-resilient Windows/Mac Desktop App keeps A4/Thermal bilty printing live during Wi-Fi drops",
+      "Offline-resilient Windows Desktop App keeps A4/Thermal bilty printing live during Wi-Fi drops",
       "Add extra branch seats at $15/user/mo ($19 EXIM) and live GPS fleet blocks at $25/mo (+25 vehicles)",
       "Unified party ledger, GST 5% RCM / 18% FCM billing, TDS 194C, and Tally export workflow",
     ],
@@ -374,7 +374,7 @@ export const useCaseList: readonly UseCaseDef[] = [
       "Delayed freight reconciliation and GST 2B mismatches from informal transport vendors",
     ],
     solutions: [
-      "One Amravati operational desk: owned heavy fleet first, labeled verified partner overflow when peaks hit",
+      "One pan-India operational desk across 40 corridors: owned heavy fleet first, labeled verified partner overflow when peaks hit",
       "Strict axle/GVW compliance (10W–18W haulage, 40T–55T trailers, 32ft SXL/MXL containers, tippers)",
       "Live Shipper Portal & public tracking links via ZAFTYS TMS with digital ePOD on every contracted trip",
       "Formal GST-compliant billing through ZAFTYS Logistics Solutions Pvt Ltd with diesel-clause clarity",

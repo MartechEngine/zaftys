@@ -48,6 +48,8 @@ export default function HomeBlogTeasers({ embedded = false }: HomeBlogTeasersPro
                     <img
                       src={post.heroImage}
                       alt=""
+                      width={512}
+                      height={288}
                       className="h-full w-full object-cover"
                       loading="lazy"
                       decoding="async"

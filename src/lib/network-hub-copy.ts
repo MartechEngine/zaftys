@@ -26,8 +26,8 @@ export const networkHubCopy = {
         body: "Verified partners when volume or corridor demand exceeds owned capacity. Always labeled, never silent brokerage.",
       },
       {
-        title: "TranZfort marketplace",
-        body: "0% commission. Post up to 20 loads/day free with 2 to 30-day validity. In-app chat with load cards and zero hidden margins.",
+        title: "TranZfort & Driver Hiring",
+        body: "0% commission loads (20/day free, 2 to 30-day validity) plus free commercial driver hiring with no truck or RC required.",
       },
       {
         title: "TMS when we contract",
@@ -40,12 +40,12 @@ export const networkHubCopy = {
       id: "tranzfort",
       title: "TranZfort",
       status: "Live",
-      lead: "Digital freight marketplace for shippers and truckers. Free to post and find. AI-powered matching on corridor, vehicle class, and timing. Built for Indian highway conditions.",
+      lead: "Zero-commission freight marketplace and free driver hiring network for shippers, fleet owners, and commercial drivers. Built for Indian highway conditions with live NAN-C Edge AI.",
       points: [
-        "0% commission. Post 20 loads/day free (2–30 day validity). Zero hidden fees",
-        "Verified onboarding for partners before they show as available",
-        "Hindi and English on the road. Core features when signal drops",
-        "Contracted ZAFTYS trips can continue into TMS visibility",
+        "0% commission. Post 20 loads/day free (2 to 30-day validity). Zero hidden fees",
+        "Free commercial driver hiring (no truck/RC needed): live TMS desk (/network/jobs) & Android v2.2",
+        "Hindi and English voice read-aloud with NAN-C Edge running live in Android v2.1.0+",
+        "1-push Super Load bridge and '+ Add to TMS Fleet' onboarding in ZAFTYS TMS",
       ],
       image: "/images/tranzfort/browse.jpg",
       imageAlt: "TranZfort app browse marketplace screen",

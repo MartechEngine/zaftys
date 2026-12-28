@@ -232,10 +232,10 @@ const contextualHouseCreatives: Record<
     },
     sidebar_3: {
       id: "ctx-exim-s3",
-      badge: "Pricing · USD",
+      badge: "Pricing",
       headline: "Start $0 Solo Forever. Flat Team Tiers.",
       body: "No per-container or per-shipment markups. Windows desktop app included free.",
-      ctaLabel: "See USD Pricing",
+      ctaLabel: "See Pricing",
       href: "/pricing?utm_source=zoneb_exim_rail&utm_campaign=pricing",
       previewImg: "/images/tms/2026-shipments-lifecycle.webp",
       previewAlt: "ZAFTYS TMS shipment lifecycle screen",
