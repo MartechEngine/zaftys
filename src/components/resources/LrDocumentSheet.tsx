@@ -1,4 +1,4 @@
-import { getLrGstMeta, numberToIndianWords, type LrGstMode } from "@/lib/tools/lr-helpers";
+import { formatIndianDate, getLrGstMeta, numberToIndianWords, type LrGstMode } from "@/lib/tools/lr-helpers";
 
 export type LrCargoRow = {
   id: string;
@@ -112,10 +112,10 @@ export function LrDocumentSheet({ form, copyBadge, compact = false }: LrDocument
   const displayBalance =
     form.freightBasis === "Paid" ? 0 : Math.max(0, displayGrandTotal - roundedAdvance);
   const balanceWords = form.freightBasis !== "Paid" && roundedAdvance > 0 && displayBalance > 0;
-  const totalPackages = form.cargoItems.reduce((sum, r) => sum + (Number(r.packages) || 0), 0);
-  const totalActualWt = form.cargoItems.reduce((sum, r) => sum + (Number(r.actualWeight) || 0), 0);
-  const totalChargedWt = form.cargoItems.reduce((sum, r) => sum + (Number(r.chargedWeight) || 0), 0);
-  const declaredValNum = Number(form.declaredValue) || 0;
+  const totalPackages = form.cargoItems.reduce((sum, r) => sum + Math.max(0, Number(r.packages) || 0), 0);
+  const totalActualWt = form.cargoItems.reduce((sum, r) => sum + Math.max(0, Number(r.actualWeight) || 0), 0);
+  const totalChargedWt = form.cargoItems.reduce((sum, r) => sum + Math.max(0, Number(r.chargedWeight) || 0), 0);
+  const declaredValNum = Math.max(0, Number(form.declaredValue) || 0);
 
   const isClassic = form.template === "classic";
   const showPodBox = /driver|pod|consignee/i.test(copyBadge);
@@ -241,7 +241,7 @@ export function LrDocumentSheet({ form, copyBadge, compact = false }: LrDocument
             </div>
             <div className="mt-1 flex items-baseline justify-between gap-2">
               <span className={isClassic ? "text-muted-foreground" : "text-white/70"}>Date:</span>
-              <span className="font-medium">{form.lrDate || "-"}</span>
+              <span className="font-medium">{form.lrDate ? formatIndianDate(form.lrDate) : "-"}</span>
             </div>
             <div className="mt-1 flex items-baseline justify-between gap-2">
               <span className={isClassic ? "text-muted-foreground" : "text-white/70"}>Truck:</span>
@@ -362,7 +362,7 @@ export function LrDocumentSheet({ form, copyBadge, compact = false }: LrDocument
               <span className="text-[9px] font-bold uppercase text-muted-foreground">Invoice No &amp; Date</span>
               <p className="font-semibold text-navy">
                 {form.invoiceNo || "-"}
-                {form.invoiceDate ? ` (${form.invoiceDate})` : ""}
+                {form.invoiceDate ? ` (${formatIndianDate(form.invoiceDate)})` : ""}
               </p>
             </div>
             <div>
@@ -377,7 +377,9 @@ export function LrDocumentSheet({ form, copyBadge, compact = false }: LrDocument
             </div>
             <div>
               <span className="text-[9px] font-bold uppercase text-muted-foreground">e-Way Expiry</span>
-              <p className="font-semibold text-navy">{form.ewayBillExpiry || "-"}</p>
+              <p className="font-semibold text-navy">
+                {form.ewayBillExpiry ? formatIndianDate(form.ewayBillExpiry) : "-"}
+              </p>
             </div>
           </div>
 
@@ -481,12 +483,12 @@ export function LrDocumentSheet({ form, copyBadge, compact = false }: LrDocument
                       ₹{displayGrandTotal.toLocaleString("en-IN")}
                     </td>
                   </tr>
-                  {advance > 0 && (
+                  {form.freightBasis !== "Paid" && advance > 0 && (
                     <>
                       <tr>
                         <td className="border border-navy/25 p-1">Less: Advance Paid</td>
                         <td className="border border-navy/25 p-1 text-right text-emerald-700">
-                          −₹{advance.toLocaleString("en-IN")}
+                          -₹{advance.toLocaleString("en-IN")}
                         </td>
                       </tr>
                       <tr className="bg-amber-50 font-bold">

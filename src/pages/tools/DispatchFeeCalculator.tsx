@@ -29,6 +29,7 @@ type DispatchFeeState = {
   pctFeeRate: number;
   flatWeeklyFeePerTruck: number;
   inHouseMonthlySalary: number;
+  payrollBurdenPct: number;
   expectedRateUpliftPct: number;
   ownerHoursSavedPerWeek: number;
   ownerHourlyValue: number;
@@ -42,6 +43,7 @@ const INITIAL_STATE: DispatchFeeState = {
   pctFeeRate: 7,
   flatWeeklyFeePerTruck: 275,
   inHouseMonthlySalary: 4200,
+  payrollBurdenPct: 18,
   expectedRateUpliftPct: 5,
   ownerHoursSavedPerWeek: 12,
   ownerHourlyValue: 40,
@@ -83,20 +85,24 @@ export default function DispatchFeeCalculator() {
       badge: "ZAFTYS Fleet Economics",
       timezone: "UTC",
       footerUrl: "zaftys.com/free-tools",
+      currencyNote: true,
       sections: [
         {
           heading: "Monthly Direct Cost Comparison",
           rows: [
             [`Percentage Dispatch (${state.pctFeeRate}%)`, `${formatSignedCurrency(calc.pctMonthlyCost, sym, { decimals: 0 })}/mo`],
             [`Flat Weekly (${formatSignedCurrency(state.flatWeeklyFeePerTruck, sym, { decimals: 0 })}/truck/wk)`, `${formatSignedCurrency(calc.flatMonthlyCost, sym, { decimals: 0 })}/mo`],
-            ["In-House Dispatcher Salary (excl. payroll burden)", `${formatSignedCurrency(calc.inHouseMonthlyCost, sym, { decimals: 0 })}/mo`],
+            [
+              `In-House (${calc.dispatchersNeeded} dispatcher${calc.dispatchersNeeded > 1 ? "s" : ""} + ${calc.payrollBurdenPct}% payroll burden)`,
+              `${formatSignedCurrency(calc.inHouseMonthlyCost, sym, { decimals: 0 })}/mo`,
+            ],
             ["Best Net ROI Option", `${bestRoiOption.name} (${formatSignedCurrency(bestRoiOption.cost, sym, { decimals: 0 })}/mo)`],
           ],
         },
         {
           heading: "Weekly ROI & Break-Even Analysis",
           rows: [
-            ["Break-Even Rate Uplift for % Fee", calc.breakEvenUpliftPct !== null ? `${round2(calc.breakEvenUpliftPct)}%` : "Invalid fee >= 100%"],
+            ["Freight Rate Break-Even Uplift (excl. owner time)", calc.breakEvenUpliftPct !== null ? `${round2(calc.breakEvenUpliftPct)}%` : "Invalid fee >= 100%"],
             ["Weekly Value of Owner Time Saved", `${formatSignedCurrency(calc.timeValueWeekly, sym, { decimals: 0 })}/wk`],
             ["Net Weekly Impact (% Dispatch)", `${formatSignedCurrency(calc.pctNetImpactWeekly, sym, { decimals: 0, showPlus: true })}/wk`],
             ["Net Weekly Impact (Flat Weekly)", `${formatSignedCurrency(calc.flatNetImpactWeekly, sym, { decimals: 0, showPlus: true })}/wk`],
@@ -195,12 +201,22 @@ export default function DispatchFeeCalculator() {
             />
           </label>
           <label className="text-xs font-semibold text-slate-200">
-            In-House Dispatcher / Mo ({sym})
+            In-House Salary / Dispatcher ({sym}/mo)
             <ToolNumberInput
               min={0}
               className="mt-1"
               value={state.inHouseMonthlySalary}
               onValueChange={(inHouseMonthlySalary) => setState((p) => ({ ...p, inHouseMonthlySalary }))}
+            />
+          </label>
+          <label className="text-xs font-semibold text-slate-200">
+            Employer Payroll Burden (%)
+            <ToolNumberInput
+              min={0}
+              max={60}
+              className="mt-1"
+              value={state.payrollBurdenPct ?? 18}
+              onValueChange={(payrollBurdenPct) => setState((p) => ({ ...p, payrollBurdenPct }))}
             />
           </label>
           <label className="text-xs font-semibold text-slate-200">
@@ -250,7 +266,7 @@ export default function DispatchFeeCalculator() {
               </strong>
             </p>
             <p className="text-[11px] text-slate-400">
-              Break-even uplift:{" "}
+              Freight rate break-even (excl. owner time):{" "}
               <strong className="text-slate-200">
                 {calc.breakEvenUpliftPct !== null ? `${round2(calc.breakEvenUpliftPct)}%` : "N/A"}
               </strong>
@@ -285,7 +301,7 @@ export default function DispatchFeeCalculator() {
               </strong>
             </p>
             <p className="text-[11px] text-slate-400">
-              Budget +15–25% for employer payroll taxes &amp; benefits.
+              {calc.dispatchersNeeded} dispatcher{calc.dispatchersNeeded > 1 ? "s" : ""} (1 per 7 trucks) incl. {calc.payrollBurdenPct}% payroll taxes &amp; benefits.
             </p>
           </div>
         </div>

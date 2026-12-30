@@ -93,32 +93,20 @@ const INITIAL_STATE: StoredState = {
 
 export default function LoadComparisonCalculator() {
   const navigate = useNavigate();
+  /** Distances & CPM are stored in canonical miles so toggling Metric <-> Imperial has zero rounding drift. */
   const [state, setState, clearState] = useToolStorage<StoredState>(
-    "zaftys_global_load_comparison_v1",
+    "zaftys_global_load_comparison_v2",
     INITIAL_STATE,
   );
   const { unitSystem, currency, rankBy, profile, offers } = state;
   const sym = SYMBOLS[currency] ?? "$";
   const distUnit = unitSystem === "imperial" ? "mi" : "km";
+  const distScale = unitSystem === "metric" ? MI_TO_KM : 1;
+  const rateScale = 1 / distScale; // $/mi -> $/km
 
   const handleUnitChange = (next: GlobalUnitSystem) => {
     if (next === unitSystem) return;
-    const distFactor = next === "metric" ? MI_TO_KM : 1 / MI_TO_KM;
-    const rateFactor = 1 / distFactor;
-    setState((p) => ({
-      ...p,
-      unitSystem: next,
-      profile: {
-        ...p.profile,
-        cpm: round2(p.profile.cpm * rateFactor),
-      },
-      offers: p.offers.map((o) => ({
-        ...o,
-        loadedMiles: Math.round(o.loadedMiles * distFactor),
-        deadheadMiles: Math.round(o.deadheadMiles * distFactor),
-        repositioningMiles: Math.round(o.repositioningMiles * distFactor),
-      })),
-    }));
+    setState((p) => ({ ...p, unitSystem: next }));
   };
 
   const ranked = useMemo(() => rankLoadOffers(offers, profile, rankBy), [offers, profile, rankBy]);
@@ -171,11 +159,12 @@ export default function LoadComparisonCalculator() {
       pickupLocation: winner.offer.origin,
       deliveryLocation: winner.offer.destination,
       currency,
+      unitSystem,
       linehaul: Math.max(0, winner.offer.linehaul),
       fuelSurcharge: Math.max(0, winner.offer.fuelSurcharge),
       accessorials: Math.max(0, winner.offer.confirmedAccessorials),
-      loadedMiles: Math.max(0, winner.offer.loadedMiles),
-      deadheadMiles: Math.max(0, winner.offer.deadheadMiles),
+      loadedMiles: Math.round(Math.max(0, winner.offer.loadedMiles)),
+      deadheadMiles: Math.round(Math.max(0, winner.offer.deadheadMiles)),
     });
     navigate(paths.globalToolsMap.rateConfirmationGenerator);
   };
@@ -183,7 +172,7 @@ export default function LoadComparisonCalculator() {
   const summaryText = ranked
     .map(
       (r, idx) =>
-        `#${idx + 1} ${r.offer.label} (${r.offer.origin || "Origin"} -> ${r.offer.destination || "Dest"}): Net ${formatSignedCurrency(r.netProfit, sym)} | Margin ${round2(r.marginPct)}% | Loaded ${formatSignedCurrency(r.loadedRpm, sym)}/${distUnit} | All-In ${formatSignedCurrency(r.allInRpm, sym)}/${distUnit} | ${formatSignedCurrency(r.profitPerDay, sym)}/day`,
+        `#${idx + 1} ${r.offer.label} (${r.offer.origin || "Origin"} -> ${r.offer.destination || "Dest"}): Net ${formatSignedCurrency(r.netProfit, sym)} | Margin ${round2(r.marginPct)}% | Loaded ${formatSignedCurrency(r.loadedRpm * rateScale, sym)}/${distUnit} | All-In ${formatSignedCurrency(r.allInRpm * rateScale, sym)}/${distUnit} | ${formatSignedCurrency(r.profitPerDay, sym)}/day`,
     )
     .join("\n");
 
@@ -191,20 +180,21 @@ export default function LoadComparisonCalculator() {
     await downloadToolSummaryPdf({
       filename: "zaftys-load-comparison.pdf",
       title: `Load Comparison & Best Load Picker (${currency})`,
-      subtitle: `Ranked by ${RANK_LABELS[rankBy]} · CPM ${sym}${profile.cpm}/${distUnit} · Dispatch ${profile.dispatchFeePct}% · Factoring ${profile.factoringFeePct}%`,
+      subtitle: `Ranked by ${RANK_LABELS[rankBy]} · CPM ${sym}${round2(profile.cpm * rateScale)}/${distUnit} · Dispatch ${profile.dispatchFeePct}% · Factoring ${profile.factoringFeePct}%`,
       badge: "ZAFTYS Dispatch Tools",
       timezone: "UTC",
       footerUrl: "zaftys.com/free-tools",
+      currencyNote: true,
       sections: ranked.map((r, idx) => ({
         heading: `#${idx + 1} ${r.offer.label} (${r.offer.broker || "Broker"}), ${r.offer.origin || "Origin"} to ${r.offer.destination || "Dest"}`,
         rows: [
           ["Total Revenue (Linehaul + FSC + Accessorials)", formatSignedCurrency(r.totalRevenue, sym)],
-          [`Total Attributable Distance (${distUnit})`, `${r.totalMiles} ${distUnit} (${round2(r.deadheadPct)}% empty)`],
+          [`Total Attributable Distance (${distUnit})`, `${Math.round(r.totalMiles * distScale)} ${distUnit} (${round2(r.deadheadPct)}% empty)`],
           ["Operating CPM + Extra Expenses", formatSignedCurrency(r.cpmCost + Math.max(0, r.offer.extraExpenses), sym)],
           ["Dispatch + Factoring Fees", formatSignedCurrency(r.dispatchFee + r.factoringFee, sym)],
           ["Estimated Net Profit & Margin", `${formatSignedCurrency(r.netProfit, sym)} (${round2(r.marginPct)}%)`],
-          [`Loaded vs All-In Rate / ${distUnit}`, `${formatSignedCurrency(r.loadedRpm, sym)} / ${formatSignedCurrency(r.allInRpm, sym)}`],
-          [`Profit per ${distUnit} / Profit per Day`, `${formatSignedCurrency(r.profitPerMile, sym)}/${distUnit} · ${formatSignedCurrency(r.profitPerDay, sym)}/day`],
+          [`Loaded vs All-In Rate / ${distUnit}`, `${formatSignedCurrency(r.loadedRpm * rateScale, sym)} / ${formatSignedCurrency(r.allInRpm * rateScale, sym)}`],
+          [`Profit per ${distUnit} / Profit per Day`, `${formatSignedCurrency(r.profitPerMile * rateScale, sym)}/${distUnit} · ${formatSignedCurrency(r.profitPerDay, sym)}/day`],
           [
             `Target Revenue (for ${formatSignedCurrency(profile.targetProfit, sym, { decimals: 0 })} profit)`,
             r.targetRevenue !== null ? formatSignedCurrency(r.targetRevenue, sym) : "Invalid fee >= 100%",
@@ -285,8 +275,10 @@ export default function LoadComparisonCalculator() {
               Operating CPM ({sym}/{distUnit})
               <ToolNumberInput
                 min={0}
-                value={profile.cpm}
-                onValueChange={(cpm) => setState((p) => ({ ...p, profile: { ...p.profile, cpm } }))}
+                value={round2(profile.cpm * rateScale)}
+                onValueChange={(v) =>
+                  setState((p) => ({ ...p, profile: { ...p.profile, cpm: v / rateScale } }))
+                }
                 className="mt-1 h-9"
               />
             </label>
@@ -364,17 +356,28 @@ export default function LoadComparisonCalculator() {
         {winner ? (
           <div className="hw-lcd-panel flex flex-wrap items-center justify-between gap-4 rounded-xl p-4">
             <div className="space-y-1">
-              <div className="flex items-center gap-2 text-emerald-400 font-bold uppercase tracking-wide">
-                <Trophy size={16} /> Best Offer ({RANK_LABELS[rankBy]}): {winner.offer.label}
+              <div className="flex flex-wrap items-center gap-2 font-bold uppercase tracking-wide">
+                <span className="inline-flex items-center gap-1.5 text-emerald-400">
+                  <Trophy size={16} /> Best Offer ({RANK_LABELS[rankBy]}): {winner.offer.label}
+                </span>
+                {winner.netProfit < 0 ? (
+                  <span className="rounded-md bg-rose-500/20 px-2 py-0.5 text-[10px] text-rose-300">
+                    Loss-Making Load - Counter or Reject
+                  </span>
+                ) : winner.netProfit < profile.targetProfit ? (
+                  <span className="rounded-md bg-amber-500/20 px-2 py-0.5 text-[10px] text-amber-200">
+                    Below Target Profit ({formatSignedCurrency(profile.targetProfit, sym, { decimals: 0 })})
+                  </span>
+                ) : null}
               </div>
               <div className="text-sm text-white font-semibold">
                 {winner.offer.origin || "Origin"} → {winner.offer.destination || "Destination"}{" "}
                 {winner.offer.broker ? <span className="text-slate-400">({winner.offer.broker})</span> : null}
               </div>
               <div className="text-xs text-slate-300">
-                Net <strong className="text-emerald-300">{formatSignedCurrency(winner.netProfit, sym)}</strong> ·{" "}
-                Loaded {formatSignedCurrency(winner.loadedRpm, sym)}/{distUnit} · All-In{" "}
-                {formatSignedCurrency(winner.allInRpm, sym)}/{distUnit} ·{" "}
+                Net <strong className={winner.netProfit >= 0 ? "text-emerald-300" : "text-rose-300"}>{formatSignedCurrency(winner.netProfit, sym)}</strong> ·{" "}
+                Loaded {formatSignedCurrency(winner.loadedRpm * rateScale, sym)}/{distUnit} · All-In{" "}
+                {formatSignedCurrency(winner.allInRpm * rateScale, sym)}/{distUnit} ·{" "}
                 {formatSignedCurrency(winner.profitPerDay, sym)}/day
               </div>
             </div>
@@ -412,7 +415,12 @@ export default function LoadComparisonCalculator() {
                     >
                       #{rankIdx + 1}
                     </span>
-                    <span className="font-bold text-white text-sm">{offer.label}</span>
+                    <Input
+                      aria-label={`Offer #${rankIdx + 1} name`}
+                      value={offer.label}
+                      onChange={(e) => updateOffer(offer.id, { label: e.target.value })}
+                      className="h-7 w-36 border-slate-700 bg-slate-900/80 text-xs font-bold text-white"
+                    />
                   </div>
                   <div className="flex flex-wrap items-center gap-3 text-xs">
                     <span>
@@ -423,7 +431,7 @@ export default function LoadComparisonCalculator() {
                       ({round2(r.marginPct)}%)
                     </span>
                     <span>
-                      All-In: <strong className="text-white">{formatSignedCurrency(r.allInRpm, sym)}/{distUnit}</strong>
+                      All-In: <strong className="text-white">{formatSignedCurrency(r.allInRpm * rateScale, sym)}/{distUnit}</strong>
                     </span>
                     <span>
                       Target Counter:{" "}
@@ -518,8 +526,8 @@ export default function LoadComparisonCalculator() {
                     Loaded ({distUnit})
                     <ToolNumberInput
                       min={0}
-                      value={offer.loadedMiles}
-                      onValueChange={(loadedMiles) => updateOffer(offer.id, { loadedMiles })}
+                      value={Math.round(offer.loadedMiles * distScale)}
+                      onValueChange={(v) => updateOffer(offer.id, { loadedMiles: v / distScale })}
                       className="mt-1 h-8"
                     />
                   </label>
@@ -527,8 +535,8 @@ export default function LoadComparisonCalculator() {
                     Deadhead ({distUnit})
                     <ToolNumberInput
                       min={0}
-                      value={offer.deadheadMiles}
-                      onValueChange={(deadheadMiles) => updateOffer(offer.id, { deadheadMiles })}
+                      value={Math.round(offer.deadheadMiles * distScale)}
+                      onValueChange={(v) => updateOffer(offer.id, { deadheadMiles: v / distScale })}
                       className="mt-1 h-8"
                     />
                   </label>
@@ -536,9 +544,9 @@ export default function LoadComparisonCalculator() {
                     Reposition ({distUnit})
                     <ToolNumberInput
                       min={0}
-                      value={offer.repositioningMiles}
-                      onValueChange={(repositioningMiles) =>
-                        updateOffer(offer.id, { repositioningMiles })
+                      value={Math.round(offer.repositioningMiles * distScale)}
+                      onValueChange={(v) =>
+                        updateOffer(offer.id, { repositioningMiles: v / distScale })
                       }
                       className="mt-1 h-8"
                     />
@@ -556,7 +564,7 @@ export default function LoadComparisonCalculator() {
 
                 <div className="flex flex-wrap gap-4 border-t border-slate-700/60 pt-2 text-[11px] text-slate-300">
                   <span>Empty: <strong className="text-white">{round2(r.deadheadPct)}%</strong></span>
-                  <span>Loaded Rate: <strong className="text-white">{formatSignedCurrency(r.loadedRpm, sym)}/{distUnit}</strong></span>
+                  <span>Loaded Rate: <strong className="text-white">{formatSignedCurrency(r.loadedRpm * rateScale, sym)}/{distUnit}</strong></span>
                   <span>Profit/Day: <strong className="text-white">{formatSignedCurrency(r.profitPerDay, sym)}</strong></span>
                   <span>Break-Even Rev: <strong className="text-white">{r.breakEvenRevenue !== null ? formatSignedCurrency(r.breakEvenRevenue, sym) : "-"}</strong></span>
                 </div>

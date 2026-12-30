@@ -22,7 +22,7 @@ type EwayState = {
 };
 
 export default function EwayBillValidityCalculator() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [state, setState, clearState] = useToolStorage<EwayState>(
     "zaftys_tool_eway_v1",
     {
@@ -49,13 +49,18 @@ export default function EwayBillValidityCalculator() {
   useEffect(() => {
     const qType = searchParams.get("cargoType");
     const qDist = searchParams.get("distance");
+    if (!qType && !qDist) return;
     if (qType === "odc" || qType === "normal") {
       setState((p) => ({ ...p, cargoType: qType }));
     }
     if (qDist && Number(qDist) > 0) {
-      setState((p) => ({ ...p, distanceKm: Number(qDist) }));
+      setState((p) => ({ ...p, distanceKm: Math.round(Number(qDist)) }));
     }
-  }, [searchParams, setState]);
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete("cargoType");
+    nextParams.delete("distance");
+    setSearchParams(nextParams, { replace: true });
+  }, [searchParams, setSearchParams, setState]);
 
   const result = useMemo(
     () =>
@@ -150,7 +155,7 @@ export default function EwayBillValidityCalculator() {
   );
 
   const statusTone =
-    result.liveStatus === "Expired"
+    result.liveStatus.startsWith("Expired")
       ? { color: "text-rose-300", icon: AlertTriangle }
       : result.liveStatus === "Extension Window Open"
         ? { color: "text-amber-300", icon: Clock }
@@ -229,6 +234,7 @@ export default function EwayBillValidityCalculator() {
               <button
                 key={km}
                 type="button"
+                aria-pressed={distanceKm === km}
                 onClick={() => setDistanceKm(km)}
                 className={`min-h-[34px] rounded-xl px-2.5 py-1 text-[11px] font-semibold transition-all tabular-nums ${
                   distanceKm === km
@@ -285,6 +291,7 @@ export default function EwayBillValidityCalculator() {
                 <div className="hw-well grid grid-cols-1 gap-1.5 rounded-2xl p-1.5 sm:grid-cols-2">
                   <button
                     type="button"
+                    aria-pressed={cargoType === "normal"}
                     onClick={() => setCargoType("normal")}
                     className={`min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
                       cargoType === "normal"
@@ -296,6 +303,7 @@ export default function EwayBillValidityCalculator() {
                   </button>
                   <button
                     type="button"
+                    aria-pressed={cargoType === "odc"}
                     onClick={() => setCargoType("odc")}
                     className={`min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
                       cargoType === "odc"
@@ -315,6 +323,7 @@ export default function EwayBillValidityCalculator() {
                 <ToolNumberInput
                   min={1}
                   max={4000}
+                  integer
                   emptyFallback={1}
                   className="h-11 tabular-nums"
                   value={distanceKm}
@@ -418,7 +427,14 @@ export default function EwayBillValidityCalculator() {
                 </span>
               </div>
               <div className="relative">
-                <div className="hw-well h-3.5 w-full overflow-hidden rounded-full p-0.5">
+                <div
+                  role="progressbar"
+                  aria-label="Expected transit hours versus e-Way Bill validity"
+                  aria-valuenow={Math.round(transitPct)}
+                  aria-valuemin={0}
+                  aria-valuemax={120}
+                  className="hw-well h-3.5 w-full overflow-hidden rounded-full p-0.5"
+                >
                   <div
                     className={`h-full rounded-full transition-all ${
                       result.delayRisk
@@ -455,6 +471,10 @@ export default function EwayBillValidityCalculator() {
                   <strong className="mt-0.5 block text-slate-100">{result.extensionEndFormatted}</strong>
                 </div>
               </div>
+              <p className="text-[11px] text-slate-300">
+                360-day GSTN cumulative extension ceiling:{" "}
+                <strong className="text-slate-100">{result.max360ExtensionFormatted}</strong>
+              </p>
               <div className="flex flex-wrap gap-2">
                 <a
                   href={googleCalUrl}

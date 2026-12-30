@@ -43,6 +43,9 @@ type DieselState = {
   payloadMt: number;
   ioclCity: string;
   reviewCycle: string;
+  allowNegativeAdjustment: boolean;
+  capPct: number;
+  floorPct: number;
 };
 
 const INITIAL_DIESEL_STATE: DieselState = {
@@ -61,6 +64,9 @@ const INITIAL_DIESEL_STATE: DieselState = {
   payloadMt: 16,
   ioclCity: ioclCities[0],
   reviewCycle: "1st and 16th of every month",
+  allowNegativeAdjustment: true,
+  capPct: 0,
+  floorPct: 0,
 };
 
 export default function DieselEscalationCalculator() {
@@ -84,6 +90,9 @@ export default function DieselEscalationCalculator() {
     payloadMt,
     ioclCity,
     reviewCycle,
+    allowNegativeAdjustment = true,
+    capPct = 0,
+    floorPct = 0,
   } = state;
   const setMethod = (v: "weightage" | "kmpl") => setState((p) => ({ ...p, method: v }));
   const setRateUnit = (v: "trip" | "km" | "mt") => setState((p) => ({ ...p, rateUnit: v }));
@@ -101,6 +110,10 @@ export default function DieselEscalationCalculator() {
   const setPayloadMt = (v: number) => setState((p) => ({ ...p, payloadMt: v }));
   const setIoclCity = (v: string) => setState((p) => ({ ...p, ioclCity: v }));
   const setReviewCycle = (v: string) => setState((p) => ({ ...p, reviewCycle: v }));
+  const setAllowNegativeAdjustment = (v: boolean) =>
+    setState((p) => ({ ...p, allowNegativeAdjustment: v }));
+  const setCapPct = (v: number) => setState((p) => ({ ...p, capPct: v }));
+  const setFloorPct = (v: number) => setState((p) => ({ ...p, floorPct: v }));
   const [copied, setCopied] = useState(false);
 
   const result = useMemo(
@@ -121,6 +134,9 @@ export default function DieselEscalationCalculator() {
         payloadMt,
         ioclCity,
         reviewCycle,
+        allowNegativeAdjustment,
+        capPct: capPct > 0 ? capPct : undefined,
+        floorPct: floorPct > 0 ? -floorPct : undefined,
       }),
     [
       method,
@@ -138,6 +154,9 @@ export default function DieselEscalationCalculator() {
       payloadMt,
       ioclCity,
       reviewCycle,
+      allowNegativeAdjustment,
+      capPct,
+      floorPct,
     ],
   );
 
@@ -246,6 +265,7 @@ export default function DieselEscalationCalculator() {
           <div className="hw-well inline-flex flex-wrap gap-1.5 rounded-2xl p-1.5">
             <button
               type="button"
+              aria-pressed={method === "weightage"}
               onClick={() => setMethod("weightage")}
               className={`min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${
                 method === "weightage" ? "hw-key-tone-rose text-white" : "text-slate-300 hover:text-white"
@@ -255,6 +275,7 @@ export default function DieselEscalationCalculator() {
             </button>
             <button
               type="button"
+              aria-pressed={method === "kmpl"}
               onClick={() => setMethod("kmpl")}
               className={`min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${
                 method === "kmpl" ? "hw-key-tone-rose text-white" : "text-slate-300 hover:text-white"
@@ -332,6 +353,11 @@ export default function DieselEscalationCalculator() {
                   value={baseDiesel}
                   onValueChange={setBaseDiesel}
                 />
+                {baseDiesel <= 0 && (
+                  <span className="mt-1 block text-[11px] font-semibold text-rose-300">
+                    Enter a Base Diesel Price above ₹0/L to compute escalation.
+                  </span>
+                )}
               </label>
               <label className="block">
                 <span className="mb-1.5 block text-xs font-semibold text-slate-200">
@@ -352,7 +378,7 @@ export default function DieselEscalationCalculator() {
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {quickPumpDeltas.map((d) => {
-                    const nextPrice = Math.max(40, Number((baseDiesel + d).toFixed(2)));
+                    const nextPrice = Math.max(0.01, Number((baseDiesel + d).toFixed(2)));
                     const isPositive = d > 0;
                     return (
                       <button
@@ -466,6 +492,7 @@ export default function DieselEscalationCalculator() {
                   <div className="hw-well inline-flex shrink-0 gap-1 rounded-xl p-1">
                     <button
                       type="button"
+                      aria-pressed={deadbandMode === "inr"}
                       onClick={() => setDeadbandMode("inr")}
                       className={`rounded-lg px-2 py-1 text-[11px] font-bold transition-all ${
                         deadbandMode === "inr" ? "hw-key-tone-rose text-white" : "text-slate-300 hover:text-white"
@@ -475,6 +502,7 @@ export default function DieselEscalationCalculator() {
                     </button>
                     <button
                       type="button"
+                      aria-pressed={deadbandMode === "pct"}
                       onClick={() => setDeadbandMode("pct")}
                       className={`rounded-lg px-2 py-1 text-[11px] font-bold transition-all ${
                         deadbandMode === "pct" ? "hw-key-tone-rose text-white" : "text-slate-300 hover:text-white"
@@ -524,6 +552,58 @@ export default function DieselEscalationCalculator() {
                   <option>1st of every month</option>
                   <option>1st of every quarter</option>
                 </select>
+              </label>
+
+              <div className="sm:col-span-2">
+                <p className="mb-1.5 text-xs font-semibold text-slate-200">Clause Direction</p>
+                <div className="hw-well grid grid-cols-2 gap-1.5 rounded-xl p-1">
+                  <button
+                    type="button"
+                    aria-pressed={allowNegativeAdjustment}
+                    onClick={() => setAllowNegativeAdjustment(true)}
+                    className={`min-h-[36px] rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+                      allowNegativeAdjustment ? "hw-key-tone-rose text-white" : "text-slate-300 hover:text-white"
+                    }`}
+                  >
+                    Two-Way (Up &amp; Down)
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={!allowNegativeAdjustment}
+                    onClick={() => setAllowNegativeAdjustment(false)}
+                    className={`min-h-[36px] rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+                      !allowNegativeAdjustment ? "hw-key-tone-rose text-white" : "text-slate-300 hover:text-white"
+                    }`}
+                  >
+                    Upward Only (No De-Escalation)
+                  </button>
+                </div>
+              </div>
+
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">
+                  Max Upside Cap % (0 = None)
+                </span>
+                <ToolNumberInput
+                  min={0}
+                  max={100}
+                  className="tabular-nums"
+                  value={capPct}
+                  onValueChange={setCapPct}
+                />
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-semibold text-slate-200">
+                  Max Downside Floor % (0 = None)
+                </span>
+                <ToolNumberInput
+                  min={0}
+                  max={100}
+                  disabled={!allowNegativeAdjustment}
+                  className="tabular-nums"
+                  value={floorPct}
+                  onValueChange={setFloorPct}
+                />
               </label>
             </div>
           </div>
@@ -648,8 +728,17 @@ export default function DieselEscalationCalculator() {
                 {result.sensitivitySteps.map((row) => (
                   <tr
                     key={row.step}
+                    tabIndex={0}
+                    role="button"
+                    aria-label={`Apply pump price ₹${row.dieselPrice.toFixed(2)} per litre`}
                     onClick={() => setCurrentDiesel(Number(row.dieselPrice.toFixed(2)))}
-                    className={`cursor-pointer transition-colors ${
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setCurrentDiesel(Number(row.dieselPrice.toFixed(2)));
+                      }
+                    }}
+                    className={`cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rose-400 ${
                       row.step === 0
                         ? "bg-white/[0.08] font-semibold"
                         : "hover:bg-white/[0.04]"

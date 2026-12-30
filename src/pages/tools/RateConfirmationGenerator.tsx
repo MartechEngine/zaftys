@@ -38,6 +38,10 @@ type RateConState = {
   equipment: string;
   commodity: string;
   weightText: string;
+  billableMiles: string;
+  reeferTempMode: string;
+  driverNamePhone: string;
+  tractorTrailerNo: string;
   pickupLocation: string;
   pickupWindow: string;
   deliveryLocation: string;
@@ -67,6 +71,10 @@ const INITIAL_STATE: RateConState = {
   equipment: "53ft Dry Van (Air Ride)",
   commodity: "Palletized Industrial Packaging",
   weightText: "38,500 lbs (24 GMA Pallets)",
+  billableMiles: "785 mi",
+  reeferTempMode: "",
+  driverNamePhone: "",
+  tractorTrailerNo: "",
   pickupLocation: "Dallas, TX 75247 (Dock 14)",
   pickupWindow: "2026-12-14T08:00",
   deliveryLocation: "Atlanta, GA 30336 (Receiving Gate B)",
@@ -96,6 +104,10 @@ const BLANK_STATE: RateConState = {
   equipment: "",
   commodity: "",
   weightText: "",
+  billableMiles: "",
+  reeferTempMode: "",
+  driverNamePhone: "",
+  tractorTrailerNo: "",
   pickupLocation: "",
   pickupWindow: "",
   deliveryLocation: "",
@@ -166,6 +178,12 @@ export default function RateConfirmationGenerator() {
       pickupLocation: shared.pickupLocation ?? prev.pickupLocation,
       deliveryLocation: shared.deliveryLocation ?? prev.deliveryLocation,
       equipment: shared.equipment ?? prev.equipment,
+      billableMiles:
+        typeof shared.loadedMiles === "number" && shared.loadedMiles > 0
+          ? shared.unitSystem === "metric"
+            ? `${Math.round(shared.loadedMiles * 1.60934)} km`
+            : `${Math.round(shared.loadedMiles)} mi`
+          : prev.billableMiles,
       linehaul: typeof shared.linehaul === "number" ? shared.linehaul : prev.linehaul,
       fuelSurcharge:
         typeof shared.fuelSurcharge === "number" ? shared.fuelSurcharge : prev.fuelSurcharge,
@@ -211,6 +229,7 @@ export default function RateConfirmationGenerator() {
       badge: "ZAFTYS Rate Confirmation Template",
       timezone: "UTC",
       footerUrl: "zaftys.com/free-tools",
+      currencyNote: true,
       sections: [
         {
           heading: "Parties & Authority",
@@ -228,6 +247,8 @@ export default function RateConfirmationGenerator() {
             ["Delivery Location & Window", `${state.deliveryLocation || "-"} · ${fmtDt(state.deliveryWindow)}`],
             ["Equipment", state.equipment || "-"],
             ["Commodity & Weight", `${state.commodity || "-"} (${state.weightText || "-"})`],
+            ...(state.billableMiles?.trim() ? [["Billable Distance", state.billableMiles.trim()] as [string, string]] : []),
+            ...(state.reeferTempMode?.trim() ? [["Reefer Temp / Mode", state.reeferTempMode.trim()] as [string, string]] : []),
           ],
         },
         {
@@ -253,8 +274,8 @@ export default function RateConfirmationGenerator() {
         {
           heading: "Driver Assignment & Signatures",
           rows: [
-            ["Driver Name & Mobile", "____________________________________________"],
-            ["Tractor / Trailer #", "____________________________________________"],
+            ["Driver Name & Mobile", state.driverNamePhone?.trim() || "____________________________________________"],
+            ["Tractor / Trailer #", state.tractorTrailerNo?.trim() || "____________________________________________"],
             ["Broker Authorized Signature & Date", "____________________________________________"],
             ["Carrier Authorized Signature & Date", "____________________________________________"],
           ],
@@ -490,6 +511,42 @@ export default function RateConfirmationGenerator() {
                   className="mt-1"
                   value={state.weightText}
                   onChange={(e) => setState((p) => ({ ...p, weightText: e.target.value }))}
+                />
+              </label>
+              <label className="block text-xs font-semibold text-slate-300">
+                Billable Distance (Optional)
+                <Input
+                  className="mt-1"
+                  placeholder="e.g., 785 mi"
+                  value={state.billableMiles ?? ""}
+                  onChange={(e) => setState((p) => ({ ...p, billableMiles: e.target.value }))}
+                />
+              </label>
+              <label className="block text-xs font-semibold text-slate-300">
+                Reefer Temp / Mode (Optional)
+                <Input
+                  className="mt-1"
+                  placeholder="e.g., 34F Continuous"
+                  value={state.reeferTempMode ?? ""}
+                  onChange={(e) => setState((p) => ({ ...p, reeferTempMode: e.target.value }))}
+                />
+              </label>
+              <label className="block text-xs font-semibold text-slate-300">
+                Driver Name &amp; Phone (Optional)
+                <Input
+                  className="mt-1"
+                  placeholder="Leave blank for signature line"
+                  value={state.driverNamePhone ?? ""}
+                  onChange={(e) => setState((p) => ({ ...p, driverNamePhone: e.target.value }))}
+                />
+              </label>
+              <label className="block text-xs font-semibold text-slate-300">
+                Tractor / Trailer # (Optional)
+                <Input
+                  className="mt-1"
+                  placeholder="e.g., TRK-402 / TRL-881"
+                  value={state.tractorTrailerNo ?? ""}
+                  onChange={(e) => setState((p) => ({ ...p, tractorTrailerNo: e.target.value }))}
                 />
               </label>
             </div>

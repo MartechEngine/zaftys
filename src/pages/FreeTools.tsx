@@ -63,7 +63,7 @@ const meta: Record<string, { jurisdiction: Jurisdiction; categories: readonly Ca
   "detention-layover-calculator": { jurisdiction: "Global", categories: [GL, "Cost Calculators"] },
   "fuel-surcharge-calculator": { jurisdiction: "Global", categories: [GL, "Cost Calculators"] },
   "rate-confirmation-generator": { jurisdiction: "US", categories: [GL, "Shipping Documents"] },
-  "broker-carrier-verification": { jurisdiction: "US", categories: [GL, "Compliance"] },
+  "broker-carrier-verification": { jurisdiction: "Global", categories: [GL, "Compliance"] },
   "pod-invoice-checklist": { jurisdiction: "Global", categories: [GL, "Shipping Documents", "Compliance"] },
   "dispatch-fee-calculator": { jurisdiction: "US", categories: [GL, "Cost Calculators"] },
   "driver-pay-settlement-calculator": { jurisdiction: "Global", categories: [GL, "Cost Calculators"] },

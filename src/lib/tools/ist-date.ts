@@ -33,6 +33,7 @@ export function getIstTimeHm(date: Date = new Date()): string {
 export function isValidCalendarDateIso(dateIso: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dateIso)) return false;
   const [y, m, d] = dateIso.split("-").map(Number);
+  if (y < 1970 || y > 2100) return false;
   const check = new Date(Date.UTC(y, m - 1, d));
   return (
     check.getUTCFullYear() === y &&

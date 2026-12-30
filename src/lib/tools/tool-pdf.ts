@@ -13,9 +13,19 @@ export type ToolPdfPayload = {
   timezone?: "IST" | "UTC";
   notesHeading?: string;
   footerUrl?: string;
+  currencyNote?: boolean;
   sections: readonly ToolPdfSection[];
   notes?: readonly string[];
 };
+
+export function sanitizePdfFilename(raw: string, fallback = "zaftys-summary"): string {
+  return (
+    (raw || fallback)
+      .replace(/\.pdf$/i, "")
+      .replace(/[^a-zA-Z0-9._-]+/g, "-")
+      .replace(/^-+|-+$/g, "") || fallback
+  );
+}
 
 /**
  * Formats signed currency cleanly as `-$50.00` or `-₹1,111` (never `$-50` or `₹-1,111`).
@@ -46,25 +56,31 @@ export function hasUnsupportedPdfChars(input: string): boolean {
   const normalized = input
     .replace(/₹\/([A-Za-z]+)/g, "Rs./$1")
     .replace(/₹\s?/g, "Rs. ")
+    .replace(/€\/([A-Za-z]+)/g, "EUR/$1")
+    .replace(/€\s?/g, "EUR ")
     .replace(/[\u202F\u00A0]/g, " ")
-    .replace(/[\u0394\u2212\u2192\u2014\u2013\u2022\u2265\u2264\u2018\u2019\u201C\u201D]/g, "");
-  return /[^\r\n\x20-\x7E\xA0-\xFF\u20AC]/.test(normalized);
+    .replace(/[\u0394\u2212\u2192\u2194\u2248\u2014\u2013\u2022\u2265\u2264\u2018\u2019\u201C\u201D]/g, "");
+  return /[^\r\n\x20-\x7E\xA0-\xFF]/.test(normalized);
 }
 
 /**
- * jsPDF built-in Helvetica uses WinAnsiEncoding and garbles Unicode symbols like ₹, −, →, Δ, \u202F.
+ * jsPDF built-in Helvetica uses WinAnsiEncoding and garbles Unicode symbols like ₹, €, −, →, Δ, \u202F.
  * Sanitizes common operational symbols, preserves line breaks (`\n`), and strips unsupported
- * non-Latin codepoints so jsPDF never falls back to broken UTF-16BE mojibake.
+ * non-Latin codepoints so jsPDF never falls back to broken UTF-16BE mojibake or `¬` for Euro.
  */
 export function sanitizePdfText(input: string): string {
   return (input ?? "")
     .replace(/\r\n?/g, "\n")
     .replace(/₹\/([A-Za-z]+)/g, "Rs./$1")
     .replace(/₹\s?/g, "Rs. ")
+    .replace(/€\/([A-Za-z]+)/g, "EUR/$1")
+    .replace(/€\s?/g, "EUR ")
     .replace(/[\u202F\u00A0]/g, " ")
     .replace(/\u0394/g, "Delta ")
     .replace(/\u2212/g, "-")
+    .replace(/\u2194/g, "<->")
     .replace(/\u2192/g, "->")
+    .replace(/\u2248/g, "~")
     .replace(/\u2014/g, "--")
     .replace(/\u2013/g, "-")
     .replace(/\u2022/g, "*")
@@ -72,8 +88,8 @@ export function sanitizePdfText(input: string): string {
     .replace(/\u2264/g, "<=")
     .replace(/[\u2018\u2019]/g, "'")
     .replace(/[\u201C\u201D]/g, '"')
-    // Keep newlines, printable ASCII, WinAnsi Latin-1 supplement (U+00A0-U+00FF), and Euro (U+20AC)
-    .replace(/[^\n\x20-\x7E\xA0-\xFF\u20AC]/g, "");
+    // Keep newlines, printable ASCII, and WinAnsi Latin-1 supplement (U+00A0-U+00FF)
+    .replace(/[^\n\x20-\x7E\xA0-\xFF]/g, "");
 }
 
 /**
@@ -186,7 +202,14 @@ export async function downloadToolSummaryPdf(payload: ToolPdfPayload): Promise<v
     y += 4;
   }
 
-  if (payload.notes && payload.notes.length > 0) {
+  const allNotes = [
+    ...(payload.notes ?? []),
+    ...(payload.currencyNote
+      ? ["Currency display symbol only (no live FX rate conversion applied)."]
+      : []),
+  ];
+
+  if (allNotes.length > 0) {
     ensureSpace(18);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(9);
@@ -196,7 +219,7 @@ export async function downloadToolSummaryPdf(payload: ToolPdfPayload): Promise<v
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8.2);
     doc.setTextColor(71, 85, 105);
-    for (const note of payload.notes) {
+    for (const note of allNotes) {
       const lines = doc.splitTextToSize(`* ${sanitizePdfText(note)}`, contentWidth);
       ensureSpace(lines.length * 4 + 2);
       doc.text(lines, margin, y);
@@ -219,9 +242,6 @@ export async function downloadToolSummaryPdf(payload: ToolPdfPayload): Promise<v
     doc.text(`Page ${p} of ${totalPages}`, pageWidth - margin, 288, { align: "right" });
   }
 
-  const baseFile = (payload.filename || "zaftys-summary.pdf")
-    .replace(/\.pdf$/i, "")
-    .replace(/[^a-zA-Z0-9._-]+/g, "-")
-    .replace(/^-+|-+$/g, "") || "zaftys-summary";
+  const baseFile = sanitizePdfFilename(payload.filename || "zaftys-summary.pdf", "zaftys-summary");
   doc.save(`${baseFile}.pdf`);
 }

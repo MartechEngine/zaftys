@@ -52,8 +52,22 @@ const PALLETS: readonly PalletSpec[] = [
 
 const CM_PER_IN = 2.54;
 const KG_PER_LB = 0.45359237;
+const HIGHWAY_DRAYAGE_CAP_KG = 19958; // ~44,000 lbs US 80k-GVW standard chassis limit
 const round1 = (n: number) => Math.round(n * 10) / 10;
 const round2 = (n: number) => Math.round(n * 100) / 100;
+
+function cmToDisplay(cm: number, unit: GlobalUnitSystem): number {
+  return unit === "metric" ? cm : cm / CM_PER_IN;
+}
+function displayToCm(val: number, unit: GlobalUnitSystem): number {
+  return unit === "metric" ? val : val * CM_PER_IN;
+}
+function kgToDisplay(kg: number, unit: GlobalUnitSystem): number {
+  return unit === "metric" ? kg : kg / KG_PER_LB;
+}
+function displayToKg(val: number, unit: GlobalUnitSystem): number {
+  return unit === "metric" ? val : val * KG_PER_LB;
+}
 
 function best2DGrid(areaL: number, areaW: number, itemL: number, itemW: number, allowRotate: boolean) {
   if (itemL <= 0 || itemW <= 0) return { count: 0, cols: 0, rows: 0, rotated: false };
@@ -101,7 +115,7 @@ const INITIAL_CONTAINER_STATE: ContainerLoadState = {
 
 const ContainerPalletLoadCalculator = () => {
   const [state, setState, clearState] = useToolStorage<ContainerLoadState>(
-    "zaftys_global_container_load_v1",
+    "zaftys_global_container_load_v2",
     INITIAL_CONTAINER_STATE,
   );
   const {
@@ -120,52 +134,49 @@ const ContainerPalletLoadCalculator = () => {
 
   const setContainerId = (v: string) => setState((p) => ({ ...p, containerId: v }));
   const setPalletId = (v: string) => setState((p) => ({ ...p, palletId: v }));
-  const setBoxL = (v: number) => setState((p) => ({ ...p, boxL: v }));
-  const setBoxW = (v: number) => setState((p) => ({ ...p, boxW: v }));
-  const setBoxH = (v: number) => setState((p) => ({ ...p, boxH: v }));
-  const setBoxWt = (v: number) => setState((p) => ({ ...p, boxWt: v }));
+  const setBoxL = (v: number) => setState((p) => ({ ...p, boxL: displayToCm(v, p.unitSystem) }));
+  const setBoxW = (v: number) => setState((p) => ({ ...p, boxW: displayToCm(v, p.unitSystem) }));
+  const setBoxH = (v: number) => setState((p) => ({ ...p, boxH: displayToCm(v, p.unitSystem) }));
+  const setBoxWt = (v: number) => setState((p) => ({ ...p, boxWt: displayToKg(v, p.unitSystem) }));
   const setBoxQty = (v: number) => setState((p) => ({ ...p, boxQty: v }));
-  const setMaxPalletHeight = (v: number) => setState((p) => ({ ...p, maxPalletHeight: v }));
+  const setMaxPalletHeight = (v: number) =>
+    setState((p) => ({ ...p, maxPalletHeight: displayToCm(v, p.unitSystem) }));
   const setAllowRotate = (v: boolean) => setState((p) => ({ ...p, allowRotate: v }));
   const setDoubleStack = (v: boolean) => setState((p) => ({ ...p, doubleStack: v }));
 
+  // Stored dimensions & weight stay canonical in cm & kg — toggling units causes zero rounding drift!
   const handleUnitChange = (next: GlobalUnitSystem) => {
     if (next === unitSystem) return;
-    const lenFactor = next === "imperial" ? 1 / CM_PER_IN : CM_PER_IN;
-    const wtFactor = next === "imperial" ? 1 / KG_PER_LB : KG_PER_LB;
-    setState((p) => ({
-      ...p,
-      boxL: round2(p.boxL * lenFactor),
-      boxW: round2(p.boxW * lenFactor),
-      boxH: round2(p.boxH * lenFactor),
-      maxPalletHeight: round1(p.maxPalletHeight * lenFactor),
-      boxWt: round2(p.boxWt * wtFactor),
-      unitSystem: next,
-    }));
+    setState((p) => ({ ...p, unitSystem: next }));
   };
 
   const container = CONTAINERS.find((c) => c.id === containerId) ?? CONTAINERS[2];
   const pallet = PALLETS.find((p) => p.id === palletId) ?? PALLETS[0];
 
   const calc = useMemo(() => {
-    const lCm = Math.max(0.1, unitSystem === "metric" ? boxL : boxL * CM_PER_IN);
-    const wCm = Math.max(0.1, unitSystem === "metric" ? boxW : boxW * CM_PER_IN);
-    const hCm = Math.max(0.1, unitSystem === "metric" ? boxH : boxH * CM_PER_IN);
-    const wtKg = Math.max(0, unitSystem === "metric" ? boxWt : boxWt * KG_PER_LB);
-    const maxPalHCm = Math.max(20, unitSystem === "metric" ? maxPalletHeight : maxPalletHeight * CM_PER_IN);
+    const lCm = Math.max(0.1, boxL);
+    const wCm = Math.max(0.1, boxW);
+    const hCm = Math.max(0.1, boxH);
+    const wtKg = Math.max(0, boxWt);
+    const maxPalHCm = Math.max(20, maxPalletHeight);
     const qty = Math.max(1, Math.floor(boxQty || 1));
 
     const isFloorLoaded = pallet.id === "floor";
 
     if (isFloorLoaded) {
       const floorGrid = best2DGrid(container.lengthCm, container.widthCm, lCm, wCm, allowRotate);
-      const layers = Math.max(0, Math.floor(container.heightCm / hCm));
+      const doorExceeds =
+        hCm > container.doorHeightCm + 0.01 ||
+        Math.min(lCm, wCm) > container.doorWidthCm + 0.01;
+      const layers = doorExceeds ? 0 : Math.max(0, Math.floor(container.heightCm / hCm));
       const maxBoxes = floorGrid.count * layers;
       const loadedBoxes = Math.min(qty, maxBoxes);
       const totalBoxCbm = (lCm * wCm * hCm * loadedBoxes) / 1_000_000;
       const totalWtKg = loadedBoxes * wtKg;
       const volPct = (totalBoxCbm / container.maxCbm) * 100;
       const wtPct = (totalWtKg / container.maxPayloadKg) * 100;
+      const highwayDrayageWarning =
+        container.id !== "53dv" && totalWtKg > HIGHWAY_DRAYAGE_CAP_KG && totalWtKg <= container.maxPayloadKg;
 
       return {
         isFloorLoaded: true,
@@ -186,6 +197,8 @@ const ContainerPalletLoadCalculator = () => {
         volPct,
         wtPct,
         overweight: totalWtKg > container.maxPayloadKg,
+        highwayDrayageWarning,
+        doorExceeds,
         palletHeightCm: 0,
       };
     }
@@ -229,6 +242,8 @@ const ContainerPalletLoadCalculator = () => {
     const totalWtKg = loadedBoxes * wtKg + palletsUsed * pallet.tareKg;
     const volPct = (totalBoxCbm / container.maxCbm) * 100;
     const wtPct = (totalWtKg / container.maxPayloadKg) * 100;
+    const highwayDrayageWarning =
+      container.id !== "53dv" && totalWtKg > HIGHWAY_DRAYAGE_CAP_KG && totalWtKg <= container.maxPayloadKg;
 
     return {
       isFloorLoaded: false,
@@ -236,8 +251,8 @@ const ContainerPalletLoadCalculator = () => {
       layersPerUnit: layersPerPallet,
       boxesPerPallet,
       floorUnits: standardFloorPallets,
-      gridCols: cGrid.cols,
-      gridRows: cGrid.rows,
+      gridCols: Math.max(2, Math.ceil(standardFloorPallets / 2)),
+      gridRows: 2,
       stackTiers,
       maxUnits: maxPallets,
       unitsNeeded: palletsUsed,
@@ -249,9 +264,11 @@ const ContainerPalletLoadCalculator = () => {
       volPct,
       wtPct,
       overweight: totalWtKg > container.maxPayloadKg,
+      highwayDrayageWarning,
+      doorExceeds: false,
       palletHeightCm: actualPalletHeightCm,
     };
-  }, [container, pallet, unitSystem, boxL, boxW, boxH, boxWt, boxQty, maxPalletHeight, allowRotate, doubleStack]);
+  }, [container, pallet, boxL, boxW, boxH, boxWt, boxQty, maxPalletHeight, allowRotate, doubleStack]);
 
   const handleReset = () => {
     clearState();
@@ -284,7 +301,7 @@ const ContainerPalletLoadCalculator = () => {
           rows: [
             ["Container", `${container.name} (${container.lengthCm}×${container.widthCm}×${container.heightCm} cm)`],
             ["Pallet Standard", pallet.name],
-            ["Carton Size", `${boxL}×${boxW}×${boxH} ${unitSystem === "metric" ? "cm" : "in"} (${boxWt} ${unitSystem === "metric" ? "kg" : "lbs"})`],
+            ["Carton Size", `${round2(cmToDisplay(boxL, unitSystem))}×${round2(cmToDisplay(boxW, unitSystem))}×${round2(cmToDisplay(boxH, unitSystem))} ${unitSystem === "metric" ? "cm" : "in"} (${round2(kgToDisplay(boxWt, unitSystem))} ${unitSystem === "metric" ? "kg" : "lbs"})`],
             ["Cartons Loaded", `${calc.loadedBoxes} of ${Math.max(1, boxQty)} requested (Max: ${calc.maxBoxes})`],
             ...(calc.isFloorLoaded ? [] : [["Pallets Used", `${calc.unitsNeeded} of ${calc.maxUnits} max (${calc.boxesPerPallet} cartons/pallet)`] as [string, string]]),
             ["Volume Utilization", `${round2(calc.totalBoxCbm)} CBM (${round1(calc.volPct)}%)`],
@@ -356,6 +373,7 @@ const ContainerPalletLoadCalculator = () => {
                 <button
                   key={c.id}
                   type="button"
+                  aria-pressed={containerId === c.id}
                   onClick={() => setContainerId(c.id)}
                   className={`rounded-xl border px-3 py-2 text-left text-xs transition-all ${
                     containerId === c.id
@@ -379,6 +397,7 @@ const ContainerPalletLoadCalculator = () => {
                 <button
                   key={p.id}
                   type="button"
+                  aria-pressed={palletId === p.id}
                   onClick={() => setPalletId(p.id)}
                   className={`rounded-xl border px-3 py-2 text-left text-xs transition-all ${
                     palletId === p.id
@@ -399,25 +418,25 @@ const ContainerPalletLoadCalculator = () => {
             <span className="mb-1 block text-[10px] uppercase text-slate-400">
               Box L ({unitSystem === "metric" ? "cm" : "in"})
             </span>
-            <ToolNumberInput min={0.1} value={boxL} onValueChange={setBoxL} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+            <ToolNumberInput min={0.1} value={round2(cmToDisplay(boxL, unitSystem))} onValueChange={setBoxL} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
           </label>
           <label className="block">
             <span className="mb-1 block text-[10px] uppercase text-slate-400">
               Box W ({unitSystem === "metric" ? "cm" : "in"})
             </span>
-            <ToolNumberInput min={0.1} value={boxW} onValueChange={setBoxW} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+            <ToolNumberInput min={0.1} value={round2(cmToDisplay(boxW, unitSystem))} onValueChange={setBoxW} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
           </label>
           <label className="block">
             <span className="mb-1 block text-[10px] uppercase text-slate-400">
               Box H ({unitSystem === "metric" ? "cm" : "in"})
             </span>
-            <ToolNumberInput min={0.1} value={boxH} onValueChange={setBoxH} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+            <ToolNumberInput min={0.1} value={round2(cmToDisplay(boxH, unitSystem))} onValueChange={setBoxH} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
           </label>
           <label className="block">
             <span className="mb-1 block text-[10px] uppercase text-slate-400">
               Wt ({unitSystem === "metric" ? "kg" : "lbs"})
             </span>
-            <ToolNumberInput min={0} value={boxWt} onValueChange={setBoxWt} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+            <ToolNumberInput min={0} value={round2(kgToDisplay(boxWt, unitSystem))} onValueChange={setBoxWt} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
           </label>
           <label className="block">
             <span className="mb-1 block text-[10px] uppercase text-slate-400">Qty (Cartons)</span>
@@ -427,7 +446,7 @@ const ContainerPalletLoadCalculator = () => {
             <span className="mb-1 block text-[10px] uppercase text-slate-400">
               Max Pallet H ({unitSystem === "metric" ? "cm" : "in"})
             </span>
-            <ToolNumberInput min={8} disabled={calc.isFloorLoaded} value={maxPalletHeight} onValueChange={setMaxPalletHeight} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white disabled:opacity-40" />
+            <ToolNumberInput min={8} disabled={calc.isFloorLoaded} value={round1(cmToDisplay(maxPalletHeight, unitSystem))} onValueChange={setMaxPalletHeight} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white disabled:opacity-40" />
           </label>
           <div className="col-span-2 flex flex-wrap items-center gap-4 pt-1 sm:col-span-6">
             <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-300">
@@ -471,6 +490,16 @@ const ContainerPalletLoadCalculator = () => {
               <div className="text-xs text-slate-400">{Math.round(calc.totalWtKg).toLocaleString()} / {container.maxPayloadKg.toLocaleString()} kg</div>
             </div>
           </div>
+          {calc.doorExceeds ? (
+            <div className="rounded-lg border border-red-400/50 bg-red-500/15 px-3.5 py-2.5 text-xs font-semibold text-red-200">
+              DOOR CLEARANCE EXCEEDED: Crate dimensions exceed the {container.name} rear door aperture ({container.doorWidthCm} × {container.doorHeightCm} cm).
+            </div>
+          ) : null}
+          {calc.highwayDrayageWarning ? (
+            <div className="rounded-lg border border-amber-400/40 bg-amber-500/15 px-3.5 py-2.5 text-xs font-semibold text-amber-200">
+              HIGHWAY DRAYAGE NOTE: Load ({Math.round(calc.totalWtKg).toLocaleString()} kg) is legal inside the ocean container CSC plate, but exceeds ~19,958 kg (44,000 lbs) standard 80k-GVW road axle limits - confirm tri-axle chassis / overweight drayage permit.
+            </div>
+          ) : null}
           {calc.overweight ? (
             <div className="rounded-lg border border-red-400/50 bg-red-500/15 px-3.5 py-2.5 text-xs font-semibold text-red-200">
               OVERWEIGHT: Gross load ({Math.round(calc.totalWtKg).toLocaleString()} kg) exceeds {container.name} max payload ({container.maxPayloadKg.toLocaleString()} kg). Reduce cartons or split across containers.
@@ -486,7 +515,10 @@ const ContainerPalletLoadCalculator = () => {
           <div className="rounded-lg border border-white/10 bg-slate-900/80 p-3">
             <div className="mb-2 flex items-center justify-between text-[11px] text-slate-400">
               <span>Top-Down Floor Layout ({container.name}, {container.lengthCm}×{container.widthCm} cm)</span>
-              <span>{calc.floorUnits} floor positions</span>
+              <span>
+                {calc.floorUnits} floor positions
+                {calc.floorUnits > 36 ? ` (showing 36 of ${calc.floorUnits})` : ""}
+              </span>
             </div>
             <div className="grid gap-1 rounded border border-sky-400/30 bg-slate-950 p-2" style={{ gridTemplateColumns: `repeat(${Math.max(1, Math.min(16, calc.gridCols || 6))}, minmax(0, 1fr))` }}>
               {Array.from({ length: Math.min(36, Math.max(1, calc.floorUnits)) }).map((_, idx) => {

@@ -64,7 +64,7 @@ export const indianTrucksMasterList: readonly TruckMasterEntry[] = [
     tareMaxMt: 1.3,
     bodySummary: "8-9 ft Pickup",
     morthConfigId: "scv-4w",
-    freightPresetId: "14ft",
+    freightPresetId: "pickup-4w",
   },
   {
     id: "mahindra-bolero-maxx",
@@ -80,7 +80,7 @@ export const indianTrucksMasterList: readonly TruckMasterEntry[] = [
     tareMaxMt: 1.7,
     bodySummary: "9-10 ft Pickup",
     morthConfigId: "scv-4w",
-    freightPresetId: "14ft",
+    freightPresetId: "pickup-4w",
   },
   {
     id: "eicher-pro-2095xp",
@@ -679,7 +679,7 @@ export const indianTrucksMasterList: readonly TruckMasterEntry[] = [
     tareMinMt: 14.5,
     tareMaxMt: 16.0,
     bodySummary: "Electric Prime Mover (Verify RC)",
-    morthConfigId: "tr-6a",
+    morthConfigId: "tr-5a",
     freightPresetId: "40ft",
   },
   {

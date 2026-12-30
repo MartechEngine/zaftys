@@ -100,6 +100,8 @@ export default function WeeklyDispatchPlanner() {
   );
 
   const pctOverflow = state.driverPayPct + state.dispatchFactoringPct > 100;
+  const soloHosThreshold = state.unitSystem === "metric" ? 5800 : 3600;
+  const exceedsSoloHos = calc.totalMiles > soloHosThreshold;
 
   const updateLoad = (id: string, patch: Partial<WeeklyLoadItem>) => {
     setState((prev) => ({
@@ -109,6 +111,7 @@ export default function WeeklyDispatchPlanner() {
   };
 
   const addLoad = () => {
+    const isMetric = state.unitSystem === "metric";
     setState((prev) => ({
       ...prev,
       loads: [
@@ -116,10 +119,10 @@ export default function WeeklyDispatchPlanner() {
         {
           id: `l-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
           day: "Extra Load",
-          lane: "Origin → Destination",
+          lane: "Origin -> Destination",
           revenue: 1200,
-          loadedMiles: 400,
-          deadheadMiles: 30,
+          loadedMiles: isMetric ? 645 : 400,
+          deadheadMiles: isMetric ? 50 : 30,
           directExpenses: 280,
         },
       ],
@@ -149,6 +152,7 @@ export default function WeeklyDispatchPlanner() {
       badge: "ZAFTYS Weekly Dispatch Sheet",
       timezone: "UTC",
       footerUrl: "zaftys.com/free-tools",
+      currencyNote: true,
       sections: [
         {
           heading: "Scheduled Loads",
@@ -283,6 +287,13 @@ export default function WeeklyDispatchPlanner() {
           <div className="flex items-center gap-2 rounded-xl border border-rose-500/45 bg-rose-950/50 px-4 py-3 text-xs text-rose-200">
             <AlertTriangle size={15} className="text-rose-400" />
             Driver Pay % + Dispatch/Factoring % exceeds 100% of gross revenue.
+          </div>
+        ) : null}
+
+        {exceedsSoloHos ? (
+          <div className="flex items-center gap-2 rounded-xl border border-amber-500/45 bg-amber-950/50 px-4 py-3 text-xs text-amber-200">
+            <AlertTriangle size={15} className="text-amber-400" />
+            Weekly total ({calc.totalMiles.toLocaleString()} {distUnit}) exceeds typical solo-driver Hours of Service (HOS) capacity (~{soloHosThreshold.toLocaleString()} {distUnit}/wk). Verify team-driver staffing or realistic transit times.
           </div>
         ) : null}
 

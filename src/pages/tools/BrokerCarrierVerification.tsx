@@ -1,5 +1,5 @@
-import { useMemo } from "react";
-import { AlertTriangle, CheckCircle2, ExternalLink, ShieldAlert, ShieldCheck } from "lucide-react";
+import { useMemo, useState } from "react";
+import { AlertTriangle, CheckCircle2, ExternalLink, Send, ShieldAlert, ShieldCheck } from "lucide-react";
 import {
   GlobalToolShell,
   type GlobalUnitSystem,
@@ -7,10 +7,11 @@ import {
 import { ToolActionBar } from "@/components/resources/ToolActionBar";
 import { Input } from "@/components/ui/input";
 import { downloadToolSummaryPdf } from "@/lib/tools/tool-pdf";
+import { saveSharedDispatchLoad } from "@/lib/tools/dispatch-calculators";
 import { useToolStorage } from "@/lib/tools/useToolStorage";
 import { paths } from "@/lib/site-paths";
 
-type VerificationRegion = "US" | "Canada" | "UK" | "EU";
+type VerificationRegion = "US" | "Canada" | "UK" | "EU" | "India";
 
 type VerificationState = {
   unitSystem: GlobalUnitSystem;
@@ -31,35 +32,59 @@ type VerificationState = {
 
 const OFFICIAL_REGISTRIES: Record<
   VerificationRegion,
-  { name: string; url: string; guidance: string; insuranceLabel: string }
+  {
+    name: string;
+    url: string;
+    secondaryName?: string;
+    secondaryUrl?: string;
+    guidance: string;
+    carrierInsuranceLabel: string;
+    brokerInsuranceLabel: string;
+  }
 > = {
   US: {
     name: "FMCSA SAFER Company Snapshot (Official US DOT)",
     url: "https://safer.fmcsa.dot.gov/CompanySnapshot.aspx",
+    secondaryName: "FMCSA Licensing & Insurance (L&I)",
+    secondaryUrl: "https://li-public.fmcsa.dot.gov/LIVIEW/pkg_html.prc_limain",
     guidance:
-      "Check Operating Status = AUTHORIZED FOR PROPERTY & Out-of-Service = None on SAFER, then verify active BIPD/BMC-91/91X insurance or $75k BMC-84/85 broker bond on FMCSA Licensing & Insurance (https://li-public.fmcsa.dot.gov). Call the phone listed directly on SAFER, not only an email signature.",
-    insuranceLabel: "Active BIPD liability (BMC-91/91X) or $75k BMC-84/85 broker bond + BOC-3 verified on FMCSA L&I",
+      "Check Operating Status = AUTHORIZED FOR PROPERTY & Out-of-Service = None on SAFER, then verify active BIPD/BMC-91/91X insurance or $75k BMC-84/85 broker bond on FMCSA Licensing & Insurance (linked alongside). Call the phone listed directly on SAFER, not only an email signature.",
+    carrierInsuranceLabel: "Active BIPD liability (BMC-91/91X) + Cargo COI verified directly with insurance producer",
+    brokerInsuranceLabel: "Active $75,000 BMC-84 surety bond or BMC-85 trust fund + BOC-3 verified on FMCSA L&I",
   },
   Canada: {
     name: "Transport Canada / Provincial Carrier Safety Portal",
     url: "https://tc.canada.ca/en/road-transportation",
     guidance:
       "Verify National Safety Code (NSC) / CVOR / NIR status with the carrier's home province and confirm valid cargo & liability certificates directly with the issuing broker/insurer.",
-    insuranceLabel: "Valid commercial liability & cargo insurance certificate verified with producer",
+    carrierInsuranceLabel: "Valid commercial liability & cargo insurance certificate verified with producer",
+    brokerInsuranceLabel: "Valid provincial brokerage bond / trust account & credit standing verified",
   },
   UK: {
     name: "GOV.UK Vehicle Operator Licensing Search",
     url: "https://www.vehicle-operator-licensing.service.gov.uk/search/find-lorry-bus-operators/",
     guidance:
       "Verify the Standard International or Standard National Goods Vehicle Operator Licence is Active, check authorized vehicle count, and confirm CMR / Goods-in-Transit insurance.",
-    insuranceLabel: "Valid Goods-in-Transit / CMR & public liability cover verified with insurer",
+    carrierInsuranceLabel: "Valid Goods-in-Transit / CMR & public liability cover verified with insurer",
+    brokerInsuranceLabel: "Verified UK company registration (Companies House) & freight forwarder liability cover",
   },
   EU: {
     name: "EU National Haulage Registers & VIES VAT Check",
     url: "https://ec.europa.eu/taxation_customs/vies/",
     guidance:
       "ERRU is an enforcement-only backend network (not publicly searchable). Verify the EU Community Licence with the member state's national road haulage register, validate VAT ID on EU VIES (linked above), and confirm CMR liability cover.",
-    insuranceLabel: "Valid CMR liability & cargo insurance verified (plus VAT ID on VIES)",
+    carrierInsuranceLabel: "Valid CMR liability & cargo insurance verified (plus VAT ID on EU VIES)",
+    brokerInsuranceLabel: "Active EU VAT ID verified on VIES & forwarding liability insurance confirmed",
+  },
+  India: {
+    name: "GST Portal Taxpayer Search (India)",
+    url: "https://services.gst.gov.in/services/searchtp",
+    secondaryName: "Parivahan Vahan Vehicle Lookup",
+    secondaryUrl: "https://vahan.parivahan.gov.in/nrservices/",
+    guidance:
+      "Verify active 15-digit GSTIN (SAC 996511 GTA status), check vehicle RC, Fitness, National Permit, and Insurance validity on Parivahan Vahan, and verify the driver's Commercial Driving Licence on Sarathi before releasing loading advance.",
+    carrierInsuranceLabel: "Active GSTIN + Vehicle RC, National Permit, Fitness & Insurance verified on Parivahan",
+    brokerInsuranceLabel: "Active GSTIN (filing regularity), PAN & trade references verified before payment",
   },
 };
 
@@ -102,8 +127,26 @@ export default function BrokerCarrierVerification() {
     "zaftys_global_carrier_verify_v1",
     INITIAL_STATE,
   );
+  const [savedNotice, setSavedNotice] = useState("");
 
   const registry = OFFICIAL_REGISTRIES[state.region] ?? OFFICIAL_REGISTRIES.US;
+  const activeInsuranceLabel =
+    state.counterpartyRole === "Broker"
+      ? registry.brokerInsuranceLabel
+      : registry.carrierInsuranceLabel;
+
+  const handleSaveVerifiedParty = () => {
+    if (!state.legalName.trim()) {
+      setSavedNotice("Enter a Legal Company Name before saving to draft.");
+      return;
+    }
+    saveSharedDispatchLoad(
+      state.counterpartyRole === "Broker"
+        ? { brokerName: state.legalName.trim() }
+        : { carrierName: state.legalName.trim() },
+    );
+    setSavedNotice(`Saved ${state.counterpartyRole} "${state.legalName.trim()}" to browser draft for Rate Confirmation.`);
+  };
 
   const audit = useMemo(() => {
     const emailDomain = state.contactEmail.includes("@")
@@ -121,7 +164,10 @@ export default function BrokerCarrierVerification() {
 
     const pendingChecks: string[] = [];
     if (!state.legalName.trim() || !state.authorityNumber.trim()) {
-      pendingChecks.push("Enter both Legal Company Name and USDOT / MC / Operator Licence #.");
+      pendingChecks.push("Enter both Legal Company Name and USDOT / MC / GSTIN / Operator Licence #.");
+    }
+    if (!state.contactEmail.trim() && !state.contactPhone.trim()) {
+      pendingChecks.push("Enter at least one contact email or phone number for the audit trail.");
     }
     if (!state.checkedOfficialAuthority) pendingChecks.push("Official registry authority / operating status not yet confirmed.");
     if (!state.checkedInsuranceFiling) pendingChecks.push("Active insurance certificate / bond not yet verified with producer.");
@@ -248,14 +294,26 @@ export default function BrokerCarrierVerification() {
             <div className="text-sm font-bold text-white">{registry.name}</div>
             <p className="text-xs text-slate-300 max-w-2xl">{registry.guidance}</p>
           </div>
-          <a
-            href={registry.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hw-key hw-key-tone-sky inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold text-white shrink-0"
-          >
-            Open Official Portal <ExternalLink size={13} />
-          </a>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <a
+              href={registry.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hw-key hw-key-tone-sky inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold text-white"
+            >
+              Open Official Portal <ExternalLink size={13} />
+            </a>
+            {registry.secondaryUrl && registry.secondaryName && (
+              <a
+                href={registry.secondaryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hw-key inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold text-slate-100"
+              >
+                {registry.secondaryName} <ExternalLink size={13} />
+              </a>
+            )}
+          </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -269,7 +327,8 @@ export default function BrokerCarrierVerification() {
               <option value="US">United States (FMCSA)</option>
               <option value="Canada">Canada (NSC / CVOR)</option>
               <option value="UK">United Kingdom (GOV.UK)</option>
-              <option value="EU">European Union (ERRU)</option>
+              <option value="EU">European Union (VIES &amp; National Registers)</option>
+              <option value="India">India (GST Portal &amp; Parivahan Vahan)</option>
             </select>
           </label>
           <label className="text-xs font-semibold text-slate-200">
@@ -333,7 +392,7 @@ export default function BrokerCarrierVerification() {
           <div className="space-y-2.5 text-sm text-slate-200">
             {[
               ["checkedOfficialAuthority", "Active operating authority / licence confirmed directly on official registry"],
-              ["checkedInsuranceFiling", registry.insuranceLabel],
+              ["checkedInsuranceFiling", activeInsuranceLabel],
               ["checkedCallbackOnOfficialNumber", "Confirmed load/identity by calling the phone number on the official registry"],
               ["checkedDomainMatchesCompany", "Email domain & physical address match established company records"],
               ["checkedRemittanceSafety", "Bank details / factoring Notice of Assignment (NOA) verified with no unverified changes"],
@@ -415,12 +474,27 @@ export default function BrokerCarrierVerification() {
           ) : null}
         </div>
 
+        {savedNotice ? (
+          <div className="rounded-lg border border-sky-500/40 bg-sky-950/60 px-3.5 py-2 text-xs font-medium text-sky-200">
+            {savedNotice}
+          </div>
+        ) : null}
+
         <ToolActionBar
           toolSlug="broker-carrier-verification"
           summaryText={summaryText}
           onDownloadPdf={handleDownloadPdf}
           onReset={clearState}
           pdfLabel="Download Verification Log PDF"
+          extraActions={
+            <button
+              type="button"
+              onClick={handleSaveVerifiedParty}
+              className="hw-key hw-key-tone-emerald inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-white"
+            >
+              <Send size={13} /> Save Verified Party
+            </button>
+          }
         />
       </div>
     </GlobalToolShell>

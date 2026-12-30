@@ -14,6 +14,7 @@ export type SharedDispatchLoad = {
   deliveryLocation: string;
   equipment: string;
   currency: "USD" | "CAD" | "EUR" | "GBP" | "INR";
+  unitSystem?: "metric" | "imperial";
   linehaul: number;
   fuelSurcharge: number;
   accessorials: number;
@@ -316,7 +317,9 @@ export function calculateFuelSurcharge(params: {
   if (params.method === "delta_per_distance") {
     surchargePerDistance = effectiveDelta / econ;
     if (typeof params.capPerDistance === "number" && params.capPerDistance > 0) {
-      surchargePerDistance = Math.min(surchargePerDistance, params.capPerDistance);
+      surchargePerDistance = params.allowNegative
+        ? Math.max(-params.capPerDistance, Math.min(surchargePerDistance, params.capPerDistance))
+        : Math.min(surchargePerDistance, params.capPerDistance);
     }
     totalSurcharge = surchargePerDistance * dist;
   } else if (params.method === "table_band") {
@@ -328,7 +331,9 @@ export function calculateFuelSurcharge(params: {
         : Math.ceil((effectiveDelta - eps) / step);
     surchargePerDistance = bands * Math.max(0, params.bandRatePerDistance);
     if (typeof params.capPerDistance === "number" && params.capPerDistance > 0) {
-      surchargePerDistance = Math.min(surchargePerDistance, params.capPerDistance);
+      surchargePerDistance = params.allowNegative
+        ? Math.max(-params.capPerDistance, Math.min(surchargePerDistance, params.capPerDistance))
+        : Math.min(surchargePerDistance, params.capPerDistance);
     }
     totalSurcharge = surchargePerDistance * dist;
   } else {
@@ -436,12 +441,15 @@ export function calculateDispatchFeeRoi(params: {
   pctFeeRate: number;
   flatWeeklyFeePerTruck: number;
   inHouseMonthlySalary: number;
+  payrollBurdenPct?: number;
   expectedRateUpliftPct: number;
   ownerHoursSavedPerWeek: number;
   ownerHourlyValue: number;
 }) {
   const WEEKS_PER_MONTH = 52 / 12;
   const trucks = Math.max(1, Math.floor(params.trucks));
+  const dispatchersNeeded = Math.max(1, Math.ceil(trucks / 7));
+  const payrollBurdenPct = Math.min(60, Math.max(0, params.payrollBurdenPct ?? 18));
   const weeklyGross = Math.max(0, params.weeklyGrossPerTruck) * trucks;
   const monthlyGross = weeklyGross * WEEKS_PER_MONTH;
 
@@ -452,7 +460,9 @@ export function calculateDispatchFeeRoi(params: {
 
   const pctWeeklyCost = liftedWeeklyGross * pctRate;
   const flatWeeklyCost = Math.max(0, params.flatWeeklyFeePerTruck) * trucks;
-  const inHouseWeeklyCost = Math.max(0, params.inHouseMonthlySalary) / WEEKS_PER_MONTH;
+  const inHouseMonthlyCost =
+    Math.max(0, params.inHouseMonthlySalary) * dispatchersNeeded * (1 + payrollBurdenPct / 100);
+  const inHouseWeeklyCost = inHouseMonthlyCost / WEEKS_PER_MONTH;
 
   const timeValueWeekly =
     Math.max(0, params.ownerHoursSavedPerWeek) * Math.max(0, params.ownerHourlyValue);
@@ -465,6 +475,8 @@ export function calculateDispatchFeeRoi(params: {
   const inHouseNetImpactWeekly = upliftGrossWeekly - inHouseWeeklyCost + timeValueWeekly;
 
   return {
+    dispatchersNeeded,
+    payrollBurdenPct,
     weeklyGross,
     monthlyGross,
     upliftGrossWeekly,
@@ -473,7 +485,7 @@ export function calculateDispatchFeeRoi(params: {
     flatWeeklyCost,
     flatMonthlyCost: flatWeeklyCost * WEEKS_PER_MONTH,
     inHouseWeeklyCost,
-    inHouseMonthlyCost: Math.max(0, params.inHouseMonthlySalary),
+    inHouseMonthlyCost,
     timeValueWeekly,
     breakEvenUpliftPct,
     pctNetImpactWeekly,
@@ -501,6 +513,7 @@ export function calculateDriverSettlement(params: {
   detentionPay: number;
   layoverStopPay: number;
   bonusReimbursements: number;
+  expenseReimbursements?: number;
   fuelAdvance: number;
   escrowDeduction: number;
   insuranceLeaseDeduction: number;
@@ -518,11 +531,14 @@ export function calculateDriverSettlement(params: {
     basePay = Math.max(0, params.loadCount) * Math.max(0, params.flatPayPerLoad);
   }
 
-  const additions =
+  const taxableAdditions =
     Math.max(0, params.detentionPay) +
     Math.max(0, params.layoverStopPay) +
     Math.max(0, params.bonusReimbursements);
-  const grossPay = basePay + additions;
+  const nonTaxableReimbursements = Math.max(0, params.expenseReimbursements ?? 0);
+  const additions = taxableAdditions + nonTaxableReimbursements;
+  const taxableGrossPay = basePay + taxableAdditions;
+  const grossPay = taxableGrossPay + nonTaxableReimbursements;
 
   const totalDeductions =
     Math.max(0, params.fuelAdvance) +
@@ -533,13 +549,16 @@ export function calculateDriverSettlement(params: {
   const netSettlement = grossPay - totalDeductions;
   const totalMiles = Math.max(0, params.loadedMiles) + Math.max(0, params.emptyMiles);
   const effectivePayPerMile =
-    params.payModel === "per_mile" && totalMiles > 0 ? grossPay / totalMiles : null;
+    params.payModel === "per_mile" && totalMiles > 0 ? taxableGrossPay / totalMiles : null;
   const carrierRetainedAfterGrossPay =
     params.payModel === "pct_gross" ? Math.max(0, params.grossLoadRevenue) - grossPay : null;
 
   return {
     basePay,
+    taxableAdditions,
+    nonTaxableReimbursements,
     additions,
+    taxableGrossPay,
     grossPay,
     totalDeductions,
     netSettlement,
@@ -561,6 +580,8 @@ export function calculateFactoringComparison(params: {
   quickPayTransferFee: number;
   standardNetDays: number;
   monthlyInvoices: number;
+  factoringPayoutDays?: number;
+  quickPayPayoutDays?: number;
 }) {
   const inv = Math.max(0, params.invoiceAmount);
   const factFee = inv * (Math.max(0, params.factoringFeePct) / 100) + Math.max(0, params.transferFee);
@@ -572,14 +593,24 @@ export function calculateFactoringComparison(params: {
   const qpNetReceived = Math.max(0, inv - qpFee);
 
   const days = Math.max(1, params.standardNetDays);
-  const factoringEffectiveApr =
-    immediateAdvance > 0 ? (factFee / immediateAdvance) * (365 / days) * 100 : 0;
-  const quickPayEffectiveApr =
-    qpNetReceived > 0 ? (qpFee / qpNetReceived) * (365 / Math.max(1, days - 2)) * 100 : 0;
+  const factPayout = Math.max(0, Math.floor(params.factoringPayoutDays ?? 0));
+  const qpPayout = Math.max(0, Math.floor(params.quickPayPayoutDays ?? 2));
+  const factDaysAccelerated = days - factPayout;
+  const qpDaysAccelerated = days - qpPayout;
+
+  const factoringEffectiveApr: number | null =
+    immediateAdvance > 0 && factDaysAccelerated > 0
+      ? (factFee / immediateAdvance) * (365 / factDaysAccelerated) * 100
+      : null;
+  const quickPayEffectiveApr: number | null =
+    qpNetReceived > 0 && qpDaysAccelerated > 0
+      ? (qpFee / qpNetReceived) * (365 / qpDaysAccelerated) * 100
+      : null;
 
   const monthlyCount = Math.max(1, Math.floor(params.monthlyInvoices));
   const annualFactoringCost = factFee * monthlyCount * 12;
   const annualQuickPayCost = qpFee * monthlyCount * 12;
+  const workingCapitalBridged = inv * monthlyCount * (days / 30);
 
   return {
     factFee,
@@ -593,6 +624,7 @@ export function calculateFactoringComparison(params: {
     annualFactoringCost,
     annualQuickPayCost,
     annualSavingsQuickPayVsFactoring: annualFactoringCost - annualQuickPayCost,
+    workingCapitalBridged,
   };
 }
 

@@ -10,7 +10,7 @@ import { ToolActionBar } from "@/components/resources/ToolActionBar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ToolNumberInput } from "@/components/tools/ToolNumberInput";
-import { sanitizePdfText } from "@/lib/tools/tool-pdf";
+import { hasUnsupportedPdfChars, sanitizePdfFilename, sanitizePdfText } from "@/lib/tools/tool-pdf";
 import { useToolStorage } from "@/lib/tools/useToolStorage";
 import { paths } from "@/lib/site-paths";
 
@@ -150,6 +150,40 @@ const CommercialInvoiceGenerator = () => {
     setItems((prev) => (prev.length > 1 ? prev.filter((it) => it.id !== id) : prev));
   };
 
+  const incotermConflict = useMemo(() => {
+    const noFreightTerms = ["EXW", "FCA", "FAS", "FOB"];
+    const noInsuranceTerms = ["EXW", "FCA", "FAS", "FOB", "CFR", "CPT"];
+    if (noFreightTerms.includes(incoterm) && (freightCharge > 0 || insuranceCharge > 0)) {
+      return `${incoterm} normally excludes international freight and marine insurance from seller invoice totals: confirm to avoid double customs duty assessment.`;
+    }
+    if (noInsuranceTerms.includes(incoterm) && insuranceCharge > 0) {
+      return `${incoterm} normally excludes marine cargo insurance from seller invoice totals.`;
+    }
+    return null;
+  }, [incoterm, freightCharge, insuranceCharge]);
+
+  const missingHsCount = useMemo(
+    () => items.filter((it) => !it.hsCode.trim()).length,
+    [items],
+  );
+
+  const hasNonLatinText = useMemo(
+    () =>
+      hasUnsupportedPdfChars(
+        [
+          exporterName,
+          exporterAddress,
+          consigneeName,
+          consigneeAddress,
+          namedPlace,
+          portLoading,
+          portDischarge,
+          ...items.map((it) => `${it.description} ${it.sku}`),
+        ].join(" "),
+      ),
+    [exporterName, exporterAddress, consigneeName, consigneeAddress, namedPlace, portLoading, portDischarge, items],
+  );
+
   const handleDownloadPdf = async () => {
     const { jsPDF } = await import("jspdf");
     const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
@@ -208,26 +242,29 @@ const CommercialInvoiceGenerator = () => {
       doc.setFont("helvetica", "bold");
       doc.setFontSize(8);
       doc.text("Description / SKU", m + 2, y + 4.8);
-      doc.text("HS Code", 98, y + 4.8);
-      doc.text("Orig", 120, y + 4.8);
-      doc.text("Qty", 135, y + 4.8);
-      doc.text("Unit Price", 155, y + 4.8);
+      doc.text("HS Code", 88, y + 4.8);
+      doc.text("Orig", 110, y + 4.8);
+      doc.text("Qty", 123, y + 4.8);
+      doc.text("Unit Price", 164, y + 4.8, { align: "right" });
       doc.text("Total", 194, y + 4.8, { align: "right" });
       y += 10;
       doc.setFont("helvetica", "normal");
     };
     drawInvoiceTableHeader();
 
-    const pdfCurr = currency === "INR" ? "INR " : sym;
+    const pdfCurr = sanitizePdfText(sym);
+    const fmtPdfNum = (n: number) =>
+      round2(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
     for (const it of items) {
       const safeQty = Math.max(0, Number(it.qty) || 0);
       const safePrice = Math.max(0, Number(it.unitPrice) || 0);
       const lineTotal = round2(safeQty * safePrice);
       const descText = sanitizePdfText(`${it.description}${it.sku ? ` (${it.sku})` : ""}`);
-      const descLines = doc.splitTextToSize(descText || "-", 76);
+      const descLines = doc.splitTextToSize(descText || "-", 68);
       const hsLines = doc.splitTextToSize(sanitizePdfText(it.hsCode || "-"), 20);
-      const originLines = doc.splitTextToSize(sanitizePdfText(it.origin || "-"), 14);
-      const qtyLines = doc.splitTextToSize(sanitizePdfText(`${safeQty} ${it.unit}`), 18);
+      const originLines = doc.splitTextToSize(sanitizePdfText(it.origin || "-"), 12);
+      const qtyLines = doc.splitTextToSize(sanitizePdfText(`${safeQty} ${it.unit}`), 16);
       const maxLines = Math.max(descLines.length, hsLines.length, originLines.length, qtyLines.length);
       const rowH = Math.max(7, maxLines * 4.2 + 2.5);
       if (y + rowH > 268) {
@@ -236,11 +273,11 @@ const CommercialInvoiceGenerator = () => {
         drawInvoiceTableHeader();
       }
       doc.text(descLines, m + 2, y);
-      doc.text(hsLines, 98, y);
-      doc.text(originLines, 120, y);
-      doc.text(qtyLines, 135, y);
-      doc.text(sanitizePdfText(`${pdfCurr}${round2(safePrice).toFixed(2)}`), 173, y, { align: "right" });
-      doc.text(sanitizePdfText(`${pdfCurr}${lineTotal.toFixed(2)}`), 194, y, { align: "right" });
+      doc.text(hsLines, 88, y);
+      doc.text(originLines, 110, y);
+      doc.text(qtyLines, 123, y);
+      doc.text(sanitizePdfText(`${pdfCurr}${fmtPdfNum(safePrice)}`), 164, y, { align: "right" });
+      doc.text(sanitizePdfText(`${pdfCurr}${fmtPdfNum(lineTotal)}`), 194, y, { align: "right" });
       y += rowH;
     }
 
@@ -253,19 +290,19 @@ const CommercialInvoiceGenerator = () => {
     y += 4;
     doc.line(120, y, 196, y);
     y += 6;
-    doc.text("Goods Subtotal:", 135, y);
-    doc.text(`${pdfCurr}${round2(totals.subtotal).toFixed(2)}`, 194, y, { align: "right" });
+    doc.text("Goods Subtotal:", 130, y);
+    doc.text(sanitizePdfText(`${pdfCurr}${fmtPdfNum(totals.subtotal)}`), 194, y, { align: "right" });
     y += 5;
-    doc.text("Freight:", 135, y);
-    doc.text(`${pdfCurr}${round2(safeFreight).toFixed(2)}`, 194, y, { align: "right" });
+    doc.text("Freight:", 130, y);
+    doc.text(sanitizePdfText(`${pdfCurr}${fmtPdfNum(safeFreight)}`), 194, y, { align: "right" });
     y += 5;
-    doc.text("Insurance:", 135, y);
-    doc.text(`${pdfCurr}${round2(safeInsurance).toFixed(2)}`, 194, y, { align: "right" });
+    doc.text("Insurance:", 130, y);
+    doc.text(sanitizePdfText(`${pdfCurr}${fmtPdfNum(safeInsurance)}`), 194, y, { align: "right" });
     y += 6;
     doc.setFont("helvetica", "bold");
     doc.setFontSize(10);
-    doc.text(`TOTAL (${currency}):`, 135, y);
-    doc.text(`${pdfCurr}${round2(totals.grandTotal).toFixed(2)}`, 194, y, { align: "right" });
+    doc.text(sanitizePdfText(`TOTAL (${currency}):`), 130, y);
+    doc.text(sanitizePdfText(`${pdfCurr}${fmtPdfNum(totals.grandTotal)}`), 194, y, { align: "right" });
 
     y += 14;
     doc.setFont("helvetica", "normal");
@@ -280,12 +317,12 @@ const CommercialInvoiceGenerator = () => {
       doc.setFont("helvetica", "normal");
       doc.setFontSize(7.5);
       doc.setTextColor(100, 116, 139);
-      doc.text("Template only -- verify HS codes & customs rules before filing.", m, 288);
+      doc.text("Template only -- verify HS codes & customs rules before filing. Currency symbol only (no FX conversion).", m, 288);
       doc.text(`Page ${p} of ${totalPages}`, 196, 288, { align: "right" });
     }
 
-    const safeFile = (invoiceNumber || "zaftys").replace(/[^A-Za-z0-9_-]/g, "-");
-    doc.save(`commercial-invoice-${safeFile}.pdf`);
+    const safeFile = sanitizePdfFilename(`commercial-invoice-${invoiceNumber || "zaftys"}`, "commercial-invoice");
+    doc.save(`${safeFile}.pdf`);
   };
 
   const handleSendToPackingList = () => {
@@ -298,6 +335,9 @@ const CommercialInvoiceGenerator = () => {
           consigneeName,
           consigneeAddress,
           invoiceNumber,
+          poNumber,
+          portLoading,
+          portDischarge,
           items: items.map((it, idx) => ({
             pkgRange: `CTN ${idx + 1}`,
             description: `${it.description}${it.qty > 1 ? ` (${it.qty} ${it.unit})` : ""}`,
@@ -463,6 +503,34 @@ const CommercialInvoiceGenerator = () => {
             <div className="text-xl font-bold text-white">{sym}{round2(totals.grandTotal).toLocaleString()}</div>
           </div>
         </div>
+
+        {incotermConflict ? (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-400/40 bg-amber-500/15 px-3.5 py-2.5 text-xs text-amber-200">
+            <span>{incotermConflict}</span>
+            <button
+              type="button"
+              onClick={() => {
+                if (["EXW", "FCA", "FAS", "FOB"].includes(incoterm)) setFreightCharge(0);
+                setInsuranceCharge(0);
+              }}
+              className="rounded-md border border-amber-300/40 bg-amber-500/20 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-amber-500/30"
+            >
+              Zero Incompatible Charges
+            </button>
+          </div>
+        ) : null}
+
+        {missingHsCount > 0 ? (
+          <p className="rounded-lg border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+            Customs Hold Risk: {missingHsCount} line item{missingHsCount > 1 ? "s are" : " is"} missing an HS/HTS tariff code.
+          </p>
+        ) : null}
+
+        {hasNonLatinText ? (
+          <p className="rounded-lg border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+            PDF Font Note: Non-Latin script characters (e.g. Hindi, Chinese, Arabic) are omitted by standard PDF Helvetica fonts. Use Latin transliteration for customs PDFs.
+          </p>
+        ) : null}
 
         <ToolActionBar
           toolSlug="commercial-invoice-generator"

@@ -26,6 +26,46 @@ const SYMBOLS: Record<GlobalCurrency, string> = {
   INR: "₹",
 };
 const round3 = (n: number) => Math.round(n * 1000) / 1000;
+const round4 = (n: number) => Math.round(n * 10000) / 10000;
+const KM_PER_MI = 1.609344;
+const LITRES_PER_UNIT: Record<FuelUnit, number> = {
+  us_mpg: 3.785411784,
+  imp_mpg: 4.54609,
+  km_l: 1,
+  l_100km: 1,
+};
+
+function convertFscStateToFuelUnit(prev: FscState, nextFuelUnit: FuelUnit): FscState {
+  if (nextFuelUnit === prev.fuelUnit) return prev;
+  const prevMetric = prev.fuelUnit === "km_l" || prev.fuelUnit === "l_100km";
+  const nextMetric = nextFuelUnit === "km_l" || nextFuelUnit === "l_100km";
+  const distFactor = prevMetric === nextMetric ? 1 : nextMetric ? KM_PER_MI : 1 / KM_PER_MI;
+  // Price per volume scales proportionally to volume size (L -> gal multiplies price by L/gal)
+  const volPriceFactor = LITRES_PER_UNIT[nextFuelUnit] / LITRES_PER_UNIT[prev.fuelUnit];
+  const perDistRateFactor = 1 / distFactor;
+
+  const kmPerL = normalizeFuelEconomyToKmPerLitre(prev.fuelEconomy, prev.fuelUnit);
+  let nextEcon = prev.fuelEconomy;
+  if (kmPerL > 0) {
+    if (nextFuelUnit === "km_l") nextEcon = kmPerL;
+    else if (nextFuelUnit === "us_mpg") nextEcon = kmPerL / 0.425143707;
+    else if (nextFuelUnit === "imp_mpg") nextEcon = kmPerL / 0.35400619;
+    else nextEcon = 100 / kmPerL;
+  }
+
+  return {
+    ...prev,
+    fuelUnit: nextFuelUnit,
+    unitSystem: nextMetric ? "metric" : "imperial",
+    fuelEconomy: Number(nextEcon.toFixed(2)),
+    baseFuelPrice: round4(prev.baseFuelPrice * volPriceFactor),
+    currentFuelPrice: round4(prev.currentFuelPrice * volPriceFactor),
+    bandIncrementPrice: Math.max(0.01, round4(prev.bandIncrementPrice * volPriceFactor)),
+    billableDistance: Math.round(prev.billableDistance * distFactor),
+    bandRatePerDistance: round4(prev.bandRatePerDistance * perDistRateFactor),
+    capPerDistance: prev.capPerDistance > 0 ? round4(prev.capPerDistance * perDistRateFactor) : 0,
+  };
+}
 
 const METHOD_LABELS: Record<FscMethod, string> = {
   delta_per_distance: "Price Delta / Fuel Economy",
@@ -165,6 +205,7 @@ export default function FuelSurchargeCalculator() {
       badge: "ZAFTYS Dispatch Tools",
       timezone: "UTC",
       footerUrl: "zaftys.com/free-tools",
+      currencyNote: true,
       sections: [{ heading: "Contract FSC Inputs & Output", rows: methodRows }],
       notes: [
         "Contract-driven FSC calculation. Public agencies such as the US EIA publish diesel indices only and do not mandate surcharge formulas.",
@@ -185,17 +226,7 @@ export default function FuelSurchargeCalculator() {
         setState((p) => {
           if (u === p.unitSystem) return p;
           const nextFuelUnit = u === "metric" ? "km_l" : "us_mpg";
-          const kmPerL = normalizeFuelEconomyToKmPerLitre(p.fuelEconomy, p.fuelUnit);
-          const nextEcon =
-            nextFuelUnit === "km_l"
-              ? kmPerL
-              : kmPerL / 0.425143707;
-          return {
-            ...p,
-            unitSystem: u,
-            fuelUnit: nextFuelUnit,
-            fuelEconomy: nextEcon > 0 ? Number(nextEcon.toFixed(2)) : p.fuelEconomy,
-          };
+          return convertFscStateToFuelUnit(p, nextFuelUnit);
         })
       }
       unitLabels={{ metric: "Metric (km / L)", imperial: "Imperial (mi / gal)" }}
@@ -252,22 +283,7 @@ export default function FuelSurchargeCalculator() {
                 value={state.fuelUnit}
                 onChange={(e) => {
                   const fuelUnit = e.target.value as FuelUnit;
-                  setState((p) => {
-                    const kmPerL = normalizeFuelEconomyToKmPerLitre(p.fuelEconomy, p.fuelUnit);
-                    let nextEcon = p.fuelEconomy;
-                    if (kmPerL > 0) {
-                      if (fuelUnit === "km_l") nextEcon = kmPerL;
-                      else if (fuelUnit === "us_mpg") nextEcon = kmPerL / 0.425143707;
-                      else if (fuelUnit === "imp_mpg") nextEcon = kmPerL / 0.35400619;
-                      else nextEcon = 100 / kmPerL;
-                    }
-                    return {
-                      ...p,
-                      fuelUnit,
-                      fuelEconomy: Number(nextEcon.toFixed(2)),
-                      unitSystem: fuelUnit === "km_l" || fuelUnit === "l_100km" ? "metric" : "imperial",
-                    };
-                  });
+                  setState((p) => convertFscStateToFuelUnit(p, fuelUnit));
                 }}
                 className="h-8 rounded-md px-2 text-xs"
               >
@@ -354,6 +370,7 @@ export default function FuelSurchargeCalculator() {
               </label>
               <label className="block text-slate-300">
                 Fuel Economy ({state.fuelUnit === "l_100km" ? "L/100km" : state.fuelUnit === "km_l" ? "km/L" : "MPG"})
+                {state.method === "table_band" ? " · ref only" : ""}
                 <ToolNumberInput
                   min={0.1}
                   emptyFallback={6}

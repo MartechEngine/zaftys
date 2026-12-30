@@ -1,4 +1,5 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 import { AlertTriangle, Landmark } from "lucide-react";
 import {
   GlobalToolShell,
@@ -35,6 +36,8 @@ type FactoringState = {
   quickPayTransferFee: number;
   standardNetDays: number;
   monthlyInvoices: number;
+  factoringPayoutDays: number;
+  quickPayPayoutDays: number;
 };
 
 const INITIAL_STATE: FactoringState = {
@@ -49,17 +52,38 @@ const INITIAL_STATE: FactoringState = {
   quickPayTransferFee: 0,
   standardNetDays: 30,
   monthlyInvoices: 16,
+  factoringPayoutDays: 0,
+  quickPayPayoutDays: 2,
 };
 
 export default function FreightFactoringCalculator() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [state, setState, clearState] = useToolStorage<FactoringState>(
     "zaftys_global_factoring_v1",
     INITIAL_STATE,
   );
   const sym = SYMBOLS[state.currency] ?? "$";
 
+  // Hydrate invoice amount & terms from Tool 20 (POD & Invoice Packet Checker)
+  useEffect(() => {
+    const qInv = searchParams.get("invoice");
+    const qNet = searchParams.get("netDays");
+    if (!qInv && !qNet) return;
+    setState((p) => ({
+      ...p,
+      ...(qInv && Number(qInv) > 0 ? { invoiceAmount: Number(qInv) } : {}),
+      ...(qNet && Number(qNet) >= 1 ? { standardNetDays: Math.round(Number(qNet)) } : {}),
+    }));
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete("invoice");
+    nextParams.delete("netDays");
+    setSearchParams(nextParams, { replace: true });
+  }, [searchParams, setSearchParams, setState]);
+
   const calc = useMemo(() => calculateFactoringComparison(state), [state]);
   const overHundredPct = state.factoringFeePct + state.reservePct > 100;
+  const factAprText = calc.factoringEffectiveApr !== null ? `${round2(calc.factoringEffectiveApr)}%` : "N/A";
+  const qpAprText = calc.quickPayEffectiveApr !== null ? `${round2(calc.quickPayEffectiveApr)}%` : "N/A";
 
   const handleModeChange = (mode: FactoringMode) => {
     setState((p) => ({
@@ -73,8 +97,9 @@ export default function FreightFactoringCalculator() {
   const summaryText = [
     `ZAFTYS Freight Factoring (${state.factoringMode === "non_recourse" ? "Non-Recourse" : "Recourse"}) vs QuickPay`,
     `Invoice: ${formatSignedCurrency(state.invoiceAmount, sym)} (Net ${state.standardNetDays} terms, ${state.monthlyInvoices} loads/mo)`,
-    `Factoring (${state.factoringFeePct}% + ${formatSignedCurrency(state.transferFee, sym)}): Fee ${formatSignedCurrency(calc.factFee, sym)} | Advance Today: ${formatSignedCurrency(calc.immediateAdvance, sym)} | Reserve Held: ${formatSignedCurrency(calc.reserveHeld, sym)} | Total After Reserve: ${formatSignedCurrency(calc.totalReceivedAfterReserve, sym)} | True APR: ${round2(calc.factoringEffectiveApr)}%`,
-    `Broker QuickPay (${state.quickPayFeePct}% + ${formatSignedCurrency(state.quickPayTransferFee, sym)}): Fee ${formatSignedCurrency(calc.qpFee, sym)} | Net Received: ${formatSignedCurrency(calc.qpNetReceived, sym)} | True APR: ${round2(calc.quickPayEffectiveApr)}%`,
+    `Factoring (${state.factoringFeePct}% + ${formatSignedCurrency(state.transferFee, sym)}): Fee ${formatSignedCurrency(calc.factFee, sym)} | Advance Today: ${formatSignedCurrency(calc.immediateAdvance, sym)} | Reserve Held: ${formatSignedCurrency(calc.reserveHeld, sym)} | Total After Reserve: ${formatSignedCurrency(calc.totalReceivedAfterReserve, sym)} | True APR: ${factAprText}`,
+    `Broker QuickPay (${state.quickPayFeePct}% + ${formatSignedCurrency(state.quickPayTransferFee, sym)}): Fee ${formatSignedCurrency(calc.qpFee, sym)} | Net Received: ${formatSignedCurrency(calc.qpNetReceived, sym)} | True APR: ${qpAprText}`,
+    `Steady-State Working Capital Bridged: ${formatSignedCurrency(calc.workingCapitalBridged, sym, { decimals: 0 })}`,
     `Annual Cost: Factoring ${formatSignedCurrency(calc.annualFactoringCost, sym, { decimals: 0 })}/yr vs QuickPay ${formatSignedCurrency(calc.annualQuickPayCost, sym, { decimals: 0 })}/yr`,
   ].join("\n");
 
@@ -86,6 +111,7 @@ export default function FreightFactoringCalculator() {
       badge: "ZAFTYS Cashflow Analysis",
       timezone: "UTC",
       footerUrl: "zaftys.com/free-tools",
+      currencyNote: true,
       sections: [
         {
           heading: "Per-Invoice Breakdown",
@@ -102,8 +128,9 @@ export default function FreightFactoringCalculator() {
         {
           heading: "Annualized Comparison",
           rows: [
-            ["Factoring Effective APR (on advance)", `${round2(calc.factoringEffectiveApr)}%`],
-            ["QuickPay Effective APR (est. 2-day payout)", `${round2(calc.quickPayEffectiveApr)}%`],
+            [`Factoring Effective APR (${state.factoringPayoutDays ?? 0}d payout)`, factAprText],
+            [`QuickPay Effective APR (${state.quickPayPayoutDays ?? 2}d payout)`, qpAprText],
+            ["Steady-State Working Capital Bridged", formatSignedCurrency(calc.workingCapitalBridged, sym, { decimals: 0 })],
             ["Annual Factoring Cost", `${formatSignedCurrency(calc.annualFactoringCost, sym, { decimals: 0 })}/yr`],
             ["Annual QuickPay Cost", `${formatSignedCurrency(calc.annualQuickPayCost, sym, { decimals: 0 })}/yr`],
             [
@@ -270,6 +297,28 @@ export default function FreightFactoringCalculator() {
               onValueChange={(monthlyInvoices) => setState((p) => ({ ...p, monthlyInvoices }))}
             />
           </label>
+          <label className="text-xs font-semibold text-slate-200">
+            Factoring Payout Delay (Days)
+            <ToolNumberInput
+              min={0}
+              max={30}
+              integer
+              className="mt-1"
+              value={state.factoringPayoutDays ?? 0}
+              onValueChange={(factoringPayoutDays) => setState((p) => ({ ...p, factoringPayoutDays }))}
+            />
+          </label>
+          <label className="text-xs font-semibold text-slate-200">
+            QuickPay Payout Delay (Days)
+            <ToolNumberInput
+              min={0}
+              max={30}
+              integer
+              className="mt-1"
+              value={state.quickPayPayoutDays ?? 2}
+              onValueChange={(quickPayPayoutDays) => setState((p) => ({ ...p, quickPayPayoutDays }))}
+            />
+          </label>
         </div>
 
         {overHundredPct || calc.factFee + calc.reserveHeld >= state.invoiceAmount || calc.qpFee >= state.invoiceAmount ? (
@@ -298,10 +347,8 @@ export default function FreightFactoringCalculator() {
                 <strong className="text-emerald-300">{formatSignedCurrency(calc.totalReceivedAfterReserve, sym)}</strong>
               </div>
               <div>
-                Effective APR (simple, 365-day):{" "}
-                <strong className="text-amber-300">
-                  {calc.immediateAdvance > 0 ? `${round2(calc.factoringEffectiveApr)}%` : "N/A"}
-                </strong>
+                Effective APR (simple, {state.factoringPayoutDays ?? 0}d payout):{" "}
+                <strong className="text-amber-300">{factAprText}</strong>
               </div>
               <div>
                 Annual factoring cost:{" "}
@@ -321,12 +368,8 @@ export default function FreightFactoringCalculator() {
                 Fee: <strong className="text-white">{formatSignedCurrency(calc.qpFee, sym)}</strong> · No reserve holdback
               </div>
               <div>
-                Effective APR (simple, est. 2-day payout):{" "}
-                <strong className="text-sky-300">
-                  {calc.qpNetReceived > 0 && state.standardNetDays > 2
-                    ? `${round2(calc.quickPayEffectiveApr)}%`
-                    : "N/A"}
-                </strong>
+                Effective APR (simple, {state.quickPayPayoutDays ?? 2}d payout):{" "}
+                <strong className="text-sky-300">{qpAprText}</strong>
               </div>
               <div>
                 Annual QuickPay cost:{" "}
@@ -358,14 +401,23 @@ export default function FreightFactoringCalculator() {
           </div>
         </div>
 
-        <div className="hw-lcd-panel flex flex-wrap items-center justify-between gap-3 rounded-xl px-5 py-4 text-white">
+        <div className="hw-lcd-panel flex flex-wrap items-center justify-between gap-4 rounded-xl px-5 py-4 text-white">
           <div className="flex items-center gap-2">
             <Landmark size={18} className="text-emerald-400" />
-            <span className="text-sm font-semibold">
-              {calc.annualSavingsQuickPayVsFactoring >= 0
-                ? "QuickPay saves vs Factoring"
-                : "Factoring saves vs QuickPay"}
-            </span>
+            <div>
+              <div className="text-sm font-semibold">
+                {calc.annualSavingsQuickPayVsFactoring >= 0
+                  ? "QuickPay saves vs Factoring"
+                  : "Factoring saves vs QuickPay"}
+              </div>
+              <div className="text-xs text-slate-300">
+                Steady-State Working Capital Bridged:{" "}
+                <strong className="text-white">
+                  {formatSignedCurrency(calc.workingCapitalBridged, sym, { decimals: 0 })}
+                </strong>{" "}
+                ({state.monthlyInvoices} loads/mo × Net {state.standardNetDays}d)
+              </div>
+            </div>
           </div>
           <div className="text-xl font-black text-emerald-300">
             {formatSignedCurrency(Math.abs(calc.annualSavingsQuickPayVsFactoring), sym, { decimals: 0 })}/yr

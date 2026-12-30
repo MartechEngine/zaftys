@@ -61,7 +61,7 @@ const INITIAL_FREIGHT_RATE_STATE: FreightRateState = {
 };
 
 export default function FreightRateCalculator() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [state, setState] = useToolStorage<FreightRateState>(
     "zaftys_tool_freight_rate_v1",
     INITIAL_FREIGHT_RATE_STATE,
@@ -105,6 +105,8 @@ export default function FreightRateCalculator() {
     const qTruck = searchParams.get("truck");
     const qPayload = searchParams.get("payload");
     const qDist = searchParams.get("distance");
+    if (!qTruck && !qPayload && !qDist) return;
+
     const nextDist = qDist && Number(qDist) > 0 ? Number(qDist) : distanceKm;
     if (qDist && Number(qDist) > 0) {
       setDistanceKm(nextDist);
@@ -122,7 +124,15 @@ export default function FreightRateCalculator() {
         setTollInr(Math.round(nextDist * p.tollPerKm));
         setTollAuto(true);
       }
+    } else if (qPayload && Number(qPayload) > 0) {
+      setPayloadMt(Number(qPayload));
     }
+
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete("truck");
+    nextParams.delete("payload");
+    nextParams.delete("distance");
+    setSearchParams(nextParams, { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
 
@@ -221,16 +231,20 @@ export default function FreightRateCalculator() {
     result.midQuote,
   )}&distance=${distanceKm}&diesel=${Math.round(result.dieselCost)}&toll=${Math.round(
     tollInr,
-  )}&emi=${Math.round(result.fixedCost)}&batta=${Math.round(driverAndMisc)}`;
+  )}&emi=${Math.round(result.fixedCost)}&batta=${Math.round(driverAndMisc)}&other=${Math.round(
+    result.emptyReturnBuffer,
+  )}`;
+
+  const payloadExceedsPreset = payloadMt > currentPreset.payloadMt * 1.15;
 
   const summaryText = [
     `Indian FTL Freight Benchmark (ZAFTYS)`,
     `Truck: ${currentPreset.label}${laneName ? ` | Lane: ${laneName}` : ""} | Distance: ${distanceKm} km | Payload: ${payloadMt} MT`,
-    `Indicative Rate Band: ₹${Math.round(result.lowQuote).toLocaleString("en-IN")} – ₹${Math.round(result.highQuote).toLocaleString("en-IN")} (Mid: ₹${Math.round(result.midQuote).toLocaleString("en-IN")})`,
+    `Indicative Rate Band (Ex-GST): ₹${Math.round(result.lowQuote).toLocaleString("en-IN")} – ₹${Math.round(result.highQuote).toLocaleString("en-IN")} (Mid: ₹${Math.round(result.midQuote).toLocaleString("en-IN")})`,
     `Metrics: ₹${result.ratePerKm.toFixed(1)}/km | ₹${Math.round(result.ratePerMt).toLocaleString("en-IN")}/MT | PTKM: ₹${result.ptkm.toFixed(2)}`,
     `Cost Stack: Diesel ₹${Math.round(result.dieselCost).toLocaleString("en-IN")} | Toll+Crew ₹${Math.round(result.tollAndCrew).toLocaleString("en-IN")} | Fixed ₹${Math.round(result.fixedCost).toLocaleString("en-IN")}`,
     result.quoteComparison
-      ? `Quote Verdict: ${result.quoteComparison.verdict} (₹${Number(compareQuote).toLocaleString("en-IN")})`
+      ? `Quote Verdict: ${result.quoteComparison.verdict} (₹${Math.round(result.quoteComparison.quoteInr).toLocaleString("en-IN")})`
       : "",
     `Benchmark free: https://zaftys.com${paths.tools.freightRateCalculator}`,
   ]
@@ -316,6 +330,7 @@ export default function FreightRateCalculator() {
                 <button
                   key={c.label}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => handleDistanceChange(c.km, c.label)}
                   className={`min-h-[34px] rounded-xl px-2.5 py-1 text-[11px] font-semibold transition-all tabular-nums ${
                     active
@@ -350,7 +365,7 @@ export default function FreightRateCalculator() {
                         ? [
                             [
                               "Incoming Quote Verdict",
-                              `${result.quoteComparison.verdict} - ₹${Number(compareQuote).toLocaleString("en-IN")} (${result.quoteComparison.diffInr >= 0 ? "+" : ""}₹${Math.round(result.quoteComparison.diffInr).toLocaleString("en-IN")}, ${result.quoteComparison.diffPct >= 0 ? "+" : ""}${result.quoteComparison.diffPct.toFixed(1)}%)`,
+                              `${result.quoteComparison.verdict} - ₹${Math.round(result.quoteComparison.quoteInr).toLocaleString("en-IN")} (${result.quoteComparison.diffInr >= 0 ? "+" : ""}₹${Math.round(result.quoteComparison.diffInr).toLocaleString("en-IN")}, ${result.quoteComparison.diffPct >= 0 ? "+" : ""}${result.quoteComparison.diffPct.toFixed(1)}%)`,
                             ] as [string, string],
                           ]
                         : []),
@@ -413,6 +428,11 @@ export default function FreightRateCalculator() {
                   value={payloadMt}
                   onValueChange={setPayloadMt}
                 />
+                {payloadExceedsPreset && (
+                  <span className="mt-1 block text-[11px] font-semibold text-amber-300">
+                    Exceeds typical {currentPreset.payloadMt} MT legal payload for this class. Verify MoRTH GVW.
+                  </span>
+                )}
               </label>
               <label className="block">
                 <span className="mb-1.5 block text-xs font-semibold text-slate-200">Diesel Price (₹/L)</span>
@@ -553,7 +573,7 @@ export default function FreightRateCalculator() {
 
             <div className="hw-lcd-panel rounded-2xl p-4 text-white">
               <p className="text-[11px] font-bold uppercase tracking-wider text-sky-200/90">
-                Indicative Trip Rate Band
+                Indicative Trip Rate Band (Ex-GST · SAC 996511)
               </p>
               <p className="mt-1 font-heading text-2xl font-bold tabular-nums">
                 ₹{Math.round(result.lowQuote).toLocaleString("en-IN")} – ₹
@@ -578,7 +598,7 @@ export default function FreightRateCalculator() {
                     </span>
                   </div>
                   <p className="mt-1.5 leading-relaxed text-slate-200 tabular-nums">
-                    Quote ₹{Number(compareQuote).toLocaleString("en-IN")} is{" "}
+                    Quote ₹{Math.round(result.quoteComparison.quoteInr).toLocaleString("en-IN")} is{" "}
                     <strong className="text-white">
                       {result.quoteComparison.diffInr >= 0 ? "+" : ""}₹
                       {Math.round(result.quoteComparison.diffInr).toLocaleString("en-IN")} (
@@ -689,6 +709,7 @@ export default function FreightRateCalculator() {
         <div className="pt-1">
           <button
             type="button"
+            aria-expanded={showTruckDirectory}
             className="hw-key inline-flex min-h-[40px] items-center rounded-xl px-4 py-2 text-xs font-bold text-slate-100"
             onClick={() => setShowTruckDirectory((prev) => !prev)}
           >

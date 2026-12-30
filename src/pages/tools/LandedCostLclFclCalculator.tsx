@@ -1,5 +1,5 @@
-import { useMemo } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useMemo } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import {
   GlobalToolShell,
@@ -57,6 +57,7 @@ const INITIAL_LANDED_COST_STATE: LandedCostState = {
 };
 
 const LandedCostLclFclCalculator = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [state, setState, clearState] = useToolStorage<LandedCostState>(
     "zaftys_global_landed_cost_v1",
     INITIAL_LANDED_COST_STATE,
@@ -89,9 +90,31 @@ const LandedCostLclFclCalculator = () => {
   const setFcl20AllIn = (v: number) => setState((p) => ({ ...p, fcl20AllIn: v }));
   const setFcl40AllIn = (v: number) => setState((p) => ({ ...p, fcl40AllIn: v }));
   const setInsurancePct = (v: number) => setState((p) => ({ ...p, insurancePct: v }));
-  const setDutyBasis = (v: "fob" | "cif") => setState((p) => ({ ...p, dutyBasis: v }));
+  const setDutyBasis = (v: "fob" | "cif") =>
+    setState((p) => ({
+      ...p,
+      dutyBasis: v,
+      // Auto-zero default 19% EU VAT when switching to US CBP FOB (US has no federal import VAT)
+      vatPct: v === "fob" && p.vatPct === 19 ? 0 : p.vatPct,
+    }));
   const setDutyPct = (v: number) => setState((p) => ({ ...p, dutyPct: v }));
   const setVatPct = (v: number) => setState((p) => ({ ...p, vatPct: v }));
+
+  // Hydrate CBM & Weight handoff from Tool 09 (CBM & DIM Weight Calculator)
+  useEffect(() => {
+    const qCbm = searchParams.get("cbm");
+    const qWt = searchParams.get("weightKg");
+    if (!qCbm && !qWt) return;
+    setState((p) => ({
+      ...p,
+      ...(qCbm && Number(qCbm) > 0 ? { cbm: Number(qCbm) } : {}),
+      ...(qWt && Number(qWt) > 0 ? { weightKg: Number(qWt) } : {}),
+    }));
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete("cbm");
+    nextParams.delete("weightKg");
+    setSearchParams(nextParams, { replace: true });
+  }, [searchParams, setSearchParams, setState]);
 
   const sym = SYMBOLS[currency];
 
@@ -103,26 +126,38 @@ const LandedCostLclFclCalculator = () => {
     const safeLclFixed = Math.max(0, Number(lclFixedFees) || 0);
     const safeFcl20 = Math.max(0, Number(fcl20AllIn) || 0);
     const safeFcl40 = Math.max(0, Number(fcl40AllIn) || 0);
+    const zeroShipment = safeCbm <= 0 && safeWeightKg <= 0;
 
     const billableWm = Math.max(safeCbm, safeWeightKg / 1000);
-    const lclFreight = billableWm * safeLclRate + safeLclFixed;
-    const minSingleFcl = Math.min(safeFcl20, safeFcl40);
+    const lclFreight = zeroShipment ? 0 : billableWm * safeLclRate + safeLclFixed;
+    // Break-even CBM is strictly computed against 20ft FCL all-in quote
     const breakEvenCbm =
-      safeLclRate > 0 ? Math.max(0, (minSingleFcl - safeLclFixed) / safeLclRate) : 0;
+      safeLclRate > 0 && safeFcl20 > 0 ? Math.max(0, (safeFcl20 - safeLclFixed) / safeLclRate) : 0;
 
     // Enforce realistic ISO container usable capacity (20ft <= 28 CBM / 28,200 kg; 40ft DV <= 58 CBM / 26,700 kg)
     const fits20ft = safeCbm <= 28 && safeWeightKg <= 28200;
     const fits40ft = safeCbm <= 58 && safeWeightKg <= 26700;
-    const fcl20Containers = Math.max(1, Math.ceil(Math.max(safeCbm / 28, safeWeightKg / 28200)));
-    const fcl40Containers = Math.max(1, Math.ceil(Math.max(safeCbm / 58, safeWeightKg / 26700)));
+    const fcl20Containers = zeroShipment ? 0 : Math.max(1, Math.ceil(Math.max(safeCbm / 28, safeWeightKg / 28200)));
+    const fcl40Containers = zeroShipment ? 0 : Math.max(1, Math.ceil(Math.max(safeCbm / 58, safeWeightKg / 26700)));
     const effective20ftCost = safeFcl20 * fcl20Containers;
     const effective40ftCost = safeFcl40 * fcl40Containers;
 
+    // Only compare modes that have a valid > 0 quote (prevent unquoted $0 container from winning as free!)
     const candidates: { name: string; cost: number }[] = [
       { name: "Ocean LCL", cost: lclFreight },
-      { name: fcl20Containers === 1 ? "20ft FCL" : `${fcl20Containers}× 20ft FCL`, cost: effective20ftCost },
-      { name: fcl40Containers === 1 ? "40ft FCL" : `${fcl40Containers}× 40ft FCL`, cost: effective40ftCost },
     ];
+    if (safeFcl20 > 0 && !zeroShipment) {
+      candidates.push({
+        name: fcl20Containers === 1 ? "20ft FCL" : `${fcl20Containers}× 20ft FCL`,
+        cost: effective20ftCost,
+      });
+    }
+    if (safeFcl40 > 0 && !zeroShipment) {
+      candidates.push({
+        name: fcl40Containers === 1 ? "40ft FCL" : `${fcl40Containers}× 40ft FCL`,
+        cost: effective40ftCost,
+      });
+    }
     const bestOption = candidates.reduce((best, cur) => (cur.cost < best.cost ? cur : best), candidates[0]);
 
     const savingsVsLcl = lclFreight - bestOption.cost;
@@ -144,6 +179,7 @@ const LandedCostLclFclCalculator = () => {
     const costPerUnit = safeUnits > 0 ? totalLandedCost / safeUnits : 0;
 
     return {
+      zeroShipment,
       billableWm,
       lclFreight,
       breakEvenCbm,
@@ -185,6 +221,7 @@ const LandedCostLclFclCalculator = () => {
       badge: "ZAFTYS Global Tools",
       timezone: "UTC",
       footerUrl: "zaftys.com/free-tools",
+      currencyNote: true,
       sections: [
         {
           heading: "Ocean Mode Comparison",
@@ -278,7 +315,7 @@ const LandedCostLclFclCalculator = () => {
 
         <div className="grid gap-3 rounded-xl border border-white/10 bg-white/5 p-4 sm:grid-cols-4">
           <label className="block">
-            <span className="mb-1 block text-[10px] uppercase text-slate-400">LCL Rate ({sym}/CBM)</span>
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">LCL Rate ({sym}/W/M)</span>
             <ToolNumberInput min={0} value={lclRatePerCbm} onValueChange={setLclRatePerCbm} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
           </label>
           <label className="block">
@@ -295,7 +332,7 @@ const LandedCostLclFclCalculator = () => {
           </label>
           <label className="block">
             <span className="mb-1 block text-[10px] uppercase text-slate-400">Insurance (%)</span>
-            <ToolNumberInput min={0} value={insurancePct} onValueChange={setInsurancePct} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+            <ToolNumberInput min={0} max={25} value={insurancePct} onValueChange={setInsurancePct} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
           </label>
           <label className="block">
             <span className="mb-1 block text-[10px] uppercase text-slate-400">Duty Basis</span>
@@ -306,13 +343,25 @@ const LandedCostLclFclCalculator = () => {
           </label>
           <label className="block">
             <span className="mb-1 block text-[10px] uppercase text-slate-400">Import Duty (%)</span>
-            <ToolNumberInput min={0} value={dutyPct} onValueChange={setDutyPct} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+            <ToolNumberInput min={0} max={100} value={dutyPct} onValueChange={setDutyPct} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
           </label>
           <label className="block">
             <span className="mb-1 block text-[10px] uppercase text-slate-400">VAT / GST (%)</span>
-            <ToolNumberInput min={0} value={vatPct} onValueChange={setVatPct} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+            <ToolNumberInput min={0} max={100} value={vatPct} onValueChange={setVatPct} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
           </label>
         </div>
+
+        {dutyBasis === "fob" && (
+          <p className="rounded-lg border border-sky-400/30 bg-sky-500/10 px-3 py-2 text-xs text-sky-200">
+            US CBP FOB Note: The United States has no federal import VAT (default set to 0%), but ocean imports typically incur Merchandise Processing Fee (MPF ~0.3464%, min $32.71 / max $634.62) and Harbor Maintenance Fee (HMF 0.125%).
+          </p>
+        )}
+
+        {calc.zeroShipment && (
+          <p className="rounded-lg border border-amber-400/35 bg-amber-500/15 px-3 py-2 text-xs text-amber-200">
+            Enter a Shipment CBM or Gross Weight above 0 to compare Ocean LCL vs 20ft/40ft FCL costs.
+          </p>
+        )}
 
         {/* Results */}
         <div className="rounded-xl border border-sky-400/30 bg-slate-950/75 p-4 sm:p-5 space-y-4">
