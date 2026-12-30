@@ -7,6 +7,8 @@ import {
   type AdContext,
   type AdSlotId,
 } from "@/lib/ad-slots-config";
+import { externalLinks } from "@/lib/constants";
+import { paths } from "@/lib/site-paths";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
@@ -399,7 +401,7 @@ export function SmartAdSlot({
     <a
       href={creative.href}
       target="_blank"
-      rel="sponsored noopener noreferrer"
+      rel={config.mode === "house" ? "noopener noreferrer" : "sponsored noopener noreferrer"}
       aria-label={creative.headline}
       onClick={handleClick}
       className={fallbackClasses}
@@ -775,6 +777,304 @@ export function MobileHorizontalAdCarousel({
             </div>
           );
         })}
+      </div>
+    </section>
+  );
+}
+
+type BlogRotatorSlide = {
+  id: string;
+  badge: string;
+  headline: string;
+  body: string;
+  ctaLabel: string;
+  href: string;
+  external?: boolean;
+  bgClass: string;
+  badgeClass: string;
+  ctaClass: string;
+  kind: "desktop" | "phones";
+  previewImg: string;
+  previewAlt: string;
+  secondaryImg?: string;
+  secondaryAlt?: string;
+};
+
+const BLOG_PRODUCT_ROTATOR_SLIDES: readonly BlogRotatorSlide[] = [
+  {
+    id: "blog-rotator-tms",
+    badge: "ZAFTYS TMS · $0 Solo Forever",
+    headline: "Run Domestic & EXIM Dispatch on One Agentic Transport OS",
+    body: "3-copy LR/Bilty Print Studio, Party vs Truck-Hire dual ledger, TallyPrime export, 5-Rule Gate check, and live zero-login tracking links.",
+    ctaLabel: "Explore ZAFTYS TMS",
+    href: paths.technology.tms,
+    bgClass:
+      "bg-gradient-to-br from-[#0b1b36] via-[#13305e] to-[#1d4ed8]/85",
+    badgeClass: "border border-orange-300/40 bg-orange-500/20 text-orange-200",
+    ctaClass: "bg-accent text-white hover:bg-accent-light",
+    kind: "desktop",
+    previewImg: "/images/tms/2026-command-center.webp",
+    previewAlt: "ZAFTYS TMS command center for domestic and EXIM dispatch",
+  },
+  {
+    id: "blog-rotator-nanc",
+    badge: "NAN-C AI · Local Sovereign Intelligence",
+    headline: "Automate Weighbridge Audit, Bilty OCR & Rate Checks Locally",
+    body: "Runs on Edge (4 GB+ RAM mobile), Core (4-16 GB GPU), and Max (24-32 GB GPU or Cloud) with deterministic NO_LLM_MATH checks and human Confirm Cards.",
+    ctaLabel: "Explore NAN-C AI",
+    href: paths.nanC,
+    bgClass:
+      "bg-gradient-to-br from-[#091826] via-[#0f3443] to-[#0d9488]/85",
+    badgeClass: "border border-emerald-300/40 bg-emerald-400/20 text-emerald-100",
+    ctaClass: "bg-emerald-400 text-[#052e2b] hover:bg-emerald-300",
+    kind: "desktop",
+    previewImg: "/images/tms/2026-nan-c-approve.webp",
+    previewAlt: "NAN-C local AI approval guardrails inside ZAFTYS TMS",
+  },
+  {
+    id: "blog-rotator-tranzfort",
+    badge: "TranZfort App · 0% Commission",
+    headline: "Post 20 Loads/Day Free, Find Return Loads & Hire Drivers",
+    body: "0% commission and $0 monthly charges for shippers, truckers, and commercial drivers (no truck or RC needed to apply for driving jobs).",
+    ctaLabel: "Get TranZfort App",
+    href: externalLinks.tranzfortPlayStore,
+    external: true,
+    bgClass:
+      "bg-gradient-to-br from-[#0f2b27] via-[#134e4a] to-[#c2410c]/90",
+    badgeClass: "border border-amber-300/45 bg-amber-400/20 text-amber-100",
+    ctaClass: "bg-amber-400 text-[#2b1404] hover:bg-amber-300",
+    kind: "phones",
+    previewImg: "/images/tranzfort/2026-trucker-home.webp",
+    previewAlt: "TranZfort Android app trucker home screen for finding 0% commission loads",
+    secondaryImg: "/images/tranzfort/chat-load-card-2026.png",
+    secondaryAlt: "TranZfort in-app chat with pinned load card",
+  },
+];
+
+/**
+ * In-between blog scrolling product banner rotator pitching ZAFTYS TMS, NAN-C AI, and TranZfort App.
+ * Used exclusively inside blog post bodies (after Quick Answer / Key Takeaways and mid-article).
+ * Smooth horizontal auto-scroll that pauses on hover/focus and respects prefers-reduced-motion.
+ */
+export function BlogProductBannerRotator({
+  initialIndex = 0,
+  slotId = "post_answer",
+  className,
+}: {
+  initialIndex?: number;
+  slotId?: "post_answer" | "mid_card";
+  className?: string;
+}) {
+  const count = BLOG_PRODUCT_ROTATOR_SLIDES.length;
+  const [activeIndex, setActiveIndex] = useState(((initialIndex % count) + count) % count);
+  const [isPaused, setIsPaused] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : false,
+  );
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = () => setPrefersReducedMotion(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    if (isPaused || prefersReducedMotion) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % count);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [count, isPaused, prefersReducedMotion]);
+
+  const handleSlideClick = (slide: BlogRotatorSlide) => {
+    trackEvent("sponsor_slot_click", {
+      slot_id: slotId,
+      sponsor_id: slide.id,
+      target_url: slide.href,
+    });
+  };
+
+  return (
+    <section
+      data-nosnippet
+      aria-label="ZAFTYS TMS, NAN-C AI, and TranZfort App highlights"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
+      className={cn(
+        "my-6 overflow-hidden rounded-xl border border-navy/20 bg-[#0b1b36] shadow-md",
+        className,
+      )}
+    >
+      <div className="flex items-center justify-between border-b border-white/10 bg-[#081326] px-4 py-2">
+        <div className="flex items-center gap-2">
+          <span className="text-[10px] font-heading font-bold uppercase tracking-widest text-white/75">
+            ZAFTYS Platform
+          </span>
+          <div className="flex items-center gap-1.5" role="tablist" aria-label="Choose product banner">
+            {BLOG_PRODUCT_ROTATOR_SLIDES.map((slide, idx) => (
+              <button
+                key={slide.id}
+                type="button"
+                role="tab"
+                aria-selected={activeIndex === idx}
+                aria-label={`Show ${slide.badge}`}
+                onClick={() => setActiveIndex(idx)}
+                className={cn(
+                  "h-1.5 rounded-full transition-all",
+                  activeIndex === idx ? "w-5 bg-accent" : "w-1.5 bg-white/30 hover:bg-white/55",
+                )}
+              />
+            ))}
+          </div>
+        </div>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            aria-label="Previous banner"
+            onClick={() => setActiveIndex((prev) => (prev - 1 + count) % count)}
+            className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white/85 transition-colors hover:bg-white/20 hover:text-white"
+          >
+            <ChevronLeft size={13} />
+          </button>
+          <button
+            type="button"
+            aria-label="Next banner"
+            onClick={() => setActiveIndex((prev) => (prev + 1) % count)}
+            className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white/85 transition-colors hover:bg-white/20 hover:text-white"
+          >
+            <ChevronRight size={13} />
+          </button>
+        </div>
+      </div>
+
+      <div className="overflow-hidden">
+        <div
+          className="flex transition-transform duration-500 ease-out"
+          style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+        >
+          {BLOG_PRODUCT_ROTATOR_SLIDES.map((slide, idx) => {
+            const inner = (
+              <div
+                className={cn(
+                  "relative grid min-h-[156px] w-full items-center gap-4 overflow-hidden p-4 sm:min-h-[168px] sm:grid-cols-[minmax(0,1fr)_220px] sm:p-5",
+                  slide.bgClass,
+                )}
+              >
+                {/* Subtle ambient glow accent */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-white/10 blur-2xl"
+                />
+
+                <div className="relative z-10 min-w-0 space-y-2">
+                  <span
+                    className={cn(
+                      "inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-heading font-bold uppercase tracking-wider",
+                      slide.badgeClass,
+                    )}
+                  >
+                    {slide.badge}
+                  </span>
+                  <h3 className="font-heading text-sm font-bold leading-snug text-white md:text-base">
+                    {slide.headline}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-white/85">{slide.body}</p>
+                  <span
+                    className={cn(
+                      "mt-1 inline-flex items-center rounded-lg px-3 py-1.5 text-xs font-bold shadow-sm transition-colors",
+                      slide.ctaClass,
+                    )}
+                  >
+                    {slide.ctaLabel} &rarr;
+                  </span>
+                </div>
+
+                {/* Fixed aspect-[16/10] visual frame so all slides share identical placeholder height */}
+                {slide.kind === "phones" ? (
+                  <div className="relative z-10 hidden aspect-[16/10] w-full items-end justify-center overflow-hidden rounded-xl border border-white/20 bg-black/25 px-3 pt-2.5 shadow-lg sm:flex">
+                    <div className="relative z-20 -mr-4 h-[108%] w-[46%] overflow-hidden rounded-t-xl border-2 border-white/80 bg-white shadow-xl">
+                      <img
+                        src={slide.previewImg}
+                        alt={slide.previewAlt}
+                        width={200}
+                        height={400}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover object-top"
+                      />
+                    </div>
+                    {slide.secondaryImg ? (
+                      <div className="relative z-10 h-[96%] w-[46%] translate-y-1 overflow-hidden rounded-t-xl border-2 border-white/60 bg-white shadow-lg">
+                        <img
+                          src={slide.secondaryImg}
+                          alt={slide.secondaryAlt ?? slide.headline}
+                          width={200}
+                          height={400}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover object-top"
+                        />
+                      </div>
+                    ) : null}
+                  </div>
+                ) : (
+                  <div className="relative z-10 hidden overflow-hidden rounded-xl border border-white/25 bg-[#0c1220] shadow-xl sm:block">
+                    <div className="flex items-center gap-1 border-b border-white/10 bg-[#141c2f] px-2 py-1">
+                      <span className="h-1.5 w-1.5 rounded-full bg-rose-400/80" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-amber-400/80" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/80" />
+                    </div>
+                    <img
+                      src={slide.previewImg}
+                      alt={slide.previewAlt}
+                      width={400}
+                      height={225}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[16/9] w-full object-cover object-left-top"
+                    />
+                  </div>
+                )}
+              </div>
+            );
+
+            return (
+              <div
+                key={slide.id}
+                aria-hidden={activeIndex !== idx}
+                className="w-full shrink-0"
+              >
+                {slide.external ? (
+                  <a
+                    href={slide.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={activeIndex === idx ? 0 : -1}
+                    onClick={() => handleSlideClick(slide)}
+                    className="block transition-opacity hover:opacity-95"
+                  >
+                    {inner}
+                  </a>
+                ) : (
+                  <Link
+                    to={slide.href}
+                    tabIndex={activeIndex === idx ? 0 : -1}
+                    onClick={() => handleSlideClick(slide)}
+                    className="block transition-opacity hover:opacity-95"
+                  >
+                    {inner}
+                  </Link>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

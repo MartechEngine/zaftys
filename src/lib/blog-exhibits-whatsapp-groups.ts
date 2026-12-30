@@ -38,7 +38,7 @@ export const waGroupsKpis: readonly BlogKpi[] = [
     value: "0% commission",
     label: "Up to 20 free loads daily",
     detail:
-      "Free Android matching with Hindi/English voice read-aloud and direct 1-to-1 chat. Same verified supplier login opens app.zaftys.com ($0 Solo TMS).",
+      "Free Android matching with Hindi/English voice read-aloud and direct 1-to-1 chat. Pairs natively with ZAFTYS $0 Solo TMS (app.zaftys.com/request-access) via 1-click overflow.",
   },
 ] as const;
 

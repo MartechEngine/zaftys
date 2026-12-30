@@ -158,7 +158,7 @@ export const softwareApplicationSchema = {
   operatingSystem: "Web, Windows, Android",
   featureList: [
     "Unified Domestic Road (FTL/PTL) and International Multimodal EXIM (Ocean, Air, Rail)",
-    "Chat-First NAN-C AI Agent with MCP Tool Bus and Green/Yellow/Red Guardrails",
+    "Agentic NAN-C AI with MCP Tool Bus and Green/Yellow/Red Guardrails",
     "Offline-First Desktop App with A4/Thermal Print Studio (LR/Bilty & EXIM Trade Docs)",
     "3D Container & Pallet Load Optimization and Free Trade Data Mirror (HTS, TARIC, CSL, FX)",
     "BYOC Carrier APIs (DCSA v3.0 & IATA ONE Record), Email/PDF-to-DCSA Parsing & Demurrage Clocks",
@@ -246,7 +246,7 @@ export const softwareApplicationSchema = {
     },
   ],
   description:
-    "Global Domestic & International EXIM Chat-First Agentic Transport Management System. Start $0 Solo forever with unlimited local NAN-C AI, or scale with $79/mo Domestic Team, $179/mo International Team, and Enterprise plans.",
+    "Global Domestic & International EXIM Agentic Transport Management System. Start $0 Solo forever with local data-sovereign NAN-C AI, or scale with $79/mo Domestic Team, $179/mo International Team, and Enterprise plans.",
   provider: organizationRef,
   url: `${BASE}/zaftys-tms`,
   installUrl: "https://app.zaftys.com",

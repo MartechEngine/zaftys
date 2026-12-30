@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from "react";
-import { ArrowRight, CheckCircle2, Route, Truck, Users } from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
+import { ArrowRight, CheckCircle2, Pause, Play, Route, Truck, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -48,15 +48,33 @@ export function HomeOperatingModelSection({
   const verticals = operatingModel.verticals;
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(true);
+  const [isPausedByHover, setIsPausedByHover] = useState(false);
   const [quickOrigin, setQuickOrigin] = useState("");
   const [quickDest, setQuickDest] = useState("");
   const [quickBody, setQuickBody] = useState<string>(QUICK_BODY_OPTIONS[0]);
 
   const active = verticals[activeIndex];
 
+  useEffect(() => {
+    if (!autoPlay || isPausedByHover) return;
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => {
+        const next = (prev + 1) % verticals.length;
+        setQuickBody(verticals[next].defaultBodyType);
+        return next;
+      });
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [autoPlay, isPausedByHover, verticals]);
+
   function handleSelectVertical(idx: number) {
     setActiveIndex(idx);
     setQuickBody(verticals[idx].defaultBodyType);
+    setAutoPlay(false);
   }
 
   function handleQuickSubmit(e: FormEvent) {
@@ -90,26 +108,43 @@ export function HomeOperatingModelSection({
         </div>
 
         {/* 5-Vertical Corridor & Equipment Switcher */}
-        <div className="mb-10 rounded-xl border border-border bg-white p-5 shadow-sm sm:p-7">
-          <div className="mb-6 flex flex-wrap items-center justify-center gap-1.5 rounded-xl border border-border bg-surface p-1.5">
-            {verticals.map((item, idx) => {
-              const selected = idx === activeIndex;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleSelectVertical(idx)}
-                  className={cn(
-                    "rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
-                    selected
-                      ? "bg-accent text-white shadow-sm"
-                      : "text-navy/75 hover:bg-white hover:text-navy",
-                  )}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
+        <div
+          className="mb-10 rounded-xl border border-border bg-white p-5 shadow-sm sm:p-7"
+          onMouseEnter={() => setIsPausedByHover(true)}
+          onMouseLeave={() => setIsPausedByHover(false)}
+          onFocusCapture={() => setIsPausedByHover(true)}
+          onBlurCapture={() => setIsPausedByHover(false)}
+        >
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface p-1.5">
+            <div className="flex flex-1 flex-wrap items-center justify-center gap-1.5">
+              {verticals.map((item, idx) => {
+                const selected = idx === activeIndex;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleSelectVertical(idx)}
+                    className={cn(
+                      "rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                      selected
+                        ? "bg-accent text-white shadow-sm"
+                        : "text-navy/75 hover:bg-white hover:text-navy",
+                    )}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+            <button
+              type="button"
+              onClick={() => setAutoPlay((p) => !p)}
+              aria-label={autoPlay ? "Pause corridor auto-rotation" : "Resume corridor auto-rotation"}
+              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border bg-white px-2.5 py-1 text-[11px] font-semibold text-navy/80 transition-colors hover:border-primary/40 hover:text-navy"
+            >
+              {autoPlay ? <Pause size={11} /> : <Play size={11} />}
+              {autoPlay ? "Auto" : "Paused"}
+            </button>
           </div>
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
@@ -267,7 +302,7 @@ export function HomeOperatingModelSection({
                       <span className="font-heading text-xs font-bold tracking-[0.2em] text-accent">
                         {item.step}
                       </span>
-                      <div className="flex h-11 w-11 items-center justify-center border border-border bg-white text-primary">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-white text-primary">
                         <Icon size={22} />
                       </div>
                     </div>
@@ -288,7 +323,7 @@ export function HomeOperatingModelSection({
           })}
         </ol>
 
-        <div className="mx-auto max-w-3xl border border-border bg-white px-6 py-5 text-center">
+        <div className="mx-auto max-w-3xl rounded-xl border border-border bg-white px-6 py-5 text-center">
           <p className="mb-1 text-sm text-muted-foreground">{operatingModel.supporting}</p>
           <p className="text-sm font-medium text-navy">{operatingModel.tagline}</p>
         </div>

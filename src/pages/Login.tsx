@@ -37,7 +37,7 @@ const Login = () => {
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
             Workspace authentication and vetted B2B onboarding run directly inside{" "}
-            <span className="font-semibold text-navy">app.zaftys.com</span>. Existing team seats and verified TranZfort Suppliers can sign in immediately; new workspaces are reviewed within 1 business day.
+            <span className="font-semibold text-navy">app.zaftys.com</span>. Existing team seats can sign in immediately; new Solo, Team, and Enterprise workspaces are verified within 1 business day (company name &amp; phone/GST check) to keep the network spam-free.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">

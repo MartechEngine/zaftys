@@ -202,7 +202,7 @@ function PathCard({
   return (
     <Card
       id={id}
-      className={`scroll-mt-32 border border-border shadow-sm ${surface ? "bg-surface" : "bg-white"}`}
+      className={`scroll-mt-32 rounded-xl border border-border shadow-sm ${surface ? "bg-surface" : "bg-white"}`}
     >
       <CardContent className="flex h-full flex-col p-8">
         <h3 className="mb-3 font-heading text-2xl font-bold text-navy">{title}</h3>

@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { MonochromeSelect } from "@/components/ui/monochrome-select";
 import { MapPin, Phone, Mail, Clock, Send, MessageSquare, Loader2 } from "lucide-react";
 import SEO from "@/components/SEO";
 import { PageHero } from "@/components/PageHero";
@@ -232,8 +233,8 @@ const Contact = () => {
         <div className="section-band-inner">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {contactInfo.map((info, index) => (
-            <div key={index} className="border border-border bg-surface p-6 text-center">
-              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center border border-border bg-white text-primary">
+            <div key={index} className="rounded-xl border border-border bg-surface p-6 text-center">
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg border border-border bg-white text-primary">
                 <info.icon size={22} />
               </div>
               <h2 className="mb-2 font-heading text-lg font-bold text-navy">{info.title}</h2>
@@ -436,7 +437,7 @@ const Contact = () => {
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="quote">Freight quote (any truck class)</SelectItem>
-                        <SelectItem value="demo">ZAFTYS TMS demo</SelectItem>
+                        <SelectItem value="demo">ZAFTYS TMS / Enterprise PoV &amp; Onboarding</SelectItem>
                         <SelectItem value="network-partner">Network partner / fleet registration</SelectItem>
                         <SelectItem value="tranzfort-post">TranZfort (post loads)</SelectItem>
                         <SelectItem value="tranzfort-find">TranZfort (find loads)</SelectItem>
@@ -449,68 +450,64 @@ const Contact = () => {
                   {formData.interest === "demo" ? (
                     <div className="space-y-4 rounded-xl border border-navy/15 bg-surface p-4">
                       <p className="text-xs font-bold uppercase tracking-wider text-navy">
-                        Demo Qualification (Helps Us Tailor Your 15-Min Walkthrough)
+                        Workspace &amp; Onboarding Qualification
                       </p>
                       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                         <div className="space-y-1.5">
                           <Label htmlFor="role" className="text-xs">Your Role</Label>
-                          <select
+                          <MonochromeSelect
                             id="role"
-                            className="flex h-11 w-full rounded-md border border-input bg-white px-3 py-2 text-sm"
-                            value={formData.role}
-                            onChange={(e) => setFormData((p) => ({ ...p, role: e.target.value }))}
-                          >
-                            <option value="">Select role</option>
-                            <option>Owner / Managing Director</option>
-                            <option>Dispatch / Ops Manager</option>
-                            <option>Accounts / Billing Head</option>
-                            <option>Shipper / Plant Logistics</option>
-                          </select>
+                            value={formData.role || "Select role"}
+                            options={[
+                              "Owner / Managing Director",
+                              "Dispatch / Ops Manager",
+                              "Accounts / Billing Head",
+                              "Shipper / Plant Logistics",
+                            ]}
+                            onChange={(val) => setFormData((p) => ({ ...p, role: val }))}
+                          />
                         </div>
                         <div className="space-y-1.5">
                           <Label htmlFor="fleetBand" className="text-xs">Fleet / Monthly Volume</Label>
-                          <select
+                          <MonochromeSelect
                             id="fleetBand"
-                            className="flex h-11 w-full rounded-md border border-input bg-white px-3 py-2 text-sm"
-                            value={formData.fleetBand}
-                            onChange={(e) => setFormData((p) => ({ ...p, fleetBand: e.target.value }))}
-                          >
-                            <option value="">Select size</option>
-                            <option>1–10 Trucks</option>
-                            <option>10–50 Trucks</option>
-                            <option>50+ Trucks</option>
-                            <option>Broker / 3PL / Multi-Branch</option>
-                          </select>
+                            value={formData.fleetBand || "Select size"}
+                            options={[
+                              "1-10 Trucks",
+                              "10-50 Trucks",
+                              "50+ Trucks",
+                              "Broker / 3PL / Multi-Branch",
+                            ]}
+                            onChange={(val) => setFormData((p) => ({ ...p, fleetBand: val }))}
+                          />
                         </div>
                         <div className="space-y-1.5">
                           <Label htmlFor="currentTools" className="text-xs">Current Tools</Label>
-                          <select
+                          <MonochromeSelect
                             id="currentTools"
-                            className="flex h-11 w-full rounded-md border border-input bg-white px-3 py-2 text-sm"
-                            value={formData.currentTools}
-                            onChange={(e) => setFormData((p) => ({ ...p, currentTools: e.target.value }))}
-                          >
-                            <option value="">Select current setup</option>
-                            <option>WhatsApp + Excel</option>
-                            <option>Tally + Paper Bilty</option>
-                            <option>Existing TMS Software</option>
-                          </select>
+                            value={formData.currentTools || "Select current setup"}
+                            options={[
+                              "WhatsApp + Excel",
+                              "Tally + Paper Bilty",
+                              "Existing TMS Software",
+                            ]}
+                            onChange={(val) => setFormData((p) => ({ ...p, currentTools: val }))}
+                          />
                         </div>
                         <div className="space-y-1.5">
                           <Label htmlFor="priorityPain" className="text-xs">Priority Focus</Label>
-                          <select
+                          <MonochromeSelect
                             id="priorityPain"
-                            className="flex h-11 w-full rounded-md border border-input bg-white px-3 py-2 text-sm"
-                            value={formData.priorityPain}
-                            onChange={(e) => setFormData((p) => ({ ...p, priorityPain: e.target.value }))}
-                          >
-                            <option value="">Select priority</option>
-                            <option>Bilty / LR Print Studio & Billing</option>
-                            <option>Dispatch Board & Shipper Tracking</option>
-                            <option>Desktop App & Local Print</option>
-                            <option>NAN-C (OCR + Approvals)</option>
-                            <option>Fleet Maintenance & Compliance</option>
-                          </select>
+                            value={formData.priorityPain || "Select priority"}
+                            options={[
+                              "Bilty / LR Print Studio & Billing",
+                              "Dispatch Board & Shipper Tracking",
+                              "Desktop App & Local Print",
+                              "NAN-C (OCR + Approvals)",
+                              "Fleet Maintenance & Compliance",
+                            ]}
+                            onChange={(val) => setFormData((p) => ({ ...p, priorityPain: val }))}
+                          />
                         </div>
                       </div>
                     </div>
@@ -549,7 +546,7 @@ const Contact = () => {
               <div>
                 <h3 className="text-2xl font-heading font-bold mb-6 text-navy">Frequently Asked Questions</h3>
                 <div className="space-y-6">
-                  <div className="border border-border bg-white p-6">
+                  <div className="rounded-xl border border-border bg-white p-6">
                     <h4 className="font-bold text-navy mb-2 flex items-center gap-2">
                       <Clock size={18} className="text-accent" /> What are your operating hours?
                     </h4>
@@ -557,7 +554,7 @@ const Contact = () => {
                       Our pan-India dispatch desk is open Mon–Sat, 9:00 AM to 6:00 PM IST. Active contracted shipments have 24/7 dispatch coordination through your assigned desk contact.
                     </p>
                   </div>
-                  <div className="border border-border bg-white p-6">
+                  <div className="rounded-xl border border-border bg-white p-6">
                     <h4 className="font-bold text-navy mb-2 flex items-center gap-2">
                       <MessageSquare size={18} className="text-accent" /> How quickly can I get a quote?
                     </h4>
@@ -568,7 +565,7 @@ const Contact = () => {
                 </div>
               </div>
 
-              <div className="relative overflow-hidden border border-border bg-navy p-8 text-white">
+              <div className="relative overflow-hidden rounded-xl border border-border bg-navy p-8 text-white">
                 <div className="absolute top-0 right-0 p-4 opacity-10">
                   <MessageSquare size={100} />
                 </div>
@@ -579,7 +576,7 @@ const Contact = () => {
                 <WhatsAppButton label="WhatsApp Priority Line" className="w-full" placement="contact-priority" />
               </div>
 
-              <div className="border border-border bg-surface p-6">
+              <div className="rounded-xl border border-border bg-surface p-6">
                 <h3 className="text-lg font-heading font-bold text-navy mb-3">Explore ZAFTYS</h3>
                 <ul className="space-y-2 text-sm">
                   <li><Link to={paths.logistics.hub} className="text-primary hover:underline">Logistics and transportation</Link></li>

@@ -45,7 +45,7 @@ const LEAK_ITEMS: readonly LeakItem[] = [
     title: "Human Confirm Cards & 24-Hour Undo",
     status: "Live",
     summary:
-      "Every consequential update—ledger postings, rate overrides, or overflow pushes—pauses at a structured Confirm Card with 24-hour rollback.",
+      "Every consequential update (ledger postings, rate overrides, or overflow pushes) pauses at a structured Confirm Card with 24-hour rollback.",
     bullets: [
       "Shows exact financial or operational impact before committing",
       "24-hour Undo snapshot reverses the last AI-assisted mutation cleanly",

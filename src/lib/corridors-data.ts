@@ -11,33 +11,34 @@ import { wave2Corridors } from "@/lib/corridors-wave2";
 /** Cities / hubs covered across our owned fleet and national corridors (plus HQ). */
 export const gbpServiceCities = [
   "Mumbai",
-  "Hazira",
-  "Haldia",
-  "Bellary (Ballari)",
-  "Mundra",
+  "Navi Mumbai (Kalamboli / Taloja / Bhiwandi)",
   "JNPT / Nhava Sheva",
-  "Pune",
-  "Nagpur",
-  "Delhi",
-  "Noida",
-  "Gurugram",
-  "Surat",
-  "Silvassa",
-  "Vapi",
+  "Wada (Palghar)",
+  "Pune (Chakan / Ranjangaon)",
+  "Chhatrapati Sambhajinagar (Aurangabad)",
+  "Jalna",
+  "Nagpur (Butibori / MIHAN)",
+  "Hinganghat",
   "Chandrapur",
   "Wardha",
+  "Hazira",
+  "Vapi",
+  "Silvassa",
+  "Surat",
+  "Raipur",
+  "Durg / Bhilai",
+  "Bellary (Ballari)",
+  "Mundra",
   "Nashik",
   "Akola",
-  "Raipur",
-  "Durg",
+  "Amravati",
+  "Haldia",
   "Kolkata",
-  "Patna",
   "Indore",
+  "Delhi NCR",
   "Hyderabad",
   "Bengaluru",
   "Chennai",
-  "Mangaluru",
-  "Amravati",
 ] as const;
 
 /** Core owned-fleet states (7) + national corridor states for JSON-LD areaServed. */
@@ -62,24 +63,24 @@ export const gbpServiceStates = [
 /** Quick bi-directional own-truck routes matrix shown on /logistics/corridors. */
 export const ownTruckRoutesMatrix = [
   {
-    route: "Mumbai / Pune ↔ Nagpur / Chandrapur",
+    route: "Mumbai / Navi Mumbai / Wada / Pune ↔ Aurangabad / Jalna / Nagpur / Chandrapur",
     direction: "Up & Down · Own Trucks",
-    stops: "Mumbai, Pune, Nashik, Chhatrapati Sambhajinagar, Akola, Amravati, Wardha, Nagpur, Chandrapur",
-    cargo: "Auto, engineering, steel, cement & industrial FTL",
+    stops: "Mumbai, Navi Mumbai (Kalamboli/Taloja), JNPT, Wada (Palghar), Pune, Nashik, Chhatrapati Sambhajinagar (Aurangabad), Jalna, Akola, Amravati, Wardha, Hinganghat, Nagpur, Chandrapur",
+    cargo: "Auto, engineering, steel coils, TMT, cement & 32ft/trailer FTL",
     slug: "pune-nagpur-chandrapur",
   },
   {
-    route: "Hazira / Surat / Silvassa / Vapi ↔ Nagpur / Wardha / Chandrapur",
+    route: "Hazira / Vapi / Silvassa / Surat ↔ Nagpur / Hinganghat / Wardha / Chandrapur",
     direction: "Up & Down · Own Trucks",
-    stops: "Hazira, Surat, Silvassa, Vapi, Ankleshwar, Dhule, Jalgaon, Akola, Amravati, Wardha, Nagpur, Chandrapur",
-    cargo: "Steel coils, chemicals, polymers, machinery & multi-axle",
+    stops: "Hazira, Surat, Vapi, Silvassa, Wada (Palghar), Dhule, Jalgaon, Akola, Amravati, Wardha, Hinganghat, Nagpur, Chandrapur",
+    cargo: "Steel coils, chemicals, polymers, machinery & multi-axle trailers",
     slug: "surat-hazira-nagpur-chandrapur",
   },
   {
-    route: "Raipur / Durg ↔ Nagpur / Chandrapur",
+    route: "Raipur / Durg / Coal Belt ↔ Nagpur / Chandrapur / Pune / Mumbai",
     direction: "Up & Down · Own Trucks",
-    stops: "Raipur, Durg, Bhilai, Rajnandgaon, Gondia, Bhandara, Nagpur, Chandrapur",
-    cargo: "Steel coils, TMT, sponge iron, cement & coal bulk",
+    stops: "Raipur, Durg, Bhilai, Korba, Gondia, Bhandara, Nagpur, Hinganghat, Chandrapur, Jalna, Aurangabad, Pune, Navi Mumbai, JNPT",
+    cargo: "Steel coils, TMT, sponge iron, cement, thermal coal & heavy bulk",
     slug: "raipur-durg-nagpur-chandrapur",
   },
   {
@@ -185,7 +186,7 @@ export const gbpBusinessDescription =
 
 export type CorridorCapacityModel = "own-first" | "own-and-network" | "network-heavy";
 
-export type CorridorCategory = "ports" | "steel" | "mining" | "maharashtra" | "national";
+export type CorridorCategory = "ports" | "steel" | "mining" | "agri" | "trunks" | "maharashtra" | "national";
 
 export type CorridorFaq = {
   q: string;
@@ -229,26 +230,26 @@ export type CorridorDef = {
 const baseCorridors: readonly CorridorDef[] = [
   {
     slug: "surat-hazira-nagpur-chandrapur",
-    shortName: "Hazira / Silvassa / Vapi ↔ Nagpur",
-    title: "Hazira, Surat, Silvassa & Vapi ↔ Nagpur, Wardha & Chandrapur",
-    h1: "Hazira, Silvassa and Vapi to Nagpur, Wardha and Chandrapur freight corridor.",
-    badge: "Gujarat to Vidarbha · Up & Down",
+    shortName: "Hazira / Vapi / Silvassa ↔ Nagpur",
+    title: "Hazira, Surat, Vapi & Silvassa ↔ Nagpur, Hinganghat, Wardha & Chandrapur",
+    h1: "Hazira, Vapi and Silvassa to Nagpur, Hinganghat and Chandrapur FTL transport.",
+    badge: "South Gujarat to Central India · Up & Down",
     lead:
-      "Owned-fleet up-and-down FTL connecting Hazira, Surat, Silvassa, and Vapi industrial belts with Nagpur, Wardha, and Chandrapur: covering all in-between cities (Dhule, Jalgaon, Akola, Amravati) for steel, coils, chemicals, and machinery.",
-    seoTitle: "Hazira Surat to Nagpur Chandrapur FTL Freight | ZAFTYS",
+      "Owned-fleet up-and-down FTL connecting Hazira, Surat, Vapi, Silvassa, and Wada (Palghar) industrial belts with Nagpur, Hinganghat, Wardha, and Chandrapur (plus Dhule, Jalgaon, Akola, Amravati) for steel coils, chemicals, polymers, and machinery.",
+    seoTitle: "Hazira, Vapi & Silvassa to Nagpur FTL Transport | ZAFTYS",
     seoDescription:
-      "Own-truck up/down FTL from Hazira, Surat, Silvassa & Vapi to Nagpur, Wardha & Chandrapur. Steel, coils, machinery, and multi-axle trailers.",
+      "Own-fleet up-down FTL, coil trailers & 32ft trucks from Hazira, Surat, Vapi & Silvassa to Nagpur, Hinganghat, Wardha & Chandrapur.",
     footerFeatured: true,
     capacityModel: "own-first",
     capacityNote:
-      "Owned fleet first up and down on Hazira/Surat/Silvassa/Vapi ↔ Nagpur/Wardha/Chandrapur and all in-between cities. Labeled 0%-commission TranZfort overflow when volume peaks.",
-    origins: ["Hazira", "Surat", "Silvassa", "Vapi"],
-    destinations: ["Nagpur", "Wardha", "Chandrapur", "Amravati", "Akola"],
+      "Owned fleet first up and down on Hazira/Surat/Vapi/Silvassa ↔ Nagpur/Hinganghat/Wardha/Chandrapur and all in-between cities. Labeled 0%-commission TranZfort overflow when volume peaks.",
+    origins: ["Hazira", "Vapi", "Silvassa", "Surat", "Wada (Palghar)"],
+    destinations: ["Nagpur", "Hinganghat", "Wardha", "Chandrapur", "Amravati", "Akola"],
     lanes: [
-      "Hazira ↔ Nagpur & Wardha (up & down)",
-      "Silvassa / Vapi ↔ Nagpur & Chandrapur (up & down)",
-      "Surat ↔ Amravati, Akola & Wardha",
-      "All in-between cities along NH-53 & Gujarat–Vidarbha belt",
+      "Hazira / Surat ↔ Nagpur, Hinganghat & Wardha (up & down)",
+      "Vapi / Silvassa / Wada (Palghar) ↔ Nagpur & Chandrapur (up & down)",
+      "Hazira / Vapi ↔ Raipur & Durg via Nagpur NH-53",
+      "All in-between cities (Dhule, Jalgaon, Akola, Amravati)",
     ],
     transit:
       "Typical road transit on these Gujarat-Vidarbha legs is about 1.5 to 3 days door-to-door once loaded, depending on plant windows, weighbridge queues, and monsoon. Confirm the current schedule with the desk for your indent.",
@@ -277,26 +278,26 @@ const baseCorridors: readonly CorridorDef[] = [
   },
   {
     slug: "pune-nagpur-chandrapur",
-    shortName: "Mumbai / Pune ↔ Nagpur",
-    title: "Mumbai & Pune ↔ Nagpur & Chandrapur (Up & Down)",
-    h1: "Mumbai and Pune to Nagpur and Chandrapur round-trip logistics.",
-    badge: "Own Fleet · Up & Down",
+    shortName: "Mumbai / Pune / Aurangabad ↔ Nagpur",
+    title: "Mumbai, Navi Mumbai, Wada, Pune & Aurangabad ↔ Nagpur, Hinganghat & Chandrapur",
+    h1: "Mumbai, Pune and Aurangabad (Chhatrapati Sambhajinagar) to Nagpur and Chandrapur FTL transport.",
+    badge: "Maharashtra Spine · Own Fleet Up & Down",
     lead:
-      "Dedicated owned-fleet up-and-down logistics connecting Mumbai and Pune MIDC industrial clusters with Nagpur and Chandrapur: covering all in-between cities (Nashik, Chhatrapati Sambhajinagar, Akola, Amravati, Wardha).",
-    seoTitle: "Pune to Nagpur Chandrapur Round-Trip FTL | ZAFTYS",
+      "Dedicated owned-fleet up-and-down FTL connecting Mumbai, Navi Mumbai (Kalamboli/Taloja/Bhiwandi), Wada (Palghar), and Pune MIDCs with Chhatrapati Sambhajinagar (Aurangabad), Jalna, Hinganghat, Nagpur, and Chandrapur along Samruddhi Mahamarg and NH-53.",
+    seoTitle: "Mumbai, Pune & Aurangabad to Nagpur FTL Transport | ZAFTYS",
     seoDescription:
-      "Two-way FTL between Pune and Nagpur or Chandrapur. Automotive and engineering outbounds, Vidarbha returns, and owned-fleet TMS tracking.",
+      "Up-down FTL trucks & 32ft containers across Mumbai, Wada, Navi Mumbai, Pune, Aurangabad, Jalna, Hinganghat, Nagpur & Chandrapur.",
     footerFeatured: true,
     capacityModel: "own-first",
     capacityNote:
-      "Owned trucks on Chandrapur/Nagpur to Pune up and down. Network overflow only when labeled and needed.",
-    origins: ["Pune", "Nagpur", "Chandrapur"],
-    destinations: ["Nagpur", "Chandrapur", "Pune"],
+      "Owned trucks across Maharashtra's West-to-East industrial spine (Mumbai, Navi Mumbai, Wada, Pune, Aurangabad, Jalna, Wardha, Hinganghat, Nagpur, Chandrapur). Network overflow only when labeled.",
+    origins: ["Mumbai", "Navi Mumbai", "Wada (Palghar)", "Pune", "Chhatrapati Sambhajinagar (Aurangabad)", "Jalna"],
+    destinations: ["Nagpur", "Hinganghat", "Chandrapur", "Wardha", "Pune", "Mumbai"],
     lanes: [
-      "Pune to Nagpur",
-      "Nagpur to Pune",
-      "Pune to Chandrapur",
-      "Chandrapur to Pune",
+      "Mumbai / Navi Mumbai / Wada (Palghar) ↔ Nagpur, Hinganghat & Chandrapur",
+      "Pune (Chakan / Ranjangaon) ↔ Aurangabad, Jalna, Nagpur & Chandrapur",
+      "Chhatrapati Sambhajinagar (Waluj MIDC) & Jalna ↔ Mumbai, JNPT & Pune",
+      "Nagpur / Chandrapur ↔ Pune, Navi Mumbai & Wada return-leg FTL",
     ],
     transit:
       "Typical Pune-Nagpur / Pune-Chandrapur road transit is about 1 to 2.5 days each way after loading, subject to MIDC gates, highway conditions, and plant slots. Round-trip programs are planned so return windows are not left empty by default.",
@@ -411,25 +412,25 @@ const baseCorridors: readonly CorridorDef[] = [
   },
   {
     slug: "jnpt-nhava-sheva-container",
-    shortName: "JNPT / Nhava Sheva",
-    title: "JNPT / Nhava Sheva Port Haulage",
-    h1: "JNPT and Nhava Sheva port haulage and container transport.",
-    badge: "EXIM container road",
+    shortName: "JNPT / Navi Mumbai / Wada",
+    title: "JNPT (Nhava Sheva), Navi Mumbai & Wada Port Container & FTL Transport",
+    h1: "JNPT, Navi Mumbai and Wada (Palghar) port container and FTL transport.",
+    badge: "Western Coast Port & MIDC FTL",
     lead:
-      "EXIM container drayage, factory-to-port export logistics, and port evacuation serving industrial Maharashtra, Gujarat, and inland container depots. 32 ft domestic and ISO chassis where the program needs them.",
-    seoTitle: "JNPT Nhava Sheva Container Haulage | ZAFTYS",
+      "20ft/40ft EXIM container drayage, 32ft SXL/MXL FTL, and factory-to-port export haulage connecting JNPT (Nhava Sheva), Navi Mumbai CFS/MIDCs (Kalamboli, Taloja, Bhiwandi), and Wada (Palghar) with Pune, Chhatrapati Sambhajinagar (Aurangabad), Jalna, Nagpur, Hinganghat, Chandrapur, Vapi, Silvassa, and Hazira.",
+    seoTitle: "JNPT, Navi Mumbai & Wada Container FTL Transport | ZAFTYS",
     seoDescription:
-      "JNPT / Nhava Sheva container road haulage and factory-to-port EXIM. 32 ft and trailer capacity, TMS on contracted trips. Quote ZAFTYS.",
+      "20ft/40ft port container trailers & 32ft FTL from JNPT (Nhava Sheva), Navi Mumbai & Wada (Palghar) to Pune, Aurangabad, Nagpur & Hazira.",
     footerFeatured: true,
     capacityModel: "own-and-network",
     capacityNote:
-      "Own 32 ft container capacity where we run the lane. 40 ft / surge chassis and overflow via labeled TranZfort network when the yard needs more wheels.",
-    origins: ["Mumbai", "JNPT", "Nhava Sheva"],
-    destinations: ["Pune", "Nagpur", "Surat", "Hazira", "Chandrapur", "Amravati"],
+      "Own 32 ft container and heavy FTL capacity across Maharashtra & South Gujarat lanes. 40 ft ISO chassis and surge trailers via labeled TranZfort network when the yard needs more wheels.",
+    origins: ["JNPT (Nhava Sheva)", "Navi Mumbai", "Mumbai", "Wada (Palghar)", "Bhiwandi"],
+    destinations: ["Pune", "Chhatrapati Sambhajinagar (Aurangabad)", "Jalna", "Nagpur", "Hinganghat", "Chandrapur", "Vapi", "Silvassa", "Hazira"],
     lanes: [
-      "JNPT / Nhava Sheva to inland Maharashtra and Gujarat plants",
-      "Factory-to-port export haulage",
-      "Port evacuation to ICD / CFS and factory doors",
+      "JNPT / Navi Mumbai CFS ↔ Pune, Aurangabad (Waluj) & Jalna",
+      "JNPT / Mumbai / Wada (Palghar) ↔ Nagpur, Hinganghat, Chandrapur & Raipur",
+      "Wada (Palghar) / Bhiwandi ↔ Vapi, Silvassa, Surat & Hazira",
     ],
     transit:
       "Port-to-plant transit depends on terminal release, weighbridge, and destination distance. Mumbai metro / Pune legs are often same-day to next-day after gate-out; longer inland legs follow corridor norms. Confirm free time and cut-offs with the desk.",
@@ -599,25 +600,25 @@ const baseCorridors: readonly CorridorDef[] = [
   },
   {
     slug: "raipur-durg-nagpur-chandrapur",
-    shortName: "Raipur / Durg ↔ Nagpur",
-    title: "Raipur & Durg ↔ Nagpur & Chandrapur (Up & Down)",
-    h1: "Raipur and Durg to Nagpur and Chandrapur industrial corridor.",
-    badge: "Chhattisgarh ↔ Vidarbha · Own Fleet",
+    shortName: "Raipur / Durg ↔ Nagpur & Mumbai",
+    title: "Raipur, Durg & Bhilai ↔ Nagpur, Chandrapur, Pune & Mumbai (Up & Down)",
+    h1: "Raipur and Durg to Nagpur, Chandrapur, Pune and Mumbai FTL corridor.",
+    badge: "Central India ↔ Western Coast · Own Fleet",
     lead:
-      "High-frequency owned-fleet up-and-down FTL linking Chhattisgarh's Raipur, Durg, and Bhilai steel/cement plants with Nagpur and Chandrapur: covering all in-between hubs (Rajnandgaon, Gondia, Bhandara).",
-    seoTitle: "Raipur & Durg to Nagpur Chandrapur FTL Freight | ZAFTYS",
+      "High-frequency owned-fleet up-and-down FTL linking Chhattisgarh's Raipur, Durg, Bhilai, and coal/mining belts with Nagpur, Hinganghat, Chandrapur, Jalna, Chhatrapati Sambhajinagar (Aurangabad), Pune, Navi Mumbai, JNPT, Wada, and Hazira.",
+    seoTitle: "Raipur & Durg to Nagpur, Pune & Mumbai FTL Trucks | ZAFTYS",
     seoDescription:
-      "Own-truck up/down FTL between Raipur/Durg/Bhilai and Nagpur/Chandrapur. Steel, cement, coal, sponge iron & heavy bulk with ZAFTYS TMS visibility.",
+      "Own-truck up-down FTL & steel/coal trailers from Raipur, Durg & Bhilai to Nagpur, Hinganghat, Chandrapur, Pune, JNPT & Mumbai.",
     footerFeatured: true,
     capacityModel: "own-first",
     capacityNote:
-      "Owned fleet first up and down on Raipur/Durg ↔ Nagpur/Chandrapur across Chhattisgarh and Maharashtra, with labeled TranZfort surge capacity.",
+      "Owned fleet first up and down connecting Central India (Raipur/Durg/Bhilai) through Vidarbha (Nagpur/Hinganghat/Chandrapur) to Western Maharashtra & South Gujarat.",
     origins: ["Raipur", "Durg", "Bhilai"],
-    destinations: ["Nagpur", "Chandrapur", "Wardha"],
+    destinations: ["Nagpur", "Hinganghat", "Chandrapur", "Jalna", "Pune", "Navi Mumbai", "Mumbai", "Hazira"],
     lanes: [
-      "Raipur ↔ Nagpur & Chandrapur (up & down)",
-      "Durg / Bhilai ↔ Nagpur & Chandrapur (up & down)",
-      "All in-between cities (Rajnandgaon, Gondia, Bhandara)",
+      "Raipur / Durg / Bhilai ↔ Nagpur, Hinganghat, Wardha & Chandrapur (up & down)",
+      "Raipur / Durg ↔ Jalna, Aurangabad, Pune, Navi Mumbai & JNPT",
+      "Raipur / Nagpur ↔ Surat, Hazira, Vapi & Silvassa (NH-53 East-West)",
     ],
     transit:
       "Fast 12 to 24-hour turnaround between Raipur/Durg and Nagpur/Chandrapur depending on plant gate and weighbridge queues.",
@@ -714,10 +715,10 @@ export function corridorUrl(slug: string): string {
 }
 
 export const corridorsHubCopy = {
-  badge: "National Tech · Asset-Backed Corridors",
-  h1: "Pan-India Transport OS. Owned Fleet Across 7 Core States.",
+  badge: "Central India ↔ Western Coast · 40 Pan-India FTL Corridors",
+  h1: "Central India to Western Coast & Pan-India FTL Corridors.",
   lead:
-    "ZAFTYS TMS and the 0%-commission TranZfort app operate nationwide across India. For contract logistics and 3PL, we run our own trucks across Maharashtra, Gujarat, Andhra Pradesh, Telangana, Karnataka, Madhya Pradesh, and Chhattisgarh, plus all-India container routes from Mundra and JNPT.",
+    "Owned-fleet up-and-down FTL trucks, 32ft SXL/MXL containers, 40ft coil trailers, and bulk tippers connecting Maharashtra (Mumbai, Navi Mumbai, JNPT, Wada, Pune, Chhatrapati Sambhajinagar/Aurangabad, Jalna, Nagpur, Hinganghat, Chandrapur), South Gujarat (Hazira, Vapi, Silvassa), and Chhattisgarh (Raipur, Durg & coal belts), backed by 0%-commission TranZfort capacity across all 40 corridors.",
   imageAlt: "ZAFTYS heavy freight trucks on national industrial corridors across India",
   areasEyebrow: "National Footprint & Owned-Fleet States",
   areasH2: "7 owned-fleet states, major hubs & pan-India reach",

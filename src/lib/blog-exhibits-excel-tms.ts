@@ -218,7 +218,7 @@ OWNER_AP,"OWN-001","THC-2026-0744","2026-12-05","2026-12-22",53500,42800,10700,0
         ["12", "Sample THC & advance voucher verified", "Desk Testing", "___ / 5"],
         ["13", "e-Way Bill Part B cross-check tested", "Desk Testing", "___ / 5"],
         ["14", "Offline NAN-C AI tested on 1 indent + 1 Bilty photo", "Desk Testing", "___ / 5"],
-        ["15", "TranZfort app linked to same verified Supplier login", "Desk Testing", "___ / 5"],
+        ["15", "One-Push Overflow from ZAFTYS TMS to 0%-commission TranZfort", "Desk Testing", "___ / 5"],
         ["16", "Clerk stopped editing old daily Excel after Monday", "Go-Live", "___ / 5"],
         ["17", "Same-day photo POD upload rule active", "Go-Live", "___ / 5"],
         ["18", "Day-14 AR/AP matched cleanly against Tally", "Go-Live", "___ / 5"],

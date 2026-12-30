@@ -116,7 +116,7 @@ export default function LogisticsApisPage() {
       <PageHero
         badge="ZAFTYS OS · Connectors & APIs Hub"
         title="Connect TallyPrime, GPS hardware, and carriers without guesswork."
-        description="Every integration below is labeled honestly by current readiness—Live today, Credentials Required (BYOC/ULIP), or Planned on our roadmap."
+        description="Every integration below is labeled honestly by current readiness: Live today, Credentials Required (BYOC/ULIP), or Planned on our roadmap."
         imageSrc={heroTechnology}
         imageAlt="ZAFTYS OS Connectors, Webhooks, and ERP Integration Hub"
       >

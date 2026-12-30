@@ -24,7 +24,7 @@ export type HeaderNavEntry = NavDropdown | NavFlatLink;
 /**
  * Primary header navigation (Dec 2026 5-Pillar Lock: docs/page-copy-and-ia-blueprint.md).
  * Order: Platform ▾ · TranZfort ▾ · Freight Desk ▾ · Pricing · Resources ▾
- * Right-side actions (in Navigation.tsx): Login + Book Demo.
+ * Right-side actions (in Navigation.tsx): Login + Book Freight.
  *
  * All HARD-LOCKED /logistics/* leaves and /logistics/corridors/* remain in footerColumns.
  */
@@ -101,13 +101,12 @@ export const footerColumns = [
     title: "Network",
     links: [
       { name: "TranZfort (0% App)", path: paths.network.tranzfort },
-      { name: "Driver Hiring", path: `${paths.network.tranzfort}#driver-hiring` },
+      { name: "Driver Jobs & Hiring", path: paths.network.driverJobs },
       { name: "Transporter Network", path: paths.network.transporterNetwork },
       { name: "Truck Capacity", path: paths.network.truckCapacity },
       { name: "Network Hub", path: paths.network.hub },
       { name: "Freight Intelligence", path: paths.intelligence.freightRates },
       { name: "ZAFTYS Analytics", path: paths.intelligence.analytics },
-      { name: "Supply Chain AI", path: paths.intelligence.ai },
     ],
   },
   {

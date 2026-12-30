@@ -305,9 +305,9 @@ const EximTms = () => {
       />
 
       <PageHero
-        badge="International EXIM AI TMS · Ocean, Air, Rail & Road"
-        title="Global EXIM AI TMS. $0 Solo Forever. Zero Per-Shipment Fees."
-        description="Run Ocean FCL/LCL, Air Freight, Rail Intermodal, and Domestic Road legs on one chat-first Parent Shipment graph with DCSA v3.0, IATA ONE Record, 3D container planning, and unlimited local NAN-C AI."
+        badge="Freight Forwarding & International EXIM Software · Ocean, Air, Rail & Road"
+        title="Freight Forwarding & EXIM Logistics Software. $0 Solo Forever."
+        description="Manage Ocean FCL/LCL, Air Freight, container demurrage alerts, Commercial Invoice & Packing List PDFs, 3D container loading, and DCSA v3.0 / IATA ONE Record carrier tracking on one unified EXIM TMS."
         imageSrc="/images/corridors/corridor-ports.webp"
         imageAlt="Global EXIM container port terminal with gantry cranes and freight trailers"
       >

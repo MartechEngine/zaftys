@@ -135,7 +135,7 @@ const Technology = () => (
               Built for Road FTL, PTL &amp; Multi-Branch Fleets
             </h2>
             <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-              Purpose-built Agentic TMS for domestic dispatch, owned/attached trucks, brokered loads, and party ledgers—connected to EXIM on the same spine when needed.
+              Purpose-built Agentic TMS for domestic dispatch, owned/attached trucks, brokered loads, and party ledgers, connected to EXIM on the same spine when needed.
             </p>
           </div>
           <div className="rounded-xl border border-border bg-surface p-5">
@@ -153,7 +153,7 @@ const Technology = () => (
               Localized Tax, Compliance &amp; Trade Rules
             </h2>
             <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-              Adapts statutory rules by operating country: India GTA GST, TDS 194C, e-Way Bill, LR/Bilty, and TallyPrime XML—plus multi-currency VAT/Incoterms on EXIM.
+              Adapts statutory rules by operating country: India GTA GST, TDS 194C, e-Way Bill, LR/Bilty, and TallyPrime XML, plus multi-currency VAT/Incoterms on EXIM.
             </p>
           </div>
         </div>

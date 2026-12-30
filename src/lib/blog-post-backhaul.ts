@@ -41,7 +41,7 @@ export const backhaulFaqs: readonly BlogFaq[] = [
   {
     question: "Can I check my corridor rates and run fleet return accounting in one place?",
     answer:
-      "Use the free no-login calculators (Trip Profit, Freight Rate, Axle & GVW, 32ft Load Capacity, LR / Bilty PDF Maker) at zaftys.com, and manage owned/attached round-trip P&Ls inside ZAFTYS $0 Forever Solo TMS (app.zaftys.com, same verified Supplier login as TranZfort, offline NAN-C AI on 4-16 GB / 24-32 GB GPU).",
+      "Use the free no-login calculators (Trip Profit, Freight Rate, Axle & GVW, 32ft Load Capacity, LR / Bilty PDF Maker) at zaftys.com, and manage owned/attached round-trip P&Ls inside ZAFTYS $0 Forever Solo TMS (app.zaftys.com/request-access, paired with 0%-commission TranZfort overflow and offline NAN-C AI on 4-16 GB / 24-32 GB GPU).",
   },
 ] as const;
 
@@ -162,7 +162,7 @@ Please confirm before gate-in:
   {
     heading: "8-step pre-booked return-load board & 20-point audit matrix",
     paragraphs: [
-      "Start the return search 48 hours before unloading - never after the dock doors close. Score your fleet or attached-owner operation on all 20 controls below, and track round-trip net profit inside [ZAFTYS TMS](/zaftys-tms) ($0 Forever Solo, same verified Supplier login as TranZfort, offline [NAN-C AI](/nan-c) on 4-16 GB / 24-32 GB GPU).",
+      "Start the return search 48 hours before unloading - never after the dock doors close. Score your fleet or attached-owner operation on all 20 controls below, and track round-trip net profit inside [ZAFTYS TMS](/zaftys-tms) ($0 Forever Solo via app.zaftys.com/request-access, paired with TranZfort 0% overflow and offline [NAN-C AI](/nan-c) on 4-16 GB / 24-32 GB GPU).",
     ],
     exhibits: ex("8-step pre-booked return-load board & 20-point audit matrix"),
   },

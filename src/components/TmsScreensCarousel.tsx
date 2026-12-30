@@ -56,7 +56,7 @@ function BrowserFrame({
       <div
         className={cn(
           "overflow-hidden rounded-xl shadow-2xl ring-1 ring-white/10",
-          "border border-white/10 bg-[#0b1220]",
+          "overflow-hidden rounded-xl border border-white/10 bg-[#0b1220]",
         )}
       >
         <div className="flex items-center gap-2 border-b border-white/10 bg-navy/95 px-3 py-2">

@@ -70,10 +70,10 @@ export function HomeNetworkSection() {
                           </a>
                         </Button>
                         <Link
-                          to={`${paths.network.tranzfort}#driver-hiring`}
+                          to={paths.network.driverJobs}
                           className="w-full pt-1 text-center text-xs font-semibold text-primary hover:underline"
                         >
-                          See Driver Hiring Details →
+                          See Driver Jobs &amp; Hiring Page →
                         </Link>
                       </>
                     ) : (
@@ -95,7 +95,7 @@ export function HomeNetworkSection() {
         <div className="section-band-inner-wide">
           <div className="flex flex-col items-center gap-12 lg:flex-row lg:gap-16">
             <div className="lg:w-1/2">
-              <div className="mb-4 inline-block border border-accent-light/40 bg-accent/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent-light">
+              <div className="mb-4 inline-block rounded-full border border-accent-light/40 bg-accent/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent-light">
                 {network.tranzfort.badge}
               </div>
               <h3
@@ -110,8 +110,8 @@ export function HomeNetworkSection() {
               <CTAGroup className="mt-6 justify-start">
                 <TranZfortAppCta label="Download TranZfort (Google Play)" placement="home" showArrow />
                 <Button asChild variant="accent">
-                  <Link to={`${paths.network.tranzfort}#driver-hiring`}>
-                    Hire Drivers Free <ArrowRight className="ml-1.5" size={15} />
+                  <Link to={paths.network.driverJobs}>
+                    Driver Jobs &amp; Hiring <ArrowRight className="ml-1.5" size={15} />
                   </Link>
                 </Button>
                 <Button asChild variant="on-dark-outline">

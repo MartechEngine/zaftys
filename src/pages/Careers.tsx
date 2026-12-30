@@ -1,9 +1,11 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { MonochromeSelect } from "@/components/ui/monochrome-select";
 import { Users, TrendingUp, Heart, Trophy, ArrowRight, Briefcase, Loader2 } from "lucide-react";
 import SEO from "@/components/SEO";
 import { PageHero } from "@/components/PageHero";
@@ -17,6 +19,8 @@ import { trackEvent } from "@/lib/analytics";
 import { pageSeo } from "@/lib/page-seo";
 import { breadcrumbSchema } from "@/lib/schema";
 import { pageHeroCopy } from "@/lib/page-hero-copy";
+import { paths } from "@/lib/site-paths";
+import { externalLinks } from "@/lib/constants";
 
 const INITIAL_FORM = {
   name: "",
@@ -181,20 +185,25 @@ const Careers = () => {
           <div className="mb-12 rounded-2xl border-2 border-emerald-600/30 bg-emerald-50/60 p-6 md:flex md:items-center md:justify-between md:gap-6">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
-                Commercial Truck Drivers · 100% Free
+                Commercial Truck &amp; Trailer Drivers · 100% Free
               </p>
               <h3 className="mt-1 font-heading text-xl font-bold text-navy">
-                Looking for a Truck Driver Job? Apply Free on TranZfort.
+                Looking for a Heavy Truck or Trailer Driver Job? Download TranZfort Free.
               </h3>
               <p className="mt-1.5 max-w-2xl text-sm text-navy/80">
-                No truck or RC verification required. Create a 10-second Driver Card, optionally upload a private DL photo, and apply free to verified fleets across India.
+                No truck or RC verification required. Your optional Driving Licence upload is never public and only goes to the specific job owner you apply to.
               </p>
             </div>
-            <Button asChild size="lg" variant="accent" className="mt-4 shrink-0 md:mt-0">
-              <a href="/network/tranzfort#driver-hiring">
-                Explore Free Driver Jobs <ArrowRight className="ml-2" size={16} />
-              </a>
-            </Button>
+            <div className="mt-4 flex flex-wrap gap-2.5 shrink-0 md:mt-0">
+              <Button asChild size="lg" variant="accent">
+                <a href={externalLinks.tranzfortPlayStore} target="_blank" rel="noopener noreferrer">
+                  Download TranZfort App <ArrowRight className="ml-2" size={16} />
+                </a>
+              </Button>
+              <Button asChild size="lg" variant="outline-brand">
+                <Link to={paths.network.driverJobs}>Driver Jobs Guide</Link>
+              </Button>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -206,10 +215,10 @@ const Careers = () => {
             ].map((item, index) => (
               <Card
                 key={index}
-                className="border border-border bg-white text-center shadow-sm transition-[box-shadow,border-color] duration-200 hover:border-primary/35 hover:shadow-md"
+                className="rounded-xl border border-border bg-white text-center shadow-sm transition-[box-shadow,border-color] duration-200 hover:border-primary/35 hover:shadow-md"
               >
                 <CardContent className="p-8">
-                  <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center border border-border bg-surface text-primary shadow-sm">
+                  <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg border border-border bg-surface text-primary shadow-sm">
                     <item.icon size={22} />
                   </div>
                   <h3 className="mb-2 font-bold text-navy">{item.title}</h3>
@@ -235,7 +244,7 @@ const Careers = () => {
             {positions.map((job) => (
               <Card
                 key={job.title}
-                className="flex h-full flex-col border border-border bg-white shadow-sm transition-[box-shadow,border-color] duration-200 hover:border-primary/35 hover:shadow-md"
+                className="flex h-full flex-col rounded-xl border border-border bg-white shadow-sm transition-[box-shadow,border-color] duration-200 hover:border-primary/35 hover:shadow-md"
               >
                 <CardContent className="p-7 flex flex-col h-full">
                   <div className="mb-4">
@@ -365,19 +374,17 @@ const Careers = () => {
 
                   <div className="space-y-2">
                     <Label htmlFor="role" className="text-gray-200">Role</Label>
-                    <select
+                    <MonochromeSelect
                       id="role"
                       value={formData.role}
-                      onChange={handleChange}
-                      className="flex h-10 w-full rounded-md border border-white/20 bg-navy px-3 py-2 text-sm text-white"
-                    >
-                      <option value="General Application">General Application</option>
-                      {positions.map((pos) => (
-                        <option key={pos.title} value={pos.title}>
-                          {pos.title} ({pos.type})
-                        </option>
-                      ))}
-                    </select>
+                      onChange={(value) => setFormData((prev) => ({ ...prev, role: value }))}
+                      options={[
+                        "General Application",
+                        ...positions.map((pos) => `${pos.title} (${pos.type})`),
+                      ]}
+                      className="h-10 bg-navy border-white/20 text-white hover:bg-white/10"
+                      ariaLabel="Select role"
+                    />
                   </div>
 
                   <div className="space-y-2">

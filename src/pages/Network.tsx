@@ -209,14 +209,14 @@ const NetworkPage = () => {
 
       {/* Section 1: Hero */}
       <PageHero
-        badge="TranZfort by ZAFTYS · 0.00% Commission Marketplace & Driver Hiring"
-        title="0% Commission Truck Loads & Free Commercial Driver Hiring."
-        description="Post 20 commercial loads a day free (2–30 day validity), book direct return trips with zero broker cuts, and hire verified drivers from ZAFTYS TMS or the TranZfort Android app, 100% free for drivers, no truck required."
+        badge="TranZfort Free Truck Load Booking App · 0% Commission · $0 Monthly Charges"
+        title="0% Commission Truck Load App & Free Commercial Driver Hiring."
+        description="India's free truck load booking and return-load app: post 20 FTL loads/day free (2-30 day validity), book direct return loads with 0% broker commission and $0 monthly fees, or hire commercial truck drivers free."
         imageSrc={heroNetwork}
         imageAlt={pageHeroAlts.network}
       >
         <CTAGroup className="justify-start sm:justify-start">
-          <TranZfortAppCta placement="network-hero" variant="store" />
+          <TranZfortAppCta placement="network-hero" variant="accent" />
           <WhatsAppButton
             label="Post a Load"
             message={WHATSAPP_POST_LOAD_MESSAGE}
@@ -256,8 +256,16 @@ const NetworkPage = () => {
               How does free truck driver hiring work on TranZfort?
             </h2>
             <p className="mt-3 text-base leading-relaxed text-navy/85">
-              Commercial drivers in India sign up 100% free on TranZfort with no truck or RC verification required, create a 10-second Driver Card (city, experience, truck class, HMV status, and optional private Driving Licence photo), and apply in one tap. Verified suppliers and fleet owners post vacancies in under 45 seconds from ZAFTYS TMS (live today) or the TranZfort app (rolling out in v2.2), inspect DL expiry via 5-minute private signed links, call directly, and onboard hired drivers to their TMS fleet in one click.
+              Commercial drivers in India sign up 100% free on TranZfort with no truck or RC verification required, create a 10-second Driver Card (city, experience, truck class, HMV status, and optional private Driving Licence photo that only goes to the applied job owner), and apply in one tap. Verified suppliers and fleet owners post vacancies in under 45 seconds from ZAFTYS TMS (live today) or the TranZfort app (rolling out in v2.2), inspect DL expiry via 5-minute private signed links, call directly, and onboard hired drivers to their TMS fleet in one click.
             </p>
+            <div className="mt-4">
+              <Link
+                to={paths.network.driverJobs}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+              >
+                Explore Heavy Truck, Container &amp; Trailer Driver Jobs by Corridor <ArrowRight size={15} />
+              </Link>
+            </div>
           </div>
 
           <div className="mt-8 overflow-hidden rounded-2xl border border-emerald-600/25 bg-[#04110f] shadow-md">
@@ -534,7 +542,7 @@ const NetworkPage = () => {
             Download TranZfort free on Google Play, or manage Super Loads and driver hiring straight inside ZAFTYS TMS.
           </p>
           <CTAGroup className="mt-8">
-            <TranZfortAppCta placement="network-footer" variant="store" />
+            <TranZfortAppCta placement="network-footer" variant="accent" />
             <Button asChild size="lg" variant="on-dark-outline">
               <Link to={paths.pricing}>Explore ZAFTYS TMS ($0 Solo)</Link>
             </Button>

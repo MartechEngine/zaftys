@@ -41,7 +41,7 @@ export const comparePages: readonly ComparePageData[] = [
     alternativeName: "Legacy Per-Truck / Enterprise TMS",
     bestForZaftys: [
       "10–150 truck fleet owners, transport offices, and 3PLs who want flat monthly pricing ($0 Solo or $79/mo 5-seat Domestic Team) with 0% per-trip fees",
-      "Teams needing A4/thermal LR/Bilty Print Studio, dual-ledger Party vs Truck-Hire accounting, and offline local NAN-C AI (4–32 GB RAM)",
+      "Teams needing A4/thermal LR/Bilty Print Studio, dual-ledger Party vs Truck-Hire accounting, and local data-sovereign NAN-C AI (Edge mobile, Core 4–16 GB GPU, Max 24–32 GB GPU)",
       "Exporters, importers, and forwarders running both Domestic Road and International Ocean/Air/Rail EXIM on one Parent Shipment graph ($179/mo EXIM Team)",
       "Operators pairing TMS dispatch with 1-click overflow to 0%-commission TranZfort",
     ],
@@ -67,7 +67,7 @@ export const comparePages: readonly ComparePageData[] = [
       },
       {
         dimension: "Local Offline AI (OCR & Chat)",
-        zaftys: "Built-in local NAN-C AI (4–32 GB RAM, $0 token burn) + BYOK on Team",
+        zaftys: "Built-in local NAN-C AI (Edge mobile / 4–16 GB or 24–32 GB GPU, $0 per-token cloud API fees locally) + BYOK on Team",
         alternative: "Cloud-only add-ons or metered AI credits",
       },
       {
@@ -115,7 +115,7 @@ export const comparePages: readonly ComparePageData[] = [
     bestForZaftys: [
       "Transporters, fleet owners, 3PLs, and mid-market shippers needing transparent flat pricing ($0 Solo forever, $79/mo Domestic Team, $179/mo EXIM Team)",
       "Offices that need A4/thermal LR/Bilty printing, Party vs Truck-Hire dual ledgers, and Tally Connector export out of the box",
-      "Teams wanting unlimited local NAN-C AI (4–32 GB RAM, $0 token burn) and 1-click overflow to 0%-commission TranZfort",
+      "Teams wanting local data-sovereign NAN-C AI (Core 4–16 GB GPU / Max 24–32 GB GPU, $0 per-token cloud API fees locally) and 1-click overflow to 0%-commission TranZfort",
     ],
     bestForAlternative: [
       "Large multi-plant corporate shippers prioritizing enterprise-wide vendor reverse auctions and custom SAP/Oracle procurement workflows",
@@ -139,7 +139,7 @@ export const comparePages: readonly ComparePageData[] = [
       },
       {
         dimension: "Local Offline AI",
-        zaftys: "Unlimited local NAN-C AI on 4–32 GB RAM hardware ($0 token burn) + BYOK",
+        zaftys: "Local NAN-C AI on 4–16 GB / 24–32 GB GPU hardware ($0 per-token cloud API fees locally) + BYOK",
         alternative: "Cloud enterprise workflow automation",
       },
       {
@@ -175,12 +175,12 @@ export const comparePages: readonly ComparePageData[] = [
       "Compare ZAFTYS ($0 Solo, $79 Dom / $179 EXIM Team, BYOC DCSA/ONE Record & local NAN-C AI) vs enterprise logistics platforms like Shipsy.",
     h1: "ZAFTYS vs Shipsy: Flat-Fee Domestic & EXIM AI TMS vs Enterprise Suite",
     lead:
-      "Both address domestic and cross-border freight visibility, but with opposite commercial models. ZAFTYS ships $0 Solo forever, flat $79/$179/mo 5-seat teams, BYOC carrier APIs with $0 aggregator markup, and local 4–32 GB RAM NAN-C AI.",
+      "Both address domestic and cross-border freight visibility, but with opposite commercial models. ZAFTYS ships $0 Solo forever, flat $79/$179/mo 5-seat teams, BYOC carrier APIs with $0 aggregator markup, and local data-sovereign NAN-C AI.",
     alternativeName: "Shipsy (Enterprise Logistics SaaS)",
     bestForZaftys: [
       "Mid-market 3PLs, transporters, and exporters who want public flat pricing ($0 Solo, $79/mo Dom Team, $179/mo EXIM Team) without enterprise lock-in",
       "Teams wanting BYOC (Bring Your Own Carrier) DCSA v3.0 & IATA ONE Record tracking at $0 markup instead of per-container aggregator fees",
-      "Operators needing unlimited local on-device NAN-C AI (4–32 GB RAM) + BYOK Cloud AI with zero per-shipment commissions",
+      "Operators needing local data-sovereign NAN-C AI (Edge mobile / 4–16 GB or 24–32 GB GPU) + BYOK Cloud AI with zero per-shipment commissions",
     ],
     bestForAlternative: [
       "Large enterprise retail, courier, and global conglomerate networks requiring high-touch enterprise implementations and courier/parcel last-mile fleets",
@@ -199,7 +199,7 @@ export const comparePages: readonly ComparePageData[] = [
       },
       {
         dimension: "AI Execution & Token Cost",
-        zaftys: "Local NAN-C AI (4–32 GB RAM, $0 token burn) + Managed Credits + BYOK",
+        zaftys: "Local NAN-C AI (4–16 GB / 24–32 GB GPU, $0 per-token cloud API fees locally) + Managed Credits + BYOK",
         alternative: "Cloud-hosted enterprise AI modules",
       },
       {
@@ -222,7 +222,7 @@ export const comparePages: readonly ComparePageData[] = [
       {
         question: "Does ZAFTYS lock features if Cloud AI credits run out?",
         answer:
-          "No. Core dispatch, Print Studio, tracking, billing, and unlimited local NAN-C AI (4–32 GB RAM) stay 100% functional even at zero cloud AI credit balance.",
+          "No. Core dispatch, Print Studio, tracking, billing, and local data-sovereign NAN-C AI stay 100% functional even at zero cloud AI credit balance.",
       },
     ],
     relatedLinks: [
@@ -309,7 +309,7 @@ export const comparePages: readonly ComparePageData[] = [
     bestForZaftys: [
       "Fleet owners and highway truckers who want direct shipper FTL & return loads at strictly 0% commission with no forced paid memberships",
       "Shippers and transport offices posting up to 20 loads/day free with 2–30 day validity and structured in-app booking approvals",
-      "ZAFTYS TMS operators pushing unallocated indents straight to TranZfort in one click (and signing in on app.zaftys.com with the same verified Supplier login)",
+      "ZAFTYS TMS operators pushing unallocated indents straight to TranZfort in one click",
     ],
     bestForAlternative: [
       "Operators specifically looking for bundled third-party FASTag financing, fuel cards, or tyre/GPS credit ecosystems tied to a marketplace membership",
@@ -327,7 +327,7 @@ export const comparePages: readonly ComparePageData[] = [
       },
       {
         dimension: "TMS Integration",
-        zaftys: "Live One-Push Overflow from ZAFTYS TMS + shared verified Supplier login",
+        zaftys: "Live One-Push Overflow from ZAFTYS TMS to 0%-commission TranZfort",
         alternative: "Standalone mobile load board separate from your office TMS & bilty",
       },
       {
@@ -350,7 +350,7 @@ export const comparePages: readonly ComparePageData[] = [
       {
         question: "Is ZAFTYS TMS inside the TranZfort Play Store app?",
         answer:
-          "No, TranZfort (Android load marketplace) and ZAFTYS TMS (app.zaftys.com full dispatch, bilty & accounting OS) are paired products. Verified TranZfort Suppliers can sign in to app.zaftys.com using the same verified credentials.",
+          "No, TranZfort (Android load marketplace) and ZAFTYS TMS (app.zaftys.com full dispatch, bilty & accounting OS) are paired products. TMS workspaces are activated via app.zaftys.com/request-access and support live One-Push Overflow publishing directly to TranZfort.",
       },
     ],
     relatedLinks: [

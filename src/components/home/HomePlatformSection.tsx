@@ -31,7 +31,7 @@ export function HomePlatformSection() {
               <LazyTmsScreensCarousel surface="muted" />
             </div>
             <div className="order-1 lg:order-2 lg:w-1/2">
-              <div className="mb-4 inline-block border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
+              <div className="mb-4 inline-block rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
                 {platform.tms.badge}
               </div>
               <h3

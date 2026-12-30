@@ -120,7 +120,7 @@ const LogisticsHub = () => {
                   <Link
                     to={item.path}
                     className={cn(
-                      "group flex h-full flex-col border border-border bg-white p-5 shadow-sm transition-all hover:border-primary/40 hover:shadow-md",
+                      "group flex h-full flex-col rounded-xl border border-border bg-white p-5 shadow-sm transition-all hover:border-primary/40 hover:shadow-md",
                     )}
                   >
                     <div className="mb-4 flex items-center justify-between">
@@ -198,7 +198,7 @@ const LogisticsHub = () => {
               <Link
                 key={industry.slug}
                 to={`${paths.industries}/${industry.slug}`}
-                className="group overflow-hidden border border-border bg-card transition-colors hover:border-primary/40"
+                className="group overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/40"
               >
                 <ResponsiveImage
                   src={industry.image}

@@ -105,10 +105,10 @@ const Resources = () => {
             {hubs.map((hub) => (
               <Card
                 key={hub.to}
-                className="border border-border bg-white shadow-sm transition-[box-shadow,border-color] duration-200 hover:border-primary/35 hover:shadow-md"
+                className="rounded-xl border border-border bg-white shadow-sm transition-[box-shadow,border-color] duration-200 hover:border-primary/35 hover:shadow-md"
               >
                 <CardContent className="flex h-full flex-col p-8">
-                  <div className="mb-5 flex h-12 w-12 items-center justify-center border border-border bg-surface text-primary shadow-sm">
+                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-lg border border-border bg-surface text-primary shadow-sm">
                     <hub.icon size={24} />
                   </div>
                   <h2 className="mb-3 font-heading text-2xl font-bold text-navy">{hub.title}</h2>

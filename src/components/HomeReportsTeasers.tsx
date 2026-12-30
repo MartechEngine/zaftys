@@ -45,7 +45,7 @@ export default function HomeReportsTeasers({ embedded = false }: HomeReportsTeas
                 to={`/reports/${report.slug}`}
                 aria-hidden={isClone || undefined}
                 tabIndex={isClone ? -1 : undefined}
-                className="group w-64 shrink-0 border border-border bg-white shadow-sm hover:shadow-md transition-shadow overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group w-64 shrink-0 rounded-xl border border-border bg-white shadow-sm hover:shadow-md transition-shadow overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <div className="flex h-36 items-center justify-center bg-navy">
                   {report.coverImage ? (
@@ -80,7 +80,7 @@ export default function HomeReportsTeasers({ embedded = false }: HomeReportsTeas
         <Link
           key={report.slug}
           to={`/reports/${report.slug}`}
-          className="group flex flex-col border border-border bg-white shadow-sm hover:shadow-md transition-shadow overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="group flex flex-col rounded-xl border border-border bg-white shadow-sm hover:shadow-md transition-shadow overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <div className="flex h-44 items-center justify-center bg-navy">
             {report.coverImage ? (

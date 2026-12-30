@@ -119,7 +119,7 @@ export const useCaseList: readonly UseCaseDef[] = [
       },
     ],
     primaryCta: { label: "See $0 Solo & Team Pricing", to: paths.pricing },
-    secondaryCta: { label: "Book 15-Min Live Demo", to: `${paths.contact}?intent=demo&useCase=sme-transporters` },
+    secondaryCta: { label: "Login / Signup", to: paths.login },
   },
   {
     slug: "multi-branch-dispatch",
@@ -195,7 +195,7 @@ export const useCaseList: readonly UseCaseDef[] = [
         answer: "Our downloadable Desktop App and offline-ready NAN-C keep dispatch lookups and local A4/Thermal bilty printing running smoothly and sync cleanly once Wi-Fi returns.",
       },
     ],
-    primaryCta: { label: "Book Multi-Branch Demo", to: `${paths.contact}?intent=demo&useCase=multi-branch` },
+    primaryCta: { label: "Login / Signup ($0 Solo)", to: paths.login },
     secondaryCta: { label: "Compare Pricing", to: paths.pricing },
   },
   {
@@ -528,8 +528,8 @@ export const stackComparisonRows = [
     recommended: "ZAFTYS TMS + Extra Seats / Fleet Blocks",
     price: "$79/mo + $15/extra seat · Enterprise $399/mo",
     highlights: "Branch-wise LR series, offline Desktop printing, centralized GST 5% RCM/18% FCM & Tally",
-    ctaLabel: "Book Branch Demo",
-    ctaTo: `${paths.contact}?intent=demo&useCase=multi-branch`,
+    ctaLabel: "Login / Signup",
+    ctaTo: paths.login,
   },
   {
     profile: "Industrial Manufacturer / Plant Shipper",

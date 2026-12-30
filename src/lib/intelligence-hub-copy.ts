@@ -20,7 +20,7 @@ export const intelligenceHubCopy = {
     eyebrow: "What it is",
     h2: "A decision layer for industrial freight & EXIM desks",
     lead:
-      "Built directly on top of ZAFTYS TMS (150 screens, 322 fail-closed RBAC APIs) so analytics match plant windows, GST/TDS ledgers, Own vs Network labeling, and multi-leg EXIM shipments.",
+      "Built directly on top of ZAFTYS TMS so analytics match plant windows, GST/TDS ledgers, Own vs Network labeling, and multi-leg EXIM shipments.",
     pillars: [
       {
         title: "Operations analytics & BI",
@@ -36,7 +36,7 @@ export const intelligenceHubCopy = {
       },
       {
         title: "NAN-C AI Engine (Live)",
-        body: "Proprietary 3-tier AI (Cloud, Core On-Prem, Edge Mobile) with 46 live tools, 5 Copilot Playbooks, 0-credit fast paths, and < 1s kill-switch.",
+        body: "Proprietary 3-tier AI (Edge 4 GB+ RAM mobile, Core 4-16 GB GPU, Max 24-32 GB GPU or Cloud) with live TMS tools, 5 Copilot Playbooks, 0-credit fast paths, and < 1s kill-switch.",
       },
     ],
   },
@@ -130,12 +130,12 @@ export const intelligenceHubCopy = {
       title: "NAN-C Logistics AI Engine",
       status: "Available" as IntelStatus,
       lead:
-        "Proprietary 3-tier AI (NAN-C Cloud, Core On-Prem, Edge Mobile) engineered strictly for logistics schemas, deterministic tool-calling, and local document OCR with zero data egress.",
+        "Proprietary 3-tier AI (NAN-C Edge mobile, Core 4-16 GB GPU, Max 24-32 GB GPU or Cloud) engineered strictly for logistics schemas, deterministic tool-calling, and local document OCR with zero data egress.",
       points: [
-        "46 live operational TMS tools, 5 Copilot Playbooks & 24-hour undo",
-        "Grammar-constrained 100% valid JSON payloads and 'No LLM Math' validators",
+        "Live operational TMS tools, 5 Copilot Playbooks & 24-hour undo",
+        "Schema-validated JSON payloads and 'No LLM Math' deterministic validators",
         "Air-gapped Core On-Premise license + Schema-Validation PoV for enterprises",
-        "NAN-C Edge runs live and free inside TranZfort Android (v2.1.0+)",
+        "NAN-C Edge runs live and free on 4 GB+ RAM mobile phones inside TranZfort Android",
       ],
       image: "/images/tms/2026-nan-c-approve.webp",
       imageAlt: "NAN-C AI approval guardrails and human-in-the-loop controls in ZAFTYS TMS",

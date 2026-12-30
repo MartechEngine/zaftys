@@ -367,16 +367,16 @@ export const wave1Corridors: readonly CorridorDef[] = [
   },
   {
     slug: "dolvi-kalamboli-taloja-steel-coils",
-    shortName: "Dolvi, Kalamboli & Taloja Steel",
-    title: "Dolvi (Raigad), Kalamboli & Taloja Steel Coil & Industrial Corridor",
-    h1: "Dolvi, Kalamboli and Taloja steel coil and heavy freight corridor.",
-    badge: "Maharashtra Steel Hub · Own Fleet",
+    shortName: "Kalamboli, Taloja, Wada & Dolvi",
+    title: "Kalamboli, Taloja, Wada (Palghar) & Dolvi Steel Coil & Industrial Corridor",
+    h1: "Kalamboli, Taloja, Wada (Palghar) and Dolvi steel coil and FTL freight.",
+    badge: "MMR & Palghar Steel Hub · Own Fleet",
     category: "steel",
     lead:
-      "Owned-fleet first flatbeds, coil trailers, and multi-axle trucks from Dolvi (Raigad), Kalamboli Steel Market, Taloja MIDC, and Tarapur to Pune, Nashik, Gujarat, Karnataka, Vidarbha, and pan-India.",
-    seoTitle: "Dolvi, Kalamboli & Taloja Steel Coil Freight | ZAFTYS",
+      "Owned-fleet first 40ft flatbeds, coil trailers, and multi-axle FTL trucks from Kalamboli Steel Market, Taloja MIDC, Wada (Palghar), Tarapur, and Dolvi (Raigad) to Pune, Chhatrapati Sambhajinagar (Aurangabad), Jalna, Nagpur, Vapi, Silvassa, Hazira, and pan-India.",
+    seoTitle: "Kalamboli, Taloja, Wada & Dolvi Steel FTL Trucks | ZAFTYS",
     seoDescription:
-      "Own-fleet first flatbeds & coil trailers from Dolvi (Raigad), Kalamboli Steel Market & Taloja to Pune, Nashik, Gujarat, Bengaluru & Nagpur.",
+      "Own-fleet 40ft coil trailers & FTL open trucks from Kalamboli, Taloja, Wada (Palghar) & Dolvi to Pune, Aurangabad, Jalna, Nagpur & Surat.",
     capacityModel: "own-first",
     capacityNote:
       "Maharashtra and Gujarat are core owned-fleet states. Direct company trailers first from Dolvi, Kalamboli, and Taloja with labeled TranZfort surge capacity.",
@@ -385,11 +385,11 @@ export const wave1Corridors: readonly CorridorDef[] = [
       "Dolvi Steel Plant Belt (Pen / Raigad: JSW Steel & Ancillaries)",
       "Kalamboli Steel Market (Asia's largest steel trading yard, Navi Mumbai)",
       "Taloja MIDC Steel Processing, Pipe & Galvanizing Units",
-      "Tarapur & Boisar Steel / Alloy Manufacturing Belt (Palghar)",
+      "Wada (Palghar), Tarapur & Boisar Steel, Tyre & Polymer Industrial Belt",
     ],
     ptlNote:
       "Full Truck Load (FTL) for coils, plates, and pipes. Part-Load (PTL) / multi-drop delivery is available for Kalamboli traders shipping 5 to 10 MT mixed steel lots to Pune, Nashik, and Surat.",
-    origins: ["Dolvi (Raigad)", "Kalamboli", "Taloja MIDC", "Tarapur", "Navi Mumbai"],
+    origins: ["Kalamboli", "Taloja MIDC", "Wada (Palghar)", "Dolvi (Raigad)", "Tarapur", "Navi Mumbai"],
     destinations: ["Pune", "Nashik", "Chhatrapati Sambhajinagar", "Nagpur", "Surat", "Ahmedabad", "Bengaluru", "Delhi NCR"],
     lanes: [
       "Dolvi / Kalamboli ↔ Pune (Chakan, Bhosari, Ranjangaon, Talegaon)",
@@ -442,16 +442,16 @@ export const wave1Corridors: readonly CorridorDef[] = [
   // =========================================================================
   {
     slug: "chandrapur-wani-korba-coal-belt",
-    shortName: "Chandrapur, Wani & Korba Coal",
-    title: "Chandrapur, Wani, Korba & Singareni Coal Mining Belt Freight",
-    h1: "Chandrapur, Wani, Korba and Singareni coal and bulk freight.",
-    badge: "Central & South Coal Belt · Own Fleet",
+    shortName: "Chandrapur, Hinganghat & Korba Coal",
+    title: "Chandrapur, Wani, Hinganghat, Korba & Singareni Coal & Mining Freight",
+    h1: "Chandrapur, Wani, Hinganghat and Korba coal and mining bulk FTL.",
+    badge: "Central India Coal & Mining · Own Fleet",
     category: "mining",
     lead:
-      "Owned-fleet first 12W to 18W heavy open body trucks and bulk tippers moving thermal coal, fly ash, clinker, and sponge iron inputs from WCL (Chandrapur/Wani), SECL (Korba/Bilaspur), and SCCL (Singareni) coalfields.",
-    seoTitle: "Chandrapur, Wani & Korba Coal FTL Freight | ZAFTYS",
+      "Owned-fleet first 12W to 18W heavy open body trucks and bulk tippers moving thermal coal, fly ash, clinker, and sponge iron inputs from WCL (Chandrapur/Wani), Vidarbha industrial yards (Hinganghat/Wardha/Nagpur), SECL (Korba/Bilaspur/Raipur/Durg), and SCCL (Singareni) to Maharashtra and South Gujarat plants.",
+    seoTitle: "Chandrapur, Hinganghat & Korba Coal Bulk FTL | ZAFTYS",
     seoDescription:
-      "Own-fleet first 12W to 18W bulk trucks from Chandrapur, Wani, Korba & Singareni coalfields to Maharashtra, Gujarat, MP & Telangana plants.",
+      "Own-fleet 12W-18W open trucks & bulk tippers from Chandrapur, Wani, Hinganghat & Korba coalfields to Nagpur, Raipur, Wardha & South Gujarat.",
     capacityModel: "own-first",
     capacityNote:
       "Owned fleet first across Maharashtra (WCL), Chhattisgarh (SECL), and Telangana (SCCL) coalfields, backed by verified bulk fleets on TranZfort.",

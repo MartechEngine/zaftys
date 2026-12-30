@@ -160,13 +160,11 @@ export default function Documents() {
               Try Free LR / Bilty Maker <ArrowRight size={16} className="ml-2" />
             </Link>
           </Button>
-          <WhatsAppButton
-            label="WhatsApp to Verify Print Studio"
-            message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
-            placement="documents-hero"
-            intent="tms_free_verify"
-            className="font-semibold"
-          />
+          <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
+            <a href={`${externalLinks.app}/request-access`} target="_blank" rel="noopener noreferrer">
+              Signup ($0 Solo) <ArrowRight size={16} className="ml-2" />
+            </a>
+          </Button>
           <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
             <a
               href={externalLinks.tmsDesktopWin}

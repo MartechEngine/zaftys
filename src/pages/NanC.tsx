@@ -37,7 +37,7 @@ const deploymentProfiles = [
     profile: "NAN-C Core",
     footprint: "4-16 GB GPU · Workstation / LAN",
     hardware: "Local office PCs or branch servers with 4-16 GB GPU",
-    role: "Local ZAFTYS OS copilot for data sovereignty—batch LR/slip extraction, rate-card logic, 3-way audits, and TallyPrime XML prep.",
+    role: "Local ZAFTYS OS copilot for data sovereignty: batch LR/slip extraction, rate-card logic, 3-way audits, and TallyPrime XML prep.",
     status: "Live",
   },
   {
@@ -371,7 +371,7 @@ export default function NanC() {
                 <div className="py-3.5">
                   <dt className="text-xs font-bold text-white">Outbound Network Scope</dt>
                   <dd className="mt-1 text-xs leading-relaxed text-slate-300">
-                    Zero outbound cloud AI traffic applies strictly to local NAN-C inference turns. Optional features—GPS webhooks, carrier APIs, email delivery, and periodic SME license checks (vs. offline Ed25519 Enterprise license files)—only connect when enabled.
+                    Zero outbound cloud AI traffic applies strictly to local NAN-C inference turns. Optional features (GPS webhooks, carrier APIs, email delivery, and periodic SME license checks vs. offline Ed25519 Enterprise license files) only connect when enabled.
                   </dd>
                 </div>
               </dl>

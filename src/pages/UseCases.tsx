@@ -433,7 +433,7 @@ export default function UseCases() {
               return (
                 <Card
                   key={item.slug}
-                  className="flex h-full flex-col border border-border bg-white shadow-sm transition-all hover:border-primary/35 hover:shadow-md"
+                  className="flex h-full flex-col rounded-xl border border-border bg-white shadow-sm transition-all hover:border-primary/35 hover:shadow-md"
                 >
                   <CardHeader className="pb-3">
                     <div className="mb-3 flex items-center justify-between gap-2">

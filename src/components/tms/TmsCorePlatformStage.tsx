@@ -110,7 +110,7 @@ const CORE_MODULES: readonly CoreModule[] = [
     label: "7 Public Portals",
     title: "7 Zero-Login Partner Portals",
     summary:
-      "Share scoped, expiring links directly with shippers, drivers, gate guards, CHAs, and carriers—zero app install or account creation needed.",
+      "Share scoped, expiring links directly with shippers, drivers, gate guards, CHAs, and carriers, with zero app install or account creation needed.",
     highlights: [
       "Public shipper tracking & digital e-POD viewer",
       "Driver trip link, Guard PIN kiosk (/gate) & CHA checklist",

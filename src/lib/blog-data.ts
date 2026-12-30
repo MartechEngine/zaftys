@@ -799,9 +799,9 @@ export const blogPosts: readonly BlogPost[] = [
     slug: "32-feet-container-truck-dimensions-payload-sxl-mxl-guide",
     title:
       "32-Foot Container Trucks in India: SXL vs. MXL Dimensions, Payload Capacity, Volumetric Weight, and Sizing Guide",
-    seoTitle: "32 Ft Container Truck Size, Payload (SXL & MXL) | ZAFTYS",
+    seoTitle: "32 Feet Container Dimensions, CBM & 7-18T Payload | ZAFTYS",
     seoDescription:
-      "32ft container truck specs, internal LxWxH, SXL vs MXL payload chart, pallet fit & dead-freight tips. Test your load in our free no-login calculator.",
+      "Exact 32x8x8 ft & 32x8x9.5 HQ size, SXL (7-9T) vs MXL (14-18T) payload, CFT/CBM & FTL truck booking across Mumbai, Pune, Nagpur & Hazira.",
     quickAnswer: {
       eyebrow: "60-Second Spec Answer",
       headline: "32 Feet Container Truck Dimensions & Payload (India)",
@@ -812,7 +812,7 @@ export const blogPosts: readonly BlogPost[] = [
         { label: "Selection Rule", value: "Use SXL for light/volumetric cargo (<9T); MXL for dense pallets (10–18T)" },
       ],
       toolCta: { label: "Open 32ft CFT / CBM Load Calculator", to: "/free-tools/32ft-container-load-calculator" },
-      secondaryCta: { label: "Find 32ft Trucks Free on TranZfort", to: "/network/tranzfort" },
+      secondaryCta: { label: "Book 32ft SXL / MXL Truck (ZAFTYS Desk)", to: "/logistics/corridors" },
     },
     category: "operations",
     tags: [
@@ -1404,7 +1404,7 @@ export const blogPosts: readonly BlogPost[] = [
         afterHeading: "Keeping WhatsApp for trust - moving discovery to structured load cards",
         eyebrow: "Upgrade when ready",
         title: "Run verified trips on ZAFTYS $0 Forever Solo TMS",
-        body: "Use the same verified supplier login on app.zaftys.com for dual ledgers, free LR PDFs, and offline NAN-C AI on 4-16 GB / 24-32 GB GPU.",
+        body: "Request a $0 Solo TMS workspace at app.zaftys.com/request-access for dual ledgers, free LR PDFs, and offline NAN-C AI on 4-16 GB / 24-32 GB GPU.",
         cta: { label: "Explore ZAFTYS TMS", to: "/zaftys-tms" },
       },
     ],
@@ -2188,9 +2188,9 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "truck-freight-rates-india-cost-rate-benchmarking-guide",
     title: "How to Calculate Truck Freight Rates in India: A Complete Cost and Rate Benchmarking Guide",
-    seoTitle: "Truck Freight Rates India 2026: Per km & MT Chart | ZAFTYS",
+    seoTitle: "FTL Truck Freight Rates India: Per Km & Ton Chart | ZAFTYS",
     seoDescription:
-      "Benchmark Indian FTL truck rates per km & per ton (14ft to 40ft). Includes diesel, FASTag toll, EMI & backhaul formulas plus free rate calculator.",
+      "2026 FTL truck rate per km & per ton chart (14ft, 32ft SXL/MXL & 40ft trailer). Check diesel, toll & PTKM cost or book Mumbai-Pune-Nagpur-Hazira FTL.",
     quickAnswer: {
       eyebrow: "60-Second Cost Benchmark",
       headline: "How Truck Freight Rates per km Are Built in India",
@@ -2200,7 +2200,7 @@ export const blogPosts: readonly BlogPost[] = [
         { label: "Quote Trap", value: "Compare landed ₹/MT including detention, unloading & return risk, not base ₹/km alone" },
       ],
       toolCta: { label: "Open Freight Rate & PTKM Calculator", to: "/free-tools/freight-rate-calculator" },
-      secondaryCta: { label: "See ZAFTYS TMS Pricing ($0 Solo · $79/mo Team)", to: "/pricing" },
+      secondaryCta: { label: "Book FTL Truck (Mumbai, Pune, Nagpur & Hazira)", to: "/logistics/corridors" },
     },
     category: "operations",
     tags: [
@@ -3401,9 +3401,9 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "india-axle-load-gvw-limits-heavy-freight",
     title: "Understanding India's Axle Load Norms and GVW Limits: How Heavy Freight Shippers Avoid Penalties and Plant Delays",
-    seoTitle: "India Truck Axle Load & GVW Chart (MoRTH 2026) | ZAFTYS",
+    seoTitle: "Truck GVW & Axle Load Chart India (10W to 22W MT) | ZAFTYS",
     seoDescription:
-      "Full MoRTH axle load & GVW table (6W to 55T trailer), net payload formula, 5% tolerance & overload fines. Check any truck free with our calculator.",
+      "Legal MoRTH truck GVW & payload table in tonnes: 6W (18.5T), 10W (28T), 12W (35T), 14W (42T), 16W (47.5T), 18W (49T) & 22W 55T trailer + calculator.",
     quickAnswer: {
       eyebrow: "60-Second MoRTH Chart",
       headline: "India Truck Legal GVW & Section 194 Overload Rules",
@@ -6962,8 +6962,8 @@ export const blogPosts: readonly BlogPost[] = [
   {
     slug: "shipping-container-dimensions-20ft-40ft-hc-53ft-dry-van-guide",
     title: "20ft vs. 40ft vs. 40ft High Cube vs. 53ft Dry Van: Exact Internal Dimensions, Door Openings & Pallet Capacity",
-    seoTitle: "20ft, 40ft HC & 53ft Container Size Chart (2026) | ZAFTYS",
-    seoDescription: "Compare exact internal sizes, door widths, max payloads & EUR/GMA pallet counts for 20ft, 40ft, 40ft HC & 53ft dry vans. Includes free CBM calculator.",
+    seoTitle: "20ft, 40ft & 40HC Container Dimensions & CBM Chart | ZAFTYS",
+    seoDescription: "Exact 20ft (33 CBM), 40ft (67 CBM), 40ft HC (76 CBM) & 53ft container internal LxWxH, door height, max payload & pallet fit + free CBM calculator.",
     category: "operations",
     locale: "en_US",
     tags: ["Container Dimensions", "20ft", "40ft High Cube", "53ft Dry Van", "Pallet Capacity"],

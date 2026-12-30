@@ -134,7 +134,7 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
       <section className="border-b border-border bg-white">
         <div className="container mx-auto container-padding py-10 md:py-12">
           <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-3">
-            <span className="border border-primary/30 bg-primary/5 px-3 py-1.5 text-sm font-semibold text-primary">
+            <span className="rounded-full border border-primary/30 bg-primary/5 px-3 py-1.5 text-sm font-semibold text-primary">
               {capacityLabel(corridor.capacityModel)}
             </span>
             <p className="text-sm text-muted-foreground">{corridor.capacityNote}</p>
@@ -150,14 +150,14 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
               Origins, destinations, and named lanes
             </h2>
             <div className="mb-8 grid gap-4 sm:grid-cols-2">
-              <div className="border border-border bg-white p-5">
+              <div className="rounded-xl border border-border bg-white p-5">
                 <div className="mb-2 flex items-center gap-2 text-primary">
                   <MapPin size={18} />
                   <h3 className="font-heading font-bold text-navy">Origins / hubs</h3>
                 </div>
                 <p className="text-muted-foreground">{corridor.origins.join(", ")}</p>
               </div>
-              <div className="border border-border bg-white p-5">
+              <div className="rounded-xl border border-border bg-white p-5">
                 <div className="mb-2 flex items-center gap-2 text-primary">
                   <MapPin size={18} />
                   <h3 className="font-heading font-bold text-navy">Destinations</h3>
@@ -169,7 +169,7 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
               {corridor.lanes.map((lane) => (
                 <li
                   key={lane}
-                  className="border border-border bg-white px-4 py-3 text-sm font-medium text-navy"
+                  className="rounded-xl border border-border bg-white px-4 py-3 text-sm font-medium text-navy"
                 >
                   {lane}
                 </li>
@@ -178,7 +178,7 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
             {(corridor.highways || (corridor.loadingPoints && corridor.loadingPoints.length > 0) || corridor.ptlNote) ? (
               <div className="mt-6 grid gap-4 md:grid-cols-2">
                 {corridor.loadingPoints && corridor.loadingPoints.length > 0 ? (
-                  <div className="border border-border bg-white p-5">
+                  <div className="rounded-xl border border-border bg-white p-5">
                     <div className="mb-2 flex items-center gap-2 text-primary">
                       <MapPin size={17} />
                       <h3 className="font-heading text-base font-bold text-navy">Primary loading points</h3>
@@ -192,7 +192,7 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
                 ) : null}
                 <div className="flex flex-col gap-4">
                   {corridor.highways ? (
-                    <div className="border border-border bg-white p-5">
+                    <div className="rounded-xl border border-border bg-white p-5">
                       <div className="mb-2 flex items-center gap-2 text-primary">
                         <Route size={17} />
                         <h3 className="font-heading text-base font-bold text-navy">Key highways &amp; feeders</h3>
@@ -201,7 +201,7 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
                     </div>
                   ) : null}
                   {corridor.ptlNote ? (
-                    <div className="border border-border bg-white p-5">
+                    <div className="rounded-xl border border-border bg-white p-5">
                       <div className="mb-2 flex items-center gap-2 text-primary">
                         <Truck size={17} />
                         <h3 className="font-heading text-base font-bold text-navy">FTL &amp; Part-Load (PTL) availability</h3>
@@ -225,21 +225,21 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
             </h2>
           </div>
           <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2">
-            <article className="border border-border bg-surface p-6">
+            <article className="rounded-xl border border-border bg-surface p-6">
               <div className="mb-3 flex items-center gap-2 text-primary">
                 <Clock size={20} />
                 <h3 className="font-heading text-lg font-bold text-navy">Transit timelines</h3>
               </div>
               <p className="text-sm leading-relaxed text-muted-foreground">{corridor.transit}</p>
             </article>
-            <article className="border border-border bg-surface p-6">
+            <article className="rounded-xl border border-border bg-surface p-6">
               <div className="mb-3 flex items-center gap-2 text-primary">
                 <Truck size={20} />
                 <h3 className="font-heading text-lg font-bold text-navy">Dispatch schedule</h3>
               </div>
               <p className="text-sm leading-relaxed text-muted-foreground">{corridor.dispatch}</p>
             </article>
-            <article className="border border-border bg-surface p-6">
+            <article className="rounded-xl border border-border bg-surface p-6">
               <div className="mb-3 flex items-center gap-2 text-primary">
                 <Container size={20} />
                 <h3 className="font-heading text-lg font-bold text-navy">Supported cargo</h3>
@@ -250,7 +250,7 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
                 ))}
               </ul>
             </article>
-            <article className="border border-border bg-surface p-6">
+            <article className="rounded-xl border border-border bg-surface p-6">
               <div className="mb-3 flex items-center gap-2 text-primary">
                 <Truck size={20} />
                 <h3 className="font-heading text-lg font-bold text-navy">Fleet specifications</h3>
@@ -282,7 +282,7 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
               ))}
             </ul>
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="border border-border bg-white p-5">
+              <div className="rounded-xl border border-border bg-white p-5">
                 <p className="text-[11px] font-bold uppercase tracking-widest text-primary">
                   Contracted Freight Desk
                 </p>
@@ -303,7 +303,7 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
                   </Button>
                 </div>
               </div>
-              <div className="border border-primary/25 bg-white p-5">
+              <div className="rounded-xl border border-primary/25 bg-white p-5">
                 <p className="text-[11px] font-bold uppercase tracking-widest text-accent">
                   0% Commission Marketplace
                 </p>
@@ -345,7 +345,7 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
                 <li key={item.slug}>
                   <Link
                     to={corridorUrl(item.slug)}
-                    className="group flex items-center justify-between border border-border bg-surface px-5 py-4 transition-colors hover:border-primary/40"
+                    className="group flex items-center justify-between rounded-xl border border-border bg-surface px-5 py-4 transition-colors hover:border-primary/40"
                   >
                     <span className="font-heading font-bold text-navy group-hover:text-primary">
                       {item.shortName}
@@ -357,7 +357,7 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
               <li>
                 <Link
                   to={paths.logistics.corridors}
-                  className="group flex items-center justify-between border border-border bg-surface px-5 py-4 transition-colors hover:border-primary/40"
+                  className="group flex items-center justify-between rounded-xl border border-border bg-surface px-5 py-4 transition-colors hover:border-primary/40"
                 >
                   <span className="font-heading font-bold text-navy group-hover:text-primary">
                     All routes & corridors

@@ -100,7 +100,7 @@ export function LogisticsServiceLeaf({ leaf }: Props) {
               <li key={item.path}>
                 <Link
                   to={item.path}
-                  className="group flex items-center justify-between border border-border bg-surface px-5 py-4 transition-colors hover:border-primary/40"
+                  className="group flex items-center justify-between rounded-xl border border-border bg-surface px-5 py-4 transition-colors hover:border-primary/40"
                 >
                   <span className="font-heading font-bold text-navy group-hover:text-primary">{item.name}</span>
                   <ArrowRight className="shrink-0 text-muted-foreground group-hover:text-primary" size={16} />

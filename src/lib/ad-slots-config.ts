@@ -14,7 +14,7 @@ export type AdSlotId =
 
 export type AdSlotMode = "house" | "sponsor" | "adsense";
 
-export type AdContext = "default" | "global_exim" | "compliance_docs" | "reports";
+export type AdContext = "default" | "ftl_freight" | "global_exim" | "compliance_docs" | "reports";
 
 export type AdMediaAsset = {
   /** Use "image" for static WebP/PNG/JPG, animated WebP, or GIF; "video" for silent WebM/MP4 loops. */
@@ -189,6 +189,58 @@ const contextualHouseCreatives: Record<
   Exclude<AdContext, "default">,
   Partial<Record<AdSlotId, SponsorCreative>>
 > = {
+  ftl_freight: {
+    post_answer: {
+      id: "ctx-ftl-corridors-wide",
+      badge: "ZAFTYS FTL Freight Desk · Own Fleet + Verified Network",
+      headline: "Book 32ft Containers, 40ft Coil Trailers & Heavy FTL Trucks",
+      body: "Up-and-down owned fleet across Mumbai, Navi Mumbai, JNPT, Wada, Pune, Aurangabad, Jalna, Nagpur, Hinganghat, Chandrapur, Hazira, Vapi, Silvassa, Raipur & Durg.",
+      ctaLabel: "Book FTL Truck",
+      href: "/logistics/corridors?utm_source=zoneb_ftl&utm_campaign=ftl_freight",
+      previewImg: "/images/corridors/corridor-trunks.webp",
+      previewAlt: "ZAFTYS heavy FTL container and trailer trucks on Indian highway corridors",
+    },
+    mid_card: {
+      id: "ctx-ftl-central-west-mid",
+      badge: "Central India ↔ Western Coast · Up & Down",
+      headline: "Need Spot FTL or Monthly Contract Trucks on Maharashtra, Gujarat & CG Lanes?",
+      body: "Rate-locked indents, 5-Rule RC/DL gate checks, weighbridge audit, and zero-login live GPS tracking links from one operations desk.",
+      ctaLabel: "Get Lane Quote",
+      href: "/logistics?utm_source=zoneb_ftl_mid&utm_campaign=ftl_freight",
+      previewImg: "/images/corridors/corridor-steel.webp",
+      previewAlt: "ZAFTYS steel coil flatbed trailer and industrial freight operations",
+    },
+    sidebar_1: {
+      id: "ctx-ftl-s1",
+      badge: "ZAFTYS FTL Desk",
+      headline: "Book FTL Trucks: MH, South GJ & Central India",
+      body: "Mumbai, JNPT, Wada, Pune, Aurangabad, Jalna, Nagpur, Chandrapur, Hazira & Raipur up-down FTL.",
+      ctaLabel: "Get Truck Quote",
+      href: "/logistics/corridors?utm_source=zoneb_ftl_rail&utm_campaign=ftl_freight",
+      previewImg: "/images/corridors/corridor-ports.webp",
+      previewAlt: "ZAFTYS port container and highway FTL freight",
+    },
+    sidebar_2: {
+      id: "ctx-ftl-s2",
+      badge: "TranZfort · 0% App",
+      headline: "Post 20 Loads/Day Free or Find Return Loads (0%)",
+      body: "0% commission and $0 monthly charges for shippers, fleet owners, and truck drivers.",
+      ctaLabel: "Explore TranZfort",
+      href: "/network/tranzfort?utm_source=zoneb_ftl_rail&utm_campaign=tranzfort",
+      previewImg: "/images/tms/2026-fleet-hub.webp",
+      previewAlt: "TranZfort 0% commission freight network",
+    },
+    sidebar_3: {
+      id: "ctx-ftl-s3",
+      badge: "ZAFTYS TMS · $0 Solo",
+      headline: "Free $0 Solo Domestic & EXIM Transport OS",
+      body: "3-copy LR/Bilty Print Studio, Party vs Truck-Hire ledger, Tally sync & local NAN-C AI.",
+      ctaLabel: "See TMS Pricing",
+      href: "/pricing?utm_source=zoneb_ftl_rail&utm_campaign=zaftys_tms",
+      previewImg: "/images/tms/2026-command-center.webp",
+      previewAlt: "ZAFTYS TMS operational command center",
+    },
+  },
   global_exim: {
     post_answer: {
       id: "ctx-exim-tms-wide",
@@ -204,7 +256,7 @@ const contextualHouseCreatives: Record<
       id: "ctx-exim-nanc-mid",
       badge: "NAN-C Local AI",
       headline: "Parse Commercial Invoices, Packing Lists & MBL/HBL Offline",
-      body: "Zero data egress. Deterministic validators check weights, totals, and HS codes with grammar-constrained JSON output.",
+      body: "Zero data egress. Deterministic validators check weights, totals, and HS codes with schema-validated JSON output.",
       ctaLabel: "Explore NAN-C",
       href: "/nan-c?utm_source=zoneb_exim&utm_campaign=nan_c",
       previewImg: "/images/tms/2026-nan-c-approve.webp",
@@ -224,7 +276,7 @@ const contextualHouseCreatives: Record<
       id: "ctx-exim-s2",
       badge: "NAN-C · On-Prem AI",
       headline: "Local Sovereign AI for Trade Docs & ERP",
-      body: "100% valid JSON payloads, sub-200ms execution, zero outbound API calls, and Schema-Validation PoV.",
+      body: "Schema-validated JSON payloads, local workstation execution (4-16 GB / 24-32 GB GPU), zero outbound API calls, and Schema-Validation PoV.",
       ctaLabel: "Explore NAN-C",
       href: "/nan-c?utm_source=zoneb_exim_rail&utm_campaign=nan_c",
       previewImg: "/images/tms/2026-nan-c-approve.webp",
@@ -297,8 +349,8 @@ const contextualHouseCreatives: Record<
     post_answer: {
       id: "ctx-rep-tms-wide",
       badge: "ZAFTYS Transport OS",
-      headline: "150-Screen Domestic & EXIM AI TMS Built on an Immutable Truth Spine",
-      body: "322 fail-closed RBAC APIs, 82 Postgres tables (FORCE RLS), YMS QR gate control, 3-way freight audit, and Scope 1-3 ESG reporting.",
+      headline: "Domestic & EXIM Agentic Transport OS Built on an Immutable Truth Spine",
+      body: "Role-scoped RBAC APIs, row-level tenant isolation, YMS QR gate control, 3-way freight audit, and Scope 1-3 ESG reporting.",
       ctaLabel: "Explore ZAFTYS TMS",
       href: "/zaftys-tms?utm_source=zoneb_reports&utm_campaign=zaftys_tms",
       previewImg: "/images/tms/2026-command-center.webp",
@@ -317,7 +369,7 @@ const contextualHouseCreatives: Record<
     sidebar_1: {
       id: "ctx-rep-s1",
       badge: "ZAFTYS TMS",
-      headline: "150-Screen AI Transport OS ($0 Solo)",
+      headline: "Agentic AI Transport OS ($0 Solo)",
       body: "Domestic FTL/PTL + multi-leg EXIM, Tally sync, YMS QR gate & 7 zero-login portals.",
       ctaLabel: "Explore TMS",
       href: "/zaftys-tms?utm_source=zoneb_reports_rail&utm_campaign=zaftys_tms",
@@ -362,6 +414,13 @@ export function resolveAdContextForPost(post: {
 }): AdContext {
   if (post.locale === "en_US") return "global_exim";
   const s = post.slug.toLowerCase();
+  if (
+    /32-feet-container|odc-|axle-load|truck-freight-rates|container-trucking|chemical-hazchem|rail-rakes|diesel-surcharge|plant-detention|spot-market-vs-dedicated|freight-procurement|transporter-indent/.test(
+      s,
+    )
+  ) {
+    return "ftl_freight";
+  }
   if (
     /gst|tds|rcm|bilty|lorry-receipt|eway-bill|e-way-bill|dual-ledger|epod|invoice|tms-software-pricing|offline-local-ai/.test(
       s,

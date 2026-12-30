@@ -8,7 +8,7 @@ import { paths } from "@/lib/site-paths";
 export const technologyHubCopy = {
   hero: {
     badge: "ZAFTYS-TMS & ZAFTYS-OS · Domestic Road & Global EXIM",
-    h1: "The 150-Screen AI Transport OS Built on an Immutable Truth Spine.",
+    h1: "Domestic & EXIM Agentic Transport OS Built on an Immutable Truth Spine.",
     lead: "Dispatch domestic FTL/PTL, run multi-leg Ocean/Air/Rail EXIM, enforce SHA-256 rate locks, print 5 doc kinds across 7 paper sizes, run QR yard gates, manage tyres & maintenance, hire drivers, and run NAN-C AI locally, at 0% per-trip commission.",
   },
   scaleStrip: [
@@ -23,7 +23,7 @@ export const technologyHubCopy = {
     eyebrow: "ZAFTYS-OS Truth Spine",
     h2: "What makes ZAFTYS-TMS different from legacy transport software?",
     answer:
-      "ZAFTYS-TMS combines 150 live operational screens and 322 fail-closed RBAC APIs with a database-enforced Truth Spine: SHA-256 rate snapshots freeze automatically on dispatch, Postgres triggers block silent edits on the double-entry Khata ledger, 5 pre-flight guards verify vehicle docs, driver DL, margin, e-Way Bill, and payload before departure, and 7 zero-login portals eliminate WhatsApp tracking chaos.",
+      "ZAFTYS-TMS combines full domestic and EXIM operational workflows with a database-enforced Truth Spine: SHA-256 rate snapshots freeze automatically on dispatch, Postgres triggers block silent edits on the double-entry Khata ledger, 5 pre-flight guards verify vehicle docs, driver DL, margin, e-Way Bill, and payload before departure, and 7 zero-login portals eliminate WhatsApp tracking chaos.",
     pillars: [
       {
         title: "SHA-256 Rate Snapshot Freeze",
@@ -54,7 +54,7 @@ export const technologyHubCopy = {
       },
       {
         title: "Proprietary 3-Tier NAN-C AI",
-        body: "46 operational tools, 0-credit fast paths, 5 Copilot Playbooks, 24-hour undo, and a < 1s kill-switch across NAN-C Cloud, Core (On-Prem), and Edge (Mobile).",
+        body: "Live operational TMS tools, 0-credit fast paths, 5 Copilot Playbooks, 24-hour undo, and a < 1s kill-switch across NAN-C Edge (4 GB+ RAM mobile), Core (4-16 GB GPU), and Max (24-32 GB GPU or Cloud).",
       },
       {
         title: "6 Roles · 6 Region Packs",
@@ -84,7 +84,7 @@ export const technologyHubCopy = {
       id: "tms",
       title: "Command Center, Dispatch & Keyboard Velocity",
       status: "Available",
-      lead: "Plan, dispatch, track, and close out transportation from one keyboard-first operational desk. Switch cleanly between Classic (150 screens) and Agentic (NAN-C) modes.",
+      lead: "Plan, dispatch, track, and close out transportation from one keyboard-first operational desk. Switch cleanly between Classic TMS and Agentic (NAN-C) modes.",
       points: [
         "Table, Kanban & Map views with bulk BFS multi-hop status moves",
         "High-velocity shortcuts: Cmd/Ctrl+K palette, N (new), J/K (rows), A (assign), P (print), ?",
@@ -198,7 +198,7 @@ export const technologyHubCopy = {
       id: "apis",
       title: "Logistics APIs, Webhooks & Enterprise Security",
       status: "Available",
-      lead: "322 fail-closed RBAC API routes with PostgreSQL FORCE RLS, HMAC-SHA256 webhooks, and an external MCP server for enterprise IT teams.",
+      lead: "Role-scoped RBAC API routes with PostgreSQL FORCE RLS, HMAC-SHA256 webhooks, and an external MCP server for enterprise IT teams.",
       points: [
         "HMAC-SHA256 inbound/outbound webhooks with 5-minute replay guard & DLQ replay",
         "Pre-built integrations: Traccar, Fleetbase, Telematics, Tally & S3/R2 storage",
@@ -234,7 +234,7 @@ export const technologyHubCopy = {
       },
       {
         title: "EXIM forwarders & IT teams",
-        body: "BYOC DCSA 3.0 & ONE Record, 322 fail-closed APIs, FORCE RLS, and air-gapped NAN-C Core with a Schema-Validation PoV.",
+        body: "BYOC DCSA 3.0 & ONE Record, role-scoped RBAC APIs, FORCE RLS, and air-gapped NAN-C Core with a Schema-Validation PoV.",
       },
     ],
   },
@@ -243,19 +243,19 @@ export const technologyHubCopy = {
     h2: "Live today at app.zaftys.com",
     lead: "Powering live industrial corridors, owned fleet execution, TranZfort overflow, and driver hiring every day.",
     points: [
-      "150 live operational screens across Domestic Road & EXIM",
+      "Unified operational workspaces across Domestic Road & International EXIM",
       "Windows Desktop App (Tauri v2) verified with browser OAuth & Tally loopback bridge",
       "Immutable SHA-256 rate freeze & double-entry ledger enforced in Postgres",
       "Driver Hiring desk live at /network/jobs with private 5-min DL photo viewer",
     ],
     primary: { label: "Login at app.zaftys.com", path: paths.login },
-    secondary: { label: "Book a demo", path: `${paths.contact}?intent=demo` },
+    secondary: { label: "See Pricing ($0 Solo)", path: paths.pricing },
   },
   faqs: [
     {
       question: "Is ZAFTYS-TMS a live production platform?",
       answer:
-        "Yes. ZAFTYS-TMS runs daily at app.zaftys.com with 150 UI screens, 322 fail-closed RBAC API routes, and 82 Postgres tables enforced with FORCE RLS. Request a demo or activate $0 Solo via WhatsApp/Email.",
+        "Yes. ZAFTYS-TMS runs daily at app.zaftys.com for Domestic Road and International EXIM operations with tenant-isolated PostgreSQL security. Request workspace access directly at app.zaftys.com/request-access.",
     },
     {
       question: "What is the ZAFTYS-OS Truth Spine?",
@@ -263,9 +263,9 @@ export const technologyHubCopy = {
         "The Truth Spine enforces database-level immutability: SHA-256 rate snapshots freeze automatically on first dispatch assignment, Postgres triggers reject silent UPDATE/DELETE edits on the double-entry ledger, and corrections occur strictly through reversal journals.",
     },
     {
-      question: "How many operational tools does NAN-C execute inside ZAFTYS-TMS?",
+      question: "How does NAN-C operate safely inside ZAFTYS-TMS?",
       answer:
-        "NAN-C executes 46 live, schema-validated tools across shipments, fleet compliance, Print Studio, Trip P&L/invoices, TranZfort bridge, maintenance, and EXIM (D&D, sanctions, HS tariffs, watchdogs), with 0-credit fast paths, 24-hour undo, and a < 1s kill-switch.",
+        "NAN-C runs as 4 role-based Co-Workers (@ops, @finance, @cx, @tower) backed by deterministic NO_LLM_MATH code checks, human Confirm Cards, 24-hour undo, and a < 1s database kill-switch.",
     },
     {
       question: "Do customers, drivers, or gate guards need to install an app?",
@@ -320,9 +320,9 @@ export const technologyHubCopy = {
     ],
   },
   finalCta: {
-    h2: "Activate your workspace or book a live walkthrough",
-    lead: "Start $0 Solo forever (0% commissions) or request a guided demo / NAN-C Schema-Validation PoV.",
-    primaryLabel: "Book a TMS demo",
+    h2: "Activate your workspace or request enterprise access",
+    lead: "Start $0 Solo forever (0% commissions) or request Team/Enterprise onboarding and a NAN-C Schema-Validation PoV.",
+    primaryLabel: "Request TMS Access",
     secondaryLabel: "Login at app.zaftys.com",
     secondaryPath: paths.login,
   },

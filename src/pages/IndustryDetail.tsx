@@ -1,13 +1,13 @@
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 import { PageHero } from "@/components/PageHero";
-import { HeroEmailButton } from "@/components/HeroEmailButton";
+import { FreightQuoteDrawer } from "@/components/marketing/FreightQuoteDesk";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { CTAGroup } from "@/components/CTAGroup";
 import { LaneQuoteForm } from "@/components/logistics/LaneQuoteForm";
-import { heroMailSubjects } from "@/lib/hero-ctas";
 import NotFound from "@/pages/NotFound";
 import { getIndustryBySlug, getRelatedIndustries } from "@/lib/industries-data";
 import { corridorUrl, getCorridor } from "@/lib/corridors-data";
@@ -90,6 +90,7 @@ const INDUSTRY_CORRIDOR_MAP: Record<string, { truckClass: string; slugs: string[
 };
 
 const IndustryDetail = () => {
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const { slug } = useParams<{ slug: string }>();
   const industry = slug ? getIndustryBySlug(slug) : undefined;
 
@@ -142,11 +143,9 @@ const IndustryDetail = () => {
         }
       >
         <CTAGroup className="justify-start sm:justify-start">
-          <HeroEmailButton
-            label="Get a Quote"
-            subject={heroMailSubjects.industryQuote(industry.title)}
-            body={quoteBody}
-          />
+          <Button type="button" size="lg" variant="accent" onClick={() => setQuoteOpen(true)}>
+            Book Freight
+          </Button>
           <Button asChild size="lg" variant="on-dark-outline">
             <Link to={paths.logistics.hub}>
               Transportation
@@ -160,7 +159,7 @@ const IndustryDetail = () => {
         <div className="mx-auto grid max-w-7xl gap-8 px-5 py-8 md:px-8 md:py-10 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-10 lg:py-12">
           <div className="min-w-0 space-y-6">
             {/* Products - dense chip/list hybrid */}
-            <section className="border border-border bg-white p-5 md:p-6">
+            <section className="rounded-xl border border-border bg-white p-5 md:p-6">
               <div className="mb-4 flex items-baseline justify-between gap-3">
                 <h2 className="font-heading text-lg font-bold text-navy md:text-xl">
                   Products we haul
@@ -189,7 +188,7 @@ const IndustryDetail = () => {
 
             {/* Realities + method - two tight columns */}
             <section className="grid gap-4 md:grid-cols-2">
-              <div className="border border-border bg-white p-5 md:p-6">
+              <div className="rounded-xl border border-border bg-white p-5 md:p-6">
                 <h2 className="mb-3 font-heading text-lg font-bold text-navy">
                   What goes wrong
                 </h2>
@@ -205,7 +204,7 @@ const IndustryDetail = () => {
                   ))}
                 </ul>
               </div>
-              <div className="border border-border bg-white p-5 md:p-6">
+              <div className="rounded-xl border border-border bg-white p-5 md:p-6">
                 <h2 className="mb-3 font-heading text-lg font-bold text-navy">
                   How we run it
                 </h2>
@@ -226,7 +225,7 @@ const IndustryDetail = () => {
             </section>
 
             {/* Corridors + equipment - compact split with image strip */}
-            <section className="overflow-hidden border border-border bg-white">
+            <section className="overflow-hidden rounded-xl border border-border bg-white">
               <div className="grid md:grid-cols-[200px_1fr]">
                 <div className="relative min-h-[120px] md:min-h-full">
                   <img
@@ -298,7 +297,7 @@ const IndustryDetail = () => {
 
             {/* Live Dedicated Corridors for this Industry */}
             {mappedCorridors.length > 0 ? (
-              <section className="border border-border bg-white p-5 md:p-6">
+              <section className="rounded-xl border border-border bg-white p-5 md:p-6">
                 <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
                   <h2 className="font-heading text-lg font-bold text-navy">
                     Top {industry.title} corridors &amp; loading belts
@@ -331,7 +330,7 @@ const IndustryDetail = () => {
             ) : null}
 
             {/* FAQ compact */}
-            <section className="border border-border bg-white p-5 md:p-6">
+            <section className="rounded-xl border border-border bg-white p-5 md:p-6">
               <h2 className="mb-3 font-heading text-lg font-bold text-navy">FAQ</h2>
               <div className="divide-y divide-border">
                 {industry.faqs.map((faq) => (
@@ -367,7 +366,7 @@ const IndustryDetail = () => {
 
           {/* Aside - sticky quote + features */}
           <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-            <div className="border border-border bg-navy p-5 text-white">
+            <div className="rounded-xl border border-border bg-navy p-5 text-white">
               <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-accent">
                 {industry.highlight}
               </p>
@@ -376,15 +375,13 @@ const IndustryDetail = () => {
               </p>
               <div className="flex flex-col gap-2">
                 <WhatsAppButton label="WhatsApp quote" message={industry.whatsappPrefill} />
-                <HeroEmailButton
-                  label="Email the desk"
-                  subject={heroMailSubjects.industryQuote(industry.title)}
-                  body={quoteBody}
-                />
+                <Button type="button" variant="accent" onClick={() => setQuoteOpen(true)}>
+                  Book Freight / RFQ
+                </Button>
               </div>
             </div>
 
-            <div className="border border-border bg-white p-4">
+            <div className="rounded-xl border border-border bg-white p-4">
               <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 At a glance
               </p>
@@ -398,7 +395,7 @@ const IndustryDetail = () => {
               </ul>
             </div>
 
-            <div className="border border-border bg-white p-4">
+            <div className="rounded-xl border border-border bg-white p-4">
               <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Also see
               </p>
@@ -465,11 +462,9 @@ const IndustryDetail = () => {
               </p>
             </div>
             <CTAGroup className="justify-start sm:justify-end">
-              <HeroEmailButton
-                label="Request Transportation"
-                subject={`Freight quote: ${industry.title}`}
-                body={`Hi ZAFTYS,\n\nI'd like a quote for ${industry.title}.\n\nCorridor:\nProduct:\nVolume:\n\n`}
-              />
+              <Button type="button" size="lg" variant="accent" onClick={() => setQuoteOpen(true)}>
+                Book Freight
+              </Button>
               <WhatsAppButton label="Chat on WhatsApp" message={industry.whatsappPrefill} />
               <Button asChild variant="on-dark-outline">
                 <Link to={paths.fleet}>Fleet</Link>
@@ -478,6 +473,8 @@ const IndustryDetail = () => {
           </div>
         </div>
       </section>
+
+      <FreightQuoteDrawer open={quoteOpen} onClose={() => setQuoteOpen(false)} />
     </div>
   );
 };

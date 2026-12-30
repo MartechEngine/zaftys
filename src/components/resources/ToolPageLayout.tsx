@@ -119,9 +119,11 @@ export function ToolPageLayout({
   const isGlobal = locale === "en_US";
   const adContext: AdContext = isGlobal
     ? "global_exim"
-    : /lr-bilty|gst|tds|eway|invoice|packing|challan|rcm/.test(slug.toLowerCase())
-      ? "compliance_docs"
-      : "default";
+    : /32ft-container|axle-load|freight-rate|odc-permit|diesel-escalation/.test(slug.toLowerCase())
+      ? "ftl_freight"
+      : /lr-bilty|gst|tds|eway|invoice|packing|challan|rcm/.test(slug.toLowerCase())
+        ? "compliance_docs"
+        : "default";
 
   return (
     <div className="min-h-screen bg-surface pt-20 md:pt-24 print:min-h-0 print:bg-white print:pt-0">

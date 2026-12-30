@@ -45,7 +45,7 @@ function FleetTypeTile({ type, interactive = true }: { type: FleetSuitableType; 
     <Link
       to={`${paths.fleet}#${type.id}`}
       tabIndex={interactive ? undefined : -1}
-      className="group flex h-[11rem] w-[8rem] flex-col items-center border border-border bg-surface px-3 py-4 text-center transition-colors hover:border-primary/40 hover:bg-white md:h-[12rem] md:w-[8.75rem] md:px-3.5 md:py-5"
+      className="group flex h-[11rem] w-[8rem] flex-col items-center rounded-xl border border-border bg-surface px-3 py-4 text-center transition-colors hover:border-primary/40 hover:bg-white md:h-[12rem] md:w-[8.75rem] md:px-3.5 md:py-5"
     >
       <span className="mb-3 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-navy text-white transition-colors group-hover:bg-primary md:h-14 md:w-14">
         <Icon size={24} strokeWidth={1.75} aria-hidden />
@@ -179,7 +179,7 @@ export function LogisticsServiceBody({
       <div className="mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-14 lg:px-10 lg:py-16">
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:gap-8">
           <div className="flex flex-col gap-5 md:gap-6">
-            <article className="border border-border bg-white p-6 shadow-sm md:p-8">
+            <article className="rounded-xl border border-border bg-white p-6 shadow-sm md:p-8">
               <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-primary">
                 {echoHero ? "Overview" : "In practice"}
               </p>
@@ -194,12 +194,12 @@ export function LogisticsServiceBody({
               )}
             </article>
 
-            <article className="border border-primary/20 bg-navy p-6 text-white shadow-sm md:p-8">
+            <article className="rounded-xl border border-primary/20 bg-navy p-6 text-white shadow-sm md:p-8">
               <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-accent">The problem we solve</p>
               <p className="text-lg leading-relaxed text-gray-100 md:text-xl">{service.problem}</p>
             </article>
 
-            <article className="flex-1 border border-border bg-white p-6 shadow-sm md:p-7">
+            <article className="flex-1 rounded-xl border border-border bg-white p-6 shadow-sm md:p-7">
               <div className="mb-4 flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-primary" aria-hidden />
                 <h2 className="font-heading text-lg font-bold text-navy">Who this is for</h2>
@@ -216,7 +216,7 @@ export function LogisticsServiceBody({
           </div>
 
           <div className="flex flex-col gap-5 md:gap-6">
-            <article className="border border-border bg-white p-6 shadow-sm md:p-7">
+            <article className="rounded-xl border border-border bg-white p-6 shadow-sm md:p-7">
               <div className="mb-4 flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-accent" aria-hidden />
                 <h2 className="font-heading text-lg font-bold text-navy">What you get</h2>
@@ -231,7 +231,7 @@ export function LogisticsServiceBody({
               </ul>
             </article>
 
-            <article className="flex-1 border border-border bg-white p-6 shadow-sm md:p-8">
+            <article className="flex-1 rounded-xl border border-border bg-white p-6 shadow-sm md:p-8">
               <h2 className="mb-5 font-heading text-lg font-bold text-navy">How we run it</h2>
               <ol className="m-0 space-y-4 p-0">
                 {service.points.map((point, i) => (
@@ -245,7 +245,7 @@ export function LogisticsServiceBody({
               </ol>
             </article>
 
-            <article className="border border-border bg-white p-6 shadow-sm md:p-7">
+            <article className="rounded-xl border border-border bg-white p-6 shadow-sm md:p-7">
               <p className="mb-1 font-heading font-bold text-navy">Ready to move this lane?</p>
               <p className="mb-5 text-sm text-muted-foreground">Request capacity or discuss a contract with the desk.</p>
               <LogisticsServiceCtas serviceId={service.id} cta={cta} secondary={service.secondary} />
@@ -253,7 +253,7 @@ export function LogisticsServiceBody({
           </div>
         </div>
 
-        <article className="mt-5 overflow-hidden border border-border bg-white shadow-sm md:mt-6 lg:mt-8">
+        <article className="mt-5 overflow-hidden rounded-xl border border-border bg-white shadow-sm md:mt-6 lg:mt-8">
           <div className="flex flex-col gap-4 border-b border-border/70 px-6 py-5 md:flex-row md:items-end md:justify-between md:gap-8 md:px-8 md:py-6">
             <div className="max-w-2xl">
               <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-primary">Suitable fleet</p>
@@ -357,7 +357,7 @@ export function LogisticsServiceTeaser({
       </div>
 
       <div className="mx-auto max-w-7xl px-5 py-8 md:px-8 md:py-10 lg:px-10">
-        <div className="border border-border bg-white p-6 shadow-sm md:p-8 lg:flex lg:items-end lg:justify-between lg:gap-10">
+        <div className="rounded-xl border border-border bg-white p-6 shadow-sm md:p-8 lg:flex lg:items-end lg:justify-between lg:gap-10">
           <div className="max-w-3xl">
             <p className="mb-3 font-heading text-xl font-bold leading-snug text-navy md:text-2xl">{service.tagline}</p>
             <p className="leading-relaxed text-muted-foreground">{service.lead}</p>

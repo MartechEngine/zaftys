@@ -346,7 +346,7 @@ export default function Pricing() {
         <div className="container mx-auto container-padding max-w-6xl">
           <p className="text-xs text-muted-foreground">
             All plans are billed monthly in USD with 0% per-trip commission. Click any plan to request access directly at{" "}
-            <span className="font-semibold text-navy">app.zaftys.com</span> (reviewed within 1 business day to prevent spam).
+            <span className="font-semibold text-navy">app.zaftys.com/request-access</span> (company &amp; phone/GST check completed within 1 business day to keep the network spam-free).
           </p>
         </div>
       </div>
