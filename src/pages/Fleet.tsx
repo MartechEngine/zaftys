@@ -7,8 +7,7 @@ import SEO from "@/components/SEO";
 import { PageHero } from "@/components/PageHero";
 import heroFleet from "@/assets/hero-fleet.webp";
 import { pageHeroAlts } from "@/lib/page-heroes";
-import { heroMailBodies, heroMailSubjects } from "@/lib/hero-ctas";
-import { HeroEmailButton } from "@/components/HeroEmailButton";
+import { FreightQuoteDrawer } from "@/components/marketing/FreightQuoteDesk";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { CTAGroup } from "@/components/CTAGroup";
 import ResponsiveImage from "@/components/ResponsiveImage";
@@ -56,6 +55,7 @@ function useActiveFleetCategory() {
 }
 
 const Fleet = () => {
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const { hash } = useLocation();
   const copy = fleetPageCopy;
   const activeCategory = useActiveFleetCategory();
@@ -88,11 +88,9 @@ const Fleet = () => {
         imageAlt={pageHeroAlts.fleet}
       >
         <CTAGroup className="justify-start sm:justify-start">
-          <HeroEmailButton
-            label="Check Fleet Availability"
-            subject={heroMailSubjects.fleet}
-            body={heroMailBodies.fleet}
-          />
+          <Button type="button" size="lg" variant="accent" onClick={() => setQuoteOpen(true)}>
+            Check Fleet Availability
+          </Button>
           <Button asChild size="lg" variant="on-dark-outline">
             <Link to={paths.logistics.hub}>
               Transportation
@@ -457,11 +455,9 @@ const Fleet = () => {
           <h2 className="mb-4 font-heading text-3xl font-bold md:text-4xl">{copy.finalCta.h2}</h2>
           <p className="mx-auto mb-8 max-w-xl text-lg text-gray-200">{copy.finalCta.lead}</p>
           <CTAGroup>
-            <HeroEmailButton
-              label="Check Fleet Availability"
-              subject={heroMailSubjects.fleet}
-              body={heroMailBodies.fleet}
-            />
+            <Button type="button" size="lg" variant="accent" onClick={() => setQuoteOpen(true)}>
+              Check Fleet Availability
+            </Button>
             <WhatsAppButton label="Chat on WhatsApp" placement="fleet-cta" />
             <Button asChild size="lg" variant="on-dark-outline">
               <Link to={paths.logistics.hub}>
@@ -471,6 +467,8 @@ const Fleet = () => {
           </CTAGroup>
         </div>
       </section>
+
+      <FreightQuoteDrawer open={quoteOpen} onClose={() => setQuoteOpen(false)} />
     </div>
   );
 };

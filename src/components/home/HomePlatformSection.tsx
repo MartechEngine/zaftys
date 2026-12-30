@@ -1,12 +1,12 @@
 import { Button } from "@/components/ui/button";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, KeyRound } from "lucide-react";
 import { Link } from "react-router-dom";
 import { LazyTmsScreensCarousel } from "@/components/LazyTmsScreensCarousel";
 import { CTAGroup } from "@/components/CTAGroup";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { MarketingEyebrow } from "@/components/marketing/MarketingChrome";
 import { homeCopy } from "@/lib/home-copy";
-import { WHATSAPP_TMS_FREE_VERIFY_MESSAGE, mailtoCompany } from "@/lib/constants";
+import { externalLinks, WHATSAPP_TMS_FREE_VERIFY_MESSAGE } from "@/lib/constants";
 import { paths } from "@/lib/site-paths";
 
 export function HomePlatformSection() {
@@ -52,29 +52,28 @@ export function HomePlatformSection() {
                 ))}
               </ul>
               <CTAGroup className="mt-6 justify-start">
-                <WhatsAppButton
-                  label="WhatsApp to Verify $0 AI TMS"
-                  message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
-                  placement="home-platform-tms"
-                  intent="tms_free_verify"
-                  size="default"
-                />
                 <Button asChild variant="accent">
                   <a
-                    href={mailtoCompany(
-                      "Verify & Activate ZAFTYS AI TMS",
-                      "Hi ZAFTYS Team,\n\nPlease verify and activate my ZAFTYS AI TMS account.\n\nTrack (Domestic / International EXIM):\nPlan (Solo $0 / Team / Enterprise):\nCompany:\n",
-                    )}
+                    href={`${externalLinks.app}/request-access`}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
-                    Email to Activate
+                    <KeyRound className="mr-1.5" size={15} /> Request $0 TMS Access
                   </a>
                 </Button>
                 <Button asChild variant="outline-brand">
                   <Link to={paths.pricing}>Compare Dom &amp; EXIM Pricing</Link>
                 </Button>
+                <WhatsAppButton
+                  label="WhatsApp Desk"
+                  message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
+                  placement="home-platform-tms"
+                  intent="tms_free_verify"
+                  size="default"
+                />
               </CTAGroup>
               <p className="mt-3 text-xs text-muted-foreground">
-                Signup available: contact ZAFTYS via Email or WhatsApp for account verification &amp; activation (verified TranZfort Suppliers sign in directly to app.zaftys.com).
+                Workspace requests are reviewed within 1 business day to prevent spam. Verified TranZfort Suppliers sign in directly at app.zaftys.com.
               </p>
             </div>
           </div>

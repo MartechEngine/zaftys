@@ -27,7 +27,7 @@ export const PRODUCT_COPY = {
     summary:
       "NAN-C (Neural Agentic Network for Cargo) is ZAFTYS's proprietary 3-tier logistics AI engine: NAN-C Cloud, NAN-C Core (On-Prem), and NAN-C Edge (Mobile).",
     hardware:
-      "Runs on budget 4 GB+ Android phones (NAN-C Edge), office PCs and air-gapped servers (NAN-C Core, 4–32 GB RAM), and hosted GPU endpoints (NAN-C Cloud).",
+      "Runs on 4 GB+ RAM mobile phones (NAN-C Edge), office workstations/servers (NAN-C Core, 4-16 GB GPU), and 24-32 GB GPU servers or Cloud (NAN-C Max) for data sovereignty.",
     capabilities:
       "46 live operational TMS tools, grammar-constrained 100% valid JSON payloads, 3-stage 'No LLM Math' document OCR, 5 Copilot Playbooks, 24h undo, and a < 1s kill-switch.",
     status: "available" as ClaimStatus,

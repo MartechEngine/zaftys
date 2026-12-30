@@ -1,15 +1,19 @@
 import { Button } from "@/components/ui/button";
+import { KeyRound, Truck } from "lucide-react";
 import { Link } from "react-router-dom";
 import { CTAGroup } from "@/components/CTAGroup";
 import { TranZfortAppCta } from "@/components/TranZfortAppCta";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { MarketingFinalCta } from "@/components/marketing/MarketingChrome";
 import { homeCopy } from "@/lib/home-copy";
-import { WHATSAPP_TMS_FREE_VERIFY_MESSAGE, mailtoCompany } from "@/lib/constants";
+import { externalLinks } from "@/lib/constants";
 import { paths } from "@/lib/site-paths";
 
-/** Navy final CTA: accent → TranZfort → WhatsApp → on-dark-outline */
-export function HomeFinalCtaSection() {
+/** Navy final CTA: Book Freight -> Request TMS Access -> TranZfort -> Pricing */
+export function HomeFinalCtaSection({
+  onOpenFreightQuote,
+}: {
+  onOpenFreightQuote?: () => void;
+}) {
   const { finalCta } = homeCopy;
 
   return (
@@ -19,20 +23,22 @@ export function HomeFinalCtaSection() {
       </h2>
       <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-300">{finalCta.lead}</p>
       <CTAGroup className="mt-8">
-        <WhatsAppButton
-          label="WhatsApp for $0 AI TMS"
-          message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
-          placement="home-final-cta"
-          intent="tms_free_verify"
-        />
-        <Button asChild size="lg" variant="accent">
+        <Button
+          type="button"
+          size="lg"
+          variant="accent"
+          className="font-semibold"
+          onClick={() => onOpenFreightQuote?.()}
+        >
+          <Truck className="mr-2" size={18} /> Book Freight
+        </Button>
+        <Button asChild size="lg" variant="on-dark-outline">
           <a
-            href={mailtoCompany(
-              "Verify & Activate ZAFTYS AI TMS",
-              "Hi ZAFTYS Team,\n\nPlease verify and activate my ZAFTYS AI TMS account.\n\nTrack (Domestic / International EXIM):\nPlan (Solo $0 / Team / Enterprise):\nCompany:\n",
-            )}
+            href={`${externalLinks.app}/request-access`}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            Email to Activate
+            <KeyRound className="mr-2" size={18} /> Request $0 TMS Access
           </a>
         </Button>
         <TranZfortAppCta

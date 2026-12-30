@@ -369,7 +369,7 @@ const NetworkPage = () => {
             </div>
             <div className="grid grid-cols-2 gap-3">
               {[
-                { icon: Cpu, label: "< 1 GB RAM", sub: "Compact local footprint" },
+                { icon: Cpu, label: "4 GB+ RAM", sub: "Mobile-only NAN-C Edge" },
                 { icon: Mic, label: "EN / HI TTS", sub: "Highway voice read-aloud" },
                 { icon: FileCheck2, label: "LR / POD", sub: "In-app photo uploads" },
                 { icon: Shield, label: "$0 Forever", sub: "Zero token or app fees" },

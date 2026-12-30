@@ -143,9 +143,9 @@ export const pageSeo = {
       "Print 3-copy LR, Bilty, Broker Slip, Memo, Challan & EXIM docs across 7 paper sizes (A4, A5, 80mm thermal, dot-matrix) with GST/TDS & offline leasing.",
   },
   nanC: {
-    title: "NAN-C: Zero-GPU Air-Gapped Logistics AI Engine | ZAFTYS",
+    title: "NAN-C: Sovereign Logistics Intelligence Engine | ZAFTYS",
     description:
-      "Proprietary 3-tier logistics AI (Cloud, Core On-Prem, Edge Mobile). 100% valid JSON, No LLM Math, 46 tools, <1s kill-switch & Schema-Validation PoV.",
+      "Proprietary NAN-C Edge, Core & Max logistics AI. Deterministic NO_LLM_MATH, human Confirm Cards, 24h undo, <1s kill-switch, and $0/token local inference.",
   },
   useCases: {
     title: "Transport Software Use Cases India | SME & Fleets | ZAFTYS",

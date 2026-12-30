@@ -1,10 +1,11 @@
+import { useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowRight, Clock, Container, HelpCircle, MapPin, Radio, Route, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 import { PageHero } from "@/components/PageHero";
 import { CTAGroup } from "@/components/CTAGroup";
-import { HeroEmailButton } from "@/components/HeroEmailButton";
+import { FreightQuoteDrawer } from "@/components/marketing/FreightQuoteDesk";
 import { LaneQuoteForm } from "@/components/logistics/LaneQuoteForm";
 import {
   corridorBreadcrumbs,
@@ -75,6 +76,8 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
           },
         ];
 
+  const [quoteOpen, setQuoteOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-background font-sans">
       <SEO
@@ -106,12 +109,10 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
         }
       >
         <CTAGroup className="justify-start sm:justify-start">
-          <HeroEmailButton
-            label={corridorQuote.label}
-            subject={`${corridorQuote.subject}: ${corridor.shortName}`}
-            body={`${corridorQuote.body}Corridor: ${corridor.title}\n`}
-          />
-          <Button asChild size="lg" variant="accent">
+          <Button type="button" size="lg" variant="accent" onClick={() => setQuoteOpen(true)}>
+            Book Freight
+          </Button>
+          <Button asChild size="lg" variant="on-dark-outline">
             <a href={waHref} target="_blank" rel="noopener noreferrer">
               WhatsApp this lane
             </a>
@@ -123,6 +124,12 @@ function CorridorLeafBody({ corridor }: { corridor: CorridorDef }) {
           </Button>
         </CTAGroup>
       </PageHero>
+
+      <FreightQuoteDrawer
+        open={quoteOpen}
+        onClose={() => setQuoteOpen(false)}
+        defaultOrigin={corridor.shortName}
+      />
 
       <section className="border-b border-border bg-white">
         <div className="container mx-auto container-padding py-10 md:py-12">

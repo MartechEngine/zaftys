@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -13,6 +14,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { FreightQuoteDrawer } from "@/components/marketing/FreightQuoteDesk";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { paths } from "@/lib/site-paths";
 import {
@@ -22,8 +24,6 @@ import {
   type LogisticsServiceCopy,
 } from "@/lib/logistics-hub-copy";
 import type { LogisticsLeafCta } from "@/lib/logistics-service-leaves";
-import { mailtoCompany } from "@/lib/constants";
-import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 const fleetTypeIcons: Record<string, LucideIcon> = {
@@ -130,6 +130,7 @@ export function LogisticsServiceCtas({
   secondary: { label: string; path: string };
   surface?: "light" | "navy";
 }) {
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const primary =
     cta === "contract"
       ? logisticsContractInquiry
@@ -139,13 +140,8 @@ export function LogisticsServiceCtas({
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <Button asChild size="lg" variant="accent">
-        <a
-          href={mailtoCompany(primary.subject, primary.body)}
-          onClick={() => trackEvent("cta_mailto", { placement: `logistics-${serviceId}`, intent: cta })}
-        >
-          {primary.label}
-        </a>
+      <Button type="button" size="lg" variant="accent" onClick={() => setQuoteOpen(true)}>
+        {primary.label}
       </Button>
       {cta !== "contract" ? (
         <WhatsAppButton label="Chat on WhatsApp" placement={`logistics-${serviceId}`} />
@@ -158,6 +154,11 @@ export function LogisticsServiceCtas({
       >
         {secondary.label} <ArrowRight className="ml-1.5" size={14} />
       </Link>
+      <FreightQuoteDrawer
+        open={quoteOpen}
+        onClose={() => setQuoteOpen(false)}
+        defaultMode={cta === "contract" ? "contract" : "spot"}
+      />
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Container, Factory, Route, Shield, Truck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,7 +7,7 @@ import SEO from "@/components/SEO";
 import { PageHero } from "@/components/PageHero";
 import ResponsiveImage from "@/components/ResponsiveImage";
 import { CTAGroup } from "@/components/CTAGroup";
-import { HeroEmailButton } from "@/components/HeroEmailButton";
+import { FreightQuoteDrawer } from "@/components/marketing/FreightQuoteDesk";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { LogisticsServiceTeaser } from "@/components/logistics/LogisticsServiceSection";
 import { paths } from "@/lib/site-paths";
@@ -44,6 +44,7 @@ const serviceTeasers = [
 ] as const;
 
 const LogisticsHub = () => {
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const { hash } = useLocation();
   const copy = logisticsHubCopy;
   const strip = copy.capacityStrip;
@@ -81,11 +82,9 @@ const LogisticsHub = () => {
         imageAlt={copy.hero.imageAlt}
       >
         <CTAGroup className="justify-start sm:justify-start">
-          <HeroEmailButton
-            label={logisticsHubQuote.label}
-            subject={logisticsHubQuote.subject}
-            body={logisticsHubQuote.body}
-          />
+          <Button type="button" size="lg" variant="accent" onClick={() => setQuoteOpen(true)}>
+            Book Freight
+          </Button>
           <WhatsAppButton label="Chat on WhatsApp" placement="logistics-hub-hero" />
           <Button asChild size="lg" variant="on-dark-outline">
             <Link to={paths.fleet}>
@@ -225,11 +224,9 @@ const LogisticsHub = () => {
           </h2>
           <p className="mx-auto mb-8 max-w-xl text-lg text-gray-300">{copy.finalCta.lead}</p>
           <CTAGroup>
-            <HeroEmailButton
-              label={logisticsHubQuote.label}
-              subject={logisticsHubQuote.subject}
-              body={logisticsHubQuote.bodyShort}
-            />
+            <Button type="button" size="lg" variant="accent" onClick={() => setQuoteOpen(true)}>
+              Book Freight
+            </Button>
             <WhatsAppButton label="Chat on WhatsApp" placement="logistics-hub-cta" />
             <Button asChild size="lg" variant="on-dark-outline">
               <Link to={paths.fleet}>
@@ -239,6 +236,8 @@ const LogisticsHub = () => {
           </CTAGroup>
         </div>
       </section>
+
+      <FreightQuoteDrawer open={quoteOpen} onClose={() => setQuoteOpen(false)} />
     </div>
   );
 };

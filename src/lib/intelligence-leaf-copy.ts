@@ -215,7 +215,7 @@ export const analyticsLeafCopy: IntelligenceLeafCopy = {
       {
         name: "Supply Chain AI",
         path: paths.intelligence.ai,
-        blurb: "3-tier Zero-GPU logistics AI · Available",
+        blurb: "Local sovereign logistics AI · Edge, Core & Max",
       },
       {
         name: "Intelligence hub",
@@ -366,7 +366,7 @@ export const freightRatesLeafCopy: IntelligenceLeafCopy = {
       {
         name: "Supply Chain AI",
         path: paths.intelligence.ai,
-        blurb: "3-tier Zero-GPU logistics AI · Available",
+        blurb: "Local sovereign logistics AI · Edge, Core & Max",
       },
       {
         name: "Intelligence hub",

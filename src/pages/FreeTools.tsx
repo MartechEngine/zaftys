@@ -16,6 +16,7 @@ import { breadcrumbSchema, freeToolsHubSchema } from "@/lib/schema";
 import { freeToolsCatalog } from "@/lib/free-tools-catalog";
 import { globalToolsCatalog } from "@/lib/global-tools-catalog";
 import { paths } from "@/lib/site-paths";
+import { externalLinks } from "@/lib/constants";
 import { PRODUCT_COPY } from "@/lib/product-marketing";
 import type { LucideIcon } from "lucide-react";
 
@@ -280,7 +281,9 @@ const FreeTools = () => {
                 </Link>
               </Button>
               <Button asChild variant="on-dark-outline" size="lg">
-                <Link to={`${paths.contact}?intent=demo`}>{PRODUCT_COPY.cta.bookDemo}</Link>
+                <a href={`${externalLinks.app}/request-access`} target="_blank" rel="noopener noreferrer">
+                  Signup ($0 Solo)
+                </a>
               </Button>
             </div>
           </div>

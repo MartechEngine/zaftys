@@ -16,7 +16,6 @@ import { Input } from "@/components/ui/input";
 import SEO from "@/components/SEO";
 import { PageHero } from "@/components/PageHero";
 import { CTAGroup } from "@/components/CTAGroup";
-import { HeroEmailButton } from "@/components/HeroEmailButton";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { LaneQuoteForm } from "@/components/logistics/LaneQuoteForm";
 import {
@@ -152,13 +151,8 @@ const CorridorsHub = () => {
             variant="accent"
             onClick={() => handlePrefillQuote("")}
           >
-            Get a Lane Quote
+            Book Freight
           </Button>
-          <HeroEmailButton
-            label={corridorQuote.label}
-            subject={corridorQuote.subject}
-            body={corridorQuote.body}
-          />
           <WhatsAppButton label="Chat on WhatsApp" placement="corridors-hub-hero" />
         </CTAGroup>
       </PageHero>

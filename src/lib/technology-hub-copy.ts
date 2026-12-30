@@ -300,7 +300,7 @@ export const technologyHubCopy = {
       {
         name: "NAN-C AI Engine",
         path: paths.nanC,
-        blurb: "3-tier Zero-GPU logistics AI, 46 tools & Schema-Validation PoV",
+        blurb: "Local sovereign logistics AI (Edge, Core & Max) + Schema-Validation PoV",
       },
       {
         name: "TranZfort (0% + Hiring)",

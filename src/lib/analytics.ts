@@ -23,6 +23,7 @@ export type AnalyticsEvent =
   | "pricing_faq_expand"
   | "ai_page_cta_click"
   | "form_demo_submit"
+  | "form_freight_quote"
   | "tranzfort_download_click"
   | "tool_calculate_click"
   | "tool_pdf_download"

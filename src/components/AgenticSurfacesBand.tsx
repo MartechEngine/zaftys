@@ -29,11 +29,11 @@ const surfaceCards = [
     points: [
       "Direct A4, thermal & dot-matrix 3-copy LR / Bilty printing",
       "Keeps working during Transport Nagar Wi-Fi drops & syncs cleanly",
-      "Built-in Local Small-LLM NAN-C runs on 4–32 GB RAM phones & office hardware at $0 burn",
+      "Local NAN-C AI (4-16 GB GPU Core / 24-32 GB GPU Max) for data sovereignty at $0 per-token cloud API fees",
     ],
-    ctaLabel: "Request Desktop Installer",
-    ctaHref: `${paths.contact}?intent=demo&surface=desktop`,
-    external: false,
+    ctaLabel: "Download Windows (.exe)",
+    ctaHref: externalLinks.tmsDesktopWin,
+    external: true,
   },
   {
     icon: Smartphone,

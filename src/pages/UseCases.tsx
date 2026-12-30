@@ -22,6 +22,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { IntelligenceProductShot } from "@/components/intelligence/IntelligenceVisuals";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { TranZfortAppCta } from "@/components/TranZfortAppCta";
+import { externalLinks } from "@/lib/constants";
 import { pageSeo } from "@/lib/page-seo";
 import { paths, getUseCasePath } from "@/lib/site-paths";
 import heroFleet from "@/assets/hero-fleet.webp";
@@ -383,9 +384,9 @@ export default function UseCases() {
       >
         <div className="flex flex-wrap gap-3">
           <Button asChild variant="accent" size="lg" className="font-semibold">
-            <Link to={`${paths.contact}?intent=demo`}>
-              Book 15-Min Live Demo <ArrowRight size={16} className="ml-2" />
-            </Link>
+            <a href={`${externalLinks.app}/request-access`} target="_blank" rel="noopener noreferrer">
+              Signup ($0 Solo) <ArrowRight size={16} className="ml-2" />
+            </a>
           </Button>
           <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
             <Link to={paths.pricing}>
@@ -588,9 +589,9 @@ export default function UseCases() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild variant="accent" size="lg" className="font-semibold">
-              <Link to={`${paths.contact}?intent=demo`}>
-                Book 15-Min Walkthrough <ArrowRight size={16} className="ml-2" />
-              </Link>
+              <a href={`${externalLinks.app}/request-access`} target="_blank" rel="noopener noreferrer">
+                Signup ($0 Solo) <ArrowRight size={16} className="ml-2" />
+              </a>
             </Button>
             <WhatsAppButton label="WhatsApp Our Desk" placement="use-cases-hub-footer" />
             <TranZfortAppCta

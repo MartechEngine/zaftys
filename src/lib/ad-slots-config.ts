@@ -223,7 +223,7 @@ const contextualHouseCreatives: Record<
     sidebar_2: {
       id: "ctx-exim-s2",
       badge: "NAN-C · On-Prem AI",
-      headline: "Zero-GPU Local AI for Trade Docs & ERP",
+      headline: "Local Sovereign AI for Trade Docs & ERP",
       body: "100% valid JSON payloads, sub-200ms execution, zero outbound API calls, and Schema-Validation PoV.",
       ctaLabel: "Explore NAN-C",
       href: "/nan-c?utm_source=zoneb_exim_rail&utm_campaign=nan_c",
@@ -328,7 +328,7 @@ const contextualHouseCreatives: Record<
       id: "ctx-rep-s2",
       badge: "NAN-C Core",
       headline: "Air-Gapped On-Premise Logistics AI",
-      body: "Zero-GPU local inference, 100% schema-valid JSON, and sub-1s kill-switch.",
+      body: "Local data-sovereign inference (4-16 GB / 24-32 GB GPU), NO_LLM_MATH, and < 1s kill-switch.",
       ctaLabel: "Book PoV",
       href: "/nan-c?utm_source=zoneb_reports_rail&utm_campaign=nan_c",
       previewImg: "/images/tms/2026-nan-c-approve.webp",

@@ -37,10 +37,10 @@ export const headerNav: readonly HeaderNavEntry[] = [
     items: [
       { name: "ZAFTYS TMS", path: paths.technology.tms },
       { name: "EXIM TMS", path: paths.eximTms },
-      { name: "TranZfort", path: paths.network.tranzfort },
-      { name: "NAN-C AI", path: paths.nanC },
-      { name: "Free Tools", path: paths.freeTools },
       { name: "Documents Studio", path: paths.documents },
+      { name: "Connectors & APIs", path: paths.technology.apis },
+      { name: "NAN-C AI", path: paths.nanC },
+      { name: "TranZfort", path: paths.network.tranzfort },
       { name: "Use Cases", path: paths.useCases },
     ],
   },
@@ -69,6 +69,7 @@ export const headerNav: readonly HeaderNavEntry[] = [
     label: "Resources",
     hubPath: paths.resources,
     items: [
+      { name: "Free Tools", path: paths.freeTools },
       { name: "Operations Blog", path: paths.blog },
       { name: "Market Reports", path: paths.reports },
       { name: "Resources Hub", path: paths.resources },

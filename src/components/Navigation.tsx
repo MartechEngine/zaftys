@@ -5,6 +5,7 @@ import { Menu, X, UserCircle, ChevronDown } from "lucide-react";
 import logoHeader from "@/assets/logo-zaftys.webp";
 import { cn } from "@/lib/utils";
 import { headerNav, type NavDropdown } from "@/lib/nav-config";
+import { externalLinks } from "@/lib/constants";
 import { paths } from "@/lib/site-paths";
 
 function pathMatches(pathname: string, path: string): boolean {
@@ -191,9 +192,9 @@ const Navigation = () => {
               Login
             </Link>
             <Button asChild variant="accent" size="sm" className="font-semibold uppercase tracking-wide text-xs px-4">
-              <Link to={`${paths.contact}?intent=demo`}>
-                Book Demo
-              </Link>
+              <a href={`${externalLinks.app}/request-access`} target="_blank" rel="noopener noreferrer">
+                Signup
+              </a>
             </Button>
           </div>
 
@@ -281,9 +282,14 @@ const Navigation = () => {
               })}
               <div className="pt-4 px-4 border-t border-gray-100 mt-2 space-y-2">
                 <Button asChild variant="accent" className="w-full justify-center font-semibold uppercase tracking-wide">
-                  <Link to={`${paths.contact}?intent=demo`} className="block">
-                    Book Demo
-                  </Link>
+                  <a
+                    href={`${externalLinks.app}/request-access`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block"
+                  >
+                    Signup
+                  </a>
                 </Button>
                 <Button asChild variant="outline" className="w-full justify-center gap-2 font-semibold uppercase tracking-wide">
                   <Link to={paths.login} className="block">
