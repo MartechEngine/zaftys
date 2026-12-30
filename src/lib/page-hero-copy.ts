@@ -17,7 +17,7 @@ export const pageHeroCopy = {
   technologyHub: {
     badge: "ZAFTYS AI TMS · Domestic Road & International EXIM · $0 Solo",
     h1: "Free Domestic & International AI TMS. Unlimited Local NAN-C.",
-    lead: "Run Domestic FTL/PTL road freight and International Ocean, Air, and Rail EXIM on one unified chat-first AI TMS. Start $0 Solo forever with unlimited local NAN-C AI, or scale to 5-seat Team ($79/mo Dom · $179/mo EXIM) with Cloud AI, BYOK & BYOC.",
+    lead: "Run Domestic FTL/PTL road freight and International Ocean, Air, and Rail EXIM on one unified agentic AI TMS. Start $0 Solo forever with local data-sovereign NAN-C AI, or scale to 5-seat Team ($79/mo Dom · $179/mo EXIM) with Cloud AI, BYOK & BYOC.",
   },
   intelligenceHub: {
     badge: "Logistics Intelligence",
@@ -43,7 +43,7 @@ export const pageHeroCopy = {
   technology: {
     badge: "ZAFTYS AI TMS · Domestic Road & International EXIM · $0 Solo",
     h1: "Free Domestic & International AI TMS. Unlimited Local NAN-C.",
-    lead: "Run Domestic FTL/PTL road freight and International Ocean, Air, and Rail EXIM on one unified chat-first AI TMS. Start $0 Solo forever with unlimited local NAN-C AI, or scale to 5-seat Team ($79/mo Dom · $179/mo EXIM) with Cloud AI, BYOK & BYOC.",
+    lead: "Run Domestic FTL/PTL road freight and International Ocean, Air, and Rail EXIM on one unified agentic AI TMS. Start $0 Solo forever with local data-sovereign NAN-C AI, or scale to 5-seat Team ($79/mo Dom · $179/mo EXIM) with Cloud AI, BYOK & BYOC.",
   },
   industries: {
     badge: "Built for industrial freight",
@@ -64,8 +64,8 @@ export const pageHeroCopy = {
   },
   contact: {
     badge: "Contact",
-    h1: "Freight quote, TMS demo, or Network partner.",
-    lead: "Shippers: WhatsApp or the form for capacity across Mumbai, Pune, Nagpur, Surat, Hazira, Chandrapur and our named corridors. TMS walkthrough by email or form. Fleet owners: partner registration or TranZfort. Desk in Amravati, Maharashtra.",
+    h1: "Freight quote, TMS access, or Network partner.",
+    lead: "Shippers: WhatsApp or the form for capacity across Mumbai, Pune, Nagpur, Surat, Hazira, Chandrapur and our named corridors. TMS onboarding & Enterprise PoV by form or email. Fleet owners: partner registration or TranZfort. Desk in Amravati, Maharashtra.",
   },
   careers: {
     badge: "Join the team",

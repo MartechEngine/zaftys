@@ -67,7 +67,7 @@ export const organizationSchema = {
     "AI Transport Management System (TMS)",
     "Domestic FTL & PTL Road Freight",
     "International Multimodal EXIM TMS (DCSA v3.0 & IATA ONE Record)",
-    "NAN-C (Neural Agentic Network for Cargo) Zero-GPU Logistics AI",
+    "NAN-C (Neural Agentic Network for Cargo) Local Logistics AI",
     "Zero-Commission Freight Marketplace (TranZfort)",
     "Free Commercial Truck Driver Hiring India",
     "Indian GTA GST (SAC 996511) & TDS 194C/206AA Compliance",
@@ -158,7 +158,7 @@ export const softwareApplicationSchema = {
   operatingSystem: "Web, Windows, Android",
   featureList: [
     "Unified Domestic Road (FTL/PTL) and International Multimodal EXIM (Ocean, Air, Rail)",
-    "Chat-First NAN-C AI Agent with MCP Tool Bus and Green/Yellow/Red Guardrails",
+    "Agentic NAN-C AI with MCP Tool Bus and Green/Yellow/Red Guardrails",
     "Offline-First Desktop App with A4/Thermal Print Studio (LR/Bilty & EXIM Trade Docs)",
     "3D Container & Pallet Load Optimization and Free Trade Data Mirror (HTS, TARIC, CSL, FX)",
     "BYOC Carrier APIs (DCSA v3.0 & IATA ONE Record), Email/PDF-to-DCSA Parsing & Demurrage Clocks",
@@ -173,7 +173,7 @@ export const softwareApplicationSchema = {
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
       description:
-        "Free forever for 1 user (3 tracked vehicles, 40 trips/mo, 500 MB) with unlimited free local running NAN-C AI, offline Desktop App, Print Studio, and TranZfort overflow.",
+        "Free forever for 1 user (3 tracked vehicles, 40 trips/mo, 250 MB cloud storage) with 100 Cloud AI credits/mo, Free BYOK, local NAN-C AI, offline Desktop App, Print Studio, and TranZfort overflow.",
     },
     {
       "@type": "Offer",
@@ -182,7 +182,7 @@ export const softwareApplicationSchema = {
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
       description:
-        "Free forever for 1 user (2 tracked vehicles, 15 EXIM shipments/mo, 500 MB) with unlimited free local NAN-C AI, 3D Container Loader, EXIM PDF docs, and Free Trade Data Mirror.",
+        "Free forever for 1 user (2 tracked vehicles, 15 EXIM shipments/mo, 250 MB cloud storage) with 100 Cloud AI credits/mo, Free BYOK, local NAN-C AI, 3D Container Loader, EXIM PDF docs, and Free Trade Data Mirror.",
     },
     {
       "@type": "Offer",
@@ -197,7 +197,7 @@ export const softwareApplicationSchema = {
       },
       availability: "https://schema.org/InStock",
       description:
-        "5 users, 25 tracked vehicles, 400 trips/mo, 15 GB storage, 1,000 cloud AI credits/mo + unlimited local NAN-C & BYOK. Zero per-trip commissions.",
+        "5 users, 25 tracked vehicles, 400 trips/mo, 5 GB cloud storage, 1,500 cloud AI credits/mo + local NAN-C & Free BYOK. Zero per-trip commissions.",
     },
     {
       "@type": "Offer",
@@ -212,7 +212,7 @@ export const softwareApplicationSchema = {
       },
       availability: "https://schema.org/InStock",
       description:
-        "5 users, 25 tracked vehicles, 400 Dom + EXIM shipments/mo, 40 GB storage, 2,500 cloud AI credits/mo + unlimited local NAN-C & BYOK, DCSA 3.0 & ONE Record BYOC, demurrage clocks.",
+        "5 users, 25 tracked vehicles, 400 Dom + EXIM shipments/mo, 10 GB cloud storage, 3,000 cloud AI credits/mo + local NAN-C & Free BYOK, DCSA 3.0 & ONE Record BYOC, demurrage clocks.",
     },
     {
       "@type": "Offer",
@@ -227,7 +227,7 @@ export const softwareApplicationSchema = {
       },
       availability: "https://schema.org/InStock",
       description:
-        "25 users, 150 tracked vehicles, 2,500 trips/mo, 150 GB, 5,000 cloud AI credits/mo, YMS, ERP connectors, Autonomous NAN-C Agents, SLA & audit logs.",
+        "25 users, 150 tracked vehicles, 2,500 trips/mo, 25 GB cloud storage, YMS, TallyPrime/ERP connectors, NAN-C Co-Workers, SLA & audit logs.",
     },
     {
       "@type": "Offer",
@@ -242,11 +242,11 @@ export const softwareApplicationSchema = {
       },
       availability: "https://schema.org/InStock",
       description:
-        "25 users, 150 tracked vehicles, 2,000 Dom + EXIM shipments/mo, 200 GB, 10,000 cloud AI credits/mo, Autonomous NAN-C AgentFleet, ERP/SAP/Oracle connectors & External MCP Server.",
+        "25 users, 150 tracked vehicles, 2,000 Dom + EXIM shipments/mo, 50 GB cloud storage, NAN-C Co-Workers, ERP connectors & External MCP Server.",
     },
   ],
   description:
-    "Global Domestic & International EXIM Chat-First Agentic Transport Management System. Start $0 Solo forever with unlimited local NAN-C AI, or scale with $79/mo Domestic Team, $179/mo International Team, and Enterprise plans.",
+    "Global Domestic & International EXIM Agentic Transport Management System. Start $0 Solo forever with local data-sovereign NAN-C AI, or scale with $79/mo Domestic Team, $179/mo International Team, and Enterprise plans.",
   provider: organizationRef,
   url: `${BASE}/zaftys-tms`,
   installUrl: "https://app.zaftys.com",
@@ -334,24 +334,24 @@ export const nanCSoftwareSchema = {
   applicationCategory: "BusinessApplication",
   operatingSystem: "Android, Windows, Linux, Web",
   featureList: [
-    "Proprietary 3-tier family: NAN-C Cloud (Large), NAN-C Core On-Prem (Medium, 4-32 GB RAM Zero-GPU), and NAN-C Edge Mobile (<1 GB RAM)",
-    "Deterministic Core First ('No LLM Math') with grammar-constrained JSON decoding and Null Escape Hatch",
-    "46 live operational TMS & EXIM tools with 0-credit deterministic fast paths and 24-hour undo",
-    "5 built-in Copilot Playbooks and 5 AI providers (Ollama, OpenRouter, OpenAI, Gemini, Hugging Face) + BYOK Vision OCR",
-    "4-tier fail-safe governance (Tier 0 Auto to Tier 3 Dual Control) with <1s kill-switch and PostgreSQL FORCE RLS",
-    "Air-gapped Enterprise On-Premise licensing with Schema-Validation PoV and Continuous Constraint-Tuning SLA",
+    "Proprietary 3-profile family: NAN-C Edge (4 GB+ RAM mobile only), NAN-C Core (4-16 GB GPU workstation/LAN), and NAN-C Max (24-32 GB GPU or Cloud)",
+    "Deterministic Core First (NO_LLM_MATH) with schema-constrained JSON output and Null Escape Hatch on blurry scans",
+    "4 Co-Workers (@ops, @finance, @cx, @tower) with 0-credit deterministic fast paths and 24-hour undo",
+    "Three execution modes: Local NAN-C runtime (data sovereignty), Bring-Your-Own-Key (BYOK at $0 markup), and metered Managed Cloud",
+    "4-tier fail-safe governance (Tier 0 Auto to Tier 3 Dual Control) with <1s DB kill-switch and PostgreSQL FORCE RLS",
+    "Air-gapped Enterprise On-Premise licensing with Schema-Validation PoV and offline Ed25519 license verification",
   ],
   offers: {
     "@type": "Offer",
-    name: "NAN-C Core / Edge Local Mode (Included in Free Solo TMS & TranZfort)",
+    name: "NAN-C Local / BYOK Mode (Included in $0 Solo TMS & TranZfort)",
     price: "0",
     priceCurrency: "USD",
     availability: "https://schema.org/InStock",
     description:
-      "Zero-GPU local NAN-C AI with $0 token burn inside Free Solo TMS and TranZfort, plus Cloud AI credits, BYOK on Team/Enterprise, and custom Annual On-Premise Node Licensing.",
+      "Data sovereignty with $0 per-token cloud API fees when running NAN-C Core (4-16 GB GPU) or Max (24-32 GB GPU) locally (customers supply hardware, power, IT upkeep, and applicable SME +$49/mo or Enterprise node licenses), plus Cloud AI credits and Free BYOK across all tiers.",
   },
   description:
-    "Proprietary 3-tier Neural Agentic Network for Cargo (NAN-C Cloud, NAN-C Core On-Prem, NAN-C Edge Mobile). Zero-GPU logistics AI with 100% schema-valid tool calling across 46 operational tools, No LLM Math validators, and air-gapped data sovereignty.",
+    "Proprietary 3-profile logistics intelligence engine (NAN-C Edge, NAN-C Core, NAN-C Max). Deterministic NO_LLM_MATH financial calculators, human Confirm Cards, 24-hour undo, <1s kill-switch, and local data sovereignty.",
   provider: organizationRef,
   url: `${BASE}/nan-c`,
   installUrl: "https://app.zaftys.com",
@@ -515,7 +515,7 @@ export const pricingSoftwareSchema = {
       price: "0",
       priceCurrency: "USD",
       description:
-        "1 user, 3 tracked vehicles, 40 trips/mo, 500 MB storage, unlimited free local NAN-C AI (no BYOK, 0 cloud AI), offline Desktop App, dispatch, Print Studio, and TranZfort overflow.",
+        "1 user, 3 tracked vehicles, 40 trips/mo, 250 MB cloud storage, 100 Cloud AI credits/mo, Free BYOK, local NAN-C AI, offline Desktop App, dispatch, Print Studio, and TranZfort overflow.",
       availability: "https://schema.org/InStock",
     },
     {
@@ -530,7 +530,7 @@ export const pricingSoftwareSchema = {
         unitCode: "MON",
       },
       description:
-        "5 users, 25 tracked vehicles, 400 trips/mo, 15 GB storage, 1,000 cloud AI credits/mo + unlimited local NAN-C & BYOK. Full Road TMS, Rate Cards, 3-Way Audit, GPS/ePOD.",
+        "5 users, 25 tracked vehicles, 400 trips/mo, 5 GB cloud storage, 1,500 cloud AI credits/mo + local NAN-C & Free BYOK. Full Road TMS, Rate Cards, 3-Way Audit, GPS/ePOD.",
       availability: "https://schema.org/InStock",
     },
     {
@@ -545,7 +545,7 @@ export const pricingSoftwareSchema = {
         unitCode: "MON",
       },
       description:
-        "25 users, 150 tracked vehicles, 2,500 trips/mo, 150 GB, 5,000 cloud AI credits/mo, YMS, multi-branch ledgers, ERP connectors & Autonomous NAN-C Agents.",
+        "25 users, 150 tracked vehicles, 2,500 trips/mo, 25 GB cloud storage, YMS, multi-branch ledgers, TallyPrime/ERP connectors & NAN-C Co-Workers.",
       availability: "https://schema.org/InStock",
     },
     {
@@ -554,7 +554,7 @@ export const pricingSoftwareSchema = {
       price: "0",
       priceCurrency: "USD",
       description:
-        "1 user, 2 tracked vehicles, 15 EXIM shipments/mo, 500 MB, unlimited free local NAN-C AI (no BYOK), 3D Container/Pallet Loader, EXIM PDF Docs, Free Trade Data Mirror.",
+        "1 user, 2 tracked vehicles, 15 EXIM shipments/mo, 250 MB cloud storage, 100 Cloud AI credits/mo, Free BYOK, local NAN-C AI, 3D Container/Pallet Loader, EXIM PDF Docs, Free Trade Data Mirror.",
       availability: "https://schema.org/InStock",
     },
     {
@@ -569,7 +569,7 @@ export const pricingSoftwareSchema = {
         unitCode: "MON",
       },
       description:
-        "5 users, 25 tracked vehicles, 400 Dom + EXIM shipments/mo, 40 GB, 2,500 cloud AI credits/mo + unlimited local NAN-C & BYOK, Multi-Leg Graph, DCSA 3.0 & ONE Record BYOC, Demurrage Clocks.",
+        "5 users, 25 tracked vehicles, 400 Dom + EXIM shipments/mo, 10 GB cloud storage, 3,000 cloud AI credits/mo + local NAN-C & Free BYOK, Multi-Leg Graph, DCSA 3.0 & ONE Record BYOC, Demurrage Clocks.",
       availability: "https://schema.org/InStock",
     },
     {
@@ -584,7 +584,7 @@ export const pricingSoftwareSchema = {
         unitCode: "MON",
       },
       description:
-        "25 users, 150 tracked vehicles, 2,000 Dom + EXIM shipments/mo, 200 GB, 10,000 cloud AI credits/mo, Autonomous NAN-C AgentFleet, ERP Connectors & External MCP Server.",
+        "25 users, 150 tracked vehicles, 2,000 Dom + EXIM shipments/mo, 50 GB cloud storage, NAN-C Co-Workers, ERP Connectors & External MCP Server.",
       availability: "https://schema.org/InStock",
     },
     {

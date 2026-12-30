@@ -158,6 +158,7 @@ const staticUrls = [
   })),
   { path: "/network", priority: "0.9", changefreq: "weekly", lastmod: m },
   { path: "/network/tranzfort", priority: "0.9", changefreq: "weekly", lastmod: m },
+  { path: "/network/driver-jobs", priority: "0.9", changefreq: "weekly", lastmod: m },
   { path: "/network/transporter-network", priority: "0.8", changefreq: "monthly", lastmod: m },
   { path: "/network/truck-capacity", priority: "0.8", changefreq: "monthly", lastmod: m },
   { path: "/zaftys-tms", priority: "0.9", changefreq: "weekly", lastmod: m },

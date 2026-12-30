@@ -24,7 +24,7 @@ export type HeaderNavEntry = NavDropdown | NavFlatLink;
 /**
  * Primary header navigation (Dec 2026 5-Pillar Lock: docs/page-copy-and-ia-blueprint.md).
  * Order: Platform ▾ · TranZfort ▾ · Freight Desk ▾ · Pricing · Resources ▾
- * Right-side actions (in Navigation.tsx): Login + Book Demo.
+ * Right-side actions (in Navigation.tsx): Login + Book Freight.
  *
  * All HARD-LOCKED /logistics/* leaves and /logistics/corridors/* remain in footerColumns.
  */
@@ -37,10 +37,10 @@ export const headerNav: readonly HeaderNavEntry[] = [
     items: [
       { name: "ZAFTYS TMS", path: paths.technology.tms },
       { name: "EXIM TMS", path: paths.eximTms },
-      { name: "TranZfort", path: paths.network.tranzfort },
-      { name: "NAN-C AI", path: paths.nanC },
-      { name: "Free Tools", path: paths.freeTools },
       { name: "Documents Studio", path: paths.documents },
+      { name: "Connectors & APIs", path: paths.technology.apis },
+      { name: "NAN-C AI", path: paths.nanC },
+      { name: "TranZfort", path: paths.network.tranzfort },
       { name: "Use Cases", path: paths.useCases },
     ],
   },
@@ -69,6 +69,7 @@ export const headerNav: readonly HeaderNavEntry[] = [
     label: "Resources",
     hubPath: paths.resources,
     items: [
+      { name: "Free Tools", path: paths.freeTools },
       { name: "Operations Blog", path: paths.blog },
       { name: "Market Reports", path: paths.reports },
       { name: "Resources Hub", path: paths.resources },
@@ -100,13 +101,12 @@ export const footerColumns = [
     title: "Network",
     links: [
       { name: "TranZfort (0% App)", path: paths.network.tranzfort },
-      { name: "Driver Hiring", path: `${paths.network.tranzfort}#driver-hiring` },
+      { name: "Driver Jobs & Hiring", path: paths.network.driverJobs },
       { name: "Transporter Network", path: paths.network.transporterNetwork },
       { name: "Truck Capacity", path: paths.network.truckCapacity },
       { name: "Network Hub", path: paths.network.hub },
       { name: "Freight Intelligence", path: paths.intelligence.freightRates },
       { name: "ZAFTYS Analytics", path: paths.intelligence.analytics },
-      { name: "Supply Chain AI", path: paths.intelligence.ai },
     ],
   },
   {

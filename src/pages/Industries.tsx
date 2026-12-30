@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -5,8 +6,7 @@ import SEO from "@/components/SEO";
 import { PageHero } from "@/components/PageHero";
 import heroIndustries from "@/assets/hero-industries.webp";
 import { pageHeroAlts } from "@/lib/page-heroes";
-import { heroMailBodies, heroMailSubjects } from "@/lib/hero-ctas";
-import { HeroEmailButton } from "@/components/HeroEmailButton";
+import { FreightQuoteDrawer } from "@/components/marketing/FreightQuoteDesk";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { CTAGroup } from "@/components/CTAGroup";
 import { pageSeo } from "@/lib/page-seo";
@@ -17,6 +17,7 @@ import { paths } from "@/lib/site-paths";
 import { cn } from "@/lib/utils";
 
 const Industries = () => {
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const all = industryHubCardsOrdered(industriesHubIndexOrder);
   const featured = industriesHubFeaturedSlugs
     .map((slug) => all.find((i) => i.slug === slug))
@@ -46,11 +47,9 @@ const Industries = () => {
         imageAlt={pageHeroAlts.industries}
       >
         <CTAGroup className="justify-start sm:justify-start">
-          <HeroEmailButton
-            label="Discuss Your Industry Needs"
-            subject={heroMailSubjects.industryHub}
-            body={heroMailBodies.industryHub}
-          />
+          <Button type="button" size="lg" variant="accent" onClick={() => setQuoteOpen(true)}>
+            Book Freight
+          </Button>
           <Button asChild size="lg" variant="on-dark-outline">
             <Link to={paths.logistics.hub}>
               Transportation
@@ -118,7 +117,7 @@ const Industries = () => {
               <Link
                 key={industry.slug}
                 to={`${paths.industries}/${industry.slug}`}
-                className="group overflow-hidden border border-border bg-surface transition-colors hover:border-primary/40 hover:bg-white"
+                className="group overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-primary/40 hover:bg-white"
               >
                 <div className="relative h-24 overflow-hidden sm:h-28">
                   <img
@@ -158,11 +157,9 @@ const Industries = () => {
           <h2 className="mb-4 font-heading text-3xl font-bold md:text-4xl">{copy.finalCta.h2}</h2>
           <p className="mx-auto mb-8 max-w-xl text-lg text-gray-200">{copy.finalCta.lead}</p>
           <CTAGroup>
-            <HeroEmailButton
-              label="Discuss Your Industry Needs"
-              subject={heroMailSubjects.industryHub}
-              body={heroMailBodies.industryHub}
-            />
+            <Button type="button" size="lg" variant="accent" onClick={() => setQuoteOpen(true)}>
+              Book Freight
+            </Button>
             <WhatsAppButton label="Chat on WhatsApp" placement="industries-hub-cta" />
             <Button asChild size="lg" variant="on-dark-outline">
               <Link to={paths.logistics.hub}>
@@ -172,6 +169,8 @@ const Industries = () => {
           </CTAGroup>
         </div>
       </section>
+
+      <FreightQuoteDrawer open={quoteOpen} onClose={() => setQuoteOpen(false)} />
     </div>
   );
 };

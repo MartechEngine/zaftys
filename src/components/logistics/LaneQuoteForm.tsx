@@ -1,8 +1,9 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Mail, MessageCircle, Truck } from "lucide-react";
+import { CheckCircle2, Loader2, Mail, MessageCircle, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { COMPANY_EMAIL, whatsappUrl } from "@/lib/constants";
+import { MonochromeSelect } from "@/components/ui/monochrome-select";
+import { whatsappUrl } from "@/lib/constants";
 import { trackEvent } from "@/lib/analytics";
 
 const TRUCK_CLASSES = [
@@ -28,7 +29,7 @@ type LaneQuoteFormProps = {
 export function LaneQuoteForm({
   id = "lane-quote",
   heading = "Get an Instant Pan-India Lane Quote",
-  subheading = "Pre-qualify your exact origin, destination, and truck type. Send straight to our dispatch desk on WhatsApp or email.",
+  subheading = "Pre-qualify your exact origin, destination, and truck type. Send straight to our dispatch desk on WhatsApp or BD email.",
   defaultOrigin = "",
   defaultDestination = "",
   defaultTruckClass = TRUCK_CLASSES[0],
@@ -40,6 +41,8 @@ export function LaneQuoteForm({
   const [tonnage, setTonnage] = useState("");
   const [company, setCompany] = useState("");
   const [phone, setPhone] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [statusMsg, setStatusMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
   useEffect(() => {
     if (defaultOrigin) setOrigin(defaultOrigin);
@@ -68,6 +71,11 @@ export function LaneQuoteForm({
 
   const handleWhatsAppSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!origin.trim() || !destination.trim()) {
+      setStatusMsg({ type: "err", text: "Please fill Origin and Destination before opening WhatsApp." });
+      return;
+    }
+    setStatusMsg(null);
     const message = buildMessage();
     trackEvent("lane_quote_whatsapp", {
       placement,
@@ -78,18 +86,52 @@ export function LaneQuoteForm({
     window.open(whatsappUrl(message), "_blank", "noopener,noreferrer");
   };
 
-  const handleEmailClick = () => {
-    const subject = encodeURIComponent(
-      `Lane Quote: ${origin || "India"} to ${destination || "Destination"} (${truckClass})`
-    );
-    const body = encodeURIComponent(buildMessage());
-    trackEvent("lane_quote_email", {
-      placement,
-      origin: origin || "unspecified",
-      destination: destination || "unspecified",
-      truck_class: truckClass,
-    });
-    window.location.href = `mailto:${COMPANY_EMAIL}?subject=${subject}&body=${body}`;
+  const handleBdDeskSubmit = async () => {
+    if (!origin.trim() || !destination.trim() || !phone.trim()) {
+      setStatusMsg({
+        type: "err",
+        text: "Please enter Origin, Destination, and Phone / Email to submit to our BD desk.",
+      });
+      return;
+    }
+    setSubmitting(true);
+    setStatusMsg(null);
+    const isEmail = phone.includes("@");
+    try {
+      const res = await fetch("/api/contact.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: company.trim() || "Corridor Lane Quote",
+          email: isEmail ? phone.trim() : "",
+          phone: !isEmail ? phone.trim() : "",
+          interest: "freight_rfq",
+          city: origin.trim(),
+          pin: "",
+          message: buildMessage(),
+        }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = (await res.json()) as { success?: boolean };
+      if (!json.success) throw new Error("Failed");
+      trackEvent("lane_quote_email", {
+        placement,
+        origin: origin || "unspecified",
+        destination: destination || "unspecified",
+        truck_class: truckClass,
+      });
+      setStatusMsg({
+        type: "ok",
+        text: "Quote logged with our BD freight desk (bd@zaftys.com). We will respond shortly.",
+      });
+    } catch {
+      setStatusMsg({
+        type: "err",
+        text: "Could not submit via web right now. Use Send Quote on WhatsApp for immediate dispatch.",
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -141,18 +183,12 @@ export function LaneQuoteForm({
               <label htmlFor={`${id}-truck`} className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-300">
                 Truck / Container Class
               </label>
-              <select
+              <MonochromeSelect
                 id={`${id}-truck`}
                 value={truckClass}
-                onChange={(e) => setTruckClass(e.target.value)}
-                className="h-11 w-full rounded-md border border-white/20 bg-[#10203a] px-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-accent"
-              >
-                {TRUCK_CLASSES.map((tc) => (
-                  <option key={tc} value={tc} className="bg-[#10203a] text-white">
-                    {tc}
-                  </option>
-                ))}
-              </select>
+                options={TRUCK_CLASSES}
+                onChange={setTruckClass}
+              />
             </div>
 
             <div>
@@ -183,16 +219,29 @@ export function LaneQuoteForm({
 
             <div>
               <label htmlFor={`${id}-phone`} className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-300">
-                Phone / WhatsApp
+                Phone / WhatsApp or Email
               </label>
               <Input
                 id={`${id}-phone`}
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="+91 98XXXXXXXX"
+                placeholder="+91 98XXXXXXXX or email"
                 className="h-11 border-white/20 bg-white/10 text-white placeholder:text-gray-400"
               />
             </div>
+
+            {statusMsg ? (
+              <div
+                className={`flex items-center gap-2 rounded-lg px-3.5 py-2.5 text-xs sm:col-span-2 lg:col-span-3 ${
+                  statusMsg.type === "ok"
+                    ? "border border-emerald-400/40 bg-emerald-950/60 text-emerald-200"
+                    : "border border-amber-400/40 bg-amber-950/60 text-amber-200"
+                }`}
+              >
+                {statusMsg.type === "ok" ? <CheckCircle2 size={15} className="shrink-0" /> : null}
+                <span>{statusMsg.text}</span>
+              </div>
+            ) : null}
 
             <div className="mt-1 flex flex-wrap items-center gap-3 sm:col-span-2 lg:col-span-3">
               <Button type="submit" size="lg" variant="accent" className="gap-2">
@@ -203,9 +252,11 @@ export function LaneQuoteForm({
                 size="lg"
                 variant="on-dark-outline"
                 className="gap-2"
-                onClick={handleEmailClick}
+                disabled={submitting}
+                onClick={handleBdDeskSubmit}
               >
-                <Mail size={17} /> Send via Email
+                {submitting ? <Loader2 size={17} className="animate-spin" /> : <Mail size={17} />}
+                Submit to BD Desk
               </Button>
               <p className="text-xs text-gray-300 lg:ml-auto">
                 Outside our 7 owned-fleet states? We source verified capacity at 0% commission via TranZfort.

@@ -91,7 +91,7 @@ export function LaneRateDashboard({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "overflow-hidden border border-border bg-gradient-to-br from-[#0c1220] via-[#121a2b] to-[#1a2740] text-white shadow-lg",
+        "overflow-hidden rounded-xl border border-border bg-gradient-to-br from-[#0c1220] via-[#121a2b] to-[#1a2740] text-white shadow-lg",
         className,
       )}
       role="img"
@@ -104,7 +104,7 @@ export function LaneRateDashboard({ className }: { className?: string }) {
           </p>
           <p className="mt-0.5 font-heading text-sm font-bold">Lane context</p>
         </div>
-        <span className="border border-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/50">
+        <span className="rounded-full border border-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/50">
           Illustrative
         </span>
       </div>
@@ -172,7 +172,7 @@ export function OpsAnalyticsPreview({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-4",
+        "grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4",
         className,
       )}
       role="img"

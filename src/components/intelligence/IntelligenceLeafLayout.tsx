@@ -80,7 +80,7 @@ export function IntelligenceLeafLayout({ copy }: Props) {
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {c.problem.items.map((item, i) => (
-              <article key={item.title} className="border border-border bg-surface p-6">
+              <article key={item.title} className="rounded-xl border border-border bg-surface p-6">
                 <p className="mb-3 font-heading text-xs font-bold tracking-[0.18em] text-accent">
                   {String(i + 1).padStart(2, "0")}
                 </p>
@@ -105,7 +105,7 @@ export function IntelligenceLeafLayout({ copy }: Props) {
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {c.capabilities.items.map((item, i) => (
-              <article key={item.title} className="flex flex-col border border-border bg-white p-6">
+              <article key={item.title} className="flex flex-col rounded-xl border border-border bg-white p-6">
                 <p className="mb-4 font-heading text-xs font-bold tracking-[0.2em] text-accent">
                   {String(i + 1).padStart(2, "0")}
                 </p>
@@ -161,7 +161,7 @@ export function IntelligenceLeafLayout({ copy }: Props) {
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {c.whoFor.items.map((item, i) => (
-              <article key={item.title} className="border border-border bg-white p-6">
+              <article key={item.title} className="rounded-xl border border-border bg-white p-6">
                 <p className="mb-3 font-heading text-xs font-bold tracking-[0.18em] text-accent">
                   {String(i + 1).padStart(2, "0")}
                 </p>
@@ -230,7 +230,7 @@ export function IntelligenceLeafLayout({ copy }: Props) {
               <Link
                 key={link.path}
                 to={link.path}
-                className="group border border-border bg-white p-5 transition hover:border-primary/40"
+                className="group rounded-xl border border-border bg-white p-5 transition hover:border-primary/40"
               >
                 <h3 className="font-heading text-base font-bold text-navy group-hover:text-primary">
                   {link.name}

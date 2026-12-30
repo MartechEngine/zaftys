@@ -355,16 +355,16 @@ export const wave2Corridors: readonly CorridorDef[] = [
   },
   {
     slug: "jalna-tmt-steel-cluster",
-    shortName: "Jalna TMT Steel",
-    title: "Jalna TMT & Billets Cluster to Maharashtra, Gujarat & MP",
-    h1: "Jalna TMT bar, steel billet and sponge iron FTL freight.",
-    badge: "Maharashtra Steel Hub · Own Fleet",
+    shortName: "Jalna & Aurangabad FTL",
+    title: "Jalna TMT Steel & Aurangabad (Chhatrapati Sambhajinagar) MIDC FTL Corridor",
+    h1: "Jalna TMT steel and Aurangabad (Chhatrapati Sambhajinagar) FTL truck transport.",
+    badge: "Marathwada Steel & Auto · Own Fleet",
     category: "steel",
     lead:
-      "Direct Full Truck Load (FTL) open trucks and 40ft trailers from Jalna MIDC (India's major TMT & steel rolling hub) to Mumbai, Pune, Nashik, Nagpur, Surat, Indore, and Hyderabad.",
-    seoTitle: "Jalna TMT Steel & Billet Transport | ZAFTYS",
+      "Direct Full Truck Load (FTL) open trucks, 32ft containers, and 40ft trailers from Jalna MIDC (TMT & steel rolling hub) and Chhatrapati Sambhajinagar / Aurangabad (Waluj & Shendra MIDC) to Mumbai, Navi Mumbai, JNPT, Wada (Palghar), Pune, Nagpur, Hinganghat, Chandrapur, Vapi, Silvassa, and Hazira.",
+    seoTitle: "Jalna & Aurangabad TMT Steel FTL Truck Transport | ZAFTYS",
     seoDescription:
-      "FTL open trucks & 40ft trailers from Jalna MIDC TMT steel cluster to Pune, Mumbai, Nashik, Nagpur, Surat, Indore & Hyderabad.",
+      "FTL open trucks, 32ft containers & 40ft trailers from Jalna MIDC & Aurangabad (Chhatrapati Sambhajinagar) to Mumbai, Pune, Wada & Nagpur.",
     capacityModel: "own-and-network",
     capacityNote:
       "Core Maharashtra owned fleet plus verified 0% commission TranZfort steel carriers for daily mill loading.",

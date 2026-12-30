@@ -16,7 +16,6 @@ import { Input } from "@/components/ui/input";
 import SEO from "@/components/SEO";
 import { PageHero } from "@/components/PageHero";
 import { CTAGroup } from "@/components/CTAGroup";
-import { HeroEmailButton } from "@/components/HeroEmailButton";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { LaneQuoteForm } from "@/components/logistics/LaneQuoteForm";
 import {
@@ -152,13 +151,8 @@ const CorridorsHub = () => {
             variant="accent"
             onClick={() => handlePrefillQuote("")}
           >
-            Get a Lane Quote
+            Book Freight
           </Button>
-          <HeroEmailButton
-            label={corridorQuote.label}
-            subject={corridorQuote.subject}
-            body={corridorQuote.body}
-          />
           <WhatsAppButton label="Chat on WhatsApp" placement="corridors-hub-hero" />
         </CTAGroup>
       </PageHero>
@@ -663,7 +657,7 @@ const CorridorsHub = () => {
               <li key={corridor.slug}>
                 <Link
                   to={corridorUrl(corridor.slug)}
-                  className="group flex h-full flex-col justify-between border border-border bg-surface p-6 transition-colors hover:border-primary/40"
+                  className="group flex h-full flex-col justify-between rounded-xl border border-border bg-surface p-6 transition-colors hover:border-primary/40"
                 >
                   <div>
                     <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-primary">
@@ -697,7 +691,7 @@ const CorridorsHub = () => {
             <p className="mt-3 text-muted-foreground">{copy.areasLead}</p>
           </div>
           <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2">
-            <div className="border border-border bg-white p-6">
+            <div className="rounded-xl border border-border bg-white p-6">
               <div className="mb-4 flex items-center gap-2 text-primary">
                 <MapPinned size={20} />
                 <h3 className="font-heading text-lg font-bold text-navy">Key Cities &amp; Ports</h3>
@@ -706,14 +700,14 @@ const CorridorsHub = () => {
                 {gbpServiceCities.map((city) => (
                   <li
                     key={city}
-                    className="border border-border bg-surface px-3 py-1.5 text-sm text-navy"
+                    className="rounded-full border border-border bg-surface px-3 py-1.5 text-sm text-navy"
                   >
                     {city}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="border border-border bg-white p-6">
+            <div className="rounded-xl border border-border bg-white p-6">
               <div className="mb-4 flex items-center gap-2 text-primary">
                 <Route size={20} />
                 <h3 className="font-heading text-lg font-bold text-navy">Core States</h3>
@@ -722,7 +716,7 @@ const CorridorsHub = () => {
                 {gbpServiceStates.map((state) => (
                   <li
                     key={state}
-                    className="border border-border bg-surface px-3 py-1.5 text-sm text-navy"
+                    className="rounded-full border border-border bg-surface px-3 py-1.5 text-sm text-navy"
                   >
                     {state}
                   </li>

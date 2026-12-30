@@ -248,13 +248,13 @@ export default function FreightRateCalculator() {
     <ToolPageLayout
       slug="freight-rate-calculator"
       name="Truck Freight Rate & PTKM Calculator"
-      seoTitle="Free Truck Freight Rate per km Calculator | ZAFTYS"
-      seoDescription="Estimate Indian FTL truck transport cost per km, per ton (₹/MT) & PTKM from diesel, mileage, toll, driver batta, EMI and empty return factor."
+      seoTitle="FTL Truck Freight Rate Per Km & Ton Calculator | ZAFTYS"
+      seoDescription="Free FTL truck bhada calculator: estimate rate per km, per ton & PTKM from diesel, mileage, FASTag toll, driver batta, EMI & empty return legs."
       h1="India Truck Freight Rate per km & PTKM Calculator (2026)"
       subtitle="Build a transparent full-truckload (FTL) cost stack with auto-synced FASTag toll & cycle days, compare incoming broker quotes against cost-build reality, and benchmark ₹/km, ₹/MT, and PTKM."
-      conversionText="Post this load free on TranZfort (₹0 commission) or automate lane rate cards and billing inside ZAFTYS TMS."
-      conversionCtaLabel="Post Load Free on TranZfort"
-      conversionCtaTo={paths.network.tranzfort}
+      conversionText="Book owned-fleet & verified FTL trucks across Mumbai, JNPT, Wada, Pune, Aurangabad, Jalna, Nagpur, Chandrapur, Hazira & Raipur, or post loads free at 0% commission on TranZfort."
+      conversionCtaLabel="Get FTL Lane Quote"
+      conversionCtaTo={paths.logistics.corridors}
       guideSections={[
         {
           heading: "How Indian Truck Freight Rates (₹/km, ₹/MT & PTKM) Are Calculated",

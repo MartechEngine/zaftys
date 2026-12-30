@@ -10,9 +10,7 @@ import { BlogExhibitBlock } from "@/components/blog/BlogExhibits";
 import { QuickAnswerCard } from "@/components/blog/QuickAnswerCard";
 import { BlogHubInterlinkBand } from "@/components/blog/BlogHubInterlinkBand";
 import {
-  MobileHorizontalAdCarousel,
-  SidebarAdStack,
-  SmartAdSlot,
+  BlogProductBannerRotator,
   StickyAdFirstRail,
 } from "@/components/ads/SmartAdSlot";
 import {
@@ -23,7 +21,7 @@ import {
   relatedPosts,
   sectionAnchor,
 } from "@/lib/blog-data";
-import { midArticleInsertAfterIndex, resolveAdContextForPost } from "@/lib/ad-slots-config";
+import { midArticleInsertAfterIndex } from "@/lib/ad-slots-config";
 import { splitMarkdownLinks } from "@/lib/markdown-links";
 import { paths } from "@/lib/site-paths";
 
@@ -243,9 +241,7 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                 </aside>
               ) : null}
 
-              <div className="hidden xl:flex xl:justify-center">
-                <SmartAdSlot slotId="post_answer" context={resolveAdContextForPost(post)} />
-              </div>
+              <BlogProductBannerRotator initialIndex={0} slotId="post_answer" />
 
               {toc.length > 3 ? (
                 <nav aria-label="On this page" className="mb-6 rounded-xl border border-border p-4 xl:hidden">
@@ -306,14 +302,9 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                         <MidArticleCta post={post} />
                       ) : null}
                     </section>
-                    {sectionIndex === 0 ? (
-                      <MobileHorizontalAdCarousel context={resolveAdContextForPost(post)} className="mb-2 mt-8" />
-                    ) : null}
-                    {/* Desktop mid-article unit */}
+                    {/* Mid-article scrolling product banner */}
                     {midAfterIndex === sectionIndex ? (
-                      <div className="hidden w-full xl:block">
-                        <SmartAdSlot slotId="mid_card" context={resolveAdContextForPost(post)} />
-                      </div>
+                      <BlogProductBannerRotator initialIndex={1} slotId="mid_card" />
                     ) : null}
                   </div>
                 ))}
@@ -435,7 +426,6 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
 
             <aside className="hidden xl:block">
               <StickyAdFirstRail>
-                <SidebarAdStack context={resolveAdContextForPost(post)} />
                 <nav aria-label="On this page" className="rounded-xl border border-border bg-[#F8FAFC] p-4">
                   <p className="text-[10px] font-heading font-bold tracking-widest text-navy/50">On this page</p>
                   <ol className="mt-3 space-y-1.5">

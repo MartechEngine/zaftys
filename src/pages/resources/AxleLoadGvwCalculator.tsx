@@ -297,13 +297,13 @@ export default function AxleLoadGvwCalculator() {
     <ToolPageLayout
       slug="axle-load-gvw-calculator"
       name="India Axle Load & GVW Calculator"
-      seoTitle="Free Axle Load & GVW Calculator (6W–55T) | ZAFTYS"
-      seoDescription="Check legal MoRTH GVW limits, axle caps, net payload after tare, 5% tolerance & Sec 194 overload fine risk for 6W to 18W trucks and trailers."
+      seoTitle="Truck GVW & Axle Load Calculator India (10W-22W) | ZAFTYS"
+      seoDescription="Free MoRTH truck GVW & net payload calculator (6W 18.5T to 22W 55T trailer). Check legal axle weight in tonnes, 5% tolerance & Sec 194 overload fine."
       h1="India Truck Axle Load & GVW Limit Calculator (MoRTH)"
       subtitle="Verify legal MoRTH S.O. 3467(E) GVW caps, per-axle limits, weighbridge slips, 5% tolerance risk, and itemized Section 194(1) overload penalties for 6W–18W rigid trucks and multi-axle tractor-trailers."
-      conversionText="Track RC fitness, national permits, weighbridge slips, and compliance expiry alerts automatically inside ZAFTYS TMS ($0 Solo · $79/mo Team)."
-      conversionCtaLabel="Explore ZAFTYS TMS"
-      conversionCtaTo={paths.technology.tms}
+      conversionText="Need an axle-compliant 12W-18W open truck, 32ft MXL container, or 40ft trailer across Maharashtra, South Gujarat, or Central India? Book directly with ZAFTYS Freight Desk."
+      conversionCtaLabel="Book FTL Truck"
+      conversionCtaTo={paths.logistics.corridors}
       guideSections={[
         {
           heading: "How MoRTH Axle Load & GVW Caps Work in India",

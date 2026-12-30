@@ -1,10 +1,11 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 import { PageHero } from "@/components/PageHero";
 import { CTAGroup } from "@/components/CTAGroup";
-import { HeroEmailButton } from "@/components/HeroEmailButton";
+import { FreightQuoteDrawer } from "@/components/marketing/FreightQuoteDesk";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { LogisticsServiceBody, LogisticsServiceCtas } from "@/components/logistics/LogisticsServiceSection";
 import {
@@ -25,6 +26,7 @@ type Props = {
 };
 
 export function LogisticsServiceLeaf({ leaf }: Props) {
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const { service, cta, seo, path, related } = leaf;
   const breadcrumbs = logisticsLeafBreadcrumbs(leaf);
 
@@ -61,7 +63,9 @@ export function LogisticsServiceLeaf({ leaf }: Props) {
         imageAlt={service.imageAlt}
       >
         <CTAGroup className="justify-start sm:justify-start">
-          <HeroEmailButton label={primary.label} subject={primary.subject} body={primary.body} />
+          <Button type="button" size="lg" variant="accent" onClick={() => setQuoteOpen(true)}>
+            {primary.label}
+          </Button>
           {cta !== "contract" ? (
             <WhatsAppButton label="Chat on WhatsApp" placement={`logistics-leaf-${service.id}-hero`} />
           ) : null}
@@ -72,6 +76,12 @@ export function LogisticsServiceLeaf({ leaf }: Props) {
           </Button>
         </CTAGroup>
       </PageHero>
+
+      <FreightQuoteDrawer
+        open={quoteOpen}
+        onClose={() => setQuoteOpen(false)}
+        defaultMode={cta === "contract" ? "contract" : "spot"}
+      />
 
       <div className="border-b border-border bg-surface">
         <LogisticsServiceBody service={service} cta={cta} echoHero={false} />
@@ -90,7 +100,7 @@ export function LogisticsServiceLeaf({ leaf }: Props) {
               <li key={item.path}>
                 <Link
                   to={item.path}
-                  className="group flex items-center justify-between border border-border bg-surface px-5 py-4 transition-colors hover:border-primary/40"
+                  className="group flex items-center justify-between rounded-xl border border-border bg-surface px-5 py-4 transition-colors hover:border-primary/40"
                 >
                   <span className="font-heading font-bold text-navy group-hover:text-primary">{item.name}</span>
                   <ArrowRight className="shrink-0 text-muted-foreground group-hover:text-primary" size={16} />

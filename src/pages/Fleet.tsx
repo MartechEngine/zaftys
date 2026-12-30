@@ -7,8 +7,7 @@ import SEO from "@/components/SEO";
 import { PageHero } from "@/components/PageHero";
 import heroFleet from "@/assets/hero-fleet.webp";
 import { pageHeroAlts } from "@/lib/page-heroes";
-import { heroMailBodies, heroMailSubjects } from "@/lib/hero-ctas";
-import { HeroEmailButton } from "@/components/HeroEmailButton";
+import { FreightQuoteDrawer } from "@/components/marketing/FreightQuoteDesk";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { CTAGroup } from "@/components/CTAGroup";
 import ResponsiveImage from "@/components/ResponsiveImage";
@@ -56,6 +55,7 @@ function useActiveFleetCategory() {
 }
 
 const Fleet = () => {
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const { hash } = useLocation();
   const copy = fleetPageCopy;
   const activeCategory = useActiveFleetCategory();
@@ -88,11 +88,9 @@ const Fleet = () => {
         imageAlt={pageHeroAlts.fleet}
       >
         <CTAGroup className="justify-start sm:justify-start">
-          <HeroEmailButton
-            label="Check Fleet Availability"
-            subject={heroMailSubjects.fleet}
-            body={heroMailBodies.fleet}
-          />
+          <Button type="button" size="lg" variant="accent" onClick={() => setQuoteOpen(true)}>
+            Check Fleet Availability
+          </Button>
           <Button asChild size="lg" variant="on-dark-outline">
             <Link to={paths.logistics.hub}>
               Transportation
@@ -110,7 +108,7 @@ const Fleet = () => {
             href="#own-fleet"
             aria-current={activeCategory === "own-fleet" ? "true" : undefined}
             className={cn(
-              "group relative flex items-center gap-3 overflow-hidden border-2 px-3 py-2.5 transition-all md:gap-3.5 md:px-4 md:py-3",
+              "group relative flex items-center gap-3 overflow-hidden rounded-xl border-2 px-3 py-2.5 transition-all md:gap-3.5 md:px-4 md:py-3",
               activeCategory === "own-fleet"
                 ? "border-navy bg-navy text-white shadow-md shadow-navy/20"
                 : "border-transparent bg-white text-navy hover:border-navy/30 hover:shadow-sm",
@@ -149,7 +147,7 @@ const Fleet = () => {
             href="#network-fleet"
             aria-current={activeCategory === "network-fleet" ? "true" : undefined}
             className={cn(
-              "group relative flex items-center gap-3 overflow-hidden border-2 px-3 py-2.5 transition-all md:gap-3.5 md:px-4 md:py-3",
+              "group relative flex items-center gap-3 overflow-hidden rounded-xl border-2 px-3 py-2.5 transition-all md:gap-3.5 md:px-4 md:py-3",
               activeCategory === "network-fleet"
                 ? "border-accent bg-navy text-white shadow-md shadow-accent/20"
                 : "border-transparent bg-white text-navy hover:border-accent/40 hover:shadow-sm",
@@ -220,7 +218,7 @@ const Fleet = () => {
                   <article
                     id={item.id}
                     key={item.id}
-                    className="scroll-mt-40 overflow-hidden border border-border bg-white shadow-sm"
+                    className="scroll-mt-40 overflow-hidden rounded-xl border border-border bg-white shadow-sm"
                   >
                     <div className="flex items-center justify-between border-b border-border bg-navy px-4 py-2.5 text-white">
                       <span className="text-xs font-semibold uppercase tracking-widest text-accent">Own Fleet</span>
@@ -255,7 +253,7 @@ const Fleet = () => {
               })}
             </div>
 
-            <div className="mt-10 overflow-hidden border border-border bg-white">
+            <div className="mt-10 overflow-hidden rounded-xl border border-border bg-white">
               <div className="border-b border-border px-5 py-4">
                 <h3 className="font-heading text-lg font-bold text-navy">Cargo → own-fleet asset</h3>
               </div>
@@ -291,7 +289,7 @@ const Fleet = () => {
                 {fleetOpsPoints.map((p, i) => {
                   const Icon = opsIcons[i] ?? Gauge;
                   return (
-                    <div key={p.title} className="border border-border bg-white p-4">
+                    <div key={p.title} className="rounded-xl border border-border bg-white p-4">
                       <Icon className="mb-2.5 text-primary" size={20} />
                       <h4 className="mb-1 font-heading text-sm font-bold text-navy">{p.title}</h4>
                       <p className="text-xs leading-relaxed text-muted-foreground md:text-sm">{p.desc}</p>
@@ -315,7 +313,7 @@ const Fleet = () => {
             </div>
             <div className="grid gap-4 md:grid-cols-3">
               {copy.network.points.map((card) => (
-                <article key={card.title} className="border border-white/15 bg-white/5 p-5">
+                <article key={card.title} className="rounded-xl border border-white/15 bg-white/5 p-5">
                   <h3 className="mb-2 font-heading text-lg font-bold">{card.title}</h3>
                   <p className="text-sm text-gray-400">{card.detail}</p>
                 </article>
@@ -351,7 +349,7 @@ const Fleet = () => {
                   <article
                     id={item.id}
                     key={item.id}
-                    className="scroll-mt-40 overflow-hidden border border-border bg-white shadow-sm"
+                    className="scroll-mt-40 overflow-hidden rounded-xl border border-border bg-white shadow-sm"
                   >
                     <div className="flex items-center justify-between gap-2 border-b border-border bg-navy px-3 py-2 text-white">
                       <span className="text-[10px] font-semibold uppercase tracking-widest text-accent">Network</span>
@@ -457,11 +455,9 @@ const Fleet = () => {
           <h2 className="mb-4 font-heading text-3xl font-bold md:text-4xl">{copy.finalCta.h2}</h2>
           <p className="mx-auto mb-8 max-w-xl text-lg text-gray-200">{copy.finalCta.lead}</p>
           <CTAGroup>
-            <HeroEmailButton
-              label="Check Fleet Availability"
-              subject={heroMailSubjects.fleet}
-              body={heroMailBodies.fleet}
-            />
+            <Button type="button" size="lg" variant="accent" onClick={() => setQuoteOpen(true)}>
+              Check Fleet Availability
+            </Button>
             <WhatsAppButton label="Chat on WhatsApp" placement="fleet-cta" />
             <Button asChild size="lg" variant="on-dark-outline">
               <Link to={paths.logistics.hub}>
@@ -471,6 +467,8 @@ const Fleet = () => {
           </CTAGroup>
         </div>
       </section>
+
+      <FreightQuoteDrawer open={quoteOpen} onClose={() => setQuoteOpen(false)} />
     </div>
   );
 };

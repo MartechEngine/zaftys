@@ -21,7 +21,7 @@ export const excelTmsFaqs: readonly BlogFaq[] = [
   {
     question: "Is there genuinely a free TMS software option in India without per-truck charges?",
     answer:
-      "Yes. ZAFTYS $0 Forever Solo TMS includes dual-ledger trip ops, LR/Bilty printing, and unlimited offline NAN-C AI running locally on 4-32 GB RAM laptops ($0 API tokens). Team upgrades stay flat ($79/mo Domestic, $179/mo International EXIM, 5 seats, 0% per-shipment fees).",
+      "Yes. ZAFTYS $0 Forever Solo TMS includes dual-ledger trip ops, LR/Bilty printing, and unlimited offline NAN-C AI running locally on 4-16 GB / 24-32 GB GPU laptops ($0 per-token cloud API fees locally). Team upgrades stay flat ($79/mo Domestic, $179/mo International EXIM, 5 seats, 0% per-shipment fees).",
   },
   {
     question: "Do I need to import 3 years of closed Excel trips into my new TMS?",
@@ -31,7 +31,7 @@ export const excelTmsFaqs: readonly BlogFaq[] = [
   {
     question: "Can I read messy WhatsApp freight indents and Bilty photos offline without paying API bills?",
     answer:
-      "Yes. NAN-C AI inside ZAFTYS TMS runs locally on standard 4-32 GB RAM hardware at $0 token burn, keeping sensitive freight rates, PANs, and bank UTRs off external cloud AI APIs.",
+      "Yes. NAN-C AI inside ZAFTYS TMS runs locally on standard 4-16 GB / 24-32 GB GPU hardware at $0 per-token cloud API fees locally, keeping sensitive freight rates, PANs, and bank UTRs off external cloud AI APIs.",
   },
   {
     question: "How do digital TMS records hold up legally in India?",
@@ -51,7 +51,7 @@ export const excelTmsFaqs: readonly BlogFaq[] = [
   {
     question: "What if our loading gate loses internet connectivity during dispatch?",
     answer:
-      "Keep one small pre-printed carbon LR book solely as an emergency power/internet outage backup, then enter that LR into the TMS the same evening. Offline NAN-C AI continues reading Bilty photos and indents locally on your 4-32 GB RAM laptop even without internet.",
+      "Keep one small pre-printed carbon LR book solely as an emergency power/internet outage backup, then enter that LR into the TMS the same evening. Offline NAN-C AI continues reading Bilty photos and indents locally on your 4-16 GB / 24-32 GB GPU laptop even without internet.",
   },
 ] as const;
 
@@ -147,7 +147,7 @@ export const excelTmsSections: readonly BlogSection[] = [
   {
     heading: "Coexistence architecture: TranZfort + ZAFTYS TMS + Tally",
     paragraphs: [
-      "The cleanest small-transporter stack separates three distinct jobs: (1) Open mobile sourcing on [TranZfort](/network/tranzfort) (0% commission, 20 free loads/day, 2-30 day validity, Hindi/English voice + photo POD timeline), (2) Daily office operations on [ZAFTYS TMS](/zaftys-tms) ($0 Forever Solo, dual-ledger Party AR + Owner AP, [LR / Bilty PDF Maker](/free-tools/lr-bilty-generator), local offline [NAN-C AI](/nan-c) on 4-32 GB RAM), and (3) Statutory books inside Tally Prime (GSTR-1/2B/3B, FY 2026-27 Section 393 TDS, ITR audit).",
+      "The cleanest small-transporter stack separates three distinct jobs: (1) Open mobile sourcing on [TranZfort](/network/tranzfort) (0% commission, 20 free loads/day, 2-30 day validity, Hindi/English voice + photo POD timeline), (2) Daily office operations on [ZAFTYS TMS](/zaftys-tms) ($0 Forever Solo, dual-ledger Party AR + Owner AP, [LR / Bilty PDF Maker](/free-tools/lr-bilty-generator), local offline [NAN-C AI](/nan-c) on 4-16 GB / 24-32 GB GPU), and (3) Statutory books inside Tally Prime (GSTR-1/2B/3B, FY 2026-27 Section 393 TDS, ITR audit).",
       "One rule your CA will love: never type every truck advance twice during a busy afternoon. Let ZAFTYS TMS own daily operational truth, then export one clean reconciled monthly register (invoices, RCM/Forward tags, TDS credits, bank settlements) into Tally.",
     ],
     subsections: [
@@ -198,7 +198,7 @@ export const excelTmsSections: readonly BlogSection[] = [
     heading: "How offline NAN-C AI kills WhatsApp & Bilty re-typing",
     paragraphs: [
       "Traditional cloud-AI SaaS platforms charge per-page OCR fees or per-token subscriptions - and upload confidential party freight rates, PANs, and bank UTRs to external third-party servers.",
-      "ZAFTYS's built-in offline [NAN-C AI](/nan-c) takes the opposite path: it runs locally on standard 4-32 GB RAM laptops with no GPU server and no cloud API key required, burns $0 per token across unlimited Bilty scans, weighbridge slips, and messy WhatsApp indent messages, and keeps sensitive margins strictly on your own machine. Upgrade to Team plans ($79/mo Dom, $179/mo EXIM) only when adding seats - with optional BYOK/BYOC freedom.",
+      "ZAFTYS's built-in offline [NAN-C AI](/nan-c) takes the opposite path: it runs locally on standard 4-16 GB / 24-32 GB GPU laptops with no GPU server and no cloud API key required, burns $0 per token across unlimited Bilty scans, weighbridge slips, and messy WhatsApp indent messages, and keeps sensitive margins strictly on your own machine. Upgrade to Team plans ($79/mo Dom, $179/mo EXIM) only when adding seats - with optional BYOK/BYOC freedom.",
     ],
     subsections: [
       {

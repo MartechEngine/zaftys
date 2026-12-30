@@ -99,7 +99,7 @@ const Footer = () => {
               decoding="async"
             />
             <p className="max-w-sm text-sm leading-relaxed text-gray-300">
-              Pan-India 3PL &amp; owned fleet across major industrial and port corridors, powered by our 150-screen AI TMS, 0% TranZfort marketplace, and NAN-C AI.
+              Pan-India 3PL &amp; owned fleet across major industrial and port corridors, powered by our Domestic &amp; EXIM Agentic TMS, 0% TranZfort marketplace, and local NAN-C AI.
             </p>
 
             {/* Compact direct contact links */}

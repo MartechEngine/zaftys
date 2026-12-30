@@ -1,13 +1,37 @@
-import { ArrowRight, Route, Truck, Users } from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
+import { ArrowRight, CheckCircle2, Pause, Play, Route, Truck, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { CTAGroup } from "@/components/CTAGroup";
-import { HeroEmailButton } from "@/components/HeroEmailButton";
+import { Input } from "@/components/ui/input";
+import { MonochromeSelect } from "@/components/ui/monochrome-select";
 import { MarketingEyebrow, MarketingTile } from "@/components/marketing/MarketingChrome";
-import { homeCopy, homeQuoteEmail } from "@/lib/home-copy";
+import { homeCopy } from "@/lib/home-copy";
 import { homeOperatingModel } from "@/lib/constants";
 import { paths } from "@/lib/site-paths";
+import { cn } from "@/lib/utils";
 import type { LucideIcon } from "lucide-react";
+
+export type FreightQuotePrefill = {
+  origin?: string;
+  destination?: string;
+  bodyType?: string;
+  mode?: "spot" | "contract";
+};
+
+const QUICK_BODY_OPTIONS = [
+  "20ft / 40ft Port Container",
+  "32ft Container (SXL / MXL)",
+  "40ft Flatbed / Trailer (Steel / Coils)",
+  "Open Body / High-Side (10W - 18W)",
+  "Tipper / Bulker (Mining / Cement)",
+  "LCV (Regional / Feeder)",
+] as const;
+
+const GUARANTEES = [
+  "Rate-Locked Indent",
+  "5-Rule Gate Verified",
+  "Zero-Login GPS Link",
+] as const;
 
 const pillarIcons: Record<(typeof homeOperatingModel)[number]["id"], LucideIcon> = {
   fleet: Truck,
@@ -15,8 +39,53 @@ const pillarIcons: Record<(typeof homeOperatingModel)[number]["id"], LucideIcon>
   network: Users,
 };
 
-export function HomeOperatingModelSection() {
+export function HomeOperatingModelSection({
+  onOpenFreightQuote,
+}: {
+  onOpenFreightQuote?: (prefill?: FreightQuotePrefill) => void;
+}) {
   const { operatingModel } = homeCopy;
+  const verticals = operatingModel.verticals;
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(true);
+  const [isPausedByHover, setIsPausedByHover] = useState(false);
+  const [quickOrigin, setQuickOrigin] = useState("");
+  const [quickDest, setQuickDest] = useState("");
+  const [quickBody, setQuickBody] = useState<string>(QUICK_BODY_OPTIONS[0]);
+
+  const active = verticals[activeIndex];
+
+  useEffect(() => {
+    if (!autoPlay || isPausedByHover) return;
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => {
+        const next = (prev + 1) % verticals.length;
+        setQuickBody(verticals[next].defaultBodyType);
+        return next;
+      });
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [autoPlay, isPausedByHover, verticals]);
+
+  function handleSelectVertical(idx: number) {
+    setActiveIndex(idx);
+    setQuickBody(verticals[idx].defaultBodyType);
+    setAutoPlay(false);
+  }
+
+  function handleQuickSubmit(e: FormEvent) {
+    e.preventDefault();
+    onOpenFreightQuote?.({
+      origin: quickOrigin.trim() || active.defaultOrigin,
+      destination: quickDest.trim() || active.defaultDestination,
+      bodyType: quickBody,
+      mode: "spot",
+    });
+  }
 
   return (
     <section
@@ -38,7 +107,187 @@ export function HomeOperatingModelSection() {
           </p>
         </div>
 
-        <p className="mb-8 text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        {/* 5-Vertical Corridor & Equipment Switcher */}
+        <div
+          className="mb-10 rounded-xl border border-border bg-white p-5 shadow-sm sm:p-7"
+          onMouseEnter={() => setIsPausedByHover(true)}
+          onMouseLeave={() => setIsPausedByHover(false)}
+          onFocusCapture={() => setIsPausedByHover(true)}
+          onBlurCapture={() => setIsPausedByHover(false)}
+        >
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface p-1.5">
+            <div className="flex flex-1 flex-wrap items-center justify-center gap-1.5">
+              {verticals.map((item, idx) => {
+                const selected = idx === activeIndex;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleSelectVertical(idx)}
+                    className={cn(
+                      "rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                      selected
+                        ? "bg-accent text-white shadow-sm"
+                        : "text-navy/75 hover:bg-white hover:text-navy",
+                    )}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+            <button
+              type="button"
+              onClick={() => setAutoPlay((p) => !p)}
+              aria-label={autoPlay ? "Pause corridor auto-rotation" : "Resume corridor auto-rotation"}
+              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border bg-white px-2.5 py-1 text-[11px] font-semibold text-navy/80 transition-colors hover:border-primary/40 hover:text-navy"
+            >
+              {autoPlay ? <Pause size={11} /> : <Play size={11} />}
+              {autoPlay ? "Auto" : "Paused"}
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-6">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-navy">
+                  <Truck size={15} className="text-accent" />
+                  {active.label}
+                </span>
+                <span className="font-mono text-[11px] text-muted-foreground">
+                  {active.sampleLane}
+                </span>
+              </div>
+
+              <dl className="divide-y divide-border border-y border-border">
+                {active.specs.map((row) => (
+                  <div key={row.key} className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-12 sm:gap-4">
+                    <dt className="text-xs font-bold text-navy sm:col-span-4">{row.key}</dt>
+                    <dd className="text-xs leading-relaxed text-muted-foreground sm:col-span-8">
+                      {row.val}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <Button
+                  type="button"
+                  variant="accent"
+                  className="font-semibold"
+                  onClick={() =>
+                    onOpenFreightQuote?.({
+                      origin: active.defaultOrigin,
+                      destination: active.defaultDestination,
+                      bodyType: active.defaultBodyType,
+                      mode: "spot",
+                    })
+                  }
+                >
+                  Book {active.label} <ArrowRight className="ml-1.5" size={15} />
+                </Button>
+                <Button asChild variant="outline-brand" className="font-semibold">
+                  <Link to={paths.logistics.corridors}>
+                    Explore 40 Corridors <ArrowRight className="ml-1.5" size={15} />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+
+            <div className="overflow-hidden rounded-xl border border-border bg-navy shadow-md lg:col-span-6">
+              <div className="relative aspect-[16/9] w-full overflow-hidden">
+                <img
+                  key={active.image}
+                  src={active.image}
+                  alt={active.imageAlt}
+                  width={1280}
+                  height={720}
+                  className="block h-full w-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/20 to-transparent"
+                />
+                <div className="absolute inset-x-0 bottom-0 p-4">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-white/90">
+                    Active Corridor · {active.sampleLane}
+                  </p>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 divide-y divide-white/10 border-t border-white/10 bg-navy sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                {GUARANTEES.map((g) => (
+                  <div key={g} className="flex items-center gap-2 px-3.5 py-2.5 text-[11px] font-medium text-white">
+                    <CheckCircle2 size={13} className="shrink-0 text-emerald-400" />
+                    <span>{g}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Inline Quick-Quote Bar */}
+          <form
+            onSubmit={handleQuickSubmit}
+            aria-label="Quick freight quote bar"
+            className="mt-7 rounded-xl border border-border bg-surface p-4"
+          >
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-12 md:items-end">
+              <div className="md:col-span-3">
+                <label
+                  htmlFor="quick-origin"
+                  className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-navy"
+                >
+                  Origin City / Port
+                </label>
+                <Input
+                  id="quick-origin"
+                  value={quickOrigin}
+                  onChange={(e) => setQuickOrigin(e.target.value)}
+                  placeholder={active.defaultOrigin}
+                  className="bg-white"
+                />
+              </div>
+              <div className="md:col-span-3">
+                <label
+                  htmlFor="quick-dest"
+                  className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-navy"
+                >
+                  Destination City / ICD
+                </label>
+                <Input
+                  id="quick-dest"
+                  value={quickDest}
+                  onChange={(e) => setQuickDest(e.target.value)}
+                  placeholder={active.defaultDestination}
+                  className="bg-white"
+                />
+              </div>
+              <div className="md:col-span-3">
+                <label
+                  htmlFor="quick-body"
+                  className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-navy"
+                >
+                  Truck / Container Type
+                </label>
+                <MonochromeSelect
+                  id="quick-body"
+                  value={quickBody}
+                  options={QUICK_BODY_OPTIONS}
+                  onChange={setQuickBody}
+                />
+              </div>
+              <div className="md:col-span-3">
+                <Button type="submit" variant="accent" className="h-10 w-full font-semibold">
+                  Get Truck &amp; Quote <ArrowRight className="ml-1.5" size={14} />
+                </Button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <p className="mb-6 text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           {operatingModel.flowLabel}
         </p>
 
@@ -53,7 +302,7 @@ export function HomeOperatingModelSection() {
                       <span className="font-heading text-xs font-bold tracking-[0.2em] text-accent">
                         {item.step}
                       </span>
-                      <div className="flex h-11 w-11 items-center justify-center border border-border bg-white text-primary">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-white text-primary">
                         <Icon size={22} />
                       </div>
                     </div>
@@ -74,23 +323,10 @@ export function HomeOperatingModelSection() {
           })}
         </ol>
 
-        <div className="mx-auto mb-10 max-w-3xl border border-border bg-white px-6 py-5 text-center">
+        <div className="mx-auto max-w-3xl rounded-xl border border-border bg-white px-6 py-5 text-center">
           <p className="mb-1 text-sm text-muted-foreground">{operatingModel.supporting}</p>
           <p className="text-sm font-medium text-navy">{operatingModel.tagline}</p>
         </div>
-
-        <CTAGroup className="justify-center">
-          <HeroEmailButton
-            label={homeQuoteEmail.label}
-            subject={homeQuoteEmail.subject}
-            body={homeQuoteEmail.body}
-          />
-          <Button asChild variant="outline-brand">
-            <Link to={paths.logistics.hub}>
-              How we operate <ArrowRight className="ml-2" size={16} />
-            </Link>
-          </Button>
-        </CTAGroup>
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import SEO from "@/components/SEO";
 import {
   HomeFinalCtaSection,
@@ -8,6 +9,8 @@ import {
   HomeOperatingModelSection,
   HomePlatformSection,
 } from "@/components/home";
+import type { FreightQuotePrefill } from "@/components/home/HomeOperatingModelSection";
+import { FreightQuoteDrawer } from "@/components/marketing/FreightQuoteDesk";
 import { pageSeo } from "@/lib/page-seo";
 import { logisticsServiceSchema, organizationSchema, websiteSchema, localBusinessSchema } from "@/lib/schema";
 
@@ -23,7 +26,14 @@ import { logisticsServiceSchema, organizationSchema, websiteSchema, localBusines
  * 7. final-cta       ACT            Request Transportation
  */
 const Home = () => {
+  const [quoteDrawerOpen, setQuoteDrawerOpen] = useState(false);
+  const [quotePrefill, setQuotePrefill] = useState<FreightQuotePrefill>({});
   const schema = [organizationSchema, websiteSchema, localBusinessSchema, logisticsServiceSchema];
+
+  function openFreightQuote(prefill?: FreightQuotePrefill) {
+    setQuotePrefill(prefill ?? {});
+    setQuoteDrawerOpen(true);
+  }
 
   return (
     <div className="min-h-screen bg-background text-foreground font-sans">
@@ -34,13 +44,22 @@ const Home = () => {
         schema={schema}
       />
 
-      <HomeHeroSection />
-      <HomeOperatingModelSection />
+      <HomeHeroSection onOpenFreightQuote={() => openFreightQuote()} />
+      <HomeOperatingModelSection onOpenFreightQuote={openFreightQuote} />
       <HomePlatformSection />
       <HomeNetworkSection />
       <HomeIndustriesSection />
       <HomeInsightsSection />
-      <HomeFinalCtaSection />
+      <HomeFinalCtaSection onOpenFreightQuote={() => openFreightQuote()} />
+
+      <FreightQuoteDrawer
+        open={quoteDrawerOpen}
+        onClose={() => setQuoteDrawerOpen(false)}
+        defaultOrigin={quotePrefill.origin}
+        defaultDestination={quotePrefill.destination}
+        defaultBodyType={quotePrefill.bodyType}
+        defaultMode={quotePrefill.mode}
+      />
     </div>
   );
 };

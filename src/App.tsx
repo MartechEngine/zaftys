@@ -17,6 +17,7 @@ import Home from "./pages/Home";
 const About = lazy(() => import("./pages/About"));
 const Technology = lazy(() => import("./pages/Technology"));
 const Network = lazy(() => import("./pages/Network"));
+const DriverJobsPage = lazy(() => import("./pages/network/DriverJobsPage"));
 const Industries = lazy(() => import("./pages/Industries"));
 const IndustryDetail = lazy(() => import("./pages/IndustryDetail"));
 const Fleet = lazy(() => import("./pages/Fleet"));
@@ -52,7 +53,6 @@ const Terms = lazy(() => import("./pages/Terms"));
 const Cookies = lazy(() => import("./pages/Cookies"));
 const LegalNotice = lazy(() => import("./pages/LegalNotice"));
 const Login = lazy(() => import("./pages/Login"));
-const LoginActivate = lazy(() => import("./pages/LoginActivate"));
 const Pricing = lazy(() => import("./pages/Pricing"));
 const Documents = lazy(() => import("./pages/Documents"));
 const EximTms = lazy(() => import("./pages/EximTms"));
@@ -211,6 +211,8 @@ const AppShell = () => {
         {/* Network */}
         <Route path={paths.network.hub} element={<LazyPage><NetworkHub /></LazyPage>} />
         <Route path={paths.network.tranzfort} element={<LazyPage><Network /></LazyPage>} />
+        <Route path={paths.network.driverJobs} element={<LazyPage><DriverJobsPage /></LazyPage>} />
+        <Route path="/driver-jobs" element={<Navigate to={paths.network.driverJobs} replace />} />
         <Route path={paths.network.transporterNetwork} element={<LazyPage><TransporterNetwork /></LazyPage>} />
         <Route path={paths.network.truckCapacity} element={<LazyPage><TruckCapacity /></LazyPage>} />
 
@@ -368,7 +370,7 @@ const AppShell = () => {
         <Route path="/cookies" element={<LazyPage><Cookies /></LazyPage>} />
         <Route path="/legal-notice" element={<LazyPage><LegalNotice /></LazyPage>} />
         <Route path={paths.login} element={<LazyPage><Login /></LazyPage>} />
-        <Route path={paths.loginActivate} element={<LazyPage><LoginActivate /></LazyPage>} />
+        <Route path={paths.loginActivate} element={<Navigate to={paths.login} replace />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       </main>

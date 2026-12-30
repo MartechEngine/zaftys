@@ -8,7 +8,7 @@ Primary Commercial Freight Hubs: Mumbai (Bhiwandi, Taloja, JNPT / Nhava Sheva), 
 Contact: info@zaftys.com | +91-927-092-3581 | https://zaftys.com
 
 ## 1. ZAFTYS-TMS & ZAFTYS-OS (Live Transport Operating System)
-- **Scale & Security:** 150 UI screens, 322 fail-closed RBAC API routes (`unguarded_non_public=0`), 82 Postgres tables with `ENABLE + FORCE ROW LEVEL SECURITY`, 6 RBAC roles (`admin`, `dispatcher`, `fleet_manager`, `accounts`, `client`, `partner`), 6 region packs (`IN`, `US`, `UK`, `EU`, `GCC`, `Global`).
+- **Scale & Security:** Unified Domestic & EXIM operational workspaces, role-scoped RBAC APIs, PostgreSQL `ENABLE + FORCE ROW LEVEL SECURITY`, 6 RBAC roles (`admin`, `dispatcher`, `fleet_manager`, `accounts`, `client`, `partner`), 6 region packs (`IN`, `US`, `UK`, `EU`, `GCC`, `Global`).
 - **Truth Spine (DB-Level Immutability):** Auto-frozen SHA-256 rate snapshots on dispatch assignment (with revision history), immutable double-entry ledger (`BEFORE UPDATE/DELETE` Postgres triggers; reversal journals only), 5-rule dispatch pre-flight gate (vehicle docs, driver DL, trip margin, e-Way Bill, payload capacity).
 - **Yard, Hub & Reverse Logistics:** YMS dock scheduling, 80mm thermal QR gate-passes, 4-digit Guard PIN kiosk (`/gate`), GRN/WHR piece receiving, cross-dock, RTO reverse orders, returnable assets, 3-stop CVRP solver, 3D LIFO load planning.
 - **Financial & Tax Engine:** Indian GTA GST (`SAC 996511`, integer paise math, `rcm_5`, `fcm_5`, `fcm_12`, `fcm_18`, `exempt`, CGST+SGST vs IGST, GSTR-1 Table 4/8 CSV), Income Tax TDS (`§ 194C` 1%/2% PAN-inferred, `§ 194C(6)` nil-TDS <=10-truck declaration, `§ 206AA` 20% penalty), Trip P&L & Khata (10 ledger kinds, 5 payment modes, multi-currency FX), formula-safe Tally XML/CSV export & live Windows loopback bridge.
@@ -18,14 +18,14 @@ Contact: info@zaftys.com | +91-927-092-3581 | https://zaftys.com
 - **Desktop App:** Windows Desktop App (Tauri v2) verified live with external browser Google OAuth (`zaftys://auth-callback`) and local Tally loopback bridge.
 
 ## 2. NAN-C (Neural Agentic Network for Cargo)
-Proprietary 3-tier domain-native AI engine engineered for supply chain tool-calling, document parsing, and deterministic freight execution.
-- **Doctrine:** Deterministic Core First, Autonomous Intelligence Second ("No LLM Math").
-- **3-Tier Family:**
-  - `NAN-C Cloud` (Tier 1 Large): Hosted GPU / Secure API for heavy multimodal reasoning, macro anomaly analysis, handwritten/degraded doc escalation. Metered pay-per-I/O (Early Access / Custom) or BYOK.
-  - `NAN-C Core (On-Prem)` (Tier 2 Medium): Office PCs, laptops & air-gapped branch servers (4-32 GB RAM, zero-GPU option). Full local TMS copilot, batch doc parsing, 3-way freight audit, ERP/Tally export. Annual site/node license + onboarding + Continuous Constraint-Tuning SLA.
-  - `NAN-C Edge (Mobile)` (Tier 3 Small): Budget 4 GB+ Android smartphones (<1 GB RAM). Offline-first TranZfort prompts and sub-200ms local tool-calling. Free inside TranZfort (0% commission).
-- **Capabilities:** 46 operational AI tools (including EXIM D&D, sanctions screening, HS tariff lookup, watchdogs), 0-credit deterministic fast paths, 24-hour undo (`undo_last_action`), 5 built-in Copilot Playbooks (`DETENTION_CHARGE_DRAFT`, `LOSS_MAKING_BID_FLAG`, `TRANZFORT_OVERFLOW_SUGGEST`, `MORNING_COMPLIANCE_BRIEF`, `THREE_WAY_DISPUTE_DRAFT`), 5 supported AI providers (`Ollama`, `OpenRouter`, `OpenAI`, `Google Gemini`, `Hugging Face`) + BYOK Vision OCR, Null Escape Hatch on blurry OCR fields, 4-tier fail-safe governance (`Tier 0 Auto` to `Tier 3 Dual Control`), and a `<1s` database kill-switch.
-- **Enterprise Sales Wedge:** Schema-Validation PoV, prospects benchmark `NAN-C Core` locally against their own anonymized LRs, invoices, and API schemas to verify 100% JSON validity and zero outbound data egress.
+Proprietary 3-profile domain-native logistics AI engine built for local execution and data sovereignty.
+- **Doctrine:** Deterministic Core First (`NO_LLM_MATH`), Human Confirm Cards, 24-Hour Undo, `< 1s` DB Kill-Switch.
+- **3-Profile Family:**
+  - `NAN-C Edge` (Mobile Only): `4 GB+ RAM` Android smartphones inside TranZfort (offline-first EN/HI voice & trip prompts; 0% commission, $0 monthly fee).
+  - `NAN-C Core` (Workstation / LAN): `4-16 GB GPU` local office PCs or branch servers for data sovereignty, batch doc parsing, 3-way freight audit, and TallyPrime XML prep.
+  - `NAN-C Max` (Enterprise / Cloud): `24-32 GB GPU` on-prem servers or Managed Cloud for high-concurrency multimodal escalation and custom ERP schema tuning.
+- **Capabilities:** 4 role-based Co-Workers (`@ops`, `@finance`, `@cx`, `@tower`), deterministic TypeScript validators, Null Escape Hatch on blurry OCR fields, 4-tier fail-safe governance (`Tier 0 Auto` to `Tier 3 Dual Control`), BYOK ($0 markup across all tiers), and `< 1s` database kill-switch.
+- **Enterprise Sales Wedge:** Schema-Validation PoV: prospects benchmark `NAN-C Core` / `Max` locally against anonymized LRs, invoices, and API schemas with zero outbound cloud AI traffic on local inference turns.
 
 ## 3. TranZfort Marketplace & Free Driver Hiring
 - **Freight Marketplace:** Always-free Android app (`com.tranzfort.app`), 0.00% commission locked by Postgres `CHECK` constraint, 20 free loads/day (2-30 day validity), in-app chat with pinned load cards, Hindi/English TTS, and live 1-push Super Load overflow bridge from ZAFTYS-TMS.

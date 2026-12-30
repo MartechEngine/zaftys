@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -11,7 +11,9 @@ import {
   Globe2,
   Layers,
   Mail,
+  Pause,
   Plane,
+  Play,
   Ship,
   Train,
 } from "lucide-react";
@@ -61,8 +63,8 @@ const eximPillars = [
   },
   {
     icon: Cpu,
-    title: "Local NAN-C AI (4–32 GB RAM) + BYOK",
-    body: "Run unlimited free local NAN-C AI on 4–32 GB RAM hardware at $0 token burn on $0 Solo, or unlock 2,500–10,000 managed Cloud AI credits + Bring Your Own Key on Team & Enterprise.",
+    title: "Local NAN-C AI (Data Sovereignty) + BYOK",
+    body: "Run local NAN-C Core (4-16 GB GPU) or Max (24-32 GB GPU) at $0 per-token cloud API fees, or unlock 3,000 managed Cloud AI credits + Bring Your Own Key on Team ($179/mo) & Enterprise.",
   },
 ] as const;
 
@@ -74,7 +76,7 @@ const eximTiers = [
     badge: "Free Forever",
     points: [
       "1 user · 2 tracked vehicles · 15 EXIM shipments/mo",
-      "Unlimited local NAN-C AI (4–32 GB RAM, $0 token burn)",
+      "Local NAN-C AI (4-16 GB / 24-32 GB GPU, $0 per-token cloud API fees)",
       "3D Container Loading + Commercial Invoice & Packing List PDFs",
       "Full Domestic first-mile & last-mile road ops included",
     ],
@@ -88,7 +90,7 @@ const eximTiers = [
       "5 operational seats · 25 tracked vehicles · 400 Dom+EXIM shipments/mo",
       "2,500 managed Cloud AI credits/mo + Local NAN-C + BYOK ($0 markup)",
       "BYOC Carrier APIs (DCSA v3.0 Ocean & IATA ONE Record Air)",
-      "0% per-shipment commissions · 40 GB document storage",
+      "0% per-shipment commissions · 10 GB Team / 50 GB Ent cloud storage",
     ],
   },
   {
@@ -119,7 +121,7 @@ const eximFaqs = [
   {
     question: "What runs locally with NAN-C AI on $0 Solo EXIM?",
     answer:
-      "Local NAN-C AI runs on compatible 4–32 GB RAM PCs or phones at $0 token burn for daily shipment queries, document extraction, and drafting. Managed Cloud AI credits and BYOK unlock on Team ($179/mo) and Enterprise ($649/mo).",
+      "Local NAN-C AI runs on supported 4-16 GB GPU (Core) or 24-32 GB GPU (Max) hardware at $0 per-token cloud API fees so sensitive EXIM docs stay inside your boundary. Managed Cloud AI credits and BYOK unlock on Team ($179/mo) and Enterprise ($649/mo).",
   },
   {
     question: "How do global teams activate an EXIM TMS workspace?",
@@ -257,7 +259,31 @@ const eximSpecsRows = [
 const EximTms = () => {
   const availableGlobalTools = globalToolsCatalog.filter((t) => t.available);
   const [activeTabId, setActiveTabId] = useState<(typeof eximWorkspaceTabs)[number]["id"]>("overview");
-  const activeTab = eximWorkspaceTabs.find((t) => t.id === activeTabId) ?? eximWorkspaceTabs[0];
+  const [tabsPaused, setTabsPaused] = useState(false);
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const activeTabIdx = Math.max(0, eximWorkspaceTabs.findIndex((t) => t.id === activeTabId));
+  const activeTab = eximWorkspaceTabs[activeTabIdx] ?? eximWorkspaceTabs[0];
+
+  useEffect(() => {
+    if (tabsPaused) return;
+    if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      const next = eximWorkspaceTabs[(activeTabIdx + 1) % eximWorkspaceTabs.length];
+      setActiveTabId(next.id);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [activeTabIdx, tabsPaused]);
+
+  useEffect(() => {
+    const el = tabRefs.current[activeTabId];
+    const parent = el?.parentElement;
+    if (el && parent && parent.scrollWidth > parent.clientWidth) {
+      const targetLeft = el.offsetLeft - parent.clientWidth / 2 + el.clientWidth / 2;
+      parent.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+    }
+  }, [activeTabId]);
 
   return (
     <div className="min-h-screen bg-background font-sans">
@@ -279,33 +305,32 @@ const EximTms = () => {
       />
 
       <PageHero
-        badge="International EXIM AI TMS · Ocean, Air, Rail & Road"
-        title="Global EXIM AI TMS. $0 Solo Forever. Zero Per-Shipment Fees."
-        description="Run Ocean FCL/LCL, Air Freight, Rail Intermodal, and Domestic Road legs on one chat-first Parent Shipment graph with DCSA v3.0, IATA ONE Record, 3D container planning, and unlimited local NAN-C AI."
+        badge="Freight Forwarding & International EXIM Software · Ocean, Air, Rail & Road"
+        title="Freight Forwarding & EXIM Logistics Software. $0 Solo Forever."
+        description="Manage Ocean FCL/LCL, Air Freight, container demurrage alerts, Commercial Invoice & Packing List PDFs, 3D container loading, and DCSA v3.0 / IATA ONE Record carrier tracking on one unified EXIM TMS."
         imageSrc="/images/corridors/corridor-ports.webp"
         imageAlt="Global EXIM container port terminal with gantry cranes and freight trailers"
       >
         <CTAGroup className="justify-start sm:justify-start">
           <Button asChild size="lg" variant="accent" className="font-semibold">
             <a
-              href={mailtoCompany(
-                "Activate ZAFTYS International EXIM AI TMS ($0 Solo / $179 Team)",
-                "Hi ZAFTYS Team,\n\nPlease verify and activate my International EXIM AI TMS workspace.\n\nName:\nCompany:\nCountry:\nPlan (EXIM Solo $0 / EXIM Team $179 / Enterprise $649):\nPrimary modes (Ocean / Air / Rail / Road):\n",
-              )}
+              href={`${externalLinks.app}/request-access?plan=exim_solo`}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <Mail className="mr-2" size={18} /> Email to Activate EXIM TMS
+              Signup ($0 EXIM Solo) <ArrowRight className="ml-2" size={18} />
             </a>
           </Button>
           <WhatsAppButton
-            label="WhatsApp Onboarding"
+            label="WhatsApp Desk"
             message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
             placement="exim-tms-hero"
             intent="tms_exim_verify"
           />
           <Button asChild size="lg" variant="on-dark-outline">
-            <a href={externalLinks.app} target="_blank" rel="noopener noreferrer">
-              Sign in at app.zaftys.com <ExternalLink className="ml-2" size={16} />
-            </a>
+            <Link to={paths.login}>
+              Login <ExternalLink className="ml-2" size={16} />
+            </Link>
           </Button>
         </CTAGroup>
       </PageHero>
@@ -342,51 +367,64 @@ const EximTms = () => {
       {/* Multimodal EXIM Showcase + Interactive 7-Tab Workspace Explorer */}
       <section className="border-b border-border bg-surface py-12 md:py-16">
         <div className="container mx-auto container-padding max-w-6xl">
-          <div className="mb-10 grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-primary">
-                7-Screen EXIM Workspace in ZAFTYS TMS
-              </p>
-              <h2 className="mt-2 font-heading text-2xl font-bold text-navy md:text-3xl">
-                One Unified Workspace for Ocean, Air, Rail, Customs &amp; Trade Finance
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
-                Go beyond basic shipment tracking: run MBL/HBL consolidation, ISO 6346 container D&amp;D clocks, 6-corridor customs/CHA checklists, 8 trade PDFs, Incoterms 2020 landed cost, and RBI EDPMS/IDPMS + DGFT incentives inside one platform.
-              </p>
-            </div>
-            <IntelligenceProductShot
-              src="/images/exim/exim-overview.webp"
-              alt="ZAFTYS International EXIM & Customs overview showing Unified Job File, Free Trade Data Mirror, and Multi-Leg Spine"
-              caption="app.zaftys.com/exim · Unified EXIM Job File & Free Trade Mirror"
-            />
+          <div className="mx-auto mb-10 max-w-3xl text-center">
+            <p className="text-xs font-bold uppercase tracking-widest text-primary">
+              7-Screen EXIM Workspace in ZAFTYS TMS
+            </p>
+            <h2 className="mt-2 font-heading text-2xl font-bold text-navy md:text-3xl">
+              One Unified Workspace for Ocean, Air, Rail, Customs &amp; Trade Finance
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
+              Go beyond basic shipment tracking: run MBL/HBL consolidation, ISO 6346 container D&amp;D clocks, 6-corridor customs/CHA checklists, 8 trade PDFs, Incoterms 2020 landed cost, and RBI EDPMS/IDPMS + DGFT incentives inside one platform.
+            </p>
           </div>
 
           {/* Interactive 7-Tab Module Explorer (matches EXIM_NAV in ZAFTYS TMS) */}
-          <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
-            <div
-              role="tablist"
-              aria-label="EXIM workspace modules"
-              className="flex gap-1 overflow-x-auto border-b border-border bg-slate-50 p-2"
-            >
-              {eximWorkspaceTabs.map((tab) => {
-                const selected = tab.id === activeTab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    onClick={() => setActiveTabId(tab.id)}
-                    className={
-                      selected
-                        ? "shrink-0 rounded-lg bg-navy px-3.5 py-2 text-xs font-semibold text-white shadow-sm"
-                        : "shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold text-navy/75 transition-colors hover:bg-white hover:text-navy"
-                    }
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
+          <div
+            className="overflow-hidden rounded-2xl border border-border bg-white shadow-sm"
+            onMouseEnter={() => setTabsPaused(true)}
+          >
+            <div className="flex items-center justify-between gap-2 border-b border-border bg-slate-50 px-2 py-2">
+              <div
+                role="tablist"
+                aria-label="EXIM workspace modules"
+                className="flex flex-1 gap-1 overflow-x-auto"
+              >
+                {eximWorkspaceTabs.map((tab) => {
+                  const selected = tab.id === activeTab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      ref={(el) => {
+                        tabRefs.current[tab.id] = el;
+                      }}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      onClick={() => {
+                        setTabsPaused(true);
+                        setActiveTabId(tab.id);
+                      }}
+                      className={
+                        selected
+                          ? "shrink-0 rounded-lg bg-accent px-3.5 py-2 text-xs font-semibold text-white shadow-sm"
+                          : "shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold text-navy/75 transition-colors hover:bg-white hover:text-navy"
+                      }
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <button
+                type="button"
+                onClick={() => setTabsPaused((p) => !p)}
+                aria-label={tabsPaused ? "Resume EXIM tab rotation" : "Pause EXIM tab rotation"}
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border bg-white px-2.5 py-2 text-[11px] font-semibold text-navy/80 hover:border-navy/30 hover:text-navy"
+              >
+                {tabsPaused ? <Play size={11} /> : <Pause size={11} />}
+                <span className="hidden sm:inline">{tabsPaused ? "Resume" : "Auto"}</span>
+              </button>
             </div>
             <div className="grid gap-6 p-6 md:grid-cols-[1.2fr_0.8fr] md:p-8">
               <div>

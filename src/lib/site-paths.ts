@@ -14,6 +14,7 @@ export const paths = {
   network: {
     hub: "/network",
     tranzfort: "/network/tranzfort",
+    driverJobs: "/network/driver-jobs",
     transporterNetwork: "/network/transporter-network",
     truckCapacity: "/network/truck-capacity",
   },

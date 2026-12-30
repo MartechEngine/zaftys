@@ -38,7 +38,7 @@ export const dcsaByocKpis: readonly BlogKpi[] = [
     value: "BYOC + BYOK",
     label: "Zero carrier markup",
     detail:
-      "Connect your own carrier credentials directly with 0% per-shipment visibility surcharges plus optional local NAN-C AI on 4-32 GB RAM.",
+      "Connect your own carrier credentials directly with 0% per-shipment visibility surcharges plus optional local NAN-C AI on 4-16 GB / 24-32 GB GPU.",
   },
 ] as const;
 

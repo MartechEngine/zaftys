@@ -38,7 +38,7 @@ export const startBrokerageKpis: readonly BlogKpi[] = [
     value: "Rs 0 software",
     label: "Launch stack floor",
     detail:
-      "0% commission TranZfort sourcing (20 free loads/day) + ZAFTYS $0 Forever Solo TMS with offline NAN-C AI running locally on 4-32 GB RAM.",
+      "0% commission TranZfort sourcing (20 free loads/day) + ZAFTYS $0 Forever Solo TMS with offline NAN-C AI running locally on 4-16 GB / 24-32 GB GPU.",
   },
 ] as const;
 
@@ -47,7 +47,7 @@ export const startBrokerageTakeaways = [
   "A Rs 4,000 gross spread shrinks to Rs 1,781 net per trip at 50 Principal trips/month after Rs 500 leakage, Rs 1,000 desk opex, and Rs 719 working-capital interest.",
   "Credit days dominate survival: cutting party credit from 45 days to 15 days frees Rs 25.00L in cash and adds Rs 25,000/month (Rs 3.00L/year) directly to profit.",
   "FY 2026-27 compliance: collect signed <=10-goods-carriages nil-TDS declarations + PAN under Income-tax Act, 2025 Section 393 before paying Day-0 advances.",
-  "Launch lean with zero SaaS burn: pair 0% commission TranZfort overflow sourcing with ZAFTYS free no-login PDF tools and $0 Forever Solo TMS (4-32 GB RAM offline AI).",
+  "Launch lean with zero SaaS burn: pair 0% commission TranZfort overflow sourcing with ZAFTYS free no-login PDF tools and $0 Forever Solo TMS (4-16 GB / 24-32 GB GPU offline AI).",
 ] as const;
 
 export const startBrokerageReferences = [

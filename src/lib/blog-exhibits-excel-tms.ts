@@ -32,7 +32,7 @@ export const excelTmsKpis: readonly BlogKpi[] = [
     value: "$0 / yr software",
     label: "Solo TMS + offline AI",
     detail:
-      "ZAFTYS $0 Forever Solo TMS + unlimited offline NAN-C AI on 4-32 GB RAM laptops ($0 API tokens). Flat $79 Dom / $179 EXIM Team upgrades.",
+      "ZAFTYS $0 Forever Solo TMS + unlimited offline NAN-C AI on 4-16 GB / 24-32 GB GPU laptops ($0 per-token cloud API fees locally). Flat $79 Dom / $179 EXIM Team upgrades.",
   },
   {
     value: "Keep Tally",
@@ -47,7 +47,7 @@ export const excelTmsTakeaways = [
   "Below 20 trips/month, stay lean with Excel and free browser PDF tools on zaftys.com - do not over-tool early.",
   "Past 50 trips/month (550 rows + 300 PDFs/mo), spreadsheet version conflicts and buried WhatsApp photos create silent cash leaks.",
   "Never migrate 3 years of messy history on Day 1: import only Party Master, Truck-Owner Master, active in-transit trips, and unpaid open balances.",
-  "Test risk-free over one weekend using ZAFTYS $0 Forever Solo TMS + offline NAN-C AI (4-32 GB RAM, $0 token burn), keeping Excel read-only for 14 days.",
+  "Test risk-free over one weekend using ZAFTYS $0 Forever Solo TMS + offline NAN-C AI (4-16 GB / 24-32 GB GPU, $0 per-token cloud API fees locally), keeping Excel read-only for 14 days.",
 ] as const;
 
 export const excelTmsReferences = [
@@ -118,7 +118,7 @@ export const excelTmsExhibits: Record<string, readonly BlogExhibit[]> = {
         },
         {
           src: "/images/blog/excel-tms-savings-card.png",
-          alt: "Stat card showing Rs 52,500 clerk hours saved per year by moving from 41.7 hrs/mo manual Excel to 12.5 hrs/mo on ZAFTYS $0 Solo TMS with offline NAN-C AI on 4-32 GB RAM",
+          alt: "Stat card showing Rs 52,500 clerk hours saved per year by moving from 41.7 hrs/mo manual Excel to 12.5 hrs/mo on ZAFTYS $0 Solo TMS with offline NAN-C AI on 4-16 GB / 24-32 GB GPU",
           caption: "Stat card: Rs 52,500/yr recovered at $0 software fee",
         },
       ],
@@ -148,7 +148,7 @@ export const excelTmsExhibits: Record<string, readonly BlogExhibit[]> = {
         ["People editing trip data", "1 person", "1 founder (+1 viewer)", "2-5+ seats (ops, accounts, gate)"],
         ["Open unpaid balances", "Under 20 open rows", "20-120 open rows", "100+ across branches"],
         ["Time finding old POD", "Under 30 seconds", "5-15 min in gallery", "Hours across phones"],
-        ["AI / OCR privacy need", "Minimal", "Local NAN-C AI (4-32 GB)", "Local + Cloud AI + BYOK/BYOC"],
+        ["AI / OCR privacy need", "Minimal", "Local NAN-C AI (4-16 GB / 24-32 GB GPU)", "Local + Cloud AI + BYOK/BYOC"],
       ],
     },
   ],
@@ -218,7 +218,7 @@ OWNER_AP,"OWN-001","THC-2026-0744","2026-12-05","2026-12-22",53500,42800,10700,0
         ["12", "Sample THC & advance voucher verified", "Desk Testing", "___ / 5"],
         ["13", "e-Way Bill Part B cross-check tested", "Desk Testing", "___ / 5"],
         ["14", "Offline NAN-C AI tested on 1 indent + 1 Bilty photo", "Desk Testing", "___ / 5"],
-        ["15", "TranZfort app linked to same verified Supplier login", "Desk Testing", "___ / 5"],
+        ["15", "One-Push Overflow from ZAFTYS TMS to 0%-commission TranZfort", "Desk Testing", "___ / 5"],
         ["16", "Clerk stopped editing old daily Excel after Monday", "Go-Live", "___ / 5"],
         ["17", "Same-day photo POD upload rule active", "Go-Live", "___ / 5"],
         ["18", "Day-14 AR/AP matched cleanly against Tally", "Go-Live", "___ / 5"],

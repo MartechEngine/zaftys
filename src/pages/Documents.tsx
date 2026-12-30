@@ -68,7 +68,7 @@ const capabilities = [
   {
     icon: ScanText,
     title: "NAN-C Bilty & POD OCR",
-    body: "Extract consignor, weight, freight, BL, and POD remarks from phone photos using unlimited free local NAN-C (4–32 GB RAM) on $0 Solo, plus Managed Cloud AI & BYOK on Team ($79/$179/mo).",
+    body: "Extract consignor, weight, freight, BL, and POD remarks from phone photos using local NAN-C (4-16 GB / 24-32 GB GPU) for data sovereignty, plus Managed Cloud AI & BYOK on Team ($79/$179/mo).",
   },
   {
     icon: Monitor,
@@ -160,13 +160,11 @@ export default function Documents() {
               Try Free LR / Bilty Maker <ArrowRight size={16} className="ml-2" />
             </Link>
           </Button>
-          <WhatsAppButton
-            label="WhatsApp to Verify Print Studio"
-            message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
-            placement="documents-hero"
-            intent="tms_free_verify"
-            className="font-semibold"
-          />
+          <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
+            <a href={`${externalLinks.app}/request-access`} target="_blank" rel="noopener noreferrer">
+              Signup ($0 Solo) <ArrowRight size={16} className="ml-2" />
+            </a>
+          </Button>
           <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
             <a
               href={externalLinks.tmsDesktopWin}
@@ -457,9 +455,9 @@ export default function Documents() {
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Button asChild variant="accent" size="lg" className="font-semibold">
-              <Link to={`${paths.contact}?intent=demo&topic=print-studio`}>
-                Book Print Studio Demo <ArrowRight size={16} className="ml-2" />
-              </Link>
+              <a href={`${externalLinks.app}/request-access`} target="_blank" rel="noopener noreferrer">
+                Signup ($0 Solo) <ArrowRight size={16} className="ml-2" />
+              </a>
             </Button>
             <Button asChild variant="on-dark-outline" size="lg" className="font-semibold">
               <Link to={paths.tools.lrBiltyGenerator}>

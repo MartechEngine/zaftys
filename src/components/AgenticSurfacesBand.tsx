@@ -29,20 +29,20 @@ const surfaceCards = [
     points: [
       "Direct A4, thermal & dot-matrix 3-copy LR / Bilty printing",
       "Keeps working during Transport Nagar Wi-Fi drops & syncs cleanly",
-      "Built-in Local Small-LLM NAN-C runs on 4–32 GB RAM phones & office hardware at $0 burn",
+      "Local NAN-C AI (4-16 GB GPU Core / 24-32 GB GPU Max) for data sovereignty at $0 per-token cloud API fees",
     ],
-    ctaLabel: "Request Desktop Installer",
-    ctaHref: `${paths.contact}?intent=demo&surface=desktop`,
-    external: false,
+    ctaLabel: "Download Windows (.exe)",
+    ctaHref: externalLinks.tmsDesktopWin,
+    external: true,
   },
   {
     icon: Smartphone,
-    badge: "0% Commission · Android App",
+    badge: "0% Commission · $0 Monthly Fee",
     title: "TranZfort Android Marketplace",
-    subtitle: "Live One-Push Overflow from ZAFTYS TMS",
+    subtitle: "Free for Suppliers, Truckers & Drivers",
     points: [
-      "0% commission: post up to 20 loads/day with 2–30 day validity at $0 forever",
-      "One-Push Overflow from ZAFTYS TMS + in-app chat with embedded load cards",
+      "0% commission and $0 monthly charges: post up to 20 loads/day free (2-30 day validity)",
+      "Free Driver Hiring (via ZAFTYS TMS live or TranZfort v2.2): no truck or RC needed",
       "Booking approvals, LR/POD photo proofs, and Hindi/English voice read-aloud (TTS)",
     ],
     ctaLabel: "Get TranZfort on Google Play",
@@ -71,7 +71,7 @@ export function AgenticSurfacesBand() {
           {surfaceCards.map((card) => (
             <Card
               key={card.title}
-              className="flex flex-col border border-border bg-white shadow-sm transition-all hover:border-navy/30 hover:shadow-md"
+              className="flex flex-col rounded-xl border border-border bg-white shadow-sm transition-all hover:border-navy/30 hover:shadow-md"
             >
               <CardHeader className="pb-3">
                 <div className="mb-3 flex items-center justify-between">

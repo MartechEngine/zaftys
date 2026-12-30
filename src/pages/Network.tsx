@@ -19,7 +19,7 @@ import SEO from "@/components/SEO";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { TranZfortAppCta } from "@/components/TranZfortAppCta";
 import { CTAGroup } from "@/components/CTAGroup";
-import { WHATSAPP_POST_LOAD_MESSAGE } from "@/lib/constants";
+import { externalLinks, WHATSAPP_POST_LOAD_MESSAGE } from "@/lib/constants";
 import { pageSeo } from "@/lib/page-seo";
 import heroNetwork from "@/assets/hero-network.webp";
 import { pageHeroAlts } from "@/lib/page-heroes";
@@ -209,14 +209,14 @@ const NetworkPage = () => {
 
       {/* Section 1: Hero */}
       <PageHero
-        badge="TranZfort by ZAFTYS · 0.00% Commission Marketplace & Driver Hiring"
-        title="0% Commission Truck Loads & Free Commercial Driver Hiring."
-        description="Post 20 commercial loads a day free (2–30 day validity), book direct return trips with zero broker cuts, and hire verified drivers from ZAFTYS TMS or the TranZfort Android app, 100% free for drivers, no truck required."
+        badge="TranZfort Free Truck Load Booking App · 0% Commission · $0 Monthly Charges"
+        title="0% Commission Truck Load App & Free Commercial Driver Hiring."
+        description="India's free truck load booking and return-load app: post 20 FTL loads/day free (2-30 day validity), book direct return loads with 0% broker commission and $0 monthly fees, or hire commercial truck drivers free."
         imageSrc={heroNetwork}
         imageAlt={pageHeroAlts.network}
       >
         <CTAGroup className="justify-start sm:justify-start">
-          <TranZfortAppCta placement="network-hero" variant="store" />
+          <TranZfortAppCta placement="network-hero" variant="accent" />
           <WhatsAppButton
             label="Post a Load"
             message={WHATSAPP_POST_LOAD_MESSAGE}
@@ -256,8 +256,16 @@ const NetworkPage = () => {
               How does free truck driver hiring work on TranZfort?
             </h2>
             <p className="mt-3 text-base leading-relaxed text-navy/85">
-              Commercial drivers in India sign up 100% free on TranZfort with no truck or RC verification required, create a 10-second Driver Card (city, experience, truck class, HMV status, and optional private Driving Licence photo), and apply in one tap. Verified suppliers and fleet owners post vacancies in under 45 seconds from ZAFTYS TMS (live today) or the TranZfort app (rolling out in v2.2), inspect DL expiry via 5-minute private signed links, call directly, and onboard hired drivers to their TMS fleet in one click.
+              Commercial drivers in India sign up 100% free on TranZfort with no truck or RC verification required, create a 10-second Driver Card (city, experience, truck class, HMV status, and optional private Driving Licence photo that only goes to the applied job owner), and apply in one tap. Verified suppliers and fleet owners post vacancies in under 45 seconds from ZAFTYS TMS (live today) or the TranZfort app (rolling out in v2.2), inspect DL expiry via 5-minute private signed links, call directly, and onboard hired drivers to their TMS fleet in one click.
             </p>
+            <div className="mt-4">
+              <Link
+                to={paths.network.driverJobs}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+              >
+                Explore Heavy Truck, Container &amp; Trailer Driver Jobs by Corridor <ArrowRight size={15} />
+              </Link>
+            </div>
           </div>
 
           <div className="mt-8 overflow-hidden rounded-2xl border border-emerald-600/25 bg-[#04110f] shadow-md">
@@ -339,8 +347,20 @@ const NetworkPage = () => {
               </div>
             ))}
           </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button asChild variant="accent" size="lg" className="font-semibold">
+              <a href={`${externalLinks.app}/request-access`} target="_blank" rel="noopener noreferrer">
+                Hire Drivers via TMS ($0 Solo) <ArrowRight className="ml-2" size={16} />
+              </a>
+            </Button>
+            <Button asChild variant="outline-brand" size="lg" className="font-semibold">
+              <a href={externalLinks.tranzfortPlayStore} target="_blank" rel="noopener noreferrer">
+                Find Driver Jobs on TranZfort (Play Store)
+              </a>
+            </Button>
+          </div>
           <p className="mt-4 text-xs text-muted-foreground">
-            Release status: Driver Hiring database and ZAFTYS TMS web desk (app.zaftys.com/network/jobs) are live today. In-app mobile hiring screens are staged for TranZfort Android v2.2.
+            0% commission and $0 monthly charges for Suppliers, Truckers, and Drivers. Driver Hiring database and ZAFTYS TMS web desk (app.zaftys.com/network/jobs) are live today. In-app mobile hiring screens are staged for TranZfort Android v2.2.
           </p>
         </div>
       </section>
@@ -369,7 +389,7 @@ const NetworkPage = () => {
             </div>
             <div className="grid grid-cols-2 gap-3">
               {[
-                { icon: Cpu, label: "< 1 GB RAM", sub: "Compact local footprint" },
+                { icon: Cpu, label: "4 GB+ RAM", sub: "Mobile-only NAN-C Edge" },
                 { icon: Mic, label: "EN / HI TTS", sub: "Highway voice read-aloud" },
                 { icon: FileCheck2, label: "LR / POD", sub: "In-app photo uploads" },
                 { icon: Shield, label: "$0 Forever", sub: "Zero token or app fees" },
@@ -522,7 +542,7 @@ const NetworkPage = () => {
             Download TranZfort free on Google Play, or manage Super Loads and driver hiring straight inside ZAFTYS TMS.
           </p>
           <CTAGroup className="mt-8">
-            <TranZfortAppCta placement="network-footer" variant="store" />
+            <TranZfortAppCta placement="network-footer" variant="accent" />
             <Button asChild size="lg" variant="on-dark-outline">
               <Link to={paths.pricing}>Explore ZAFTYS TMS ($0 Solo)</Link>
             </Button>

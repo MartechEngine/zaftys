@@ -31,16 +31,54 @@ if (strlen($pinDigits) >= 4 && strlen($pinDigits) <= 10) {
 }
 $message = zaftys_clip((string) ($input['message'] ?? ''), 5000);
 
-if ($name === '' || $email === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+$hasValidEmail = $email !== '' && (bool) filter_var($email, FILTER_VALIDATE_EMAIL);
+$hasPhone = strlen(preg_replace('/\D+/', '', $phone) ?? '') >= 7;
+
+if ($name === '' || $message === '' || (!$hasValidEmail && !$hasPhone)) {
     http_response_code(400);
     echo json_encode(['success' => false, 'error' => 'Invalid fields']);
     exit;
 }
 
-$to = (string) zaftys_secret('mail_contact', 'contact@zaftys.com');
+// Route inquiries by intent:
+// - Freight / RFQ leads -> bd@zaftys.com
+// - Workspace access requests / TMS onboarding -> info@zaftys.com
+$interestKey = strtolower(trim($interest));
+if (
+    $interestKey === 'quote' ||
+    strpos($interestKey, 'freight') !== false ||
+    strpos($interestKey, 'rfq') !== false ||
+    strpos($interestKey, 'lane') !== false ||
+    strpos($interestKey, 'contract') !== false ||
+    strpos($interestKey, 'spot') !== false
+) {
+    $to = (string) zaftys_secret('mail_bd', 'bd@zaftys.com');
+} elseif (
+    $interestKey === 'access_request' ||
+    $interestKey === 'request_access' ||
+    $interestKey === 'tms_access' ||
+    $interestKey === 'signup' ||
+    $interestKey === 'demo' ||
+    strpos($interestKey, 'access') !== false ||
+    strpos($interestKey, 'tms') !== false ||
+    strpos($interestKey, 'pov') !== false ||
+    strpos($interestKey, 'api') !== false
+) {
+    $to = (string) zaftys_secret('mail_info', 'info@zaftys.com');
+} else {
+    $to = (string) zaftys_secret('mail_contact', 'info@zaftys.com');
+}
+
 $subject = 'New Website Inquiry: ' . $interest;
-$body = "New message from the ZAFTYS contact form.\n\n";
-$body .= "Name: {$name}\nEmail: {$email}\nPhone: {$phone}\nInterest: {$interest}\n";
+$body = "New message from the ZAFTYS website.\n\n";
+$body .= "Name: {$name}\n";
+if ($hasValidEmail) {
+    $body .= "Email: {$email}\n";
+}
+if ($phone !== '') {
+    $body .= "Phone: {$phone}\n";
+}
+$body .= "Interest: {$interest}\n";
 if ($city !== '') {
     $body .= "City: {$city}\n";
 }
@@ -50,7 +88,9 @@ if ($pin !== '') {
 $body .= "\nMessage:\n{$message}\n";
 $body .= zaftys_email_client_meta();
 
-if (zaftys_smtp_send($to, $subject, $body, $email)) {
+$replyTo = $hasValidEmail ? $email : '';
+
+if (zaftys_smtp_send($to, $subject, $body, $replyTo)) {
     echo json_encode(['success' => true, 'message' => 'Message sent successfully']);
 } else {
     http_response_code(500);

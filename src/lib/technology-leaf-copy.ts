@@ -28,7 +28,7 @@ export const fleetManagementLeafCopy: IntelligenceLeafCopy = {
     h1: "Fleet records that survive the weighbridge and the audit.",
     lead: "Vehicle registry, drivers, documents, and maintenance inside the same TMS ZAFTYS dispatches on every day. Built so a truck is not stopped at the gate for expired paperwork.",
     imageAlt: "ZAFTYS TMS fleet and dispatch assignment screens",
-    primaryCtaLabel: "Book a TMS demo",
+    primaryCtaLabel: "Request TMS Access",
     secondaryCta: { label: "Open ZAFTYS TMS", path: paths.technology.tms },
   },
   mail: {
@@ -168,7 +168,7 @@ export const fleetManagementLeafCopy: IntelligenceLeafCopy = {
   finalCta: {
     h2: "Put fleet records where dispatch already works",
     lead: "Book a walkthrough of fleet management in ZAFTYS TMS, or start from the live platform page.",
-    primaryLabel: "Book a TMS demo",
+    primaryLabel: "Request TMS Access",
     secondary: { label: "Back to ZAFTYS TMS", path: paths.technology.tms },
   },
 };
@@ -192,7 +192,7 @@ export const trackingLeafCopy: IntelligenceLeafCopy = {
     h1: "Visibility after the truck leaves the origin.",
     lead: "Live map, shipment status, and digital ePOD on contracted trips. Shippers see the load without calling the control room for every update. Desk and customer share one trip record.",
     imageAlt: "ZAFTYS TMS live map and shipments tracking",
-    primaryCtaLabel: "Book a TMS demo",
+    primaryCtaLabel: "Request TMS Access",
     secondaryCta: { label: "Open ZAFTYS TMS", path: paths.technology.tms },
   },
   mail: {
@@ -332,171 +332,7 @@ export const trackingLeafCopy: IntelligenceLeafCopy = {
   finalCta: {
     h2: "Give the shipper a portal, not another WhatsApp group",
     lead: "Book a tracking walkthrough, or start from the ZAFTYS TMS platform page.",
-    primaryLabel: "Book a TMS demo",
-    secondary: { label: "Back to ZAFTYS TMS", path: paths.technology.tms },
-  },
-};
-
-export const logisticsApisLeafCopy: IntelligenceLeafCopy = {
-  id: "apis",
-  status: "Available",
-  seo: {
-    title: "Logistics APIs & Tally/ERP Integration | ZAFTYS",
-    description:
-      "Connect ZAFTYS TMS trip, fleet, and visibility data with Tally, ERP, and carrier APIs (DCSA v3.0 & IATA ONE Record) cleanly.",
-  },
-  canonical: paths.technology.apis,
-  breadcrumbs: [
-    homeCrumb,
-    tmsCrumb,
-    { name: "Logistics APIs", path: paths.technology.apis },
-  ],
-  hero: {
-    badge: "Logistics APIs · Available",
-    h1: "Connect transportation data to your systems.",
-    lead: "Integrate trip, fleet, and visibility data from ZAFTYS TMS with ERP, warehouse, and commercial workflows. We only discuss endpoints that are implemented. Scope is confirmed in enterprise onboarding.",
-    imageAlt: "ZAFTYS TMS network and integrations context",
-    primaryCtaLabel: "Discuss API onboarding",
-    secondaryCta: { label: "Open ZAFTYS TMS", path: paths.technology.tms },
-  },
-  mail: {
-    subject: "ZAFTYS TMS API integration inquiry",
-    body: "Hi ZAFTYS,\n\nI want to discuss logistics API integration with ZAFTYS TMS.\n\nCompany:\nRole:\nSystems to connect (ERP / WMS / other):\nUse cases:\n\n",
-  },
-  problem: {
-    eyebrow: "The integration problem",
-    h2: "ERP cannot invent a trip the TMS never held",
-    lead: "Finance and planning systems need clean movement data. Middleware promises fail when the operational record is incomplete or undocumented.",
-    items: [
-      {
-        title: "Generic API brochures",
-        body: "Endpoint lists that do not match what the dispatch desk actually writes on a live trip.",
-      },
-      {
-        title: "Manual rekey into ERP",
-        body: "Billing and status copied by hand because trip truth never left the TMS.",
-      },
-      {
-        title: "Unscoped onboarding",
-        body: "Integration projects that start without stating which modules and events are live.",
-      },
-    ],
-  },
-  capabilities: {
-    eyebrow: "What you get",
-    h2: "APIs around real dispatch workflows",
-    lead: "Built for shippers and operators already on ZAFTYS TMS, not a standalone middleware brand.",
-    items: [
-      {
-        title: "Trip data for downstream systems",
-        body: "322 RBAC-guarded API endpoints and HMAC-signed webhooks connecting trips, fleets, and documents to your ERP/WMS.",
-      },
-      {
-        title: "Tally & ERP loopback sync",
-        body: "Export clean GST, GSTR-2B, TDS 194C/393, and double-entry ledger batches straight into Tally Prime, Zoho Books, Odoo, SAP B1, and NetSuite.",
-      },
-      {
-        title: "Status events where supported",
-        body: "Event-driven updates for dispatch and delivery milestones that exist in the product today.",
-      },
-      {
-        title: "Fleet and document context",
-        body: "Connect registry and compliance fields when the onboarding scope includes fleet modules.",
-      },
-      {
-        title: "Enterprise onboarding",
-        body: "Structured planning for which systems, corridors, and users come online first.",
-      },
-      {
-        title: "Honest endpoint boundaries",
-        body: "We do not advertise APIs that are not implemented. Scope is written before build work starts.",
-      },
-      {
-        title: "Same internal platform",
-        body: "Integrations sit on the stack ZAFTYS uses for its own contracted trips.",
-      },
-    ],
-  },
-  visual: {
-    eyebrow: "Product",
-    h2: "Operational data from the TMS spine",
-    lead: "APIs only matter when Command Center, Shipments, and close-out already hold the trip.",
-    primary: {
-      src: "/images/tms/2026-fleet-hub.webp",
-      alt: "ZAFTYS TMS network view for capacity and partner context",
-      caption: "Network · capacity and partner context",
-    },
-    secondary: {
-      src: "/images/tms/2026-shipments-lifecycle.webp",
-      alt: "ZAFTYS TMS Shipments screen as source for trip data integrations",
-      caption: "Shipments · trip records for downstream systems",
-    },
-  },
-  whoFor: {
-    eyebrow: "Who it is for",
-    h2: "IT and ops leads connecting commercial systems",
-    items: [
-      {
-        title: "IT and integration leads",
-        body: "Need scoped endpoints and onboarding, not a PDF of aspirational APIs.",
-      },
-      {
-        title: "Shipper technology teams",
-        body: "Want trip and ePOD data into ERP or planning tools after TMS is live.",
-      },
-      {
-        title: "Fleet operator systems owners",
-        body: "Connecting dispatch truth to billing and internal reporting stacks.",
-      },
-    ],
-  },
-  dataNotes: {
-    eyebrow: "How we onboard",
-    h2: "Scope first. Then endpoints.",
-    lead: "API work starts with which trip events and systems matter. We do not start from a generic swagger dump.",
-    points: [
-      "Discuss specific endpoints during enterprise onboarding",
-      "Built around dispatch workflows, not generic middleware",
-      "Availability varies by module and customer program",
-      "TMS login and desk process come before integration theatre",
-    ],
-    cta: { label: "Open ZAFTYS TMS", path: paths.technology.tms },
-  },
-  honesty: {
-    eyebrow: "Availability",
-    h2: "Available under scoped enterprise onboarding",
-    body: "Logistics APIs are offered where implemented for your program. This page does not publish a fake universal endpoint catalog. Ask for the live scope before you plan an ERP project.",
-  },
-  related: {
-    eyebrow: "Related",
-    h2: "Continue in the Platform",
-    links: [
-      {
-        name: "ZAFTYS TMS",
-        path: paths.technology.tms,
-        blurb: "Full platform landing",
-      },
-      {
-        name: "Tracking and visibility",
-        path: paths.technology.tracking,
-        blurb: "Live map and ePOD",
-      },
-      {
-        name: "Fleet management",
-        path: paths.technology.fleetManagement,
-        blurb: "Vehicles and documents",
-      },
-      {
-        name: "ZAFTYS Analytics",
-        path: paths.intelligence.analytics,
-        blurb: "KPIs on the same trip spine",
-      },
-    ],
-  },
-  finalCta: {
-    h2: "Scope the integration against trips you actually run",
-    lead: "Tell us which systems must receive trip and ePOD data. We will confirm what is live before anyone writes middleware.",
-    primaryLabel: "Discuss API onboarding",
+    primaryLabel: "Request TMS Access",
     secondary: { label: "Back to ZAFTYS TMS", path: paths.technology.tms },
   },
 };

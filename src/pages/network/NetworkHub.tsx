@@ -71,7 +71,7 @@ const NetworkHub = () => (
           {c.intro.pillars.map((pillar, i) => (
             <article
               key={pillar.title}
-              className="flex flex-col border border-border bg-surface p-6 md:min-h-[200px]"
+              className="flex flex-col rounded-xl border border-border bg-surface p-6 md:min-h-[200px]"
             >
               <p className="mb-4 font-heading text-xs font-bold tracking-[0.2em] text-accent">
                 {String(i + 1).padStart(2, "0")}
@@ -176,7 +176,7 @@ const NetworkHub = () => (
         </div>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {c.honesty.items.map((item, i) => (
-            <article key={item.title} className="border border-white/15 bg-white/[0.04] p-6">
+            <article key={item.title} className="rounded-xl border border-white/15 bg-white/[0.04] p-6">
               <p className="mb-3 font-heading text-xs font-bold tracking-[0.18em] text-accent">
                 {String(i + 1).padStart(2, "0")}
               </p>
@@ -200,7 +200,7 @@ const NetworkHub = () => (
         </div>
         <div className="grid gap-4 md:grid-cols-3">
           {c.buyers.items.map((item, i) => (
-            <article key={item.title} className="border border-border bg-surface p-6">
+            <article key={item.title} className="rounded-xl border border-border bg-surface p-6">
               <p className="mb-3 font-heading text-xs font-bold tracking-[0.18em] text-accent">
                 {String(i + 1).padStart(2, "0")}
               </p>
@@ -227,7 +227,7 @@ const NetworkHub = () => (
             <Link
               key={link.path}
               to={link.path}
-              className="group border border-border bg-white p-5 transition hover:border-primary/40"
+              className="group rounded-xl border border-border bg-white p-5 transition hover:border-primary/40"
             >
               <h3 className="font-heading text-base font-bold text-navy group-hover:text-primary">
                 {link.name}

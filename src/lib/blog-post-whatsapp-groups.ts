@@ -46,7 +46,7 @@ export const waGroupsFaqs: readonly BlogFaq[] = [
   {
     question: "Can I use my free load-app account on a laptop for my office team?",
     answer:
-      "Yes. On the TranZfort / ZAFTYS stack, the same verified Supplier login opens app.zaftys.com on the web ($0 Forever Solo TMS with dual-ledger party and truck-owner accounting, free LR/Bilty PDF printing, and offline NAN-C AI on 4-32 GB RAM).",
+      "Yes. TranZfort pairs natively with ZAFTYS TMS (app.zaftys.com/request-access, $0 Forever Solo TMS with dual-ledger party and truck-owner accounting, free LR/Bilty PDF printing, 1-click TranZfort overflow, and offline NAN-C AI on 4-16 GB / 24-32 GB GPU).",
   },
   {
     question: "Should I delete my existing WhatsApp transport groups once I switch to a load app?",
@@ -213,7 +213,7 @@ export const waGroupsSections: readonly BlogSection[] = [
     paragraphs: [
       "You do not need to force a veteran driver who relies on WhatsApp to master complex enterprise software overnight. Adopt a simple two-step habit that eliminates most group chaos immediately while preserving familiar chat speed after a load is matched.",
       "Step one moves discovery and rate checks onto [TranZfort](/network/tranzfort) (free Android app, 0% commission, up to 20 free loads/day, 2 to 30-day auto-expiry, Hindi and English UI with voice read-aloud - compare [TranZfort vs BlackBuck & Vahak](/compare/tranzfort-vs-blackbuck-vahak)). Post each load once, close it in one tap when fixed, and negotiate privately inside direct 1-to-1 chat with an embedded load card. Ideal for [return-load truckers](/use-cases/return-load-truckers) and [brokerage overflow networks](/use-cases/brokerage-overflow-network).",
-      "Step two keeps WhatsApp optional strictly after confirmation - for quick gate pin-locations or trusted check-ins - while uploading loading photos, seal/tarpaulin shots, LR copies, and stamped PODs onto the TranZfort trip timeline. When you grow past 20 loads/month or add clerks, the same verified Supplier login opens [ZAFTYS TMS](/zaftys-tms) (app.zaftys.com, $0 Forever Solo TMS - see [pricing](/pricing)) with dual-ledger accounting, the free [LR / Bilty PDF Maker](/free-tools/lr-bilty-generator), [32ft Load Calculator](/free-tools/32ft-container-load-calculator), [Axle & GVW Calculator](/free-tools/axle-load-gvw-calculator), [Trip Profit Calculator](/free-tools/trip-profit-calculator), and offline [NAN-C AI](/nan-c) on 4-32 GB RAM at $0 API burn.",
+      "Step two keeps WhatsApp optional strictly after confirmation - for quick gate pin-locations or trusted check-ins - while uploading loading photos, seal/tarpaulin shots, LR copies, and stamped PODs onto the TranZfort trip timeline. When you grow past 20 loads/month or add clerks, activate [ZAFTYS TMS](/zaftys-tms) (app.zaftys.com/request-access, $0 Forever Solo TMS - see [pricing](/pricing)) with dual-ledger accounting, 1-click TranZfort overflow, the free [LR / Bilty PDF Maker](/free-tools/lr-bilty-generator), [32ft Load Calculator](/free-tools/32ft-container-load-calculator), [Axle & GVW Calculator](/free-tools/axle-load-gvw-calculator), [Trip Profit Calculator](/free-tools/trip-profit-calculator), and offline [NAN-C AI](/nan-c) on 4-16 GB / 24-32 GB GPU at $0 per-token cloud API fees locally.",
     ],
     subsections: [
       {

@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight, CheckCircle2, Mail, Scale, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, KeyRound, Scale, ShieldCheck } from "lucide-react";
 import SEO from "@/components/SEO";
 import NotFound from "@/pages/NotFound";
 import { PageHero } from "@/components/PageHero";
@@ -7,9 +7,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CTAGroup } from "@/components/CTAGroup";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { compareByPath } from "@/lib/compare-data";
-import { mailtoCompany, WHATSAPP_TMS_FREE_VERIFY_MESSAGE } from "@/lib/constants";
+import { externalLinks } from "@/lib/constants";
 import { breadcrumbSchema, faqPageSchema } from "@/lib/schema";
 import { paths } from "@/lib/site-paths";
 
@@ -55,26 +54,18 @@ const ComparePage = () => {
         imageAlt="Modern container freight trucks on a multi-lane national expressway"
       >
         <CTAGroup className="justify-start sm:justify-start">
-          <WhatsAppButton
-            label="WhatsApp for $0 Solo TMS"
-            message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
-            placement={`compare_${data.slug}_wa`}
-            intent="tms_free_verify"
-          />
           <Button asChild size="lg" variant="accent">
+            <a href={`${externalLinks.app}/request-access`} target="_blank" rel="noopener noreferrer">
+              <KeyRound className="mr-2" size={17} /> Signup ($0 Solo)
+            </a>
+          </Button>
+          <Button asChild size="lg" variant="on-dark-outline">
             <Link to={paths.pricing}>
               Compare Pricing <ArrowRight className="ml-2" size={17} />
             </Link>
           </Button>
           <Button asChild size="lg" variant="on-dark-outline">
-            <a
-              href={mailtoCompany(
-                `TMS Comparison Inquiry (${data.slug})`,
-                `Hi ZAFTYS Team,\n\nI was reviewing ${data.h1} and want to compare ZAFTYS TMS for our operations.\n\nCompany:\nFleet size / Monthly trips:\nTrack (Domestic / International EXIM):\n`,
-              )}
-            >
-              <Mail className="mr-2" size={16} /> Email Desk
-            </a>
+            <Link to={paths.login}>Login</Link>
           </Button>
         </CTAGroup>
       </PageHero>
@@ -88,7 +79,7 @@ const ComparePage = () => {
                 <Scale size={15} /> Live Product Proof
               </div>
               <p className="text-sm leading-relaxed text-navy/85">
-                ZAFTYS pairs <strong>150 live TMS screens</strong>, <strong>322 fail-closed RBAC APIs</strong>, an immutable SHA-256 ledger, <strong>46 NAN-C AI tools</strong>, and <strong>0.00% DB-locked TranZfort loads &amp; free driver hiring</strong>.
+                ZAFTYS unifies <strong>Domestic &amp; EXIM TMS</strong>, rate-locked GST/TallyPrime ledgers, <strong>local sovereign NAN-C AI</strong>, and <strong>0.00% commission TranZfort loads &amp; free driver hiring</strong>.
               </p>
             </div>
             <div className="overflow-hidden rounded-lg border border-border bg-white">

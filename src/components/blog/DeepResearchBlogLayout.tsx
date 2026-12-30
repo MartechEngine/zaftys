@@ -10,9 +10,7 @@ import { BlogExhibitBlock, DeepResearchExhibitProvider } from "@/components/blog
 import { QuickAnswerCard } from "@/components/blog/QuickAnswerCard";
 import { BlogHubInterlinkBand } from "@/components/blog/BlogHubInterlinkBand";
 import {
-  MobileHorizontalAdCarousel,
-  SidebarAdStack,
-  SmartAdSlot,
+  BlogProductBannerRotator,
   StickyAdFirstRail,
 } from "@/components/ads/SmartAdSlot";
 import {
@@ -26,7 +24,7 @@ import {
   relatedPosts,
   sectionAnchor,
 } from "@/lib/blog-data";
-import { midArticleInsertAfterIndex, resolveAdContextForPost } from "@/lib/ad-slots-config";
+import { midArticleInsertAfterIndex } from "@/lib/ad-slots-config";
 import { cn } from "@/lib/utils";
 
 type DeepResearchBlogLayoutProps = {
@@ -364,8 +362,6 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
             <div className="grid min-w-0 gap-10 xl:grid-cols-[16rem_minmax(0,1fr)]">
               <aside className="hidden xl:block">
                 <StickyAdFirstRail>
-                  <SidebarAdStack context={resolveAdContextForPost(post)} />
-
                   <nav
                     aria-label="Chapters"
                     className="rounded-xl border border-navy/10 bg-white/90 p-4 shadow-sm backdrop-blur"
@@ -467,9 +463,7 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                   </aside>
                 ) : null}
 
-                <div className="hidden w-full xl:block">
-                  <SmartAdSlot slotId="post_answer" context={resolveAdContextForPost(post)} />
-                </div>
+                <BlogProductBannerRotator initialIndex={0} slotId="post_answer" />
 
                 <details className="mb-6 rounded-xl border border-navy/10 bg-white p-4 xl:hidden">
                   <summary className="cursor-pointer list-none text-xs font-heading font-bold uppercase tracking-widest text-[#0B7F8A]">
@@ -504,13 +498,8 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                         </h2>
                         <SectionBody section={section} post={post} />
                       </section>
-                      {sectionIndex === 0 ? (
-                        <MobileHorizontalAdCarousel context={resolveAdContextForPost(post)} className="mb-2 mt-6" />
-                      ) : null}
                       {midAfterIndex === sectionIndex ? (
-                        <div className="hidden w-full py-1 xl:block">
-                          <SmartAdSlot slotId="mid_card" context={resolveAdContextForPost(post)} />
-                        </div>
+                        <BlogProductBannerRotator initialIndex={1} slotId="mid_card" />
                       ) : null}
                     </div>
                   ))}

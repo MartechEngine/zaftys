@@ -12,8 +12,8 @@ type AgentChatMediaPairProps = {
  */
 export function AgentChatMediaPair({
   className,
-  heading = "Chat-first TMS on desktop and mobile",
-  subcopy = "Ask what needs attention, get exception lists, then approve actions: same agentic chat model across wide desk screens and vertical phone layouts.",
+  heading = "Agentic TMS on desktop and mobile",
+  subcopy = "Ask what needs attention, review exception lists, then approve actions with Confirm Cards across wide desk screens and vertical phone layouts.",
 }: AgentChatMediaPairProps) {
   return (
     <section className={cn("w-full", className)}>

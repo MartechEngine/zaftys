@@ -1,20 +1,22 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Download, Mail } from "lucide-react";
+import { ArrowRight, Download, KeyRound, MessageCircle, Smartphone, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CTAGroup } from "@/components/CTAGroup";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { TranZfortAppCta } from "@/components/TranZfortAppCta";
 import { homeCopy } from "@/lib/home-copy";
 import {
   externalLinks,
   homeTrustStrip,
+  whatsappUrl,
   WHATSAPP_TMS_FREE_VERIFY_MESSAGE,
-  mailtoCompany,
 } from "@/lib/constants";
 import { trackEvent } from "@/lib/analytics";
 import { paths } from "@/lib/site-paths";
 
-export function HomeHeroSection() {
+export function HomeHeroSection({
+  onOpenFreightQuote,
+}: {
+  onOpenFreightQuote?: () => void;
+}) {
   const { hero } = homeCopy;
 
   return (
@@ -22,7 +24,7 @@ export function HomeHeroSection() {
       <section
         id="hero"
         aria-label="Hero"
-        className="relative flex min-h-[min(480px,100svh)] items-center overflow-hidden pb-14 pt-28 sm:min-h-[640px] sm:pb-24 sm:pt-32 md:min-h-[700px]"
+        className="relative flex min-h-[min(480px,100svh)] items-center overflow-hidden pb-14 pt-28 sm:min-h-[620px] sm:pb-20 sm:pt-32 md:min-h-[660px]"
       >
         <div className="absolute inset-0">
           <picture>
@@ -42,14 +44,14 @@ export function HomeHeroSection() {
               decoding="async"
             />
           </picture>
-          <div className="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/80 to-navy/40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/84 to-navy/50" />
         </div>
         <div className="container relative z-10 mx-auto container-padding">
           <div className="max-w-4xl text-white">
             <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-accent-light">
               {hero.badge}
             </p>
-            <h1 className="mb-4 break-words font-heading text-3xl font-bold leading-tight sm:mb-6 sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl">
+            <h1 className="mb-4 break-words font-heading text-3xl font-bold leading-tight sm:mb-5 sm:text-4xl md:text-5xl lg:text-6xl xl:text-[4rem] xl:leading-[1.12]">
               {hero.h1.map((line, index) => (
                 <span key={line} className="block">
                   {line}
@@ -57,61 +59,77 @@ export function HomeHeroSection() {
                 </span>
               ))}
             </h1>
-            <p className="mb-4 max-w-2xl text-base font-light text-gray-200 sm:text-lg md:text-xl lg:text-2xl">
+            <p className="mb-4 max-w-2xl text-base font-light leading-relaxed text-gray-200 sm:text-lg md:text-xl">
               {hero.lead}
             </p>
-            <p className="mb-8 text-xs uppercase tracking-wider text-accent-light sm:mb-10">
+            <p className="mb-7 text-xs font-semibold uppercase tracking-wider text-accent-light sm:mb-8">
               {hero.tagline}
             </p>
             <div>
+              {/* 2 Primary Actions: Move Freight + Request TMS Access */}
               <CTAGroup className="justify-start sm:justify-start">
-                <WhatsAppButton
-                  label="WhatsApp for $0 AI TMS"
-                  message={WHATSAPP_TMS_FREE_VERIFY_MESSAGE}
-                  placement="home-hero-tms"
-                  intent="tms_free_verify"
-                />
-                <Button asChild size="lg" variant="accent" className="font-semibold">
-                  <a
-                    href={mailtoCompany(
-                      "Verify & Activate ZAFTYS AI TMS ($0 Solo / Team)",
-                      "Hi ZAFTYS Team,\n\nPlease verify and activate my ZAFTYS AI TMS account.\n\nName:\nCompany:\nTrack (Domestic TMS / International EXIM TMS):\nPlan (Solo $0 / Team / Enterprise):\n",
-                    )}
-                  >
-                    <Mail className="mr-2" size={18} /> Email to Activate
-                  </a>
+                <Button
+                  type="button"
+                  size="lg"
+                  variant="accent"
+                  className="font-semibold"
+                  onClick={() => onOpenFreightQuote?.()}
+                >
+                  <Truck className="mr-2" size={18} /> Book Freight
                 </Button>
-                <TranZfortAppCta
-                  label="Download TranZfort (Play Store)"
-                  placement="home-hero"
-                  variant="on-dark-outline"
-                  className="hidden sm:inline-flex"
-                  showArrow
-                />
                 <Button asChild size="lg" variant="on-dark-outline" className="font-semibold">
                   <a
-                    href={externalLinks.tmsDesktopWin}
-                    download
-                    onClick={() => trackEvent("cta_desktop_download", { placement: "home-hero", os: "windows" })}
+                    href={`${externalLinks.app}/request-access`}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
-                    <Download className="mr-2" size={18} /> Desktop (Win)
+                    <KeyRound className="mr-2" size={18} /> Request $0 TMS Access
                   </a>
                 </Button>
               </CTAGroup>
-              <p className="mt-3 hidden text-xs text-white/80 sm:block">
-                Signup available: contact ZAFTYS via Email or WhatsApp to verify and activate your account (verified TranZfort Suppliers sign in directly to app.zaftys.com).
-              </p>
-              <div className="mt-6 hidden flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-white/80 sm:flex">
+
+              {/* 2 App Downloads + WhatsApp Utility Strip */}
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-white/85">
+                <a
+                  href={externalLinks.tranzfortPlayStore}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent("tranzfort_download_click", { placement: "home-hero" })}
+                  className="inline-flex items-center gap-1.5 hover:text-accent-light transition-colors"
+                >
+                  <Smartphone size={14} /> TranZfort App (Google Play)
+                </a>
+                <span aria-hidden="true" className="text-white/30">·</span>
+                <a
+                  href={externalLinks.tmsDesktopWin}
+                  download
+                  onClick={() => trackEvent("cta_desktop_download", { placement: "home-hero", os: "windows" })}
+                  className="inline-flex items-center gap-1.5 hover:text-accent-light transition-colors"
+                >
+                  <Download size={14} /> Desktop App (Windows)
+                </a>
+                <span aria-hidden="true" className="text-white/30">·</span>
+                <a
+                  href={whatsappUrl(WHATSAPP_TMS_FREE_VERIFY_MESSAGE)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-accent-light transition-colors"
+                >
+                  <MessageCircle size={14} /> WhatsApp India Desk
+                </a>
+              </div>
+
+              <div className="mt-5 hidden flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-white/75 sm:flex">
                 <Link to={paths.pricing} className="inline-flex items-center gap-1 hover:text-cyan transition-colors">
-                  Domestic ($0 / $79) &amp; International EXIM ($0 / $179) Pricing <ArrowRight size={13} />
+                  Domestic ($0 / $79) &amp; EXIM ($0 / $179) Pricing <ArrowRight size={13} />
                 </Link>
                 <span aria-hidden="true" className="text-white/30">·</span>
                 <Link to={paths.nanC} className="inline-flex items-center gap-1 hover:text-cyan transition-colors">
-                  Unlimited Free Local NAN-C AI <ArrowRight size={13} />
+                  NAN-C Local Logistics AI <ArrowRight size={13} />
                 </Link>
                 <span aria-hidden="true" className="text-white/30">·</span>
                 <Link to={paths.freeTools} className="inline-flex items-center gap-1 hover:text-cyan transition-colors">
-                  Free Global EXIM &amp; India Tools <ArrowRight size={13} />
+                  24 Free Logistics Tools <ArrowRight size={13} />
                 </Link>
               </div>
             </div>
