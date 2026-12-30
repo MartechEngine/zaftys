@@ -151,7 +151,7 @@ export const rolesGuideSections: readonly BlogSection[] = [
     heading: "3PL vs 4PL - and why OWN vs NETWORK labeling matters",
     paragraphs: [
       "A 3PL executes physical operations (trucks, warehousing, dispatch, settlement), whereas a 4PL acts as a control-tower integrator orchestrating other 3PLs, customs brokers, and forwarders without operating physical assets itself.",
-      "At ZAFTYS ([3PL transportation](/logistics/3pl-transportation) and [dedicated fleet](/logistics/dedicated-fleet)), owned fleet (LCV through ODC), dedicated contract logistics, and verified partner / [TranZfort](/network/tranzfort) 0% open-network capacity are explicitly labeled and never blended. Pair transparent dispatches with [ZAFTYS TMS](/zaftys-tms), [EXIM AI TMS](/exim-tms), and offline [NAN-C AI](/nan-c) on 4-32 GB RAM.",
+      "At ZAFTYS ([3PL transportation](/logistics/3pl-transportation) and [dedicated fleet](/logistics/dedicated-fleet)), owned fleet (LCV through ODC), dedicated contract logistics, and verified partner / [TranZfort](/network/tranzfort) 0% open-network capacity are explicitly labeled and never blended. Pair transparent dispatches with [ZAFTYS TMS](/zaftys-tms), [EXIM AI TMS](/exim-tms), and offline [NAN-C AI](/nan-c) on 4-16 GB / 24-32 GB GPU.",
     ],
     subsections: [
       {

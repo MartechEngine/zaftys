@@ -37,7 +37,7 @@ export const startBrokerageFaqs: readonly BlogFaq[] = [
   {
     question: "How do small brokers avoid paying a second commission just to source trucks?",
     answer:
-      "Build a core phonebook of 15-20 direct attached owners on 1-2 home corridors, pay Day-0 advances cleanly via UTR, and source overflow or return loads at 0% commission on TranZfort (free, 20 loads/day, 2-30 day validity, Hindi/English voice + direct in-app chat). Run dual-ledger billing inside ZAFTYS $0 Forever Solo TMS with offline NAN-C AI on 4-32 GB RAM.",
+      "Build a core phonebook of 15-20 direct attached owners on 1-2 home corridors, pay Day-0 advances cleanly via UTR, and source overflow or return loads at 0% commission on TranZfort (free, 20 loads/day, 2-30 day validity, Hindi/English voice + direct in-app chat). Run dual-ledger billing inside ZAFTYS $0 Forever Solo TMS with offline NAN-C AI on 4-16 GB / 24-32 GB GPU.",
   },
   {
     question: "What if a corporate buyer refuses to pay past 45 days?",
@@ -102,7 +102,7 @@ export const startBrokerageSections: readonly BlogSection[] = [
   {
     heading: "Honest startup budget & lean desk overhead (zero trucks owned)",
     paragraphs: [
-      "A lean solo launch from a home or shared desk costs roughly Rs 9,500-12,500 one-time (entity, Form 1, printer, backup LR pads) using an existing 4-32 GB RAM laptop. Adding a physical industrial-belt office deposit, a used laptop/printer, and LLP/Pvt Ltd incorporation brings one-time setup to roughly Rs 83,500-1,04,500 (excluding trip working-capital float).",
+      "A lean solo launch from a home or shared desk costs roughly Rs 9,500-12,500 one-time (entity, Form 1, printer, backup LR pads) using an existing 4-16 GB / 24-32 GB GPU laptop. Adding a physical industrial-belt office deposit, a used laptop/printer, and LLP/Pvt Ltd incorporation brings one-time setup to roughly Rs 83,500-1,04,500 (excluding trip working-capital float).",
       "Baseline fixed monthly desk overhead used in our 50-trip workshop totals Rs 50,000/month: Rs 18,000 small office + Wi-Fi, Rs 18,000 traffic clerk, Rs 6,000 phone/travel/print, Rs 5,000 CA/GST/TDS retainer, Rs 3,000 misc bank/stationery, and Rs 0 software using [ZAFTYS TMS](/zaftys-tms) ($0 Forever Solo - see [pricing](/pricing)) + offline [NAN-C AI](/nan-c) + [TranZfort](/network/tranzfort) free load app (vs Rs 8,000-15,000/month on per-vehicle SaaS). Test your lane break-even with the [Trip Profit Calculator](/free-tools/trip-profit-calculator), [Freight Rate Calculator](/free-tools/freight-rate-calculator), [Diesel Escalation Calculator](/free-tools/diesel-escalation-calculator), and [Freight Factoring Calculator](/free-tools/freight-factoring-calculator).",
     ],
   },

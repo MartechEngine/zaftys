@@ -19,7 +19,7 @@ import SEO from "@/components/SEO";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { TranZfortAppCta } from "@/components/TranZfortAppCta";
 import { CTAGroup } from "@/components/CTAGroup";
-import { WHATSAPP_POST_LOAD_MESSAGE } from "@/lib/constants";
+import { externalLinks, WHATSAPP_POST_LOAD_MESSAGE } from "@/lib/constants";
 import { pageSeo } from "@/lib/page-seo";
 import heroNetwork from "@/assets/hero-network.webp";
 import { pageHeroAlts } from "@/lib/page-heroes";
@@ -339,8 +339,20 @@ const NetworkPage = () => {
               </div>
             ))}
           </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button asChild variant="accent" size="lg" className="font-semibold">
+              <a href={`${externalLinks.app}/request-access`} target="_blank" rel="noopener noreferrer">
+                Hire Drivers via TMS ($0 Solo) <ArrowRight className="ml-2" size={16} />
+              </a>
+            </Button>
+            <Button asChild variant="outline-brand" size="lg" className="font-semibold">
+              <a href={externalLinks.tranzfortPlayStore} target="_blank" rel="noopener noreferrer">
+                Find Driver Jobs on TranZfort (Play Store)
+              </a>
+            </Button>
+          </div>
           <p className="mt-4 text-xs text-muted-foreground">
-            Release status: Driver Hiring database and ZAFTYS TMS web desk (app.zaftys.com/network/jobs) are live today. In-app mobile hiring screens are staged for TranZfort Android v2.2.
+            0% commission and $0 monthly charges for Suppliers, Truckers, and Drivers. Driver Hiring database and ZAFTYS TMS web desk (app.zaftys.com/network/jobs) are live today. In-app mobile hiring screens are staged for TranZfort Android v2.2.
           </p>
         </div>
       </section>

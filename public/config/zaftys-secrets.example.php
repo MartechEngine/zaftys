@@ -16,6 +16,8 @@ return [
     'smtp_from_name' => 'ZAFTYS Website',
 
     'mail_contact' => 'contact@zaftys.com',
+    'mail_info' => 'info@zaftys.com',
+    'mail_bd' => 'bd@zaftys.com',
     'mail_subscribers' => 'subscribers@zaftys.com',
     'mail_partner' => 'partner@zaftys.com',
     'mail_careers' => 'careers@zaftys.com',

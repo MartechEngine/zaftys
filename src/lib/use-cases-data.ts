@@ -68,7 +68,7 @@ export const useCaseList: readonly UseCaseDef[] = [
     solutions: [
       "Start $0/mo forever for 1 user + unlimited local NAN-C AI, or scale to $79/mo Domestic Team (5 seats + Cloud AI + BYOK), zero per-trip commissions",
       "A4 & Thermal 3-copy LR/Bilty Print Studio + public shipment tracking links for shippers",
-      "Fleet compliance expiry alerts, maintenance work orders, and offline NAN-C POD OCR on 4–32 GB RAM phones",
+      "Fleet compliance expiry alerts, maintenance work orders, and offline NAN-C POD OCR on 4 GB+ RAM mobile phones (Edge) and 4-16 / 24-32 GB GPU (Core/Max)",
       "Live One-Push Overflow: push unallocated indents straight from ZAFTYS TMS to 0%-commission TranZfort",
     ],
     workflow: [
@@ -85,7 +85,7 @@ export const useCaseList: readonly UseCaseDef[] = [
       {
         stage: "3. Highway Transit",
         before: "Shipper calls 6 times a day asking where the truck is; signal drops break cloud apps.",
-        after: "Share 1 public tracking link; drivers & desk query offline-ready NAN-C at ₹0 token burn.",
+        after: "Share 1 public tracking link; drivers & desk query offline-ready NAN-C at ₹0 per-token cloud API fees locally.",
       },
       {
         stage: "4. POD & GST Billing",
@@ -453,7 +453,7 @@ export const useCaseList: readonly UseCaseDef[] = [
       "Strictly 0% commission forever, zero search fees, zero booking fees, zero forced memberships",
       "Direct shipper & verified supplier loads with route distance, weight, and rate pinned in chat cards",
       "Built for mid-range Android phones with Hindi & English voice read-aloud (TTS) and LR/POD photo upload",
-      "Scale cleanly into ZAFTYS TMS + offline NAN-C (4–32 GB RAM) whenever your fleet grows past 10 trucks",
+      "Scale cleanly into ZAFTYS TMS + offline NAN-C (4-16 GB / 24-32 GB GPU) whenever your fleet grows past 10 trucks",
     ],
     workflow: [
       {
@@ -519,7 +519,7 @@ export const stackComparisonRows = [
     profile: "SME Fleet / Broker Office (10–50 Trucks)",
     recommended: "ZAFTYS TMS + NAN-C + TranZfort",
     price: "$0 Solo · $79/mo Dom · $179/mo EXIM",
-    highlights: "Dispatch board, A4/Thermal Print Studio, live One-Push Overflow, offline NAN-C (4–32 GB RAM)",
+    highlights: "Dispatch board, A4/Thermal Print Studio, live One-Push Overflow, offline NAN-C (4-16 GB / 24-32 GB GPU)",
     ctaLabel: "See TMS Pricing",
     ctaTo: paths.pricing,
   },

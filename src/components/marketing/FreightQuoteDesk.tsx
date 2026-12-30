@@ -77,7 +77,7 @@ export function FreightQuoteDesk({
           name: "Freight Quote Request",
           email: isEmail ? contact.trim() : "",
           phone: !isEmail ? contact.trim() : "",
-          interest: "quote",
+          interest: "freight_rfq",
           city: origin.trim(),
           pin: "",
           website,

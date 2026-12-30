@@ -46,7 +46,7 @@ export const dcsaByocFaqs: readonly BlogFaq[] = [
   {
     question: "Do I need to pay enterprise SaaS pricing to get DCSA 3.0 and ONE Record tracking?",
     answer:
-      "No. ZAFTYS International EXIM AI TMS starts at $0 Forever Solo (or flat $179/mo Team - 5 seats, 0% per-shipment fees) with DCSA 3.0 & IATA ONE Record BYOC visibility, BYOK, and unlimited offline NAN-C AI on 4-32 GB RAM.",
+      "No. ZAFTYS International EXIM AI TMS starts at $0 Forever Solo (or flat $179/mo Team - 5 seats, 0% per-shipment fees) with DCSA 3.0 & IATA ONE Record BYOC visibility, BYOK, and unlimited offline NAN-C AI on 4-16 GB / 24-32 GB GPU.",
   },
 ] as const;
 
@@ -167,7 +167,7 @@ export const dcsaByocSections: readonly BlogSection[] = [
     heading: "Connecting ocean/air APIs to Indian customs, ports & inland trucks",
     paragraphs: [
       "Visibility generates real cash only when wired into action. When TRANSPORT ARRI (EST) shifts earlier, alert your CHA to queue an Advance Bill of Entry on ICEGATE pre-berth. When EQUIPMENT DISC (ACT) lands, start your demurrage clock (aligned with FMC 46 CFR Part 541 billing audit rules on US lanes and our [Demurrage vs Detention vs Per Diem guide](/blog/demurrage-vs-detention-vs-per-diem-free-time-dispute-guide)).",
-      "When EQUIPMENT GTOT (ACT) fires at [JNPT / Nhava Sheva](/logistics/corridors/jnpt-nhava-sheva-container) or [Mundra Port EXIM](/logistics/corridors/mundra-port-exim), dispatch inland container trailers immediately via [container transportation](/logistics/container-transportation) fleets or post at 0% commission on [TranZfort](/network/tranzfort). For regional feeder lines lacking APIs, drop PDF Arrival Notices straight into offline [NAN-C AI](/nan-c) (4-32 GB RAM, $0 token burn). Also pair with [Logistics APIs](/zaftys-tms/apis), [Commercial Invoice Generator](/free-tools/commercial-invoice-generator), and [Detention & Layover Calculator](/free-tools/detention-layover-calculator).",
+      "When EQUIPMENT GTOT (ACT) fires at [JNPT / Nhava Sheva](/logistics/corridors/jnpt-nhava-sheva-container) or [Mundra Port EXIM](/logistics/corridors/mundra-port-exim), dispatch inland container trailers immediately via [container transportation](/logistics/container-transportation) fleets or post at 0% commission on [TranZfort](/network/tranzfort). For regional feeder lines lacking APIs, drop PDF Arrival Notices straight into offline [NAN-C AI](/nan-c) (4-16 GB / 24-32 GB GPU, $0 per-token cloud API fees locally). Also pair with [Logistics APIs](/zaftys-tms/apis), [Commercial Invoice Generator](/free-tools/commercial-invoice-generator), and [Detention & Layover Calculator](/free-tools/detention-layover-calculator).",
     ],
     subsections: [
       {

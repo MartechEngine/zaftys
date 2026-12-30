@@ -234,7 +234,7 @@ export const waGroupsExhibits: Record<string, readonly BlogExhibit[]> = {
         ["Load freshness", "Stale forever (manual reposts)", "Phone-memory dependent", "2 to 30-day auto-expiry", "Live dispatch board & indents"],
         ["Daily posting quota", "Unlimited spam (low signal)", "Phone call capacity", "Up to 20 free loads/day", "Multi-seat unlimited dispatch"],
         ["Lane / body filtering", "None", "Human recall", "Exact lane, body & tonnage", "Full lane, SLA & contract match"],
-        ["Hindi + voice support", "Informal only", "Spoken calls", "Hindi + English + voice", "Offline NAN-C AI (4-32 GB RAM)"],
+        ["Hindi + voice support", "Informal only", "Spoken calls", "Hindi + English + voice", "Offline NAN-C AI (4-16 GB / 24-32 GB GPU)"],
         ["Audit trail & docs", "Buried in chat/gallery", "Paper diary / LR book", "Load card + LR/POD timeline", "Dual-ledger, GST/TDS, ePOD, BYOC"],
         ["Best used for", "Trusted 1-to-1 updates", "Credit / SLA-backed lanes", "Open FTL & return loads", "Full company desk & fleets"],
       ],

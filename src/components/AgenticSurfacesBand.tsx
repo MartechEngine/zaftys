@@ -37,12 +37,12 @@ const surfaceCards = [
   },
   {
     icon: Smartphone,
-    badge: "0% Commission · Android App",
+    badge: "0% Commission · $0 Monthly Fee",
     title: "TranZfort Android Marketplace",
-    subtitle: "Live One-Push Overflow from ZAFTYS TMS",
+    subtitle: "Free for Suppliers, Truckers & Drivers",
     points: [
-      "0% commission: post up to 20 loads/day with 2–30 day validity at $0 forever",
-      "One-Push Overflow from ZAFTYS TMS + in-app chat with embedded load cards",
+      "0% commission and $0 monthly charges: post up to 20 loads/day free (2-30 day validity)",
+      "Free Driver Hiring (via ZAFTYS TMS live or TranZfort v2.2) — no truck or RC needed",
       "Booking approvals, LR/POD photo proofs, and Hindi/English voice read-aloud (TTS)",
     ],
     ctaLabel: "Get TranZfort on Google Play",

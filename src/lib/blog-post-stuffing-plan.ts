@@ -160,7 +160,7 @@ export const stuffingPlanSections: readonly BlogSection[] = [
   {
     heading: "8-step stuffing process board & 20-point pre-seal audit matrix",
     paragraphs: [
-      "Standardize these pre-seal checks across every loading bay supervisor and score your dock quarterly. Run global bookings and DCSA 3.0 / ONE Record container tracking inside [ZAFTYS International EXIM AI TMS](/exim-tms) ($0 Solo or $179/mo Team - see [pricing](/pricing)) with offline [NAN-C AI](/nan-c) on 4-32 GB RAM, and post port-to-plant legs free on [TranZfort](/network/tranzfort).",
+      "Standardize these pre-seal checks across every loading bay supervisor and score your dock quarterly. Run global bookings and DCSA 3.0 / ONE Record container tracking inside [ZAFTYS International EXIM AI TMS](/exim-tms) ($0 Solo or $179/mo Team - see [pricing](/pricing)) with offline [NAN-C AI](/nan-c) on 4-16 GB / 24-32 GB GPU, and post port-to-plant legs free on [TranZfort](/network/tranzfort).",
     ],
     exhibits: ex("8-step stuffing process board & 20-point pre-seal audit matrix"),
   },
