@@ -21,6 +21,9 @@ export function sanitizeLrFilename(lrNumber: string, fromCity: string, toCity: s
 }
 
 export async function downloadLrAsPng(element: HTMLElement, filenameBase: string): Promise<void> {
+  if (typeof document !== "undefined" && "fonts" in document) {
+    await document.fonts.ready;
+  }
   const { toPng } = await import("html-to-image");
   const dataUrl = await toPng(element, {
     pixelRatio: 2.5,
@@ -36,6 +39,10 @@ export async function downloadLrAsPng(element: HTMLElement, filenameBase: string
 
 export async function downloadLrAsPdf(elements: HTMLElement[], filenameBase: string): Promise<void> {
   if (elements.length === 0) return;
+
+  if (typeof document !== "undefined" && "fonts" in document) {
+    await document.fonts.ready;
+  }
 
   const [{ toPng }, { jsPDF }] = await Promise.all([
     import("html-to-image"),

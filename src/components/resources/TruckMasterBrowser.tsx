@@ -110,6 +110,7 @@ export function TruckMasterBrowser({
           />
           <input
             type="search"
+            aria-label="Search Indian truck models, GVW, or wheel alias"
             className="hw-input h-10 w-full rounded-lg pl-9 pr-3 text-xs"
             placeholder="Search model, GVW, or alias (e.g. 5530, 4825, 14W, 32ft SXL, 55t)..."
             value={query}
@@ -120,6 +121,7 @@ export function TruckMasterBrowser({
           />
         </div>
         <select
+          aria-label="Filter by truck manufacturer"
           className="hw-input flex h-10 w-full rounded-lg px-3 text-xs font-medium"
           value={oem}
           onChange={(e) => {

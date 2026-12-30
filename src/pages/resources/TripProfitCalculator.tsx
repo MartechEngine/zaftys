@@ -23,11 +23,15 @@ type TripProfitState = {
   commissionVal: number;
   detentionCost: number;
   emiFixed: number;
+  loanEmi: number;
   tripsPerMonth: number;
   includeReturn: boolean;
   returnRevenue: number;
   returnDistanceKm: number;
   returnCommission: number;
+  returnDiesel: number;
+  returnToll: number;
+  returnBattaMisc: number;
 };
 
 const INITIAL_TRIP_PROFIT_STATE: TripProfitState = {
@@ -43,18 +47,22 @@ const INITIAL_TRIP_PROFIT_STATE: TripProfitState = {
   commMode: "inr",
   commissionVal: 3500,
   detentionCost: 1500,
-  emiFixed: 12500,
+  emiFixed: 5500,
+  loanEmi: 7000,
   tripsPerMonth: 6,
   includeReturn: false,
   returnRevenue: 42000,
   returnDistanceKm: 750,
   returnCommission: 2500,
+  returnDiesel: 20500,
+  returnToll: 3400,
+  returnBattaMisc: 3800,
 };
 
 export default function TripProfitCalculator() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [state, setState] = useToolStorage<TripProfitState>(
-    "zaftys_tool_trip_profit_v1",
+    "zaftys_tool_trip_profit_v2",
     INITIAL_TRIP_PROFIT_STATE,
   );
   const {
@@ -71,11 +79,15 @@ export default function TripProfitCalculator() {
     commissionVal,
     detentionCost,
     emiFixed,
+    loanEmi,
     tripsPerMonth,
     includeReturn,
     returnRevenue,
     returnDistanceKm,
     returnCommission,
+    returnDiesel,
+    returnToll,
+    returnBattaMisc,
   } = state;
   const setRevenue = (v: number) => setState((p) => ({ ...p, revenue: v }));
   const setDistanceKm = (v: number) => setState((p) => ({ ...p, distanceKm: v }));
@@ -90,13 +102,17 @@ export default function TripProfitCalculator() {
   const setCommissionVal = (v: number) => setState((p) => ({ ...p, commissionVal: v }));
   const setDetentionCost = (v: number) => setState((p) => ({ ...p, detentionCost: v }));
   const setEmiFixed = (v: number) => setState((p) => ({ ...p, emiFixed: v }));
+  const setLoanEmi = (v: number) => setState((p) => ({ ...p, loanEmi: v }));
   const setTripsPerMonth = (v: number) => setState((p) => ({ ...p, tripsPerMonth: v }));
   const setIncludeReturn = (v: boolean) => setState((p) => ({ ...p, includeReturn: v }));
   const setReturnRevenue = (v: number) => setState((p) => ({ ...p, returnRevenue: v }));
   const setReturnDistanceKm = (v: number) => setState((p) => ({ ...p, returnDistanceKm: v }));
   const setReturnCommission = (v: number) => setState((p) => ({ ...p, returnCommission: v }));
+  const setReturnDiesel = (v: number) => setState((p) => ({ ...p, returnDiesel: v }));
+  const setReturnToll = (v: number) => setState((p) => ({ ...p, returnToll: v }));
+  const setReturnBattaMisc = (v: number) => setState((p) => ({ ...p, returnBattaMisc: v }));
 
-  // Accept deep-link handoff from Freight Rate Calculator
+  // Accept deep-link handoff from Freight Rate Calculator and consume once
   useEffect(() => {
     const qRev = searchParams.get("revenue");
     const qDist = searchParams.get("distance");
@@ -104,48 +120,49 @@ export default function TripProfitCalculator() {
     const qToll = searchParams.get("toll");
     const qEmi = searchParams.get("emi");
     const qBatta = searchParams.get("batta") ?? searchParams.get("driverAndMisc");
+    const qOther = searchParams.get("other");
+    if (!qRev && !qDist && !qDiesel && !qToll && !qEmi && !qBatta && !qOther) return;
+
     setState((prev) => {
-      const next = { ...prev };
-      let changed = false;
+      const next = { ...prev, includeReturn: false };
       if (qRev !== null && !Number.isNaN(Number(qRev))) {
         next.revenue = Math.max(0, Number(qRev));
-        changed = true;
+        // Zero stale sample brokerage/detention when hydrating a clean Tool 05 benchmark
+        next.commissionVal = 0;
+        next.detentionCost = 0;
+        next.loadingMisc = 0;
+        next.loanEmi = 0;
       }
       if (qDist !== null && !Number.isNaN(Number(qDist))) {
         next.distanceKm = Math.max(1, Number(qDist));
-        changed = true;
       }
       if (qDiesel !== null && !Number.isNaN(Number(qDiesel))) {
         next.dieselMode = "direct";
         next.diesel = Math.max(0, Number(qDiesel));
-        changed = true;
       }
       if (qToll !== null && !Number.isNaN(Number(qToll))) {
         next.toll = Math.max(0, Number(qToll));
-        changed = true;
       }
       if (qEmi !== null && !Number.isNaN(Number(qEmi))) {
         next.emiFixed = Math.max(0, Number(qEmi));
-        changed = true;
       }
       if (qBatta !== null && qBatta !== "" && !Number.isNaN(Number(qBatta))) {
         next.batta = Math.max(0, Number(qBatta));
-        changed = true;
       }
-      return changed ? next : prev;
+      if (qOther !== null && qOther !== "" && !Number.isNaN(Number(qOther))) {
+        next.loadingMisc = Math.max(0, Number(qOther));
+      }
+      return next;
     });
-  }, [searchParams, setState]);
+    setSearchParams({}, { replace: true });
+  }, [searchParams, setSearchParams, setState]);
 
-  const totalDistForFuel = distanceKm + (includeReturn ? returnDistanceKm : 0);
-  const returnScale = includeReturn && distanceKm > 0 ? 1 + returnDistanceKm / distanceKm : 1;
-  const effectiveDiesel =
+  const headhaulDiesel =
+    dieselMode === "kmpl" && kmpl > 0 ? (Math.max(0, distanceKm) / kmpl) * dieselPrice : diesel;
+  const effectiveReturnDiesel =
     dieselMode === "kmpl" && kmpl > 0
-      ? (totalDistForFuel / kmpl) * dieselPrice
-      : diesel * returnScale;
-  const effectiveToll = toll * returnScale;
-  const effectiveBatta = batta * returnScale;
-  // Do not silently double fixed monthly EMI allocation when toggling return leg; keep cycle EMI explicit.
-  const effectiveEmi = emiFixed;
+      ? (Math.max(0, returnDistanceKm) / kmpl) * dieselPrice
+      : returnDiesel;
   const effectiveHeadhaulCommission =
     commMode === "pct" ? (Math.max(0, revenue) * Math.max(0, commissionVal)) / 100 : Math.max(0, commissionVal);
   const effectiveReturnCommission =
@@ -156,63 +173,67 @@ export default function TripProfitCalculator() {
       calculateTripProfit({
         revenueInr: revenue,
         distanceKm,
-        dieselInr: effectiveDiesel,
-        tollInr: effectiveToll,
-        battaInr: effectiveBatta,
+        dieselInr: headhaulDiesel,
+        tollInr: toll,
+        battaInr: batta,
         loadingMiscInr: loadingMisc,
         commissionInr: effectiveHeadhaulCommission,
         detentionCostInr: detentionCost,
-        emiFixedInr: effectiveEmi,
+        emiFixedInr: emiFixed,
+        loanEmiInr: loanEmi,
         tripsPerMonth,
         includeReturn,
         returnRevenueInr: returnRevenue,
         returnDistanceKm,
         returnCommissionInr: effectiveReturnCommission,
+        returnDieselInr: effectiveReturnDiesel,
+        returnTollInr: returnToll,
+        returnBattaMiscInr: returnBattaMisc,
       }),
     [
       revenue,
       distanceKm,
-      effectiveDiesel,
-      effectiveToll,
-      effectiveBatta,
+      headhaulDiesel,
+      toll,
+      batta,
       loadingMisc,
       effectiveHeadhaulCommission,
       detentionCost,
-      effectiveEmi,
+      emiFixed,
+      loanEmi,
       tripsPerMonth,
       includeReturn,
       returnRevenue,
       returnDistanceKm,
       effectiveReturnCommission,
+      effectiveReturnDiesel,
+      returnToll,
+      returnBattaMisc,
     ],
   );
 
   const resetAll = () => {
-    setRevenue(58000);
-    setDistanceKm(750);
-    setDieselMode("direct");
-    setDiesel(21500);
-    setDieselPrice(95.2);
-    setKmpl(3.5);
-    setToll(3400);
-    setBatta(3000);
-    setLoadingMisc(1800);
-    setCommMode("inr");
-    setCommissionVal(3500);
-    setDetentionCost(1500);
-    setEmiFixed(12500);
-    setTripsPerMonth(6);
-    setIncludeReturn(false);
-    setReturnRevenue(42000);
-    setReturnDistanceKm(750);
-    setReturnCommission(2500);
+    setState(INITIAL_TRIP_PROFIT_STATE);
+  };
+
+  const applyEmptyDeadheadReturn = () => {
+    setState((p) => ({
+      ...p,
+      includeReturn: true,
+      returnRevenue: 0,
+      returnCommission: 0,
+      returnDistanceKm: p.distanceKm,
+      returnDiesel: Math.round(headhaulDiesel * 0.75),
+      returnToll: p.toll,
+      returnBattaMisc: Math.round(p.batta * 0.8),
+    }));
   };
 
   const revBase = result.totalRevenue > 0 ? result.totalRevenue : 0;
   const costBars = [
-    { label: "Diesel", val: Math.max(0, effectiveDiesel), color: "bg-slate-200", dot: "bg-slate-200" },
-    { label: "EMI / Fixed", val: Math.max(0, effectiveEmi), color: "bg-slate-400", dot: "bg-slate-400" },
-    { label: "Toll + Crew + Misc", val: Math.max(0, effectiveToll) + Math.max(0, effectiveBatta) + Math.max(0, loadingMisc), color: "bg-sky-400/70", dot: "bg-sky-400/70" },
+    { label: "Diesel", val: Math.max(0, result.totalDiesel), color: "bg-slate-200", dot: "bg-slate-200" },
+    { label: "Standing + Loan EMI", val: Math.max(0, result.standingMaint + result.loanEmi), color: "bg-slate-400", dot: "bg-slate-400" },
+    { label: "Toll + Crew + Misc", val: Math.max(0, result.totalToll + result.totalBattaMisc), color: "bg-sky-400/70", dot: "bg-sky-400/70" },
     { label: "Broker Comm.", val: Math.max(0, result.totalCommission), color: "bg-amber-400/70", dot: "bg-amber-400/70" },
     { label: "Detention", val: Math.max(0, detentionCost), color: "bg-rose-400/75", dot: "bg-rose-400/75" },
   ];
@@ -305,6 +326,7 @@ export default function TripProfitCalculator() {
           <div className="hw-well inline-flex flex-wrap gap-1.5 rounded-2xl p-1.5">
             <button
               type="button"
+              aria-pressed={!includeReturn}
               onClick={() => setIncludeReturn(false)}
               className={`min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${
                 !includeReturn
@@ -316,6 +338,7 @@ export default function TripProfitCalculator() {
             </button>
             <button
               type="button"
+              aria-pressed={includeReturn}
               onClick={() => setIncludeReturn(true)}
               className={`min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${
                 includeReturn
@@ -333,21 +356,25 @@ export default function TripProfitCalculator() {
               downloadToolSummaryPdf({
                 filename: "ZAFTYS-Trip-Profit-PnL.pdf",
                 title: "Truck Trip Profit & Running Cost P&L",
-                subtitle: `${includeReturn ? "Round-Trip" : "One-Way"} · ${result.totalDistanceKm} km · ${tripsPerMonth} trips/month`,
+                subtitle: `${includeReturn ? "Round-Trip" : "One-Way"} · ${result.totalDistanceKm} km · ${tripsPerMonth} ${includeReturn ? "round-trips" : "trips"}/month`,
                 badge: `${result.healthVerdict} (${result.marginPct.toFixed(1)}%)`,
                 sections: [
                   {
                     heading: "Trip Revenue & Itemized Expenses",
                     rows: [
                       ["Total Freight Revenue", `₹${Math.round(result.totalRevenue).toLocaleString("en-IN")}`],
-                      ["Diesel Expense", `₹${Math.round(Math.max(0, effectiveDiesel)).toLocaleString("en-IN")}`],
-                      ["Toll + Driver Batta + Loading/Misc", `₹${Math.round(Math.max(0, effectiveToll) + Math.max(0, effectiveBatta) + Math.max(0, loadingMisc)).toLocaleString("en-IN")}`],
-                      ["Prorated EMI & Fixed Standing", `₹${Math.round(Math.max(0, effectiveEmi)).toLocaleString("en-IN")}`],
+                      ["Diesel Expense (Total)", `₹${Math.round(result.totalDiesel).toLocaleString("en-IN")}`],
+                      ["Toll + Driver Batta + Loading/Misc", `₹${Math.round(result.totalToll + result.totalBattaMisc).toLocaleString("en-IN")}`],
+                      ["Standing Fixed + Tyre/Maint Reserve", `₹${Math.round(result.standingMaint).toLocaleString("en-IN")}`],
                       ["Broker Commission (Total)", `₹${Math.round(result.totalCommission).toLocaleString("en-IN")}`],
                       ["Detention / Delay Cost", `₹${Math.round(Math.max(0, detentionCost)).toLocaleString("en-IN")}`],
-                      ["Total Trip Expenses", `₹${Math.round(result.totalExpense).toLocaleString("en-IN")}`],
                       [
-                        "Net Trip Profit",
+                        "Operating Profit (Before Loan EMI)",
+                        `${result.operatingProfit < 0 ? "-" : ""}₹${Math.round(Math.abs(result.operatingProfit)).toLocaleString("en-IN")} (${result.operatingMarginPct.toFixed(1)}%)`,
+                      ],
+                      ["Prorated Truck Loan EMI", `₹${Math.round(result.loanEmi).toLocaleString("en-IN")}`],
+                      [
+                        "Net Cash Surplus After EMI",
                         `${result.netProfit < 0 ? "-" : ""}₹${Math.round(Math.abs(result.netProfit)).toLocaleString("en-IN")} (${result.marginPct.toFixed(1)}%)`,
                       ],
                       ["Breakeven vs Earned ₹/km", `₹${result.breakevenPerKm.toFixed(2)}/km vs ₹${result.revenuePerKm.toFixed(2)}/km`],
@@ -357,8 +384,8 @@ export default function TripProfitCalculator() {
                     heading: "Monthly & Annual Projection",
                     rows: [
                       [
-                        "Monthly Net Profit",
-                        `${result.monthlyNetProfit < 0 ? "-" : ""}₹${Math.round(Math.abs(result.monthlyNetProfit)).toLocaleString("en-IN")} (${tripsPerMonth} trips/mo)`,
+                        `Monthly Cash Profit (${tripsPerMonth} ${includeReturn ? "round-trips" : "trips"}/mo)`,
+                        `${result.monthlyNetProfit < 0 ? "-" : ""}₹${Math.round(Math.abs(result.monthlyNetProfit)).toLocaleString("en-IN")}`,
                       ],
                       ["Annual Broker Leakage", `₹${Math.round(result.annualCommissionLeakage).toLocaleString("en-IN")}/yr`],
                     ],
@@ -402,39 +429,103 @@ export default function TripProfitCalculator() {
               </label>
 
               {includeReturn && (
-                <>
-                  <label className="block">
-                    <span className="mb-1.5 block text-xs font-semibold text-slate-200">
-                      Return Load Revenue (₹)
+                <div className="hw-well sm:col-span-2 rounded-2xl p-3.5 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">
+                      Return Leg Revenue &amp; Explicit Costs
                     </span>
-                    <ToolNumberInput
-                      min={0}
-                      className="h-10 tabular-nums"
-                      value={returnRevenue}
-                      onValueChange={setReturnRevenue}
-                    />
-                  </label>
-                  <label className="block">
-                    <span className="mb-1.5 block text-xs font-semibold text-slate-200">
-                      Return Distance (km)
-                    </span>
-                    <ToolNumberInput
-                      min={0}
-                      className="h-10 tabular-nums"
-                      value={returnDistanceKm}
-                      onValueChange={setReturnDistanceKm}
-                    />
-                  </label>
-                </>
+                    <button
+                      type="button"
+                      onClick={applyEmptyDeadheadReturn}
+                      className="hw-key rounded-lg px-2.5 py-1 text-[11px] font-semibold text-slate-100 hover:text-white"
+                    >
+                      Empty Deadhead Preset (~75% fuel)
+                    </button>
+                  </div>
+                  <div className="grid gap-2.5 sm:grid-cols-2">
+                    <label className="block">
+                      <span className="mb-1 block text-[11px] font-semibold text-slate-200">
+                        Return Load Revenue (₹)
+                      </span>
+                      <ToolNumberInput
+                        min={0}
+                        className="h-9 text-xs tabular-nums"
+                        value={returnRevenue}
+                        onValueChange={setReturnRevenue}
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="mb-1 block text-[11px] font-semibold text-slate-200">
+                        Return Distance (km)
+                      </span>
+                      <ToolNumberInput
+                        min={0}
+                        className="h-9 text-xs tabular-nums"
+                        value={returnDistanceKm}
+                        onValueChange={setReturnDistanceKm}
+                      />
+                    </label>
+                    {dieselMode === "direct" && (
+                      <label className="block">
+                        <span className="mb-1 block text-[11px] font-semibold text-slate-200">
+                          Return Diesel Spend (₹)
+                        </span>
+                        <ToolNumberInput
+                          min={0}
+                          className="h-9 text-xs tabular-nums"
+                          value={returnDiesel}
+                          onValueChange={setReturnDiesel}
+                        />
+                      </label>
+                    )}
+                    <label className="block">
+                      <span className="mb-1 block text-[11px] font-semibold text-slate-200">
+                        Return FASTag Toll (₹)
+                      </span>
+                      <ToolNumberInput
+                        min={0}
+                        className="h-9 text-xs tabular-nums"
+                        value={returnToll}
+                        onValueChange={setReturnToll}
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="mb-1 block text-[11px] font-semibold text-slate-200">
+                        Return Batta + Loading/Misc (₹)
+                      </span>
+                      <ToolNumberInput
+                        min={0}
+                        className="h-9 text-xs tabular-nums"
+                        value={returnBattaMisc}
+                        onValueChange={setReturnBattaMisc}
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="mb-1 block text-[11px] font-semibold text-slate-200">
+                        Return Broker Comm. ({commMode === "inr" ? "₹" : "%"})
+                      </span>
+                      <ToolNumberInput
+                        min={0}
+                        max={commMode === "pct" ? 100 : undefined}
+                        className="h-9 text-xs tabular-nums"
+                        value={returnCommission}
+                        onValueChange={setReturnCommission}
+                      />
+                    </label>
+                  </div>
+                </div>
               )}
 
               {/* Diesel Direct vs KMPL toggle */}
               <div className="hw-well sm:col-span-2 rounded-2xl p-3.5 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-slate-100">Diesel Spend Input</span>
+                  <span className="text-xs font-bold text-slate-100">
+                    {includeReturn ? "Headhaul Diesel Spend" : "Diesel Spend Input"}
+                  </span>
                   <div className="hw-module inline-flex gap-1 rounded-xl p-1">
                     <button
                       type="button"
+                      aria-pressed={dieselMode === "direct"}
                       onClick={() => setDieselMode("direct")}
                       className={`min-h-[30px] rounded-lg px-2.5 py-0.5 text-[11px] font-bold transition-all ${
                         dieselMode === "direct"
@@ -446,6 +537,7 @@ export default function TripProfitCalculator() {
                     </button>
                     <button
                       type="button"
+                      aria-pressed={dieselMode === "kmpl"}
                       onClick={() => setDieselMode("kmpl")}
                       className={`min-h-[30px] rounded-lg px-2.5 py-0.5 text-[11px] font-bold transition-all ${
                         dieselMode === "kmpl"
@@ -566,97 +658,55 @@ export default function TripProfitCalculator() {
                 </div>
               </div>
 
-              {includeReturn ? (
-                <>
-                  <label className="block">
-                    <span className="mb-1.5 block text-xs font-semibold text-slate-200">
-                      Return Broker Comm. ({commMode === "inr" ? "₹" : "%"})
-                    </span>
-                    <ToolNumberInput
-                      min={0}
-                      max={commMode === "pct" ? 100 : undefined}
-                      className="tabular-nums"
-                      value={returnCommission}
-                      onValueChange={setReturnCommission}
-                    />
-                  </label>
-                  <label className="block">
-                    <span className="mb-1.5 block text-xs font-semibold text-slate-200">
-                      Detention / Delay Cost (₹)
-                    </span>
-                    <ToolNumberInput
-                      min={0}
-                      className="tabular-nums"
-                      value={detentionCost}
-                      onValueChange={setDetentionCost}
-                    />
-                  </label>
-                  <label className="block">
-                    <span className="mb-1.5 block text-xs font-semibold text-slate-200">
-                      Prorated EMI + Ins + Maint (₹)
-                    </span>
-                    <ToolNumberInput
-                      min={0}
-                      className="tabular-nums"
-                      value={emiFixed}
-                      onValueChange={setEmiFixed}
-                    />
-                  </label>
-                  <label className="block">
-                    <span className="mb-1.5 block text-xs font-semibold text-slate-200">
-                      Trips / Month (Monthly P&amp;L)
-                    </span>
-                    <ToolNumberInput
-                      min={1}
-                      max={30}
-                      integer
-                      emptyFallback={1}
-                      className="tabular-nums"
-                      value={tripsPerMonth}
-                      onValueChange={setTripsPerMonth}
-                    />
-                  </label>
-                </>
-              ) : (
-                <div className="sm:col-span-2 grid gap-3.5 sm:grid-cols-3">
-                  <label className="block">
-                    <span className="mb-1.5 block text-xs font-semibold text-slate-200">
-                      Detention / Delay (₹)
-                    </span>
-                    <ToolNumberInput
-                      min={0}
-                      className="tabular-nums"
-                      value={detentionCost}
-                      onValueChange={setDetentionCost}
-                    />
-                  </label>
-                  <label className="block">
-                    <span className="mb-1.5 block text-xs font-semibold text-slate-200">
-                      Prorated EMI + Fixed (₹)
-                    </span>
-                    <ToolNumberInput
-                      min={0}
-                      className="tabular-nums"
-                      value={emiFixed}
-                      onValueChange={setEmiFixed}
-                    />
-                  </label>
-                  <label className="block">
-                    <span className="mb-1.5 block text-xs font-semibold text-slate-200">
-                      Trips / Month (P&amp;L)
-                    </span>
-                    <ToolNumberInput
-                      min={1}
-                      max={30}
-                      integer
-                      emptyFallback={1}
-                      className="tabular-nums"
-                      value={tripsPerMonth}
-                      onValueChange={setTripsPerMonth}
-                    />
-                  </label>
-                </div>
-              )}
+              <div className="sm:col-span-2 grid gap-3.5 sm:grid-cols-2">
+                <label className="block">
+                  <span className="mb-1.5 block text-xs font-semibold text-slate-200">
+                    Detention / Delay Cost (₹)
+                  </span>
+                  <ToolNumberInput
+                    min={0}
+                    className="tabular-nums"
+                    value={detentionCost}
+                    onValueChange={setDetentionCost}
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1.5 block text-xs font-semibold text-slate-200">
+                    Standing + Tyre/Maint Reserve (₹)
+                  </span>
+                  <ToolNumberInput
+                    min={0}
+                    className="tabular-nums"
+                    value={emiFixed}
+                    onValueChange={setEmiFixed}
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1.5 block text-xs font-semibold text-slate-200">
+                    Prorated Loan EMI (₹, 0 if Paid-Off)
+                  </span>
+                  <ToolNumberInput
+                    min={0}
+                    className="tabular-nums"
+                    value={loanEmi}
+                    onValueChange={setLoanEmi}
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1.5 block text-xs font-semibold text-slate-200">
+                    {includeReturn ? "Round-Trips / Month (P&L)" : "One-Way Trips / Month (P&L)"}
+                  </span>
+                  <ToolNumberInput
+                    min={1}
+                    max={30}
+                    integer
+                    emptyFallback={1}
+                    className="tabular-nums"
+                    value={tripsPerMonth}
+                    onValueChange={setTripsPerMonth}
+                  />
+                </label>
+              </div>
             </div>
           </div>
 
@@ -672,13 +722,14 @@ export default function TripProfitCalculator() {
             <div className="grid grid-cols-2 gap-3">
               <div className="hw-lcd-panel rounded-2xl p-4 text-white">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-sky-200/90">
-                  Net Trip Profit
+                  Net Cash Surplus (After EMI)
                 </p>
                 <p className="mt-1 font-heading text-2xl font-bold tabular-nums">
                   {result.netProfit < 0 ? "-" : ""}₹{Math.abs(Math.round(result.netProfit)).toLocaleString("en-IN")}
                 </p>
                 <p className="mt-0.5 text-xs text-slate-300 tabular-nums">
-                  Margin: {result.marginPct.toFixed(1)}%
+                  Operating Profit (pre-EMI): {result.operatingProfit < 0 ? "-" : ""}₹
+                  {Math.abs(Math.round(result.operatingProfit)).toLocaleString("en-IN")} ({result.marginPct.toFixed(1)}% net)
                 </p>
               </div>
               <div
@@ -701,6 +752,16 @@ export default function TripProfitCalculator() {
                 </p>
               </div>
             </div>
+
+            {result.highMonthlyKmWarning && (
+              <div className="hw-meter-amber flex items-start gap-2 rounded-2xl p-3 text-xs text-amber-100">
+                <AlertTriangle size={15} className="mt-0.5 shrink-0 text-amber-300" />
+                <span>
+                  Monthly run rate is <strong>{result.monthlyDistanceKm.toLocaleString("en-IN")} km/mo</strong> ({tripsPerMonth}{" "}
+                  {includeReturn ? "round-trips" : "trips"}). Verify realistic single-driver turnaround days before projecting monthly P&amp;L.
+                </span>
+              </div>
+            )}
 
             {/* Monthly & Annual P&L */}
             <div className="grid grid-cols-2 gap-3 text-xs">

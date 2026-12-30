@@ -38,6 +38,8 @@ type DetentionState = {
   currency: GlobalCurrency;
   loadRef: string;
   facilityName: string;
+  includePickup: boolean;
+  includeDelivery: boolean;
   pickupStart: string;
   pickupEnd: string;
   deliveryStart: string;
@@ -61,6 +63,8 @@ const INITIAL_STATE: DetentionState = {
   currency: "USD",
   loadRef: "LD-2026-8841",
   facilityName: "Sample Distribution Center",
+  includePickup: true,
+  includeDelivery: true,
   pickupStart: "2026-12-13T08:00",
   pickupEnd: "2026-12-13T11:45",
   deliveryStart: "2026-12-14T14:00",
@@ -86,32 +90,52 @@ export default function DetentionLayoverCalculator() {
   );
   const sym = SYMBOLS[state.currency] ?? "$";
 
+  const includePickup = state.includePickup ?? true;
+  const includeDelivery = state.includeDelivery ?? true;
+
   const calc = useMemo(() => {
-    const pickup = calculateDetentionEvent({
-      startIso: state.pickupStart,
-      endIso: state.pickupEnd,
-      freeMinutes: state.freeMinutes,
-      graceMinutes: state.graceMinutes,
-      hourlyRate: state.hourlyRate,
-      rounding: state.rounding,
-      maxCap: state.maxCap || undefined,
-    });
-    const delivery = calculateDetentionEvent({
-      startIso: state.deliveryStart,
-      endIso: state.deliveryEnd,
-      freeMinutes: state.freeMinutes,
-      graceMinutes: state.graceMinutes,
-      hourlyRate: state.hourlyRate,
-      rounding: state.rounding,
-      maxCap: state.maxCap || undefined,
-    });
+    const emptyStop = { valid: true, elapsedMinutes: 0, billableMinutes: 0, billableHours: 0, charge: 0 };
+    const pickup = includePickup
+      ? calculateDetentionEvent({
+          startIso: state.pickupStart,
+          endIso: state.pickupEnd,
+          freeMinutes: state.freeMinutes,
+          graceMinutes: state.graceMinutes,
+          hourlyRate: state.hourlyRate,
+          rounding: state.rounding,
+          maxCap: state.maxCap || undefined,
+        })
+      : emptyStop;
+    const delivery = includeDelivery
+      ? calculateDetentionEvent({
+          startIso: state.deliveryStart,
+          endIso: state.deliveryEnd,
+          freeMinutes: state.freeMinutes,
+          graceMinutes: state.graceMinutes,
+          hourlyRate: state.hourlyRate,
+          rounding: state.rounding,
+          maxCap: state.maxCap || undefined,
+        })
+      : emptyStop;
     const layoverTotal = Math.max(0, state.layoverDays) * Math.max(0, state.layoverRate);
     const tonuTotal = state.includeTonu ? Math.max(0, state.tonuAmount) : 0;
     const grandTotal = pickup.charge + delivery.charge + layoverTotal + tonuTotal;
 
     const warnings: string[] = [];
-    if (!pickup.valid) warnings.push("Pickup release time is earlier than pickup arrival/start time.");
-    if (!delivery.valid) warnings.push("Delivery release time is earlier than delivery arrival/start time.");
+    if (includePickup && !pickup.valid) {
+      warnings.push(
+        !state.pickupStart || !state.pickupEnd
+          ? "Pickup arrival or release timestamp is blank."
+          : "Pickup release time is earlier than pickup arrival/start time.",
+      );
+    }
+    if (includeDelivery && !delivery.valid) {
+      warnings.push(
+        !state.deliveryStart || !state.deliveryEnd
+          ? "Delivery arrival or release timestamp is blank."
+          : "Delivery release time is earlier than delivery arrival/start time.",
+      );
+    }
     if (state.includeTonu && (pickup.charge > 0 || delivery.charge > 0 || layoverTotal > 0)) {
       warnings.push("TONU (cancelled load) is checked alongside detention/layover, brokers rarely pay TONU and delivery detention on the same load.");
     }
@@ -120,13 +144,19 @@ export default function DetentionLayoverCalculator() {
     if (!state.hasCheckCallLog) warnings.push("Proactive check-call / broker notice before free time expired is unchecked.");
 
     return { pickup, delivery, layoverTotal, tonuTotal, grandTotal, warnings };
-  }, [state]);
+  }, [state, includePickup, includeDelivery]);
+
+  const layoverDayLabel = state.layoverDays === 1 ? "day" : "days";
 
   const summaryText = [
     `ZAFTYS Detention, Layover & TONU Claim Summary (${state.loadRef || "Load"})`,
-    `Pickup Detention: ${calc.pickup.billableMinutes} min billable (${round2(calc.pickup.billableHours)} hrs) = ${formatSignedCurrency(calc.pickup.charge, sym)}`,
-    `Delivery Detention: ${calc.delivery.billableMinutes} min billable (${round2(calc.delivery.billableHours)} hrs) = ${formatSignedCurrency(calc.delivery.charge, sym)}`,
-    `Layover (${Math.max(0, state.layoverDays)} day): ${formatSignedCurrency(calc.layoverTotal, sym)} | TONU: ${formatSignedCurrency(calc.tonuTotal, sym)}`,
+    includePickup
+      ? `Pickup Detention: ${calc.pickup.billableMinutes} min billable (${round2(calc.pickup.billableHours)} hrs) = ${formatSignedCurrency(calc.pickup.charge, sym)}`
+      : "Pickup Detention: Excluded",
+    includeDelivery
+      ? `Delivery Detention: ${calc.delivery.billableMinutes} min billable (${round2(calc.delivery.billableHours)} hrs) = ${formatSignedCurrency(calc.delivery.charge, sym)}`
+      : "Delivery Detention: Excluded",
+    `Layover (${Math.max(0, state.layoverDays)} ${layoverDayLabel}): ${formatSignedCurrency(calc.layoverTotal, sym)} | TONU: ${formatSignedCurrency(calc.tonuTotal, sym)}`,
     `Total Potential Claim: ${formatSignedCurrency(calc.grandTotal, sym)} (${state.currency}, subject to contract terms)`,
   ].join("\n");
 
@@ -134,25 +164,34 @@ export default function DetentionLayoverCalculator() {
     await downloadToolSummaryPdf({
       filename: `zaftys-detention-claim-${state.loadRef || "summary"}.pdf`,
       title: `Detention, Layover & TONU Claim Summary`,
-      subtitle: `Load: ${state.loadRef || ", "} · Facility: ${state.facilityName || ", "} · Rate: ${formatSignedCurrency(Math.max(0, state.hourlyRate), sym)}/hr`,
+      subtitle: `Load: ${state.loadRef || "-"} · Facility: ${state.facilityName || "-"} · Rate: ${formatSignedCurrency(Math.max(0, state.hourlyRate), sym)}/hr`,
       badge: "ZAFTYS Dispatch Claim Packet",
       timezone: "UTC",
       footerUrl: "zaftys.com/free-tools",
+      currencyNote: true,
       sections: [
         {
           heading: "Detention Breakdown",
           rows: [
-            ["Pickup Arrival -> Release", `${state.pickupStart.replace("T", " ")} -> ${state.pickupEnd.replace("T", " ")}`],
-            ["Pickup Billable Time & Charge", `${calc.pickup.billableMinutes} min (${round2(calc.pickup.billableHours)} hrs) · ${formatSignedCurrency(calc.pickup.charge, sym)}`],
-            ["Delivery Arrival -> Release", `${state.deliveryStart.replace("T", " ")} -> ${state.deliveryEnd.replace("T", " ")}`],
-            ["Delivery Billable Time & Charge", `${calc.delivery.billableMinutes} min (${round2(calc.delivery.billableHours)} hrs) · ${formatSignedCurrency(calc.delivery.charge, sym)}`],
+            ...(includePickup
+              ? ([
+                  ["Pickup Arrival -> Release", `${state.pickupStart.replace("T", " ") || "-"} -> ${state.pickupEnd.replace("T", " ") || "-"}`],
+                  ["Pickup Billable Time & Charge", `${calc.pickup.billableMinutes} min (${round2(calc.pickup.billableHours)} hrs) · ${formatSignedCurrency(calc.pickup.charge, sym)}`],
+                ] as [string, string][])
+              : ([["Pickup Detention", "Not claimed / excluded"]] as [string, string][])),
+            ...(includeDelivery
+              ? ([
+                  ["Delivery Arrival -> Release", `${state.deliveryStart.replace("T", " ") || "-"} -> ${state.deliveryEnd.replace("T", " ") || "-"}`],
+                  ["Delivery Billable Time & Charge", `${calc.delivery.billableMinutes} min (${round2(calc.delivery.billableHours)} hrs) · ${formatSignedCurrency(calc.delivery.charge, sym)}`],
+                ] as [string, string][])
+              : ([["Delivery Detention", "Not claimed / excluded"]] as [string, string][])),
             ["Contract Terms", `${Math.max(0, state.freeMinutes)}m free + ${Math.max(0, state.graceMinutes)}m grace · ${ROUNDING_LABELS[state.rounding]}`],
           ],
         },
         {
           heading: "Layover, TONU & Total Claim",
           rows: [
-            ["Layover", `${Math.max(0, state.layoverDays)} day(s) × ${formatSignedCurrency(Math.max(0, state.layoverRate), sym)} = ${formatSignedCurrency(calc.layoverTotal, sym)}`],
+            ["Layover", `${Math.max(0, state.layoverDays)} ${layoverDayLabel} × ${formatSignedCurrency(Math.max(0, state.layoverRate), sym)} = ${formatSignedCurrency(calc.layoverTotal, sym)}`],
             ["TONU (Truck Ordered Not Used)", state.includeTonu ? formatSignedCurrency(calc.tonuTotal, sym) : "Not claimed"],
             ["Evidence Checklist", `Signed BOL: ${state.hasSignedInOut ? "Yes" : "No"} · Gate/ELD: ${state.hasGateReceipt ? "Yes" : "No"} · Notice: ${state.hasCheckCallLog ? "Yes" : "No"}`],
             ["Total Potential Claim", formatSignedCurrency(calc.grandTotal, sym)],
@@ -285,15 +324,23 @@ export default function DetentionLayoverCalculator() {
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="hw-module rounded-xl p-4 space-y-3">
+          <div className={`hw-module rounded-xl p-4 space-y-3 ${includePickup ? "" : "opacity-60"}`}>
             <div className="flex items-center justify-between">
-              <span className="font-bold text-white">Pickup Stop</span>
+              <label className="inline-flex cursor-pointer items-center gap-2 font-bold text-white">
+                <input
+                  type="checkbox"
+                  checked={includePickup}
+                  onChange={(e) => setState((p) => ({ ...p, includePickup: e.target.checked }))}
+                />
+                Pickup Stop
+              </label>
               <span className="font-bold text-amber-300">{formatSignedCurrency(calc.pickup.charge, sym)}</span>
             </div>
             <label className="block text-slate-300">
               Arrival / Appointment Start (local facility time)
               <Input
                 type="datetime-local"
+                disabled={!includePickup}
                 value={state.pickupStart}
                 onChange={(e) => setState((p) => ({ ...p, pickupStart: e.target.value }))}
                 className="mt-1 h-9"
@@ -303,6 +350,7 @@ export default function DetentionLayoverCalculator() {
               Loaded / Release Time
               <Input
                 type="datetime-local"
+                disabled={!includePickup}
                 value={state.pickupEnd}
                 onChange={(e) => setState((p) => ({ ...p, pickupEnd: e.target.value }))}
                 className="mt-1 h-9"
@@ -313,15 +361,23 @@ export default function DetentionLayoverCalculator() {
             </p>
           </div>
 
-          <div className="hw-module rounded-xl p-4 space-y-3">
+          <div className={`hw-module rounded-xl p-4 space-y-3 ${includeDelivery ? "" : "opacity-60"}`}>
             <div className="flex items-center justify-between">
-              <span className="font-bold text-white">Delivery Stop</span>
+              <label className="inline-flex cursor-pointer items-center gap-2 font-bold text-white">
+                <input
+                  type="checkbox"
+                  checked={includeDelivery}
+                  onChange={(e) => setState((p) => ({ ...p, includeDelivery: e.target.checked }))}
+                />
+                Delivery Stop
+              </label>
               <span className="font-bold text-amber-300">{formatSignedCurrency(calc.delivery.charge, sym)}</span>
             </div>
             <label className="block text-slate-300">
               Arrival / Appointment Start (local facility time)
               <Input
                 type="datetime-local"
+                disabled={!includeDelivery}
                 value={state.deliveryStart}
                 onChange={(e) => setState((p) => ({ ...p, deliveryStart: e.target.value }))}
                 className="mt-1 h-9"
@@ -331,6 +387,7 @@ export default function DetentionLayoverCalculator() {
               Unloaded / Release Time
               <Input
                 type="datetime-local"
+                disabled={!includeDelivery}
                 value={state.deliveryEnd}
                 onChange={(e) => setState((p) => ({ ...p, deliveryEnd: e.target.value }))}
                 className="mt-1 h-9"
@@ -344,10 +401,9 @@ export default function DetentionLayoverCalculator() {
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-4 items-end">
           <label className="block text-slate-300">
-            Layover Days
+            Layover Days (0.5 allowed)
             <ToolNumberInput
               min={0}
-              integer
               value={state.layoverDays}
               onValueChange={(layoverDays) => setState((p) => ({ ...p, layoverDays }))}
               className="mt-1 h-9"

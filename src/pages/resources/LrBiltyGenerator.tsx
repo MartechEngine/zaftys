@@ -135,6 +135,13 @@ const LR_CHARGE_KEYS = new Set<keyof LrFormData>([
   "biltyCharges",
   "otherCharges",
   "advancePaid",
+  "declaredValue",
+]);
+
+const CARGO_NUMERIC_KEYS = new Set<keyof LrCargoRow>([
+  "packages",
+  "actualWeight",
+  "chargedWeight",
 ]);
 
 function clampLrCharge(raw: string): string {
@@ -149,7 +156,7 @@ function lrChargeAmount(raw: string): number {
 }
 
 export default function LrBiltyGenerator() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [form, setForm, clearForm] = useToolStorage<LrFormData>(
     "zaftys_tool_lr_bilty_v2",
     defaultForm,
@@ -176,7 +183,12 @@ export default function LrBiltyGenerator() {
       ...(qFreight && !Number.isNaN(Number(qFreight)) ? { basicFreight: clampLrCharge(qFreight) } : {}),
       ...(qExpiry ? { ewayBillExpiry: qExpiry } : {}),
     }));
-  }, [searchParams, setForm]);
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete("gstMode");
+    nextParams.delete("freight");
+    nextParams.delete("ewayExpiry");
+    setSearchParams(nextParams, { replace: true });
+  }, [searchParams, setSearchParams, setForm]);
 
   const transporterState = extractGstinStateCode(form.transporterGstin);
   const billingGstin =
@@ -221,9 +233,53 @@ export default function LrBiltyGenerator() {
   };
 
   const updateCargoRow = (id: string, key: keyof LrCargoRow, value: string) => {
+    const nextVal = CARGO_NUMERIC_KEYS.has(key) ? clampLrCharge(value) : value;
     setForm((prev) => ({
       ...prev,
-      cargoItems: prev.cargoItems.map((row) => (row.id === id ? { ...row, [key]: value } : row)),
+      cargoItems: prev.cargoItems.map((row) => (row.id === id ? { ...row, [key]: nextVal } : row)),
+    }));
+  };
+
+  const handleClearBlankTrip = () => {
+    setForm((prev) => ({
+      ...prev,
+      lrNumber: incrementLrNumber(prev.lrNumber),
+      lrDate: getIstDateIso(),
+      consignorName: "",
+      consignorAddress: "",
+      consignorGstin: "",
+      consignorPhone: "",
+      consigneeName: "",
+      consigneeAddress: "",
+      consigneeGstin: "",
+      consigneePhone: "",
+      fromCity: "",
+      toCity: "",
+      truckNumber: "",
+      driverName: "",
+      driverPhone: "",
+      cargoItems: [
+        {
+          id: `row-${Date.now()}`,
+          packages: "1",
+          packingType: "Cartons",
+          description: "",
+          actualWeight: "",
+          chargedWeight: "",
+        },
+      ],
+      invoiceNo: "",
+      invoiceDate: getIstDateIso(),
+      declaredValue: "",
+      ewayBillNo: "",
+      ewayBillExpiry: "",
+      basicFreight: "",
+      loadingCharges: "0",
+      unloadingCharges: "0",
+      biltyCharges: "0",
+      otherCharges: "0",
+      advancePaid: "0",
+      remarks: "",
     }));
   };
 
@@ -374,15 +430,17 @@ export default function LrBiltyGenerator() {
     const totalWt = form.cargoItems.reduce((s, r) => s + Math.max(0, Number(r.chargedWeight) || 0), 0);
     // Align grand total and balance rounding with LrDocumentSheet (sum rounded tax components).
     const isFcm = form.gstMode === "fcm_5" || form.gstMode === "fcm_18";
-    const displayGrandTotal =
-      Math.round(subtotal) +
-      (isFcm ? Math.round(gst.cgst) + Math.round(gst.sgst) + Math.round(gst.igst) : 0);
+    const displayTax = isFcm
+      ? Math.round(gst.cgst) + Math.round(gst.sgst) + Math.round(gst.igst)
+      : 0;
+    const displayGrandTotal = Math.round(subtotal) + displayTax;
     const roundedAdvance = Math.round(advance);
     const balance =
       form.freightBasis === "Paid" ? 0 : Math.max(0, displayGrandTotal - roundedAdvance);
     return {
       subtotal,
       gst: { ...gst, grandTotal: displayGrandTotal },
+      displayTax,
       totalWt,
       balance,
       advance: roundedAdvance,
@@ -412,6 +470,19 @@ export default function LrBiltyGenerator() {
   const invalidConsignorGstin = !isValidGstin(form.consignorGstin);
   const invalidConsigneeGstin = !isValidGstin(form.consigneeGstin);
   const invalidEwb = !isValidEwayBill(form.ewayBillNo);
+  const missingEwbForValue =
+    (Number(form.declaredValue) || 0) >= 50000 && !form.ewayBillNo.trim();
+  const ewbExpiryBeforeLr = Boolean(
+    form.ewayBillExpiry && form.lrDate && form.ewayBillExpiry < form.lrDate,
+  );
+  const chargedBelowActual = form.cargoItems.some((r) => {
+    const act = Number(r.actualWeight) || 0;
+    const chg = Number(r.chargedWeight) || 0;
+    return act > 0 && chg > 0 && chg < act;
+  });
+  const advanceExceedsTotal =
+    form.freightBasis !== "Paid" && liveMetrics.advance > liveMetrics.gst.grandTotal;
+  const rcmUnregisteredParty = form.gstMode === "rcm_5" && !billingGstin.trim();
 
   const tabs: { id: FormTab; label: string; shortLabel: string; icon: typeof Building2; warn?: boolean }[] = [
     {
@@ -544,7 +615,9 @@ export default function LrBiltyGenerator() {
               toolSlug="lr-bilty-generator"
               summaryText={summaryText}
               onReset={clearForm}
+              onClearBlank={handleClearBlankTrip}
               resetLabel="Reset Sample"
+              clearBlankLabel="New Blank Trip"
               copyLabel="Copy Text"
               whatsappLabel="WhatsApp"
             />
@@ -590,7 +663,7 @@ export default function LrBiltyGenerator() {
         className="space-y-5 print:hidden"
       >
         {/* Horizontal 4-Step Segmented Navigation */}
-        <div className="hw-well grid grid-cols-2 gap-1.5 rounded-2xl p-1.5 md:grid-cols-4">
+        <div role="tablist" aria-label="LR Form Steps" className="hw-well grid grid-cols-2 gap-1.5 rounded-2xl p-1.5 md:grid-cols-4">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -598,6 +671,8 @@ export default function LrBiltyGenerator() {
               <button
                 key={tab.id}
                 type="button"
+                role="tab"
+                aria-selected={active}
                 onClick={() => setActiveTab(tab.id)}
                 className={`relative flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 ${
                   active
@@ -944,16 +1019,16 @@ export default function LrBiltyGenerator() {
                 Route &amp; Delivery Terms
               </p>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-200">From City (Origin)</label>
+                <label className="block">
+                  <span className="mb-1 block text-xs font-semibold text-slate-200">From City (Origin)</span>
                   <Input value={form.fromCity} onChange={(e) => update("fromCity", e.target.value)} />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-200">To City (Destination)</label>
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-xs font-semibold text-slate-200">To City (Destination)</span>
                   <Input value={form.toCity} onChange={(e) => update("toCity", e.target.value)} />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-200">Delivery Type</label>
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-xs font-semibold text-slate-200">Delivery Type</span>
                   <select
                     className="flex h-10 w-full rounded-xl px-3 py-2 text-sm"
                     value={form.deliveryType}
@@ -964,9 +1039,9 @@ export default function LrBiltyGenerator() {
                     <option>Door Delivery</option>
                     <option>Godown Delivery</option>
                   </select>
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-200">Billing / RCM Party</label>
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-xs font-semibold text-slate-200">Billing / RCM Party</span>
                   <select
                     className="flex h-10 w-full rounded-xl px-3 py-2 text-sm"
                     value={form.billingParty}
@@ -977,7 +1052,7 @@ export default function LrBiltyGenerator() {
                     <option>Consignee</option>
                     <option>Consignor</option>
                   </select>
-                </div>
+                </label>
               </div>
             </div>
 
@@ -998,16 +1073,16 @@ export default function LrBiltyGenerator() {
                   </button>
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div>
-                    <label className="mb-1 block text-[11px] font-semibold text-slate-200">Name</label>
+                  <label className="block">
+                    <span className="mb-1 block text-[11px] font-semibold text-slate-200">Name</span>
                     <Input
                       placeholder="Consignor Name"
                       value={form.consignorName}
                       onChange={(e) => update("consignorName", e.target.value)}
                     />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-[11px] font-semibold text-slate-200">GSTIN (15 chars)</label>
+                  </label>
+                  <label className="block">
+                    <span className="mb-1 block text-[11px] font-semibold text-slate-200">GSTIN (15 chars)</span>
                     <Input
                       placeholder="Consignor GSTIN"
                       maxLength={15}
@@ -1016,25 +1091,26 @@ export default function LrBiltyGenerator() {
                       onChange={(e) => update("consignorGstin", e.target.value.toUpperCase())}
                     />
                     {invalidConsignorGstin && (
-                      <p className="mt-0.5 text-[10px] text-rose-300">Check 15-char GSTIN format</p>
+                      <span className="mt-0.5 block text-[10px] text-rose-300">Check 15-char GSTIN format &amp; valid state code</span>
                     )}
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-[11px] font-semibold text-slate-200">Address</label>
+                  </label>
+                  <label className="block">
+                    <span className="mb-1 block text-[11px] font-semibold text-slate-200">Address</span>
                     <Input
                       placeholder="Consignor Address"
                       value={form.consignorAddress}
                       onChange={(e) => update("consignorAddress", e.target.value)}
                     />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-[11px] font-semibold text-slate-200">Phone</label>
+                  </label>
+                  <label className="block">
+                    <span className="mb-1 block text-[11px] font-semibold text-slate-200">Phone</span>
                     <Input
+                      type="tel"
                       placeholder="Consignor Phone"
                       value={form.consignorPhone}
                       onChange={(e) => update("consignorPhone", e.target.value)}
                     />
-                  </div>
+                  </label>
                 </div>
               </div>
 
@@ -1053,16 +1129,16 @@ export default function LrBiltyGenerator() {
                   </button>
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div>
-                    <label className="mb-1 block text-[11px] font-semibold text-slate-200">Name</label>
+                  <label className="block">
+                    <span className="mb-1 block text-[11px] font-semibold text-slate-200">Name</span>
                     <Input
                       placeholder="Consignee Name"
                       value={form.consigneeName}
                       onChange={(e) => update("consigneeName", e.target.value)}
                     />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-[11px] font-semibold text-slate-200">GSTIN (15 chars)</label>
+                  </label>
+                  <label className="block">
+                    <span className="mb-1 block text-[11px] font-semibold text-slate-200">GSTIN (15 chars)</span>
                     <Input
                       placeholder="Consignee GSTIN"
                       maxLength={15}
@@ -1071,25 +1147,26 @@ export default function LrBiltyGenerator() {
                       onChange={(e) => update("consigneeGstin", e.target.value.toUpperCase())}
                     />
                     {invalidConsigneeGstin && (
-                      <p className="mt-0.5 text-[10px] text-rose-300">Check 15-char GSTIN format</p>
+                      <span className="mt-0.5 block text-[10px] text-rose-300">Check 15-char GSTIN format &amp; valid state code</span>
                     )}
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-[11px] font-semibold text-slate-200">Address</label>
+                  </label>
+                  <label className="block">
+                    <span className="mb-1 block text-[11px] font-semibold text-slate-200">Address</span>
                     <Input
                       placeholder="Consignee Address"
                       value={form.consigneeAddress}
                       onChange={(e) => update("consigneeAddress", e.target.value)}
                     />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-[11px] font-semibold text-slate-200">Phone</label>
+                  </label>
+                  <label className="block">
+                    <span className="mb-1 block text-[11px] font-semibold text-slate-200">Phone</span>
                     <Input
+                      type="tel"
                       placeholder="Consignee Phone"
                       value={form.consigneePhone}
                       onChange={(e) => update("consigneePhone", e.target.value)}
                     />
-                  </div>
+                  </label>
                 </div>
               </div>
             </div>
@@ -1104,16 +1181,16 @@ export default function LrBiltyGenerator() {
                 <p className="border-b border-slate-700/80 pb-2 text-xs font-bold uppercase tracking-wider text-slate-100 sm:col-span-2">
                   Vehicle &amp; Driver
                 </p>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-200">Truck Reg. Number</label>
+                <label className="block">
+                  <span className="mb-1 block text-xs font-semibold text-slate-200">Truck Reg. Number</span>
                   <Input
                     className="font-mono uppercase"
                     value={form.truckNumber}
                     onChange={(e) => update("truckNumber", e.target.value.toUpperCase())}
                   />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-200">Vehicle Type</label>
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-xs font-semibold text-slate-200">Vehicle Type</span>
                   <Input
                     list="lr-vehicle-types"
                     placeholder="Select or type e.g. 32ft MXL"
@@ -1125,66 +1202,77 @@ export default function LrBiltyGenerator() {
                       <option key={vt} value={vt} />
                     ))}
                   </datalist>
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-200">Driver Name</label>
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-xs font-semibold text-slate-200">Driver Name</span>
                   <Input value={form.driverName} onChange={(e) => update("driverName", e.target.value)} />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-200">Driver Mobile</label>
-                  <Input value={form.driverPhone} onChange={(e) => update("driverPhone", e.target.value)} />
-                </div>
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-xs font-semibold text-slate-200">Driver Mobile</span>
+                  <Input type="tel" value={form.driverPhone} onChange={(e) => update("driverPhone", e.target.value)} />
+                </label>
               </div>
 
               <div className="hw-module grid content-start gap-3 rounded-2xl p-4 sm:grid-cols-2 sm:p-5">
                 <p className="border-b border-slate-700/80 pb-2 text-xs font-bold uppercase tracking-wider text-slate-100 sm:col-span-2">
                   Invoice &amp; e-Way Bill Refs
                 </p>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-200">Party Invoice No.</label>
+                <label className="block">
+                  <span className="mb-1 block text-xs font-semibold text-slate-200">Party Invoice No.</span>
                   <Input value={form.invoiceNo} onChange={(e) => update("invoiceNo", e.target.value)} />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-200">Invoice Date</label>
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-xs font-semibold text-slate-200">Invoice Date</span>
                   <Input
                     type="date"
                     value={form.invoiceDate}
                     onChange={(e) => update("invoiceDate", e.target.value)}
                   />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-200">Declared Value (₹)</label>
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-xs font-semibold text-slate-200">Declared Value (₹)</span>
                   <Input
                     type="number"
                     min={0}
                     value={form.declaredValue}
                     onChange={(e) => update("declaredValue", e.target.value)}
                   />
-                </div>
-                <div>
-                  <label className="mb-1 flex items-center justify-between text-xs font-semibold text-slate-200">
+                </label>
+                <label className="block">
+                  <span className="mb-1 flex items-center justify-between text-xs font-semibold text-slate-200">
                     <span>e-Way Bill No.</span>
                     {invalidEwb && (
                       <span className="text-[10px] text-rose-300">12 digits</span>
                     )}
-                  </label>
+                  </span>
                   <Input
                     maxLength={12}
+                    inputMode="numeric"
                     className="font-mono"
                     value={form.ewayBillNo}
                     onChange={(e) => update("ewayBillNo", e.target.value.replace(/\D/g, ""))}
                   />
-                </div>
-                <div className="sm:col-span-2">
-                  <label className="mb-1 block text-xs font-semibold text-slate-200">
+                </label>
+                <label className="block sm:col-span-2">
+                  <span className="mb-1 block text-xs font-semibold text-slate-200">
                     e-Way Bill Expiry Date (Optional)
-                  </label>
+                  </span>
                   <Input
                     type="date"
                     value={form.ewayBillExpiry}
                     onChange={(e) => update("ewayBillExpiry", e.target.value)}
                   />
-                </div>
+                </label>
+                {missingEwbForValue && (
+                  <p className="sm:col-span-2 rounded-lg bg-amber-500/15 px-2.5 py-1.5 text-[11px] font-medium text-amber-200">
+                    Declared value is ₹50,000 or above: an e-Way Bill (12 digits) is mandatory for interstate movement under CGST Rule 138.
+                  </p>
+                )}
+                {ewbExpiryBeforeLr && (
+                  <p className="sm:col-span-2 rounded-lg bg-rose-500/15 px-2.5 py-1.5 text-[11px] font-medium text-rose-200">
+                    e-Way Bill expiry date ({form.ewayBillExpiry}) is earlier than the LR date ({form.lrDate}).
+                  </p>
+                )}
               </div>
             </div>
 
@@ -1219,16 +1307,18 @@ export default function LrBiltyGenerator() {
                   key={row.id}
                   className="hw-well grid gap-2.5 rounded-xl p-3 sm:grid-cols-12"
                 >
-                  <div className="sm:col-span-1">
-                    <label className="text-[11px] font-semibold text-slate-200">Pkgs</label>
+                  <label className="block sm:col-span-1">
+                    <span className="text-[11px] font-semibold text-slate-200">Pkgs</span>
                     <Input
+                      type="number"
+                      min={0}
                       className="mt-0.5 h-9 text-xs"
                       value={row.packages}
                       onChange={(e) => updateCargoRow(row.id, "packages", e.target.value)}
                     />
-                  </div>
-                  <div className="sm:col-span-2">
-                    <label className="text-[11px] font-semibold text-slate-200">Packing</label>
+                  </label>
+                  <label className="block sm:col-span-2">
+                    <span className="text-[11px] font-semibold text-slate-200">Packing</span>
                     <select
                       className="mt-0.5 flex h-9 w-full rounded-lg px-2 text-xs"
                       value={row.packingType}
@@ -1242,38 +1332,44 @@ export default function LrBiltyGenerator() {
                       <option>Bundles</option>
                       <option>Loose</option>
                     </select>
-                  </div>
-                  <div className="sm:col-span-5">
-                    <label className="text-[11px] font-semibold text-slate-200">
+                  </label>
+                  <label className="block sm:col-span-5">
+                    <span className="text-[11px] font-semibold text-slate-200">
                       Item #{idx + 1} Description &amp; Marks
-                    </label>
+                    </span>
                     <Input
                       className="mt-0.5 h-9 text-xs"
                       value={row.description}
                       onChange={(e) => updateCargoRow(row.id, "description", e.target.value)}
                     />
-                  </div>
-                  <div className="sm:col-span-2">
-                    <label className="text-[11px] font-semibold text-slate-200">
+                  </label>
+                  <label className="block sm:col-span-2">
+                    <span className="text-[11px] font-semibold text-slate-200">
                       Actual ({form.weightUnit})
-                    </label>
+                    </span>
                     <Input
+                      type="number"
+                      min={0}
+                      step="any"
                       className="mt-0.5 h-9 text-xs"
                       value={row.actualWeight}
                       onChange={(e) => updateCargoRow(row.id, "actualWeight", e.target.value)}
                     />
-                  </div>
+                  </label>
                   <div className="flex items-end gap-1.5 sm:col-span-2">
-                    <div className="flex-1">
-                      <label className="text-[11px] font-semibold text-slate-200">
+                    <label className="block flex-1">
+                      <span className="text-[11px] font-semibold text-slate-200">
                         Charged ({form.weightUnit})
-                      </label>
+                      </span>
                       <Input
+                        type="number"
+                        min={0}
+                        step="any"
                         className="mt-0.5 h-9 text-xs"
                         value={row.chargedWeight}
                         onChange={(e) => updateCargoRow(row.id, "chargedWeight", e.target.value)}
                       />
-                    </div>
+                    </label>
                     {form.cargoItems.length > 1 && (
                       <button
                         type="button"
@@ -1287,6 +1383,11 @@ export default function LrBiltyGenerator() {
                   </div>
                 </div>
               ))}
+              {chargedBelowActual && (
+                <p className="rounded-lg bg-amber-500/15 px-3 py-1.5 text-[11px] font-medium text-amber-200">
+                  Note: Charged weight is lower than actual weight on one or more cargo rows. Verify billed weight before dispatch.
+                </p>
+              )}
             </div>
           </div>
         )}
@@ -1299,8 +1400,8 @@ export default function LrBiltyGenerator() {
               <p className="border-b border-slate-700/80 pb-2 text-xs font-bold uppercase tracking-wider text-slate-100 sm:col-span-2">
                 Freight &amp; Charges
               </p>
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-200">Freight Basis</label>
+              <label className="block">
+                <span className="mb-1 block text-xs font-semibold text-slate-200">Freight Basis</span>
                 <select
                   className="flex h-10 w-full rounded-xl px-3 py-2 text-sm"
                   value={form.freightBasis}
@@ -1312,61 +1413,72 @@ export default function LrBiltyGenerator() {
                   <option>To Pay</option>
                   <option>Paid</option>
                 </select>
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-200">Basic Freight (₹)</label>
+              </label>
+              <label className="block">
+                <span className="mb-1 block text-xs font-semibold text-slate-200">Basic Freight (₹)</span>
                 <Input
                   type="number"
                   min={0}
                   value={form.basicFreight}
                   onChange={(e) => update("basicFreight", e.target.value)}
                 />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-200">Loading / Hamali (₹)</label>
+              </label>
+              <label className="block">
+                <span className="mb-1 block text-xs font-semibold text-slate-200">Loading / Hamali (₹)</span>
                 <Input
                   type="number"
                   min={0}
                   value={form.loadingCharges}
                   onChange={(e) => update("loadingCharges", e.target.value)}
                 />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-200">Unloading (₹)</label>
+              </label>
+              <label className="block">
+                <span className="mb-1 block text-xs font-semibold text-slate-200">Unloading (₹)</span>
                 <Input
                   type="number"
                   min={0}
                   value={form.unloadingCharges}
                   onChange={(e) => update("unloadingCharges", e.target.value)}
                 />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-200">Bilty Charges (₹)</label>
+              </label>
+              <label className="block">
+                <span className="mb-1 block text-xs font-semibold text-slate-200">Bilty Charges (₹)</span>
                 <Input
                   type="number"
                   min={0}
                   value={form.biltyCharges}
                   onChange={(e) => update("biltyCharges", e.target.value)}
                 />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-200">Other / Detention (₹)</label>
+              </label>
+              <label className="block">
+                <span className="mb-1 block text-xs font-semibold text-slate-200">Other / Detention (₹)</span>
                 <Input
                   type="number"
                   min={0}
                   value={form.otherCharges}
                   onChange={(e) => update("otherCharges", e.target.value)}
                 />
-              </div>
-              <div className="sm:col-span-2">
-                <label className="mb-1 block text-xs font-semibold text-slate-200">Advance Paid to Driver (₹)</label>
+              </label>
+              <label className="block sm:col-span-2">
+                <span className="mb-1 block text-xs font-semibold text-slate-200">
+                  Advance Paid to Driver (₹)
+                  {form.freightBasis === "Paid" && (
+                    <span className="ml-1.5 font-normal text-slate-400">(N/A when Paid)</span>
+                  )}
+                </span>
                 <Input
                   type="number"
                   min={0}
+                  disabled={form.freightBasis === "Paid"}
                   value={form.advancePaid}
                   onChange={(e) => update("advancePaid", e.target.value)}
                 />
-              </div>
+              </label>
+              {advanceExceedsTotal && (
+                <p className="sm:col-span-2 rounded-lg bg-amber-500/15 px-2.5 py-1.5 text-[11px] font-medium text-amber-200">
+                  Advance paid (₹{liveMetrics.advance.toLocaleString("en-IN")}) exceeds Grand Total (₹{liveMetrics.gst.grandTotal.toLocaleString("en-IN")}). Balance is capped at ₹0.
+                </p>
+              )}
             </div>
 
             {/* Panel 2: GST Regime, Live Balance OLED & Risk/Insurance */}
@@ -1377,8 +1489,8 @@ export default function LrBiltyGenerator() {
                 </p>
 
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-200">Tax Mode</label>
+                  <label className="block">
+                    <span className="mb-1 block text-xs font-semibold text-slate-200">Tax Mode</span>
                     <select
                       className="flex h-10 w-full rounded-xl px-3 py-2 text-xs font-medium"
                       value={form.gstMode}
@@ -1389,10 +1501,10 @@ export default function LrBiltyGenerator() {
                       <option value="fcm_18">18% Forward Charge (Full ITC)</option>
                       <option value="exempt">Exempt / Unregistered GTA</option>
                     </select>
-                  </div>
+                  </label>
 
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-200">Risk / Liability</label>
+                  <label className="block">
+                    <span className="mb-1 block text-xs font-semibold text-slate-200">Risk / Liability</span>
                     <select
                       className="flex h-10 w-full rounded-xl px-3 py-2 text-xs font-medium"
                       value={form.riskMode}
@@ -1401,17 +1513,26 @@ export default function LrBiltyGenerator() {
                       <option>At Owner's Risk</option>
                       <option>At Carrier's Risk</option>
                     </select>
-                  </div>
+                  </label>
                 </div>
+
+                {rcmUnregisteredParty && (
+                  <p className="rounded-lg bg-amber-500/15 px-3 py-2 text-[11px] font-medium text-amber-200">
+                    RCM Entry 21A Notice: {form.billingParty} GSTIN is blank. Under Notification 13/2017-CT(R), 5% RCM applies only to specified recipients (factory, society, company, partnership firm, or GST-registered person).
+                  </p>
+                )}
 
                 {(form.gstMode === "fcm_5" || form.gstMode === "fcm_18") && (
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-200">
-                      Tax Split (Auto from GSTIN State Code)
-                    </label>
+                    <p className="mb-1 block text-xs font-semibold text-slate-200">
+                      {transporterState && billingState
+                        ? "Tax Split (Auto from GSTIN State Code)"
+                        : "Tax Split (Manual - enter both GSTINs to auto-detect)"}
+                    </p>
                     <div className="hw-well grid grid-cols-2 gap-1.5 rounded-xl p-1">
                       <button
                         type="button"
+                        aria-pressed={form.supplyType === "intra"}
                         onClick={() => update("supplyType", "intra")}
                         className={`min-h-[38px] rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all ${
                           form.supplyType === "intra" ? "hw-key-navy text-white" : "text-slate-300 hover:text-white"
@@ -1421,6 +1542,7 @@ export default function LrBiltyGenerator() {
                       </button>
                       <button
                         type="button"
+                        aria-pressed={form.supplyType === "inter"}
                         onClick={() => update("supplyType", "inter")}
                         className={`min-h-[38px] rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all ${
                           form.supplyType === "inter" ? "hw-key-navy text-white" : "text-slate-300 hover:text-white"
@@ -1457,11 +1579,13 @@ export default function LrBiltyGenerator() {
                 {form.insured && (
                   <div className="grid gap-2.5 sm:grid-cols-2">
                     <Input
+                      aria-label="Insurer Name"
                       placeholder="Insurer Name"
                       value={form.insurerName}
                       onChange={(e) => update("insurerName", e.target.value)}
                     />
                     <Input
+                      aria-label="Policy Number"
                       placeholder="Policy Number"
                       value={form.policyNo}
                       onChange={(e) => update("policyNo", e.target.value)}
@@ -1469,16 +1593,16 @@ export default function LrBiltyGenerator() {
                   </div>
                 )}
 
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-200">
+                <label className="block">
+                  <span className="mb-1 block text-xs font-semibold text-slate-200">
                     Special Remarks (Optional)
-                  </label>
+                  </span>
                   <Input
                     placeholder="e.g. Deliver only against original consignee stamp"
                     value={form.remarks}
                     onChange={(e) => update("remarks", e.target.value)}
                   />
-                </div>
+                </label>
               </div>
 
               <div className="hw-lcd-panel grid grid-cols-3 gap-3 rounded-xl p-3.5 text-xs tabular-nums text-white">
@@ -1490,10 +1614,14 @@ export default function LrBiltyGenerator() {
                 </div>
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
-                    Tax ({liveMetrics.gst.ratePct}%)
+                    {form.gstMode === "rcm_5"
+                      ? "Tax (5% RCM)"
+                      : `Tax (${liveMetrics.gst.ratePct}%)`}
                   </p>
                   <p className="mt-0.5 font-mono text-sm font-bold text-white">
-                    ₹{Math.round(liveMetrics.gst.gstAmount).toLocaleString("en-IN")}
+                    {form.gstMode === "rcm_5"
+                      ? "₹0 (RCM)"
+                      : `₹${liveMetrics.displayTax.toLocaleString("en-IN")}`}
                   </p>
                 </div>
                 <div className="text-right">
@@ -1720,7 +1848,11 @@ export default function LrBiltyGenerator() {
               )}
               <span className="flex flex-col">
                 <span className="text-sm font-bold leading-tight">
-                  {exportingMode === "png" ? "Saving PNG..." : "Download PNG Image"}
+                  {exportingMode === "png"
+                    ? "Saving PNG..."
+                    : form.printLayout === "three-copy"
+                      ? `Download Copy ${previewCopyIndex + 1} PNG`
+                      : "Download PNG Image"}
                 </span>
                 <span className="text-[11px] font-medium text-slate-200">
                   2.5x HD WhatsApp &amp; Email Ready

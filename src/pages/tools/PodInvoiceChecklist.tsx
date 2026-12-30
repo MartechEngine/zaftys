@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { AlertTriangle, CheckCircle2, Download, ReceiptText } from "lucide-react";
+import { Link } from "react-router-dom";
+import { AlertTriangle, ArrowRight, CheckCircle2, Download, ReceiptText } from "lucide-react";
 import {
   GlobalToolShell,
   type GlobalCurrency,
@@ -41,6 +42,7 @@ type PodPacketState = {
   hasRateCon: boolean;
   hasBol: boolean;
   hasSignedPod: boolean;
+  hasCleanPod: boolean;
   hasAccessorialReceipts: boolean;
 };
 
@@ -61,6 +63,7 @@ const INITIAL_STATE: PodPacketState = {
   hasRateCon: true,
   hasBol: true,
   hasSignedPod: true,
+  hasCleanPod: true,
   hasAccessorialReceipts: false,
 };
 
@@ -79,6 +82,7 @@ const BLANK_STATE: PodPacketState = {
   hasRateCon: false,
   hasBol: false,
   hasSignedPod: false,
+  hasCleanPod: false,
   hasAccessorialReceipts: false,
 };
 
@@ -90,24 +94,32 @@ export default function PodInvoiceChecklist() {
   const [importNotice, setImportNotice] = useState<string>("");
   const sym = SYMBOLS[state.currency] ?? "$";
 
-  const audit = useMemo(
-    () =>
-      auditInvoicePacket({
-        agreedLinehaul: state.agreedLinehaul,
-        agreedFsc: state.agreedFsc,
-        agreedAccessorials: state.agreedAccessorials,
-        billedInvoiceTotal: state.billedInvoiceTotal,
-        hasRateCon: state.hasRateCon,
-        hasBol: state.hasBol,
-        hasSignedPod: state.hasSignedPod,
-        hasAccessorialReceipts: state.hasAccessorialReceipts,
-        hasLoadReference: state.hasLoadReference,
-        deliveryDateIso: state.deliveryDateIso,
-        netPaymentDays: state.netPaymentDays,
-        currencySymbol: sym,
-      }),
-    [state, sym],
-  );
+  const hasCleanPod = state.hasCleanPod ?? true;
+  const audit = useMemo(() => {
+    const base = auditInvoicePacket({
+      agreedLinehaul: state.agreedLinehaul,
+      agreedFsc: state.agreedFsc,
+      agreedAccessorials: state.agreedAccessorials,
+      billedInvoiceTotal: state.billedInvoiceTotal,
+      hasRateCon: state.hasRateCon,
+      hasBol: state.hasBol,
+      hasSignedPod: state.hasSignedPod,
+      hasAccessorialReceipts: state.hasAccessorialReceipts,
+      hasLoadReference: state.hasLoadReference,
+      deliveryDateIso: state.deliveryDateIso,
+      netPaymentDays: state.netPaymentDays,
+      currencySymbol: sym,
+    });
+    const warnings = [...base.warnings];
+    if (!hasCleanPod) {
+      warnings.push("POD has OS&D (Overage, Shortage, or Damage) exceptions, resolve claim documentation before factoring or invoicing.");
+    }
+    return {
+      ...base,
+      warnings,
+      readyToSubmit: warnings.length === 0,
+    };
+  }, [state, sym, hasCleanPod]);
 
   const handleImportShared = () => {
     const shared = readSharedDispatchLoad();
@@ -147,6 +159,7 @@ export default function PodInvoiceChecklist() {
       badge: "ZAFTYS Billing Packet Cover",
       timezone: "UTC",
       footerUrl: "zaftys.com/free-tools",
+      currencyNote: true,
       sections: [
         {
           heading: "Billing Summary",
@@ -177,6 +190,7 @@ export default function PodInvoiceChecklist() {
             ["Signed Rate Confirmation", state.hasRateCon ? "Included" : "MISSING"],
             ["Bill of Lading (BOL)", state.hasBol ? "Included" : "MISSING"],
             ["Signed Proof of Delivery (POD)", state.hasSignedPod ? "Included" : "MISSING"],
+            ["Clean POD (No OS&D Exceptions)", hasCleanPod ? "Confirmed Clean" : "OS&D EXCEPTION"],
             [
               "Accessorial Receipts",
               state.hasAccessorialReceipts
@@ -349,9 +363,19 @@ export default function PodInvoiceChecklist() {
                   }
                 />
               </label>
-              <label className="block text-xs font-semibold text-slate-300">
-                Billed Invoice Total ({sym})
+              <div className="block text-xs font-semibold text-slate-300">
+                <div className="flex items-center justify-between gap-2">
+                  <label htmlFor="pod-billed-total">Billed Invoice Total ({sym})</label>
+                  <button
+                    type="button"
+                    onClick={() => setState((p) => ({ ...p, billedInvoiceTotal: audit.agreedTotal }))}
+                    className="text-[11px] font-bold text-sky-300 hover:underline"
+                  >
+                    Match Agreed
+                  </button>
+                </div>
                 <ToolNumberInput
+                  id="pod-billed-total"
                   min={0}
                   className="mt-1"
                   value={state.billedInvoiceTotal}
@@ -359,7 +383,7 @@ export default function PodInvoiceChecklist() {
                     setState((p) => ({ ...p, billedInvoiceTotal }))
                   }
                 />
-              </label>
+              </div>
             </div>
           </div>
 
@@ -371,13 +395,14 @@ export default function PodInvoiceChecklist() {
                 ["hasRateCon", "Signed Rate Confirmation attached"],
                 ["hasBol", "Legible Bill of Lading (BOL / Consignment Note)"],
                 ["hasSignedPod", "Receiver-signed Proof of Delivery (POD) with date/time"],
+                ["hasCleanPod", "Clean POD - no OS&D (shortage/damage) exceptions noted"],
                 ["hasAccessorialReceipts", "Supporting lumper / detention / scale receipts attached"],
               ].map(([key, label]) => (
                 <label key={key} className="flex items-start gap-2.5 cursor-pointer">
                   <input
                     type="checkbox"
                     className="mt-1 h-4 w-4 rounded border-slate-500"
-                    checked={Boolean(state[key as keyof PodPacketState])}
+                    checked={key === "hasCleanPod" ? hasCleanPod : Boolean(state[key as keyof PodPacketState])}
                     onChange={(e) => setState((p) => ({ ...p, [key]: e.target.checked }))}
                   />
                   <span>{label}</span>
@@ -444,6 +469,14 @@ export default function PodInvoiceChecklist() {
           onClearBlank={() => setState({ ...BLANK_STATE, currency: state.currency })}
           onReset={clearState}
           pdfLabel="Download Packet Cover PDF"
+          extraActions={
+            <Link
+              to={`${paths.globalToolsMap.freightFactoringCalculator}?invoice=${Math.round(audit.billed || audit.agreedTotal)}&netDays=${state.netPaymentDays}`}
+              className="hw-key hw-key-tone-amber inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-white"
+            >
+              Compare Factoring vs QuickPay <ArrowRight size={13} />
+            </Link>
+          }
         />
       </div>
     </GlobalToolShell>

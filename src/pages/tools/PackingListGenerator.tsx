@@ -9,27 +9,34 @@ import { ToolActionBar } from "@/components/resources/ToolActionBar";
 import { Input } from "@/components/ui/input";
 import { ToolNumberInput } from "@/components/tools/ToolNumberInput";
 import { EXIM_DOC_DRAFT_KEY } from "@/pages/tools/CommercialInvoiceGenerator";
-import { sanitizePdfText } from "@/lib/tools/tool-pdf";
+import { sanitizePdfFilename, sanitizePdfText } from "@/lib/tools/tool-pdf";
 import { useToolStorage } from "@/lib/tools/useToolStorage";
 import { paths } from "@/lib/site-paths";
 
+/** Stored in canonical metric (cm, kg) so toggling Metric <-> Imperial has zero rounding drift. */
 type PackingRow = {
   id: string;
   pkgRange: string;
   pkgType: string;
   description: string;
   qty: number;
-  netWt: number;
-  grossWt: number;
-  length: number;
-  width: number;
-  height: number;
+  netWt: number; // kg
+  grossWt: number; // kg
+  length: number; // cm
+  width: number; // cm
+  height: number; // cm
 };
 
 const CM_PER_IN = 2.54;
 const KG_PER_LB = 0.45359237;
+const CFT_PER_CBM = 35.3146667;
 const round2 = (n: number) => Math.round(n * 100) / 100;
 const round3 = (n: number) => Math.round(n * 1000) / 1000;
+
+const cmToDisp = (cm: number, u: GlobalUnitSystem) => (u === "metric" ? cm : cm / CM_PER_IN);
+const dispToCm = (v: number, u: GlobalUnitSystem) => (u === "metric" ? v : v * CM_PER_IN);
+const kgToDisp = (kg: number, u: GlobalUnitSystem) => (u === "metric" ? kg : kg / KG_PER_LB);
+const dispToKg = (v: number, u: GlobalUnitSystem) => (u === "metric" ? v : v * KG_PER_LB);
 
 type PackingListState = {
   unitSystem: GlobalUnitSystem;
@@ -38,6 +45,9 @@ type PackingListState = {
   consigneeName: string;
   consigneeAddress: string;
   invoiceRef: string;
+  poNumber: string;
+  portLoading: string;
+  portDischarge: string;
   packingDate: string;
   shippingMarks: string;
   rows: PackingRow[];
@@ -45,8 +55,9 @@ type PackingListState = {
 
 const PackingListGenerator = () => {
   const [importedBanner, setImportedBanner] = useState(false);
+  const [exportBlockMsg, setExportBlockMsg] = useState<string | null>(null);
   const [state, setState, clearState] = useToolStorage<PackingListState>(
-    "zaftys_global_packing_list_v1",
+    "zaftys_global_packing_list_v2",
     {
       unitSystem: "metric",
       shipperName: "Apex Global Exports Ltd.",
@@ -54,11 +65,14 @@ const PackingListGenerator = () => {
       consigneeName: "Pacific Trade Imports LLC",
       consigneeAddress: "1800 Port Blvd, Long Beach, CA 90802, USA",
       invoiceRef: "CI-2026-0842",
+      poNumber: "PO-99412",
+      portLoading: "Rotterdam, NL",
+      portDischarge: "Long Beach, CA",
       packingDate: new Date().toISOString().slice(0, 10),
       shippingMarks: "PTI / LAX / MADE IN NL",
       rows: [
-        { id: "1", pkgRange: "CTN 1–20", pkgType: "Carton", description: "Industrial Stainless Valves (DN50)", qty: 20, netWt: 18, grossWt: 19.5, length: 60, width: 40, height: 40 },
-        { id: "2", pkgRange: "CTN 21–25", pkgType: "Carton", description: "EPDM Flange Gaskets (Set of 10)", qty: 5, netWt: 12, grossWt: 13.2, length: 50, width: 40, height: 35 },
+        { id: "1", pkgRange: "CTN 1-20", pkgType: "Carton", description: "Industrial Stainless Valves (DN50)", qty: 20, netWt: 18, grossWt: 19.5, length: 60, width: 40, height: 40 },
+        { id: "2", pkgRange: "CTN 21-25", pkgType: "Carton", description: "EPDM Flange Gaskets (Set of 10)", qty: 5, netWt: 12, grossWt: 13.2, length: 50, width: 40, height: 35 },
       ],
     },
   );
@@ -69,6 +83,9 @@ const PackingListGenerator = () => {
     consigneeName,
     consigneeAddress,
     invoiceRef,
+    poNumber = "",
+    portLoading = "",
+    portDischarge = "",
     packingDate,
     shippingMarks,
     rows,
@@ -79,6 +96,9 @@ const PackingListGenerator = () => {
   const setConsigneeName = (v: string) => setState((p) => ({ ...p, consigneeName: v }));
   const setConsigneeAddress = (v: string) => setState((p) => ({ ...p, consigneeAddress: v }));
   const setInvoiceRef = (v: string) => setState((p) => ({ ...p, invoiceRef: v }));
+  const setPoNumber = (v: string) => setState((p) => ({ ...p, poNumber: v }));
+  const setPortLoading = (v: string) => setState((p) => ({ ...p, portLoading: v }));
+  const setPortDischarge = (v: string) => setState((p) => ({ ...p, portDischarge: v }));
   const setPackingDate = (v: string) => setState((p) => ({ ...p, packingDate: v }));
   const setShippingMarks = (v: string) => setState((p) => ({ ...p, shippingMarks: v }));
   const setRows = (v: PackingRow[] | ((prev: PackingRow[]) => PackingRow[])) =>
@@ -96,16 +116,21 @@ const PackingListGenerator = () => {
         consigneeName?: string;
         consigneeAddress?: string;
         invoiceNumber?: string;
+        poNumber?: string;
+        portLoading?: string;
+        portDischarge?: string;
         items?: { pkgRange: string; description: string; qty: number }[];
       };
       setState((prev) => ({
         ...prev,
-        unitSystem: "metric", // Default injected package dims (60x40x40 cm, 15 kg) are metric
         shipperName: draft.exporterName || prev.shipperName,
         shipperAddress: draft.exporterAddress || prev.shipperAddress,
         consigneeName: draft.consigneeName || prev.consigneeName,
         consigneeAddress: draft.consigneeAddress || prev.consigneeAddress,
         invoiceRef: draft.invoiceNumber || prev.invoiceRef,
+        poNumber: draft.poNumber ?? prev.poNumber,
+        portLoading: draft.portLoading ?? prev.portLoading,
+        portDischarge: draft.portDischarge ?? prev.portDischarge,
         rows:
           Array.isArray(draft.items) && draft.items.length > 0
             ? draft.items.map((it, idx) => ({
@@ -130,18 +155,7 @@ const PackingListGenerator = () => {
 
   const handleUnitChange = (next: GlobalUnitSystem) => {
     if (next === unitSystem) return;
-    const lenFactor = next === "imperial" ? 1 / CM_PER_IN : CM_PER_IN;
-    const wtFactor = next === "imperial" ? 1 / KG_PER_LB : KG_PER_LB;
-    setRows((prev) =>
-      prev.map((r) => ({
-        ...r,
-        length: round2(r.length * lenFactor),
-        width: round2(r.width * lenFactor),
-        height: round2(r.height * lenFactor),
-        netWt: round2(r.netWt * wtFactor),
-        grossWt: round2(r.grossWt * wtFactor),
-      })),
-    );
+    // Canonical cm/kg values stay untouched; only display unit switches.
     setUnitSystem(next);
   };
 
@@ -150,14 +164,18 @@ const PackingListGenerator = () => {
     let totalNetKg = 0;
     let totalGrossKg = 0;
     let totalCbm = 0;
+    let hasGrossBelowNet = false;
+    let hasZeroWeight = false;
 
     for (const r of rows) {
       const qty = Math.max(0, Number(r.qty) || 0);
-      const lCm = Math.max(0, Number(r.length) || 0) * (unitSystem === "metric" ? 1 : CM_PER_IN);
-      const wCm = Math.max(0, Number(r.width) || 0) * (unitSystem === "metric" ? 1 : CM_PER_IN);
-      const hCm = Math.max(0, Number(r.height) || 0) * (unitSystem === "metric" ? 1 : CM_PER_IN);
-      const netKg = Math.max(0, Number(r.netWt) || 0) * (unitSystem === "metric" ? 1 : KG_PER_LB);
-      const grossKg = Math.max(0, Number(r.grossWt) || 0) * (unitSystem === "metric" ? 1 : KG_PER_LB);
+      const lCm = Math.max(0, Number(r.length) || 0);
+      const wCm = Math.max(0, Number(r.width) || 0);
+      const hCm = Math.max(0, Number(r.height) || 0);
+      const netKg = Math.max(0, Number(r.netWt) || 0);
+      const grossKg = Math.max(0, Number(r.grossWt) || 0);
+      if (grossKg + 1e-6 < netKg) hasGrossBelowNet = true;
+      if (qty > 0 && grossKg <= 0) hasZeroWeight = true;
 
       totalPkgs += qty;
       totalNetKg += netKg * qty;
@@ -165,19 +183,28 @@ const PackingListGenerator = () => {
       totalCbm += (lCm * wCm * hCm * qty) / 1_000_000;
     }
 
-    return { totalPkgs, totalNetKg, totalGrossKg, totalCbm };
-  }, [rows, unitSystem]);
+    return {
+      totalPkgs,
+      totalNetKg,
+      totalGrossKg,
+      totalNetLbs: totalNetKg / KG_PER_LB,
+      totalGrossLbs: totalGrossKg / KG_PER_LB,
+      totalCbm,
+      totalCft: totalCbm * CFT_PER_CBM,
+      hasGrossBelowNet,
+      hasZeroWeight,
+    };
+  }, [rows]);
 
   const addRow = () => {
     setRows((prev) => [
       ...prev,
-      unitSystem === "metric"
-        ? { id: String(Date.now()), pkgRange: `PKG ${prev.length + 1}`, pkgType: "Carton", description: "Cargo Item", qty: 1, netWt: 15, grossWt: 16.5, length: 50, width: 40, height: 40 }
-        : { id: String(Date.now()), pkgRange: `PKG ${prev.length + 1}`, pkgType: "Carton", description: "Cargo Item", qty: 1, netWt: 33, grossWt: 36.4, length: 20, width: 16, height: 16 },
+      { id: String(Date.now()), pkgRange: `PKG ${prev.length + 1}`, pkgType: "Carton", description: "Cargo Item", qty: 1, netWt: 15, grossWt: 16.5, length: 50, width: 40, height: 40 },
     ]);
   };
 
   const updateRow = (id: string, patch: Partial<PackingRow>) => {
+    setExportBlockMsg(null);
     setRows((prev) => prev.map((r) => (r.id === id ? { ...r, ...patch } : r)));
   };
 
@@ -186,6 +213,16 @@ const PackingListGenerator = () => {
   };
 
   const handleDownloadPdf = async () => {
+    if (totals.hasGrossBelowNet) {
+      setExportBlockMsg("Fix package weights before downloading: Gross Weight cannot be less than Net Weight.");
+      return;
+    }
+    if (totals.hasZeroWeight) {
+      setExportBlockMsg("Enter Gross Weight (> 0) for every package row before downloading (imported rows start at 0).");
+      return;
+    }
+    setExportBlockMsg(null);
+
     const { jsPDF } = await import("jspdf");
     const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
     const m = 14;
@@ -199,7 +236,12 @@ const PackingListGenerator = () => {
     doc.text("EXPORT PACKING LIST", m, 14);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
-    doc.text(sanitizePdfText(`Invoice Ref: ${invoiceRef}   |   Date: ${packingDate}`), 196, 14, { align: "right" });
+    doc.text(
+      sanitizePdfText(`Invoice Ref: ${invoiceRef}${poNumber ? `  |  PO: ${poNumber}` : ""}  |  Date: ${packingDate}`),
+      196,
+      14,
+      { align: "right" },
+    );
 
     y = 32;
     doc.setTextColor(20, 30, 45);
@@ -215,7 +257,14 @@ const PackingListGenerator = () => {
     doc.text(consLines, 110, y + 5);
 
     y += Math.max(shipLines.length, consLines.length) * 4 + 8;
-    const marksLines = doc.splitTextToSize(sanitizePdfText(`Shipping Marks & Numbers: ${shippingMarks}`), 182);
+    const metaLine = [
+      shippingMarks ? `Shipping Marks: ${shippingMarks}` : "",
+      portLoading ? `POL: ${portLoading}` : "",
+      portDischarge ? `POD: ${portDischarge}` : "",
+    ]
+      .filter(Boolean)
+      .join("   |   ");
+    const marksLines = doc.splitTextToSize(sanitizePdfText(metaLine || "Shipping Marks: -"), 182);
     doc.text(marksLines, m, y);
     y += marksLines.length * 4.2 + 4;
 
@@ -239,16 +288,19 @@ const PackingListGenerator = () => {
 
     for (const r of rows) {
       const qty = Math.max(0, Number(r.qty) || 0);
-      const lCm = Math.max(0, unitSystem === "metric" ? r.length : r.length * CM_PER_IN);
-      const wCm = Math.max(0, unitSystem === "metric" ? r.width : r.width * CM_PER_IN);
-      const hCm = Math.max(0, unitSystem === "metric" ? r.height : r.height * CM_PER_IN);
-      const netKg = Math.max(0, unitSystem === "metric" ? r.netWt : r.netWt * KG_PER_LB) * qty;
-      const grossKg = Math.max(0, unitSystem === "metric" ? r.grossWt : r.grossWt * KG_PER_LB) * qty;
+      const lCm = Math.max(0, r.length);
+      const wCm = Math.max(0, r.width);
+      const hCm = Math.max(0, r.height);
+      const netKg = Math.max(0, r.netWt) * qty;
+      const grossKg = Math.max(0, r.grossWt) * qty;
       const rowCbm = (lCm * wCm * hCm * qty) / 1_000_000;
 
       const pkgLines = doc.splitTextToSize(sanitizePdfText(r.pkgRange || "-"), 19);
       const descLines = doc.splitTextToSize(sanitizePdfText(`${r.description} (${r.pkgType})`), 62);
-      const dimsLines = doc.splitTextToSize(`${round2(r.length)}x${round2(r.width)}x${round2(r.height)}`, 22);
+      const dimsLines = doc.splitTextToSize(
+        `${round2(cmToDisp(lCm, unitSystem))}x${round2(cmToDisp(wCm, unitSystem))}x${round2(cmToDisp(hCm, unitSystem))}`,
+        22,
+      );
       const rowH = Math.max(7, Math.max(pkgLines.length, descLines.length, dimsLines.length) * 4.2 + 2.5);
       if (y + rowH > 268) {
         doc.addPage();
@@ -266,14 +318,18 @@ const PackingListGenerator = () => {
       y += rowH;
     }
 
-    if (y + 24 > 280) {
+    if (y + 28 > 280) {
       doc.addPage();
       y = 18;
     }
     y += 6;
     doc.setFont("helvetica", "bold");
+    const imperialTotalsSuffix =
+      unitSystem === "imperial"
+        ? ` (${round2(totals.totalNetLbs)} lbs net / ${round2(totals.totalGrossLbs)} lbs gross / ${round2(totals.totalCft)} cu ft)`
+        : "";
     const totalsLines = doc.splitTextToSize(
-      `TOTALS: ${totals.totalPkgs} Packages  |  Net: ${round2(totals.totalNetKg)} kg  |  Gross: ${round2(totals.totalGrossKg)} kg  |  Volume: ${round3(totals.totalCbm)} CBM`,
+      `TOTALS: ${totals.totalPkgs} Packages  |  Net: ${round2(totals.totalNetKg)} kg  |  Gross: ${round2(totals.totalGrossKg)} kg  |  Volume: ${round3(totals.totalCbm)} CBM${imperialTotalsSuffix}`,
       182,
     );
     doc.text(totalsLines, m, y);
@@ -292,8 +348,8 @@ const PackingListGenerator = () => {
       doc.text(`Page ${p} of ${totalPages}`, 196, 288, { align: "right" });
     }
 
-    const safeFile = (invoiceRef || "zaftys").replace(/[^A-Za-z0-9_-]/g, "-");
-    doc.save(`packing-list-${safeFile}.pdf`);
+    const safeFile = sanitizePdfFilename(`packing-list-${invoiceRef || "zaftys"}`, "packing-list");
+    doc.save(`${safeFile}.pdf`);
   };
 
   return (
@@ -356,17 +412,29 @@ const PackingListGenerator = () => {
           </div>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
           <label className="block">
-            <span className="mb-1 block text-[10px] uppercase text-slate-400">Invoice Reference #</span>
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Invoice Ref #</span>
             <Input value={invoiceRef} onChange={(e) => setInvoiceRef(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
           </label>
           <label className="block">
-            <span className="mb-1 block text-[10px] uppercase text-slate-400">Packing List Date</span>
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">PO Reference</span>
+            <Input value={poNumber} onChange={(e) => setPoNumber(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Packing Date</span>
             <Input type="date" value={packingDate} onChange={(e) => setPackingDate(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
           </label>
           <label className="block">
-            <span className="mb-1 block text-[10px] uppercase text-slate-400">Shipping Marks & Numbers</span>
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Port of Loading</span>
+            <Input value={portLoading} onChange={(e) => setPortLoading(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Port of Discharge</span>
+            <Input value={portDischarge} onChange={(e) => setPortDischarge(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[10px] uppercase text-slate-400">Shipping Marks</span>
             <Input value={shippingMarks} onChange={(e) => setShippingMarks(e.target.value)} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
           </label>
         </div>
@@ -381,13 +449,16 @@ const PackingListGenerator = () => {
             </button>
           </div>
           {rows.map((r) => {
-            const invalidWeight = r.grossWt < r.netWt;
+            const invalidWeight = r.grossWt + 1e-6 < r.netWt;
+            const rowNetKg = Math.max(0, r.netWt) * Math.max(0, r.qty);
+            const rowGrossKg = Math.max(0, r.grossWt) * Math.max(0, r.qty);
+            const rowCbm = (Math.max(0, r.length) * Math.max(0, r.width) * Math.max(0, r.height) * Math.max(0, r.qty)) / 1_000_000;
             return (
               <div key={r.id} className="space-y-2 rounded-xl border border-white/10 bg-white/5 p-3">
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-12">
                   <label className="block sm:col-span-2">
                     <span className="mb-1 block text-[10px] uppercase text-slate-400">Pkg # / Marks</span>
-                    <Input value={r.pkgRange} onChange={(e) => updateRow(r.id, { pkgRange: e.target.value })} placeholder="CTN 1–20" className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+                    <Input value={r.pkgRange} onChange={(e) => updateRow(r.id, { pkgRange: e.target.value })} placeholder="CTN 1-20" className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
                   </label>
                   <label className="block sm:col-span-2">
                     <span className="mb-1 block text-[10px] uppercase text-slate-400">Pkg Type</span>
@@ -417,34 +488,50 @@ const PackingListGenerator = () => {
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
                   <label className="block">
                     <span className="mb-1 block text-[10px] uppercase text-slate-400">Net Wt/Pkg ({unitSystem === "metric" ? "kg" : "lbs"})</span>
-                    <ToolNumberInput min={0} value={r.netWt} onValueChange={(v) => updateRow(r.id, { netWt: v })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+                    <ToolNumberInput min={0} value={round2(kgToDisp(r.netWt, unitSystem))} onValueChange={(v) => updateRow(r.id, { netWt: dispToKg(v, unitSystem) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
                   </label>
                   <label className="block">
                     <span className="mb-1 block text-[10px] uppercase text-slate-400">Gross Wt/Pkg ({unitSystem === "metric" ? "kg" : "lbs"})</span>
-                    <ToolNumberInput min={0} value={r.grossWt} onValueChange={(v) => updateRow(r.id, { grossWt: v })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+                    <ToolNumberInput min={0} value={round2(kgToDisp(r.grossWt, unitSystem))} onValueChange={(v) => updateRow(r.id, { grossWt: dispToKg(v, unitSystem) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
                   </label>
                   <label className="block">
                     <span className="mb-1 block text-[10px] uppercase text-slate-400">L ({unitSystem === "metric" ? "cm" : "in"})</span>
-                    <ToolNumberInput min={0} value={r.length} onValueChange={(v) => updateRow(r.id, { length: v })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+                    <ToolNumberInput min={0} value={round2(cmToDisp(r.length, unitSystem))} onValueChange={(v) => updateRow(r.id, { length: dispToCm(v, unitSystem) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
                   </label>
                   <label className="block">
                     <span className="mb-1 block text-[10px] uppercase text-slate-400">W ({unitSystem === "metric" ? "cm" : "in"})</span>
-                    <ToolNumberInput min={0} value={r.width} onValueChange={(v) => updateRow(r.id, { width: v })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+                    <ToolNumberInput min={0} value={round2(cmToDisp(r.width, unitSystem))} onValueChange={(v) => updateRow(r.id, { width: dispToCm(v, unitSystem) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
                   </label>
                   <label className="block">
                     <span className="mb-1 block text-[10px] uppercase text-slate-400">H ({unitSystem === "metric" ? "cm" : "in"})</span>
-                    <ToolNumberInput min={0} value={r.height} onValueChange={(v) => updateRow(r.id, { height: v })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+                    <ToolNumberInput min={0} value={round2(cmToDisp(r.height, unitSystem))} onValueChange={(v) => updateRow(r.id, { height: dispToCm(v, unitSystem) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
                   </label>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/5 pt-1.5 text-[11px] text-slate-300">
+                  <span>
+                    Row Total: <strong className="text-white">{round2(rowNetKg)} kg</strong> net ·{" "}
+                    <strong className="text-white">{round2(rowGrossKg)} kg</strong> gross ·{" "}
+                    <strong className="text-sky-300">{round3(rowCbm)} CBM</strong>
+                  </span>
+                  {r.grossWt <= 0 ? (
+                    <span className="font-semibold text-amber-300">Enter package weight &amp; dims</span>
+                  ) : null}
                 </div>
                 {invalidWeight ? (
                   <p className="text-[11px] font-semibold text-amber-300">
-                    Warning: Gross weight ({r.grossWt}) is less than Net weight ({r.netWt}), customs/SOLAS VGM will reject this.
+                    Warning: Gross weight ({round2(kgToDisp(r.grossWt, unitSystem))}) is less than Net weight ({round2(kgToDisp(r.netWt, unitSystem))}), customs/SOLAS VGM will reject this.
                   </p>
                 ) : null}
               </div>
             );
           })}
         </div>
+
+        {exportBlockMsg ? (
+          <p className="rounded-lg border border-rose-400/40 bg-rose-500/15 px-3 py-2 text-xs font-semibold text-rose-200">
+            {exportBlockMsg}
+          </p>
+        ) : null}
 
         <div className="grid gap-3 rounded-xl border border-sky-400/30 bg-slate-950/75 p-4 sm:grid-cols-4">
           <div>
@@ -454,14 +541,23 @@ const PackingListGenerator = () => {
           <div>
             <div className="text-[11px] text-slate-400">Total Net Weight</div>
             <div className="text-xl font-bold text-white">{round2(totals.totalNetKg)} kg</div>
+            {unitSystem === "imperial" && (
+              <div className="text-xs text-slate-400">{round2(totals.totalNetLbs)} lbs</div>
+            )}
           </div>
           <div>
             <div className="text-[11px] text-slate-400">Total Gross Weight</div>
             <div className="text-xl font-bold text-white">{round2(totals.totalGrossKg)} kg</div>
+            {unitSystem === "imperial" && (
+              <div className="text-xs text-slate-400">{round2(totals.totalGrossLbs)} lbs</div>
+            )}
           </div>
           <div>
             <div className="text-[11px] text-sky-200">Total Volume</div>
             <div className="text-xl font-bold text-sky-300">{round3(totals.totalCbm)} CBM</div>
+            {unitSystem === "imperial" && (
+              <div className="text-xs text-slate-400">{round2(totals.totalCft)} cu ft</div>
+            )}
           </div>
         </div>
 

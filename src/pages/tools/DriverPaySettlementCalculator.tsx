@@ -23,7 +23,6 @@ const SYMBOLS: Record<GlobalCurrency, string> = {
   GBP: "£",
   INR: "₹",
 };
-const round2 = (n: number) => Math.round(n * 100) / 100;
 const MI_TO_KM = 1.60934;
 
 type SettlementState = {
@@ -43,6 +42,7 @@ type SettlementState = {
   detentionPay: number;
   layoverStopPay: number;
   bonusReimbursements: number;
+  expenseReimbursements: number;
   fuelAdvance: number;
   escrowDeduction: number;
   insuranceLeaseDeduction: number;
@@ -66,6 +66,7 @@ const INITIAL_STATE: SettlementState = {
   detentionPay: 75,
   layoverStopPay: 50,
   bonusReimbursements: 40,
+  expenseReimbursements: 0,
   fuelAdvance: 150,
   escrowDeduction: 0,
   insuranceLeaseDeduction: 0,
@@ -83,6 +84,7 @@ const BLANK_STATE: SettlementState = {
   detentionPay: 0,
   layoverStopPay: 0,
   bonusReimbursements: 0,
+  expenseReimbursements: 0,
   fuelAdvance: 0,
   escrowDeduction: 0,
   insuranceLeaseDeduction: 0,
@@ -150,6 +152,7 @@ export default function DriverPaySettlementCalculator() {
       badge: "ZAFTYS Driver Settlement",
       timezone: "UTC",
       footerUrl: "zaftys.com/free-tools",
+      currencyNote: true,
       sections: [
         {
           heading: "Earnings Breakdown",
@@ -159,8 +162,13 @@ export default function DriverPaySettlementCalculator() {
             ["Base Pay", formatSignedCurrency(calc.basePay, sym)],
             ["Detention Pay", formatSignedCurrency(Math.max(0, state.detentionPay), sym)],
             ["Layover / Extra Stop Pay", formatSignedCurrency(Math.max(0, state.layoverStopPay), sym)],
-            ["Bonus / Reimbursements", formatSignedCurrency(Math.max(0, state.bonusReimbursements), sym)],
-            ["Gross Driver Pay", formatSignedCurrency(calc.grossPay, sym)],
+            ["Taxable Bonus", formatSignedCurrency(Math.max(0, state.bonusReimbursements), sym)],
+            ["Taxable Gross Pay", formatSignedCurrency(calc.taxableGrossPay, sym)],
+            ["Non-Taxable Expense Reimbursements", formatSignedCurrency(Math.max(0, state.expenseReimbursements ?? 0), sym)],
+            ...(calc.effectivePayPerMile !== null
+              ? [[`Effective Pay / ${distUnit}`, formatSignedCurrency(calc.effectivePayPerMile, sym)] as [string, string]]
+              : []),
+            ["Total Gross Payout", formatSignedCurrency(calc.grossPay, sym)],
           ],
         },
         {
@@ -354,7 +362,7 @@ export default function DriverPaySettlementCalculator() {
         <div className="grid gap-4 md:grid-cols-2">
           <div className="hw-module rounded-xl p-4 space-y-3">
             <h2 className="text-sm font-bold text-white">Additions ({sym})</h2>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2">
               <label className="text-xs font-semibold text-slate-300">
                 Detention
                 <ToolNumberInput
@@ -374,12 +382,21 @@ export default function DriverPaySettlementCalculator() {
                 />
               </label>
               <label className="text-xs font-semibold text-slate-300">
-                Bonus / Reimb.
+                Taxable Bonus
                 <ToolNumberInput
                   min={0}
                   className="mt-1"
                   value={state.bonusReimbursements}
                   onValueChange={(bonusReimbursements) => setState((p) => ({ ...p, bonusReimbursements }))}
+                />
+              </label>
+              <label className="text-xs font-semibold text-slate-300">
+                Reimbursements (Non-Taxable)
+                <ToolNumberInput
+                  min={0}
+                  className="mt-1"
+                  value={state.expenseReimbursements ?? 0}
+                  onValueChange={(expenseReimbursements) => setState((p) => ({ ...p, expenseReimbursements }))}
                 />
               </label>
             </div>
@@ -436,7 +453,12 @@ export default function DriverPaySettlementCalculator() {
             <div className="mt-1 text-2xl font-black text-white">
               {formatSignedCurrency(calc.grossPay, sym)}
             </div>
-            <div className="mt-0.5 text-[11px] text-slate-400">{basePayDetail}</div>
+            <div className="mt-0.5 text-[11px] text-slate-400">
+              {basePayDetail}
+              {calc.effectivePayPerMile !== null
+                ? ` · Eff. ${formatSignedCurrency(calc.effectivePayPerMile, sym)}/${distUnit}`
+                : ""}
+            </div>
           </div>
           <div className="hw-meter-rose rounded-xl p-4">
             <div className="text-xs font-semibold uppercase text-slate-400">Total Deductions</div>

@@ -75,12 +75,14 @@ const INITIAL_UNITS_IMPERIAL: HandlingUnit[] = [
 type FreightClassState = {
   unitSystem: GlobalUnitSystem;
   nonStackable: boolean;
+  commodityException: boolean;
   units: HandlingUnit[];
 };
 
 const INITIAL_FREIGHT_CLASS_STATE: FreightClassState = {
   unitSystem: "imperial",
   nonStackable: false,
+  commodityException: false,
   units: INITIAL_UNITS_IMPERIAL,
 };
 
@@ -100,24 +102,23 @@ function displayToLb(value: number, unit: GlobalUnitSystem): number {
   return unit === "imperial" ? value : value / KG_PER_LB;
 }
 
-/** Display rounding only. Stored inches and pounds stay exact across toggles. */
-function shown(n: number): number {
-  if (!Number.isFinite(n)) return 0;
-  return Math.round(n * 1e6) / 1e6;
-}
-
-function parseInput(raw: string): number {
-  const n = Number(raw);
-  return Number.isFinite(n) ? n : 0;
-}
+const EPS = 1e-9;
 
 function matchTier(pcf: number): NmfcTier | null {
-  return NMFC_TIERS.find((t) => pcf >= t.minPcf && (t.maxPcf === null || pcf < t.maxPcf)) ?? null;
+  return (
+    NMFC_TIERS.find(
+      (t) => pcf + EPS >= t.minPcf && (t.maxPcf === null || pcf + EPS < t.maxPcf),
+    ) ?? null
+  );
 }
 
-function classifyDensity(cft: number, lbs: number): { pcf: number | null; tier: NmfcTier | null } {
-  if (!(cft > 0 && lbs > 0)) return { pcf: null, tier: null };
-  const pcf = lbs / cft;
+function classifyDensityFromCubicIn(
+  cubicIn: number,
+  lbs: number,
+): { pcf: number | null; tier: NmfcTier | null } {
+  if (!(cubicIn > 0 && lbs > 0)) return { pcf: null, tier: null };
+  // Compute (lbs * 1728) / cubicIn directly to avoid IEEE-754 boundary loss (e.g., 48*40*48 @ 640 lbs = exact 12.00 PCF)
+  const pcf = (lbs * 1728) / cubicIn;
   return { pcf, tier: matchTier(pcf) };
 }
 
@@ -126,9 +127,10 @@ const FreightClassDensityCalculator = () => {
     "zaftys_global_freight_class_v2",
     INITIAL_FREIGHT_CLASS_STATE,
   );
-  const { unitSystem, nonStackable, units } = state;
+  const { unitSystem, nonStackable, commodityException = false, units } = state;
 
   const setNonStackable = (v: boolean) => setState((p) => ({ ...p, nonStackable: v }));
+  const setCommodityException = (v: boolean) => setState((p) => ({ ...p, commodityException: v }));
 
   const handleUnitChange = (next: GlobalUnitSystem) => {
     if (next === unitSystem) return;
@@ -174,7 +176,7 @@ const FreightClassDensityCalculator = () => {
   };
 
   const calc = useMemo(() => {
-    let totalCft = 0;
+    let totalCubicIn = 0;
     let totalLbs = 0;
     let overlength = false;
     let overheight = false;
@@ -187,14 +189,15 @@ const FreightClassDensityCalculator = () => {
       const hIn = Math.max(0, Number(u.height) || 0);
       const wtLbsPer = Math.max(0, Number(u.weightPerUnit) || 0);
       const effectiveHIn = nonStackable && hIn > 0 && hIn < 96 ? 96 : hIn;
-      const cft = (lIn * wIn * effectiveHIn * qty) / 1728;
+      const cubicIn = lIn * wIn * effectiveHIn * qty;
+      const cft = cubicIn / 1728;
       const lbs = wtLbsPer * qty;
-      const rowClass = classifyDensity(cft, lbs);
+      const rowClass = classifyDensityFromCubicIn(cubicIn, lbs);
 
       if (Math.max(lIn, wIn) >= 96) overlength = true;
       if (hIn > 96) overheight = true;
 
-      totalCft += cft;
+      totalCubicIn += cubicIn;
       totalLbs += lbs;
       lines.push({
         id: u.id,
@@ -212,15 +215,34 @@ const FreightClassDensityCalculator = () => {
       });
     }
 
-    const shipment = classifyDensity(totalCft, totalLbs);
+    const totalCft = totalCubicIn / 1728;
+    const shipment = classifyDensityFromCubicIn(totalCubicIn, totalLbs);
     const pcf = shipment.pcf ?? 0;
+    const kgPerCbm = pcf * 16.018463;
     const matchedTier = shipment.tier;
     const canClassify = matchedTier !== null;
     const nearBoundary =
       canClassify &&
       NMFC_TIERS.some((t) => t.minPcf > 0 && Math.abs(pcf - t.minPcf) <= 0.5);
+    const distinctRowClasses = Array.from(
+      new Set(lines.map((l) => l.freightClass).filter((c): c is string => Boolean(c))),
+    );
+    const mixedClasses = distinctRowClasses.length > 1;
 
-    return { totalCft, totalLbs, pcf, matchedTier, canClassify, nearBoundary, overlength, overheight, lines };
+    return {
+      totalCft,
+      totalLbs,
+      pcf,
+      kgPerCbm,
+      matchedTier,
+      canClassify,
+      nearBoundary,
+      overlength,
+      overheight,
+      mixedClasses,
+      distinctRowClasses,
+      lines,
+    };
   }, [units, nonStackable]);
 
   const dimUnit = unitSystem === "imperial" ? "in" : "cm";
@@ -335,10 +357,14 @@ const FreightClassDensityCalculator = () => {
           <h2 className="text-sm font-bold uppercase tracking-wider text-slate-200">
             Handling Units ({unitSystem === "imperial" ? "in & lbs" : "cm & kg"})
           </h2>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-300">
               <input type="checkbox" checked={nonStackable} onChange={(e) => setNonStackable(e.target.checked)} className="h-3.5 w-3.5" />
               Non-Stackable (Apply 96&quot; height rule)
+            </label>
+            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-amber-200">
+              <input type="checkbox" checked={commodityException} onChange={(e) => setCommodityException(e.target.checked)} className="h-3.5 w-3.5" />
+              Hazmat / Fragile / High-Value / Perishable
             </label>
             <button type="button" onClick={addUnit} className="inline-flex items-center gap-1 rounded-lg border border-sky-400/40 bg-sky-500/20 px-2.5 py-1 text-xs font-semibold text-sky-200 hover:bg-sky-500/30">
               <Plus size={13} /> Add Unit
@@ -347,39 +373,54 @@ const FreightClassDensityCalculator = () => {
         </div>
 
         <div className="space-y-2.5">
-          {units.map((u) => (
-            <div key={u.id} className="grid grid-cols-2 gap-2 rounded-xl border border-white/10 bg-white/5 p-3 sm:grid-cols-12">
-              <label className="block col-span-2 sm:col-span-3">
-                <span className="mb-1 block text-[10px] uppercase text-slate-400">Label</span>
-                <Input value={u.label} onChange={(e) => updateUnit(u.id, { label: e.target.value })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-              </label>
-              <label className="block sm:col-span-1">
-                <span className="mb-1 block text-[10px] uppercase text-slate-400">Qty</span>
-                <ToolNumberInput min={1} integer emptyFallback={1} value={u.qty} onValueChange={(v) => updateUnit(u.id, { qty: v })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-              </label>
-              <label className="block sm:col-span-2">
-                <span className="mb-1 block text-[10px] uppercase text-slate-400">L ({dimUnit})</span>
-                <ToolNumberInput min={0} value={round2(inToDisplay(u.length, unitSystem))} onValueChange={(v) => updateUnit(u.id, { length: displayToIn(v, unitSystem) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-              </label>
-              <label className="block sm:col-span-2">
-                <span className="mb-1 block text-[10px] uppercase text-slate-400">W ({dimUnit})</span>
-                <ToolNumberInput min={0} value={round2(inToDisplay(u.width, unitSystem))} onValueChange={(v) => updateUnit(u.id, { width: displayToIn(v, unitSystem) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-              </label>
-              <label className="block sm:col-span-2">
-                <span className="mb-1 block text-[10px] uppercase text-slate-400">H ({dimUnit})</span>
-                <ToolNumberInput min={0} value={round2(inToDisplay(u.height, unitSystem))} onValueChange={(v) => updateUnit(u.id, { height: displayToIn(v, unitSystem) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-              </label>
-              <div className="flex items-end gap-1.5 sm:col-span-2">
-                <label className="block flex-1">
-                  <span className="mb-1 block text-[10px] uppercase text-slate-400">Wt ({wtUnit})</span>
-                  <ToolNumberInput min={0} value={round2(lbToDisplay(u.weightPerUnit, unitSystem))} onValueChange={(v) => updateUnit(u.id, { weightPerUnit: displayToLb(v, unitSystem) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
-                </label>
-                <button type="button" aria-label="Remove unit" disabled={units.length <= 1} onClick={() => removeUnit(u.id)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-slate-400 hover:border-red-400/40 hover:text-red-300 disabled:opacity-40">
-                  <Trash2 size={13} />
-                </button>
+          {units.map((u, idx) => {
+            const line = calc.lines[idx];
+            return (
+              <div key={u.id} className="space-y-1.5 rounded-xl border border-white/10 bg-white/5 p-3">
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-12">
+                  <label className="block col-span-2 sm:col-span-3">
+                    <span className="mb-1 block text-[10px] uppercase text-slate-400">Label</span>
+                    <Input value={u.label} onChange={(e) => updateUnit(u.id, { label: e.target.value })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+                  </label>
+                  <label className="block sm:col-span-1">
+                    <span className="mb-1 block text-[10px] uppercase text-slate-400">Qty</span>
+                    <ToolNumberInput min={1} integer emptyFallback={1} value={u.qty} onValueChange={(v) => updateUnit(u.id, { qty: v })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+                  </label>
+                  <label className="block sm:col-span-2">
+                    <span className="mb-1 block text-[10px] uppercase text-slate-400">L ({dimUnit})</span>
+                    <ToolNumberInput min={0} value={round2(inToDisplay(u.length, unitSystem))} onValueChange={(v) => updateUnit(u.id, { length: displayToIn(v, unitSystem) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+                  </label>
+                  <label className="block sm:col-span-2">
+                    <span className="mb-1 block text-[10px] uppercase text-slate-400">W ({dimUnit})</span>
+                    <ToolNumberInput min={0} value={round2(inToDisplay(u.width, unitSystem))} onValueChange={(v) => updateUnit(u.id, { width: displayToIn(v, unitSystem) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+                  </label>
+                  <label className="block sm:col-span-2">
+                    <span className="mb-1 block text-[10px] uppercase text-slate-400">H ({dimUnit})</span>
+                    <ToolNumberInput min={0} value={round2(inToDisplay(u.height, unitSystem))} onValueChange={(v) => updateUnit(u.id, { height: displayToIn(v, unitSystem) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+                  </label>
+                  <div className="flex items-end gap-1.5 sm:col-span-2">
+                    <label className="block flex-1">
+                      <span className="mb-1 block text-[10px] uppercase text-slate-400">Wt ({wtUnit})</span>
+                      <ToolNumberInput min={0} value={round2(lbToDisplay(u.weightPerUnit, unitSystem))} onValueChange={(v) => updateUnit(u.id, { weightPerUnit: displayToLb(v, unitSystem) })} className="h-8 border-white/15 bg-slate-900/70 text-xs text-white" />
+                    </label>
+                    <button type="button" aria-label="Remove unit" disabled={units.length <= 1} onClick={() => removeUnit(u.id)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-slate-400 hover:border-red-400/40 hover:text-red-300 disabled:opacity-40">
+                      <Trash2 size={13} />
+                    </button>
+                  </div>
+                </div>
+                {line && line.pcf !== null && line.freightClass && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/5 pt-1.5 text-[11px] text-slate-300">
+                    <span>
+                      Row Density: <strong className="text-white">{round2(line.pcf)} PCF</strong> ({round2(line.cft)} cu ft · {round2(line.lbs)} lbs)
+                    </span>
+                    <span className="rounded-md bg-sky-500/20 px-2 py-0.5 font-semibold text-sky-200">
+                      Row Class {line.freightClass}
+                    </span>
+                  </div>
+                )}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Result Box */}
@@ -400,7 +441,11 @@ const FreightClassDensityCalculator = () => {
                 {calc.canClassify ? `${round2(calc.pcf)} PCF` : "n/a"}
               </div>
               <div className="text-xs text-slate-400">
-                {calc.matchedTier ? calc.matchedTier.rangeLabel : "Need cu ft and lbs"}
+                {calc.canClassify && unitSystem === "metric"
+                  ? `${round2(calc.kgPerCbm)} kg/CBM · ${calc.matchedTier?.rangeLabel ?? ""}`
+                  : calc.matchedTier
+                    ? calc.matchedTier.rangeLabel
+                    : "Need cu ft and lbs"}
               </div>
             </div>
             <div className="rounded-lg border border-white/10 bg-white/5 p-3">
@@ -413,6 +458,16 @@ const FreightClassDensityCalculator = () => {
             </div>
           </div>
 
+          {commodityException ? (
+            <p className="rounded-lg border border-rose-400/40 bg-rose-500/15 px-3 py-2 text-xs text-rose-200">
+              Commodity Exception Alert: Hazardous materials (49 CFR), fragile glass/electronics, high-value liability items, and perishables are governed by specific NMFC item numbers (handling, stowability, liability - e.g. Class 77.5, 110, 150, 200, or 500) rather than the 13-tier density scale alone. Confirm your exact NMFC item code before tendering.
+            </p>
+          ) : null}
+          {calc.mixedClasses ? (
+            <p className="rounded-lg border border-sky-400/35 bg-sky-500/10 px-3 py-2 text-xs text-sky-200">
+              Mixed-Class Shipment Notice (NMFC Item 640): Your handling units span multiple classes ({calc.distinctRowClasses.map((c) => `Class ${c}`).join(", ")}). List each commodity line with its own weight and class on the BOL; otherwise carriers rate the entire shipment at the highest class present.
+            </p>
+          ) : null}
           {calc.nearBoundary ? (
             <p className="rounded-lg border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
               Reclassification Risk: Your density ({round2(calc.pcf)} PCF) is within ±0.5 PCF of an NMFC tier boundary. Weigh &amp; measure shrink-wrapped pallets accurately to avoid carrier reclass fees.

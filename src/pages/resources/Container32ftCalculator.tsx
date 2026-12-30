@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Plus, Trash2 } from "lucide-react";
 import { ToolPageLayout } from "@/components/resources/ToolPageLayout";
@@ -111,7 +111,23 @@ export default function Container32ftCalculator() {
     setState((p) => ({ ...p, items: typeof v === "function" ? v(p.items) : v }));
   const setEfficiency = (v: number) => setState((p) => ({ ...p, efficiency: v }));
   const setTargetTruckId = (v: string) => setState((p) => ({ ...p, targetTruckId: v }));
-  const [activePresetIdx, setActivePresetIdx] = useState<number | null>(0);
+  const activePresetIdx = useMemo(() => {
+    if (items.length !== 1) return null;
+    const it = items[0];
+    const idx = cargoPresets.findIndex(
+      (p) =>
+        p.item.name === it.name &&
+        p.item.length === it.length &&
+        p.item.width === it.width &&
+        p.item.height === it.height &&
+        p.item.unit === it.unit &&
+        p.item.qty === it.qty &&
+        p.item.weightKgPerUnit === it.weightKgPerUnit &&
+        p.item.stackable === it.stackable &&
+        p.item.maxLayers === it.maxLayers,
+    );
+    return idx >= 0 ? idx : null;
+  }, [items]);
 
   const result = useMemo(
     () =>
@@ -128,13 +144,11 @@ export default function Container32ftCalculator() {
     key: K,
     value: CargoSkuItem[K],
   ) => {
-    setActivePresetIdx(null);
     setItems((prev) => prev.map((it) => (it.id === id ? { ...it, [key]: value } : it)));
   };
 
   const addItem = () => {
     if (items.length >= 6) return;
-    setActivePresetIdx(null);
     setItems((prev) => [
       ...prev,
       {
@@ -154,14 +168,12 @@ export default function Container32ftCalculator() {
 
   const removeItem = (id: string) => {
     if (items.length <= 1) return;
-    setActivePresetIdx(null);
     setItems((prev) => prev.filter((it) => it.id !== id));
   };
 
   const applyPreset = (presetIndex: number) => {
     const p = cargoPresets[presetIndex];
     if (!p) return;
-    setActivePresetIdx(presetIndex);
     setItems([{ id: `sku-${Date.now()}`, ...p.item }]);
   };
 
@@ -169,13 +181,17 @@ export default function Container32ftCalculator() {
     setItems(defaultItems);
     setEfficiency(85);
     setTargetTruckId("32ft-sxl");
-    setActivePresetIdx(0);
   };
+
+  const floorSummaryDetail =
+    result.maxFloorStacks !== null
+      ? `${result.usedFloorStacks} of ${result.maxFloorStacks} floor stacks · ${result.truckFloorSqFt.toFixed(0)} / ${result.grossDeckSqFt.toFixed(0)} sq ft deck`
+      : `${result.truckFloorSqFt.toFixed(0)} / ${result.grossDeckSqFt.toFixed(0)} sq ft gross deck`;
 
   const summaryText = [
     `32ft Container & Truck Load Estimate (ZAFTYS)`,
     `Total Cargo: ${result.totalUnits} units | ${result.totalCft.toFixed(0)} CFT (${result.totalCbm.toFixed(1)} CBM) | ${result.totalWeightMt.toFixed(2)} MT`,
-    `Density: ${result.densityKgPerCft.toFixed(1)} kg/CFT | Floor: ${result.truckFloorSqFt.toFixed(0)} sq ft capped vs ${result.totalFloorRequiredSqFt.toFixed(0)} sq ft required`,
+    `Density: ${result.densityKgPerCft.toFixed(1)} kg/CFT | Floor (${result.targetRow.floorFillPct.toFixed(1)}%): ${floorSummaryDetail}`,
     `Target (${result.targetRow.truck.label}): Volume ${result.targetRow.volumeFillPct.toFixed(0)}% | Weight ${result.targetRow.weightFillPct.toFixed(0)}% (${result.limitType})`,
     `Recommended: ${result.recommendedRow.trucksNeeded > 1 ? `${result.recommendedRow.trucksNeeded} × ` : ""}${result.recommendedRow.truck.label}`,
     `Calculate free: https://zaftys.com${paths.tools.container32ftCalculator}`,
@@ -200,11 +216,18 @@ export default function Container32ftCalculator() {
             ["Total Weight", `${result.totalWeightMt.toFixed(2)} MT (${result.totalWeightKg.toLocaleString("en-IN")} kg)`],
             ["Cargo Density", `${result.densityKgPerCft.toFixed(2)} kg / CFT`],
             [
-              "Floor Footprint",
-              `${result.truckFloorSqFt.toFixed(0)} sq ft capped vs ${result.totalFloorRequiredSqFt.toFixed(0)} sq ft required`,
+              "Deck Floor Fill (2D Grid)",
+              `${result.targetRow.floorFillPct.toFixed(1)}% (${floorSummaryDetail})`,
             ],
             ["Packing Efficiency", `${Math.min(100, Math.max(50, efficiency))}%`],
           ],
+        },
+        {
+          heading: "Cargo SKU Breakdown",
+          rows: items.map((it, idx) => [
+            `${idx + 1}. ${it.name || `SKU ${idx + 1}`} (×${it.qty})`,
+            `${it.length}×${it.width}×${it.height} ${it.unit} · ${it.weightKgPerUnit} kg/unit · ${it.stackable ? `Stack max ${it.maxLayers}` : "Non-stackable"}`,
+          ]),
         },
         {
           heading: "Target & Recommended Chassis",
@@ -298,6 +321,7 @@ export default function Container32ftCalculator() {
               <button
                 key={p.label}
                 type="button"
+                aria-pressed={activePresetIdx === idx}
                 onClick={() => applyPreset(idx)}
                 className={`min-h-[34px] rounded-xl px-2.5 py-1 text-[11px] font-semibold transition-all ${
                   activePresetIdx === idx
@@ -533,7 +557,14 @@ export default function Container32ftCalculator() {
                     {result.targetRow.volumeFillPct.toFixed(1)}% of {result.usableCft.toFixed(0)} CFT
                   </span>
                 </div>
-                <div className="hw-well h-3.5 w-full overflow-hidden rounded-full p-0.5">
+                <div
+                  role="progressbar"
+                  aria-label="Volume fill percentage"
+                  aria-valuenow={Math.round(result.targetRow.volumeFillPct)}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  className="hw-well h-3.5 w-full overflow-hidden rounded-full p-0.5"
+                >
                   <div
                     className={`h-full rounded-full transition-all ${
                       result.targetRow.volumeFillPct > 100
@@ -547,13 +578,19 @@ export default function Container32ftCalculator() {
 
               <div>
                 <div className="mb-1.5 flex justify-between gap-2 font-semibold text-slate-200 tabular-nums">
-                  <span>Deck Floor Fill (Stack-Aware)</span>
+                  <span>Deck Floor Fill (2D Stack-Aware)</span>
                   <span className={result.targetRow.floorFillPct > 100 ? "text-rose-300" : "text-slate-200"}>
-                    {result.targetRow.floorFillPct.toFixed(1)}% ({result.truckFloorSqFt.toFixed(0)} capped vs{" "}
-                    {result.totalFloorRequiredSqFt.toFixed(0)} required sq ft)
+                    {result.targetRow.floorFillPct.toFixed(1)}% ({floorSummaryDetail})
                   </span>
                 </div>
-                <div className="hw-well h-3.5 w-full overflow-hidden rounded-full p-0.5">
+                <div
+                  role="progressbar"
+                  aria-label="Deck floor fill percentage"
+                  aria-valuenow={Math.round(result.targetRow.floorFillPct)}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  className="hw-well h-3.5 w-full overflow-hidden rounded-full p-0.5"
+                >
                   <div
                     className={`h-full rounded-full transition-all ${
                       result.targetRow.floorFillPct > 100
@@ -572,7 +609,14 @@ export default function Container32ftCalculator() {
                     {result.targetRow.weightFillPct.toFixed(1)}%
                   </span>
                 </div>
-                <div className="hw-well h-3.5 w-full overflow-hidden rounded-full p-0.5">
+                <div
+                  role="progressbar"
+                  aria-label="Weight fill percentage"
+                  aria-valuenow={Math.round(result.targetRow.weightFillPct)}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  className="hw-well h-3.5 w-full overflow-hidden rounded-full p-0.5"
+                >
                   <div
                     className={`h-full rounded-full transition-all ${
                       result.targetRow.weightFillPct > 100
@@ -583,6 +627,12 @@ export default function Container32ftCalculator() {
                   />
                 </div>
               </div>
+
+              {result.hasInvalidDims && (
+                <p className="rounded-xl border border-rose-500/40 bg-rose-950/60 px-3 py-2 font-semibold text-rose-200">
+                  Missing Dimensions: One or more SKUs have Length, Width, or Height set to 0. Enter positive L × W × H values for accurate volume and deck fit.
+                </p>
+              )}
 
               {result.targetRow.heightExceeds && (
                 <p className="rounded-xl border border-rose-500/40 bg-rose-950/60 px-3 py-2 font-semibold text-rose-200">
@@ -663,8 +713,16 @@ export default function Container32ftCalculator() {
                   return (
                     <tr
                       key={row.truck.id}
+                      tabIndex={0}
+                      aria-selected={isTarget}
                       onClick={() => setTargetTruckId(row.truck.id)}
-                      className={`cursor-pointer transition-colors ${
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setTargetTruckId(row.truck.id);
+                        }
+                      }}
+                      className={`cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
                         isTarget
                           ? "bg-white/[0.08] font-semibold"
                           : row.verdict === "Best Fit"

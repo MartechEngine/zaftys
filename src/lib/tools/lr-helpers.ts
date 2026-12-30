@@ -79,18 +79,37 @@ export function numberToIndianWords(amount: number): string {
   return `Rupees ${indianIntegerWords(rounded)} Only`;
 }
 
+const VALID_GST_STATE_CODES = new Set([
+  "01", "02", "03", "04", "05", "06", "07", "08", "09", "10",
+  "11", "12", "13", "14", "15", "16", "17", "18", "19", "20",
+  "21", "22", "23", "24", "25", "26", "27", "28", "29", "30",
+  "31", "32", "33", "34", "35", "36", "37", "38", "97", "99",
+]);
+
 const GSTIN_REGEX = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/;
 
 export function isValidGstin(gstin: string): boolean {
   const clean = gstin.trim().toUpperCase();
   if (!clean) return true; // Optional field
-  return GSTIN_REGEX.test(clean);
+  if (!GSTIN_REGEX.test(clean)) return false;
+  return VALID_GST_STATE_CODES.has(clean.slice(0, 2));
 }
 
 export function extractGstinStateCode(gstin: string): string | null {
   const clean = gstin.trim().toUpperCase();
-  if (/^[0-9]{2}/.test(clean)) return clean.slice(0, 2);
+  if (/^[0-9]{2}/.test(clean)) {
+    const code = clean.slice(0, 2);
+    return VALID_GST_STATE_CODES.has(code) ? code : null;
+  }
   return null;
+}
+
+/** Formats an ISO date string (YYYY-MM-DD) into Indian DD-MM-YYYY format for printed LRs. */
+export function formatIndianDate(iso: string): string {
+  const trimmed = iso.trim();
+  const match = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return trimmed;
+  return `${match[3]}-${match[2]}-${match[1]}`;
 }
 
 export function isValidEwayBill(ewb: string): boolean {
@@ -109,7 +128,7 @@ export function incrementLrNumber(lrNo: string): string {
   }
   const prefix = match[1];
   const digits = match[2];
-  const next = String(Number(digits) + 1).padStart(digits.length, "0");
+  const next = (BigInt(digits) + 1n).toString().padStart(digits.length, "0");
   return `${prefix}${next}`;
 }
 

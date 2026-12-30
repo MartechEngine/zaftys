@@ -31,6 +31,10 @@ export type TruckDeckSpec = {
   lengthFt: number;
   widthFt: number;
   heightFt: number;
+  /** Internal clear deck dimensions accounting for steel wall ribs and roof framing */
+  clearLengthFt: number;
+  clearWidthFt: number;
+  clearHeightFt: number;
   dimsFt: string;
   grossCft: number;
   floorSqFt: number;
@@ -39,15 +43,15 @@ export type TruckDeckSpec = {
 };
 
 export const indianContainerTrucks: readonly TruckDeckSpec[] = [
-  { id: "14ft", label: "14 ft Eicher / Closed", lengthFt: 14, widthFt: 6.5, heightFt: 6.5, dimsFt: "14 × 6.5 × 6.5 ft", grossCft: 591.5, floorSqFt: 91, typicalPayloadMt: 4, freightPresetId: "14ft" },
-  { id: "17ft", label: "17 ft Closed Container", lengthFt: 17, widthFt: 7, heightFt: 7, dimsFt: "17 × 7 × 7 ft", grossCft: 833, floorSqFt: 119, typicalPayloadMt: 5.5, freightPresetId: "17ft" },
-  { id: "19ft", label: "19 ft Closed Container", lengthFt: 19, widthFt: 7, heightFt: 7, dimsFt: "19 × 7 × 7 ft", grossCft: 931, floorSqFt: 133, typicalPayloadMt: 7, freightPresetId: "19ft" },
-  { id: "20ft", label: "20 ft Container Truck", lengthFt: 20, widthFt: 7.5, heightFt: 7.5, dimsFt: "20 × 7.5 × 7.5 ft", grossCft: 1125, floorSqFt: 150, typicalPayloadMt: 7.5, freightPresetId: "19ft" },
-  { id: "22ft", label: "22 ft Container Truck", lengthFt: 22, widthFt: 7.5, heightFt: 7.5, dimsFt: "22 × 7.5 × 7.5 ft", grossCft: 1237.5, floorSqFt: 165, typicalPayloadMt: 8, freightPresetId: "22ft" },
-  { id: "24ft", label: "24 ft Container Truck", lengthFt: 24, widthFt: 8, heightFt: 8, dimsFt: "24 × 8 × 8 ft", grossCft: 1536, floorSqFt: 192, typicalPayloadMt: 8.5, freightPresetId: "22ft" },
-  { id: "32ft-sxl", label: "32 ft SXL (Single Axle)", lengthFt: 32, widthFt: 8, heightFt: 8, dimsFt: "32 × 8 × 8 ft", grossCft: 2048, floorSqFt: 256, typicalPayloadMt: 8.5, freightPresetId: "32ft-sxl" },
-  { id: "32ft-mxl", label: "32 ft MXL (Multi-Axle)", lengthFt: 32, widthFt: 8, heightFt: 8, dimsFt: "32 × 8 × 8 ft", grossCft: 2048, floorSqFt: 256, typicalPayloadMt: 16, freightPresetId: "32ft-mxl" },
-  { id: "32ft-hq", label: "32 ft High Cube (HQ)", lengthFt: 32, widthFt: 8, heightFt: 9.5, dimsFt: "32 × 8 × 9.5 ft", grossCft: 2432, floorSqFt: 256, typicalPayloadMt: 15, freightPresetId: "32ft-mxl" },
+  { id: "14ft", label: "14 ft Eicher / Closed", lengthFt: 14, widthFt: 6.5, heightFt: 6.5, clearLengthFt: 13.6, clearWidthFt: 6.25, clearHeightFt: 6.25, dimsFt: "14 × 6.5 × 6.5 ft", grossCft: 591.5, floorSqFt: 91, typicalPayloadMt: 4, freightPresetId: "14ft" },
+  { id: "17ft", label: "17 ft Closed Container", lengthFt: 17, widthFt: 7, heightFt: 7, clearLengthFt: 16.5, clearWidthFt: 6.75, clearHeightFt: 6.75, dimsFt: "17 × 7 × 7 ft", grossCft: 833, floorSqFt: 119, typicalPayloadMt: 5.5, freightPresetId: "17ft" },
+  { id: "19ft", label: "19 ft Closed Container", lengthFt: 19, widthFt: 7, heightFt: 7, clearLengthFt: 18.5, clearWidthFt: 6.75, clearHeightFt: 6.75, dimsFt: "19 × 7 × 7 ft", grossCft: 931, floorSqFt: 133, typicalPayloadMt: 7, freightPresetId: "19ft" },
+  { id: "20ft", label: "20 ft Container Truck", lengthFt: 20, widthFt: 7.5, heightFt: 7.5, clearLengthFt: 19.5, clearWidthFt: 7.2, clearHeightFt: 7.2, dimsFt: "20 × 7.5 × 7.5 ft", grossCft: 1125, floorSqFt: 150, typicalPayloadMt: 7.5, freightPresetId: "19ft" },
+  { id: "22ft", label: "22 ft Container Truck", lengthFt: 22, widthFt: 7.5, heightFt: 7.5, clearLengthFt: 21.5, clearWidthFt: 7.2, clearHeightFt: 7.2, dimsFt: "22 × 7.5 × 7.5 ft", grossCft: 1237.5, floorSqFt: 165, typicalPayloadMt: 8, freightPresetId: "22ft" },
+  { id: "24ft", label: "24 ft Container Truck", lengthFt: 24, widthFt: 8, heightFt: 8, clearLengthFt: 23.5, clearWidthFt: 7.65, clearHeightFt: 7.75, dimsFt: "24 × 8 × 8 ft", grossCft: 1536, floorSqFt: 192, typicalPayloadMt: 8.5, freightPresetId: "22ft" },
+  { id: "32ft-sxl", label: "32 ft SXL (Single Axle)", lengthFt: 32, widthFt: 8, heightFt: 8, clearLengthFt: 31.5, clearWidthFt: 7.65, clearHeightFt: 7.75, dimsFt: "32 × 8 × 8 ft", grossCft: 2048, floorSqFt: 256, typicalPayloadMt: 8.5, freightPresetId: "32ft-sxl" },
+  { id: "32ft-mxl", label: "32 ft MXL (Multi-Axle)", lengthFt: 32, widthFt: 8, heightFt: 8, clearLengthFt: 31.5, clearWidthFt: 7.65, clearHeightFt: 7.75, dimsFt: "32 × 8 × 8 ft", grossCft: 2048, floorSqFt: 256, typicalPayloadMt: 16, freightPresetId: "32ft-mxl" },
+  { id: "32ft-hq", label: "32 ft High Cube (HQ)", lengthFt: 32, widthFt: 8, heightFt: 9.5, clearLengthFt: 31.5, clearWidthFt: 7.65, clearHeightFt: 9.2, dimsFt: "32 × 8 × 9.5 ft", grossCft: 2432, floorSqFt: 256, typicalPayloadMt: 15, freightPresetId: "32ft-mxl" },
 ];
 
 export type CargoSkuItem = {
@@ -69,6 +73,9 @@ export type TruckComparisonRow = {
   weightFillPct: number;
   floorFillPct: number;
   truckFloorSqFt: number;
+  usedFloorStacks: number;
+  maxFloorStacks: number | null;
+  grossDeckSqFt: number;
   effectiveSpacePct: number;
   heightExceeds: boolean;
   lengthExceeds: boolean;
@@ -143,6 +150,11 @@ export function calculateMultiSkuLoad(params: {
   const totalWeightMt = totalWeightKg / 1000;
   const densityKgPerCft = totalCft > 0 ? totalWeightKg / totalCft : 0;
 
+  const hasInvalidDims = params.items.some(
+    (it) => it.qty > 0 && (it.length <= 0 || it.width <= 0 || it.height <= 0),
+  );
+  const isSingleSku = params.items.length === 1;
+
   const evaluateTruck = (t: TruckDeckSpec): TruckComparisonRow => {
     const door = truckDoorClearanceFt(t);
     const usableCft = t.grossCft * eff;
@@ -151,47 +163,56 @@ export function calculateMultiSkuLoad(params: {
 
     // Height-aware 2D floor footprint: cap stack layers to what physically fits under t.heightFt
     // and account for 2D grid fit across the deck width so wide non-nestable cargo isn't over-packed.
-    let truckFloorSqFt = 0;
+    let totalGridFraction = 0;
+    let usedFloorStacks = 0;
+    let singleSkuMaxFloorStacks: number | null = null;
+    let rawFloorRequiredOnTruck = 0;
     let lengthExceeds = false;
     let widthExceeds = false;
     let doorExceeds = false;
     for (const it of parsedItems) {
       if (it.qty <= 0) continue;
-      const maxFitLayers = it.hFt > 0 ? Math.max(1, Math.floor(t.heightFt / it.hFt)) : 1;
+      const maxFitLayers = it.hFt > 0 ? Math.max(1, Math.floor(t.clearHeightFt / it.hFt)) : 1;
       const effectiveLayers = Math.min(it.layers, maxFitLayers);
       const floorUnits = Math.ceil(it.qty / effectiveLayers);
+      usedFloorStacks += floorUnits;
 
       const alongFt = Math.max(it.lFt, it.wFt);
       const acrossFt = Math.min(it.lFt, it.wFt);
-      if (alongFt > t.lengthFt + 0.01) lengthExceeds = true;
-      if (acrossFt > t.widthFt + 0.01) widthExceeds = true;
+      if (alongFt > t.clearLengthFt + 0.01) lengthExceeds = true;
+      if (acrossFt > t.clearWidthFt + 0.01) widthExceeds = true;
       if (acrossFt > door.doorWidthFt + 0.01 || it.hFt > door.doorHeightFt + 0.01) doorExceeds = true;
 
-      // Best 2D grid count per truck for this SKU (with 90-degree floor rotation).
-      // Loose cartons (across <= 2.5 ft) load through the door individually and fill internal box width;
-      // wide unitized pallets/IBCs (across > 2.5 ft) are constrained by clear rear door width.
-      const clearWidthFt = acrossFt > 2.5 ? Math.min(t.widthFt, door.doorWidthFt) : t.widthFt;
+      // Best 2D grid count per truck using realistic internal clear dimensions (with 90-degree floor rotation).
+      const clearWidthFt = acrossFt > 2.5 ? Math.min(t.clearWidthFt, door.doorWidthFt) : t.clearWidthFt;
       const grid1 =
         it.lFt > 0 && it.wFt > 0
-          ? Math.floor((t.lengthFt + 0.01) / it.lFt) * Math.floor((clearWidthFt + 0.01) / it.wFt)
+          ? Math.floor((t.clearLengthFt + 0.01) / it.lFt) * Math.floor((clearWidthFt + 0.01) / it.wFt)
           : 0;
       const grid2 =
         it.lFt > 0 && it.wFt > 0
-          ? Math.floor((t.lengthFt + 0.01) / it.wFt) * Math.floor((clearWidthFt + 0.01) / it.lFt)
+          ? Math.floor((t.clearLengthFt + 0.01) / it.wFt) * Math.floor((clearWidthFt + 0.01) / it.lFt)
           : 0;
       const maxPerDeck2D = Math.max(grid1, grid2);
       const rawAreaSqFt = it.lFt * it.wFt * floorUnits;
-      // When 2D grid fits cleanly on the deck, measure fill against the 2D grid capacity (no double-penalty with eff);
-      // when 2D grid doesn't fit (0), fall back to raw area scaled by usableFloor.
-      const gridEquivalentSqFt =
-        maxPerDeck2D > 0 ? (floorUnits / maxPerDeck2D) * usableFloor : rawAreaSqFt;
-      truckFloorSqFt += maxPerDeck2D > 0 ? gridEquivalentSqFt : rawAreaSqFt;
+      rawFloorRequiredOnTruck += rawAreaSqFt;
+
+      if (isSingleSku && maxPerDeck2D > 0) {
+        singleSkuMaxFloorStacks = maxPerDeck2D;
+      }
+
+      if (maxPerDeck2D > 0) {
+        totalGridFraction += floorUnits / maxPerDeck2D;
+      } else if (usableFloor > 0) {
+        totalGridFraction += rawAreaSqFt / usableFloor;
+      }
     }
 
-    const floorFillPct = usableFloor > 0 ? (truckFloorSqFt / usableFloor) * 100 : 0;
+    const floorFillPct = totalGridFraction * 100;
+    const truckFloorSqFt = rawFloorRequiredOnTruck;
     const effectiveSpacePct = Math.max(volumeFillPct, floorFillPct);
     const weightFillPct = t.typicalPayloadMt > 0 ? (totalWeightMt / t.typicalPayloadMt) * 100 : 0;
-    const heightExceeds = maxUnitHeightFt > t.heightFt + 0.01;
+    const heightExceeds = maxUnitHeightFt > t.clearHeightFt + 0.01;
     const maxPct = Math.max(effectiveSpacePct, weightFillPct);
     const trucksNeeded = Math.max(1, Math.ceil(maxPct / 100));
 
@@ -216,6 +237,9 @@ export function calculateMultiSkuLoad(params: {
       weightFillPct,
       floorFillPct,
       truckFloorSqFt,
+      usedFloorStacks,
+      maxFloorStacks: singleSkuMaxFloorStacks,
+      grossDeckSqFt: t.floorSqFt,
       effectiveSpacePct,
       heightExceeds,
       lengthExceeds,
@@ -269,6 +293,10 @@ export function calculateMultiSkuLoad(params: {
     totalWeightMt,
     totalFloorRequiredSqFt,
     truckFloorSqFt: targetRow.truckFloorSqFt,
+    grossDeckSqFt: targetRow.grossDeckSqFt,
+    usedFloorStacks: targetRow.usedFloorStacks,
+    maxFloorStacks: targetRow.maxFloorStacks,
+    hasInvalidDims,
     maxUnitHeightFt,
     maxPlanLengthFt,
     maxPlanWidthFt,
@@ -427,7 +455,7 @@ export const morthAxleConfigs: readonly AxleConfigSpec[] = [
     morthStatutoryCapMt: 19.0,
     typicalTareMt: 6.8,
     tareBandLabel: "6.2-7.4 MT (Rated 7.0T Front + 11.5T Rear)",
-    pneumaticBonusMt: 1,
+    pneumaticBonusMt: 0,
     axleGroups: [
       { label: "Front Steer", wheels: 2, capMt: 7.0 },
       { label: "Rear Single", wheels: 4, capMt: 12.0 },
@@ -638,11 +666,8 @@ export function calculateAxleGvw(params: {
   const absoluteStatutoryCap = config.category === "Tractor-Trailer" ? 55.0 : 49.0;
   const pneumaticAdd = params.pneumaticSuspension ? config.pneumaticBonusMt : 0;
 
-  // MoRTH statutory ceiling for this axle layout (never exceeds 49T rigid / 55T trailer)
-  const morthCeilingMt = Math.min(
-    absoluteStatutoryCap,
-    config.morthStatutoryCapMt + pneumaticAdd,
-  );
+  // MoRTH statutory ceiling for this axle layout (hard statutory cap; pneumatic bonus never breaches it)
+  const morthCeilingMt = Math.min(absoluteStatutoryCap, config.morthStatutoryCapMt);
   // Default operating GVW when no RC override is entered
   const defaultPermittedMt = Math.min(morthCeilingMt, config.gvwMt + pneumaticAdd);
 
@@ -686,6 +711,8 @@ export function calculateAxleGvw(params: {
         null
       : null;
 
+  const exceedsMaxSingleTruck = excessMt > 0.001 && !legalUpgrade;
+
   return {
     config,
     morthCeilingMt,
@@ -702,6 +729,7 @@ export function calculateAxleGvw(params: {
     excessFineInr,
     sec194FineInr,
     legalUpgrade,
+    exceedsMaxSingleTruck,
   };
 }
 
@@ -746,49 +774,56 @@ export function calculateDieselEscalation(params: {
       ? (params.baseDiesel * Math.max(0, params.deadbandValue)) / 100
       : Math.max(0, params.deadbandValue);
 
-  const triggered =
-    Math.abs(dieselDelta) + 1e-9 >= thresholdInr &&
-    thresholdInr >= 0 &&
-    (allowNegative || dieselDelta >= 0);
-  const effectiveDieselDelta = !triggered
-    ? 0
-    : deadbandRule === "excess"
-      ? Math.sign(dieselDelta) * Math.max(0, Math.abs(dieselDelta) - thresholdInr)
-      : dieselDelta;
+  const evalAtDiesel = (price: number) => {
+    const stepDelta = price - params.baseDiesel;
+    const stepTriggered =
+      Math.abs(stepDelta) + 1e-9 >= thresholdInr &&
+      thresholdInr >= 0 &&
+      (allowNegative || stepDelta >= 0);
+    const effDelta = !stepTriggered
+      ? 0
+      : deadbandRule === "excess"
+        ? Math.sign(stepDelta) * Math.max(0, Math.abs(stepDelta) - thresholdInr)
+        : stepDelta;
 
-  let deltaInr = 0;
-  let deltaPct = 0;
-
-  if (triggered && params.baseDiesel > 0) {
-    if (params.method === "weightage") {
-      deltaPct = ((effectiveDieselDelta / params.baseDiesel) * (params.fuelWeightagePct / 100)) * 100;
-      deltaInr = params.baseRate * (deltaPct / 100);
-    } else if (params.kmpl > 0) {
-      if (rateUnit === "km") {
-        deltaInr = effectiveDieselDelta / params.kmpl;
-      } else if (rateUnit === "mt") {
-        deltaInr = ((params.distanceKm / params.kmpl) * effectiveDieselDelta) / payloadMt;
-      } else {
-        deltaInr = (params.distanceKm / params.kmpl) * effectiveDieselDelta;
+    let dInr = 0;
+    let dPct = 0;
+    if (stepTriggered && params.baseDiesel > 0) {
+      if (params.method === "weightage") {
+        dPct = (effDelta / params.baseDiesel) * (params.fuelWeightagePct / 100) * 100;
+        dInr = params.baseRate * (dPct / 100);
+      } else if (params.kmpl > 0) {
+        if (rateUnit === "km") {
+          dInr = effDelta / params.kmpl;
+        } else if (rateUnit === "mt") {
+          dInr = ((params.distanceKm / params.kmpl) * effDelta) / payloadMt;
+        } else {
+          dInr = (params.distanceKm / params.kmpl) * effDelta;
+        }
+        dPct = params.baseRate > 0 ? (dInr / params.baseRate) * 100 : 0;
       }
-      deltaPct = params.baseRate > 0 ? (deltaInr / params.baseRate) * 100 : 0;
+      if (typeof params.capPct === "number" && params.capPct > 0 && dPct > params.capPct) {
+        dPct = params.capPct;
+        dInr = params.baseRate * (dPct / 100);
+      }
+      if (typeof params.floorPct === "number" && params.floorPct < 0 && dPct < params.floorPct) {
+        dPct = params.floorPct;
+        dInr = params.baseRate * (dPct / 100);
+      }
     }
-    if (typeof params.capPct === "number" && params.capPct > 0 && deltaPct > params.capPct) {
-      deltaPct = params.capPct;
-      deltaInr = params.baseRate * (deltaPct / 100);
-    }
-    if (typeof params.floorPct === "number" && params.floorPct < 0 && deltaPct < params.floorPct) {
-      deltaPct = params.floorPct;
-      deltaInr = params.baseRate * (deltaPct / 100);
-    }
-  }
 
-  const rawRevisedRate = params.baseRate + deltaInr;
-  const revisedRate = Math.max(0, rawRevisedRate);
-  if (rawRevisedRate < 0 && params.baseRate > 0) {
-    deltaInr = revisedRate - params.baseRate;
-    deltaPct = (deltaInr / params.baseRate) * 100;
-  }
+    const rawRevised = params.baseRate + dInr;
+    const revRate = Math.max(0, rawRevised);
+    if (rawRevised < 0 && params.baseRate > 0) {
+      dInr = revRate - params.baseRate;
+      dPct = (dInr / params.baseRate) * 100;
+    }
+    return { triggered: stepTriggered, deltaInr: dInr, deltaPct: dPct, revisedRate: revRate };
+  };
+
+  const primary = evalAtDiesel(params.currentDiesel);
+  const { triggered, deltaInr, deltaPct, revisedRate } = primary;
+
   const perTripDeltaInr =
     rateUnit === "km"
       ? deltaInr * params.distanceKm
@@ -818,7 +853,7 @@ export function calculateDieselEscalation(params: {
   const deltaTermText =
     deadbandRule === "excess"
       ? "the diesel movement exceeding the deadband"
-      : "(Current Diesel − Base Diesel)";
+      : "(Current Diesel - Base Diesel)";
 
   const kmplFormulaText =
     rateUnit === "km"
@@ -827,39 +862,34 @@ export function calculateDieselEscalation(params: {
         ? `(((${params.distanceKm} km ÷ ${params.kmpl} km/L) × ${deltaTermText}) ÷ ${payloadMt} MT)`
         : `((${params.distanceKm} km ÷ ${params.kmpl} km/L) × ${deltaTermText})`;
 
+  const directionText = allowNegative
+    ? "upwards (escalation) or downwards (negative adjustment)"
+    : "upwards only (fuel escalation; no downward reduction below base rate)";
+
+  const capFloorParts: string[] = [];
+  if (typeof params.capPct === "number" && params.capPct > 0) {
+    capFloorParts.push(`capped at +${params.capPct}%`);
+  }
+  if (allowNegative && typeof params.floorPct === "number" && params.floorPct < 0) {
+    capFloorParts.push(`floored at ${params.floorPct}%`);
+  }
+  const capFloorNote = capFloorParts.length > 0 ? ` Adjustments are ${capFloorParts.join(" and ")}.` : "";
+  const gstNote = " All revised freight rates are exclusive of applicable GST (SAC 996511).";
+
   const clauseText =
     params.method === "weightage"
-      ? `Diesel Escalation & Negative Adjustment Clause: Base freight rate of ₹${params.baseRate.toLocaleString("en-IN")}${unitLabel} is benchmarked to IOCL retail diesel price in ${ioclCity} at ₹${params.baseDiesel.toFixed(2)}/L, reviewed on the ${reviewCycle}. Whenever the reviewed diesel price moves by ${deadbandLabel} or more, the freight rate shall revise upwards (escalation) or downwards (negative adjustment) using ${params.fuelWeightagePct}% fuel weightage (${deadbandRule === "excess" ? "on the movement exceeding deadband" : "on the full diesel delta"}): Revised Rate = Base Rate × [1 + (${deltaTermText} / Base Diesel) × ${params.fuelWeightagePct}%].`
-      : `Diesel Escalation & Negative Adjustment Clause: Base freight rate of ₹${params.baseRate.toLocaleString("en-IN")}${unitLabel}${rateUnit === "km" ? "" : ` for ${params.distanceKm} km`}${rateUnit === "mt" ? ` (${payloadMt} MT payload)` : ""} is benchmarked to IOCL retail diesel in ${ioclCity} at ₹${params.baseDiesel.toFixed(2)}/L at an agreed mileage of ${params.kmpl} km/L, reviewed on the ${reviewCycle}. For any diesel movement of ${deadbandLabel} or more (${deadbandRule === "excess" ? "excess above deadband" : "full delta once triggered"}), freight adjusts upwards or downwards by ${kmplFormulaText}.`;
+      ? `Diesel Escalation & Negative Adjustment Clause: Base freight rate of ₹${params.baseRate.toLocaleString("en-IN")}${unitLabel} is benchmarked to IOCL retail diesel price in ${ioclCity} at ₹${params.baseDiesel.toFixed(2)}/L, reviewed on the ${reviewCycle}. Whenever the reviewed diesel price moves by ${deadbandLabel} or more, the freight rate shall revise ${directionText} using ${params.fuelWeightagePct}% fuel weightage (${deadbandRule === "excess" ? "on the movement exceeding deadband" : "on the full diesel delta"}): Revised Rate = Base Rate × [1 + (${deltaTermText} / Base Diesel) × ${params.fuelWeightagePct}%].${capFloorNote}${gstNote}`
+      : `Diesel Escalation & Negative Adjustment Clause: Base freight rate of ₹${params.baseRate.toLocaleString("en-IN")}${unitLabel}${rateUnit === "km" ? "" : ` for ${params.distanceKm} km`}${rateUnit === "mt" ? ` (${payloadMt} MT payload)` : ""} is benchmarked to IOCL retail diesel in ${ioclCity} at ₹${params.baseDiesel.toFixed(2)}/L at an agreed mileage of ${params.kmpl} km/L, reviewed on the ${reviewCycle}. For any diesel movement of ${deadbandLabel} or more (${deadbandRule === "excess" ? "excess above deadband" : "full delta once triggered"}), freight adjusts ${directionText} by ${kmplFormulaText}.${capFloorNote}${gstNote}`;
 
-  // Sensitivity ladder (-6, -4, -2, 0, +2, +4, +6 INR/L)
+  // Sensitivity ladder (-6, -4, -2, 0, +2, +4, +6 INR/L) using the exact same evalAtDiesel engine
   const sensitivitySteps = [-6, -4, -2, 0, 2, 4, 6].map((step) => {
-    const simDiesel = Math.max(40, params.baseDiesel + step);
-    const actualStep = simDiesel - params.baseDiesel;
-    const simTriggered = Math.abs(actualStep) + 1e-9 >= thresholdInr;
-    const simEff = !simTriggered
-      ? 0
-      : deadbandRule === "excess"
-        ? Math.sign(actualStep) * Math.max(0, Math.abs(actualStep) - thresholdInr)
-        : actualStep;
-    let simDelta = 0;
-    if (simTriggered && params.baseDiesel > 0) {
-      if (params.method === "weightage") {
-        simDelta = params.baseRate * ((simEff / params.baseDiesel) * (params.fuelWeightagePct / 100));
-      } else if (params.kmpl > 0) {
-        simDelta =
-          rateUnit === "km"
-            ? simEff / params.kmpl
-            : rateUnit === "mt"
-              ? ((params.distanceKm / params.kmpl) * simEff) / payloadMt
-              : (params.distanceKm / params.kmpl) * simEff;
-      }
-    }
+    const simDiesel = Math.max(0.01, params.baseDiesel + step);
+    const sim = evalAtDiesel(simDiesel);
     return {
       step,
       dieselPrice: simDiesel,
-      deltaInr: simDelta,
-      revisedRate: Math.max(0, params.baseRate + simDelta),
+      deltaInr: sim.deltaInr,
+      revisedRate: sim.revisedRate,
     };
   });
 
@@ -892,6 +922,7 @@ export type FreightClassPreset = {
 };
 
 export const freightRatePresets: readonly FreightClassPreset[] = [
+  { id: "pickup-4w", label: "4W Pickup / SCV (1.5T)", kmpl: 12.0, payloadMt: 1.5, tollPerKm: 1.4, fixedPerDayInr: 1200 },
   { id: "14ft", label: "14 ft Eicher (4–5T)", kmpl: 6.5, payloadMt: 4.5, tollPerKm: 2.2, fixedPerDayInr: 2200 },
   { id: "17ft", label: "17 ft Closed (6–7T)", kmpl: 6.0, payloadMt: 6.5, tollPerKm: 2.5, fixedPerDayInr: 2500 },
   { id: "19ft", label: "19 ft / 20 ft (7–8T)", kmpl: 5.5, payloadMt: 7.5, tollPerKm: 2.8, fixedPerDayInr: 2800 },
@@ -945,10 +976,11 @@ export function calculateFreightRate(params: {
   const ptkm = params.payloadMt > 0 ? midQuote / (params.payloadMt * distance) : 0;
 
   let quoteComparison: {
+    quoteInr: number;
     diffInr: number;
     diffPct: number;
     impliedMarginPct: number;
-    verdict: "Below Cost" | "Fair Market Band" | "Above Benchmark";
+    verdict: "Below Cost" | "Thin Margin (Below Band)" | "Fair Market Band" | "Above Benchmark";
   } | null = null;
 
   if (params.compareQuoteInr && params.compareQuoteInr > 0) {
@@ -958,10 +990,12 @@ export function calculateFreightRate(params: {
     const verdict =
       params.compareQuoteInr < totalBaseCost
         ? "Below Cost"
-        : params.compareQuoteInr <= highQuote
-          ? "Fair Market Band"
-          : "Above Benchmark";
-    quoteComparison = { diffInr, diffPct, impliedMarginPct, verdict };
+        : params.compareQuoteInr < lowQuote
+          ? "Thin Margin (Below Band)"
+          : params.compareQuoteInr <= highQuote
+            ? "Fair Market Band"
+            : "Above Benchmark";
+    quoteComparison = { quoteInr: params.compareQuoteInr, diffInr, diffPct, impliedMarginPct, verdict };
   }
 
   return {
@@ -1010,6 +1044,7 @@ export function calculateEwayBillValidity(params: {
 
   const extStart = new Date(expiry.getTime() - 8 * 60 * 60 * 1000);
   const extEnd = new Date(expiry.getTime() + 8 * 60 * 60 * 1000);
+  const max360Date = new Date(genDate.getTime() + 360 * 24 * 60 * 60 * 1000);
 
   const now = params.nowMs !== undefined ? new Date(params.nowMs) : new Date();
   const msLeft = expiry.getTime() - now.getTime();
@@ -1043,6 +1078,7 @@ export function calculateEwayBillValidity(params: {
     expiryFormatted: formatIstDateTime(expiry),
     extensionStartFormatted: formatIstDateTime(extStart),
     extensionEndFormatted: formatIstDateTime(extEnd),
+    max360ExtensionFormatted: formatIstDateTime(max360Date),
     totalHoursAvailable: Math.round(totalHoursAvailable),
     hoursRemaining,
     liveStatus,
@@ -1068,6 +1104,7 @@ export type OdcTrailerDeckSpec = {
   label: string;
   deckHeightM: number;
   maxStandardLengthM: number;
+  maxCargoDeckLengthM: number;
   maxStandardWidthM: number;
   maxStandardHeightM: number;
   maxIndivisibleWidthM: number;
@@ -1082,6 +1119,7 @@ export const odcTrailerDeckSpecs: readonly OdcTrailerDeckSpec[] = [
     label: "Rigid Truck (N2/N3, Deck 1.25 m)",
     deckHeightM: 1.25,
     maxStandardLengthM: 12.0,
+    maxCargoDeckLengthM: 9.75,
     maxStandardWidthM: 2.6,
     maxStandardHeightM: 4.0,
     maxIndivisibleWidthM: 3.0,
@@ -1094,6 +1132,7 @@ export const odcTrailerDeckSpecs: readonly OdcTrailerDeckSpec[] = [
     label: "40ft Flatbed / High-Bed (Deck 1.50 m)",
     deckHeightM: 1.5,
     maxStandardLengthM: 18.75,
+    maxCargoDeckLengthM: 13.7,
     maxStandardWidthM: 2.6,
     maxStandardHeightM: 4.0,
     maxIndivisibleWidthM: 3.0,
@@ -1106,6 +1145,7 @@ export const odcTrailerDeckSpecs: readonly OdcTrailerDeckSpec[] = [
     label: "Semi-Lowbed Trailer (Deck 0.95 m)",
     deckHeightM: 0.95,
     maxStandardLengthM: 18.75,
+    maxCargoDeckLengthM: 13.7,
     maxStandardWidthM: 2.6,
     maxStandardHeightM: 4.0,
     maxIndivisibleWidthM: 3.0,
@@ -1118,6 +1158,7 @@ export const odcTrailerDeckSpecs: readonly OdcTrailerDeckSpec[] = [
     label: "Lowbed / Drop-Deck Trailer (Deck 0.55 m)",
     deckHeightM: 0.55,
     maxStandardLengthM: 18.75,
+    maxCargoDeckLengthM: 12.5,
     maxStandardWidthM: 2.6,
     maxStandardHeightM: 4.0,
     maxIndivisibleWidthM: 3.0,
@@ -1130,6 +1171,7 @@ export const odcTrailerDeckSpecs: readonly OdcTrailerDeckSpec[] = [
     label: "Hydraulic Modular Trailer (Deck 1.15 m)",
     deckHeightM: 1.15,
     maxStandardLengthM: 29.0,
+    maxCargoDeckLengthM: 25.0,
     maxStandardWidthM: 3.0,
     maxStandardHeightM: 4.75,
     maxIndivisibleWidthM: 3.0,
@@ -1187,7 +1229,8 @@ export function calculateOdcPermitAndTrailer(params: {
   const travellingHeightM = heightM + deck.deckHeightM;
 
   // Standard vs indivisible envelopes (CMVR Rule 93, GSR 414(E), GSR 435(E))
-  const allowedLengthM = deck.maxStandardLengthM;
+  // Cargo length is checked against usable deck length (accounting for tractor cab within 18.75m combination)
+  const allowedLengthM = deck.maxCargoDeckLengthM;
   const allowedWidthM = params.indivisible ? deck.maxIndivisibleWidthM : deck.maxStandardWidthM;
   const allowedHeightM = params.indivisible ? deck.maxIndivisibleHeightM : deck.maxStandardHeightM;
 
@@ -1205,10 +1248,17 @@ export function calculateOdcPermitAndTrailer(params: {
   // Check if cargo fits on ordinary S.O. 3467(E) trailer / rigid truck (respecting deck.maxLegalGcwMt)
   const ordinaryGrossMt = weightMt + deck.typicalTareMt;
   const isOwcOrdinary = ordinaryGrossMt > deck.maxLegalGcwMt;
+  const divisibleOverloadViolation = !params.indivisible && (isOdc || isOwcOrdinary);
 
   // Recommend best trailer type (evaluate lower-deck options independently of selected rigid deck limits)
-  const canFitLowbed = heightM + 0.55 <= allowedHeightM && weightMt <= 38.5 && lengthM <= 18.75 && widthM <= allowedWidthM;
-  const canFitSemiLowbed = heightM + 0.95 <= allowedHeightM && weightMt <= 40 && lengthM <= 18.75 && widthM <= allowedWidthM;
+  const canFitLowbed = heightM + 0.55 <= allowedHeightM && weightMt <= 38.5 && lengthM <= 12.5 && widthM <= allowedWidthM;
+  const canFitSemiLowbed = heightM + 0.95 <= allowedHeightM && weightMt <= 40 && lengthM <= 13.7 && widthM <= allowedWidthM;
+  const isDimensionalOnlyLightOdc =
+    !isOwcOrdinary &&
+    weightMt <= 38.5 &&
+    deck.id !== "hydraulic_modular" &&
+    (overWidth || overHeight || overLength);
+
   let recommendedTrailer = "";
   let recommendedHt: MorthHtClassSpec | null = null;
   let estimatedTrailerGrossMt = ordinaryGrossMt;
@@ -1232,6 +1282,11 @@ export function calculateOdcPermitAndTrailer(params: {
     recommendedTrailer = "Switch to Semi-Lowbed 3-Axle Trailer (0.95 m deck, avoids hydraulic ODC)";
   } else if (overHeight && canFitLowbed && deck.id !== "hydraulic_modular") {
     recommendedTrailer = "Switch to Lowbed / Drop-Deck 3-Axle Trailer (0.55 m deck, avoids hydraulic ODC)";
+  } else if (isDimensionalOnlyLightOdc && lengthM <= 18.0) {
+    recommendedTrailer =
+      heightM + 0.55 <= 4.75
+        ? "3-Axle Lowbed / Semi-Lowbed Trailer with MoRTH ODC Dimensional Permit (<=55T GCW)"
+        : "3-Axle Lowbed Trailer with MoRTH ODC Dimensional Permit + Overhead Clearance Escort";
   } else {
     recommendedTrailer = "Modular Hydraulic Trailer + 3-Axle Ballast Puller";
   }
@@ -1248,14 +1303,31 @@ export function calculateOdcPermitAndTrailer(params: {
     requiredAxleLines18T = Math.max(4, Math.ceil(estimatedTrailerGrossMt / 18));
     requiredAxleLines15T = Math.max(4, Math.ceil(estimatedTrailerGrossMt / 15));
 
-    recommendedHt =
-      morthHtClasses.find(
-        (ht) =>
-          ht.axleRows >= requiredAxleLines18T && ht.maxGvwWithoutPullerMt >= estimatedTrailerGrossMt,
-      ) ?? morthHtClasses[morthHtClasses.length - 1];
+    if (lengthM > 18 && estimatedTrailerGrossMt <= 360) {
+      // Long indivisible loads >18m use paired turn-table bolster classes (HT-10 / HT-11)
+      recommendedHt =
+        morthHtClasses.find(
+          (ht) =>
+            (ht.code === "HT-10" || ht.code === "HT-11") &&
+            ht.axleRows >= requiredAxleLines18T &&
+            ht.maxGvwWithoutPullerMt >= estimatedTrailerGrossMt,
+        ) ??
+        morthHtClasses.find(
+          (ht) =>
+            ht.axleRows >= requiredAxleLines18T && ht.maxGvwWithoutPullerMt >= estimatedTrailerGrossMt,
+        ) ??
+        morthHtClasses[morthHtClasses.length - 1];
+    } else {
+      recommendedHt =
+        morthHtClasses.find(
+          (ht) =>
+            ht.axleRows >= requiredAxleLines18T && ht.maxGvwWithoutPullerMt >= estimatedTrailerGrossMt,
+        ) ?? morthHtClasses[morthHtClasses.length - 1];
+    }
   }
   const exceedsHt13 =
     needsMorthPortal && (estimatedTrailerGrossMt > 576 || requiredAxleLines18T > 32);
+  const totalTrainGrossWithPullerMt = needsMorthPortal ? estimatedTrailerGrossMt + 25 : ordinaryGrossMt;
 
   const slabs50Km = Math.ceil(distanceKm / 50);
   const feePer50KmInr = recommendedHt ? recommendedHt.feePer50KmInr : 0;
@@ -1283,12 +1355,14 @@ export function calculateOdcPermitAndTrailer(params: {
     overHeight475,
     isOdc,
     isOwcOrdinary,
+    divisibleOverloadViolation,
     needsMorthPortal,
     usesIndivisibleExemption,
     odcStatus,
     recommendedTrailer,
     recommendedHt,
     estimatedTrailerGrossMt,
+    totalTrainGrossWithPullerMt,
     requiredAxleLines18T,
     requiredAxleLines15T,
     slabs50Km,
@@ -1313,12 +1387,17 @@ export function calculateTripProfit(params: {
   loadingMiscInr: number;
   commissionInr: number;
   detentionCostInr: number;
+  /** Standing fixed costs + tyre/maintenance reserve (excl. loan EMI) when loanEmiInr is provided, or combined legacy emiFixedInr */
   emiFixedInr: number;
+  loanEmiInr?: number;
   tripsPerMonth?: number;
   includeReturn?: boolean;
   returnRevenueInr?: number;
   returnDistanceKm?: number;
   returnCommissionInr?: number;
+  returnDieselInr?: number;
+  returnTollInr?: number;
+  returnBattaMiscInr?: number;
 }) {
   const tripsPerMonth = Math.max(1, params.tripsPerMonth ?? 6);
   const totalRevenue =
@@ -1331,17 +1410,33 @@ export function calculateTripProfit(params: {
     Math.max(0, params.commissionInr) +
     (params.includeReturn ? Math.max(0, params.returnCommissionInr ?? 0) : 0);
 
-  const totalExpense =
+  const totalDiesel =
     Math.max(0, params.dieselInr) +
+    (params.includeReturn ? Math.max(0, params.returnDieselInr ?? 0) : 0);
+  const totalToll =
     Math.max(0, params.tollInr) +
+    (params.includeReturn ? Math.max(0, params.returnTollInr ?? 0) : 0);
+  const totalBattaMisc =
     Math.max(0, params.battaInr) +
     Math.max(0, params.loadingMiscInr) +
+    (params.includeReturn ? Math.max(0, params.returnBattaMiscInr ?? 0) : 0);
+
+  const standingMaint = Math.max(0, params.emiFixedInr);
+  const loanEmi = Math.max(0, params.loanEmiInr ?? 0);
+
+  const operatingExpense =
+    totalDiesel +
+    totalToll +
+    totalBattaMisc +
     totalCommission +
     Math.max(0, params.detentionCostInr) +
-    Math.max(0, params.emiFixedInr);
+    standingMaint;
 
+  const totalExpense = operatingExpense + loanEmi;
+  const operatingProfit = totalRevenue - operatingExpense;
   const netProfit = totalRevenue - totalExpense;
   const marginPct = totalRevenue > 0 ? (netProfit / totalRevenue) * 100 : 0;
+  const operatingMarginPct = totalRevenue > 0 ? (operatingProfit / totalRevenue) * 100 : 0;
   const breakevenPerKm = totalDistanceKm > 0 ? totalExpense / totalDistanceKm : 0;
   const revenuePerKm = totalDistanceKm > 0 ? totalRevenue / totalDistanceKm : 0;
   const profitWithoutCommission = netProfit + totalCommission;
@@ -1349,7 +1444,10 @@ export function calculateTripProfit(params: {
     profitWithoutCommission > 0 ? (totalCommission / profitWithoutCommission) * 100 : 0;
 
   const monthlyNetProfit = netProfit * tripsPerMonth;
+  const monthlyOperatingProfit = operatingProfit * tripsPerMonth;
   const monthlyRevenue = totalRevenue * tripsPerMonth;
+  const monthlyDistanceKm = totalDistanceKm * tripsPerMonth;
+  const highMonthlyKmWarning = monthlyDistanceKm > 11000;
   const annualCommissionLeakage = totalCommission * tripsPerMonth * 12;
 
   const healthVerdict: "Healthy Margin" | "Thin Margin" | "Critical / Near-Breakeven" | "Loss-Making Trip" =
@@ -1365,7 +1463,15 @@ export function calculateTripProfit(params: {
     totalRevenue,
     totalDistanceKm,
     totalCommission,
+    totalDiesel,
+    totalToll,
+    totalBattaMisc,
+    standingMaint,
+    loanEmi,
+    operatingExpense,
     totalExpense,
+    operatingProfit,
+    operatingMarginPct,
     netProfit,
     marginPct,
     breakevenPerKm,
@@ -1373,7 +1479,10 @@ export function calculateTripProfit(params: {
     profitWithoutCommission,
     commissionShareOfProfit,
     monthlyNetProfit,
+    monthlyOperatingProfit,
     monthlyRevenue,
+    monthlyDistanceKm,
+    highMonthlyKmWarning,
     annualCommissionLeakage,
     healthVerdict,
   };

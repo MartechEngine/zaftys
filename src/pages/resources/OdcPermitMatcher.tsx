@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { ToolPageLayout, type ToolFaqItem, type ToolGuideSection } from "@/components/resources/ToolPageLayout";
 import { ToolActionBar } from "@/components/resources/ToolActionBar";
+import { ToolNumberInput } from "@/components/tools/ToolNumberInput";
 import {
   calculateOdcPermitAndTrailer,
   odcTrailerDeckSpecs,
@@ -221,9 +222,15 @@ Check free: https://zaftys.com${paths.tools.odcPermitMatcher}`;
             [
               "MoRTH HT Class",
               result.recommendedHt
-                ? `${result.recommendedHt.code} (${result.recommendedHt.rowLabel}, up to ${result.recommendedHt.maxGvwWithoutPullerMt} MT excl. puller)`
+                ? `${result.recommendedHt.code} (${result.recommendedHt.rowLabel}, up to ${result.recommendedHt.maxGvwWithoutPullerMt} MT excl. puller; ~${result.totalTrainGrossWithPullerMt.toFixed(0)} MT total train incl. ~25 MT puller)`
                 : "Not required (Fits S.O. 3467(E) standard envelope)",
             ],
+            ...(result.divisibleOverloadViolation
+              ? [["Divisible Cargo Warning", "NOT ELIGIBLE for MoRTH ODC permit - split divisible cargo across legal trucks."] as [string, string]]
+              : []),
+            ...(result.exceedsHt13
+              ? [["HT-13 Ceiling Alert", "Exceeds 576 MT / 32-row HT-13 portal ceiling - special MoRTH HQ / IRC approval required."] as [string, string]]
+              : []),
             [
               "Axle Lines (18T vs 15T Bridge)",
               result.needsMorthPortal
@@ -276,16 +283,28 @@ Check free: https://zaftys.com${paths.tools.odcPermitMatcher}`;
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
-            {odcPresets.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => applyPreset(p)}
-                className="hw-key min-h-[34px] rounded-lg px-2.5 py-1 text-[11px] font-semibold text-slate-200 hover:text-white"
-              >
-                {p.label}
-              </button>
-            ))}
+            {odcPresets.map((p) => {
+              const isPresetActive =
+                Math.abs(lengthM - p.lengthM) < 0.02 &&
+                Math.abs(widthM - p.widthM) < 0.02 &&
+                Math.abs(heightM - p.heightM) < 0.02 &&
+                Math.abs(weightMt - p.weightMt) < 0.1;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  aria-pressed={isPresetActive}
+                  onClick={() => applyPreset(p)}
+                  className={`min-h-[34px] rounded-lg px-2.5 py-1 text-[11px] font-semibold ${
+                    isPresetActive
+                      ? "hw-key-tone-violet text-white"
+                      : "hw-key text-slate-200 hover:text-white"
+                  }`}
+                >
+                  {p.label}
+                </button>
+              );
+            })}
           </div>
           <ToolActionBar
             toolSlug="odc-permit-trailer-matcher"
@@ -308,6 +327,7 @@ Check free: https://zaftys.com${paths.tools.odcPermitMatcher}`;
                   <button
                     key={u}
                     type="button"
+                    aria-pressed={unit === u}
                     onClick={() => setUnit(u)}
                     className={`rounded-md px-2.5 py-1 text-[11px] font-bold uppercase ${
                       unit === u ? "hw-key-tone-violet text-white" : "text-slate-300 hover:text-white"
@@ -324,72 +344,74 @@ Check free: https://zaftys.com${paths.tools.odcPermitMatcher}`;
                 <label htmlFor="odc-length" className="mb-1.5 block text-[11px] font-bold uppercase text-slate-300">
                   Length ({unit})
                 </label>
-                <input
+                <ToolNumberInput
                   id="odc-length"
-                  type="number"
                   min={0}
-                  step="any"
-                  className="hw-input h-10 w-full rounded-lg px-3 text-sm tabular-nums"
+                  integer={unit === "mm"}
+                  className="h-10 tabular-nums"
                   value={fromMeters(lengthM, unit)}
-                  onChange={(e) => setLengthM(toMeters(Math.max(0, Number(e.target.value)), unit))}
+                  onValueChange={(v) => setLengthM(toMeters(v, unit))}
                 />
               </div>
               <div>
                 <label htmlFor="odc-width" className="mb-1.5 block text-[11px] font-bold uppercase text-slate-300">
                   Width ({unit})
                 </label>
-                <input
+                <ToolNumberInput
                   id="odc-width"
-                  type="number"
                   min={0}
-                  step="any"
-                  className="hw-input h-10 w-full rounded-lg px-3 text-sm tabular-nums"
+                  integer={unit === "mm"}
+                  className="h-10 tabular-nums"
                   value={fromMeters(widthM, unit)}
-                  onChange={(e) => setWidthM(toMeters(Math.max(0, Number(e.target.value)), unit))}
+                  onValueChange={(v) => setWidthM(toMeters(v, unit))}
                 />
               </div>
               <div>
                 <label htmlFor="odc-height" className="mb-1.5 block text-[11px] font-bold uppercase text-slate-300">
                   Height ({unit})
                 </label>
-                <input
+                <ToolNumberInput
                   id="odc-height"
-                  type="number"
                   min={0}
-                  step="any"
-                  className="hw-input h-10 w-full rounded-lg px-3 text-sm tabular-nums"
+                  integer={unit === "mm"}
+                  className="h-10 tabular-nums"
                   value={fromMeters(heightM, unit)}
-                  onChange={(e) => setHeightM(toMeters(Math.max(0, Number(e.target.value)), unit))}
+                  onValueChange={(v) => setHeightM(toMeters(v, unit))}
                 />
               </div>
             </div>
+
+            {(lengthM <= 0 || widthM <= 0 || heightM <= 0) && (
+              <p className="rounded-xl bg-amber-500/15 px-3 py-2 text-[11px] font-semibold text-amber-200">
+                Enter Length, Width, and Height above 0 for an accurate CMVR Rule 93 dimensional check.
+              </p>
+            )}
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
                 <label htmlFor="odc-weight" className="mb-1.5 block text-[11px] font-bold uppercase text-slate-300">
                   Cargo Weight (MT)
                 </label>
-                <input
+                <ToolNumberInput
                   id="odc-weight"
-                  type="number"
                   min={0}
-                  step="0.5"
-                  className="hw-input h-10 w-full rounded-lg px-3 text-sm tabular-nums"
+                  className="h-10 tabular-nums"
                   value={weightMt}
-                  onChange={(e) => setWeightMt(Math.max(0, Number(e.target.value)))}
+                  onValueChange={setWeightMt}
                 />
               </div>
               <div>
                 <label htmlFor="odc-distance" className="mb-1.5 block text-[11px] font-bold uppercase text-slate-300">
                   NH Route Distance (km)
                 </label>
-                <input
+                <ToolNumberInput
                   id="odc-distance"
-                  type="number"
                   min={1}
-                  className="hw-input h-10 w-full rounded-lg px-3 text-sm tabular-nums"
+                  integer
+                  emptyFallback={1}
+                  className="h-10 tabular-nums"
                   value={distanceKm}
-                  onChange={(e) => setDistanceKm(Math.max(1, Number(e.target.value)))}
+                  onValueChange={setDistanceKm}
                 />
               </div>
             </div>
@@ -453,6 +475,30 @@ Check free: https://zaftys.com${paths.tools.odcPermitMatcher}`;
               </p>
             </div>
 
+            {result.divisibleOverloadViolation && (
+              <div className="hw-meter-rose rounded-2xl p-4 text-xs text-rose-100">
+                <p className="font-bold uppercase tracking-wider text-rose-300">
+                  Divisible Cargo Not Eligible for MoRTH ODC Permit
+                </p>
+                <p className="mt-1 leading-relaxed">
+                  MoRTH ODC/OWC permits apply strictly to <strong className="text-white">indivisible</strong> units.
+                  Split divisible cargo across multiple legal trucks to avoid Section 194(1)/194(1A) penalties.
+                </p>
+              </div>
+            )}
+
+            {result.exceedsHt13 && (
+              <div className="hw-meter-rose rounded-2xl p-4 text-xs text-rose-100">
+                <p className="font-bold uppercase tracking-wider text-rose-300">
+                  Exceeds MoRTH HT-13 Ceiling (576 MT / 32 Axle Rows)
+                </p>
+                <p className="mt-1 leading-relaxed">
+                  Estimated modular gross ({result.estimatedTrailerGrossMt.toFixed(0)} MT / {result.requiredAxleLines18T} axle lines)
+                  exceeds the standard HT-13 portal matrix. Special MoRTH HQ / IRC bridge-engineering approval or barge/coastal movement is required.
+                </p>
+              </div>
+            )}
+
             {/* Recommended Trailer & HT Class */}
             <div className="hw-lcd-panel rounded-2xl p-4 sm:p-5 space-y-3">
               <div className="flex items-start justify-between gap-3">
@@ -475,7 +521,7 @@ Check free: https://zaftys.com${paths.tools.odcPermitMatcher}`;
                       {result.recommendedHt.code} · {result.recommendedHt.rowLabel}
                     </p>
                     <p className="mt-0.5 text-[11px] text-slate-300">
-                      Est. {result.estimatedTrailerGrossMt.toFixed(0)} MT excl. puller
+                      Est. {result.estimatedTrailerGrossMt.toFixed(0)} MT excl. puller (~{result.totalTrainGrossWithPullerMt.toFixed(0)} MT total train incl. ~25 MT puller)
                     </p>
                   </div>
                   <div className="hw-module rounded-xl p-3">

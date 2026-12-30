@@ -74,8 +74,11 @@ export function ToolNumberInput({
         onFocus?.(e);
       }}
       onChange={(e) => {
-        // Strip thousands commas so pasted values like "1,500" or "54,000" work smoothly
-        const raw = e.target.value.replace(/,/g, "");
+        // Strip thousands commas, currency symbols, and whitespace so pasted values like "₹ 54,000" or "$1,500.00" work smoothly
+        let raw = e.target.value.replace(/[,$₹€£\s]/g, "");
+        if (integer && /^-?\d+\.0+$/.test(raw)) {
+          raw = raw.split(".")[0];
+        }
         // Allow empty, minus sign (if min allows), digits, and single decimal point
         const allowNeg = typeof min !== "number" || min < 0;
         const pattern = integer
@@ -88,11 +91,14 @@ export function ToolNumberInput({
         if (!pattern.test(raw)) return;
         setDraft(raw);
         if (raw === "" || raw === "-" || raw === "." || raw === "-.") {
-          onValueChange(clampValue(emptyFallback));
           return;
         }
         const parsed = Number(raw);
         if (Number.isFinite(parsed)) {
+          // Avoid mid-keystroke min-clamping spikes while typing multi-digit numbers (e.g. "7" on the way to "75" when min=50)
+          if (typeof min === "number" && parsed < min) {
+            return;
+          }
           onValueChange(clampValue(parsed));
         }
       }}

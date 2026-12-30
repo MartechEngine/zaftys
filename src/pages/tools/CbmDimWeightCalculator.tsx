@@ -49,8 +49,13 @@ const AIR_CM3_PER_KG = 6000;
 const COURIER_CM3_PER_KG = 5000;
 const AIR_IN3_PER_LB = 166;
 const COURIER_IN3_PER_LB = 139;
-/** Full slot height from the tool copy (220-240 cm). Shorter non-stackable pieces are billed at this height. */
-const NON_STACK_SLOT_HEIGHT_CM = 240;
+/** Mode-accurate non-stackable slot heights: 160 cm for Air passenger belly, 240 cm for Ocean LCL & EU Road LTL. */
+const NON_STACK_HEIGHT_BY_MODE: Record<FreightMode, number | null> = {
+  air: 160,
+  courier: null,
+  ocean_lcl: 240,
+  eu_road: 240,
+};
 
 const INITIAL_ROWS_METRIC: CargoRow[] = [
   { id: "1", label: "Master Carton", qty: 40, length: 60, width: 40, height: 40, weightPerUnit: 16 },
@@ -88,17 +93,6 @@ function kgToDisplay(kg: number, unit: GlobalUnitSystem): number {
 
 function displayToKg(value: number, unit: GlobalUnitSystem): number {
   return unit === "metric" ? value : value * KG_PER_LB;
-}
-
-/** Display rounding only. Stored centimetres and kilograms stay exact across toggles. */
-function shown(n: number): number {
-  if (!Number.isFinite(n)) return 0;
-  return Math.round(n * 1e6) / 1e6;
-}
-
-function parseInput(raw: string): number {
-  const n = Number(raw);
-  return Number.isFinite(n) ? n : 0;
 }
 
 const CbmDimWeightCalculator = () => {
@@ -163,15 +157,16 @@ const CbmDimWeightCalculator = () => {
     let totalActualKg = 0;
     let slotHeightApplied = false;
 
+    const modeSlotHeightCm = NON_STACK_HEIGHT_BY_MODE[mode];
+
     for (const r of rows) {
       const qty = Math.max(0, Number(r.qty) || 0);
       const lCm = Math.max(0, Number(r.length) || 0);
       const wCm = Math.max(0, Number(r.width) || 0);
       const hCm = Math.max(0, Number(r.height) || 0);
       const wtKg = Math.max(0, Number(r.weightPerUnit) || 0);
-      const applyNonStackHeight =
-        !stackable && hCm > 0 && (mode === "ocean_lcl" || mode === "air");
-      const hChargeCm = applyNonStackHeight ? Math.max(hCm, NON_STACK_SLOT_HEIGHT_CM) : hCm;
+      const applyNonStackHeight = !stackable && hCm > 0 && modeSlotHeightCm !== null;
+      const hChargeCm = applyNonStackHeight ? Math.max(hCm, modeSlotHeightCm) : hCm;
       if (hChargeCm !== hCm) slotHeightApplied = true;
 
       physicalCm3 += lCm * wCm * hCm * qty;
@@ -219,6 +214,7 @@ const CbmDimWeightCalculator = () => {
       totalCbm,
       physicalCbm,
       slotHeightApplied,
+      modeSlotHeightCm,
       totalCft,
       totalActualKg,
       totalActualLbs,
@@ -241,7 +237,9 @@ const CbmDimWeightCalculator = () => {
     `ZAFTYS CBM & Chargeable Weight Summary (${activeModeMeta.label})`,
     `Packages: ${calc.totalPieces} | Stackable: ${stackable ? "Yes" : "No"}`,
     `Volume: ${round3(calc.totalCbm)} CBM (${round2(calc.totalCft)} cu ft)`,
-    calc.slotHeightApplied ? `Physical Volume: ${round3(calc.physicalCbm)} CBM (240 cm slot height applied)` : "",
+    calc.slotHeightApplied && calc.modeSlotHeightCm
+      ? `Physical Volume: ${round3(calc.physicalCbm)} CBM (${calc.modeSlotHeightCm} cm non-stackable slot height applied)`
+      : "",
     `Actual Weight: ${round2(calc.totalActualKg)} kg (${round2(calc.totalActualLbs)} lbs)`,
     `Volumetric Weight: ${round2(calc.volumetricKg)} kg (${round2(calc.volumetricLbs)} lbs)`,
     `Chargeable Weight: ${round2(calc.chargeableKg)} kg (${round2(calc.chargeableLbs)} lbs)`,
@@ -265,7 +263,14 @@ const CbmDimWeightCalculator = () => {
       ["Chargeable Weight", `${round2(calc.chargeableKg)} kg / ${round2(calc.chargeableLbs)} lbs`],
       ["Ocean LCL Revenue Tons (W/M)", `${round3(calc.lclRevenueTons)} W/M`],
       ["Billing Basis", calc.billedBy],
-      ["Stackable Cargo", stackable ? "Yes" : "No - 240 cm slot height when shorter"],
+      [
+        "Stackable Cargo",
+        stackable
+          ? "Yes"
+          : calc.slotHeightApplied && calc.modeSlotHeightCm
+            ? `No - ${calc.modeSlotHeightCm} cm slot height applied`
+            : "No (no height inflation applied for this mode/height)",
+      ],
     );
 
     await downloadToolSummaryPdf({
@@ -291,9 +296,9 @@ const CbmDimWeightCalculator = () => {
       notes: [
         "Air Freight uses cm3 / 6,000 in metric and cubic inches / 166 in imperial. Express Courier uses cm3 / 5,000 and cubic inches / 139. Ocean LCL W/M uses 1 CBM = 1,000 kg.",
         "Always confirm carrier-specific rounding rules (next 0.5 kg / 1 lb) before booking.",
-        ...(stackable
-          ? []
-          : ["Non-stackable volume uses a 240 cm chargeable height when the piece is shorter and height is above zero."]),
+        ...(calc.slotHeightApplied && calc.modeSlotHeightCm
+          ? [`Non-stackable volume uses a ${calc.modeSlotHeightCm} cm chargeable slot height for ${activeModeMeta.label} when pieces are shorter.`]
+          : []),
       ],
     });
   };
@@ -356,6 +361,7 @@ const CbmDimWeightCalculator = () => {
               <button
                 key={opt.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setMode(opt.id)}
                 className={`rounded-xl border px-3.5 py-2.5 text-left transition-all ${
                   active
@@ -540,9 +546,9 @@ const CbmDimWeightCalculator = () => {
             </div>
           </div>
 
-          {!stackable ? (
+          {calc.slotHeightApplied && calc.modeSlotHeightCm ? (
             <p className="mt-3 rounded-lg border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
-              Non-stackable: pieces shorter than 240 cm (94.49 in) are billed at that full slot height. A blank or zero height is not inflated.
+              Non-stackable ({activeModeMeta.label}): pieces shorter than {calc.modeSlotHeightCm} cm ({round2(calc.modeSlotHeightCm / CM_PER_IN)} in) are billed at that full slot height. A blank or zero height is not inflated.
             </p>
           ) : null}
 
@@ -568,7 +574,14 @@ const CbmDimWeightCalculator = () => {
                         {round2(fillPct)}%{overfill ? " overflow" : ""}
                       </span>
                     </div>
-                    <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                    <div
+                      role="progressbar"
+                      aria-label={`${c.name} container volume fill`}
+                      aria-valuenow={Math.round(Math.min(100, Math.max(0, fillPct)))}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10"
+                    >
                       <div
                         className={`h-full rounded-full transition-all ${overfill ? "bg-amber-400" : "bg-sky-400"}`}
                         style={{ width: `${overfill ? 100 : Math.max(0, fillPct)}%` }}
@@ -591,7 +604,7 @@ const CbmDimWeightCalculator = () => {
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-xs text-slate-300">
           <span>Shipping more than 12 CBM? Compare LCL vs 20ft FCL landed cost.</span>
           <Link
-            to={paths.globalToolsMap.landedCostLclFclCalculator}
+            to={`${paths.globalToolsMap.landedCostLclFclCalculator}?cbm=${round3(calc.totalCbm)}&weightKg=${Math.round(calc.totalActualKg)}`}
             className="inline-flex items-center gap-1 font-semibold text-sky-300 hover:underline"
           >
             Compare LCL vs 20ft FCL <ArrowRight size={13} />

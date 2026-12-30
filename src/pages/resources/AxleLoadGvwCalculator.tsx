@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import { ToolPageLayout } from "@/components/resources/ToolPageLayout";
 import { ToolActionBar } from "@/components/resources/ToolActionBar";
 import { TruckMasterBrowser } from "@/components/resources/TruckMasterBrowser";
-import { Input } from "@/components/ui/input";
 import { ToolNumberInput } from "@/components/tools/ToolNumberInput";
 import {
   calculateAxleGvw,
@@ -20,17 +20,20 @@ function AxleSchematicSvg({
   config,
   effectiveGvwMt,
   pneumatic,
+  hasRcOverride,
 }: {
   config: AxleConfigSpec;
   effectiveGvwMt: number;
   pneumatic: boolean;
+  hasRcOverride: boolean;
 }) {
   const groups = config.axleGroups;
   const width = 360;
   const spacing = width / (groups.length + 1);
   const baseSum = groups.reduce((s, g) => s + g.capMt, 0);
-  const nonPneumaticTarget = pneumatic && config.pneumaticBonusMt > 0 ? effectiveGvwMt - config.pneumaticBonusMt : effectiveGvwMt;
-  const scale = baseSum > 0 ? nonPneumaticTarget / baseSum : 1;
+  const nonPneumaticTarget =
+    pneumatic && config.pneumaticBonusMt > 0 ? effectiveGvwMt - config.pneumaticBonusMt : effectiveGvwMt;
+  const scale = !hasRcOverride && baseSum > 0 ? nonPneumaticTarget / baseSum : 1;
 
   return (
     <div className="hw-well rounded-2xl p-3.5">
@@ -52,7 +55,7 @@ function AxleSchematicSvg({
         {groups.map((grp, idx) => {
           const cx = spacing * (idx + 1);
           const adjCap =
-            pneumatic && idx === groups.length - 1 && config.pneumaticBonusMt > 0
+            !hasRcOverride && pneumatic && idx === groups.length - 1 && config.pneumaticBonusMt > 0
               ? Number((grp.capMt * scale + config.pneumaticBonusMt).toFixed(1))
               : Number((grp.capMt * scale).toFixed(1));
           return (
@@ -75,19 +78,6 @@ function AxleSchematicSvg({
 }
 
 type MassUnit = "MT" | "kg";
-
-function massInputValue(mt: number, unit: MassUnit): number | "" {
-  if (!mt) return "";
-  if (unit === "kg") return Math.round(mt * 1000);
-  return mt;
-}
-
-function massFromInput(raw: string, unit: MassUnit): number {
-  const n = Number(raw);
-  if (!Number.isFinite(n)) return 0;
-  const mt = unit === "kg" ? n / 1000 : n;
-  return Math.max(0, mt);
-}
 
 type AxleState = {
   mode: "plan" | "weighbridge";
@@ -156,12 +146,14 @@ export default function AxleLoadGvwCalculator() {
     return category === "All" ? groups : groups.filter((g) => g.label === category);
   }, [category]);
 
-  const applyConfigDefaults = (found: AxleConfigSpec) => {
+  const applyConfigDefaults = (found: AxleConfigSpec, preserveCargo = false) => {
     setConfigId(found.id);
     setTareMt(found.typicalTareMt);
-    const defaultCargo = Math.max(0.5, Number((found.gvwMt - found.typicalTareMt).toFixed(1)));
-    setCargoMt(defaultCargo);
-    setGrossSlipMt(Number((found.typicalTareMt + defaultCargo).toFixed(1)));
+    const nextCargo = preserveCargo
+      ? cargoMt
+      : Math.max(0.5, Number((found.gvwMt - found.typicalTareMt).toFixed(1)));
+    setCargoMt(nextCargo);
+    setGrossSlipMt(Number((found.typicalTareMt + nextCargo).toFixed(1)));
     if (found.pneumaticBonusMt === 0) setPneumatic(false);
     setSelectedModelLabel(null);
     setRcGvwOverride("");
@@ -171,13 +163,13 @@ export default function AxleLoadGvwCalculator() {
     setCategory(nextCat);
     if (nextCat !== "All") {
       const first = morthAxleConfigs.find((c) => c.category === nextCat);
-      if (first) applyConfigDefaults(first);
+      if (first) applyConfigDefaults(first, true);
     }
   };
 
   const handleConfigChange = (id: string) => {
     const found = morthAxleConfigs.find((c) => c.id === id);
-    if (found) applyConfigDefaults(found);
+    if (found) applyConfigDefaults(found, true);
   };
 
   const handleSelectMasterTruck = (entry: TruckMasterEntry) => {
@@ -197,6 +189,7 @@ export default function AxleLoadGvwCalculator() {
 
   const grossBelowTare = mode === "weighbridge" && grossSlipMt < tareMt;
   const effectiveCargoMt = mode === "plan" ? cargoMt : Math.max(0, grossSlipMt - tareMt);
+  const parsedRcOverrideMt = Number(rcGvwOverride) > 0 ? Number(rcGvwOverride) : undefined;
 
   const result = useMemo(
     () =>
@@ -205,10 +198,11 @@ export default function AxleLoadGvwCalculator() {
         pneumaticSuspension: pneumatic,
         tareMt,
         cargoMt: effectiveCargoMt,
-        rcGvwOverrideMt: Number(rcGvwOverride) || undefined,
+        rcGvwOverrideMt: parsedRcOverrideMt,
       }),
-    [configId, pneumatic, tareMt, effectiveCargoMt, rcGvwOverride],
+    [configId, pneumatic, tareMt, effectiveCargoMt, parsedRcOverrideMt],
   );
+  const tareExceedsLegal = tareMt >= result.legalGvwMt;
 
   const resetAll = () => {
     setCategory("All");
@@ -231,10 +225,16 @@ export default function AxleLoadGvwCalculator() {
     `Vehicle: ${result.config.label} | Legal GVW: ${result.legalGvwMt.toFixed(1)} MT`,
     `Tare: ${tareMt} MT | Cargo: ${effectiveCargoMt.toFixed(2)} MT | Gross: ${result.grossLoadedMt.toFixed(2)} MT`,
     `Status: ${result.status}`,
-    result.excessMt > 0
-      ? `Excess: ${result.excessMt.toFixed(2)} MT | Sec 194(1) Fine Exposure: ₹${result.sec194FineInr.toLocaleString("en-IN")} + offloading`
+    result.excessMt > 0.001
+      ? isTolerance
+        ? `Excess: ${result.excessMt.toFixed(2)} MT (within 5% calibration band; strict Sec 194(1) exposure: ₹${result.sec194FineInr.toLocaleString("en-IN")})`
+        : `Excess: ${result.excessMt.toFixed(2)} MT | Sec 194(1) Fine Exposure: ₹${result.sec194FineInr.toLocaleString("en-IN")} + offloading`
       : `Legal Headroom Remaining: ${result.remainingHeadroomMt.toFixed(2)} MT`,
-    result.legalUpgrade ? `Suggested Legal Upgrade: ${result.legalUpgrade.label} (${result.legalUpgrade.gvwMt} MT GVW)` : "",
+    result.legalUpgrade
+      ? `Suggested Legal Upgrade: ${result.legalUpgrade.label} (${result.legalUpgrade.gvwMt} MT GVW)`
+      : result.exceedsMaxSingleTruck
+        ? `Exceeds 55T max legal single truck: split into 2 trucks or use MoRTH ODC Permit & Hydraulic Trailer`
+        : "",
     `Check free: https://zaftys.com${paths.tools.axleLoadCalculator}`,
   ]
     .filter(Boolean)
@@ -282,7 +282,11 @@ export default function AxleLoadGvwCalculator() {
             ],
             [
               "Recommended Upgrade",
-              result.legalUpgrade ? `${result.legalUpgrade.label}` : "Current configuration is legal",
+              result.legalUpgrade
+                ? `${result.legalUpgrade.label}`
+                : result.exceedsMaxSingleTruck
+                  ? "Exceeds 55T max legal standard trailer - split load or use ODC hydraulic modular trailer"
+                  : "Current configuration is legal",
             ],
           ],
         },
@@ -362,6 +366,7 @@ export default function AxleLoadGvwCalculator() {
               <button
                 key={btn.id}
                 type="button"
+                aria-pressed={category === btn.id}
                 onClick={() => handleCategoryChange(btn.id)}
                 className={`min-h-[36px] rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
                   category === btn.id
@@ -411,6 +416,7 @@ export default function AxleLoadGvwCalculator() {
               <div className="hw-well grid grid-cols-2 gap-1.5 rounded-2xl p-1.5">
                 <button
                   type="button"
+                  aria-pressed={mode === "plan"}
                   onClick={() => switchMode("plan")}
                   className={`min-h-[38px] rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
                     mode === "plan" ? "hw-key-tone-amber text-white" : "text-slate-300 hover:text-white"
@@ -420,6 +426,7 @@ export default function AxleLoadGvwCalculator() {
                 </button>
                 <button
                   type="button"
+                  aria-pressed={mode === "weighbridge"}
                   onClick={() => switchMode("weighbridge")}
                   className={`min-h-[38px] rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
                     mode === "weighbridge"
@@ -438,6 +445,7 @@ export default function AxleLoadGvwCalculator() {
                     <button
                       key={unit}
                       type="button"
+                      aria-pressed={massUnit === unit}
                       onClick={() => setMassUnit(unit)}
                       className={`min-h-[32px] rounded-lg px-3 py-1 text-[11px] font-bold transition-all ${
                         massUnit === unit ? "hw-key-tone-amber text-white" : "text-slate-300 hover:text-white"
@@ -505,23 +513,41 @@ export default function AxleLoadGvwCalculator() {
               <div className={`grid gap-3.5 ${selectedModelLabel ? "sm:grid-cols-2" : ""}`}>
                 <div>
                   <label htmlFor="axle-rc-override" className="mb-1.5 block text-xs font-semibold text-slate-200">
-                    Registered RC GVW Override (MT)
+                    Registered RC GVW Override ({massUnit}, optional)
                   </label>
-                  <Input
+                  <ToolNumberInput
                     id="axle-rc-override"
-                    type="text"
-                    inputMode="decimal"
+                    min={0}
+                    integer={massUnit === "kg"}
                     className="tabular-nums"
-                    placeholder={`Default RC: ${result.config.gvwMt.toFixed(1)} MT (MoRTH cap ${result.morthCeilingMt.toFixed(1)} MT)`}
-                    value={rcGvwOverride}
-                    onChange={(e) => setRcGvwOverride(e.target.value)}
+                    placeholder={`Default: ${massUnit === "kg" ? Math.round(result.config.gvwMt * 1000).toLocaleString("en-IN") : result.config.gvwMt.toFixed(1)} ${massUnit}`}
+                    value={
+                      parsedRcOverrideMt
+                        ? massUnit === "kg"
+                          ? Math.round(parsedRcOverrideMt * 1000)
+                          : parsedRcOverrideMt
+                        : 0
+                    }
+                    onValueChange={(v) => {
+                      if (v <= 0) {
+                        setRcGvwOverride("");
+                      } else {
+                        const mt = massUnit === "kg" ? v / 1000 : v;
+                        setRcGvwOverride(String(Number(mt.toFixed(3))));
+                      }
+                    }}
                   />
                   <p className="mt-1 text-[11px] text-slate-300 tabular-nums">
-                    Cap = MIN(RC GVW, MoRTH {result.morthCeilingMt.toFixed(1)} MT)
+                    Leave 0 for default. Cap = MIN(RC GVW, MoRTH {result.morthCeilingMt.toFixed(1)} MT)
                   </p>
                   {result.rcCappedByMorth && (
                     <p className="mt-0.5 text-[11px] font-semibold text-amber-300">
                       RC entry capped at MoRTH ceiling ({result.morthCeilingMt.toFixed(1)} MT).
+                    </p>
+                  )}
+                  {tareExceedsLegal && (
+                    <p className="mt-0.5 text-[11px] font-semibold text-rose-300">
+                      Tare weight ({tareMt.toFixed(1)} MT) equals or exceeds Legal GVW ({result.legalGvwMt.toFixed(1)} MT), leaving 0 MT payload.
                     </p>
                   )}
                 </div>
@@ -554,7 +580,12 @@ export default function AxleLoadGvwCalculator() {
                   : "Factory Pneumatic Suspension (+1 MT where RC-endorsed, up to 49T/55T)"}
               </label>
 
-              <AxleSchematicSvg config={result.config} effectiveGvwMt={result.legalGvwMt} pneumatic={pneumatic} />
+              <AxleSchematicSvg
+                config={result.config}
+                effectiveGvwMt={result.legalGvwMt}
+                pneumatic={pneumatic}
+                hasRcOverride={parsedRcOverrideMt !== undefined}
+              />
             </div>
           </div>
 
@@ -612,7 +643,14 @@ export default function AxleLoadGvwCalculator() {
                   {((result.grossLoadedMt / Math.max(1, result.legalGvwMt)) * 100).toFixed(1)}%
                 </span>
               </div>
-              <div className="hw-well h-3.5 w-full overflow-hidden rounded-full p-0.5">
+              <div
+                role="progressbar"
+                aria-label="GVW utilization percentage"
+                aria-valuenow={Math.round((result.grossLoadedMt / Math.max(1, result.legalGvwMt)) * 100)}
+                aria-valuemin={0}
+                aria-valuemax={125}
+                className="hw-well h-3.5 w-full overflow-hidden rounded-full p-0.5"
+              >
                 <div
                   className={`h-full rounded-full transition-all ${
                     isOverloaded
@@ -632,12 +670,14 @@ export default function AxleLoadGvwCalculator() {
                 <strong className="text-white">{result.toleranceCapMt.toFixed(2)} MT</strong>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-slate-200">Sec 194(1) Base Statutory Fine</span>
+                <span className="text-slate-200">
+                  Sec 194(1) Base Statutory Fine{isTolerance ? " (if strictly enforced)" : ""}
+                </span>
                 <strong className="text-white">₹{result.baseFineInr.toLocaleString("en-IN")}</strong>
               </div>
               <div className="flex justify-between gap-2">
                 <span className="text-slate-200">
-                  Excess Tonnage Fine (₹2,000 × {result.excessTonnesBilled} MT)
+                  Excess Tonnage Fine (₹2,000 × {result.excessTonnesBilled} MT){isTolerance ? " (strict)" : ""}
                 </span>
                 <strong className="text-white">₹{result.excessFineInr.toLocaleString("en-IN")}</strong>
               </div>
@@ -671,6 +711,23 @@ export default function AxleLoadGvwCalculator() {
                   GVW, ~{(result.legalUpgrade.gvwMt - result.legalUpgrade.typicalTareMt).toFixed(1)} MT net
                   payload) to carry <strong className="text-white">{effectiveCargoMt.toFixed(1)} MT</strong> legally with ₹0 overload
                   fine risk.
+                </p>
+              </div>
+            )}
+
+            {result.exceedsMaxSingleTruck && (
+              <div className="hw-meter-rose rounded-2xl p-4 text-xs text-rose-100">
+                <p className="font-bold uppercase tracking-wider text-rose-300">
+                  Exceeds 55 MT Max Standard Trailer Limit
+                </p>
+                <p className="mt-1 leading-relaxed">
+                  No standard Indian rigid truck or semi-trailer can legally carry{" "}
+                  <strong className="text-white">{effectiveCargoMt.toFixed(1)} MT</strong> on a single vehicle.
+                  Split divisible cargo across 2 vehicles, or if indivisible, plan a hydraulic modular trailer in the{" "}
+                  <Link to={paths.tools.odcPermitMatcher} className="font-bold text-white underline">
+                    MoRTH ODC Permit &amp; Trailer Matcher
+                  </Link>
+                  .
                 </p>
               </div>
             )}
