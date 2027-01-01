@@ -339,7 +339,7 @@ export function SmartAdSlot({
             {creative.ctaLabel} &rarr;
           </span>
         </div>
-        <div className="hidden overflow-hidden rounded-lg border border-border bg-slate-950 sm:block">
+        <div className="hidden overflow-hidden rounded-lg border border-border bg-navy sm:block">
           <img
             src={creative.previewImg}
             alt={creative.previewAlt ?? creative.headline}
@@ -347,13 +347,13 @@ export function SmartAdSlot({
             height={400}
             loading="lazy"
             decoding="async"
-            className="aspect-[16/10] w-full bg-[#0c1220] object-contain"
+            className="aspect-[16/10] w-full bg-navy object-contain"
           />
         </div>
       </div>
     ) : (
       <div className="space-y-2.5">
-        <div className="overflow-hidden rounded-lg border border-border bg-slate-950">
+        <div className="overflow-hidden rounded-lg border border-border bg-navy">
           <img
             src={creative.previewImg}
             alt={creative.previewAlt ?? creative.headline}
@@ -361,7 +361,7 @@ export function SmartAdSlot({
             height={400}
             loading="lazy"
             decoding="async"
-            className="aspect-[16/10] w-full bg-[#0c1220] object-contain"
+            className="aspect-[16/10] w-full bg-navy object-contain"
           />
         </div>
         <div className="space-y-1">
@@ -809,9 +809,9 @@ const BLOG_PRODUCT_ROTATOR_SLIDES: readonly BlogRotatorSlide[] = [
     ctaLabel: "Explore ZAFTYS TMS",
     href: paths.technology.tms,
     bgClass:
-      "bg-gradient-to-br from-[#0b1b36] via-[#13305e] to-[#1d4ed8]/85",
-    badgeClass: "border border-orange-300/40 bg-orange-500/20 text-orange-200",
-    ctaClass: "bg-accent text-white hover:bg-accent-light",
+      "bg-gradient-to-br from-navy via-navy-surface to-[#16273B]",
+    badgeClass: "border border-accent/40 bg-accent/15 text-accent-light",
+    ctaClass: "bg-accent text-white hover:bg-accent-hover",
     kind: "desktop",
     previewImg: "/images/tms/2026-command-center.webp",
     previewAlt: "ZAFTYS TMS command center for domestic and EXIM dispatch",
@@ -824,9 +824,9 @@ const BLOG_PRODUCT_ROTATOR_SLIDES: readonly BlogRotatorSlide[] = [
     ctaLabel: "Explore NAN-C AI",
     href: paths.nanC,
     bgClass:
-      "bg-gradient-to-br from-[#091826] via-[#0f3443] to-[#0d9488]/85",
-    badgeClass: "border border-emerald-300/40 bg-emerald-400/20 text-emerald-100",
-    ctaClass: "bg-emerald-400 text-[#052e2b] hover:bg-emerald-300",
+      "bg-gradient-to-br from-navy via-[#0E1E30] to-navy-surface",
+    badgeClass: "border border-accent/45 bg-accent/20 text-accent-light",
+    ctaClass: "bg-accent text-white hover:bg-accent-hover",
     kind: "desktop",
     previewImg: "/images/tms/2026-nan-c-approve.webp",
     previewAlt: "NAN-C local AI approval guardrails inside ZAFTYS TMS",
@@ -840,9 +840,9 @@ const BLOG_PRODUCT_ROTATOR_SLIDES: readonly BlogRotatorSlide[] = [
     href: externalLinks.tranzfortPlayStore,
     external: true,
     bgClass:
-      "bg-gradient-to-br from-[#0f2b27] via-[#134e4a] to-[#c2410c]/90",
-    badgeClass: "border border-amber-300/45 bg-amber-400/20 text-amber-100",
-    ctaClass: "bg-amber-400 text-[#2b1404] hover:bg-amber-300",
+      "bg-gradient-to-br from-navy via-navy-surface to-[#231914]",
+    badgeClass: "border border-accent/45 bg-accent/20 text-accent-light",
+    ctaClass: "bg-accent text-white hover:bg-accent-hover",
     kind: "phones",
     previewImg: "/images/tranzfort/2026-trucker-home.webp",
     previewAlt: "TranZfort Android app trucker home screen for finding 0% commission loads",
@@ -907,11 +907,11 @@ export function BlogProductBannerRotator({
       onFocusCapture={() => setIsPaused(true)}
       onBlurCapture={() => setIsPaused(false)}
       className={cn(
-        "my-6 overflow-hidden rounded-xl border border-navy/20 bg-[#0b1b36] shadow-md",
+        "my-6 overflow-hidden rounded-xl border border-navy/20 bg-navy shadow-md",
         className,
       )}
     >
-      <div className="flex items-center justify-between border-b border-white/10 bg-[#081326] px-4 py-2">
+      <div className="flex items-center justify-between border-b border-white/10 bg-navy-surface px-4 py-2">
         <div className="flex items-center gap-2">
           <span className="text-[10px] font-heading font-bold uppercase tracking-widest text-white/75">
             ZAFTYS Platform
@@ -1024,8 +1024,8 @@ export function BlogProductBannerRotator({
                     ) : null}
                   </div>
                 ) : (
-                  <div className="relative z-10 hidden overflow-hidden rounded-xl border border-white/25 bg-[#0c1220] shadow-xl sm:block">
-                    <div className="flex items-center gap-1 border-b border-white/10 bg-[#141c2f] px-2 py-1">
+                  <div className="relative z-10 hidden overflow-hidden rounded-xl border border-white/25 bg-navy shadow-xl sm:block">
+                    <div className="flex items-center gap-1 border-b border-white/10 bg-navy-surface px-2 py-1">
                       <span className="h-1.5 w-1.5 rounded-full bg-rose-400/80" />
                       <span className="h-1.5 w-1.5 rounded-full bg-amber-400/80" />
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/80" />

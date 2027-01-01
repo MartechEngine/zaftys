@@ -82,11 +82,11 @@ export const blWaybillExhibits: Record<string, readonly BlogExhibit[]> = {
       caption: "Why 100 held ocean Delivery Orders stall past free time (illustrative*)",
       source: "*Illustrative audit denominator = 100 held DO shipments. Slices sum strictly to 100%.",
       slices: [
-        { label: "OB/L stuck in bank LC / courier (38%)", value: 38, color: "#D97706" },
-        { label: "Unpaid freight / local THC hold (27%)", value: 27, color: "#0F172A" },
-        { label: "Telex pending / MBL-HBL gap (18%)", value: 18, color: "#2563EB" },
+        { label: "OB/L stuck in bank LC / courier (38%)", value: 38, color: "#D96610" },
+        { label: "Unpaid freight / local THC hold (27%)", value: 27, color: "#0A1420" },
+        { label: "Telex pending / MBL-HBL gap (18%)", value: 18, color: "#172331" },
         { label: "Switch B/L cancel / query delay (11%)", value: 11, color: "#64748B" },
-        { label: "To Order endorsement typo (6%)", value: 6, color: "#0D9488" },
+        { label: "To Order endorsement typo (6%)", value: 6, color: "#F07818" },
       ],
     },
     {
@@ -128,9 +128,9 @@ export const blWaybillExhibits: Record<string, readonly BlogExhibit[]> = {
       caption: "Inside the $1,184 delayed OB/L cost per 40ft HC (illustrative*)",
       source: "*Illustrative Day-11 arrival (6 extra days beyond 5 free days). Excludes port storage and chassis detention.",
       items: [
-        { label: "Port demurrage Days 6-10 (5 x $150)", value: 750, color: "#0F172A" },
-        { label: "Port demurrage Day 11 (1 x $250)", value: 250, color: "#D97706" },
-        { label: "6-day finance drag ($60k @ 10% p.a.)", value: 99, color: "#2563EB" },
+        { label: "Port demurrage Days 6-10 (5 x $150)", value: 750, color: "#0A1420" },
+        { label: "Port demurrage Day 11 (1 x $250)", value: 250, color: "#D96610" },
+        { label: "6-day finance drag ($60k @ 10% p.a.)", value: 99, color: "#172331" },
         { label: "International courier (3/3 OB/L)", value: 85, color: "#64748B" },
       ],
     },

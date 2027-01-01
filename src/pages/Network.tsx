@@ -1,5 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { SpotlightDarkCard } from "@/components/ui/spotlight-card";
 import {
   ArrowRight,
   CheckCircle2,
@@ -117,7 +118,7 @@ const audienceSplits = [
   },
   {
     title: "Commercial Drivers",
-    accent: "text-emerald-700",
+    accent: "text-accent",
     bullets: [
       "100% free signup, no truck or RC verification required to browse jobs.",
       "Build a 10-second Driver Card once and apply in 1 tap (EN/HI + TTS).",
@@ -268,7 +269,7 @@ const NetworkPage = () => {
             </div>
           </div>
 
-          <div className="mt-8 overflow-hidden rounded-2xl border border-emerald-600/25 bg-[#04110f] shadow-md">
+          <div className="mt-8 overflow-hidden rounded-2xl border border-white/15 bg-navy shadow-md">
             <video
               src="/media/driver-hiring-banner.mp4"
               poster="/images/banners/driver-hiring-banner-poster.webp"
@@ -285,9 +286,9 @@ const NetworkPage = () => {
           </div>
 
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            <Card className="border-2 border-emerald-600/30 bg-emerald-50/30">
+            <Card className="border-2 border-accent/35 bg-white shadow-sm">
               <CardContent className="p-6">
-                <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
+                <p className="text-xs font-bold uppercase tracking-widest text-accent">
                   For Drivers · 100% Free
                 </p>
                 <h3 className="mt-1 font-heading text-xl font-bold text-navy">
@@ -302,7 +303,7 @@ const NetworkPage = () => {
                     "Verified-only employers + 1-tap Report Job (auto-pauses any listing at 3 reports).",
                   ].map((b) => (
                     <li key={b} className="flex items-start gap-2.5">
-                      <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" />
+                      <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-accent" />
                       <span>{b}</span>
                     </li>
                   ))}
@@ -396,11 +397,13 @@ const NetworkPage = () => {
               ].map((tile) => {
                 const Icon = tile.icon;
                 return (
-                  <div key={tile.label} className="rounded-xl border border-white/15 bg-white/5 p-4">
-                    <Icon size={18} className="mb-2 text-accent-light" />
-                    <p className="font-heading text-sm font-bold">{tile.label}</p>
-                    <p className="text-xs text-slate-300">{tile.sub}</p>
-                  </div>
+                  <SpotlightDarkCard key={tile.label} className="rounded-xl p-4">
+                    <div className="relative z-10">
+                      <Icon size={18} className="mb-2 text-accent-light" />
+                      <p className="font-heading text-sm font-bold">{tile.label}</p>
+                      <p className="text-xs text-slate-300">{tile.sub}</p>
+                    </div>
+                  </SpotlightDarkCard>
                 );
               })}
             </div>
@@ -463,7 +466,7 @@ const NetworkPage = () => {
                   <ul className="mt-4 space-y-2.5 text-sm text-navy/85">
                     {card.bullets.map((b) => (
                       <li key={b} className="flex items-start gap-2">
-                        <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-emerald-600" />
+                        <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-accent" />
                         <span>{b}</span>
                       </li>
                     ))}
@@ -502,7 +505,7 @@ const NetworkPage = () => {
                     </td>
                     <td className="px-4 py-3.5 font-medium text-navy">
                       <span className="inline-flex items-start gap-1.5">
-                        <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-emerald-600" />
+                        <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-accent" />
                         {row.tranzfort}
                       </span>
                     </td>

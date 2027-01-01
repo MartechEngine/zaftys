@@ -3,9 +3,9 @@ import { COMPANY_PHONE_DISPLAY } from "@/lib/constants";
 
 export const pageSeo = {
   home: {
-    title: "ZAFTYS | 3PL Freight, AI TMS, 0% TranZfort & NAN-C AI",
+    title: "ZAFTYS | FTL Freight, Agentic AI TMS & 10,000+ Trucks",
     description:
-      "Pan-India 3PL & owned fleet, Domestic & EXIM Agentic TMS, 0% TranZfort loads & free driver hiring, and local sovereign NAN-C AI. Start $0 Solo today.",
+      "Move freight with ZAFTYS own fleet, 10,000+ truckers & free driver hiring on 0% TranZfort, plus Domestic & EXIM Agentic AI TMS and local NAN-C AI. $0 Solo.",
   },
   logistics: {
     title: "FTL Truck Transport: Mumbai, Pune, Nagpur & Hazira | ZAFTYS",

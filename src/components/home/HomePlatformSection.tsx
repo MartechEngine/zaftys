@@ -31,8 +31,18 @@ export function HomePlatformSection() {
               <LazyTmsScreensCarousel surface="muted" />
             </div>
             <div className="order-1 lg:order-2 lg:w-1/2">
-              <div className="mb-4 inline-block rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
-                {platform.tms.badge}
+              <div className="mb-4 flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  className="h-px w-6 shrink-0 bg-gradient-to-r from-transparent to-accent/75 sm:w-10"
+                />
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent sm:text-xs">
+                  {platform.tms.badge}
+                </p>
+                <span
+                  aria-hidden="true"
+                  className="h-px w-6 shrink-0 bg-gradient-to-l from-transparent to-accent/75 sm:w-10"
+                />
               </div>
               <h3
                 id="platform-tms-heading"

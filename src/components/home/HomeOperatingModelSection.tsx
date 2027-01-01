@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2, Pause, Play, Route, Truck, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -50,9 +50,27 @@ export function HomeOperatingModelSection({
   const [activeIndex, setActiveIndex] = useState(0);
   const [autoPlay, setAutoPlay] = useState(true);
   const [isPausedByHover, setIsPausedByHover] = useState(false);
+  const tabRailRef = useRef<HTMLDivElement | null>(null);
+  const tabBtnRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [quickOrigin, setQuickOrigin] = useState("");
   const [quickDest, setQuickDest] = useState("");
   const [quickBody, setQuickBody] = useState<string>(QUICK_BODY_OPTIONS[0]);
+
+  useEffect(() => {
+    const rail = tabRailRef.current;
+    const btn = tabBtnRefs.current[activeIndex];
+    if (!rail || !btn) return;
+    if (rail.scrollWidth <= rail.clientWidth) return;
+    const targetLeft = btn.offsetLeft - (rail.clientWidth - btn.clientWidth) / 2;
+    rail.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior:
+        typeof window !== "undefined" &&
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+    });
+  }, [activeIndex]);
 
   const active = verticals[activeIndex];
 
@@ -115,36 +133,64 @@ export function HomeOperatingModelSection({
           onFocusCapture={() => setIsPausedByHover(true)}
           onBlurCapture={() => setIsPausedByHover(false)}
         >
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface p-1.5">
-            <div className="flex flex-1 flex-wrap items-center justify-center gap-1.5">
-              {verticals.map((item, idx) => {
-                const selected = idx === activeIndex;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => handleSelectVertical(idx)}
-                    className={cn(
-                      "rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
-                      selected
-                        ? "bg-accent text-white shadow-sm"
-                        : "text-navy/75 hover:bg-white hover:text-navy",
-                    )}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
+          <div className="mb-6 rounded-xl border border-border bg-surface p-2 sm:p-1.5">
+            {/* Mobile-only compact header: progress indicator + Auto/Pause toggle */}
+            <div className="mb-2 flex items-center justify-between px-1 md:hidden">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                Corridor {activeIndex + 1} / {verticals.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => setAutoPlay((p) => !p)}
+                aria-label={autoPlay ? "Pause corridor auto-rotation" : "Resume corridor auto-rotation"}
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border bg-white px-2.5 py-1 text-[11px] font-semibold text-navy/80 transition-colors hover:border-primary/40 hover:text-navy"
+              >
+                {autoPlay ? <Pause size={11} /> : <Play size={11} />}
+                {autoPlay ? "Auto" : "Paused"}
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => setAutoPlay((p) => !p)}
-              aria-label={autoPlay ? "Pause corridor auto-rotation" : "Resume corridor auto-rotation"}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border bg-white px-2.5 py-1 text-[11px] font-semibold text-navy/80 transition-colors hover:border-primary/40 hover:text-navy"
-            >
-              {autoPlay ? <Pause size={11} /> : <Play size={11} />}
-              {autoPlay ? "Auto" : "Paused"}
-            </button>
+
+            <div className="flex items-center gap-2">
+              <div
+                ref={tabRailRef}
+                role="tablist"
+                aria-label="Freight corridor verticals"
+                className="flex flex-1 items-center gap-1.5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:justify-center md:overflow-visible md:pb-0"
+              >
+                {verticals.map((item, idx) => {
+                  const selected = idx === activeIndex;
+                  return (
+                    <button
+                      key={item.id}
+                      ref={(el) => {
+                        tabBtnRefs.current[idx] = el;
+                      }}
+                      role="tab"
+                      aria-selected={selected}
+                      type="button"
+                      onClick={() => handleSelectVertical(idx)}
+                      className={cn(
+                        "min-h-[38px] shrink-0 snap-center whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:min-h-0",
+                        selected
+                          ? "bg-accent text-white shadow-sm"
+                          : "bg-white/70 text-navy/80 hover:bg-white hover:text-navy md:bg-transparent",
+                      )}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <button
+                type="button"
+                onClick={() => setAutoPlay((p) => !p)}
+                aria-label={autoPlay ? "Pause corridor auto-rotation" : "Resume corridor auto-rotation"}
+                className="hidden shrink-0 items-center gap-1 rounded-full border border-border bg-white px-2.5 py-1 text-[11px] font-semibold text-navy/80 transition-colors hover:border-primary/40 hover:text-navy md:inline-flex"
+              >
+                {autoPlay ? <Pause size={11} /> : <Play size={11} />}
+                {autoPlay ? "Auto" : "Paused"}
+              </button>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">

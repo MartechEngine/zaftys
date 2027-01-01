@@ -162,14 +162,14 @@ export default function UseCases() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="flex flex-1 flex-col gap-3 text-xs leading-relaxed">
-                    <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-3 text-amber-950">
-                      <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-amber-800">
+                    <div className="rounded-lg border border-border bg-surface p-3 text-navy">
+                      <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                         Old Way
                       </p>
                       <p>{step.before}</p>
                     </div>
-                    <div className="flex-1 rounded-lg border border-emerald-200 bg-emerald-50/70 p-3 text-emerald-950">
-                      <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                    <div className="flex-1 rounded-lg border border-accent/30 bg-white p-3 text-navy">
+                      <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-accent">
                         With ZAFTYS
                       </p>
                       <p>{step.after}</p>
@@ -193,7 +193,7 @@ export default function UseCases() {
                   <ul className="space-y-3 text-sm text-navy/85">
                     {active.pains.map((p) => (
                       <li key={p} className="flex items-start gap-2.5">
-                        <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-500" />
+                        <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" />
                         <span>{p}</span>
                       </li>
                     ))}
@@ -209,7 +209,7 @@ export default function UseCases() {
                   <ul className="space-y-3 text-sm text-navy/85">
                     {active.solutions.map((s) => (
                       <li key={s} className="flex items-start gap-2.5">
-                        <Check size={16} className="mt-0.5 shrink-0 text-emerald-600" />
+                        <Check size={16} className="mt-0.5 shrink-0 text-accent" />
                         <span>{s}</span>
                       </li>
                     ))}
@@ -224,8 +224,8 @@ export default function UseCases() {
                 <Sparkles size={14} className="text-accent" /> Transparent Economics
               </div>
               <div className="mt-4 grid gap-4 md:grid-cols-2">
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+                <div className="rounded-xl border border-accent/30 border-l-4 border-l-accent bg-white p-4 shadow-sm">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-accent">
                     ZAFTYS Stack Cost
                   </p>
                   <p className="mt-1.5 text-sm font-semibold text-navy">{active.costBreakdown.zaftysLine}</p>
@@ -455,7 +455,7 @@ export default function UseCases() {
                     <p className="text-sm leading-relaxed text-muted-foreground">{item.summary}</p>
 
                     <div className="rounded-lg border border-border/80 bg-slate-50 p-3 text-xs leading-relaxed text-navy/90">
-                      <span className="font-bold text-emerald-700">Impact: </span>
+                      <span className="font-bold text-accent">Impact: </span>
                       {item.transformation}
                     </div>
 

@@ -85,11 +85,11 @@ export const waGroupsExhibits: Record<string, readonly BlogExhibit[]> = {
       caption: "Inside 100 morning minutes on open WhatsApp load groups (illustrative*)",
       source: "*Illustrative desk workshop denominator = 100 minutes. Slices sum strictly to 100%.",
       slices: [
-        { label: "Scrolling duplicate / stale posts (38 min)", value: 38, color: "#D97706" },
-        { label: "Calling dead / booked numbers (24 min)", value: 24, color: "#0F172A" },
+        { label: "Scrolling duplicate / stale posts (38 min)", value: 38, color: "#D96610" },
+        { label: "Calling dead / booked numbers (24 min)", value: 24, color: "#0A1420" },
         { label: "Reposting same load in 12 groups (16 min)", value: 16, color: "#64748B" },
         { label: "Answering missing-spec replies (14 min)", value: 14, color: "#94A3B8" },
-        { label: "Actual fit-truck negotiation (8 min)", value: 8, color: "#0D9488" },
+        { label: "Actual fit-truck negotiation (8 min)", value: 8, color: "#F07818" },
       ],
     },
     {
@@ -146,9 +146,9 @@ export const waGroupsExhibits: Record<string, readonly BlogExhibit[]> = {
       caption: "Where one Rs 54,000 industrial corridor load goes in open forward chains (illustrative*)",
       source: "*Illustrative 25T corridor budget. Sum equals Rs 54,000 exactly.",
       items: [
-        { label: "Reaches driver via WhatsApp (Rs 48,500)", value: 48500, color: "#0D9488" },
-        { label: "Forwarder #1 / group admin clip (Rs 2,000)", value: 2000, color: "#0F172A" },
-        { label: "Sub-broker forward #2 clip (Rs 1,500)", value: 1500, color: "#D97706" },
+        { label: "Reaches driver via WhatsApp (Rs 48,500)", value: 48500, color: "#F07818" },
+        { label: "Forwarder #1 / group admin clip (Rs 2,000)", value: 2000, color: "#0A1420" },
+        { label: "Sub-broker forward #2 clip (Rs 1,500)", value: 1500, color: "#D96610" },
         { label: "Unapproved diesel-slip cut (Rs 1,000)", value: 1000, color: "#64748B" },
         { label: "Stale-post delay / idle friction (Rs 1,000)", value: 1000, color: "#94A3B8" },
       ],

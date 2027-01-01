@@ -375,13 +375,13 @@ function CompareTable({
         const [label, left, right] = row;
         return (
           <div key={label} className="grid gap-3 rounded-xl border border-navy/10 bg-white p-4 sm:grid-cols-[8rem_1fr_1fr] sm:items-stretch">
-            <p className="font-heading text-xs font-bold normal-case tracking-normal text-[#1E4D8C] sm:pt-1">{label}</p>
+            <p className="font-heading text-xs font-bold normal-case tracking-normal text-navy sm:pt-1">{label}</p>
             <div className="rounded-lg bg-[#F1F5F9] p-3 text-sm leading-relaxed text-navy/90">
               <p className="mb-1 text-[10px] font-heading font-bold tracking-widest text-navy/55 sm:hidden">{leftHead}</p>
               {left}
             </div>
-            <div className="rounded-lg border border-[#0D9488]/30 bg-[#F0FDFA] p-3 text-sm leading-relaxed text-navy">
-              <p className="mb-1 text-[10px] font-heading font-bold tracking-widest text-[#0D9488] sm:hidden">{rightHead}</p>
+            <div className="rounded-lg border border-accent/30 bg-surface p-3 text-sm leading-relaxed text-navy">
+              <p className="mb-1 text-[10px] font-heading font-bold tracking-widest text-accent sm:hidden">{rightHead}</p>
               {right}
             </div>
           </div>
@@ -422,7 +422,7 @@ function ZoomableExhibitImage({
           setZoomed(false);
           setOpen(true);
         }}
-        className="group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border border-navy/10 bg-[#F1F5F9] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B7F8A]"
+        className="group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border border-navy/10 bg-[#F1F5F9] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         aria-label={`Expand image: ${caption ?? alt}`}
       >
         <img
@@ -547,14 +547,14 @@ function CopyableCalloutItem({
             "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors",
             copied
               ? "border-emerald-500/60 bg-emerald-600 text-white"
-              : "border-slate-700 bg-slate-900 text-slate-100 hover:bg-slate-800",
+              : "border-white/15 bg-navy text-slate-100 hover:bg-navy-surface",
           )}
         >
           {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
           <span>{copied ? "✓ Copied to Clipboard!" : (copyLabel ?? "Copy Template")}</span>
         </button>
       </div>
-      <div className="relative rounded-lg border border-slate-700 bg-slate-900 p-4 font-mono text-sm leading-relaxed text-slate-100 whitespace-pre-wrap">
+      <div className="relative rounded-lg border border-white/15 bg-navy p-4 font-mono text-sm leading-relaxed text-slate-100 whitespace-pre-wrap">
         {body}
       </div>
     </div>
@@ -621,7 +621,7 @@ export function BlogExhibitBlock({ exhibit }: { exhibit: BlogExhibit }) {
         <div className={exhibitGridClass(exhibit.items.length)}>
           {exhibit.items.map((item, index) => (
             <div key={item.title} className="rounded-lg border border-navy/10 bg-white p-4">
-              <p className="text-[10px] font-heading font-bold tracking-widest text-[#0D9488]">
+              <p className="text-[10px] font-heading font-bold tracking-widest text-accent">
                 {String(index + 1).padStart(2, "0")}
               </p>
               <h3 className="mt-1 font-heading text-sm font-bold normal-case tracking-normal text-navy">{item.title}</h3>
@@ -661,7 +661,7 @@ export function BlogExhibitBlock({ exhibit }: { exhibit: BlogExhibit }) {
           <ol className={exhibitGridClass(exhibit.items.length).replace("gap-3", "gap-4")}>
             {exhibit.items.map((item, index) => (
               <li key={item.title} className="rounded-xl border border-navy/10 bg-white p-5 shadow-sm">
-                <span className="font-heading text-xs font-bold text-[#1E4D8C]">{String(index + 1).padStart(2, "0")}</span>
+                <span className="font-heading text-xs font-bold text-navy">{String(index + 1).padStart(2, "0")}</span>
                 <h3 className="mt-1 font-heading text-base font-bold normal-case tracking-normal text-navy">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-navy/90">
                   <InlineRichText text={item.body} />
@@ -689,7 +689,7 @@ export function BlogExhibitBlock({ exhibit }: { exhibit: BlogExhibit }) {
               </div>
               <div className="h-3 overflow-hidden rounded-full bg-navy/10">
                 <div
-                  className="h-full rounded-full bg-[#1E4D8C]"
+                  className="h-full rounded-full bg-navy"
                   style={{ width: `${(item.value / max) * 100}%` }}
                 />
               </div>
@@ -743,7 +743,7 @@ export function BlogExhibitBlock({ exhibit }: { exhibit: BlogExhibit }) {
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-heading text-sm font-bold normal-case tracking-normal text-navy">{item.label}</h3>
                 {item.low != null && item.high != null ? (
-                  <p className="font-heading text-lg font-bold text-[#0D9488]">
+                  <p className="font-heading text-lg font-bold text-accent">
                     {item.low}-{item.high}
                     {item.suffix ? ` ${item.suffix}` : ""}
                   </p>
@@ -753,7 +753,7 @@ export function BlogExhibitBlock({ exhibit }: { exhibit: BlogExhibit }) {
               {item.low != null && item.high != null ? (
                 <div className="relative mt-3 h-2 rounded-full bg-navy/10">
                   <div
-                    className="absolute inset-y-0 rounded-full bg-[#0D9488]/70"
+                    className="absolute inset-y-0 rounded-full bg-accent/80"
                     style={{ left: `${item.low}%`, width: `${Math.max(item.high - item.low, 4)}%` }}
                   />
                 </div>
@@ -768,12 +768,12 @@ export function BlogExhibitBlock({ exhibit }: { exhibit: BlogExhibit }) {
   if (exhibit.kind === "callout") {
     const toneBorder: Record<string, string> = {
       navy: "border-navy/20 bg-white",
-      teal: "border-[#0D9488]/35 bg-[#F0FDFA]",
+      teal: "border-accent/35 bg-surface",
       warm: "border-[#D97706]/35 bg-[#FFFBEB]",
     };
     const toneTitle: Record<string, string> = {
       navy: "text-navy",
-      teal: "text-[#0D9488]",
+      teal: "text-accent",
       warm: "text-[#B45309]",
     };
     return (
@@ -815,7 +815,7 @@ export function BlogExhibitBlock({ exhibit }: { exhibit: BlogExhibit }) {
         <ol className={exhibitGridClass(exhibit.items.length)}>
           {exhibit.items.map((item, index) => (
             <li key={item.title} className="relative rounded-xl border border-navy/10 bg-white p-5 shadow-sm">
-              <p className="text-[10px] font-heading font-bold tracking-widest text-[#0D9488]">
+              <p className="text-[10px] font-heading font-bold tracking-widest text-accent">
                 {String(index + 1).padStart(2, "0")}
               </p>
               <h3 className="mt-1 font-heading text-sm font-bold normal-case tracking-normal text-navy">{item.title}</h3>
@@ -888,7 +888,7 @@ export function BlogExhibitBlock({ exhibit }: { exhibit: BlogExhibit }) {
         <ol className={exhibitGridClass(exhibit.items.length)}>
           {exhibit.items.map((item) => (
             <li key={item.phase} className="rounded-lg border border-navy/10 bg-white p-4">
-              <p className="text-[10px] font-heading font-bold tracking-widest text-[#0D9488]">{item.phase}</p>
+              <p className="text-[10px] font-heading font-bold tracking-widest text-accent">{item.phase}</p>
               <h3 className="mt-1 font-heading text-sm font-bold normal-case tracking-normal text-navy">{item.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-navy/90">{item.body}</p>
             </li>

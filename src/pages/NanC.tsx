@@ -15,6 +15,7 @@ import SEO from "@/components/SEO";
 import { PageHero } from "@/components/PageHero";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { SpotlightDarkCard } from "@/components/ui/spotlight-card";
 import { AgentChatMediaPair } from "@/components/AgentChatMediaPair";
 import { NanCWalkthroughStage } from "@/components/nanc/NanCWalkthroughStage";
 import { NanCLeakStage } from "@/components/nanc/NanCLeakStage";
@@ -243,7 +244,7 @@ export default function NanC() {
                     <td className="px-5 py-4 text-xs text-navy/80">{row.hardware}</td>
                     <td className="px-5 py-4 text-xs leading-relaxed text-navy/80">{row.role}</td>
                     <td className="px-5 py-4">
-                      <Badge className="bg-emerald-700 text-white hover:bg-emerald-700">{row.status}</Badge>
+                      <Badge className="bg-navy text-white hover:bg-navy">{row.status}</Badge>
                     </td>
                   </tr>
                 ))}
@@ -258,7 +259,7 @@ export default function NanC() {
                   Execution Mode
                 </p>
                 <h3 className="mt-1 font-heading text-lg font-bold text-navy">{m.mode}</h3>
-                <p className="mt-1 font-mono text-xs font-semibold text-emerald-700">{m.cost}</p>
+                <p className="mt-1 font-mono text-xs font-semibold text-accent">{m.cost}</p>
                 <p className="mt-3 text-sm leading-relaxed text-navy/85">{m.boundary}</p>
                 <p className="mt-3 border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground">
                   {m.requirements}
@@ -285,14 +286,14 @@ export default function NanC() {
             <div className="rounded-xl border border-border bg-white p-6 lg:col-span-5">
               <div className="mb-4 flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-navy">
-                  <ShieldCheck size={15} className="text-emerald-700" /> Deterministic Validators
+                  <ShieldCheck size={15} className="text-accent" /> Deterministic Validators
                 </span>
-                <Badge className="bg-emerald-700 text-white hover:bg-emerald-700">Live</Badge>
+                <Badge className="bg-navy text-white hover:bg-navy">Live</Badge>
               </div>
               <ul className="space-y-2.5">
                 {validatorChecks.map((check) => (
                   <li key={check} className="flex items-start gap-2.5 text-xs leading-relaxed text-navy/85">
-                    <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-emerald-700" />
+                    <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-accent" />
                     <span>{check}</span>
                   </li>
                 ))}
@@ -333,7 +334,7 @@ export default function NanC() {
                 <div key={item.title} className="rounded-xl border border-border bg-white p-5">
                   <div className="mb-3 flex items-center justify-between">
                     <Icon size={18} className="text-primary" />
-                    <Badge variant={item.status === "Live" ? "default" : "outline"} className={item.status === "Live" ? "bg-emerald-700 text-white hover:bg-emerald-700" : "border-amber-600/30 bg-amber-50 text-amber-800"}>
+                    <Badge variant={item.status === "Live" ? "default" : "outline"} className={item.status === "Live" ? "bg-navy text-white hover:bg-navy" : "border-accent/40 bg-accent/10 text-navy"}>
                       {item.status}
                     </Badge>
                   </div>
@@ -350,60 +351,64 @@ export default function NanC() {
       <section className="section-padding bg-navy text-white">
         <div className="container mx-auto container-padding max-w-6xl">
           <div className="grid gap-8 lg:grid-cols-2">
-            <div className="rounded-2xl border border-white/15 bg-white/5 p-7">
-              <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent-light">
-                <Lock size={14} /> Transparent Hardware &amp; Network Scope
-              </div>
-              <h2 className="font-heading text-2xl font-bold">Clear boundaries for IT &amp; finance sign-off</h2>
-              <dl className="mt-5 divide-y divide-white/10 border-t border-white/10">
-                <div className="py-3.5">
-                  <dt className="text-xs font-bold text-white">Local Fee Structure</dt>
-                  <dd className="mt-1 text-xs leading-relaxed text-slate-300">
-                    $0 per-token cloud API fees when running NAN-C locally on supported hardware. Customers supply standard PC/server hardware, power, IT upkeep, and applicable SME (+$49/mo LAN Node) or Enterprise node licenses.
-                  </dd>
+            <SpotlightDarkCard className="p-7">
+              <div className="relative z-10">
+                <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent-light">
+                  <Lock size={14} /> Transparent Hardware &amp; Network Scope
                 </div>
-                <div className="py-3.5">
-                  <dt className="text-xs font-bold text-white">Desktop Installer vs. Local Runtime</dt>
-                  <dd className="mt-1 text-xs leading-relaxed text-slate-300">
-                    The 3.63 MB Windows desktop installer stays lightweight; local workstation and office LAN execution requires local NAN-C runtime setup on supported 4-16 GB GPU (Core) or 24-32 GB GPU (Max) hardware.
-                  </dd>
-                </div>
-                <div className="py-3.5">
-                  <dt className="text-xs font-bold text-white">Outbound Network Scope</dt>
-                  <dd className="mt-1 text-xs leading-relaxed text-slate-300">
-                    Zero outbound cloud AI traffic applies strictly to local NAN-C inference turns. Optional features (GPS webhooks, carrier APIs, email delivery, and periodic SME license checks vs. offline Ed25519 Enterprise license files) only connect when enabled.
-                  </dd>
-                </div>
-              </dl>
-            </div>
-
-            <div className="rounded-2xl border border-accent/40 bg-white/10 p-7">
-              <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent-light">
-                <ScanText size={14} /> Enterprise Sovereign PoV
-              </div>
-              <h2 className="font-heading text-2xl font-bold">Validate schemas locally before signing</h2>
-              <div className="mt-5 space-y-3">
-                {povSteps.map((s) => (
-                  <div key={s.step} className="flex items-start gap-3 rounded-lg bg-white/5 px-4 py-3">
-                    <span className="font-mono text-xs font-bold text-accent-light">{s.step}</span>
-                    <div>
-                      <p className="text-sm font-semibold text-white">{s.title}</p>
-                      <p className="mt-0.5 text-xs text-slate-300">{s.body}</p>
-                    </div>
+                <h2 className="font-heading text-2xl font-bold">Clear boundaries for IT &amp; finance sign-off</h2>
+                <dl className="mt-5 divide-y divide-white/10 border-t border-white/10">
+                  <div className="py-3.5">
+                    <dt className="text-xs font-bold text-white">Local Fee Structure</dt>
+                    <dd className="mt-1 text-xs leading-relaxed text-slate-300">
+                      $0 per-token cloud API fees when running NAN-C locally on supported hardware. Customers supply standard PC/server hardware, power, IT upkeep, and applicable SME (+$49/mo LAN Node) or Enterprise node licenses.
+                    </dd>
                   </div>
-                ))}
+                  <div className="py-3.5">
+                    <dt className="text-xs font-bold text-white">Desktop Installer vs. Local Runtime</dt>
+                    <dd className="mt-1 text-xs leading-relaxed text-slate-300">
+                      The 3.63 MB Windows desktop installer stays lightweight; local workstation and office LAN execution requires local NAN-C runtime setup on supported 4-16 GB GPU (Core) or 24-32 GB GPU (Max) hardware.
+                    </dd>
+                  </div>
+                  <div className="py-3.5">
+                    <dt className="text-xs font-bold text-white">Outbound Network Scope</dt>
+                    <dd className="mt-1 text-xs leading-relaxed text-slate-300">
+                      Zero outbound cloud AI traffic applies strictly to local NAN-C inference turns. Optional features (GPS webhooks, carrier APIs, email delivery, and periodic SME license checks vs. offline Ed25519 Enterprise license files) only connect when enabled.
+                    </dd>
+                  </div>
+                </dl>
               </div>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Button asChild variant="accent" size="lg">
-                  <Link to={`${paths.contact}?intent=pov`}>
-                    Scope Enterprise Sovereign PoV <ArrowRight className="ml-2" size={16} />
-                  </Link>
-                </Button>
-                <Button asChild variant="on-dark-outline" size="lg">
-                  <Link to={paths.pricing}>See TMS &amp; BYOK Pricing</Link>
-                </Button>
+            </SpotlightDarkCard>
+
+            <SpotlightDarkCard featured className="p-7">
+              <div className="relative z-10">
+                <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent-light">
+                  <ScanText size={14} /> Enterprise Sovereign PoV
+                </div>
+                <h2 className="font-heading text-2xl font-bold">Validate schemas locally before signing</h2>
+                <div className="mt-5 space-y-3">
+                  {povSteps.map((s) => (
+                    <div key={s.step} className="flex items-start gap-3 rounded-lg bg-white/5 px-4 py-3">
+                      <span className="font-mono text-xs font-bold text-accent-light">{s.step}</span>
+                      <div>
+                        <p className="text-sm font-semibold text-white">{s.title}</p>
+                        <p className="mt-0.5 text-xs text-slate-300">{s.body}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Button asChild variant="accent" size="lg">
+                    <Link to={`${paths.contact}?intent=pov`}>
+                      Scope Enterprise Sovereign PoV <ArrowRight className="ml-2" size={16} />
+                    </Link>
+                  </Button>
+                  <Button asChild variant="on-dark-outline" size="lg">
+                    <Link to={paths.pricing}>See TMS &amp; BYOK Pricing</Link>
+                  </Button>
+                </div>
               </div>
-            </div>
+            </SpotlightDarkCard>
           </div>
         </div>
       </section>

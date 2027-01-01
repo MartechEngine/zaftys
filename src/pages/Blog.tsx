@@ -171,7 +171,7 @@ const Blog = () => {
                   className={cn(
                     "mb-12 block group rounded-xl border overflow-hidden shadow-sm transition-all hover:shadow-md",
                     isDeepResearch(featured)
-                      ? "border-cyan/40 hover:border-cyan/70 bg-[#F4F9FB]"
+                      ? "border-accent/35 hover:border-accent/70 bg-surface"
                       : "border-border hover:border-primary/40 bg-white",
                   )}
                 >
@@ -202,7 +202,7 @@ const Blog = () => {
                         </Badge>
                         <time dateTime={featured.publishedAt}>{formatPostDate(featured.publishedAt)}</time>
                         {isDeepResearch(featured) ? (
-                          <span className="text-xs font-semibold text-[#0B7F8A]">
+                          <span className="text-xs font-semibold text-accent">
                             {featured.sections.length} chapters
                           </span>
                         ) : null}

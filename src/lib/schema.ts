@@ -63,7 +63,9 @@ export const organizationSchema = {
   },
   areaServed: schemaAreaServed,
   knowsAbout: [
+    "FTL Full Truckload Freight Transport India",
     "3PL & Contract Logistics India",
+    "Agentic Transport Management System (TMS)",
     "AI Transport Management System (TMS)",
     "Domestic FTL & PTL Road Freight",
     "International Multimodal EXIM TMS (DCSA v3.0 & IATA ONE Record)",

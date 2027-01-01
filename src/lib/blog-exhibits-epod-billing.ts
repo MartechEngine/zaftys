@@ -1,11 +1,11 @@
 /** Exhibits for ePOD / FASTag / e-Way Bill freight billing guide */
 
 export const zaftysVizBilling = {
-  navy: "#0B1C36",
-  primary: "#1E4D8C",
-  primaryBright: "#3D7CC9",
-  teal: "#0D9488",
-  warm: "#D97706",
+  navy: "#0A1420",
+  primary: "#172331",
+  primaryBright: "#475569",
+  teal: "#F07818",
+  warm: "#D96610",
 } as const;
 
 export const epodBillingTakeaways = [

@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, Gauge, Network, Radio, Shield, Truck, Wrench } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SpotlightDarkCard } from "@/components/ui/spotlight-card";
 import SEO from "@/components/SEO";
 import { PageHero } from "@/components/PageHero";
 import heroFleet from "@/assets/hero-fleet.webp";
@@ -313,10 +314,12 @@ const Fleet = () => {
             </div>
             <div className="grid gap-4 md:grid-cols-3">
               {copy.network.points.map((card) => (
-                <article key={card.title} className="rounded-xl border border-white/15 bg-white/5 p-5">
-                  <h3 className="mb-2 font-heading text-lg font-bold">{card.title}</h3>
-                  <p className="text-sm text-gray-400">{card.detail}</p>
-                </article>
+                <SpotlightDarkCard key={card.title} className="rounded-xl p-5">
+                  <div className="relative z-10">
+                    <h3 className="mb-2 font-heading text-lg font-bold">{card.title}</h3>
+                    <p className="text-sm text-slate-300">{card.detail}</p>
+                  </div>
+                </SpotlightDarkCard>
               ))}
             </div>
           </div>

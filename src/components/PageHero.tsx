@@ -29,10 +29,10 @@ function UnifiedNavyBackdrop() {
     <div className="pointer-events-none absolute inset-0 bg-navy">
       <div
         aria-hidden="true"
-        className="absolute inset-0 opacity-70"
+        className="absolute inset-0 opacity-80"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 65% 75% at 88% 18%, hsl(214 55% 32% / 0.55), transparent 62%)",
+            "radial-gradient(ellipse 65% 75% at 88% 18%, hsl(212 42% 18% / 0.72), transparent 62%)",
         }}
       />
     </div>
@@ -75,8 +75,8 @@ export function PageHero({
               height={HERO_HEIGHT}
               className="h-full w-full object-cover"
               loading="eager"
-              fetchPriority="high"
               decoding="async"
+              {...({ fetchpriority: "high" } as Record<string, string>)}
             />
             <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/65" />
           </>
@@ -89,8 +89,23 @@ export function PageHero({
         {prepend}
         <div className={cn("max-w-3xl", centered && "mx-auto text-center")}>
           {badge && (
-            <div className="mb-4 inline-block rounded-full border border-accent/25 bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-accent sm:mb-5">
-              {badge}
+            <div
+              className={cn(
+                "mb-4 flex items-center gap-3 sm:mb-5",
+                centered && "justify-center",
+              )}
+            >
+              <span
+                aria-hidden="true"
+                className="h-px w-6 shrink-0 bg-gradient-to-r from-transparent to-accent/75 sm:w-10"
+              />
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent sm:text-xs">
+                {badge}
+              </p>
+              <span
+                aria-hidden="true"
+                className="h-px w-6 shrink-0 bg-gradient-to-l from-transparent to-accent/75 sm:w-10"
+              />
             </div>
           )}
           <h1 className="mb-4 animate-fade-in-up break-words font-heading text-3xl font-bold leading-[1.12] tracking-tight sm:text-4xl md:text-5xl">

@@ -62,9 +62,9 @@ const shortSwitcherLabelBySlug: Record<string, string> = {
 };
 
 const kindColorClass: Record<"Tool" | "Guide" | "Platform", { bar: string; label: string }> = {
-  Tool: { bar: "from-sky-500 to-indigo-600", label: "text-sky-700" },
-  Guide: { bar: "from-emerald-500 to-teal-600", label: "text-emerald-700" },
-  Platform: { bar: "from-orange-500 to-amber-500", label: "text-orange-600" },
+  Tool: { bar: "from-navy to-navy-surface", label: "text-navy" },
+  Guide: { bar: "from-navy-surface to-slate-600", label: "text-navy" },
+  Platform: { bar: "from-accent to-accent-light", label: "text-accent" },
 };
 
 function ChassisScrew({ className = "" }: { className?: string }) {
@@ -261,7 +261,7 @@ export function ToolPageLayout({
               </div>
 
               {/* Clean Zaftys Navy 4-Pillar Conversion Deck (Light Page Chrome) */}
-              <div className="mt-7 rounded-2xl border border-[#1d345c] bg-gradient-to-r from-[#0d1e3a] to-[#1a335e] p-5 text-white shadow-md md:p-6 print:hidden">
+              <div className="mt-7 rounded-2xl border border-white/15 bg-gradient-to-r from-navy to-navy-surface p-5 text-white shadow-md md:p-6 print:hidden">
                 <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
                   <div className="flex items-start gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/20 text-accent-light">

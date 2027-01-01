@@ -387,11 +387,21 @@ export default function Pricing() {
           return (
           <div key={track} id={`${track}-pricing`} className="mb-14 scroll-mt-24">
           <div className="mb-10 text-center">
-            <Badge variant="secondary" className="mb-3">
-              {track === "domestic"
-                ? "Track 1 · Domestic Road FTL, PTL & Fleet TMS"
-                : "Track 2 · International Multimodal EXIM (Ocean, Air, Rail + Domestic Legs)"}
-            </Badge>
+            <div className="mb-3 flex items-center justify-center gap-3">
+              <span
+                aria-hidden="true"
+                className="h-px w-6 shrink-0 bg-gradient-to-r from-transparent to-accent/75 sm:w-10"
+              />
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent sm:text-xs">
+                {track === "domestic"
+                  ? "Track 1 · Domestic Road FTL, PTL & Fleet TMS"
+                  : "Track 2 · International Multimodal EXIM (Ocean, Air, Rail + Domestic Legs)"}
+              </p>
+              <span
+                aria-hidden="true"
+                className="h-px w-6 shrink-0 bg-gradient-to-l from-transparent to-accent/75 sm:w-10"
+              />
+            </div>
             <h2 className="font-heading text-2xl font-bold text-navy md:text-3xl">
               {track === "domestic"
                 ? "Domestic TMS Plans: Start at $0/mo Forever"
@@ -410,7 +420,7 @@ export default function Pricing() {
                   tier.popular
                     ? "border-2 border-primary shadow-lg"
                     : tier.id === "solo"
-                      ? "border-2 border-emerald-500/40 shadow-sm"
+                      ? "border-2 border-navy/20 shadow-sm"
                       : "border-2 border-border shadow-sm"
                 }`}
               >
@@ -424,7 +434,7 @@ export default function Pricing() {
                   <Badge
                     className={`mb-2 w-fit ${
                       tier.id === "solo"
-                        ? "bg-emerald-700 text-white hover:bg-emerald-700"
+                        ? "bg-navy text-white hover:bg-navy"
                         : tier.popular
                           ? "bg-primary text-white"
                           : "bg-secondary text-white"
@@ -462,7 +472,7 @@ export default function Pricing() {
                         <Check
                           size={16}
                           className={`mt-0.5 shrink-0 ${
-                            tier.id === "solo" ? "text-emerald-700" : "text-primary"
+                            tier.id === "solo" ? "text-accent" : "text-primary"
                           }`}
                         />
                         <span>{item}</span>
@@ -522,7 +532,7 @@ export default function Pricing() {
                 <div className="lg:col-span-7">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="secondary">TranZfort Load &amp; Truck Network</Badge>
-                    <Badge className="bg-emerald-700 text-white hover:bg-emerald-700">
+                    <Badge className="bg-navy text-white hover:bg-navy">
                       $0 · Always Free · 0% Commission
                     </Badge>
                   </div>
@@ -619,7 +629,7 @@ export default function Pricing() {
                 </div>
                 <div className="flex justify-between">
                   <span>Local NAN-C (1-PC) &amp; BYOK ($0 markup)</span>
-                  <strong className="text-emerald-700">$0 extra</strong>
+                  <strong className="text-accent">$0 extra</strong>
                 </div>
               </CardContent>
             </Card>
@@ -640,14 +650,14 @@ export default function Pricing() {
                 </div>
                 <div className="flex justify-between">
                   <span>BYOC Carrier Keys (DCSA 3.0 / ONE Record)</span>
-                  <strong className="text-emerald-700">$0 markup</strong>
+                  <strong className="text-accent">$0 markup</strong>
                 </div>
               </CardContent>
             </Card>
           </div>
 
-          <div className="mt-10 flex items-start gap-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-6">
-            <ShieldCheck className="mt-0.5 shrink-0 text-emerald-700" size={24} />
+          <div className="mt-10 flex items-start gap-4 rounded-xl border border-accent/30 border-l-4 border-l-accent bg-white p-6 shadow-sm">
+            <ShieldCheck className="mt-0.5 shrink-0 text-accent" size={24} />
             <div>
               <h3 className="font-heading text-base font-bold text-navy">
                 Soft-Cap Grace Buffer &amp; Zero-Commission Guarantee
@@ -661,9 +671,19 @@ export default function Pricing() {
           {/* Enterprise NAN-C Core On-Premise Licensing + PoV */}
           <div className="mt-10 grid items-center gap-8 rounded-2xl bg-navy p-8 text-white lg:grid-cols-[1.15fr_0.85fr]">
             <div>
-              <Badge variant="outline" className="mb-3 border-silver/40 text-silver">
-                Enterprise · Air-Gapped On-Premise
-              </Badge>
+              <div className="mb-3 flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  className="h-px w-6 shrink-0 bg-gradient-to-r from-transparent to-accent/75 sm:w-10"
+                />
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent sm:text-xs">
+                  Enterprise · Air-Gapped On-Premise
+                </p>
+                <span
+                  aria-hidden="true"
+                  className="h-px w-6 shrink-0 bg-gradient-to-l from-transparent to-accent/75 sm:w-10"
+                />
+              </div>
               <h3 className="font-heading text-2xl font-bold md:text-3xl">
                 NAN-C Core On-Premise Node License &amp; Schema-Validation PoV
               </h3>

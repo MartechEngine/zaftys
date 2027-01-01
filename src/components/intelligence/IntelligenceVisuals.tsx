@@ -24,8 +24,8 @@ export function IntelligenceProductShot({
   const hasVideo = Boolean(videoSrc || videoMp4Src);
 
   return (
-    <figure className={cn("marketing-widget overflow-hidden bg-[#0c1220] shadow-lg", className)}>
-      <div className="flex items-center gap-1.5 border-b border-white/10 bg-[#121a2b] px-3 py-2">
+    <figure className={cn("marketing-widget overflow-hidden bg-navy shadow-lg", className)}>
+      <div className="flex items-center gap-1.5 border-b border-white/10 bg-navy-surface px-3 py-2">
         <span className="h-2 w-2 rounded-full bg-white/20" aria-hidden />
         <span className="h-2 w-2 rounded-full bg-white/20" aria-hidden />
         <span className="h-2 w-2 rounded-full bg-white/20" aria-hidden />
@@ -44,7 +44,7 @@ export function IntelligenceProductShot({
             aria-label={alt}
             width={1280}
             height={800}
-            className="block h-auto w-full bg-[#0c1220] object-contain motion-reduce:hidden"
+            className="block h-auto w-full bg-navy object-contain motion-reduce:hidden"
           >
             {videoSrc ? <source src={videoSrc} type="video/webm" /> : null}
             {videoMp4Src ? <source src={videoMp4Src} type="video/mp4" /> : null}
@@ -54,7 +54,7 @@ export function IntelligenceProductShot({
             alt={alt}
             width={1280}
             height={800}
-            className="hidden h-auto w-full bg-[#0c1220] object-contain motion-reduce:block"
+            className="hidden h-auto w-full bg-navy object-contain motion-reduce:block"
             loading="lazy"
             decoding="async"
           />
@@ -65,13 +65,13 @@ export function IntelligenceProductShot({
           alt={alt}
           width={1280}
           height={800}
-          className="block h-auto w-full bg-[#0c1220] object-contain"
+          className="block h-auto w-full bg-navy object-contain"
           loading="lazy"
           decoding="async"
         />
       )}
       {caption ? (
-        <figcaption className="border-t border-white/10 bg-[#121a2b] px-3 py-2 text-[11px] text-white/55">
+        <figcaption className="border-t border-white/10 bg-navy-surface px-3 py-2 text-[11px] text-white/55">
           {caption}
         </figcaption>
       ) : null}
@@ -91,7 +91,7 @@ export function LaneRateDashboard({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-xl border border-border bg-gradient-to-br from-[#0c1220] via-[#121a2b] to-[#1a2740] text-white shadow-lg",
+        "overflow-hidden rounded-xl border border-border bg-gradient-to-br from-navy via-navy-surface to-[#18293D] text-white shadow-lg",
         className,
       )}
       role="img"
@@ -115,7 +115,7 @@ export function LaneRateDashboard({ className }: { className?: string }) {
           { label: "Window", value: "90 days" },
           { label: "Source", value: "Trip + desk" },
         ].map((kpi) => (
-          <div key={kpi.label} className="bg-[#121a2b] px-3 py-3">
+          <div key={kpi.label} className="bg-navy-surface px-3 py-3">
             <p className="text-[10px] uppercase tracking-wider text-white/40">{kpi.label}</p>
             <p className="mt-1 font-heading text-sm font-bold text-white">{kpi.value}</p>
           </div>

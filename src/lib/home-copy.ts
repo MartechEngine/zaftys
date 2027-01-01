@@ -2,15 +2,15 @@
 
 export const homeCopy = {
   hero: {
-    badge: "Pan-India 3PL · ZAFTYS Transport OS · 0% TranZfort Network",
-    h1: ["Move Freight.", "Manage Every Trip.", "Zero Commissions."],
+    badge: "AI-FIRST LOGISTICS ECOSYSTEM",
+    h1: ["Move Freight.", "Manage with Agentic AI.", "Access 10,000+ Trucks."],
     lead:
-      "Asset-backed trucking and port containers across India, run on our own Transport OS and 0% freight network, which transporters can also deploy for their fleet.",
-    tagline: "Owned Fleet + Verified Overflow · $0 Solo TMS · Local NAN-C AI",
-    heroImageAlt: "ZAFTYS commercial trucks, global EXIM containers, and AI transport management platform",
+      "From our own fleet and TranZfort's verified trucker network to ZAFTYS TMS with local AI, we connect freight execution, transport management, truck sourcing, and driver hiring in one ecosystem.",
+    tagline: "ONE ECOSYSTEM. FOUR WAYS FORWARD.",
+    heroImageAlt: "ZAFTYS commercial freight truck, container port cranes, and global logistics network at twilight",
   },
   operatingModel: {
-    eyebrow: "Pillar 1 · Managed Freight",
+    eyebrow: "ZAFTYS Logistics · Managed Freight",
     h2: "Central India to Western Coast & pan-India FTL corridors.",
     lead:
       "Owned fleet first on up-and-down industrial lanes across Maharashtra (Mumbai, Navi Mumbai, JNPT, Wada, Pune, Chhatrapati Sambhajinagar/Aurangabad, Jalna, Nagpur, Hinganghat, Chandrapur), South Gujarat (Hazira, Vapi, Silvassa), and Central India (Raipur, Durg & coal/mining belts), backed by labeled 0% network overflow.",
@@ -107,7 +107,7 @@ export const homeCopy = {
     lead: "Plant windows, axle compliance, and QR yard gates across India's heaviest industrial verticals.",
   },
   platform: {
-    eyebrow: "Pillar 2 · ZAFTYS Transport OS (Domestic & EXIM)",
+    eyebrow: "ZAFTYS TMS · Domestic & EXIM",
     h2: "Dispatch, documents, EXIM clocks, and GST billing on one spine.",
     lead: "Run domestic FTL/PTL and multi-leg Ocean/Air/Rail EXIM without spreadsheets or billing re-entry. Start on $0/mo Solo forever, or upgrade to $79/mo Domestic Team and $179/mo EXIM Team at 0% commission.",
     tms: {

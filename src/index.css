@@ -17,19 +17,21 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 215 25% 15%;
 
-    /* ZAFTYS Brand System: Deep Navy Blue + Metallic Silver (Cool Grey) */
-    --primary: 218 62% 14%;
+    /* ZAFTYS Brand System: Deep Midnight Navy (#0A1420) + Brand Orange (#F07818) */
+    --primary: 213 52% 8%;
     --primary-foreground: 0 0% 100%;
 
-    /* Royal Steel Navy for hover states & links */
-    --primary-light: 216 54% 25%;
+    /* Dark secondary navy surface (#172331) for hover states & dark buttons */
+    --primary-light: 212 36% 14%;
 
     /* Secondary: Brushed Steel Grey */
     --secondary: 215 18% 42%;
     --secondary-foreground: 0 0% 100%;
 
-    /* Deep navy anchor */
-    --navy: 218 62% 14%;
+    /* Deep midnight navy anchor & dark card surfaces */
+    --navy: 213 52% 8%;
+    --navy-surface: 212 36% 14%;
+    --navy-surface-hover: 213 37% 17%;
 
     /* Cool Silver-Slate highlight (replaces neon cyan on dark surfaces) */
     --cyan: 214 28% 78%;
@@ -39,10 +41,11 @@ All colors MUST be HSL.
     --silver: 215 16% 74%;
     --silver-dark: 215 16% 46%;
 
-    /* Primary CTA: Signature ZAFTYS Orange (WCAG AA >= 5.0:1 vs white) */
-    --accent: 21 90% 40%;
+    /* Primary CTA: Signature ZAFTYS Orange (#F07818, hover #D96610) */
+    --accent: 27 88% 52%;
     --accent-foreground: 0 0% 100%;
-    --accent-light: 25 100% 63%;
+    --accent-hover: 26 86% 46%;
+    --accent-light: 29 90% 63%;
 
     /* WhatsApp CTA fills (WCAG AA >= 4.8:1 vs white) */
     --whatsapp: 145 76% 29%;
@@ -62,92 +65,36 @@ All colors MUST be HSL.
 
     /* Cool Platinum Silver surface for alternating bands */
     --surface: 216 24% 96%;
-    --surface-foreground: 218 35% 15%;
+    --surface-foreground: 213 42% 11%;
 
     --destructive: 0 78% 52%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 215 20% 88%;
     --input: 215 20% 86%;
-    --ring: 214 64% 34%;
+    --ring: 27 88% 52%;
 
     --radius: 0.625rem;
 
-    /* Silver, Navy & Orange Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(218, 62%, 14%) 0%, hsl(215, 44%, 26%) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(218, 66%, 11%) 0%, hsl(216, 54%, 20%) 100%);
-    --gradient-overlay: linear-gradient(180deg, hsla(218, 62%, 14%, 0.86) 0%, hsla(218, 62%, 14%, 0.68) 100%);
-    --gradient-navy-orange: linear-gradient(135deg, hsl(218, 62%, 14%) 0%, hsl(216, 52%, 22%) 50%, hsl(25, 100%, 52%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(218, 62%, 14%) 0%, hsl(25, 100%, 55%) 100%);
+    /* Midnight Navy & Orange Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(213, 52%, 8%) 0%, hsl(212, 36%, 14%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(213, 52%, 7%) 0%, hsl(211, 56%, 11%) 100%);
+    --gradient-overlay: linear-gradient(180deg, hsla(213, 52%, 8%, 0.86) 0%, hsla(213, 52%, 8%, 0.68) 100%);
+    --gradient-navy-orange: linear-gradient(135deg, hsl(213, 52%, 8%) 0%, hsl(212, 36%, 14%) 52%, hsl(27, 88%, 52%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(213, 52%, 8%) 0%, hsl(27, 88%, 52%) 100%);
     --gradient-success: linear-gradient(135deg, hsl(152, 69%, 36%) 0%, hsl(152, 60%, 44%) 100%);
     --gradient-card: linear-gradient(180deg, #ffffff 0%, #f4f6f9 100%);
 
     /* Crisp executive shadows */
-    --shadow-soft: 0 2px 6px -1px rgba(13, 30, 58, 0.06);
-    --shadow-medium: 0 10px 20px -4px rgba(13, 30, 58, 0.09);
-    --shadow-large: 0 20px 30px -6px rgba(13, 30, 58, 0.14);
+    --shadow-soft: 0 2px 6px -1px rgba(10, 20, 32, 0.06);
+    --shadow-medium: 0 10px 20px -4px rgba(10, 20, 32, 0.09);
+    --shadow-large: 0 20px 30px -6px rgba(10, 20, 32, 0.14);
     --shadow-glow: 0 0 18px hsla(215, 30%, 75%, 0.22);
-    --shadow-accent: 0 6px 18px -2px rgba(255, 115, 25, 0.3);
-    
+    --shadow-accent: 0 6px 20px -2px rgba(240, 120, 24, 0.32);
+
     /* Transitions */
     --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .dark {
-    --background: 220 40% 10%;
-    --foreground: 215 20% 90%;
-
-    --card: 220 35% 13%;
-    --card-foreground: 215 20% 90%;
-
-    --popover: 220 35% 13%;
-    --popover-foreground: 215 20% 90%;
-
-    --primary: 210 90% 55%;
-    --primary-foreground: 0 0% 100%;
-    
-    --primary-light: 210 90% 65%;
-    --navy: 215 50% 90%;
-    --cyan: 190 95% 60%;
-    --cyan-light: 190 95% 75%;
-    --silver: 220 10% 80%;
-    --silver-dark: 220 10% 60%;
-
-    --accent: 25 100% 60%;
-    --accent-foreground: 0 0% 100%;
-    --accent-light: 25 100% 70%;
-
-    --whatsapp: 142 70% 40%;
-    --whatsapp-hover: 142 70% 33%;
-    --whatsapp-border: 142 70% 31%;
-    
-    --secondary: 220 40% 18%;
-    --secondary-foreground: 0 0% 98%;
-    
-    --yellow: 45 100% 60%;
-    --yellow-light: 45 100% 75%;
-    --success: 145 80% 50%;
-    --success-light: 145 80% 65%;
-
-    --muted: 215 35% 25%;
-    --muted-foreground: 215 20% 65%;
-
-    --surface: 220 30% 16%;
-    --surface-foreground: 215 20% 90%;
-
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 215 35% 25%;
-    --input: 215 35% 25%;
-    --ring: 210 65% 50%;
-    
-    --gradient-primary: linear-gradient(135deg, hsl(210, 90%, 50%) 0%, hsl(190, 95%, 55%) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(220, 50%, 10%) 0%, hsl(210, 90%, 35%) 50%, hsl(25, 100%, 50%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(25, 100%, 60%) 0%, hsl(45, 100%, 60%) 100%);
-    --shadow-glow: 0 0 50px hsla(190, 95%, 55%, 0.5);
-    --shadow-accent: 0 10px 40px -10px hsla(25, 100%, 60%, 0.6);
   }
 }
 
@@ -389,12 +336,12 @@ All colors MUST be HSL.
 
   /* Deep-researched Blog Template  -  research dossier surface */
   .deep-research-blog {
-    --deep-canvas: #e8eef4;
-    --deep-ink: #0b1c36;
+    --deep-canvas: #eef2f6;
+    --deep-ink: #0a1420;
     --deep-panel: #ffffff;
-    --deep-cyan: hsl(190 95% 40%);
-    --deep-cyan-soft: hsl(190 80% 92%);
-    --deep-masthead: linear-gradient(135deg, hsl(220, 60%, 12%) 0%, hsl(220, 50%, 22%) 55%, hsl(215, 35%, 28%) 100%);
+    --deep-cyan: hsl(27 88% 52%);
+    --deep-cyan-soft: hsl(27 90% 95%);
+    --deep-masthead: linear-gradient(135deg, #08101a 0%, #0a1420 55%, #172331 100%);
     background-color: var(--deep-canvas);
     /* Do NOT set overflow-x:clip here because it pairs to a scrollport and breaks position:sticky rails. */
     overflow: visible;
@@ -1112,5 +1059,116 @@ All colors MUST be HSL.
   .lr-page-break:last-child {
     break-after: auto;
     page-break-after: auto;
+  }
+}
+
+/* ZAFTYS Homepage Ecosystem Diagram — refined CSS/SVG motion */
+@keyframes eco-beam-flow {
+  0% {
+    stroke-dashoffset: 38;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -108;
+    opacity: 0;
+  }
+}
+
+@keyframes eco-hub-perimeter-sweep {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes eco-hub-ambient-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.eco-beam-glow {
+  stroke-dasharray: 34 126;
+  stroke-dashoffset: 38;
+  animation: eco-beam-flow 2.8s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+}
+
+.eco-beam-trail {
+  stroke-dasharray: 30 130;
+  stroke-dashoffset: 38;
+  animation: eco-beam-flow 2.8s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+}
+
+.eco-beam-core {
+  stroke-dasharray: 20 140;
+  stroke-dashoffset: 38;
+  animation: eco-beam-flow 2.8s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+}
+
+.eco-hub-sweep {
+  stroke-dasharray: 22 78;
+  stroke-dashoffset: 100;
+  animation: eco-hub-perimeter-sweep 6.2s linear infinite;
+}
+
+.eco-hub-glow-layer {
+  animation: eco-hub-ambient-breathe 5.8s ease-in-out infinite;
+}
+
+.eco-spotlight-overlay {
+  opacity: 0;
+  background: radial-gradient(
+    210px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--spot-color, rgba(240, 120, 24, 0.16)),
+    rgba(240, 120, 24, 0.04) 48%,
+    transparent 76%
+  );
+  transition: opacity 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .eco-spotlight-card:hover .eco-spotlight-overlay,
+  .eco-spotlight-card:focus-visible .eco-spotlight-overlay {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-beam-glow,
+  .eco-beam-trail,
+  .eco-beam-core {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .eco-hub-sweep {
+    animation: none !important;
+    display: none !important;
+  }
+
+  .eco-hub-glow-layer {
+    animation: none !important;
+    opacity: 0.65 !important;
+  }
+
+  .eco-spotlight-overlay {
+    display: none !important;
+  }
+
+  .eco-spotlight-card {
+    transition: border-color 150ms ease, background-color 150ms ease !important;
+    transform: none !important;
   }
 }

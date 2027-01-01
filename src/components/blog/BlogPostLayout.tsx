@@ -229,11 +229,11 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
 
               {post.takeaways && post.takeaways.length > 0 ? (
                 <aside className="mb-10 rounded-xl border border-navy/10 bg-[#F8FAFC] p-6">
-                  <p className="text-[10px] font-heading font-bold tracking-widest text-[#1E4D8C]">Key takeaways</p>
+                  <p className="text-[10px] font-heading font-bold tracking-widest text-navy">Key takeaways</p>
                   <ol className="mt-3 space-y-2">
                     {post.takeaways.map((item, index) => (
                       <li key={item} className="flex gap-3 text-sm leading-relaxed text-navy/90">
-                        <span className="font-heading text-xs font-bold text-[#0D9488]">{String(index + 1).padStart(2, "0")}</span>
+                        <span className="font-heading text-xs font-bold text-accent">{String(index + 1).padStart(2, "0")}</span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -262,7 +262,7 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                 {post.sections.map((section, sectionIndex) => (
                   <div key={section.heading}>
                     <section id={sectionAnchor(section.heading)} className="scroll-mt-28">
-                      <p className="text-[10px] font-heading font-bold tracking-widest text-[#1E4D8C]">
+                      <p className="text-[10px] font-heading font-bold tracking-widest text-navy">
                         {String(sectionIndex + 1).padStart(2, "0")}
                       </p>
                       <h2 className="mb-4 font-heading text-2xl font-bold normal-case tracking-normal text-navy">
@@ -435,7 +435,7 @@ export function BlogPostLayout({ post }: BlogPostLayoutProps) {
                           href={`#${item.id}`}
                           className="block text-[13px] leading-snug text-navy/85 hover:text-primary"
                         >
-                          <span className="mr-1.5 text-[10px] font-heading font-bold text-[#0D9488]">
+                          <span className="mr-1.5 text-[10px] font-heading font-bold text-accent">
                             {String(index + 1).padStart(2, "0")}
                           </span>
                           {item.label}

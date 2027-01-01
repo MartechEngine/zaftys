@@ -81,11 +81,11 @@ export const dcsaByocExhibits: Record<string, readonly BlogExhibit[]> = {
       caption: "100 ops/IT hours of legacy EDI & portal-hopping friction (illustrative*)",
       source: "*Illustrative ongoing visibility friction denominator = 100 hours; slices sum to 100%.",
       slices: [
-        { label: "Manual portal-hopping on EDI lag (36 hrs)", value: 36, color: "#D97706" },
-        { label: "Custom carrier qualifier fixes (24 hrs)", value: 24, color: "#0F172A" },
-        { label: "Emailing PDF / stale ETA updates (20 hrs)", value: 20, color: "#2563EB" },
+        { label: "Manual portal-hopping on EDI lag (36 hrs)", value: 36, color: "#D96610" },
+        { label: "Custom carrier qualifier fixes (24 hrs)", value: 24, color: "#0A1420" },
+        { label: "Emailing PDF / stale ETA updates (20 hrs)", value: 20, color: "#172331" },
         { label: "Container / MAWB typo cleanup (12 hrs)", value: 12, color: "#64748B" },
-        { label: "New carrier VAN onboarding (8 hrs)", value: 8, color: "#0D9488" },
+        { label: "New carrier VAN onboarding (8 hrs)", value: 8, color: "#F07818" },
       ],
     },
     {

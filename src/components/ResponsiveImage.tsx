@@ -90,7 +90,7 @@ const ResponsiveImage = ({
           height={imgHeight}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
-          {...(priority ? { fetchPriority: "high" as const } : {})}
+          {...(priority ? ({ fetchpriority: "high" } as Record<string, string>) : {})}
           onLoad={() => setLoaded(true)}
           onError={() => setError(true)}
           className={cn(

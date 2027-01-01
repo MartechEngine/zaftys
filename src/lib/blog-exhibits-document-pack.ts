@@ -83,11 +83,11 @@ export const docPackExhibits: Record<string, readonly BlogExhibit[]> = {
       caption: "Anatomy of Rs 1,00,000 monthly paperwork friction (100 trips/mo, illustrative*)",
       source: "*Illustrative 100-trip/month workshop denominator = Rs 1,00,000. Slices sum to 100%.",
       slices: [
-        { label: "Blurry/delayed POD stalling bills (Rs 44,000)", value: 44, color: "#D97706" },
-        { label: "Advance / diesel slip disputes (Rs 22,000)", value: 22, color: "#0F172A" },
-        { label: "GST/RCM wording rejections (Rs 16,000)", value: 16, color: "#2563EB" },
+        { label: "Blurry/delayed POD stalling bills (Rs 44,000)", value: 44, color: "#D96610" },
+        { label: "Advance / diesel slip disputes (Rs 22,000)", value: 22, color: "#0A1420" },
+        { label: "GST/RCM wording rejections (Rs 16,000)", value: 16, color: "#172331" },
         { label: "Carbon books, print & courier (Rs 12,000)", value: 12, color: "#64748B" },
-        { label: "Missing <=10-truck TDS decl. (Rs 6,000)", value: 6, color: "#0D9488" },
+        { label: "Missing <=10-truck TDS decl. (Rs 6,000)", value: 6, color: "#F07818" },
       ],
     },
     {

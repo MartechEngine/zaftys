@@ -69,14 +69,14 @@ function RichText({ text }: { text: string }) {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#0B7F8A] hover:underline"
+              className="font-semibold text-accent hover:underline"
             >
               {label}
             </a>
           );
         }
         return (
-          <Link key={index} to={href} className="font-semibold text-[#0B7F8A] hover:underline">
+          <Link key={index} to={href} className="font-semibold text-accent hover:underline">
             {label}
           </Link>
         );
@@ -97,7 +97,7 @@ function MidArticleCta({
   const cta = band.cta ?? fallback;
   return (
     <div className="deep-mid-cta my-10 rounded-xl px-6 py-8 md:px-8">
-      <p className="text-[10px] font-heading font-bold tracking-widest text-[#0B7F8A]">{band.eyebrow}</p>
+      <p className="text-[10px] font-heading font-bold tracking-widest text-accent">{band.eyebrow}</p>
       <h3 className="mt-2 font-heading text-2xl font-bold normal-case tracking-normal text-navy">{band.title}</h3>
       <p className="mt-3 max-w-xl text-sm leading-relaxed text-navy/85">{band.body}</p>
       <div className="mt-6">
@@ -248,7 +248,7 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
 
             <div className="mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5 border-y border-white/10 py-3 text-xs sm:text-sm text-white/75">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="rounded border border-cyan/50 bg-cyan/10 px-2.5 py-0.5 text-[10px] font-heading font-bold uppercase tracking-widest text-cyan">
+                <span className="rounded border border-accent/45 bg-accent/15 px-2.5 py-0.5 text-[10px] font-heading font-bold uppercase tracking-widest text-accent-light">
                   Deep research
                 </span>
                 <span className="rounded border border-white/20 bg-white/5 px-2.5 py-0.5 text-[10px] font-heading font-bold uppercase tracking-widest text-white/85">
@@ -289,14 +289,14 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                   {firstChapterId ? (
                     <a
                       href={`#${firstChapterId}`}
-                      className="inline-flex items-center gap-2 rounded-lg bg-cyan px-4 py-2.5 text-xs font-heading font-bold uppercase tracking-wider text-navy transition-colors hover:bg-cyan/90"
+                      className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-xs font-heading font-bold uppercase tracking-wider text-white shadow-[0_6px_20px_rgba(240,120,24,0.3)] transition-colors hover:bg-accent-hover"
                     >
                       Start reading <ArrowDown size={14} />
                     </a>
                   ) : null}
                   <a
                     href="#faqs"
-                    className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-xs font-heading font-semibold uppercase tracking-wider text-white/85 transition-colors hover:border-cyan/50 hover:text-cyan"
+                    className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-navy-surface/80 px-4 py-2.5 text-xs font-heading font-semibold uppercase tracking-wider text-[#F5F5F2] transition-colors hover:border-accent/60 hover:bg-navy-surface-hover hover:text-white"
                   >
                     Jump to FAQs
                   </a>
@@ -314,11 +314,11 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                       priority
                       className="rounded-none"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071427]/65 via-transparent to-transparent" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent" />
                   </div>
                   {post.subtitle ? (
-                    <div className="border-t border-white/10 bg-[#071427]/90 px-5 py-4">
-                      <p className="text-[10px] font-heading font-bold uppercase tracking-widest text-cyan">
+                    <div className="border-t border-white/10 bg-navy/95 px-5 py-4">
+                      <p className="text-[10px] font-heading font-bold uppercase tracking-widest text-accent-light">
                         Inside this research · {chapterCount} chapters
                       </p>
                       <p className="mt-1.5 text-xs leading-relaxed text-white/80">{post.subtitle}</p>
@@ -326,7 +326,7 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                   ) : null}
                 </div>
               ) : post.subtitle ? (
-                <div className="rounded-2xl border border-white/15 bg-[#071427]/80 p-6">
+                <div className="rounded-2xl border border-white/15 bg-navy/90 p-6">
                   <p className="text-[10px] font-heading font-bold uppercase tracking-widest text-cyan">
                     Inside this research · {chapterCount} chapters
                   </p>
@@ -366,7 +366,7 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                     aria-label="Chapters"
                     className="rounded-xl border border-navy/10 bg-white/90 p-4 shadow-sm backdrop-blur"
                   >
-                    <p className="text-[10px] font-heading font-bold tracking-widest text-[#0B7F8A]">Dossier chapters</p>
+                    <p className="text-[10px] font-heading font-bold tracking-widest text-accent">Dossier chapters</p>
                     <ol className="mt-3 space-y-1">
                       {toc.map((item) => (
                         <li key={item.id} className={item.depth === 2 ? "pl-3" : ""}>
@@ -381,7 +381,7 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                             )}
                           >
                             {item.chapter != null ? (
-                              <span className="mr-1.5 font-heading text-[10px] font-bold text-[#0B7F8A]">
+                              <span className="mr-1.5 font-heading text-[10px] font-bold text-accent">
                                 {String(item.chapter).padStart(2, "0")}
                               </span>
                             ) : null}
@@ -405,7 +405,7 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                       </ul>
                       <a
                         href="#references"
-                        className="mt-3 inline-block text-[12px] font-semibold text-[#0B7F8A] hover:underline"
+                        className="mt-3 inline-block text-[12px] font-semibold text-accent hover:underline"
                       >
                         Full reference list
                       </a>
@@ -417,7 +417,7 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                       <span className="font-semibold text-navy">
                         {post.ctaBand?.eyebrow ?? "Next step"}:{" "}
                       </span>
-                      <Link to={post.cta.to} className="font-semibold text-[#0B7F8A] hover:underline">
+                      <Link to={post.cta.to} className="font-semibold text-accent hover:underline">
                         {post.cta.label} <ArrowRight className="inline" size={12} />
                       </Link>
                     </p>
@@ -453,7 +453,7 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                           key={item}
                           className="flex gap-3 border-b border-navy/10 px-5 py-4 last:border-b-0 sm:odd:border-r sm:[&:nth-last-child(-n+2)]:border-b-0"
                         >
-                          <span className="font-heading text-sm font-bold text-[#0B7F8A]">
+                          <span className="font-heading text-sm font-bold text-accent">
                             {String(index + 1).padStart(2, "0")}
                           </span>
                           <span className="min-w-0 text-sm leading-relaxed text-navy/90">{item}</span>
@@ -466,14 +466,14 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                 <BlogProductBannerRotator initialIndex={0} slotId="post_answer" />
 
                 <details className="mb-6 rounded-xl border border-navy/10 bg-white p-4 xl:hidden">
-                  <summary className="cursor-pointer list-none text-xs font-heading font-bold uppercase tracking-widest text-[#0B7F8A]">
+                  <summary className="cursor-pointer list-none text-xs font-heading font-bold uppercase tracking-widest text-accent">
                     Chapters ({toc.length}) · Tap to expand
                   </summary>
                   <nav aria-label="On this page">
                     <ol className="mt-3 columns-1 gap-x-6 sm:columns-2">
                       {toc.map((item) => (
                         <li key={item.id} className="mb-1.5 break-inside-avoid">
-                          <a href={`#${item.id}`} className="text-sm text-[#0B7F8A] hover:underline">
+                          <a href={`#${item.id}`} className="text-sm text-accent hover:underline">
                             {item.chapter != null ? `${String(item.chapter).padStart(2, "0")} ` : ""}
                             {item.label}
                           </a>
@@ -490,7 +490,7 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                         id={sectionAnchor(section.heading)}
                         className="deep-chapter-spine scroll-mt-28 min-w-0 rounded-r-xl rounded-l-sm border border-navy/10 border-l-0 bg-white px-5 py-8 shadow-sm md:px-8 md:py-10"
                       >
-                        <p className="text-[10px] font-heading font-bold tracking-widest text-[#0B7F8A]">
+                        <p className="text-[10px] font-heading font-bold tracking-widest text-accent">
                           Chapter {String(sectionIndex + 1).padStart(2, "0")}
                         </p>
                         <h2 className="mb-5 font-heading text-2xl font-bold normal-case tracking-normal text-navy md:text-[1.75rem]">
@@ -509,7 +509,7 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                   id="faqs"
                   className="deep-chapter-spine mt-8 scroll-mt-28 rounded-r-xl rounded-l-sm border border-navy/10 border-l-0 bg-white px-5 py-8 shadow-sm md:px-8"
                 >
-                  <p className="text-[10px] font-heading font-bold tracking-widest text-[#0B7F8A]">Appendix</p>
+                  <p className="text-[10px] font-heading font-bold tracking-widest text-accent">Appendix</p>
                   <h2 className="mb-6 font-heading text-xl font-bold normal-case tracking-normal text-navy">
                     Frequently asked questions
                   </h2>
@@ -534,7 +534,7 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                     id="references"
                     className="mt-8 scroll-mt-28 rounded-xl border border-dashed border-navy/25 bg-[#dfe7f0]/60 px-5 py-8 md:px-8"
                   >
-                    <p className="text-[10px] font-heading font-bold tracking-widest text-[#0B7F8A]">Sources</p>
+                    <p className="text-[10px] font-heading font-bold tracking-widest text-accent">Sources</p>
                     <h2 className="mb-3 font-heading text-xl font-bold normal-case tracking-normal text-navy">
                       References and data sources
                     </h2>
@@ -545,7 +545,7 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                     <ol className="max-w-3xl space-y-2 break-words font-mono text-[12px] leading-relaxed text-navy/85">
                       {post.references.map((item, index) => (
                         <li key={item} className="flex gap-3">
-                          <span className="shrink-0 text-[#0B7F8A]">[{index + 1}]</span>
+                          <span className="shrink-0 text-accent">[{index + 1}]</span>
                           <span>
                             <RichText text={item} />
                           </span>
@@ -560,7 +560,7 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                   className="mt-8 scroll-mt-28 rounded-xl border border-navy/10 bg-white px-5 py-6 md:px-8"
                   aria-label="About this guide"
                 >
-                  <p className="text-[10px] font-heading font-bold tracking-widest text-[#0B7F8A]">Methodology</p>
+                  <p className="text-[10px] font-heading font-bold tracking-widest text-accent">Methodology</p>
                   <h2 className="mb-2 font-heading text-lg font-bold normal-case tracking-normal text-navy">
                     About this guide
                   </h2>
@@ -568,7 +568,7 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                     Prepared by {post.author} for industrial logistics readers. Educational research and analysis
                     only - not legal, tax, engineering, or professional advice. Confirm primary sources and counsel
                     before operational use. Corrections:{" "}
-                    <a href="mailto:info@zaftys.com" className="font-semibold text-[#0B7F8A] hover:underline">
+                    <a href="mailto:info@zaftys.com" className="font-semibold text-accent hover:underline">
                       info@zaftys.com
                     </a>
                     .
@@ -617,7 +617,7 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                             />
                           ) : null}
                           <span className="block p-4">
-                            <span className="text-[10px] uppercase tracking-wide text-[#0B7F8A]">
+                            <span className="text-[10px] uppercase tracking-wide text-accent">
                               {blogCategoryLabels[item.category]}
                             </span>
                             <span className="mt-1 block font-heading text-sm font-semibold leading-snug text-navy normal-case tracking-normal">
@@ -637,12 +637,12 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                         to={`/blog/${previous.slug}`}
                         className="group flex gap-4 rounded-xl border border-navy/10 bg-white p-4 transition-colors hover:border-cyan/50"
                       >
-                        <ArrowLeft className="mt-1 shrink-0 text-navy/40 group-hover:text-[#0B7F8A]" size={20} />
+                        <ArrowLeft className="mt-1 shrink-0 text-navy/40 group-hover:text-accent" size={20} />
                         <span>
                           <span className="text-[10px] font-heading font-bold tracking-widest text-navy/45">
                             Previous
                           </span>
-                          <span className="mt-1 block font-heading text-sm font-semibold leading-snug text-navy normal-case tracking-normal group-hover:text-[#0B7F8A]">
+                          <span className="mt-1 block font-heading text-sm font-semibold leading-snug text-navy normal-case tracking-normal group-hover:text-accent">
                             {previous.title}
                           </span>
                         </span>
@@ -655,10 +655,10 @@ export function DeepResearchBlogLayout({ post }: DeepResearchBlogLayoutProps) {
                         to={`/blog/${next.slug}`}
                         className="group flex gap-4 rounded-xl border border-navy/10 bg-white p-4 text-right transition-colors hover:border-cyan/50 sm:ml-auto sm:flex-row-reverse"
                       >
-                        <ArrowRight className="mt-1 shrink-0 text-navy/40 group-hover:text-[#0B7F8A]" size={20} />
+                        <ArrowRight className="mt-1 shrink-0 text-navy/40 group-hover:text-accent" size={20} />
                         <span>
                           <span className="text-[10px] font-heading font-bold tracking-widest text-navy/45">Next</span>
-                          <span className="mt-1 block font-heading text-sm font-semibold leading-snug text-navy normal-case tracking-normal group-hover:text-[#0B7F8A]">
+                          <span className="mt-1 block font-heading text-sm font-semibold leading-snug text-navy normal-case tracking-normal group-hover:text-accent">
                             {next.title}
                           </span>
                         </span>

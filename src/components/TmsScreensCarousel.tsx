@@ -56,7 +56,7 @@ function BrowserFrame({
       <div
         className={cn(
           "overflow-hidden rounded-xl shadow-2xl ring-1 ring-white/10",
-          "overflow-hidden rounded-xl border border-white/10 bg-[#0b1220]",
+          "overflow-hidden rounded-xl border border-white/10 bg-navy",
         )}
       >
         <div className="flex items-center gap-2 border-b border-white/10 bg-navy/95 px-3 py-2">
@@ -67,7 +67,7 @@ function BrowserFrame({
             app.zaftys.com · {title}
           </p>
         </div>
-        <div className="aspect-[16/10] overflow-hidden bg-[#0b1220]">
+        <div className="aspect-[16/10] overflow-hidden bg-navy">
           <img src={src} alt={alt} loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
         </div>
       </div>

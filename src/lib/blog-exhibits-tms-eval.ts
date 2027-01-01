@@ -1,11 +1,11 @@
 /** ZAFTYS print tokens (reports agent) */
 export const zaftysViz = {
-  navy: "#0B1C36",
-  primary: "#1E4D8C",
-  primaryBright: "#3D7CC9",
-  teal: "#0D9488",
-  warm: "#D97706",
-  amber: "#D97706",
+  navy: "#0A1420",
+  primary: "#172331",
+  primaryBright: "#475569",
+  teal: "#F07818",
+  warm: "#D96610",
+  amber: "#D96610",
   slate: "#475569",
   muted: "#94A3B8",
   panel: "#F8FAFC",

@@ -182,9 +182,9 @@ const Careers = () => {
             </p>
           </div>
 
-          <div className="mb-12 rounded-2xl border-2 border-emerald-600/30 bg-emerald-50/60 p-6 md:flex md:items-center md:justify-between md:gap-6">
+          <div className="mb-12 rounded-2xl border border-accent/30 border-l-4 border-l-accent bg-white p-6 shadow-sm md:flex md:items-center md:justify-between md:gap-6">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
+              <p className="text-xs font-bold uppercase tracking-widest text-accent">
                 Commercial Truck &amp; Trailer Drivers · 100% Free
               </p>
               <h3 className="mt-1 font-heading text-xl font-bold text-navy">
@@ -251,7 +251,7 @@ const Careers = () => {
                     <span
                       className={`text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded ${
                         job.type === "Paid Internship"
-                          ? "bg-emerald-600/10 text-emerald-700"
+                          ? "bg-accent/10 text-accent"
                           : "bg-accent/10 text-accent"
                       }`}
                     >

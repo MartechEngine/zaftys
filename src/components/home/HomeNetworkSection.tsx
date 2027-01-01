@@ -95,8 +95,18 @@ export function HomeNetworkSection() {
         <div className="section-band-inner-wide">
           <div className="flex flex-col items-center gap-12 lg:flex-row lg:gap-16">
             <div className="lg:w-1/2">
-              <div className="mb-4 inline-block rounded-full border border-accent-light/40 bg-accent/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent-light">
-                {network.tranzfort.badge}
+              <div className="mb-4 flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  className="h-px w-6 shrink-0 bg-gradient-to-r from-transparent to-accent/75 sm:w-10"
+                />
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent sm:text-xs">
+                  {network.tranzfort.badge}
+                </p>
+                <span
+                  aria-hidden="true"
+                  className="h-px w-6 shrink-0 bg-gradient-to-l from-transparent to-accent/75 sm:w-10"
+                />
               </div>
               <h3
                 id="network-tranzfort-heading"

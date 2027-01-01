@@ -48,9 +48,9 @@ const connectorHighlights = [
 ];
 
 function badgeStyle(status: "Live" | "Credentials Required" | "Planned") {
-  if (status === "Live") return "bg-emerald-700 text-white hover:bg-emerald-700";
-  if (status === "Credentials Required") return "border-sky-600/30 bg-sky-50 text-sky-900";
-  return "border-amber-600/30 bg-amber-50 text-amber-900";
+  if (status === "Live") return "bg-navy text-white hover:bg-navy";
+  if (status === "Credentials Required") return "border-navy/25 bg-surface text-navy";
+  return "border-accent/35 bg-accent/10 text-navy";
 }
 
 const Technology = () => (

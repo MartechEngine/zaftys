@@ -82,11 +82,11 @@ export const excelTmsExhibits: Record<string, readonly BlogExhibit[]> = {
       caption: "Inside 100 minutes of manual register + Excel + WhatsApp work (2 trips, illustrative*)",
       source: "*Illustrative 50 min/trip manual desk audit. Denominator = 100 minutes; slices sum to 100%.",
       slices: [
-        { label: "Re-typing LR -> Excel -> Tally -> EWB (30 min)", value: 30, color: "#D97706" },
-        { label: "Chasing gallery/driver for POD/UTR (26 min)", value: 26, color: "#0F172A" },
-        { label: "Manual party vs owner balancing (22 min)", value: 22, color: "#2563EB" },
+        { label: "Re-typing LR -> Excel -> Tally -> EWB (30 min)", value: 30, color: "#D96610" },
+        { label: "Chasing gallery/driver for POD/UTR (26 min)", value: 26, color: "#0A1420" },
+        { label: "Manual party vs owner balancing (22 min)", value: 22, color: "#172331" },
         { label: "Fixing copy-paste / dup LR typos (12 min)", value: 12, color: "#64748B" },
-        { label: "Explaining gaps to CA / partners (10 min)", value: 10, color: "#0D9488" },
+        { label: "Explaining gaps to CA / partners (10 min)", value: 10, color: "#F07818" },
       ],
     },
     {

@@ -25,8 +25,8 @@ export function AgentChatMediaPair({
 
       <div className="grid items-end gap-8 lg:grid-cols-[1.4fr_0.7fr]">
         {/* Desktop chat frame */}
-        <figure className="overflow-hidden rounded-xl border border-border bg-[#0c1220] shadow-lg">
-          <div className="flex items-center gap-1.5 border-b border-white/10 bg-[#121a2b] px-3 py-2">
+        <figure className="overflow-hidden rounded-xl border border-border bg-navy shadow-lg">
+          <div className="flex items-center gap-1.5 border-b border-white/10 bg-navy-surface px-3 py-2">
             <span className="h-2 w-2 rounded-full bg-white/20" aria-hidden />
             <span className="h-2 w-2 rounded-full bg-white/20" aria-hidden />
             <span className="h-2 w-2 rounded-full bg-white/20" aria-hidden />
@@ -43,7 +43,7 @@ export function AgentChatMediaPair({
             width={1280}
             height={800}
             aria-label="ZAFTYS TMS agentic chat on desktop answering what needs attention"
-            className="block h-auto w-full bg-[#0c1220] object-contain motion-reduce:hidden"
+            className="block h-auto w-full bg-navy object-contain motion-reduce:hidden"
           >
             <source src="/media/agent-chat-desktop.webm" type="video/webm" />
           </video>
@@ -52,11 +52,11 @@ export function AgentChatMediaPair({
             alt="ZAFTYS TMS agentic chat on desktop"
             width={1280}
             height={800}
-            className="hidden h-auto w-full bg-[#0c1220] object-contain motion-reduce:block"
+            className="hidden h-auto w-full bg-navy object-contain motion-reduce:block"
             loading="lazy"
             decoding="async"
           />
-          <figcaption className="border-t border-white/10 bg-[#121a2b] px-3 py-2 text-[11px] text-white/55">
+          <figcaption className="border-t border-white/10 bg-navy-surface px-3 py-2 text-[11px] text-white/55">
             Desktop chat · “What needs attention right now?” → exception list + next action
           </figcaption>
         </figure>
@@ -65,7 +65,7 @@ export function AgentChatMediaPair({
         <figure className="mx-auto w-full max-w-[280px]">
           <div className="relative rounded-[2.25rem] bg-gradient-to-b from-slate-600 to-slate-950 p-[9px] shadow-2xl ring-1 ring-black/20">
             <div className="absolute left-1/2 top-2.5 z-10 h-[18px] w-[72px] -translate-x-1/2 rounded-b-2xl bg-black ring-1 ring-white/5" />
-            <div className="overflow-hidden rounded-[1.55rem] bg-[#0c1220]">
+            <div className="overflow-hidden rounded-[1.55rem] bg-navy">
               <video
                 autoPlay
                 muted
@@ -75,7 +75,7 @@ export function AgentChatMediaPair({
                 width={360}
                 height={780}
                 aria-label="ZAFTYS TMS agentic chat on mobile vertical layout"
-                className="block h-auto w-full bg-[#0c1220] object-contain motion-reduce:hidden"
+                className="block h-auto w-full bg-navy object-contain motion-reduce:hidden"
               >
                 <source src="/media/agent-chat-mobile.webm" type="video/webm" />
               </video>
@@ -84,7 +84,7 @@ export function AgentChatMediaPair({
                 alt="ZAFTYS TMS agentic chat on mobile"
                 width={360}
                 height={780}
-                className="hidden h-auto w-full bg-[#0c1220] object-contain motion-reduce:block"
+                className="hidden h-auto w-full bg-navy object-contain motion-reduce:block"
                 loading="lazy"
                 decoding="async"
               />

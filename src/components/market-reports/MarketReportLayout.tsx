@@ -156,9 +156,19 @@ export function MarketReportLayout({ report }: MarketReportLayoutProps) {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             <div className="lg:col-span-7">
-              <Badge className="mb-4 bg-white/10 text-white border-white/20 hover:bg-white/15 uppercase tracking-wide text-[10px]">
-                {REPORT_SEGMENT_LABEL}
-              </Badge>
+              <div className="mb-4 flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  className="h-px w-6 shrink-0 bg-gradient-to-r from-transparent to-accent/75 sm:w-10"
+                />
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent sm:text-xs">
+                  {REPORT_SEGMENT_LABEL}
+                </p>
+                <span
+                  aria-hidden="true"
+                  className="h-px w-6 shrink-0 bg-gradient-to-l from-transparent to-accent/75 sm:w-10"
+                />
+              </div>
               <h1 className="text-3xl md:text-4xl lg:text-[2.75rem] font-heading font-bold leading-tight mb-3">
                 {report.title}
               </h1>

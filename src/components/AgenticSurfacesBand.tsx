@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, Cloud, Monitor, Smartphone, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Cloud, Monitor, Smartphone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -56,9 +56,19 @@ export function AgenticSurfacesBand() {
     <section id="downloads" className="section-padding border-y border-border bg-surface">
       <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 text-center">
-          <Badge variant="outline" className="mb-3 border-navy/25 bg-white text-navy">
-            <Sparkles size={12} className="mr-1.5" /> Agentic Transport OS · $0 Solo (Dom &amp; EXIM) &amp; Team from $79/mo
-          </Badge>
+          <div className="mb-3 flex items-center justify-center gap-3">
+            <span
+              aria-hidden="true"
+              className="h-px w-6 shrink-0 bg-gradient-to-r from-transparent to-accent/75 sm:w-10"
+            />
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent sm:text-xs">
+              Agentic Transport OS · $0 Solo (Dom &amp; EXIM) &amp; Team from $79/mo
+            </p>
+            <span
+              aria-hidden="true"
+              className="h-px w-6 shrink-0 bg-gradient-to-l from-transparent to-accent/75 sm:w-10"
+            />
+          </div>
           <h2 className="font-heading text-2xl font-bold tracking-tight text-navy md:text-3xl">
             One Agentic TMS. Cloud SaaS, Desktop App & Mobile.
           </h2>
