@@ -298,9 +298,9 @@ export function HomeEcosystemDiagram() {
                 />
               </svg>
 
-              <span className="relative z-10 font-heading text-lg font-extrabold tracking-tight text-[#F5F5F2] lg:text-xl xl:text-[1.4rem]">
+              <p className="relative z-10 font-heading text-lg font-extrabold tracking-tight text-[#F5F5F2] lg:text-xl xl:text-[1.4rem]">
                 ZAFTYS
-              </span>
+              </p>
               <span className="relative z-10 mt-0.5 text-[9px] font-semibold uppercase leading-tight tracking-[0.14em] text-[#B8C0CA] lg:text-[10px]">
                 LOGISTICS
                 <br />
@@ -324,9 +324,9 @@ export function HomeEcosystemDiagram() {
       <div className="md:hidden">
         <div className="flex flex-col items-center">
           <div className="relative flex items-center gap-2.5 rounded-full border border-[#F07818]/75 bg-[#08121E]/95 px-5 py-2 shadow-[0_0_20px_rgba(240,120,24,0.22)]">
-            <span className="font-heading text-sm font-extrabold tracking-tight text-[#F5F5F2]">
+            <p className="font-heading text-sm font-extrabold tracking-tight text-[#F5F5F2]">
               ZAFTYS
-            </span>
+            </p>
             <span aria-hidden="true" className="h-3.5 w-px bg-white/20" />
             <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#B8C0CA]">
               LOGISTICS ECOSYSTEM
