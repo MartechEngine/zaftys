@@ -71,7 +71,6 @@ function EcosystemPillarCard({
     <SpotlightDarkCard
       to={pillar.to}
       featured={pillar.featured}
-      aria-label={`${pillar.title}: ${pillar.description}`}
       className={`flex items-center gap-3 ${compact ? "p-3" : "px-3.5 py-3.5 xl:px-4 xl:py-4"}`}
     >
       <div

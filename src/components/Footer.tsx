@@ -176,9 +176,9 @@ const Footer = () => {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8 lg:gap-6">
             {footerColumns.map((column) => (
               <div key={column.title}>
-                <h4 className="mb-4 font-heading text-xs font-bold uppercase tracking-widest text-white">
+                <p className="mb-4 font-heading text-xs font-bold uppercase tracking-widest text-white">
                   {column.title}
-                </h4>
+                </p>
                 <ul className="space-y-2.5 text-sm">
                   {column.links.map((link) => (
                     <li key={link.path}>
@@ -214,9 +214,9 @@ const Footer = () => {
         {/* Slim Newsletter Strip */}
         <div className="mt-10 flex flex-col gap-4 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h3 className="font-heading text-sm font-bold text-white">
+            <p className="font-heading text-sm font-bold text-white">
               Freight &amp; TMS updates, zero spam.
-            </h3>
+            </p>
             <p className="text-xs text-gray-400">
               Occasional lane insights and product releases. Unsubscribe anytime at {SUBSCRIBERS_EMAIL}.
             </p>

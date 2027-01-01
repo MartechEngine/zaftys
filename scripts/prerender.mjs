@@ -88,7 +88,10 @@ async function snapshotRoute(browser, routePath) {
     throw new Error(`${routePath} HTTP ${response?.status() ?? "no response"}`);
   }
   await waitForPage(page, routePath);
-  const html = stripHomeLcpPreload(await page.content(), routePath);
+  const rawHtml = stripHomeLcpPreload(await page.content(), routePath);
+  // Strip dynamically injected Clarity tag scripts from static HTML so window.clarity
+  // is always stubbed by analytics.ts before clarity.ms/tag/* executes on real page load.
+  const html = rawHtml.replace(/<script[^>]*clarity\.ms\/tag\/[^>]*><\/script>/gi, "");
   await page.close();
 
   const dest = outFileFor(routePath);
