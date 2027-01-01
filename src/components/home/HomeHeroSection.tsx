@@ -38,11 +38,11 @@ export function HomeHeroSection({
           <picture>
             <source
               type="image/webp"
-              srcSet="/images/lcp/hero-home-640.webp 640w, /images/lcp/hero-home-960.webp 960w, /images/lcp/hero-home-1280.webp 1280w, /images/lcp/hero-home-1920.webp 1920w"
+              srcSet="/images/lcp/hero-home-v2-640.webp 640w, /images/lcp/hero-home-v2-960.webp 960w, /images/lcp/hero-home-v2-1280.webp 1280w, /images/lcp/hero-home-v2-1920.webp 1920w"
               sizes="(max-width: 768px) 100vw, 1280px"
             />
             <img
-              src="/images/lcp/hero-home-960.jpg"
+              src="/images/lcp/hero-home-v2-960.jpg"
               alt={hero.heroImageAlt}
               className="h-full w-full object-cover object-[52%_center] lg:object-center"
               width={1280}
